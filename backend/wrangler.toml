@@ -9,7 +9,7 @@ workers_dev = true
 # Replace the id with the one printed by: npx wrangler kv namespace create CN_KV
 [[kv_namespaces]]
 binding = "CN_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
+id = "cdf65e607e5841fb809402c392b60999"
 
 # If /v1/health reports region_blocked ("User location is not supported"), the Worker ran in a
 # Cloudflare location Google doesn't serve (it runs near the VPN exit). Smart Placement can move
