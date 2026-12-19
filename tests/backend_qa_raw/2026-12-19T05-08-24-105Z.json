@@ -1,0 +1,157 @@
+{
+  "started": "2026-12-19T05:08:24.106Z",
+  "cases": [],
+  "analyze": {
+    "status": 200,
+    "upstream_calls": 1,
+    "output": {
+      "request_id": "analyze",
+      "japanese_sentence": "先生、明日の会議には何時に伺えばよろしいでしょうか。",
+      "words": [
+        {
+          "surface": "先生",
+          "lemma": "先生",
+          "reading_kana": "せんせい",
+          "romaji": "sensei",
+          "meaning_fa": "استاد، معلم (لقب محترمانه برای خطاب)",
+          "grammar_role_fa": "اسم",
+          "formation_fa": "",
+          "usage_fa": "برای خطاب قرار دادن شخص صاحب‌منصب یا استاد",
+          "formality": "honorific"
+        },
+        {
+          "surface": "明日の",
+          "lemma": "明日",
+          "reading_kana": "あしたの",
+          "romaji": "ashita no",
+          "meaning_fa": "فردا",
+          "grammar_role_fa": "اسم + حرف اضافه ملکی",
+          "formation_fa": "明日 + の",
+          "usage_fa": "قید زمان که با 'no' به اسم بعدی چسبیده",
+          "formality": "neutral"
+        },
+        {
+          "surface": "会議",
+          "lemma": "会議",
+          "reading_kana": "かいぎ",
+          "romaji": "kaigi",
+          "meaning_fa": "جلسه",
+          "grammar_role_fa": "اسم",
+          "formation_fa": "",
+          "usage_fa": "اشاره به جلسه کاری یا رسمی",
+          "formality": "neutral"
+        },
+        {
+          "surface": "には",
+          "lemma": "には",
+          "reading_kana": "には",
+          "romaji": "ni wa",
+          "meaning_fa": "برای (جلسه)",
+          "grammar_role_fa": "ترکیب حروف اضافه برای تأکید و جهت‌دهی",
+          "formation_fa": "に + は",
+          "usage_fa": "نشان می‌دهد که زمان مربوط به این جلسه خاص است",
+          "formality": "neutral"
+        },
+        {
+          "surface": "何時に",
+          "lemma": "何時",
+          "reading_kana": "なんじに",
+          "romaji": "nanji ni",
+          "meaning_fa": "در چه ساعتی",
+          "grammar_role_fa": "اسم پرسشی + حرف اضافه زمان",
+          "formation_fa": "何 + 時 + に",
+          "usage_fa": "پرسش در مورد ساعت",
+          "formality": "neutral"
+        },
+        {
+          "surface": "伺えば",
+          "lemma": "伺う",
+          "reading_kana": "うかがえば",
+          "romaji": "ukagaeba",
+          "meaning_fa": "اگر بروم/بیایم (فعل فروتنانه)",
+          "grammar_role_fa": "فعل متواضعانه (شرطی)",
+          "formation_fa": "ریشه 伺 + اب (شرطی)",
+          "usage_fa": "شکل بسیار محترمانه برای گفتن رفتن یا پرسیدن",
+          "formality": "humble"
+        },
+        {
+          "surface": "よろしい",
+          "lemma": "よろしい",
+          "reading_kana": "よろしい",
+          "romaji": "yoroshii",
+          "meaning_fa": "خوب است، مناسب است",
+          "grammar_role_fa": "صفت ای (شکل مودبانه)",
+          "formation_fa": "",
+          "usage_fa": "جایگزین محترمانه برای 'ii'",
+          "formality": "polite"
+        },
+        {
+          "surface": "でしょうか",
+          "lemma": "でしょう",
+          "reading_kana": "でしょうか",
+          "romaji": "deshō ka",
+          "meaning_fa": "آیا (برای پرسش مودبانه)",
+          "grammar_role_fa": "کمکی مؤدبانه برای پرسش",
+          "formation_fa": "でしょう + か",
+          "usage_fa": "برای پرسش‌های مؤدبانه و تردیدآمیز",
+          "formality": "polite"
+        }
+      ],
+      "alternatives": [
+        {
+          "style": "formal",
+          "japanese": "先生、明日の会議は何時に開始いたしますでしょうか。",
+          "romaji": "sensei, ashita no kaigi wa nanji ni kaishi itashimasu deshō ka.",
+          "persian": "استاد، جلسه فردا ساعت چند شروع می‌شود؟",
+          "difference_fa": "بسیار رسمی‌تر و برای محیط‌های خیلی جدی اداری.",
+          "frequency": "common"
+        },
+        {
+          "style": "polite",
+          "japanese": "先生、明日の会議は何時に行けばいいですか。",
+          "romaji": "sensei, ashita no kaigi wa nanji ni ikeba ii desu ka.",
+          "persian": "استاد، برای جلسه فردا ساعت چند بیایم؟",
+          "difference_fa": "محترمانه است اما نه به اندازه جمله اصلی.",
+          "frequency": "very_common"
+        },
+        {
+          "style": "natural",
+          "japanese": "先生、明日の会議は何時に伺えばいいですか。",
+          "romaji": "sensei, ashita no kaigi wa nanji ni ukagaeba ii desu ka.",
+          "persian": "استاد، جلسه فردا ساعت چند در خدمت باشم؟",
+          "difference_fa": "تعادل خوبی بین احترام و روانی زبان دارد.",
+          "frequency": "very_common"
+        },
+        {
+          "style": "casual",
+          "japanese": "先生、明日の会議は何時に行けばいい？",
+          "romaji": "sensei, ashita no kaigi wa nanji ni ikeba ii?",
+          "persian": "استاد، جلسه فردا ساعت چند بیام؟",
+          "difference_fa": "زمانی که رابطه با استاد کمی صمیمی‌تر شده باشد.",
+          "frequency": "common"
+        },
+        {
+          "style": "dramatic",
+          "japanese": "先生、明日の会議に伺う時刻をご教示いただけますでしょうか。",
+          "romaji": "sensei, ashita no kaigi ni ukagau jikoku o go-kyōji itadakemasu deshō ka.",
+          "persian": "استاد، می‌شود لطف کنید زمان آمدنم به جلسه فردا را به من بگویید؟",
+          "difference_fa": "بیش از حد رسمی و به سبک نامه‌های اداری یا درام‌های تلویزیونی.",
+          "frequency": "rare"
+        }
+      ],
+      "most_natural_style": "natural",
+      "honorifics_fa": [
+        "先生 (سنسِی): لقب محترمانه برای خطاب قرار دادن استاد یا فرد دارای رتبه علمی/حرفه‌ای.",
+        "伺う (اوکاگاو): فعل متواضعانه (کن‌جوگو) به معنی رفتن یا پرسیدن. از خود می‌کاهیم تا احترام استاد بالا رود."
+      ],
+      "uncertainty_fa": [],
+      "provider": {
+        "id": "gemini",
+        "model": "gemini-3.1-flash-lite"
+      },
+      "router_events": [],
+      "readings_are_advisory": true
+    }
+  },
+  "total_upstream_calls": 1
+}

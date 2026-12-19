@@ -1,0 +1,198 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
+
+import '../core/offline_queue.dart';
+import '../core/services.dart';
+import '../core/widgets/cn_widgets.dart';
+import 'theme.dart';
+
+class _NavItem {
+  const _NavItem(this.icon, this.activeIcon, this.label);
+  final IconData icon;
+  final IconData activeIcon;
+  final String label;
+}
+
+const _items = [
+  _NavItem(Icons.home_outlined, Icons.home_rounded, 'خانه'),
+  _NavItem(Icons.translate_outlined, Icons.translate_rounded, 'مترجم'),
+  _NavItem(Icons.draw_outlined, Icons.draw_rounded, 'آکادمی'),
+  _NavItem(Icons.menu_book_outlined, Icons.menu_book_rounded, 'واژه‌نامه'),
+  _NavItem(Icons.history_outlined, Icons.history_rounded, 'تاریخچه'),
+];
+
+class AppShell extends StatefulWidget {
+  const AppShell({super.key, required this.shell});
+  final StatefulNavigationShell shell;
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  StreamSubscription<QueueCompletion>? _sub;
+
+  @override
+  void initState() {
+    super.initState();
+    if (AppServices.isReady) {
+      _sub = AppServices.I.queue.completed.listen((c) {
+        if (!mounted) return;
+        Haptics.medium();
+        final m = ScaffoldMessenger.of(context);
+        m.showSnackBar(
+          SnackBar(
+            duration: const Duration(seconds: 6),
+            content: const Row(
+              children: [
+                Icon(Icons.cloud_done_rounded, color: CN.gold, size: 20),
+                SizedBox(width: 10),
+                Expanded(child: Text('اتصال برقرار شد؛ ترجمه‌ی در صف آماده است.')),
+              ],
+            ),
+            action: SnackBarAction(
+              label: 'نمایش',
+              textColor: CN.crimson,
+              onPressed: () => context.go('/history/item/${c.historyId}'),
+            ),
+          ),
+        );
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _sub?.cancel();
+    super.dispose();
+  }
+
+  void _go(int i) {
+    Haptics.tap();
+    widget.shell.goBranch(i, initialLocation: i == widget.shell.currentIndex);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBody: true,
+      body: widget.shell,
+      bottomNavigationBar: _NavBar(index: widget.shell.currentIndex, onTap: _go),
+    );
+  }
+}
+
+class _NavBar extends StatelessWidget {
+  const _NavBar({required this.index, required this.onTap});
+  final int index;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final queue = AppServices.isReady ? AppServices.I.queue : null;
+    return SafeArea(
+      top: false,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+        height: 66,
+        decoration: BoxDecoration(
+          color: CN.graphite.withValues(alpha: 0.96),
+          borderRadius: BorderRadius.circular(24),
+          border: Border.all(color: CN.line),
+          boxShadow: [BoxShadow(color: CN.obsidian.withValues(alpha: 0.8), blurRadius: 24, offset: const Offset(0, 8))],
+        ),
+        child: Row(
+          children: [
+            for (var i = 0; i < _items.length; i++)
+              Expanded(
+                child: _NavButton(
+                  item: _items[i],
+                  selected: i == index,
+                  onTap: () => onTap(i),
+                  badge: i == 1 && queue != null
+                      ? ListenableBuilder(
+                          listenable: queue,
+                          builder: (_, _) => queue.pendingCount == 0
+                              ? const SizedBox.shrink()
+                              : Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                                  decoration: BoxDecoration(color: CN.gold, borderRadius: BorderRadius.circular(8)),
+                                  child: Text(
+                                    faDigits(queue.pendingCount),
+                                    style: const TextStyle(fontSize: 10, color: CN.obsidian, fontWeight: FontWeight.w800),
+                                  ),
+                                ).animate().scale(curve: Curves.easeOutBack),
+                        )
+                      : null,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NavButton extends StatelessWidget {
+  const _NavButton({required this.item, required this.selected, required this.onTap, this.badge});
+  final _NavItem item;
+  final bool selected;
+  final VoidCallback onTap;
+  final Widget? badge;
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: item.label,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(20),
+        onTap: onTap,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
+              children: [
+                AnimatedContainer(
+                  duration: CN.medium,
+                  curve: Curves.easeOutBack,
+                  padding: EdgeInsets.symmetric(horizontal: selected ? 16 : 8, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: selected ? CN.crimson.withValues(alpha: 0.18) : Colors.transparent,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: AnimatedSwitcher(
+                    duration: CN.fast,
+                    transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+                    child: Icon(
+                      selected ? item.activeIcon : item.icon,
+                      key: ValueKey(selected),
+                      color: selected ? CN.crimson : CN.pearlDim,
+                      size: 23,
+                    ),
+                  ),
+                ),
+                if (badge != null) PositionedDirectional(top: -4, end: -2, child: badge!),
+              ],
+            ),
+            const SizedBox(height: 3),
+            AnimatedDefaultTextStyle(
+              duration: CN.fast,
+              style: TextStyle(
+                fontFamily: CN.faFont,
+                fontSize: 11,
+                fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
+                color: selected ? CN.pearl : CN.pearlFaint,
+              ),
+              child: Text(item.label),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

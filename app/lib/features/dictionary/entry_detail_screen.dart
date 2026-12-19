@@ -1,0 +1,565 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+
+import '../../app/theme.dart';
+import '../../core/api/api_errors.dart';
+import '../../core/services.dart';
+import '../../core/widgets/cn_widgets.dart';
+import '../../core/widgets/ja_text.dart';
+import '../../romaji/kana_hepburn.dart';
+import '../academy/character_detail_screen.dart';
+import 'dict_db.dart';
+import 'dict_widgets.dart';
+import 'user_store.dart';
+
+class EntryDetailScreen extends StatelessWidget {
+  const EntryDetailScreen({super.key, required this.entryId});
+  final int entryId;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('جزئیات واژه')),
+      body: DictGate(
+        builder: (context, db, user) {
+          final e = db.entry(entryId);
+          if (e == null) return const EmptyState(icon: Icons.help_outline, title: 'این واژه در واژه‌نامه نیست');
+          return _EntryBody(entry: e, db: db, user: user);
+        },
+      ),
+    );
+  }
+}
+
+class _EntryBody extends StatefulWidget {
+  const _EntryBody({required this.entry, required this.db, required this.user});
+  final DictEntry entry;
+  final DictDb db;
+  final UserStore user;
+  @override
+  State<_EntryBody> createState() => _EntryBodyState();
+}
+
+class _EntryBodyState extends State<_EntryBody> {
+  Map<String, dynamic>? _fa;
+  bool _loadingFa = false;
+  ApiException? _faError;
+
+  DictEntry get e => widget.entry;
+
+  @override
+  void initState() {
+    super.initState();
+    _fa = widget.user.cachedPersian(e.id);
+    widget.user.addListener(_refresh);
+    if (_fa == null && AppServices.isReady && AppServices.I.connectivity.deviceOnline) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _fetchPersian());
+    }
+  }
+
+  void _refresh() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void dispose() {
+    widget.user.removeListener(_refresh);
+    super.dispose();
+  }
+
+  Future<void> _fetchPersian() async {
+    if (!AppServices.isReady || _loadingFa) return;
+    setState(() {
+      _loadingFa = true;
+      _faError = null;
+    });
+    try {
+      final j = await AppServices.I.api.explainWord(e.headword, reading: e.reading, entry: e.toExplainJson());
+      widget.user.cachePersian(e.id, j);
+      if (mounted) setState(() => _fa = j);
+    } on ApiException catch (err) {
+      if (mounted) setState(() => _faError = err);
+    } finally {
+      if (mounted) setState(() => _loadingFa = false);
+    }
+  }
+
+  List<Map<String, dynamic>> get _faSenses =>
+      ((_fa?['senses'] as List?) ?? const []).whereType<Map>().map((m) => m.cast<String, dynamic>()).toList();
+
+  Map<String, dynamic>? _faFor(int senseOrd) {
+    for (final s in _faSenses) {
+      if (s['sense_index'] == senseOrd) return s;
+    }
+    return null;
+  }
+
+  String? _faExample(String ja) {
+    for (final x in ((_fa?['examples'] as List?) ?? const []).whereType<Map>()) {
+      if ((x['ja'] as String?)?.trim() == ja.trim()) return x['fa'] as String?;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tags = widget.db.tagDescriptions;
+    final fav = widget.user.isFavorite(e.id);
+    final allMisc = {for (final s in e.senses) ...s.misc};
+    final kanjiChars = e.headword.runes.where(isKanji).map(String.fromCharCode).toSet().toList();
+    final xrefs = {for (final s in e.senses) ...s.xref}.toList();
+    final ants = {for (final s in e.senses) ...s.ant}.toList();
+    final compounds = e.kanjiForms.isNotEmpty ? widget.db.compoundsOf(e.headword) : <EntrySummary>[];
+    var i = 0;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
+      children: [
+        // ---------------------------------------------------------------- header
+        Container(
+          padding: const EdgeInsets.fromLTRB(18, 16, 10, 16),
+          decoration: CN.card(glow: CN.crimson, radius: 24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SelectableText(
+                            e.headword,
+                            style: JaText.style(size: 40, weight: FontWeight.w700),
+                          ).animate().fadeIn(duration: 400.ms).scaleXY(begin: 0.9, end: 1, curve: Curves.easeOutBack, duration: 520.ms),
+                          if (e.kanjiForms.isNotEmpty) SelectableText(e.reading, style: JaText.style(size: 18, color: CN.pearlDim)),
+                          if (e.romaji != null)
+                            SelectableText(
+                              e.romaji!,
+                              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: CN.pearl, letterSpacing: 0.6),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Column(
+                    children: [
+                      FavoriteButton(
+                        on: fav,
+                        onChanged: (v) {
+                          Haptics.medium();
+                          widget.user.setFavorite(e.id, v);
+                          showCnSnack(context, v ? 'به واژه‌های من اضافه شد' : 'از واژه‌های من حذف شد');
+                        },
+                      ),
+                      IconButton(
+                        tooltip: 'افزودن به مجموعه',
+                        icon: Icon(Icons.playlist_add_rounded, color: CN.pearlDim),
+                        onPressed: () => showCollectionsSheet(context, widget.user, e.id),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  if (e.common) const TagChip('رایج', color: CN.gold, icon: Icons.star_rounded),
+                  if (e.jlpt != null) TagChip(jlptLabel(e.jlpt!), color: CN.crimson),
+                  for (final m in allMisc) MiscChip(m, en: tags[m]),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  CopyButton(text: e.headword, label: 'واژه', compact: true),
+                  if (e.romaji != null) CopyButton(text: e.romaji!, label: 'روماجی', compact: true),
+                ],
+              ),
+            ],
+          ),
+        ).stagger(i++),
+        const SizedBox(height: 14),
+
+        // ---------------------------------------------------------------- Persian (AI)
+        Container(
+          padding: const EdgeInsets.all(16),
+          decoration: CN.card(border: CN.gold.withValues(alpha: 0.3)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  const Icon(Icons.auto_awesome_rounded, color: CN.gold, size: 18),
+                  const SizedBox(width: 8),
+                  const Expanded(
+                    child: Text('معنی فارسی', style: TextStyle(fontWeight: FontWeight.w800)),
+                  ),
+                  if (_fa != null)
+                    IconButton(
+                      tooltip: 'دریافت دوباره',
+                      icon: Icon(Icons.refresh_rounded, size: 20, color: CN.pearlDim),
+                      onPressed: _loadingFa ? null : _fetchPersian,
+                    ),
+                ],
+              ),
+              Text('ترجمه هوش مصنوعی از JMdict', style: TextStyle(fontSize: 11.5, color: CN.gold.withValues(alpha: 0.85))),
+              const SizedBox(height: 10),
+              if (_loadingFa) const SkeletonCard(lines: 3, title: false),
+              if (!_loadingFa && _fa != null) ...[
+                if ((_fa!['summary_fa'] as String?)?.isNotEmpty ?? false)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(_fa!['summary_fa'] as String, style: const TextStyle(fontSize: 15, height: 1.7)),
+                  ),
+                for (final s in _faSenses)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 6),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '${faDigits((s['sense_index'] as int? ?? 0) + 1)}. ',
+                          style: const TextStyle(color: CN.crimson, fontWeight: FontWeight.w800),
+                        ),
+                        Expanded(
+                          child: Text(
+                            ((s['meanings_fa'] as List?) ?? const []).join('، '),
+                            style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                for (final w in ((_fa!['warnings_fa'] as List?) ?? const []))
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: WarnNote(text: '$w'),
+                  ),
+              ],
+              if (!_loadingFa && _fa == null && _faError != null) ErrorPanel(error: _faError!, onRetry: _fetchPersian),
+              if (!_loadingFa && _fa == null && _faError == null)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: OutlinedButton.icon(
+                    onPressed: AppServices.isReady ? _fetchPersian : null,
+                    icon: const Icon(Icons.translate_rounded, size: 18),
+                    label: const Text('دریافت معنی فارسی'),
+                  ),
+                ),
+            ],
+          ),
+        ).stagger(i++),
+        const SizedBox(height: 14),
+
+        // ---------------------------------------------------------------- senses (JMdict)
+        CollapsibleSection(
+          title: 'معانی (JMdict، انگلیسی)',
+          letter: 'EN',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [for (final s in e.senses) _SenseView(sense: s, tags: tags, fa: _faFor(s.ord), db: widget.db)],
+          ),
+        ).stagger(i++),
+        const SizedBox(height: 12),
+
+        // ---------------------------------------------------------------- forms
+        if (e.kanjiForms.length + e.kanaForms.length > 2)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: CollapsibleSection(
+              title: 'شکل‌های نوشتاری و خوانش‌ها',
+              initiallyExpanded: false,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final f in [...e.kanjiForms, ...e.kanaForms])
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      decoration: BoxDecoration(color: CN.obsidian.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(12)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(f.text, style: JaText.style(size: 17, weight: FontWeight.w600)),
+                          if (f.romaji != null) Text(f.romaji!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                          for (final inf in f.info)
+                            Text(
+                              formInfoFa[inf] ?? tags[inf] ?? inf,
+                              style: TextStyle(fontSize: 11, color: CN.gold.withValues(alpha: 0.9)),
+                            ),
+                          if (f.common) Text('رایج', style: TextStyle(fontSize: 11, color: CN.gold.withValues(alpha: 0.9))),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ).stagger(i++),
+
+        // ---------------------------------------------------------------- synonyms / antonyms
+        if (xrefs.isNotEmpty || ants.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: CollapsibleSection(
+              title: 'هم‌معنی / مرتبط و متضاد',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (xrefs.isNotEmpty) ...[
+                    Text('مرتبط یا هم‌معنی (ارجاع JMdict)', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+                    const SizedBox(height: 6),
+                    _RefChips(refs: xrefs, db: widget.db, color: CN.pearl),
+                  ],
+                  if (ants.isNotEmpty) ...[
+                    const SizedBox(height: 10),
+                    Text('متضاد', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+                    const SizedBox(height: 6),
+                    _RefChips(refs: ants, db: widget.db, color: CN.crimson),
+                  ],
+                ],
+              ),
+            ),
+          ).stagger(i++),
+
+        // ---------------------------------------------------------------- examples
+        if (e.examples.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: CollapsibleSection(
+              title: 'نمونه‌جمله‌ها (Tatoeba)',
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final x in e.examples.take(8))
+                    Container(
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.all(12),
+                      decoration: BoxDecoration(color: CN.obsidian.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(14)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          JaWithRomaji(x.ja, jaSize: 17, romajiSize: 13.5),
+                          if (_faExample(x.ja) != null)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 4),
+                              child: Text(_faExample(x.ja)!, style: const TextStyle(fontSize: 14.5)),
+                            ),
+                          if (x.en != null)
+                            Directionality(
+                              textDirection: TextDirection.ltr,
+                              child: Text(x.en!, style: TextStyle(fontSize: 12.5, color: CN.pearlDim)),
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ).stagger(i++),
+
+        // ---------------------------------------------------------------- kanji in the word
+        if (kanjiChars.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: CollapsibleSection(
+              title: 'کانجی‌های این واژه',
+              accent: CN.gold,
+              child: Wrap(
+                spacing: 10,
+                runSpacing: 10,
+                children: [
+                  for (final k in kanjiChars)
+                    _KanjiChip(
+                      ch: k,
+                      info: widget.db.kanji(k),
+                      onTap: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: k))),
+                    ),
+                ],
+              ),
+            ),
+          ).stagger(i++),
+
+        // ---------------------------------------------------------------- compounds
+        if (compounds.isNotEmpty)
+          CollapsibleSection(
+            title: 'ترکیب‌ها و عبارت‌های رایج',
+            initiallyExpanded: false,
+            child: Column(
+              children: [
+                for (var j = 0; j < compounds.length; j++)
+                  EntryTile(
+                    entry: compounds[j],
+                    index: j,
+                    persian: widget.user.persianGloss(compounds[j].id),
+                    onTap: () => Navigator.of(context).push(cnRoute(EntryDetailScreen(entryId: compounds[j].id))),
+                  ),
+              ],
+            ),
+          ).stagger(i++),
+        const SizedBox(height: 12),
+        Text(
+          'منبع: JMdict (EDRDG, CC BY-SA 4.0) · شناسه ${e.id}',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 11, color: CN.pearlFaint),
+        ),
+      ],
+    );
+  }
+}
+
+class _SenseView extends StatelessWidget {
+  const _SenseView({required this.sense, required this.tags, required this.db, this.fa});
+  final DictSense sense;
+  final Map<String, String> tags;
+  final Map<String, dynamic>? fa;
+  final DictDb db;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = sense;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 14),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 26,
+            height: 26,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.15), shape: BoxShape.circle),
+            child: Text(
+              faDigits(s.ord + 1),
+              style: const TextStyle(color: CN.crimson, fontWeight: FontWeight.w800, fontSize: 13),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    for (final p in s.pos) TagChip(posLabel(p, tags), color: CN.pearlDim),
+                    for (final m in s.misc) MiscChip(m, en: tags[m]),
+                    for (final f in s.field) TagChip(tags[f] ?? f, color: CN.pearlDim),
+                    for (final d in s.dial) TagChip('گویش: ${tags[d] ?? d}', color: CN.gold),
+                  ],
+                ),
+                const SizedBox(height: 4),
+                if (fa != null && (fa!['meanings_fa'] as List?)?.isNotEmpty == true)
+                  Text((fa!['meanings_fa'] as List).join('، '), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                if (fa?['usage_note_fa'] is String && (fa!['usage_note_fa'] as String).isNotEmpty)
+                  Text(fa!['usage_note_fa'] as String, style: TextStyle(fontSize: 12.5, color: CN.gold.withValues(alpha: 0.9))),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: SelectableText(
+                      s.glosses.join('; '),
+                      style: TextStyle(fontSize: 14, color: CN.pearl.withValues(alpha: 0.85), height: 1.5),
+                    ),
+                  ),
+                ),
+                if (s.info != null)
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Text(
+                        s.info!,
+                        style: TextStyle(fontSize: 12, color: CN.pearlDim, fontStyle: FontStyle.italic),
+                      ),
+                    ),
+                  ),
+                if (s.lsource.isNotEmpty)
+                  Text(
+                    'ریشهٔ وام‌واژه: ${s.lsource.map((l) => l.replaceFirst(':', ' · ')).join('، ')}',
+                    style: TextStyle(fontSize: 12, color: CN.pearlDim),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RefChips extends StatelessWidget {
+  const _RefChips({required this.refs, required this.db, required this.color});
+  final List<String> refs;
+  final DictDb db;
+  final Color color;
+  @override
+  Widget build(BuildContext context) {
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final r in refs)
+          Builder(
+            builder: (context) {
+              final id = db.resolveXref(r);
+              final label = r.split('・').where((p) => int.tryParse(p) == null).join('・');
+              return ActionChip(
+                backgroundColor: CN.obsidian.withValues(alpha: 0.5),
+                side: BorderSide(color: color.withValues(alpha: 0.35)),
+                label: Text(label, style: JaText.style(size: 15, color: color)),
+                onPressed: id == null ? null : () => Navigator.of(context).push(cnRoute(EntryDetailScreen(entryId: id))),
+              );
+            },
+          ),
+      ],
+    );
+  }
+}
+
+class _KanjiChip extends StatelessWidget {
+  const _KanjiChip({required this.ch, required this.info, required this.onTap});
+  final String ch;
+  final KanjiInfo? info;
+  final VoidCallback onTap;
+  @override
+  Widget build(BuildContext context) {
+    return PressableCard(
+      onTap: onTap,
+      padding: const EdgeInsets.all(10),
+      child: SizedBox(
+        width: 120,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              ch,
+              style: JaText.style(size: 34, weight: FontWeight.w700, color: CN.gold),
+            ),
+            if (info != null)
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  info!.meanings.take(2).join(', '),
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 11.5, color: CN.pearlDim),
+                ),
+              ),
+            const SizedBox(height: 2),
+            const Text('تمرین نوشتن ←', style: TextStyle(fontSize: 11, color: CN.crimson)),
+          ],
+        ),
+      ),
+    );
+  }
+}

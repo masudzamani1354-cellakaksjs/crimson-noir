@@ -1,0 +1,44 @@
+# Crimson Noir backend (Cloudflare Worker)
+
+TypeScript Worker implementing the API in `../ARCHITECTURE.md`: auth (`X-CN-Token`, SHA-256 in KV), one-time `/v1/setup`,
+`/v1/ping`, `/v1/health`, `/v1/translate`, `/v1/analyze`, `/v1/dictionary/explain`, Gemini adapter + model router,
+classified errors with Persian messages, KV cache, daily stats. Deploy: see `DEPLOY.md`.
+
+```
+src/index.ts          routes, auth gate, rate limit
+src/auth.ts           token check, /v1/setup (key validated with a free models.list call)
+src/providers/gemini.ts  REST v1beta generateContent, x-goog-api-key header, BLOCK_NONE, JSON schema, capability fallback
+src/router.ts         model order, retries/backoff, per-day 429 exhaustion (KV), cooldowns, call budget
+src/prompts.ts        all prompts + response schemas (JA→FA, FA→JA, manga, analyze, dictionary)
+src/translate.ts      chunking, context + glossary carry-over, QA, reassembly, cache
+src/chunker.ts        paragraph/sentence chunker, line-structure realignment
+src/errors.ts         error kinds, Persian message + fix hint, Google error classification
+src/persian.ts        conservative ی/ک + ZWNJ repair on Persian output
+src/health.ts         live per-model probe, 60 s cache, skips exhausted models
+src/stats.ts          coalesced daily counters + last 30 errors (one KV key)
+test/*.test.ts        vitest, mocked fetch (npm test)
+test/live_qa.ts       live QA against Gemini through the same code (see header for flags)
+```
+
+```bash
+npm ci && npx tsc --noEmit && npm test
+```
+
+## Contract notes for the app (additive to ARCHITECTURE.md)
+
+- Every error body: `{error:{kind, http_status, message_fa, fix_fa, message_raw, detail}, request_id}`.
+  Extra kind `bad_request` (HTTP 400) for input validation; it is not an AI failure.
+- `/v1/translate` adds: `register`, `chunks[].notes` (structured `{type, span, note_fa}`; `notes_fa` is the flat string form),
+  `chunks[].model`, `chunks[].error` (for a failed chunk), `qa.chunks_total`, `qa.chunks_ok`, `providers_used`,
+  `router_events` (failed attempts this request: `{model, kind, http_status, detail}`), `elapsed_ms`.
+  A failed chunk keeps its `source`, has `translation_natural:null`, and the joined text shows `⟦بخش N ترجمه نشد⟧` in its place.
+  If no chunk succeeds the endpoint answers with an error body (plus `chunks`).
+- For `fa-ja`, `translation_literal` (when `want_literal`) is a literal **Persian back-translation** of the generated Japanese.
+- Cache key includes prompt version, direction, mode, register and want_literal (not only direction|mode|text).
+- `/v1/analyze` adds `japanese_sentence`, `provider`, `router_events`, `readings_are_advisory:true`. Max 400 chars.
+- `/v1/dictionary/explain` REQUIRES the JMdict entry the app already has offline:
+  `{word, reading?, entry:{senses:[{glosses:[..], pos:[..], misc?:[..], field?:[..], dial?:[..], info?:[..]}], examples?:[{ja, en?}]}}`.
+  Without it the Worker answers 400 (it has no dictionary and won't let the model invent senses).
+  Response: `{word, reading, source:"JMdict", ai_translated:true, label_fa, summary_fa, senses:[{sense_index, pos_fa, meanings_fa[], misc_fa[], usage_note_fa, gloss_en[], pos[]}], examples[], warnings_fa[], provider}`.
+  Senses not in the input and examples not in the input are removed server-side.
+- `/v1/health` adds `providers[].probed`, `providers[].error.fix_fa`, `stats_today`, `cached`; `?force=1` bypasses the 60 s cache.

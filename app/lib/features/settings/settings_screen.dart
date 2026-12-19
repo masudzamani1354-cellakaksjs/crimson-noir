@@ -1,0 +1,581 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+
+import '../../app/theme.dart';
+import '../../core/api/api_errors.dart';
+import '../../core/models/models.dart';
+import '../../core/services.dart';
+import '../../core/widgets/cn_widgets.dart';
+import '../../core/widgets/ja_text.dart';
+import '../translator/translator_screen.dart' show QueueSheet;
+
+const appVersion = '1.0.0';
+
+class SettingsScreen extends StatefulWidget {
+  const SettingsScreen({super.key});
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  final s = AppServices.I.settings;
+  late final _url = TextEditingController(text: s.baseUrl);
+  late final _token = TextEditingController(text: s.token ?? '');
+  bool _showToken = false;
+  bool _testing = false;
+  String? _testResult;
+  bool _testOk = false;
+  HealthReport? _router;
+  bool _routerLoading = false;
+  ApiException? _routerError;
+
+  @override
+  void dispose() {
+    _url.dispose();
+    _token.dispose();
+    super.dispose();
+  }
+
+  String? _validateUrl(String u) {
+    final t = u.trim();
+    if (t.isEmpty) return 'نشانی خالی است';
+    final uri = Uri.tryParse(t);
+    if (uri == null || !(uri.scheme == 'https' || uri.scheme == 'http') || uri.host.isEmpty) {
+      return 'نشانی باید با https:// شروع شود، مثل https://crimson-noir-api.example.workers.dev';
+    }
+    return null;
+  }
+
+  Future<void> _saveUrl() async {
+    final err = _validateUrl(_url.text);
+    if (err != null) {
+      showCnSnack(context, err, icon: Icons.error_outline, color: CN.crimson);
+      return;
+    }
+    Haptics.light();
+    await s.setBaseUrl(_url.text);
+    _url.text = s.baseUrl;
+    if (mounted) showCnSnack(context, 'نشانی سرور ذخیره شد');
+  }
+
+  Future<void> _saveToken() async {
+    Haptics.light();
+    await s.setToken(_token.text);
+    if (mounted) {
+      showCnSnack(context, _token.text.trim().isEmpty ? 'توکن حذف شد' : 'توکن در حافظه‌ی امن ذخیره شد', icon: Icons.lock_outline);
+    }
+  }
+
+  Future<void> _test() async {
+    if (s.baseUrl.isEmpty) {
+      showCnSnack(context, 'اول نشانی سرور را ذخیره کنید', icon: Icons.info_outline);
+      return;
+    }
+    setState(() {
+      _testing = true;
+      _testResult = null;
+    });
+    Haptics.tap();
+    try {
+      final p = await AppServices.I.api.ping();
+      String msg = 'سرور پاسخ داد (${faDigits(p.latencyMs ?? 0)} ms، نسخه ${p.version ?? '?'}).';
+      var ok = true;
+      try {
+        final h = await AppServices.I.api.health();
+        msg += h.overall == 'ok' ? ' توکن درست است و هوش مصنوعی آماده است.' : ' توکن درست است؛ وضعیت مدل‌ها: ${h.overall}.';
+        _router = h;
+      } on ApiException catch (e) {
+        ok = false;
+        msg += ' اما: ${e.kind.titleFa} — ${e.displayFixFa}';
+      }
+      _testOk = ok;
+      _testResult = msg;
+    } on ApiException catch (e) {
+      _testOk = false;
+      _testResult = '${e.kind.titleFa}: ${e.displayFa}\n${e.displayFixFa}';
+    } finally {
+      if (mounted) {
+        setState(() => _testing = false);
+        _testOk ? Haptics.light() : Haptics.heavy();
+      }
+    }
+  }
+
+  Future<void> _loadRouter() async {
+    setState(() {
+      _routerLoading = true;
+      _routerError = null;
+    });
+    try {
+      _router = await AppServices.I.api.health();
+    } on ApiException catch (e) {
+      _routerError = e;
+    } finally {
+      if (mounted) setState(() => _routerLoading = false);
+    }
+  }
+
+  Future<void> _openSetup() async {
+    if (s.baseUrl.isEmpty) {
+      final err = _validateUrl(_url.text);
+      if (err != null) {
+        showCnSnack(context, 'اول نشانی سرور را وارد و ذخیره کنید', icon: Icons.info_outline);
+        return;
+      }
+      await s.setBaseUrl(_url.text);
+    }
+    if (!mounted) return;
+    final token = await showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => const _SetupSheet(),
+    );
+    if (token != null && mounted) {
+      _token.text = token;
+      setState(() {});
+      showCnSnack(context, 'راه‌اندازی کامل شد؛ توکن ذخیره شد', icon: Icons.verified_rounded);
+    }
+  }
+
+  Future<void> _confirm(String title, String body, Future<void> Function() action) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(title),
+        content: Text(body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: Text('انصراف', style: TextStyle(color: CN.pearlDim)),
+          ),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('تأیید')),
+        ],
+      ),
+    );
+    if (ok == true) {
+      Haptics.medium();
+      await action();
+      if (mounted) setState(() {});
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    var i = 0;
+    return Scaffold(
+      appBar: AppBar(title: const Text('تنظیمات'), actions: const [NetIndicator(compact: true)]),
+      body: ListenableBuilder(
+        listenable: s,
+        builder: (context, _) => ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+          children: [
+            _Section(
+              title: 'اتصال به سرور',
+              icon: Icons.dns_rounded,
+              children: [
+                TextField(
+                  key: const Key('base-url'),
+                  controller: _url,
+                  textDirection: TextDirection.ltr,
+                  keyboardType: TextInputType.url,
+                  autocorrect: false,
+                  decoration: InputDecoration(
+                    labelText: 'نشانی سرور (Worker)',
+                    hintText: 'https://crimson-noir-api.xxx.workers.dev',
+                    suffixIcon: IconButton(
+                      tooltip: 'ذخیره',
+                      onPressed: _saveUrl,
+                      icon: const Icon(Icons.save_outlined, color: CN.crimson),
+                    ),
+                  ),
+                  onSubmitted: (_) => _saveUrl(),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  key: const Key('token'),
+                  controller: _token,
+                  obscureText: !_showToken,
+                  textDirection: TextDirection.ltr,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(
+                    labelText: 'توکن دسترسی',
+                    suffixIcon: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        IconButton(
+                          tooltip: _showToken ? 'پنهان' : 'نمایش',
+                          onPressed: () => setState(() => _showToken = !_showToken),
+                          icon: Icon(_showToken ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: CN.pearlDim),
+                        ),
+                        IconButton(
+                          tooltip: 'ذخیره',
+                          onPressed: _saveToken,
+                          icon: const Icon(Icons.save_outlined, color: CN.crimson),
+                        ),
+                      ],
+                    ),
+                  ),
+                  onSubmitted: (_) => _saveToken(),
+                ),
+                const SizedBox(height: 6),
+                Text('توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                const SizedBox(height: 12),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: _testing ? null : _test,
+                        icon: _testing
+                            ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                            : const Icon(Icons.network_check_rounded, size: 18),
+                        label: const Text('آزمایش اتصال'),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: FilledButton.icon(
+                        onPressed: _openSetup,
+                        icon: const Icon(Icons.key_rounded, size: 18),
+                        label: const Text('راه‌اندازی یک‌باره'),
+                      ),
+                    ),
+                  ],
+                ),
+                AnimatedSize(
+                  duration: CN.medium,
+                  child: _testResult == null
+                      ? const SizedBox(width: double.infinity)
+                      : Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: _testOk ? GoldNote(text: _testResult!, icon: Icons.check_circle_outline) : WarnNote(text: _testResult!),
+                        ),
+                ),
+              ],
+            ).stagger(i++),
+            _Section(
+              title: 'ترتیب مدل‌ها (روی سرور)',
+              icon: Icons.alt_route_rounded,
+              children: [
+                if (_router == null && !_routerLoading && _routerError == null)
+                  Text(
+                    'ترتیب مسیریابی روی سرور تنظیم می‌شود. برای دیدن آن «دریافت» را بزنید.',
+                    style: TextStyle(fontSize: 13, color: CN.pearlDim),
+                  ),
+                if (_routerLoading) const SkeletonCard(lines: 3, title: false),
+                if (_routerError != null) WarnNote(text: '${_routerError!.kind.titleFa}: ${_routerError!.displayFixFa}'),
+                if (_router != null)
+                  for (var k = 0; k < _router!.providers.length; k++)
+                    ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: CircleAvatar(
+                        radius: 13,
+                        backgroundColor: CN.crimson.withValues(alpha: 0.15),
+                        child: Text(
+                          faDigits(k + 1),
+                          style: const TextStyle(color: CN.crimson, fontSize: 12, fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                      title: Text(_router!.providers[k].model, textDirection: TextDirection.ltr, textAlign: TextAlign.right),
+                      trailing: TagChip(_router!.providers[k].ok ? 'سالم' : 'خطا', color: _router!.providers[k].ok ? CN.gold : CN.crimson),
+                    ),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    onPressed: _routerLoading ? null : _loadRouter,
+                    icon: const Icon(Icons.download_rounded, size: 18),
+                    label: const Text('دریافت'),
+                  ),
+                ),
+              ],
+            ).stagger(i++),
+            _Section(
+              title: 'حس و حال',
+              icon: Icons.auto_awesome_outlined,
+              children: [
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('لرزش لمسی'),
+                  value: s.haptics,
+                  onChanged: (v) {
+                    s.setHaptics(v);
+                    if (v) Haptics.light();
+                  },
+                ),
+                SwitchListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('پس‌زمینه‌ی متحرک صفحه‌ی خانه'),
+                  subtitle: Text('خاموش کردن، باتری کمتری مصرف می‌کند', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+                  value: s.richMotion,
+                  onChanged: s.setRichMotion,
+                ),
+              ],
+            ).stagger(i++),
+            _Section(
+              title: 'حافظه و داده‌ها',
+              icon: Icons.storage_rounded,
+              children: [
+                FutureBuilder<int>(
+                  future: AppServices.I.db.analysisCacheCount(),
+                  builder: (context, snap) => ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.cleaning_services_outlined),
+                    title: const Text('پاک کردن حافظه‌ی موقت'),
+                    subtitle: Text(
+                      '${faDigits(snap.data ?? 0)} تحلیل جمله‌ی ذخیره‌شده + روماجی محاسبه‌شده',
+                      style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                    ),
+                    onTap: () =>
+                        _confirm('پاک کردن حافظه‌ی موقت؟', 'تحلیل‌های ذخیره‌شده پاک می‌شوند؛ تاریخچه و علاقه‌مندی‌ها می‌مانند.', () async {
+                          await AppServices.I.db.clearAnalysisCache();
+                          RomajiMemo.clear();
+                          if (context.mounted) showCnSnack(context, 'حافظه‌ی موقت پاک شد');
+                        }),
+                  ),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.delete_sweep_outlined),
+                  title: const Text('پاک کردن تاریخچه'),
+                  subtitle: Text('علاقه‌مندی‌ها حفظ می‌شوند', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+                  onTap: () => _confirm('پاک کردن تاریخچه؟', 'همه‌ی ترجمه‌ها به‌جز علاقه‌مندی‌ها پاک می‌شوند.', () async {
+                    final n = await AppServices.I.db.clearHistory();
+                    if (context.mounted) showCnSnack(context, '${faDigits(n)} مورد پاک شد');
+                  }),
+                ),
+                ListenableBuilder(
+                  listenable: AppServices.I.queue,
+                  builder: (context, _) => ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.pending_actions_outlined),
+                    title: const Text('صف ترجمه‌های آفلاین'),
+                    subtitle: Text(
+                      '${faDigits(AppServices.I.queue.items.length)} مورد',
+                      style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                    ),
+                    onTap: () => showModalBottomSheet<void>(context: context, showDragHandle: true, builder: (_) => const QueueSheet()),
+                  ),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.bug_report_outlined),
+                  title: const Text('پاک کردن گزارش خطاهای برنامه'),
+                  onTap: () => _confirm('پاک کردن گزارش خطاها؟', 'فقط خطاهای ثبت‌شده روی گوشی پاک می‌شوند.', () async {
+                    await AppServices.I.db.clearErrors();
+                    if (context.mounted) showCnSnack(context, 'پاک شد');
+                  }),
+                ),
+              ],
+            ).stagger(i++),
+            const _About().stagger(i++),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  const _Section({required this.title, required this.icon, required this.children});
+  final String title;
+  final IconData icon;
+  final List<Widget> children;
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.only(bottom: 14),
+    padding: const EdgeInsets.all(16),
+    decoration: CN.card(),
+    child: Material(
+      type: MaterialType.transparency,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: CN.crimson, size: 20),
+              const SizedBox(width: 8),
+              Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+            ],
+          ),
+          const SizedBox(height: 12),
+          ...children,
+        ],
+      ),
+    ),
+  );
+}
+
+class _SetupSheet extends StatefulWidget {
+  const _SetupSheet();
+  @override
+  State<_SetupSheet> createState() => _SetupSheetState();
+}
+
+class _SetupSheetState extends State<_SetupSheet> {
+  final _code = TextEditingController();
+  final _key = TextEditingController();
+  bool _busy = false;
+  bool _done = false;
+  ApiException? _err;
+
+  @override
+  void dispose() {
+    _code.dispose();
+    _key.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_code.text.trim().isEmpty || _key.text.trim().isEmpty) {
+      setState(
+        () => _err = ApiException(
+          ApiErrorKind.badRequest,
+          messageFa: 'هر دو فیلد لازم است.',
+          fixFa: 'کد راه‌اندازی و کلید Gemini را وارد کنید.',
+        ),
+      );
+      return;
+    }
+    setState(() {
+      _busy = true;
+      _err = null;
+    });
+    Haptics.medium();
+    try {
+      final token = await AppServices.I.api.setup(setupCode: _code.text.trim(), geminiKey: _key.text.trim());
+      await AppServices.I.settings.setToken(token);
+      _key.clear(); // the Gemini key is never kept on the phone
+      setState(() => _done = true);
+      Haptics.heavy();
+      await Future<void>.delayed(const Duration(milliseconds: 1300));
+      if (mounted) Navigator.pop(context, token);
+    } on ApiException catch (e) {
+      setState(() => _err = e);
+      Haptics.heavy();
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(context).bottom + 24),
+      child: AnimatedSwitcher(
+        duration: CN.medium,
+        child: _done
+            ? Column(
+                key: const ValueKey('done'),
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 20),
+                  const Icon(Icons.verified_rounded, color: CN.gold, size: 84).animate().scale(curve: Curves.elasticOut, duration: 900.ms),
+                  const SizedBox(height: 12),
+                  const Text('راه‌اندازی انجام شد', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 30),
+                ],
+              )
+            : Column(
+                key: const ValueKey('form'),
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const Text('راه‌اندازی یک‌باره', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 6),
+                  Text(
+                    'کد راه‌اندازی (که هنگام نصب سرور تعیین شد) و کلید Gemini را وارد کنید. کلید فقط یک بار به سرور خودتان فرستاده می‌شود و روی گوشی ذخیره نمی‌شود؛ سرور یک توکن دسترسی برمی‌گرداند.',
+                    style: TextStyle(fontSize: 13, color: CN.pearlDim, height: 1.8),
+                  ),
+                  const SizedBox(height: 14),
+                  TextField(
+                    controller: _code,
+                    textDirection: TextDirection.ltr,
+                    autocorrect: false,
+                    decoration: const InputDecoration(labelText: 'کد راه‌اندازی', prefixIcon: Icon(Icons.pin_outlined)),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _key,
+                    obscureText: true,
+                    textDirection: TextDirection.ltr,
+                    autocorrect: false,
+                    enableSuggestions: false,
+                    decoration: const InputDecoration(labelText: 'کلید Gemini API', prefixIcon: Icon(Icons.key_rounded)),
+                  ),
+                  if (_err != null) ...[
+                    const SizedBox(height: 10),
+                    WarnNote(text: '${_err!.kind.titleFa}: ${_err!.displayFa}\n${_err!.displayFixFa}'),
+                  ],
+                  const SizedBox(height: 16),
+                  PulseButton(label: 'ثبت و دریافت توکن', icon: Icons.lock_open_rounded, loading: _busy, onPressed: _submit),
+                ],
+              ),
+      ),
+    );
+  }
+}
+
+class _About extends StatelessWidget {
+  const _About();
+  @override
+  Widget build(BuildContext context) {
+    Widget item(String title, String body) => Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: CN.gold),
+          ),
+          Text(body, style: TextStyle(fontSize: 12.5, color: CN.pearlDim, height: 1.7)),
+        ],
+      ),
+    );
+    return _Section(
+      title: 'درباره',
+      icon: Icons.info_outline_rounded,
+      children: [
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            const Text(
+              'Crimson Noir',
+              textDirection: TextDirection.ltr,
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.crimson),
+            ),
+            const SizedBox(width: 8),
+            Text('نسخه‌ی ${faDigits(appVersion)}', style: TextStyle(color: CN.pearlDim)),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Text('مترجم و آموزش ژاپنی ⇄ فارسی', style: TextStyle(color: CN.pearlDim)),
+        const SizedBox(height: 14),
+        item(
+          'KanjiVG',
+          'داده‌های ترتیب خطوط: KanjiVG، اثر Ulrich Apel و همکاران، تحت مجوز Creative Commons Attribution-Share Alike 3.0 (CC BY-SA 3.0). kanjivg.tagaini.net',
+        ),
+        item(
+          'JMdict و KANJIDIC2',
+          'داده‌های واژه‌نامه و کانجی متعلق به Electronic Dictionary Research and Development Group (EDRDG) است و طبق مجوز EDRDG (CC BY-SA 4.0) استفاده می‌شود. edrdg.org',
+        ),
+        item(
+          'معنی‌های فارسی واژه‌نامه',
+          'معنی‌های فارسی را هوش مصنوعی از روی داده‌های JMdict ترجمه کرده و در برنامه با همین برچسب مشخص شده‌اند.',
+        ),
+        item('ترجمه', 'ترجمه‌ها با مدل‌های Google Gemini/Gemma از طریق سرور شخصی شما انجام می‌شود.'),
+        item('قلم‌ها', 'Vazirmatn (صابر راستی‌کردار) و Noto Sans JP (Google)، هر دو تحت SIL Open Font License 1.1.'),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: () => showLicensePage(context: context, applicationName: 'Crimson Noir', applicationVersion: appVersion),
+            icon: const Icon(Icons.gavel_rounded, size: 18),
+            label: const Text('همه‌ی مجوزها'),
+          ),
+        ),
+      ],
+    );
+  }
+}

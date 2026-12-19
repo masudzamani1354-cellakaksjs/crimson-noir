@@ -1,0 +1,86 @@
+{
+  "started": "2026-12-19T05:06:44.049Z",
+  "cases": [
+    {
+      "id": "proverb",
+      "label": "Proverb",
+      "input": {
+        "text": "あいつ、また同じ失敗をしたのか。まあ、猿も木から落ちるって言うし、今回は許してやろう。",
+        "direction": "ja-fa",
+        "want_literal": true
+      },
+      "status": 200,
+      "ms": 45840,
+      "upstream_calls": 3,
+      "output": {
+        "request_id": "proverb",
+        "detected": "ja",
+        "direction": "ja-fa",
+        "mode": "standard",
+        "register": null,
+        "source_text": "あいつ、また同じ失敗をしたのか。まあ、猿も木から落ちるって言うし、今回は許してやろう。",
+        "chunks": [
+          {
+            "index": 0,
+            "source": "あいつ、また同じ失敗をしたのか。まあ、猿も木から落ちるって言うし、今回は許してやろう。",
+            "translation_natural": "باز هم همون گند رو زد؟ خب، هر کسی ممکنه اشتباه کنه، این بار ازش می‌گذرم.",
+            "translation_literal": "آن یارو، دوباره همان اشتباه را انجام داد؟ خب، می‌گویند میمون هم از درخت می‌افتد، این دفعه می‌بخشمش.",
+            "notes_fa": [
+              "猿も木から落ちる: معادل ژاپنی «اسب خوب هم گاهی سکندری می‌خوره» یا «هر کسی ممکنه اشتباه کنه» است. کنایه از اینکه حتی متخصصان هم ممکن است دچار خطا شوند.",
+              "あいつ: ضمیر اشاره به شخص سوم که حالت تحقیرآمیز یا دوستانه و غیررسمی دارد."
+            ],
+            "notes": [
+              {
+                "type": "proverb",
+                "span": "猿も木から落ちる",
+                "note_fa": "معادل ژاپنی «اسب خوب هم گاهی سکندری می‌خوره» یا «هر کسی ممکنه اشتباه کنه» است. کنایه از اینکه حتی متخصصان هم ممکن است دچار خطا شوند."
+              },
+              {
+                "type": "pronoun",
+                "span": "あいつ",
+                "note_fa": "ضمیر اشاره به شخص سوم که حالت تحقیرآمیز یا دوستانه و غیررسمی دارد."
+              }
+            ],
+            "model": "gemini-3.1-flash-lite",
+            "error": null
+          }
+        ],
+        "translation_natural": "باز هم همون گند رو زد؟ خب، هر کسی ممکنه اشتباه کنه، این بار ازش می‌گذرم.",
+        "translation_literal": "آن یارو، دوباره همان اشتباه را انجام داد؟ خب، می‌گویند میمون هم از درخت می‌افتد، این دفعه می‌بخشمش.",
+        "japanese_text": "あいつ、また同じ失敗をしたのか。まあ、猿も木から落ちるって言うし、今回は許してやろう。",
+        "uncertainty": [],
+        "qa": {
+          "all_chunks_returned": true,
+          "chunks_total": 1,
+          "chunks_ok": 1,
+          "length_ratio": 1.674,
+          "warnings_fa": []
+        },
+        "provider": {
+          "id": "gemini",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "providers_used": {
+          "gemini-3.1-flash-lite": 1
+        },
+        "router_events": [
+          {
+            "model": "gemma-4-31b-it",
+            "kind": "model_overloaded",
+            "http_status": 503,
+            "detail": null
+          },
+          {
+            "model": "gemma-4-31b-it",
+            "kind": "model_overloaded",
+            "http_status": 503,
+            "detail": null
+          }
+        ],
+        "cached": false,
+        "elapsed_ms": 45838
+      }
+    }
+  ],
+  "total_upstream_calls": 3
+}

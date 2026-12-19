@@ -1,0 +1,26 @@
+# Crimson Noir backend — Cloudflare Worker
+# Deploy instructions: see DEPLOY.md. Never put secrets in this file.
+name = "crimson-noir-api"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+workers_dev = true
+
+# KV namespace holding config (hashed access token, Gemini key), cache, stats.
+# Replace the id with the one printed by: npx wrangler kv namespace create CN_KV
+[[kv_namespaces]]
+binding = "CN_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# If /v1/health reports region_blocked ("User location is not supported"), the Worker ran in a
+# Cloudflare location Google doesn't serve (it runs near the VPN exit). Smart Placement can move
+# execution next to Google's servers; uncomment and redeploy to try it:
+# [placement]
+# mode = "smart"
+
+[vars]
+# SETUP_CODE is NOT set here. Set it at deploy time with:
+#   npx wrangler deploy --var SETUP_CODE:<your-one-time-code>
+# Optional tuning (defaults shown in src/config.ts):
+# MAX_UPSTREAM_CALLS = "45"        # per request; Workers Free allows 50 subrequests
+# STATS_FLUSH_MS = "60000"         # coalesce stats writes (Workers Free: 1,000 KV writes/day)
+# KV_WRITE_BUDGET = "900"          # translation-cache writes stop when today's estimated writes reach this

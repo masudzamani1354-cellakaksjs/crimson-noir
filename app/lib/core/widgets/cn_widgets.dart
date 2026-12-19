@@ -1,0 +1,748 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../app/theme.dart';
+import '../api/api_errors.dart';
+import '../connectivity/connectivity_service.dart';
+import '../services.dart';
+
+extension Stagger on Widget {
+  /// Staggered entrance: fade + rise + slight scale, delayed by [index].
+  Widget stagger(int index, {int stepMs = 70, int baseMs = 0}) => animate(delay: (baseMs + index * stepMs).ms)
+      .fadeIn(duration: 420.ms, curve: Curves.easeOutCubic)
+      .slideY(begin: 0.18, end: 0, duration: 520.ms, curve: Curves.easeOutCubic)
+      .scaleXY(begin: 0.97, end: 1, duration: 520.ms, curve: Curves.easeOutCubic);
+}
+
+void showCnSnack(BuildContext context, String text, {IconData icon = Icons.check_circle_outline, Color? color}) {
+  final m = ScaffoldMessenger.maybeOf(context);
+  if (m == null) return;
+  m.hideCurrentSnackBar();
+  m.showSnackBar(
+    SnackBar(
+      duration: const Duration(seconds: 3),
+      content: Row(
+        children: [
+          Icon(icon, color: color ?? CN.gold, size: 20),
+          const SizedBox(width: 10),
+          Expanded(child: Text(text)),
+        ],
+      ),
+    ),
+  );
+}
+
+/// Copy button with a morphing check-mark confirmation and haptic tick.
+class CopyButton extends StatefulWidget {
+  const CopyButton({super.key, required this.text, required this.label, this.compact = false});
+  final String text;
+  final String label;
+  final bool compact;
+  @override
+  State<CopyButton> createState() => _CopyButtonState();
+}
+
+class _CopyButtonState extends State<CopyButton> {
+  bool _done = false;
+
+  Future<void> _copy() async {
+    if (widget.text.trim().isEmpty) {
+      showCnSnack(context, 'چیزی برای کپی نیست', icon: Icons.info_outline);
+      return;
+    }
+    await Clipboard.setData(ClipboardData(text: widget.text));
+    Haptics.light();
+    if (!mounted) return;
+    setState(() => _done = true);
+    showCnSnack(context, '${widget.label} کپی شد');
+    await Future<void>.delayed(const Duration(milliseconds: 1600));
+    if (mounted) setState(() => _done = false);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final icon = AnimatedSwitcher(
+      duration: CN.fast,
+      transitionBuilder: (c, a) => ScaleTransition(
+        scale: a,
+        child: FadeTransition(opacity: a, child: c),
+      ),
+      child: Icon(
+        _done ? Icons.check_rounded : Icons.copy_rounded,
+        key: ValueKey(_done),
+        size: 16,
+        color: _done ? CN.gold : CN.pearlDim,
+      ),
+    );
+    return Tooltip(
+      message: 'کپی ${widget.label}',
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: _copy,
+        child: AnimatedContainer(
+          duration: CN.fast,
+          padding: EdgeInsets.symmetric(horizontal: widget.compact ? 8 : 10, vertical: 6),
+          decoration: BoxDecoration(
+            color: _done ? CN.gold.withValues(alpha: 0.12) : CN.obsidian.withValues(alpha: 0.35),
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: _done ? CN.gold.withValues(alpha: 0.5) : CN.line),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              icon,
+              if (!widget.compact) ...[
+                const SizedBox(width: 6),
+                Text(
+                  widget.label,
+                  style: TextStyle(fontSize: 12, color: CN.pearlDim, fontWeight: FontWeight.w600),
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Collapsible card with a lettered badge, smooth size animation and rotating chevron.
+class CollapsibleSection extends StatefulWidget {
+  const CollapsibleSection({
+    super.key,
+    required this.title,
+    required this.child,
+    this.letter,
+    this.subtitle,
+    this.initiallyExpanded = true,
+    this.accent = CN.crimson,
+    this.actions = const [],
+    this.expanded,
+    this.onToggle,
+  });
+  final String title;
+  final String? letter;
+  final String? subtitle;
+  final Widget child;
+  final bool initiallyExpanded;
+  final Color accent;
+  final List<Widget> actions;
+
+  /// Optional external control.
+  final bool? expanded;
+  final ValueChanged<bool>? onToggle;
+
+  @override
+  State<CollapsibleSection> createState() => _CollapsibleSectionState();
+}
+
+class _CollapsibleSectionState extends State<CollapsibleSection> {
+  late bool _open = widget.expanded ?? widget.initiallyExpanded;
+
+  @override
+  void didUpdateWidget(covariant CollapsibleSection old) {
+    super.didUpdateWidget(old);
+    if (widget.expanded != null && widget.expanded != _open) _open = widget.expanded!;
+  }
+
+  void _toggle() {
+    Haptics.tap();
+    setState(() => _open = !_open);
+    widget.onToggle?.call(_open);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: CN.medium,
+      curve: Curves.easeOutCubic,
+      decoration: CN.card(border: _open ? widget.accent.withValues(alpha: 0.35) : CN.line, glow: _open ? widget.accent : null),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            InkWell(
+              onTap: _toggle,
+              child: Padding(
+                padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 10, 12),
+                child: Row(
+                  children: [
+                    if (widget.letter != null)
+                      AnimatedContainer(
+                        duration: CN.medium,
+                        width: 30,
+                        height: 30,
+                        alignment: Alignment.center,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: _open ? widget.accent : widget.accent.withValues(alpha: 0.14),
+                        ),
+                        child: Text(
+                          widget.letter!,
+                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: _open ? CN.obsidian : widget.accent),
+                        ),
+                      ),
+                    if (widget.letter != null) const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(widget.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                          if (widget.subtitle != null)
+                            Text(widget.subtitle!, style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                        ],
+                      ),
+                    ),
+                    ...widget.actions.map((a) => Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: a)),
+                    AnimatedRotation(
+                      turns: _open ? 0.5 : 0,
+                      duration: CN.medium,
+                      curve: Curves.easeOutBack,
+                      child: Icon(Icons.keyboard_arrow_down_rounded, color: CN.pearlDim),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            AnimatedSize(
+              duration: CN.medium,
+              curve: Curves.easeOutCubic,
+              alignment: Alignment.topCenter,
+              child: _open
+                  ? Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                      child: widget.child.animate().fadeIn(duration: 300.ms).slideY(begin: -0.04, end: 0),
+                    )
+                  : const SizedBox(width: double.infinity),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// The signature crimson translate button: breathing glow, press-scale, loading morph.
+class PulseButton extends StatefulWidget {
+  const PulseButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+    this.loading = false,
+    this.icon = Icons.translate_rounded,
+  });
+  final String label;
+  final VoidCallback? onPressed;
+  final bool loading;
+  final IconData icon;
+  @override
+  State<PulseButton> createState() => _PulseButtonState();
+}
+
+class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))..repeat();
+  bool _down = false;
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = widget.onPressed != null && !widget.loading;
+    return GestureDetector(
+      onTapDown: enabled ? (_) => setState(() => _down = true) : null,
+      onTapCancel: () => setState(() => _down = false),
+      onTapUp: enabled
+          ? (_) {
+              setState(() => _down = false);
+              Haptics.medium();
+              widget.onPressed!();
+            }
+          : null,
+      child: AnimatedScale(
+        scale: _down ? 0.95 : 1,
+        duration: const Duration(milliseconds: 120),
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, child) {
+            final t = _c.value;
+            final pulse = enabled ? (math.sin(t * 2 * math.pi) + 1) / 2 : 0.0;
+            return Stack(
+              alignment: Alignment.center,
+              children: [
+                if (enabled || widget.loading)
+                  // expanding ring
+                  Opacity(
+                    opacity: (1 - t) * 0.45,
+                    child: Transform.scale(
+                      scale: 1 + t * 0.12,
+                      child: Container(
+                        height: 58,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(22),
+                          border: Border.all(color: CN.crimson, width: 2),
+                        ),
+                      ),
+                    ),
+                  ),
+                Container(
+                  height: 58,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(20),
+                    gradient: LinearGradient(
+                      begin: Alignment(-1 + t * 2, -1),
+                      end: Alignment(1 + t * 2, 1),
+                      colors: enabled || widget.loading
+                          ? [CN.crimson, Color.lerp(CN.crimson, CN.pearl, 0.18)!, CN.crimson]
+                          : [CN.graphite, CN.graphite, CN.graphite],
+                    ),
+                    boxShadow: [
+                      if (enabled || widget.loading)
+                        BoxShadow(
+                          color: CN.crimson.withValues(alpha: 0.25 + 0.3 * pulse),
+                          blurRadius: 18 + 14 * pulse,
+                          spreadRadius: 1 + 2 * pulse,
+                        ),
+                    ],
+                  ),
+                  child: child,
+                ),
+              ],
+            );
+          },
+          child: Center(
+            child: AnimatedSwitcher(
+              duration: CN.fast,
+              child: widget.loading
+                  ? const Row(
+                      key: ValueKey('l'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.4, color: CN.pearl)),
+                        SizedBox(width: 12),
+                        Text(
+                          'در حال ترجمه…',
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: CN.pearl),
+                        ),
+                      ],
+                    )
+                  : Row(
+                      key: const ValueKey('i'),
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(widget.icon, color: enabled ? CN.pearl : CN.pearlFaint),
+                        const SizedBox(width: 10),
+                        Text(
+                          widget.label,
+                          style: TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 16.5,
+                            color: enabled ? CN.pearl : CN.pearlFaint,
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Shimmering skeleton line/block (shown while translating).
+class Skeleton extends StatelessWidget {
+  const Skeleton({super.key, this.height = 14, this.widthFactor = 1, this.radius = 8});
+  final double height;
+  final double widthFactor;
+  final double radius;
+  @override
+  Widget build(BuildContext context) => FractionallySizedBox(
+    alignment: AlignmentDirectional.centerStart,
+    widthFactor: widthFactor,
+    child: Container(
+      height: height,
+      margin: const EdgeInsets.symmetric(vertical: 5),
+      decoration: BoxDecoration(color: CN.pearl.withValues(alpha: 0.07), borderRadius: BorderRadius.circular(radius)),
+    ),
+  ).animate(onPlay: (c) => c.repeat()).shimmer(duration: 1300.ms, color: CN.crimson.withValues(alpha: 0.28), angle: math.pi / 8);
+}
+
+class SkeletonCard extends StatelessWidget {
+  const SkeletonCard({super.key, this.lines = 4, this.title = true});
+  final int lines;
+  final bool title;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: CN.card(),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (title) const Skeleton(height: 18, widthFactor: 0.35, radius: 10),
+        const SizedBox(height: 6),
+        for (var i = 0; i < lines; i++) Skeleton(widthFactor: i == lines - 1 ? 0.55 : (i.isEven ? 0.95 : 0.82)),
+      ],
+    ),
+  );
+}
+
+/// Connectivity dot + label for the app bar. Tap opens Reports.
+class NetIndicator extends StatelessWidget {
+  const NetIndicator({super.key, this.compact = false});
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!AppServices.isReady) return const SizedBox.shrink();
+    final c = AppServices.I.connectivity;
+    return ListenableBuilder(
+      listenable: c,
+      builder: (context, _) {
+        final level = c.level;
+        final color = switch (level) {
+          NetLevel.online => CN.gold,
+          NetLevel.checking => CN.pearlDim,
+          NetLevel.unreachable => CN.crimson,
+          NetLevel.offline => CN.crimson,
+        };
+        final icon = switch (level) {
+          NetLevel.online => Icons.cloud_done_rounded,
+          NetLevel.checking => Icons.cloud_sync_rounded,
+          NetLevel.unreachable => Icons.vpn_lock_rounded,
+          NetLevel.offline => Icons.cloud_off_rounded,
+        };
+        Widget dot = Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: color,
+            boxShadow: [BoxShadow(color: color, blurRadius: 8)],
+          ),
+        );
+        if (level != NetLevel.online) {
+          dot = dot.animate(onPlay: (a) => a.repeat(reverse: true)).fade(begin: 1, end: 0.25, duration: 700.ms);
+        }
+        return Semantics(
+          button: true,
+          label: 'وضعیت اتصال: ${c.labelFa}',
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () {
+              Haptics.tap();
+              context.push('/reports');
+            },
+            child: AnimatedContainer(
+              duration: CN.medium,
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              margin: const EdgeInsetsDirectional.only(end: 8),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(20),
+                border: Border.all(color: color.withValues(alpha: 0.35)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  dot,
+                  const SizedBox(width: 6),
+                  Icon(icon, size: 15, color: color),
+                  if (!compact) ...[
+                    const SizedBox(width: 4),
+                    AnimatedSwitcher(
+                      duration: CN.fast,
+                      child: Text(
+                        c.labelFa,
+                        key: ValueKey(level),
+                        style: TextStyle(fontSize: 11.5, color: color, fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// Error explanation with reason, fix hint and actions.
+class ErrorPanel extends StatelessWidget {
+  const ErrorPanel({super.key, required this.error, this.onRetry, this.extra});
+  final ApiException error;
+  final VoidCallback? onRetry;
+  final Widget? extra;
+  @override
+  Widget build(BuildContext context) {
+    final k = error.kind;
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: CN.card(border: CN.crimson.withValues(alpha: 0.5), glow: CN.crimson),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              const Icon(
+                Icons.error_outline_rounded,
+                color: CN.crimson,
+              ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.12, duration: 900.ms),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  k.titleFa,
+                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.crimson),
+                ),
+              ),
+              if (error.httpStatus != null)
+                Text('HTTP ${error.httpStatus}', style: TextStyle(fontSize: 11, color: CN.pearlFaint)),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(error.displayFa, style: const TextStyle(height: 1.7)),
+          if (error.displayFixFa.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            GoldNote(text: error.displayFixFa, icon: Icons.build_circle_outlined),
+          ],
+          if (extra != null) ...[const SizedBox(height: 8), extra!],
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              if (onRetry != null)
+                FilledButton.icon(
+                  onPressed: onRetry,
+                  icon: const Icon(Icons.refresh_rounded, size: 18),
+                  label: const Text('تلاش دوباره'),
+                ),
+              OutlinedButton.icon(
+                onPressed: () => context.push('/reports'),
+                icon: const Icon(Icons.monitor_heart_outlined, size: 18),
+                label: const Text('گزارش‌ها'),
+              ),
+              if (k == ApiErrorKind.unauthorized ||
+                  k == ApiErrorKind.noKey ||
+                  k == ApiErrorKind.notConfigured ||
+                  k == ApiErrorKind.invalidKey)
+                OutlinedButton.icon(
+                  onPressed: () => context.push('/settings'),
+                  icon: const Icon(Icons.settings_outlined, size: 18),
+                  label: const Text('تنظیمات'),
+                ),
+            ],
+          ),
+        ],
+      ),
+    ).animate().fadeIn(duration: 300.ms).shakeX(hz: 3, amount: 3, duration: 400.ms);
+  }
+}
+
+/// Champagne-gold note for tips / special info (used sparingly).
+class GoldNote extends StatelessWidget {
+  const GoldNote({super.key, required this.text, this.icon = Icons.lightbulb_outline_rounded, this.title});
+  final String text;
+  final String? title;
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    decoration: BoxDecoration(
+      color: CN.gold.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: CN.gold.withValues(alpha: 0.3)),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: CN.gold, size: 18),
+        const SizedBox(width: 8),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (title != null)
+                Text(
+                  title!,
+                  style: const TextStyle(color: CN.gold, fontWeight: FontWeight.w700, fontSize: 13),
+                ),
+              Text(text, style: TextStyle(color: CN.pearl.withValues(alpha: 0.9), fontSize: 13, height: 1.7)),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Crimson-tinted warning note (QA warnings, failed chunks).
+class WarnNote extends StatelessWidget {
+  const WarnNote({super.key, required this.text, this.icon = Icons.warning_amber_rounded});
+  final String text;
+  final IconData icon;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+    decoration: BoxDecoration(
+      color: CN.crimson.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(14),
+      border: Border.all(color: CN.crimson.withValues(alpha: 0.35)),
+    ),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: CN.crimson, size: 18),
+        const SizedBox(width: 8),
+        Expanded(child: Text(text, style: const TextStyle(fontSize: 13, height: 1.7))),
+      ],
+    ),
+  );
+}
+
+class EmptyState extends StatelessWidget {
+  const EmptyState({super.key, required this.icon, required this.title, this.subtitle, this.action});
+  final IconData icon;
+  final String title;
+  final String? subtitle;
+  final Widget? action;
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(32),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            icon,
+            size: 64,
+            color: CN.crimson.withValues(alpha: 0.7),
+          ).animate(onPlay: (c) => c.repeat(reverse: true)).moveY(begin: -4, end: 4, duration: 1600.ms, curve: Curves.easeInOut),
+          const SizedBox(height: 16),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+          ),
+          if (subtitle != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              subtitle!,
+              textAlign: TextAlign.center,
+              style: TextStyle(color: CN.pearlDim),
+            ),
+          ],
+          if (action != null) ...[const SizedBox(height: 18), action!],
+        ],
+      ),
+    ).animate().fadeIn(duration: 400.ms).scaleXY(begin: 0.95, end: 1),
+  );
+}
+
+/// Card that scales slightly while pressed.
+class PressableCard extends StatefulWidget {
+  const PressableCard({
+    super.key,
+    required this.child,
+    this.onTap,
+    this.onLongPress,
+    this.padding = const EdgeInsets.all(16),
+    this.border,
+    this.glow,
+  });
+  final Widget child;
+  final VoidCallback? onTap;
+  final VoidCallback? onLongPress;
+  final EdgeInsetsGeometry padding;
+  final Color? border;
+  final Color? glow;
+  @override
+  State<PressableCard> createState() => _PressableCardState();
+}
+
+class _PressableCardState extends State<PressableCard> {
+  bool _down = false;
+  @override
+  Widget build(BuildContext context) => AnimatedScale(
+    scale: _down ? 0.97 : 1,
+    duration: const Duration(milliseconds: 140),
+    child: Container(
+      decoration: CN.card(border: widget.border, glow: widget.glow),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onHighlightChanged: (v) => setState(() => _down = v),
+          onTap: widget.onTap == null
+              ? null
+              : () {
+                  Haptics.tap();
+                  widget.onTap!();
+                },
+          onLongPress: widget.onLongPress,
+          child: Padding(padding: widget.padding, child: widget.child),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Small label chip ("cached", model name …).
+class TagChip extends StatelessWidget {
+  const TagChip(this.text, {super.key, this.color, this.icon});
+  final String text;
+  final Color? color;
+  final IconData? icon;
+  @override
+  Widget build(BuildContext context) {
+    final c = color ?? CN.pearlDim;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: 0.1),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: c.withValues(alpha: 0.3)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[Icon(icon, size: 12, color: c), const SizedBox(width: 4)],
+          Text(
+            text,
+            style: TextStyle(fontSize: 11, color: c, fontWeight: FontWeight.w600),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Persian digits for display.
+String faDigits(Object n) {
+  const fa = '۰۱۲۳۴۵۶۷۸۹';
+  return n.toString().replaceAllMapped(RegExp(r'\d'), (m) => fa[int.parse(m[0]!)]);
+}
+
+String faTime(DateTime t) {
+  final now = DateTime.now();
+  final hh = t.hour.toString().padLeft(2, '0');
+  final mm = t.minute.toString().padLeft(2, '0');
+  final diff = now.difference(t);
+  if (diff.inSeconds < 60 && !diff.isNegative) return 'همین حالا';
+  if (diff.inMinutes < 60 && !diff.isNegative) return '${faDigits(diff.inMinutes)} دقیقه پیش';
+  final sameDay = now.year == t.year && now.month == t.month && now.day == t.day;
+  if (sameDay) return 'امروز ${faDigits('$hh:$mm')}';
+  final y = now.subtract(const Duration(days: 1));
+  if (y.year == t.year && y.month == t.month && y.day == t.day) return 'دیروز ${faDigits('$hh:$mm')}';
+  return faDigits('${t.year}/${t.month.toString().padLeft(2, '0')}/${t.day.toString().padLeft(2, '0')} $hh:$mm');
+}

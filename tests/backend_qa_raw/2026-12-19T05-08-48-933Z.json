@@ -1,0 +1,180 @@
+{
+  "started": "2026-12-19T05:08:48.933Z",
+  "cases": [],
+  "analyze": {
+    "status": 200,
+    "upstream_calls": 1,
+    "output": {
+      "request_id": "analyze",
+      "japanese_sentence": "先生、明日の会議には何時に伺えばよろしいでしょうか。",
+      "words": [
+        {
+          "surface": "先生",
+          "lemma": "先生",
+          "reading_kana": "せんせい",
+          "romaji": "sensei",
+          "meaning_fa": "استاد، معلم (لقب محترمانه برای خطاب قرار دادن)",
+          "grammar_role_fa": "اسم، لقب",
+          "formation_fa": "",
+          "usage_fa": "برای خطاب قرار دادن شخص مورد احترام یا معلم استفاده می‌شود.",
+          "formality": "polite"
+        },
+        {
+          "surface": "明日",
+          "lemma": "明日",
+          "reading_kana": "あした",
+          "romaji": "ashita",
+          "meaning_fa": "فردا",
+          "grammar_role_fa": "اسم زمان",
+          "formation_fa": "",
+          "usage_fa": "به عنوان قید زمان استفاده می‌شود.",
+          "formality": "neutral"
+        },
+        {
+          "surface": "の",
+          "lemma": "の",
+          "reading_kana": "の",
+          "romaji": "no",
+          "meaning_fa": "نشانهٔ اضافه (تعلق)",
+          "grammar_role_fa": "حرف اضافه",
+          "formation_fa": "",
+          "usage_fa": "برای پیوند دادن اسم‌ها و بیان مالکیت یا توصیف استفاده می‌شود.",
+          "formality": "neutral"
+        },
+        {
+          "surface": "会議",
+          "lemma": "会議",
+          "reading_kana": "かいぎ",
+          "romaji": "kaigi",
+          "meaning_fa": "جلسه",
+          "grammar_role_fa": "اسم",
+          "formation_fa": "",
+          "usage_fa": "برای اشاره به نشست یا جلسه رسمی استفاده می‌شود.",
+          "formality": "neutral"
+        },
+        {
+          "surface": "には",
+          "lemma": "には",
+          "reading_kana": "には",
+          "romaji": "niwa",
+          "meaning_fa": "در (برای) - با تاکید بر زمان یا موضوع",
+          "grammar_role_fa": "ترکیب حرف اضافه و ذره تأکیدی",
+          "formation_fa": "に (حرف اضافه) + は (ذره تأکید)",
+          "usage_fa": "برای برجسته کردن «جلسه فردا» به عنوان موضوع سؤال استفاده شده است.",
+          "formality": "neutral"
+        },
+        {
+          "surface": "何時",
+          "lemma": "何時",
+          "reading_kana": "なんじ",
+          "romaji": "nanji",
+          "meaning_fa": "چه ساعتی",
+          "grammar_role_fa": "ضمیر پرسشی",
+          "formation_fa": "",
+          "usage_fa": "برای پرسیدن زمان دقیق استفاده می‌شود.",
+          "formality": "neutral"
+        },
+        {
+          "surface": "に",
+          "lemma": "に",
+          "reading_kana": "に",
+          "romaji": "ni",
+          "meaning_fa": "به، در (نشانه زمان)",
+          "grammar_role_fa": "حرف اضافه",
+          "formation_fa": "",
+          "usage_fa": "نشانه زمان وقوع فعل است.",
+          "formality": "neutral"
+        },
+        {
+          "surface": "伺えば",
+          "lemma": "伺う",
+          "reading_kana": "うかがえば",
+          "romaji": "ukagaeba",
+          "meaning_fa": "اگر شرف‌یاب شوم، اگر بیایم",
+          "grammar_role_fa": "فعل (تواضع) در حالت شرطی",
+          "formation_fa": "ریشه 伺 + (حالت شرطی) え + ば",
+          "usage_fa": "شکل مؤدبانه «آمدن» یا «پرسیدن» برای احترام به مخاطب.",
+          "formality": "humble"
+        },
+        {
+          "surface": "よろしい",
+          "lemma": "よろしい",
+          "reading_kana": "よろしい",
+          "romaji": "yoroshii",
+          "meaning_fa": "خوب، مناسب، صحیح (شکل محترمانه いい)",
+          "grammar_role_fa": "صفت",
+          "formation_fa": "",
+          "usage_fa": "برای پرسش دربارهٔ مناسب بودن یا اجازه گرفتن به کار می‌رود.",
+          "formality": "polite"
+        },
+        {
+          "surface": "でしょうか",
+          "lemma": "でしょうか",
+          "reading_kana": "でしょうか",
+          "romaji": "deshōka",
+          "meaning_fa": "آیا...؟ (شکل پرسشی محترمانه)",
+          "grammar_role_fa": "کمکی (مؤدبانه)",
+          "formation_fa": "です (کمکی مؤدبانه) + でしょう (احتمال) + か (پرسشی)",
+          "usage_fa": "برای پرسیدن سؤال با لحن بسیار محترمانه استفاده می‌شود.",
+          "formality": "polite"
+        }
+      ],
+      "alternatives": [
+        {
+          "style": "formal",
+          "japanese": "先生、明日の会議は何時に伺うのがよろしいでしょうか。",
+          "romaji": "Sensei, ashita no kaigi wa nanji ni ukagau no ga yoroshii deshōka.",
+          "persian": "استاد، چه ساعتی برای جلسه فردا بیایم مناسب است؟",
+          "difference_fa": "کمی رسمی‌تر و صریح‌تر برای تأکید بر زمان مناسب بودن.",
+          "frequency": "common"
+        },
+        {
+          "style": "polite",
+          "japanese": "先生、明日の会議には何時に行けばいいですか。",
+          "romaji": "Sensei, ashita no kaigi ni wa nanji ni ikeba ii desu ka.",
+          "persian": "استاد، جلسه فردا چه ساعتی باید بیایم؟",
+          "difference_fa": "رایج و مؤدبانه، اما بدون استفاده از فعل تواضع 伺う.",
+          "frequency": "very_common"
+        },
+        {
+          "style": "natural",
+          "japanese": "先生、明日の会議は何時に伺えばいいですか。",
+          "romaji": "Sensei, ashita no kaigi wa nanji ni ukagaeba ii desu ka.",
+          "persian": "استاد، جلسه فردا چه ساعتی خدمت برسم؟",
+          "difference_fa": "ترکیبی طبیعی از فعل تواضع و پرسش مؤدبانه روزمره.",
+          "frequency": "very_common"
+        },
+        {
+          "style": "casual",
+          "japanese": "明日、何時に行けばいい？",
+          "romaji": "Ashita, nanji ni ikeba ii?",
+          "persian": "فردا چه ساعتی بیام؟",
+          "difference_fa": "برای وقتی که با استاد رابطه نزدیک و صمیمانه‌ای دارید.",
+          "frequency": "common"
+        },
+        {
+          "style": "dramatic",
+          "japanese": "先生、明日の会議にて何時に参るべきでしょうか。",
+          "romaji": "Sensei, ashita no kaigi nite nanji ni mairu beki deshōka.",
+          "persian": "استاد، در جلسه فردا چه ساعتی باید شرف‌یاب شوم؟",
+          "difference_fa": "بسیار رسمی و دراماتیک، در گفتار روزمره کمتر استفاده می‌شود.",
+          "frequency": "rare"
+        }
+      ],
+      "most_natural_style": "natural",
+      "honorifics_fa": [
+        "先生: لقبی برای احترام به استاد یا شخص برتر",
+        "伺う: فعل تواضع (Humble) برای اشاره به آمدن یا ملاقات کردن (خدمت رسیدن)",
+        "よろしい: شکل مؤدبانه صفت «خوب»"
+      ],
+      "uncertainty_fa": [],
+      "provider": {
+        "id": "gemini",
+        "model": "gemini-3.1-flash-lite"
+      },
+      "router_events": [],
+      "readings_are_advisory": true
+    }
+  },
+  "total_upstream_calls": 1
+}

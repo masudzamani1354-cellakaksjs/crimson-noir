@@ -1,0 +1,421 @@
+{
+  "started": "2026-12-19T05:01:15.479Z",
+  "cases": [
+    {
+      "id": "simple",
+      "label": "Simple Japanese",
+      "input": {
+        "text": "明日は雨が降るそうなので、傘を持って行ったほうがいいですよ。",
+        "direction": "auto",
+        "want_literal": true
+      },
+      "status": 200,
+      "ms": 1735,
+      "upstream_calls": 1,
+      "output": {
+        "request_id": "simple",
+        "detected": "ja",
+        "direction": "ja-fa",
+        "mode": "standard",
+        "register": null,
+        "source_text": "明日は雨が降るそうなので、傘を持って行ったほうがいいですよ。",
+        "chunks": [
+          {
+            "index": 0,
+            "source": "明日は雨が降るそうなので、傘を持って行ったほうがいいですよ。",
+            "translation_natural": "انگار فردا قراره بارون بیاد، بهتره چتر با خودت ببری.",
+            "translation_literal": "چون شنیده‌ام فردا باران می‌بارد، بهتر است چتر را برداشته و بروی.",
+            "notes_fa": [
+              "明日は雨が降るそうなので: استفاده از «انگار» در ابتدای جمله برای انتقال معنای شنیده‌ای/خبری در محاوره فارسی به کار رفته است.",
+              "ほうがいいですよ: عبارت «بهتره» نشان‌دهنده یک توصیه دوستانه یا مؤدبانه در محاوره است."
+            ],
+            "notes": [
+              {
+                "type": "register",
+                "span": "明日は雨が降るそうなので",
+                "note_fa": "استفاده از «انگار» در ابتدای جمله برای انتقال معنای شنیده‌ای/خبری در محاوره فارسی به کار رفته است."
+              },
+              {
+                "type": "register",
+                "span": "ほうがいいですよ",
+                "note_fa": "عبارت «بهتره» نشان‌دهنده یک توصیه دوستانه یا مؤدبانه در محاوره است."
+              }
+            ],
+            "model": "gemini-3.1-flash-lite",
+            "error": null
+          }
+        ],
+        "translation_natural": "انگار فردا قراره بارون بیاد، بهتره چتر با خودت ببری.",
+        "translation_literal": "چون شنیده‌ام فردا باران می‌بارد، بهتر است چتر را برداشته و بروی.",
+        "japanese_text": "明日は雨が降るそうなので、傘を持って行ったほうがいいですよ。",
+        "uncertainty": [],
+        "qa": {
+          "all_chunks_returned": true,
+          "chunks_total": 1,
+          "chunks_ok": 1,
+          "length_ratio": 1.733,
+          "warnings_fa": []
+        },
+        "provider": {
+          "id": "gemini",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "providers_used": {
+          "gemini-3.1-flash-lite": 1
+        },
+        "cached": false,
+        "elapsed_ms": 1735
+      }
+    },
+    {
+      "id": "literary",
+      "label": "Literary",
+      "input": {
+        "text": "薄紅の夕焼けが川面に溶けていくのを、彼女は言葉もなく見つめていた。過ぎ去った季節の名残が、まだ胸の奥で静かに燻っている。",
+        "direction": "ja-fa",
+        "want_literal": true
+      },
+      "status": 200,
+      "ms": 1433,
+      "upstream_calls": 1,
+      "output": {
+        "request_id": "literary",
+        "detected": "ja",
+        "direction": "ja-fa",
+        "mode": "standard",
+        "register": null,
+        "source_text": "薄紅の夕焼けが川面に溶けていくのを、彼女は言葉もなく見つめていた。過ぎ去った季節の名残が、まだ胸の奥で静かに燻っている。",
+        "chunks": [
+          {
+            "index": 0,
+            "source": "薄紅の夕焼けが川面に溶けていくのを、彼女は言葉もなく見つめていた。過ぎ去った季節の名残が、まだ胸の奥で静かに燻っている。",
+            "translation_natural": "او بی‌صدا محو شدن سرخی کم‌رنگ غروب را در آب رودخانه تماشا می‌کرد. هنوز بقایای فصل سپری‌شده، آرام در ژرفای سینه‌اش می‌سوخت.",
+            "translation_literal": "او در حالی که سرخی کم‌رنگ غروب در سطح رودخانه حل می‌شد، بدون کلمه نگاهش می‌کرد. اثرات باقی‌مانده از فصل سپری‌شده، هنوز در عمق سینه به آرامی دود می‌کند.",
+            "notes_fa": [
+              "燻っている: فعل «ایبوری‌تِرو» به معنای دود کردن یا خاکستر شدنِ به آرامی است که در اینجا استعاره از باقی ماندنِ احساسات یا خاطراتِ کهنه است."
+            ],
+            "notes": [
+              {
+                "type": "other",
+                "span": "燻っている",
+                "note_fa": "فعل «ایبوری‌تِرو» به معنای دود کردن یا خاکستر شدنِ به آرامی است که در اینجا استعاره از باقی ماندنِ احساسات یا خاطراتِ کهنه است."
+              }
+            ],
+            "model": "gemini-3.1-flash-lite",
+            "error": null
+          }
+        ],
+        "translation_natural": "او بی‌صدا محو شدن سرخی کم‌رنگ غروب را در آب رودخانه تماشا می‌کرد. هنوز بقایای فصل سپری‌شده، آرام در ژرفای سینه‌اش می‌سوخت.",
+        "translation_literal": "او در حالی که سرخی کم‌رنگ غروب در سطح رودخانه حل می‌شد، بدون کلمه نگاهش می‌کرد. اثرات باقی‌مانده از فصل سپری‌شده، هنوز در عمق سینه به آرامی دود می‌کند.",
+        "japanese_text": "薄紅の夕焼けが川面に溶けていくのを、彼女は言葉もなく見つめていた。過ぎ去った季節の名残が、まだ胸の奥で静かに燻っている。",
+        "uncertainty": [],
+        "qa": {
+          "all_chunks_returned": true,
+          "chunks_total": 1,
+          "chunks_ok": 1,
+          "length_ratio": 2.033,
+          "warnings_fa": []
+        },
+        "provider": {
+          "id": "gemini",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "providers_used": {
+          "gemini-3.1-flash-lite": 1
+        },
+        "cached": false,
+        "elapsed_ms": 1433
+      }
+    },
+    {
+      "id": "sarcasm",
+      "label": "Sarcasm",
+      "input": {
+        "text": "へえ、三時間も遅刻して「ちょっと遅れた」ね。さすが、時間を守ることにかけては天才だわ。",
+        "direction": "ja-fa"
+      },
+      "status": 200,
+      "ms": 1328,
+      "upstream_calls": 1,
+      "output": {
+        "request_id": "sarcasm",
+        "detected": "ja",
+        "direction": "ja-fa",
+        "mode": "standard",
+        "register": null,
+        "source_text": "へえ、三時間も遅刻して「ちょっと遅れた」ね。さすが、時間を守ることにかけては天才だわ。",
+        "chunks": [
+          {
+            "index": 0,
+            "source": "へえ、三時間も遅刻して「ちょっと遅れた」ね。さすが、時間を守ることにかけては天才だわ。",
+            "translation_natural": "هوم، سه ساعت تأخیر کردی و بعد می‌گی «یه کم دیر کردم»؟ ایول، تو توی وقت‌نشناسی واقعاً یه نابغه‌ای.",
+            "translation_literal": null,
+            "notes_fa": [
+              "へえ: صدای کشیده برای نشان دادن تعجب همراه با تمسخر.",
+              "さすが: در اینجا به معنای کنایه‌آمیز «کار همیشگی‌ات است» یا «از تو انتظاری جز این نمی‌رفت» استفاده شده است."
+            ],
+            "notes": [
+              {
+                "type": "tone",
+                "span": "へえ",
+                "note_fa": "صدای کشیده برای نشان دادن تعجب همراه با تمسخر."
+              },
+              {
+                "type": "tone",
+                "span": "さすが",
+                "note_fa": "در اینجا به معنای کنایه‌آمیز «کار همیشگی‌ات است» یا «از تو انتظاری جز این نمی‌رفت» استفاده شده است."
+              }
+            ],
+            "model": "gemini-3.1-flash-lite",
+            "error": null
+          }
+        ],
+        "translation_natural": "هوم، سه ساعت تأخیر کردی و بعد می‌گی «یه کم دیر کردم»؟ ایول، تو توی وقت‌نشناسی واقعاً یه نابغه‌ای.",
+        "translation_literal": null,
+        "japanese_text": "へえ、三時間も遅刻して「ちょっと遅れた」ね。さすが、時間を守ることにかけては天才だわ。",
+        "uncertainty": [],
+        "qa": {
+          "all_chunks_returned": true,
+          "chunks_total": 1,
+          "chunks_ok": 1,
+          "length_ratio": 2.256,
+          "warnings_fa": []
+        },
+        "provider": {
+          "id": "gemini",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "providers_used": {
+          "gemini-3.1-flash-lite": 1
+        },
+        "cached": false,
+        "elapsed_ms": 1328
+      }
+    },
+    {
+      "id": "proverb",
+      "label": "Proverb",
+      "input": {
+        "text": "あいつ、また同じ失敗をしたのか。まあ、猿も木から落ちるって言うし、今回は許してやろう。",
+        "direction": "ja-fa",
+        "want_literal": true
+      },
+      "status": 200,
+      "ms": 1407,
+      "upstream_calls": 1,
+      "output": {
+        "request_id": "proverb",
+        "detected": "ja",
+        "direction": "ja-fa",
+        "mode": "standard",
+        "register": null,
+        "source_text": "あいつ、また同じ失敗をしたのか。まあ、猿も木から落ちるって言うし、今回は許してやろう。",
+        "chunks": [
+          {
+            "index": 0,
+            "source": "あいつ、また同じ失敗をしたのか。まあ、猿も木から落ちるって言うし、今回は許してやろう。",
+            "translation_natural": "بازم همون اشتباه رو تکرار کرد؟ خب، می‌گن اسب خوب هم گاهی سکندری می‌خوره، این‌بار می‌بخشمت.",
+            "translation_literal": "آن یارو، دوباره همان اشتباه را انجام داد؟ خب، می‌گویند میمون هم از درخت می‌افتد، این بار ببخشمت.",
+            "notes_fa": [
+              "猿も木から落ちる: معادل فارسی آن «اسب خوب هم گاهی سکندری می‌خورد» است که به معنای این است که حتی ماهرترین افراد هم ممکن است اشتباه کنند.",
+              "あいつ: یک واژه غیررسمی برای اشاره به فردی است که جایگاه پایین‌تری دارد یا گوینده با او صمیمی/تحقیرآمیز برخورد می‌کند."
+            ],
+            "notes": [
+              {
+                "type": "proverb",
+                "span": "猿も木から落ちる",
+                "note_fa": "معادل فارسی آن «اسب خوب هم گاهی سکندری می‌خورد» است که به معنای این است که حتی ماهرترین افراد هم ممکن است اشتباه کنند."
+              },
+              {
+                "type": "register",
+                "span": "あいつ",
+                "note_fa": "یک واژه غیررسمی برای اشاره به فردی است که جایگاه پایین‌تری دارد یا گوینده با او صمیمی/تحقیرآمیز برخورد می‌کند."
+              }
+            ],
+            "model": "gemini-3.1-flash-lite",
+            "error": null
+          }
+        ],
+        "translation_natural": "بازم همون اشتباه رو تکرار کرد؟ خب، می‌گن اسب خوب هم گاهی سکندری می‌خوره، این‌بار می‌بخشمت.",
+        "translation_literal": "آن یارو، دوباره همان اشتباه را انجام داد؟ خب، می‌گویند میمون هم از درخت می‌افتد، این بار ببخشمت.",
+        "japanese_text": "あいつ、また同じ失敗をしたのか。まあ、猿も木から落ちるって言うし、今回は許してやろう。",
+        "uncertainty": [],
+        "qa": {
+          "all_chunks_returned": true,
+          "chunks_total": 1,
+          "chunks_ok": 1,
+          "length_ratio": 2.093,
+          "warnings_fa": []
+        },
+        "provider": {
+          "id": "gemini",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "providers_used": {
+          "gemini-3.1-flash-lite": 1
+        },
+        "cached": false,
+        "elapsed_ms": 1407
+      }
+    },
+    {
+      "id": "colloquial",
+      "label": "Colloquial / Kansai",
+      "input": {
+        "text": "ほんまにもう、何回言うたらわかんねん。そんなんやったら、いつまでたっても終わらへんで。",
+        "direction": "ja-fa"
+      },
+      "status": 200,
+      "ms": 1783,
+      "upstream_calls": 1,
+      "output": {
+        "request_id": "colloquial",
+        "detected": "ja",
+        "direction": "ja-fa",
+        "mode": "standard",
+        "register": null,
+        "source_text": "ほんまにもう、何回言うたらわかんねん。そんなんやったら、いつまでたっても終わらへんで。",
+        "chunks": [
+          {
+            "index": 0,
+            "source": "ほんまにもう、何回言うたらわかんねん。そんなんやったら、いつまでたっても終わらへんで。",
+            "translation_natural": "دیگه واقعاً، چند بار باید بگم تا بفهمی؟ اگه اینجوری پیش بره، تا ابد هم تموم نمی‌شه.",
+            "translation_literal": null,
+            "notes_fa": [
+              "ほんまにもう: لهجه‌ی کانزایی (Kansai-ben) که در اینجا حس کلافگی و عصبانیتِ دوستانه یا غیررسمی را می‌رساند.",
+              "わかんねん: شکل عامیانه و تندتر از «wakaru no» که نشان‌دهنده بی‌صبری گوینده است."
+            ],
+            "notes": [
+              {
+                "type": "register",
+                "span": "ほんまにもう",
+                "note_fa": "لهجه‌ی کانزایی (Kansai-ben) که در اینجا حس کلافگی و عصبانیتِ دوستانه یا غیررسمی را می‌رساند."
+              },
+              {
+                "type": "tone",
+                "span": "わかんねん",
+                "note_fa": "شکل عامیانه و تندتر از «wakaru no» که نشان‌دهنده بی‌صبری گوینده است."
+              }
+            ],
+            "model": "gemini-3.1-flash-lite",
+            "error": null
+          }
+        ],
+        "translation_natural": "دیگه واقعاً، چند بار باید بگم تا بفهمی؟ اگه اینجوری پیش بره، تا ابد هم تموم نمی‌شه.",
+        "translation_literal": null,
+        "japanese_text": "ほんまにもう、何回言うたらわかんねん。そんなんやったら、いつまでたっても終わらへんで。",
+        "uncertainty": [],
+        "qa": {
+          "all_chunks_returned": true,
+          "chunks_total": 1,
+          "chunks_ok": 1,
+          "length_ratio": 1.93,
+          "warnings_fa": []
+        },
+        "provider": {
+          "id": "gemini",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "providers_used": {
+          "gemini-3.1-flash-lite": 1
+        },
+        "cached": false,
+        "elapsed_ms": 1782
+      }
+    },
+    {
+      "id": "net_slang",
+      "label": "Internet slang",
+      "input": {
+        "text": "新しい推しの配信、神回すぎて草。ガチでエモかったわ。それな、って言いながら三回見た。",
+        "direction": "ja-fa"
+      },
+      "status": 200,
+      "ms": 2211,
+      "upstream_calls": 1,
+      "output": {
+        "request_id": "net_slang",
+        "detected": "ja",
+        "direction": "ja-fa",
+        "mode": "standard",
+        "register": null,
+        "source_text": "新しい推しの配信、神回すぎて草。ガチでエモかったわ。それな、って言いながら三回見た。",
+        "chunks": [
+          {
+            "index": 0,
+            "source": "新しい推しの配信、神回すぎて草。ガチでエモかったわ。それな、って言いながら三回見た。",
+            "translation_natural": "استریمِ اوشیِ جدیدم انقدر خفن بود که ترکیدم از خنده. واقعاً پشم‌ریزون و احساسی بود. در حالی که می‌گفتم «دقیقا»، سه بار پشت سر هم دیدمش.",
+            "translation_literal": null,
+            "notes_fa": [
+              "推し: اوشی: به معنای کاراکتر یا فردی که طرفدارِ سفت‌وسختش هستی و ازش حمایت می‌کنی.",
+              "神回: کامی‌کای: اصطلاحی برای قسمت یا استریم بسیار عالی و بی‌نقص.",
+              "草: کوسا: به معنای خندیدن شدید، معادل «مُردم از خنده» یا LOL.",
+              "エモかった: اِمو: برگرفته از Emotional؛ به معنای چیزی که حس‌وحال عمیق یا نوستالژیک دارد.",
+              "それな: سُرِنا: اصطلاحی برای تایید حرف طرف مقابل، معادل «دقیقا» یا «همینو بگو»."
+            ],
+            "notes": [
+              {
+                "type": "slang",
+                "span": "推し",
+                "note_fa": "اوشی: به معنای کاراکتر یا فردی که طرفدارِ سفت‌وسختش هستی و ازش حمایت می‌کنی."
+              },
+              {
+                "type": "slang",
+                "span": "神回",
+                "note_fa": "کامی‌کای: اصطلاحی برای قسمت یا استریم بسیار عالی و بی‌نقص."
+              },
+              {
+                "type": "slang",
+                "span": "草",
+                "note_fa": "کوسا: به معنای خندیدن شدید، معادل «مُردم از خنده» یا LOL."
+              },
+              {
+                "type": "slang",
+                "span": "エモかった",
+                "note_fa": "اِمو: برگرفته از Emotional؛ به معنای چیزی که حس‌وحال عمیق یا نوستالژیک دارد."
+              },
+              {
+                "type": "slang",
+                "span": "それな",
+                "note_fa": "سُرِنا: اصطلاحی برای تایید حرف طرف مقابل، معادل «دقیقا» یا «همینو بگو»."
+              }
+            ],
+            "model": "gemini-3.1-flash-lite",
+            "error": null
+          }
+        ],
+        "translation_natural": "استریمِ اوشیِ جدیدم انقدر خفن بود که ترکیدم از خنده. واقعاً پشم‌ریزون و احساسی بود. در حالی که می‌گفتم «دقیقا»، سه بار پشت سر هم دیدمش.",
+        "translation_literal": null,
+        "japanese_text": "新しい推しの配信、神回すぎて草。ガチでエモかったわ。それな、って言いながら三回見た。",
+        "uncertainty": [
+          {
+            "span": "神回すぎて草",
+            "possible_meanings_fa": [
+              "به خاطر فوق‌العاده بودن خنده‌دار است",
+              "به خاطر فوق‌العاده بودن باعث خنده شدید شده است"
+            ],
+            "chosen": "انقدر خفن بود که ترکیدم از خنده",
+            "reason_fa": "در فرهنگ اینترنت ژاپن، «کوسا» بعد از یک اتفاق بسیار خوب یا سورئال، برای نشان دادن هیجانِ همراه با خنده به کار می‌رود."
+          }
+        ],
+        "qa": {
+          "all_chunks_returned": true,
+          "chunks_total": 1,
+          "chunks_ok": 1,
+          "length_ratio": 3.214,
+          "warnings_fa": []
+        },
+        "provider": {
+          "id": "gemini",
+          "model": "gemini-3.1-flash-lite"
+        },
+        "providers_used": {
+          "gemini-3.1-flash-lite": 1
+        },
+        "cached": false,
+        "elapsed_ms": 2210
+      }
+    }
+  ],
+  "total_upstream_calls": 6
+}

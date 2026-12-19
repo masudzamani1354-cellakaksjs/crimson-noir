@@ -1,0 +1,129 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../api/api_client.dart';
+
+/// Secret storage abstraction (flutter_secure_storage in the app, in-memory in tests).
+abstract class SecretStore {
+  Future<String?> read(String key);
+  Future<void> write(String key, String? value);
+}
+
+class SecureSecretStore implements SecretStore {
+  const SecureSecretStore();
+  static const _s = FlutterSecureStorage();
+  @override
+  Future<String?> read(String key) async {
+    try {
+      return await _s.read(key: key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Future<void> write(String key, String? value) async {
+    if (value == null || value.isEmpty) {
+      await _s.delete(key: key);
+    } else {
+      await _s.write(key: key, value: value);
+    }
+  }
+}
+
+class MemorySecretStore implements SecretStore {
+  final Map<String, String> data = {};
+  @override
+  Future<String?> read(String key) async => data[key];
+  @override
+  Future<void> write(String key, String? value) async {
+    if (value == null || value.isEmpty) {
+      data.remove(key);
+    } else {
+      data[key] = value;
+    }
+  }
+}
+
+/// App settings. Base URL and preferences in SharedPreferences; the access token in secure storage.
+class SettingsStore extends ChangeNotifier implements ApiConfig {
+  SettingsStore(this._prefs, this._secrets);
+
+  final SharedPreferences _prefs;
+  final SecretStore _secrets;
+
+  static const _kBaseUrl = 'base_url';
+  static const _kToken = 'access_token';
+  static const _kLiteral = 'want_literal';
+  static const _kRegister = 'register';
+  static const _kDirection = 'direction';
+  static const _kHaptics = 'haptics';
+  static const _kRichMotion = 'rich_motion';
+
+  String? _token;
+
+  static Future<SettingsStore> load({SecretStore secrets = const SecureSecretStore()}) async {
+    final prefs = await SharedPreferences.getInstance();
+    final s = SettingsStore(prefs, secrets);
+    s._token = await secrets.read(_kToken);
+    return s;
+  }
+
+  @override
+  String get baseUrl => _prefs.getString(_kBaseUrl) ?? '';
+  @override
+  String? get token => _token;
+
+  bool get isConfigured => baseUrl.isNotEmpty && (token ?? '').isNotEmpty;
+
+  Future<void> setBaseUrl(String url) async {
+    var u = url.trim();
+    while (u.endsWith('/')) {
+      u = u.substring(0, u.length - 1);
+    }
+    await _prefs.setString(_kBaseUrl, u);
+    notifyListeners();
+  }
+
+  Future<void> setToken(String? t) async {
+    _token = (t == null || t.trim().isEmpty) ? null : t.trim();
+    await _secrets.write(_kToken, _token);
+    notifyListeners();
+  }
+
+  bool get wantLiteral => _prefs.getBool(_kLiteral) ?? false;
+  Future<void> setWantLiteral(bool v) async {
+    await _prefs.setBool(_kLiteral, v);
+    notifyListeners();
+  }
+
+  String get register => _prefs.getString(_kRegister) ?? 'formal';
+  Future<void> setRegister(String v) async {
+    await _prefs.setString(_kRegister, v);
+    notifyListeners();
+  }
+
+  String get direction => _prefs.getString(_kDirection) ?? 'auto';
+  Future<void> setDirection(String v) async {
+    await _prefs.setString(_kDirection, v);
+    notifyListeners();
+  }
+
+  bool get haptics => _prefs.getBool(_kHaptics) ?? true;
+  Future<void> setHaptics(bool v) async {
+    await _prefs.setBool(_kHaptics, v);
+    notifyListeners();
+  }
+
+  /// Rich background animations (can be turned off to save battery).
+  bool get richMotion => _prefs.getBool(_kRichMotion) ?? true;
+  Future<void> setRichMotion(bool v) async {
+    await _prefs.setBool(_kRichMotion, v);
+    notifyListeners();
+  }
+
+  // Drafts: input is never lost.
+  String draft(String screen) => _prefs.getString('draft:$screen') ?? '';
+  Future<void> saveDraft(String screen, String text) => _prefs.setString('draft:$screen', text);
+}

@@ -1,0 +1,240 @@
+import 'package:flutter/material.dart';
+
+import '../../app/theme.dart';
+import '../../romaji/romaji_engine.dart';
+
+/// Japanese text: always LTR, Noto Sans JP, selectable.
+class JaText extends StatelessWidget {
+  const JaText(
+    this.text, {
+    super.key,
+    this.size = 18,
+    this.weight = FontWeight.w500,
+    this.color,
+    this.selectable = true,
+    this.maxLines,
+  });
+  final String text;
+  final double size;
+  final FontWeight weight;
+  final Color? color;
+  final bool selectable;
+  final int? maxLines;
+
+  static TextStyle style({double size = 18, FontWeight weight = FontWeight.w500, Color? color}) => TextStyle(
+    fontFamily: CN.jaFont,
+    fontFamilyFallback: const [CN.faFont],
+    fontSize: size,
+    height: 1.75,
+    fontWeight: weight,
+    color: color ?? CN.pearl,
+    letterSpacing: 0.4,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final st = style(size: size, weight: weight, color: color);
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: SizedBox(
+        width: double.infinity,
+        child: selectable
+            ? SelectableText(text, style: st, textAlign: TextAlign.left, maxLines: maxLines)
+            : Text(
+                text,
+                style: st,
+                textAlign: TextAlign.left,
+                maxLines: maxLines,
+                overflow: maxLines != null ? TextOverflow.ellipsis : null,
+              ),
+      ),
+    );
+  }
+}
+
+/// Process-wide memo of romaji conversions (the engine is on-device; this only avoids recomputing).
+class RomajiMemo {
+  static final Map<String, Future<RomajiResult>> _m = {};
+
+  /// The converter (overridable in tests). Defaults to the on-device engine.
+  static Future<RomajiResult> Function(String japanese) converter = RomajiEngine.instance.convert;
+
+  static Future<RomajiResult> of(String ja) {
+    if (_m.length > 400) _m.clear();
+    return _m.putIfAbsent(ja, () => converter(ja));
+  }
+
+  static void clear() => _m.clear();
+}
+
+/// Romaji line directly under Japanese text: bold, Pearl White, LTR, independently selectable.
+/// Tokens the engine is not sure about are shown in crimson with a dotted underline — never guessed.
+class RomajiText extends StatelessWidget {
+  const RomajiText(this.japanese, {super.key, this.size = 15, this.showLegend = true});
+  final String japanese;
+  final double size;
+  final bool showLegend;
+
+  static TextStyle style(double size) => TextStyle(
+    fontFamily: CN.faFont,
+    fontFamilyFallback: const [CN.jaFont],
+    fontSize: size,
+    fontWeight: FontWeight.w700,
+    color: CN.pearl,
+    height: 1.7,
+    letterSpacing: 0.6,
+    wordSpacing: 2,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    if (japanese.trim().isEmpty) return const SizedBox.shrink();
+    return FutureBuilder<RomajiResult>(
+      future: RomajiMemo.of(japanese),
+      builder: (context, snap) {
+        if (snap.hasError) {
+          return Text('روماجی محاسبه نشد', style: TextStyle(color: CN.crimson.withValues(alpha: 0.9), fontSize: 12));
+        }
+        final r = snap.data;
+        if (r == null) {
+          return Directionality(
+            textDirection: TextDirection.ltr,
+            child: Container(
+              height: size * 1.3,
+              width: double.infinity,
+              margin: const EdgeInsets.symmetric(vertical: 4),
+              decoration: BoxDecoration(color: CN.pearl.withValues(alpha: 0.06), borderRadius: BorderRadius.circular(6)),
+            ),
+          );
+        }
+        final base = style(size);
+        final spans = <InlineSpan>[];
+        if (r.tokens.isEmpty) {
+          spans.add(TextSpan(text: r.romaji, style: base));
+        } else {
+          var prev = '';
+          for (final t in r.tokens) {
+            if (t.surface.trim().isEmpty) {
+              // whitespace token: keep explicit line breaks only
+              if (t.surface.contains('\n')) {
+                spans.add(TextSpan(text: '\n', style: base));
+                prev = '\n';
+              }
+              continue;
+            }
+            final piece = t.uncertain ? '${t.surface}?' : t.romaji;
+            if (piece.isEmpty) continue;
+            if (prev.isNotEmpty && _needsSpace(prev, piece)) spans.add(TextSpan(text: ' ', style: base));
+            spans.add(
+              TextSpan(
+                text: piece,
+                style: t.uncertain
+                    ? base.copyWith(
+                        fontFamily: CN.jaFont,
+                        color: CN.crimson,
+                        decoration: TextDecoration.underline,
+                        decorationStyle: TextDecorationStyle.dotted,
+                        decorationColor: CN.crimson,
+                      )
+                    : base,
+              ),
+            );
+            prev = piece;
+          }
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Directionality(
+              textDirection: TextDirection.ltr,
+              child: SelectableText.rich(TextSpan(children: spans), textAlign: TextAlign.left),
+            ),
+            if (r.hasUncertain && showLegend)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  'بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.',
+                  style: TextStyle(fontSize: 11, color: CN.crimson.withValues(alpha: 0.85)),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  static bool _needsSpace(String a, String b) {
+    if (a.isEmpty || b.isEmpty) return false;
+    if (a.endsWith('\n')) return false;
+    const noSpaceBefore = '.,!?;:)]」』、。！？…~·»>';
+    if (noSpaceBefore.contains(b[0])) return false;
+    if ('([「『«<'.contains(a[a.length - 1])) return false;
+    return true;
+  }
+}
+
+/// Japanese with its romaji directly underneath.
+class JaWithRomaji extends StatelessWidget {
+  const JaWithRomaji(this.japanese, {super.key, this.jaSize = 19, this.romajiSize = 15});
+  final String japanese;
+  final double jaSize;
+  final double romajiSize;
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      JaText(japanese, size: jaSize),
+      const SizedBox(height: 2),
+      RomajiText(japanese, size: romajiSize),
+    ],
+  );
+}
+
+/// Persian text block (RTL, selectable).
+class FaText extends StatelessWidget {
+  const FaText(this.text, {super.key, this.size = 16, this.color, this.weight = FontWeight.w400});
+  final String text;
+  final double size;
+  final Color? color;
+  final FontWeight weight;
+  @override
+  Widget build(BuildContext context) => Directionality(
+    textDirection: TextDirection.rtl,
+    child: SizedBox(
+      width: double.infinity,
+      child: SelectableText(
+        text,
+        style: TextStyle(fontFamily: CN.faFont, fontSize: size, height: 1.9, color: color ?? CN.pearl, fontWeight: weight),
+      ),
+    ),
+  );
+}
+
+/// Splits Japanese text into sentences (keeps the terminal punctuation).
+List<String> splitJapaneseSentences(String text) {
+  final out = <String>[];
+  final buf = StringBuffer();
+  const enders = '。！？!?…';
+  for (final ch in text.characters) {
+    if (ch == '\n') {
+      if (buf.toString().trim().isNotEmpty) out.add(buf.toString().trim());
+      buf.clear();
+      continue;
+    }
+    buf.write(ch);
+    if (enders.contains(ch)) {
+      out.add(buf.toString().trim());
+      buf.clear();
+    } else if ((ch == '」' || ch == '』') && out.isNotEmpty && buf.toString().trim() == ch) {
+      // A closing quote right after a sentence ender belongs to the previous sentence.
+      out[out.length - 1] = out.last + ch;
+      buf.clear();
+    }
+  }
+  if (buf.toString().trim().isNotEmpty) out.add(buf.toString().trim());
+  return out.where((s) => s.isNotEmpty).toList();
+}
+
+/// Splits into paragraphs on blank lines / line breaks.
+List<String> splitParagraphs(String text) =>
+    text.split(RegExp(r'\n\s*\n|\r\n\s*\r\n|\n')).map((p) => p.trim()).where((p) => p.isNotEmpty).toList();

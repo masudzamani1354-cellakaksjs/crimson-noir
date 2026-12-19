@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Builds Crimson Noir's offline data assets from official sources.
+#
+#   data/build_assets.sh            # download (cached in data/.cache) + build
+#   CN_DATA_CACHE=/tmp/c data/build_assets.sh
+#
+# Output (generated, git-ignored, built in CI):
+#   app/assets/db/dict.sqlite.gz    JMdict + KANJIDIC2 + KanjiVG strokes + JLPT, gzip -9
+#   app/assets/db/dict.version      content hash; the app re-extracts the database when it changes
+set -euo pipefail
+
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$HERE/.." && pwd)"
+CACHE="${CN_DATA_CACHE:-$HERE/.cache}"
+OUT_DIR="$ROOT/app/assets/db"
+mkdir -p "$CACHE" "$OUT_DIR"
+
+# ---- pinned sources -------------------------------------------------------------------------
+# EDRDG files are rolling (updated daily); KanjiVG and the JLPT lists are pinned.
+JMDICT_URL="http://ftp.edrdg.org/pub/Nihongo/JMdict_e_examp.gz"     # JMdict_e + Tatoeba examples
+JMDICT_FALLBACK_URL="http://ftp.monash.edu/pub/nihongo/JMdict_e_examp.gz"
+KANJIDIC_URL="http://www.edrdg.org/kanjidic/kanjidic2.xml.gz"
+KANJIDIC_FALLBACK_URL="http://ftp.edrdg.org/pub/Nihongo/kanjidic2.xml.gz"
+KANJIVG_TAG="${KANJIVG_TAG:-r20260714}"
+KANJIVG_URL="https://github.com/KanjiVG/kanjivg/releases/download/${KANJIVG_TAG}/kanjivg-${KANJIVG_TAG#r}-main.zip"
+JLPT_VOCAB_REV="b062d4e38c4bdd0950ae1d4ec55f04b176182e03"   # github.com/stephenmk/yomitan-jlpt-vocab
+JLPT_KANJI_REV="00fd7079c3890f430759536f91aa5e854ec0ca4f"   # github.com/davidluzgouveia/kanji-data
+JLPT_VOCAB_BASE="https://raw.githubusercontent.com/stephenmk/yomitan-jlpt-vocab/${JLPT_VOCAB_REV}/original_data"
+JLPT_KANJI_URL="https://raw.githubusercontent.com/davidluzgouveia/kanji-data/${JLPT_KANJI_REV}/kanji.json"
+
+fetch() { # fetch URL DEST [FALLBACK_URL] — skip when cached and non-empty
+  local url="$1" dest="$2" fb="${3:-}"
+  if [[ -s "$dest" && -z "${CN_REFRESH:-}" ]]; then echo "cached  $(basename "$dest")"; return; fi
+  echo "fetch   $url"
+  if ! curl -fsSL --retry 4 --retry-delay 5 --connect-timeout 30 -o "$dest.part" "$url"; then
+    [[ -n "$fb" ]] || { echo "download failed: $url" >&2; exit 1; }
+    echo "retry   $fb"
+    curl -fsSL --retry 4 --retry-delay 5 --connect-timeout 30 -o "$dest.part" "$fb"
+  fi
+  mv "$dest.part" "$dest"
+}
+
+fetch "$JMDICT_URL" "$CACHE/JMdict_e_examp.gz" "$JMDICT_FALLBACK_URL"
+fetch "$KANJIDIC_URL" "$CACHE/kanjidic2.xml.gz" "$KANJIDIC_FALLBACK_URL"
+fetch "$KANJIVG_URL" "$CACHE/kanjivg-main.zip"
+for n in 1 2 3 4 5; do fetch "$JLPT_VOCAB_BASE/n$n.csv" "$CACHE/n$n.csv"; done
+fetch "$JLPT_KANJI_URL" "$CACHE/kanji.json"
+
+# sanity checks on what we downloaded
+gzip -t "$CACHE/JMdict_e_examp.gz"
+gzip -t "$CACHE/kanjidic2.xml.gz"
+python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).testzip()" "$CACHE/kanjivg-main.zip"
+
+cat > "$CACHE/sources.json" <<JSON
+{
+  "jmdict": {"url": "$JMDICT_URL", "license": "CC BY-SA 4.0 (EDRDG)", "fetched": "$(date -u -r "$CACHE/JMdict_e_examp.gz" +%Y-%m-%d)"},
+  "kanjidic2": {"url": "$KANJIDIC_URL", "license": "CC BY-SA 4.0 (EDRDG)"},
+  "kanjivg": {"url": "$KANJIVG_URL", "license": "CC BY-SA 3.0 (Ulrich Apel, KanjiVG)"},
+  "jlpt_vocab": {"url": "$JLPT_VOCAB_BASE", "license": "CC BY-SA 4.0; lists by Jonathan Waller (tanos.co.uk, CC BY)"},
+  "jlpt_kanji": {"url": "$JLPT_KANJI_URL", "license": "MIT (David Luz Gouveia); levels from Jonathan Waller"}
+}
+JSON
+
+# ---- build ----------------------------------------------------------------------------------
+python3 "$HERE/hepburn.py"   # converter self-test
+BUILD_DIR="$(mktemp -d)"; trap 'rm -rf "$BUILD_DIR"' EXIT
+TMP_DB="$BUILD_DIR/dict.sqlite"   # local disk: SQLite on network filesystems is slow
+python3 "$HERE/build_dict.py" --cache "$CACHE" --out "$TMP_DB"
+
+# quick integrity + content checks
+python3 - "$TMP_DB" <<'PY'
+import sqlite3, sys
+db = sqlite3.connect(sys.argv[1])
+assert db.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
+def one(q, *a):
+    r = db.execute(q, a).fetchone()
+    assert r is not None, q
+    return r
+assert one("SELECT romaji FROM form WHERE text='がっこう'")[0] == "gakkō"
+assert one("SELECT count(*) FROM entry")[0] > 150000
+assert one("SELECT count(*) FROM stroke")[0] > 6000
+assert one("SELECT count(*) FROM kanji WHERE jlpt IS NOT NULL")[0] > 2000
+assert one("SELECT rowid FROM gloss_fts WHERE gloss_fts MATCH 'school' LIMIT 1")
+assert one("SELECT count(*) FROM stroke WHERE ch IN ('あ','ア','学')")[0] == 3
+print("checks  ok")
+PY
+
+gzip -9 -n -c "$TMP_DB" > "$OUT_DIR/dict.sqlite.gz.part"
+mv "$OUT_DIR/dict.sqlite.gz.part" "$OUT_DIR/dict.sqlite.gz"
+sha256sum "$OUT_DIR/dict.sqlite.gz" | cut -c1-16 > "$OUT_DIR/dict.version"
+
+echo "------------------------------------------------------------"
+python3 - "$TMP_DB" "$OUT_DIR/dict.sqlite.gz" <<'PY'
+import os, sys
+print(f"dict.sqlite      {os.path.getsize(sys.argv[1]) / 1e6:6.1f} MB (on device after first launch)")
+print(f"dict.sqlite.gz   {os.path.getsize(sys.argv[2]) / 1e6:6.1f} MB (bundled in the APK)")
+PY
+echo "version          $(cat "$OUT_DIR/dict.version")"

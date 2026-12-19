@@ -1,0 +1,56 @@
+name: crimson_noir
+description: "Crimson Noir — Japanese ⇄ Persian translator and learning app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  # --- app shell / ui (lead engineer) ---
+  go_router: ^17.0.0
+  flutter_animate: ^4.5.2
+  flutter_svg: ^2.0.0
+  # --- network / storage (lead engineer) ---
+  dio: ^5.9.0
+  connectivity_plus: ^7.0.0
+  sqflite: ^2.4.0
+  path: ^1.9.0
+  path_provider: ^2.1.0
+  flutter_secure_storage: ^10.0.0
+  shared_preferences: ^2.5.0
+  crypto: ^3.0.6
+  # --- academy / dictionary / romaji (academy-data-dev appends below) ---
+  kuromoji: 1.0.5          # pure-Dart Japanese morphological analyzer (IPADIC), on-device romaji
+  sqlite3: ^3.9.0          # bundled SQLite with FTS5 for the offline dictionary (dict.sqlite)
+  archive: ^4.0.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.3.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    - assets/fonts/
+    - assets/db/          # dict.sqlite.gz + dict.version, built by data/build_assets.sh (academy-data-dev)
+  fonts:
+    - family: Vazirmatn
+      fonts:
+        - asset: assets/fonts/Vazirmatn-Regular.ttf
+        - asset: assets/fonts/Vazirmatn-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Vazirmatn-Bold.ttf
+          weight: 700
+    - family: NotoSansJP
+      fonts:
+        - asset: assets/fonts/NotoSansJP-Regular.ttf
+        - asset: assets/fonts/NotoSansJP-Bold.ttf
+          weight: 700

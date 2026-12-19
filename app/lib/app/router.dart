@@ -1,0 +1,136 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../features/academy/academy_screen.dart';
+import '../features/academy/stroke_practice_screen.dart';
+import '../features/dictionary/dictionary_screen.dart';
+import '../features/favorites/favorites_screen.dart';
+import '../features/history/history_screen.dart';
+import '../features/home/academy_hub_screen.dart';
+import '../features/home/home_screen.dart';
+import '../features/manga/manga_screen.dart';
+import '../features/reports/reports_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/translation_details/translation_details_screen.dart';
+import '../features/translator/translator_screen.dart';
+import '../features/vocabulary/vocabulary_screen.dart';
+import 'shell.dart';
+import 'splash_screen.dart';
+
+final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
+
+/// Smooth fade-through + slight rise for pushed pages.
+CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) => CustomTransitionPage<void>(
+  key: state.pageKey,
+  child: child,
+  transitionDuration: const Duration(milliseconds: 380),
+  reverseTransitionDuration: const Duration(milliseconds: 280),
+  transitionsBuilder: (context, a, sa, child) {
+    final curved = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved),
+        child: child,
+      ),
+    );
+  },
+);
+
+int? _id(GoRouterState s) => int.tryParse(s.pathParameters['id'] ?? '');
+
+GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
+  navigatorKey: rootNavigatorKey,
+  initialLocation: initialLocation,
+  routes: [
+    GoRoute(
+      path: '/splash',
+      pageBuilder: (c, s) => NoTransitionPage(child: const SplashScreen()),
+    ),
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, shell) => AppShell(shell: shell),
+      branches: [
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/', pageBuilder: (c, s) => _fadePage(s, const HomeScreen()))],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/translator',
+              pageBuilder: (c, s) => _fadePage(s, const TranslatorScreen()),
+              routes: [
+                GoRoute(
+                  path: 'details/:id',
+                  pageBuilder: (c, s) => _fadePage(s, TranslationDetailsScreen(historyId: _id(s))),
+                ),
+              ],
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/academy',
+              pageBuilder: (c, s) => _fadePage(s, const AcademyHubScreen()),
+              routes: [
+                GoRoute(
+                  path: 'hiragana',
+                  pageBuilder: (c, s) => _fadePage(s, const AcademyScreen(script: 'hiragana')),
+                ),
+                GoRoute(
+                  path: 'katakana',
+                  pageBuilder: (c, s) => _fadePage(s, const AcademyScreen(script: 'katakana')),
+                ),
+                GoRoute(
+                  path: 'kanji',
+                  pageBuilder: (c, s) => _fadePage(s, const AcademyScreen(script: 'kanji')),
+                ),
+                GoRoute(
+                  path: 'practice',
+                  pageBuilder: (c, s) => _fadePage(s, StrokePracticeScreen(character: s.uri.queryParameters['char'])),
+                ),
+              ],
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/dictionary', pageBuilder: (c, s) => _fadePage(s, const DictionaryScreen()))],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/history',
+              pageBuilder: (c, s) => _fadePage(s, const HistoryScreen()),
+              routes: [
+                GoRoute(
+                  path: 'item/:id',
+                  pageBuilder: (c, s) => _fadePage(s, TranslationDetailsScreen(historyId: _id(s))),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ],
+    ),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/manga', pageBuilder: (c, s) => _fadePage(s, const MangaScreen())),
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: '/favorites',
+      pageBuilder: (c, s) => _fadePage(s, const FavoritesScreen()),
+      routes: [
+        GoRoute(
+          parentNavigatorKey: rootNavigatorKey,
+          path: 'item/:id',
+          pageBuilder: (c, s) => _fadePage(s, TranslationDetailsScreen(historyId: _id(s))),
+        ),
+      ],
+    ),
+    GoRoute(
+      parentNavigatorKey: rootNavigatorKey,
+      path: '/vocabulary',
+      pageBuilder: (c, s) => _fadePage(s, const VocabularyScreen()),
+    ),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/reports', pageBuilder: (c, s) => _fadePage(s, const ReportsScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/settings', pageBuilder: (c, s) => _fadePage(s, const SettingsScreen())),
+  ],
+);

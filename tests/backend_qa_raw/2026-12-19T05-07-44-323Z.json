@@ -1,0 +1,275 @@
+{
+  "started": "2026-12-19T05:07:44.324Z",
+  "cases": [],
+  "analyze": {
+    "status": 200,
+    "upstream_calls": 1,
+    "output": {
+      "request_id": "analyze",
+      "japanese_sentence": "先生、明日の会議には何時に伺えばよろしいでしょうか。",
+      "words": [
+        {
+          "surface": "先生",
+          "lemma": "先生",
+          "reading_kana": "せんせい",
+          "romaji": "sensei",
+          "meaning_fa": "استاد، معلم، جناب",
+          "grammar_role_fa": "اسم، عنوان خطاب",
+          "formation_fa": "",
+          "usage_fa": "برای خطاب قرار دادن شخص دارای مقام بالاتر یا علمی.",
+          "formality": "polite"
+        },
+        {
+          "surface": "、",
+          "lemma": "、",
+          "reading_kana": "",
+          "romaji": "",
+          "meaning_fa": "ویرگول",
+          "grammar_role_fa": "نشانه نگارشی",
+          "formation_fa": "",
+          "usage_fa": "",
+          "formality": "polite"
+        },
+        {
+          "surface": "明日",
+          "lemma": "明日",
+          "reading_kana": "あした",
+          "romaji": "ashita",
+          "meaning_fa": "فردا",
+          "grammar_role_fa": "اسم زمان",
+          "formation_fa": "",
+          "usage_fa": "",
+          "formality": "polite"
+        },
+        {
+          "surface": "の",
+          "lemma": "の",
+          "reading_kana": "の",
+          "romaji": "no",
+          "meaning_fa": "نشانه اضافه",
+          "grammar_role_fa": "حرف اضافه",
+          "formation_fa": "",
+          "usage_fa": "اتصال اسم اول به دوم.",
+          "formality": "polite"
+        },
+        {
+          "surface": "会議",
+          "lemma": "会議",
+          "reading_kana": "かいぎ",
+          "romaji": "kaigi",
+          "meaning_fa": "جلسه",
+          "grammar_role_fa": "اسم",
+          "formation_fa": "",
+          "usage_fa": "",
+          "formality": "polite"
+        },
+        {
+          "surface": "には",
+          "lemma": "には",
+          "reading_kana": "には",
+          "romaji": "niwa",
+          "meaning_fa": "برای (جلسه)",
+          "grammar_role_fa": "ترکیب حرف اضافه و ذره تأکید",
+          "formation_fa": "に + は",
+          "usage_fa": "تأکید بر زمان جلسه.",
+          "formality": "polite"
+        },
+        {
+          "surface": "何時",
+          "lemma": "何時",
+          "reading_kana": "なんじ",
+          "romaji": "nanji",
+          "meaning_fa": "چه ساعتی",
+          "grammar_role_fa": "پرسشی اسمی",
+          "formation_fa": "",
+          "usage_fa": "",
+          "formality": "polite"
+        },
+        {
+          "surface": "に",
+          "lemma": "に",
+          "reading_kana": "に",
+          "romaji": "ni",
+          "meaning_fa": "در (ساعت)",
+          "grammar_role_fa": "حرف اضافه زمان",
+          "formation_fa": "",
+          "usage_fa": "",
+          "formality": "polite"
+        },
+        {
+          "surface": "伺え",
+          "lemma": "伺う",
+          "reading_kana": "うかがえ",
+          "romaji": "ukagae",
+          "meaning_fa": "مراجعه کردن (متواضعانه)",
+          "grammar_role_fa": "فعل متواضعانه، پایه شرطی",
+          "formation_fa": "伺う (ریشه) + ば (نشانه شرط)",
+          "usage_fa": "شکل شرطی فعل متواضعانه 伺う به معنای «به خدمت رسیدن/آمدن».",
+          "formality": "humble"
+        },
+        {
+          "surface": "ば",
+          "lemma": "ば",
+          "reading_kana": "ば",
+          "romaji": "ba",
+          "meaning_fa": "اگر",
+          "grammar_role_fa": "حرف ربط شرطی",
+          "formation_fa": "",
+          "usage_fa": "",
+          "formality": "polite"
+        },
+        {
+          "surface": "よろしい",
+          "lemma": "よろしい",
+          "reading_kana": "よろしい",
+          "romaji": "yoroshii",
+          "meaning_fa": "خوب، مناسب، صحیح",
+          "grammar_role_fa": "صفت (شکل محترمانه いい)",
+          "formation_fa": "",
+          "usage_fa": "به جای 良い برای ادب بیشتر.",
+          "formality": "polite"
+        },
+        {
+          "surface": "でしょ",
+          "lemma": "でしょう",
+          "reading_kana": "でしょ",
+          "romaji": "desho",
+          "meaning_fa": "آیا (برای تأیید)",
+          "grammar_role_fa": "فعل کمکی مؤدبانه در حالت سؤالی",
+          "formation_fa": "です (مؤدبانه) + う (احتمال/پرسش)",
+          "usage_fa": "حذف نهایی う در گفتار مؤدبانه معمول است.",
+          "formality": "polite"
+        },
+        {
+          "surface": "う",
+          "lemma": "う",
+          "reading_kana": "う",
+          "romaji": "u",
+          "meaning_fa": "نشانه پرسش",
+          "grammar_role_fa": "ذره پایانی",
+          "formation_fa": "",
+          "usage_fa": "",
+          "formality": "polite"
+        },
+        {
+          "surface": "か",
+          "lemma": "か",
+          "reading_kana": "か",
+          "romaji": "ka",
+          "meaning_fa": "آیا",
+          "grammar_role_fa": "ذره پرسشی",
+          "formation_fa": "",
+          "usage_fa": "",
+          "formality": "polite"
+        }
+      ],
+      "alternatives": [
+        {
+          "style": "formal",
+          "japanese": "先生、明日の会議は何時に伺えばよろしいでしょうか。",
+          "romaji": "sensei, ashita no kaigi wa nanji ni ukagaeba yoroshii deshou ka.",
+          "persian": "استاد، چه ساعتی برای جلسه فردا خدمت برسم؟",
+          "difference_fa": "کمی رسمی‌تر و متداول‌تر در محیط‌های اداری.",
+          "frequency": "very_common"
+        },
+        {
+          "style": "polite",
+          "japanese": "先生、明日の会議は何時に行けばいいですか。",
+          "romaji": "sensei, ashita no kaigi wa nanji ni ikeba ii desu ka.",
+          "persian": "استاد، جلسه فردا چه ساعتی برم؟",
+          "difference_fa": "کمی کمتر رسمی؛ اگر با استاد رابطه نزدیک‌تری دارید مناسب است.",
+          "frequency": "common"
+        },
+        {
+          "style": "natural",
+          "japanese": "先生、明日の会議、何時に伺えばいいでしょうか。",
+          "romaji": "sensei, ashita no kaigi, nanji ni ukagaeba ii deshou ka.",
+          "persian": "استاد، در مورد جلسه فردا، چه ساعتی بیام خوبه؟",
+          "difference_fa": "بسیار طبیعی برای پرسش از مافوق.",
+          "frequency": "very_common"
+        },
+        {
+          "style": "formal",
+          "japanese": "先生、明日の会議につきまして、何時に伺うべきでしょうか。",
+          "romaji": "sensei, ashita no kaigi ni tsukimashite, nanji ni ukagau beki deshou ka.",
+          "persian": "استاد، پیرامون جلسه فردا، چه ساعتی می‌بایست شرفیاب شوم؟",
+          "difference_fa": "بسیار مودبانه و اداری برای نامه‌نگاری یا محیط‌های خیلی رسمی.",
+          "frequency": "common"
+        }
+      ],
+      "most_natural_style": "natural",
+      "honorifics_fa": [
+        "先生: عنوان محترمانه برای استاد یا معلم.",
+        "伺う: شکل متواضعانه فعل «آمدن» یا «رفتن» (به خدمت رسیدن).",
+        "よろしい: شکل مؤدبانه و رسمی‌ترِ صفت «خوب»."
+      ],
+      "uncertainty_fa": [],
+      "provider": {
+        "id": "gemini",
+        "model": "gemini-3.1-flash-lite"
+      },
+      "router_events": [],
+      "readings_are_advisory": true
+    }
+  },
+  "dict": {
+    "status": 200,
+    "upstream_calls": 1,
+    "output": {
+      "request_id": "dict",
+      "word": "先輩",
+      "reading": "せんぱい",
+      "source": "JMdict",
+      "ai_translated": true,
+      "label_fa": "ترجمهٔ ماشینی معانی انگلیسی JMdict به فارسی",
+      "summary_fa": "فردی با تجربه‌تر یا ارشد در محیط کار یا تحصیل",
+      "senses": [
+        {
+          "sense_index": 0,
+          "pos_fa": "اسم",
+          "meanings_fa": [
+            "فرد ارشد (در محیط کار یا تحصیل)",
+            "بزرگ‌تر",
+            "فارغ‌التحصیل قدیمی‌تر",
+            "پیشکسوت"
+          ],
+          "misc_fa": [],
+          "usage_note_fa": "",
+          "gloss_en": [
+            "senior (at work or school)",
+            "superior",
+            "elder",
+            "older graduate",
+            "progenitor",
+            "old-timer"
+          ],
+          "pos": [
+            "n"
+          ]
+        },
+        {
+          "sense_index": 1,
+          "pos_fa": "پسوند",
+          "meanings_fa": [
+            "پسوند احترام پس از نام همکار یا دانش‌آموز ارشد"
+          ],
+          "misc_fa": [],
+          "usage_note_fa": "",
+          "gloss_en": [
+            "(after the name of an older student, colleague, etc.) honorific suffix"
+          ],
+          "pos": [
+            "suf"
+          ]
+        }
+      ],
+      "examples": [],
+      "warnings_fa": [],
+      "provider": {
+        "id": "gemini",
+        "model": "gemini-3.1-flash-lite"
+      }
+    }
+  },
+  "total_upstream_calls": 2
+}

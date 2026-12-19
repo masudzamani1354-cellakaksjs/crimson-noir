@@ -1,0 +1,10 @@
+# --- offline data assets (built in CI by data/build_assets.sh) ---
+data/.cache/
+app/assets/db/dict.sqlite
+app/assets/db/dict.sqlite.gz
+app/assets/db/dict.version
+__pycache__/
+# release keystores never go in git
+*.jks
+*.keystore
+app/android/key.properties

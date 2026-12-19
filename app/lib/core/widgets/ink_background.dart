@@ -1,0 +1,149 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+
+import '../../app/theme.dart';
+
+/// Slow drifting crimson ink clouds + rising gold motes + faint floating kana.
+/// Purely decorative; respects [enabled] (battery saver setting).
+class InkBackground extends StatefulWidget {
+  const InkBackground({super.key, this.enabled = true, this.child});
+  final bool enabled;
+  final Widget? child;
+  @override
+  State<InkBackground> createState() => _InkBackgroundState();
+}
+
+class _InkBackgroundState extends State<InkBackground> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 28));
+  late final List<_Mote> _motes;
+
+  @override
+  void initState() {
+    super.initState();
+    final r = math.Random(7);
+    _motes = List.generate(
+      26,
+      (i) => _Mote(r.nextDouble(), r.nextDouble(), 0.6 + r.nextDouble() * 1.8, 0.3 + r.nextDouble() * 0.7, r.nextDouble()),
+    );
+    if (widget.enabled) _c.repeat();
+  }
+
+  @override
+  void didUpdateWidget(covariant InkBackground old) {
+    super.didUpdateWidget(old);
+    if (widget.enabled && !_c.isAnimating) _c.repeat();
+    if (!widget.enabled && _c.isAnimating) _c.stop();
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        RepaintBoundary(
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (_, _) => CustomPaint(painter: _InkPainter(_c.value, _motes)),
+          ),
+        ),
+        if (widget.child != null) widget.child!,
+      ],
+    );
+  }
+}
+
+class _Mote {
+  _Mote(this.x, this.y, this.r, this.speed, this.phase);
+  final double x, y, r, speed, phase;
+}
+
+class _InkPainter extends CustomPainter {
+  _InkPainter(this.t, this.motes);
+  final double t;
+  final List<_Mote> motes;
+
+  static const _kana = ['あ', 'カ', '夜', '紅', 'の', '書', 'ン', '道'];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = CN.obsidian);
+    final a = t * 2 * math.pi;
+
+    void blob(double cx, double cy, double rad, double alpha) {
+      final center = Offset(cx * size.width, cy * size.height);
+      final r = rad * size.shortestSide;
+      final p = Paint()
+        ..shader = RadialGradient(
+          colors: [
+            CN.crimson.withValues(alpha: alpha),
+            CN.crimson.withValues(alpha: alpha * 0.35),
+            CN.crimson.withValues(alpha: 0),
+          ],
+          stops: const [0, 0.45, 1],
+        ).createShader(Rect.fromCircle(center: center, radius: r));
+      canvas.drawCircle(center, r, p);
+    }
+
+    blob(0.85 + 0.08 * math.sin(a), 0.12 + 0.05 * math.cos(a * 1.3), 0.75, 0.16);
+    blob(0.1 + 0.07 * math.cos(a * 0.8), 0.55 + 0.08 * math.sin(a), 0.6, 0.10);
+    blob(0.6 + 0.1 * math.sin(a * 0.6 + 1), 0.95 + 0.04 * math.cos(a * 1.1), 0.7, 0.12);
+
+    // gold motes rising
+    for (final m in motes) {
+      final y = (m.y - t * m.speed) % 1.0;
+      final x = m.x + 0.015 * math.sin(a * 2 + m.phase * 6);
+      final twinkle = 0.25 + 0.75 * ((math.sin(a * 3 + m.phase * 10) + 1) / 2);
+      canvas.drawCircle(
+        Offset(x * size.width, y * size.height),
+        m.r,
+        Paint()
+          ..color = CN.gold.withValues(alpha: 0.35 * twinkle)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2),
+      );
+    }
+
+    // faint floating glyphs
+    for (var i = 0; i < _kana.length; i++) {
+      final ph = i / _kana.length;
+      final y = (1.1 - ((t * 0.5 + ph) % 1.0) * 1.2);
+      final x = 0.08 + (i * 0.37 % 0.84);
+      final opacity = 0.035 + 0.03 * math.sin(a + i);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: _kana[i],
+          style: TextStyle(
+            fontFamily: CN.jaFont,
+            fontSize: 34 + (i % 3) * 14.0,
+            color: CN.pearl.withValues(alpha: opacity.clamp(0, 1)),
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      canvas.save();
+      canvas.translate(x * size.width, y * size.height);
+      canvas.rotate(0.15 * math.sin(a + i));
+      tp.paint(canvas, Offset.zero);
+      canvas.restore();
+    }
+
+    // vignette
+    canvas.drawRect(
+      Offset.zero & size,
+      Paint()
+        ..shader = RadialGradient(
+          radius: 1.1,
+          colors: [CN.obsidian.withValues(alpha: 0), CN.obsidian.withValues(alpha: 0.75)],
+        ).createShader(Offset.zero & size),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _InkPainter old) => old.t != t;
+}

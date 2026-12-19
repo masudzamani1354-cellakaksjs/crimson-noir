@@ -1,0 +1,48 @@
+{
+  "started": "2026-12-19T05:00:47.740Z",
+  "probe": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "ok": true,
+      "latency_ms": 1209,
+      "text": "ok",
+      "finish": "STOP"
+    },
+    {
+      "model": "gemma-4-31b-it",
+      "ok": false,
+      "latency_ms": 811,
+      "kind": "model_overloaded",
+      "raw": "503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "ok": false,
+      "latency_ms": 462,
+      "kind": "model_overloaded",
+      "raw": "503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "ok": true,
+      "latency_ms": 1599,
+      "text": "ok",
+      "finish": "STOP"
+    }
+  ],
+  "caps": [
+    {
+      "model": "gemma-4-31b-it",
+      "ok": false,
+      "kind": "model_overloaded",
+      "raw": "503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    },
+    {
+      "model": "gemma-4-26b-a4b-it",
+      "ok": false,
+      "kind": "model_overloaded",
+      "raw": "503 UNAVAILABLE This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later."
+    }
+  ],
+  "total_upstream_calls": 6
+}
