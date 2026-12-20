@@ -44,8 +44,11 @@ jobs:
           path: data/.cache
           # EDRDG files are updated daily; refresh the cache weekly.
           key: cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-${{ github.run_number }}
+          # The cached files are the downloaded sources, not build output: any earlier cache will do
+          # (EDRDG is sometimes unreachable from the runners).
           restore-keys: |
             cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-
+            cn-data-
 
       - name: Refresh dictionary sources weekly
         run: |
