@@ -80,16 +80,8 @@ class _Body extends StatelessWidget {
                   children: [
                     if (!isK)
                       Text(kanaRomaji(character), style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: 1)),
-                    if (kanji != null && kanji.meanings.isNotEmpty)
-                      Directionality(
-                        textDirection: TextDirection.ltr,
-                        child: Text(
-                          kanji.meanings.take(3).join(', '),
-                          style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
+                    if (kanji != null && (kanji.meaningsFa.isNotEmpty || kanji.meanings.isNotEmpty))
+                      KanjiMeanings(kanji, compact: true, maxFa: 3),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 6,
@@ -177,11 +169,12 @@ class _Body extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text('معنی (KANJIDIC2، انگلیسی)', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Text(k.meanings.join(' · '), style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600)),
+            Text(
+              k.meaningsFa.isEmpty ? 'معنی (KANJIDIC2، انگلیسی)' : 'معنی (فارسی؛ انگلیسی KANJIDIC2 زیر آن)',
+              style: TextStyle(fontSize: 12, color: CN.pearlDim),
             ),
+            const SizedBox(height: 4),
+            KanjiMeanings(k),
             const SizedBox(height: 12),
             Text('اون‌یومی (خوانش چینی‌تبار، با کاتاکانا)', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
             const SizedBox(height: 6),

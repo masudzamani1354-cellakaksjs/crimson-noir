@@ -80,6 +80,7 @@ assert one("SELECT romaji FROM form WHERE text='がっこう'")[0] == "gakkō"
 assert one("SELECT count(*) FROM entry")[0] > 150000
 assert one("SELECT count(*) FROM stroke")[0] > 6000
 assert one("SELECT count(*) FROM kanji WHERE jlpt IS NOT NULL")[0] > 2000
+assert one("SELECT count(*) FROM kanji WHERE jlpt IS NOT NULL AND meanings_fa IS NOT NULL")[0] > 2200
 assert one("SELECT rowid FROM gloss_fts WHERE gloss_fts MATCH 'school' LIMIT 1")
 assert one("SELECT count(*) FROM stroke WHERE ch IN ('あ','ア','学')")[0] == 3
 print("checks  ok")

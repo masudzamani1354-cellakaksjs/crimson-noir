@@ -263,7 +263,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
               controller: _q,
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.search_rounded),
-                hintText: 'کانجی، خوانش (やま / yama) یا معنی انگلیسی',
+                hintText: 'کانجی، خوانش (やま / yama) یا معنی فارسی/انگلیسی',
               ),
               onChanged: (_) {
                 _debounce?.cancel();
@@ -344,11 +344,13 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                         ),
                       ),
                       Directionality(
-                        textDirection: TextDirection.ltr,
+                        textDirection: k.meaningsFa.isNotEmpty ? TextDirection.rtl : TextDirection.ltr,
                         child: Text(
-                          k.meanings.isEmpty
-                              ? ''
-                              : (k.meanings.first.length > 12 ? '${k.meanings.first.substring(0, 11)}…' : k.meanings.first),
+                          switch (k.mainMeaning) {
+                            null => '',
+                            final m when m.length > 12 => '${m.substring(0, 11)}…',
+                            final m => m,
+                          },
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(fontSize: 10.5, color: CN.pearlDim),

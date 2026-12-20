@@ -73,6 +73,11 @@ void main() {
       expect(db.searchKanji('yama').map((k) => k.literal), contains('山'));
       expect(db.searchKanji('mountain').map((k) => k.literal), contains('山'));
     });
+    test('kanji carry Persian meanings', () {
+      final k = db.kanji('学')!;
+      expect(k.meaningsFa, isNotEmpty);
+      expect(k.meaningsFa.join(' '), contains('یادگیری'));
+    });
     test('stroke data for kana and kanji parses into ordered strokes', () {
       for (final (ch, n) in [('あ', 3), ('ア', 2), ('学', 8), ('書', 10), ('ゃ', 3)]) {
         final s = db.strokes(ch)!;

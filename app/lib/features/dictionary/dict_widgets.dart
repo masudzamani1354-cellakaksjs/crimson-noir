@@ -139,6 +139,71 @@ class MiscChip extends StatelessWidget {
 
 String jlptLabel(int level) => 'JLPT N$level';
 
+/// Label for the kanji Persian meanings (AI translation of KANJIDIC2's English).
+const kanjiFaSourceLabel = 'ترجمه هوش مصنوعی از KANJIDIC2';
+
+/// Kanji meanings: Persian first (RTL, main), English from KANJIDIC2 below in smaller text, plus the
+/// source label. Falls back to English only when there is no Persian.
+class KanjiMeanings extends StatelessWidget {
+  const KanjiMeanings(this.kanji, {super.key, this.compact = false, this.maxFa});
+  final KanjiInfo kanji;
+
+  /// Compact: header use (bigger Persian, short English line, no label).
+  final bool compact;
+  final int? maxFa;
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = maxFa == null ? kanji.meaningsFa : kanji.meaningsFa.take(maxFa!).toList();
+    final en = compact ? kanji.meanings.take(3).toList() : kanji.meanings;
+    if (fa.isEmpty && en.isEmpty) return const SizedBox.shrink();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (fa.isNotEmpty)
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+              fa.join('، '),
+              textAlign: TextAlign.start,
+              maxLines: compact ? 2 : null,
+              overflow: compact ? TextOverflow.ellipsis : null,
+              style: TextStyle(fontSize: compact ? 19 : 17, fontWeight: FontWeight.w700, color: CN.pearl, height: 1.5),
+            ),
+          ),
+        if (en.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(top: fa.isEmpty ? 0 : 3),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text(
+                en.join(fa.isEmpty ? ', ' : ' · '),
+                textAlign: TextAlign.start,
+                maxLines: compact ? 1 : null,
+                overflow: compact ? TextOverflow.ellipsis : null,
+                style: fa.isEmpty
+                    ? TextStyle(fontSize: compact ? 17 : 15.5, fontWeight: FontWeight.w600, color: CN.pearl)
+                    : TextStyle(fontSize: compact ? 12.5 : 13, color: CN.pearlDim),
+              ),
+            ),
+          ),
+        if (fa.isNotEmpty && !compact)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Row(
+              children: [
+                Icon(Icons.auto_awesome_rounded, size: 12, color: CN.gold.withValues(alpha: 0.8)),
+                const SizedBox(width: 4),
+                Text(kanjiFaSourceLabel, style: TextStyle(fontSize: 10.5, color: CN.gold.withValues(alpha: 0.8))),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 /// Shows the dictionary once its database is ready (extracting it on first launch).
 class DictGate extends StatefulWidget {
   const DictGate({super.key, required this.builder});

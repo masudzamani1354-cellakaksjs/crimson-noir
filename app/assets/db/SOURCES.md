@@ -14,3 +14,4 @@
 
 JLPT levels are unofficial: the JLPT has not published official lists since 2010.
 Persian meanings shown in the app are AI translations of the JMdict English glosses, labeled as such.
+Persian kanji meanings (`kanji.meanings_fa`, from `data/kanji_fa.json`, 2,211 JLPT kanji) are AI-translated from the KANJIDIC2 English meanings with gemini-3.1-flash-lite, spot-checked and hand-fixed in places; see `data/kanji_fa_README.md`. They are derived from KANJIDIC2 and share its CC BY-SA 4.0 license.

@@ -544,15 +544,26 @@ class _KanjiChip extends StatelessWidget {
               ch,
               style: JaText.style(size: 34, weight: FontWeight.w700, color: CN.gold),
             ),
+            if (info != null && info!.meaningsFa.isNotEmpty)
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: Text(
+                  info!.meaningsFa.take(2).join('، '),
+                  textAlign: TextAlign.center,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: CN.pearl),
+                ),
+              ),
             if (info != null)
               Directionality(
                 textDirection: TextDirection.ltr,
                 child: Text(
                   info!.meanings.take(2).join(', '),
                   textAlign: TextAlign.center,
-                  maxLines: 2,
+                  maxLines: info!.meaningsFa.isEmpty ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 11.5, color: CN.pearlDim),
+                  style: TextStyle(fontSize: info!.meaningsFa.isEmpty ? 11.5 : 10.5, color: CN.pearlDim),
                 ),
               ),
             const SizedBox(height: 2),

@@ -126,6 +126,7 @@ class KanjiInfo {
   KanjiInfo({
     required this.literal,
     required this.meanings,
+    this.meaningsFa = const [],
     required this.onyomi,
     required this.kunyomi,
     required this.nanori,
@@ -137,8 +138,16 @@ class KanjiInfo {
     this.components = const [],
   });
   final String literal;
-  final List<String> meanings, onyomi, kunyomi, nanori;
+  /// English meanings from KANJIDIC2.
+  final List<String> meanings;
+
+  /// Persian meanings: AI translation of the KANJIDIC2 English (data/kanji_fa.json); empty when missing.
+  final List<String> meaningsFa;
+  final List<String> onyomi, kunyomi, nanori;
   final int? strokes, grade, freq, jlpt, radical;
+
+  /// The meaning to show first: Persian when available, otherwise English.
+  String? get mainMeaning => meaningsFa.isNotEmpty ? meaningsFa.first : (meanings.isNotEmpty ? meanings.first : null);
   final List<KanjiComponent> components;
 }
 
@@ -499,6 +508,7 @@ FROM entry e''';
     return KanjiInfo(
       literal: r['literal'] as String,
       meanings: sp(r['meanings'], '; '),
+      meaningsFa: sp(r['meanings_fa'], '؛ '), // NULL on databases built before the column existed
       onyomi: sp(r['onyomi'], '、'),
       kunyomi: sp(r['kunyomi'], '、'),
       nanori: sp(r['nanori'], '、'),
@@ -530,7 +540,7 @@ FROM entry e''';
     return [for (final r in rows) _kanji(r)];
   }
 
-  /// Kanji search by character, reading (kana/romaji) or English meaning.
+  /// Kanji search by character, reading (kana/romaji), English meaning or Persian meaning.
   List<KanjiInfo> searchKanji(String q, {int limit = 120}) {
     q = q.trim();
     if (q.isEmpty || !isReady) return const [];
@@ -540,8 +550,32 @@ FROM entry e''';
       final m = {for (final r in rows) r['literal'] as String: _kanji(r)};
       return [for (final c in chars) ?m[c]];
     }
-    String? kana = hasJapanese(q) ? q : romajiToHiragana(q);
     final rows = <Row>[];
+    if (RegExp(r'[\u0600-\u06FF]').hasMatch(q)) {
+      final fa = q.replaceAll('ي', 'ی').replaceAll('ك', 'ک');
+      try {
+        rows.addAll(
+          db.select(
+            "SELECT * FROM kanji WHERE ('؛ ' || meanings_fa || '؛') LIKE ? ORDER BY jlpt IS NULL, freq IS NULL, freq LIMIT ?",
+            ['%؛ $fa%', limit],
+          ),
+        );
+        rows.addAll(
+          db.select(
+            'SELECT * FROM kanji WHERE meanings_fa LIKE ? ORDER BY jlpt IS NULL, freq IS NULL, freq LIMIT ?',
+            ['%$fa%', limit],
+          ),
+        );
+      } on SqliteException {
+        // older database without meanings_fa
+      }
+      final seen = <String>{};
+      return [
+        for (final r in rows)
+          if (seen.add(r['literal'] as String)) _kanji(r),
+      ];
+    }
+    String? kana = hasJapanese(q) ? q : romajiToHiragana(q);
     if (kana != null) {
       final kata = toKatakana(kana), hira = toHiragana(kana);
       rows.addAll(

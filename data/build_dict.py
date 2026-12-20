@@ -94,7 +94,8 @@ CREATE INDEX example_entry ON example(entry_id);
 -- a trigram FTS index for it was measured at +15 MB and dropped.
 CREATE VIRTUAL TABLE gloss_fts USING fts5(gloss, content='', columnsize=0, tokenize='unicode61 remove_diacritics 2');
 CREATE VIRTUAL TABLE romaji_fts USING fts5(romaji, content='', columnsize=0, detail=none, tokenize='unicode61 remove_diacritics 2');
--- AI Persian meanings are cached in the app's user database, not here (this file is read-only).
+-- AI Persian meanings for JMdict words are cached in the app's user database, not here (this file is read-only).
+-- Kanji Persian meanings (meanings_fa) come from the committed data/kanji_fa.json (data/gen_kanji_fa.py).
 CREATE TABLE kanji(
   literal TEXT PRIMARY KEY,
   meanings TEXT,                   -- English meanings '; '
@@ -106,7 +107,8 @@ CREATE TABLE kanji(
   freq INTEGER,                    -- KANJIDIC2 newspaper frequency rank (1 = most frequent)
   jlpt INTEGER,                    -- new JLPT level 5..1 or NULL
   radical INTEGER,                 -- classical radical number
-  components TEXT                  -- JSON list of top level KanjiVG components [{"e":"子","p":"bottom"}]
+  components TEXT,                 -- JSON list of top level KanjiVG components [{"e":"子","p":"bottom"}]
+  meanings_fa TEXT                 -- Persian meanings '؛ ' (AI translation of KANJIDIC2 English) or NULL
 ) WITHOUT ROWID;
 CREATE INDEX kanji_jlpt ON kanji(jlpt, freq);
 CREATE TABLE kanji_word(kanji TEXT NOT NULL, ord INTEGER NOT NULL, entry_id INTEGER NOT NULL,
@@ -432,16 +434,22 @@ def main():
                     kjlpt[ch] = int(v['jlpt_new'])
     log('parsing KanjiVG…')
     strokes, comps = parse_kanjivg(os.path.join(args.cache, 'kanjivg-main.zip'))
+    kfa = {}
+    kfa_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kanji_fa.json')
+    if os.path.exists(kfa_path):
+        with open(kfa_path, encoding='utf-8') as f:
+            kfa = json.load(f)
     kanji_rows = []
     for ch, v in kd.items():
         kanji_rows.append((ch, '; '.join(v['meanings']), '、'.join(v['on']), '、'.join(v['kun']),
                            '、'.join(v['nanori']) or None, v['strokes'], v['grade'], v['freq'], kjlpt.get(ch),
-                           v['radical'], json.dumps(comps.get(ch, []), ensure_ascii=False) if ch in comps else None))
-    db.executemany('INSERT INTO kanji VALUES(?,?,?,?,?,?,?,?,?,?,?)', kanji_rows)
+                           v['radical'], json.dumps(comps.get(ch, []), ensure_ascii=False) if ch in comps else None,
+                           '؛ '.join(kfa[ch]) if kfa.get(ch) else None))
+    db.executemany('INSERT INTO kanji VALUES(?,?,?,?,?,?,?,?,?,?,?,?)', kanji_rows)
     db.executemany('INSERT INTO stroke VALUES(?,?)',
                    [(ch, zlib.compress(json.dumps({'d': d, 'n': n}, separators=(',', ':')).encode(), 9))
                     for ch, (d, n) in strokes.items()])
-    log(f'kanji={len(kanji_rows)} strokes={len(strokes)} jlpt-kanji={len(kjlpt)}')
+    log(f'kanji={len(kanji_rows)} persian={sum(1 for r in kanji_rows if r[-1])} strokes={len(strokes)} jlpt-kanji={len(kjlpt)}')
 
     # common words per kanji (for the academy), best ranked first
     log('kanji → words…')
