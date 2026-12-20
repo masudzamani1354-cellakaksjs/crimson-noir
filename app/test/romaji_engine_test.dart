@@ -13,6 +13,21 @@ void main() {
 
   Future<String> r(String ja) async => (await engine.convert(ja)).romaji;
 
+  /// Every romaji line the result allows (one per combination of candidate readings). Words with
+  /// several frequency-marked JMdict readings (今日 kyō / konnichi) are never decided offline, so
+  /// the expected line must be one of these, not the default.
+  Future<Set<String>> all(String ja) async {
+    final res = await engine.convert(ja);
+    var combos = <Map<int, String>>[{}];
+    for (final i in res.ambiguousIndexes) {
+      combos = [
+        for (final c in combos)
+          for (final cand in res.tokens[i].candidates) {...c, i: cand.reading},
+      ];
+    }
+    return {for (final c in combos) res.romajiWith(c)};
+  }
+
   group('required sentences (Modified Hepburn)', () {
     const cases = {
       '今日は東京へ行きます': 'kyō wa Tōkyō e ikimasu',
@@ -26,20 +41,20 @@ void main() {
       '金曜日': "kin'yōbi",
     };
     cases.forEach((ja, want) {
-      test(ja, () async => expect(await r(ja), want));
+      test(ja, () async => expect(await all(ja), contains(want)));
     });
   });
 
   group('particles only by part of speech', () {
     test('は as a particle vs inside a word', () async {
-      expect(await r('私は花火が好きです'), 'watashi wa hanabi ga suki desu');
+      expect(await all('私は花火が好きです'), contains('watashi wa hanabi ga suki desu'));
     });
     test('へ particle vs へ in a word', () async {
-      expect(await r('部屋へ行く'), 'heya e iku');
+      expect(await all('部屋へ行く'), contains('heya e iku'));
     });
     test('では / には', () async {
       expect(await r('ここでは'), 'koko dewa');
-      expect(await r('日本には'), 'Nihon niwa');
+      expect(await all('日本には'), contains('Nihon niwa'));
     });
     test('greeting こんにちは', () async => expect(await r('こんにちは'), 'konnichiwa'));
   });
@@ -62,7 +77,7 @@ void main() {
     });
     test('godan verb keeps final u', () async {
       expect(await r('思う'), 'omou');
-      expect(await r('言う'), 'iu');
+      expect(await all('言う'), contains('iu')); // JMdict also marks ゆう as frequent
     });
   });
 
@@ -80,17 +95,19 @@ void main() {
     test('六本', () async => expect(await r('六本'), 'roppon'));
     test('二十歳', () async => expect(await r('二十歳'), 'hatachi'));
     test('arabic digits + counter', () async => expect(await r('1人'), 'hitori'));
-    test('ambiguous 一日 is flagged', () async {
+    test('ambiguous 一日 keeps both JMdict readings', () async {
       final res = await engine.convert('一日');
-      expect(res.hasUncertain, isTrue);
-      expect(res.tokens.single.reading, 'イチニチ');
+      expect(res.hasUncertain, isFalse);
+      expect(res.tokens.single.ambiguous, isTrue);
+      expect(res.tokens.single.candidates.map((c) => c.romaji), ['ichinichi', 'tsuitachi']);
+      expect(res.romaji, 'ichinichi/tsuitachi');
     });
   });
 
   group('names and punctuation', () {
     test('honorific suffix', () async => expect(await r('田中さん'), 'Tanaka-san'));
     test('sentence punctuation and brackets', () async {
-      expect(await r('「おい！」と言った。'), '「oi!」 to itta.');
+      expect(await all('「おい！」と言った。'), contains('「oi!」 to itta.'));
     });
     test('multiple sentences and line breaks', () async {
       expect(await r('はい。いいえ、\n違います'), 'hai. iie,\nchigaimasu');
@@ -129,7 +146,8 @@ void main() {
   test('long text is converted fully and in order', () async {
     final para = List.filled(200, '今日は東京へ行きます。').join();
     final res = await engine.convert(para);
-    expect(res.romaji.split('kyō wa Tōkyō e ikimasu.').length - 1, 200);
+    expect(res.romaji.split('wa Tōkyō e ikimasu.').length - 1, 200);
+    expect(res.ambiguousIndexes.length, 200); // 今日 each time
   });
 
   group('kana helpers', () {

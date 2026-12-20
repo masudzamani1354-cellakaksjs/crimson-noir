@@ -8,6 +8,9 @@ Both implement the same rules:
     aa / ii / ee / ei are NOT joined (they often straddle a morpheme boundary: 場合 = baai,
     先生 = sensei), which is the Modified Hepburn convention.
   * a verb whose reading ends in う keeps that う (思う = omou, not omō): pass verb_final_u=True.
+  * '|' marks a morpheme boundary (小売 = こ|うり = kouri, not kōri): a vowel right after it is
+    never merged into the previous syllable. Sokuon and n' work across it; it is not written.
+    The boundaries come from JmdictFurigana (see data/furigana.py).
 Particle rules (は→wa, へ→e, を→o) depend on part of speech and are applied by the caller.
 """
 from __future__ import annotations
@@ -88,8 +91,13 @@ def kana_to_hepburn(kana: str, verb_final_u: bool = False) -> str | None:
     i = 0
     n = len(k)
     pending_sokuon = False
+    boundary = False
     while i < n:
         ch = k[i]
+        if ch == '|':
+            boundary = True
+            i += 1
+            continue
         if ch == 'ッ':
             pending_sokuon = True
             i += 1
@@ -126,8 +134,9 @@ def kana_to_hepburn(kana: str, verb_final_u: bool = False) -> str | None:
             elif r[0] not in _VOWELS and r[0] != 'n':
                 r = r[0] + r
             pending_sokuon = False
-        is_bare = ch in 'アイウエオ' and len(r) == 1
+        is_bare = ch in 'アイウエオ' and len(r) == 1 and not boundary
         syl.append([r, is_bare, ch])
+        boundary = False
         # n' before vowel / y
     # long vowels
     out: list[list] = []
@@ -181,6 +190,9 @@ if __name__ == '__main__':
         ('ばあい', False): 'baai', ('コーヒー', False): 'kōhī', ('マッチ', False): 'matchi',
         ('しんよう', False): "shin'yō", ('こんにちは', False): 'konnichiwa', ('ぐうたら', False): 'gūtara',
         ('ほんや', False): "hon'ya", ('さんぽ', False): 'sanpo', ('ファイル', False): 'fairu',
+        ('こ|うり', False): 'kouri', ('こうり', False): 'kōri', ('かっ|こう', False): 'kakkō',
+        ('ほん|や', False): "hon'ya", ('みず|うみ', False): 'mizuumi', ('さと|おや', False): 'satooya',
+        ('ほう|おう', False): 'hōō', ('おもう', True): 'omou', ('く|う', False): 'kuu', ('くう', False): 'kū',
     }
     bad = 0
     for (k, v), want in tests.items():

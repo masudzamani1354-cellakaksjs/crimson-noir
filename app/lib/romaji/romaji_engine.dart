@@ -3,8 +3,12 @@
 // Pipeline: text -> kuromoji (pure-Dart port of kuromoji.js; Viterbi lattice over the IPADIC
 // dictionary, MeCab-compatible features) -> word grouping by part of speech -> dictionary
 // readings -> Modified Hepburn (kana_hepburn.dart). Numeral + counter compounds that IPADIC splits
-// take their reading from JMdict (counter_readings.g.dart). A morpheme without a dictionary reading
-// is never guessed: it is returned flagged `uncertain` with its original text.
+// take their reading from JMdict (counter_readings.g.dart). Morpheme boundaries inside words come
+// from JmdictFurigana (小売 = kouri; reading_tables.g.dart). A morpheme without a dictionary reading
+// is never guessed: it is returned flagged `uncertain` with its original text. A word with two or
+// more frequency-marked JMdict readings that fit (生物 seibutsu / namamono) keeps ALL of them as
+// `candidates` unless a certain context rule decides; the app then asks the AI for the reading
+// that fits the sentence (ReadingResolver) and shows every candidate either way.
 //
 // Why kuromoji and not a native MeCab binding: it is pure Dart, so it runs identically on every
 // Android ABI (arm64-v8a, armeabi-v7a, x86_64) with no NDK build, and it is testable on the CI host.
@@ -19,10 +23,20 @@ import 'package:kuromoji/src/tokenizer.dart' show Tokenizer;
 import 'kana_hepburn.dart';
 import 'romaji_core.dart';
 
+export 'romaji_core.dart' show ReadingCand;
 export 'kana_hepburn.dart' show kanaToHepburn, readingToHepburn, toHiragana, toKatakana, isKana, foldRomaji, romajiToHiragana;
 
 class RomajiToken {
-  RomajiToken({required this.surface, this.reading, required this.romaji, this.uncertain = false, this.lemma, this.pos});
+  RomajiToken({
+    required this.surface,
+    this.reading,
+    required this.romaji,
+    this.uncertain = false,
+    this.lemma,
+    this.pos,
+    this.candidates = const [],
+    this.rule,
+  });
 
   /// Original text of the word (or punctuation / whitespace).
   final String surface;
@@ -40,8 +54,17 @@ class RomajiToken {
   /// Part of speech of the word's head (IPADIC: 名詞, 動詞, 助詞 …); null for punctuation.
   final String? pos;
 
+  /// Two or more JMdict readings that fit this word, most frequent first (empty when certain).
+  /// While ambiguous, [romaji] lists them all separated by '/'.
+  final List<ReadingCand> candidates;
+
+  /// The certain context rule that fixed the reading, if any ('tsuitachi', 'nan-before-の', ...).
+  final String? rule;
+
+  bool get ambiguous => candidates.length > 1;
+
   @override
-  String toString() => '$surface[$reading]→$romaji${uncertain ? '?' : ''}';
+  String toString() => '$surface[$reading]→$romaji${uncertain ? '?' : ''}${ambiguous ? '{${candidates.map((c) => c.romaji).join('|')}}' : ''}';
 }
 
 class RomajiResult {
@@ -51,6 +74,30 @@ class RomajiResult {
   final String romaji;
   final List<RomajiToken> tokens;
   final bool hasUncertain;
+
+  /// Indexes (into [tokens]) of words with several possible readings.
+  List<int> get ambiguousIndexes => [for (var i = 0; i < tokens.length; i++) if (tokens[i].ambiguous) i];
+
+  /// The romaji line with [choices] (token index -> chosen katakana reading) applied; ambiguous
+  /// words without a choice keep all their readings ('ashita/asu').
+  String romajiWith(Map<int, String> choices) {
+    final core = <CoreToken>[];
+    for (var i = 0; i < tokens.length; i++) {
+      final t = tokens[i];
+      var rom = t.romaji;
+      final pick = choices[i];
+      if (pick != null) {
+        for (final c in t.candidates) {
+          if (c.reading == pick) rom = c.romaji;
+        }
+      }
+      final kind = t.reading == null && !t.uncertain && t.lemma == null
+          ? (t.surface.trim().isEmpty ? TokenKind.space : TokenKind.punct)
+          : TokenKind.word;
+      core.add(CoreToken(t.surface, t.reading, rom, t.uncertain, kind: kind));
+    }
+    return joinRomaji(core);
+  }
 }
 
 /// Looks a word up in an external dictionary (JMdict) and returns its readings (kana).
@@ -108,7 +155,16 @@ class RomajiEngine {
     await _applyFallback(core);
     final tokens = [
       for (final t in core)
-        RomajiToken(surface: t.surface, reading: t.reading, romaji: t.romaji, uncertain: t.uncertain, lemma: t.lemma, pos: t.pos),
+        RomajiToken(
+          surface: t.surface,
+          reading: t.reading,
+          romaji: t.romaji,
+          uncertain: t.uncertain,
+          lemma: t.lemma,
+          pos: t.pos,
+          candidates: t.cands ?? const [],
+          rule: t.rule,
+        ),
     ];
     return RomajiResult(romaji: joinRomaji(core), tokens: tokens, hasUncertain: core.any((t) => t.uncertain));
   }

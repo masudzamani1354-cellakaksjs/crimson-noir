@@ -2,6 +2,7 @@
 // dictionary readings -> Modified Hepburn. Pure Dart; runs inside the engine's worker isolate.
 import 'counter_readings.g.dart';
 import 'kana_hepburn.dart';
+import 'reading_tables.g.dart';
 
 /// One morpheme from the analyzer (IPADIC feature columns).
 class Morph {
@@ -43,18 +44,54 @@ class Morph {
   bool get inflecting => pos == '動詞' || pos == '形容詞' || pos == '助動詞';
 }
 
+/// One possible reading of an ambiguous word (all of them come from JMdict, never guessed).
+class ReadingCand {
+  ReadingCand(this.reading, this.romaji, this.lemma, this.dictReading);
+
+  /// Reading of the whole token, katakana (開いた -> アイタ).
+  final String reading;
+  final String romaji;
+
+  /// JMdict written form to look the meaning up by (開いた -> 開く; 何で -> 何で or 何).
+  final String lemma;
+
+  /// Hiragana reading of [lemma] for this candidate (あく), selects the JMdict entry and senses.
+  final String dictReading;
+
+  List<Object?> toWire() => [reading, romaji, lemma, dictReading];
+  static ReadingCand fromWire(List<Object?> w) => ReadingCand(w[0] as String, w[1] as String, w[2] as String, w[3] as String);
+}
+
 /// A word-level token produced by the engine (plain data so it can cross isolates).
 class CoreToken {
-  CoreToken(this.surface, this.reading, this.romaji, this.uncertain, {this.kind = TokenKind.word, this.lemma, this.pos});
+  CoreToken(this.surface, this.reading, this.romaji, this.uncertain, {this.kind = TokenKind.word, this.lemma, this.pos, this.cands, this.rule});
   final String surface;
   final String? lemma; // dictionary form of the word's head morpheme (食べ -> 食べる)
   final String? pos; // IPADIC part of speech of the head morpheme
-  final String? reading; // katakana
+  String? reading; // katakana
   String romaji;
   bool uncertain;
   final TokenKind kind;
 
-  List<Object?> toWire() => [surface, reading, romaji, uncertain, kind.index, lemma, pos];
+  /// Two or more JMdict readings that fit here (most frequent first); null when the reading is
+  /// certain. While set, [romaji] is all of them joined by '/'.
+  List<ReadingCand>? cands;
+
+  /// Name of the certain context rule that fixed the reading ('nan+counter', 'tsuitachi', ...).
+  String? rule;
+
+  bool get ambiguous => cands != null && cands!.length > 1;
+
+  /// Fix the reading to candidate [i] (a certain rule or a context choice).
+  void choose(int i, String rule) {
+    final c = cands![i];
+    reading = c.reading;
+    romaji = c.romaji;
+    cands = null;
+    this.rule = rule;
+  }
+
+  List<Object?> toWire() => [surface, reading, romaji, uncertain, kind.index, lemma, pos, cands?.map((c) => c.toWire()).toList(), rule];
   static CoreToken fromWire(List<Object?> w) => CoreToken(
     w[0] as String,
     w[1] as String?,
@@ -63,6 +100,8 @@ class CoreToken {
     kind: TokenKind.values[w[4] as int],
     lemma: w[5] as String?,
     pos: w[6] as String?,
+    cands: (w[7] as List?)?.map((x) => ReadingCand.fromWire((x as List).cast<Object?>())).toList(),
+    rule: w[8] as String?,
   );
 }
 
@@ -101,11 +140,6 @@ const Map<String, String> punctMap = {
   '》': '»',
   '♪': '♪',
   '〇': '0',
-};
-
-/// Readings IPADIC gets wrong for modern standard usage, corrected to JMdict's primary reading.
-const Map<String, String> readingOverrides = {
-  '日本': 'ニホン', // IPADIC: ニッポン; JMdict lists にほん first (both valid)
 };
 
 const String _numeralChars = '〇一二三四五六七八九十百千万何';
@@ -181,6 +215,7 @@ bool _attaches(_Group g, Morph m) {
     case '名詞':
       if (m.pos1 == '数') return _isNumber(prev);
       if (m.pos1 == '接尾') return true;
+      if (m.surface == '月' && _isNumber(prev)) return true; // 4月: IPADIC reads 月 after digits as つき
       return false;
   }
   return false;
@@ -197,7 +232,7 @@ List<CoreToken> wordsFromMorphs(List<Morph> morphs) {
       groups.add(_Group(m));
     }
   }
-  return [
+  final out = [
     for (final g in groups)
       for (final t in _groupToTokens(g))
         t.kind == TokenKind.word
@@ -208,29 +243,85 @@ List<CoreToken> wordsFromMorphs(List<Morph> morphs) {
                 t.uncertain,
                 lemma: _lemmaOf(g),
                 pos: g.morphs.firstWhere((m) => m.pos != '接頭詞', orElse: () => g.head).pos,
+                cands: t.cands,
+                rule: t.rule,
               )
             : t,
   ];
+  applyContextRules(out);
+  return out;
 }
 
-List<CoreToken> _groupToTokens(_Group g) {
-  if (g.morphs.length == 1) {
-    final m = g.head;
-    if (_isSpace(m)) return [CoreToken(m.surface, null, m.surface.contains('\n') ? '\n' : ' ', false, kind: TokenKind.space)];
-    if (_isPunct(m) && (punctMap.containsKey(m.surface) || !isKana(m.surface))) {
-      final p = punctMap[m.surface];
-      final ascii = _toAsciiWidth(m.surface);
-      return [CoreToken(m.surface, null, p ?? ascii, false, kind: TokenKind.punct)];
+/// Certain context rules (each one unit-tested). Anything they do not cover stays ambiguous.
+///  * 何 + だ/です/の/と/ど -> なん (何だ, 何です, 何の, 何と言った, 何ど…), except 何と何 (nani to nani,
+///    also when IPADIC took 何と as the adverb なんと)
+///  * `<number>月` + 一日 -> ついたち (四月一日 shigatsu tsuitachi)
+/// (何 + counter -> なん is applied while reading the counter compound; 何で stays ambiguous.)
+void applyContextRules(List<CoreToken> ts) {
+  CoreToken? word(int i) => (i >= 0 && i < ts.length && ts[i].kind == TokenKind.word) ? ts[i] : null;
+  for (var i = 0; i < ts.length; i++) {
+    final t = ts[i];
+    if (t.surface == '何と' && t.pos == '副詞' && !t.ambiguous) {
+      // IPADIC reads 何と as the adverb なんと; in 何と何 ("what and what") it is なに + と.
+      final n = word(i + 1);
+      if (n != null && n.surface.startsWith('何')) {
+        t.reading = 'ナニト';
+        t.romaji = 'nani to';
+        t.rule = 'nani-to-nani';
+      }
+      continue;
+    }
+    if (!t.ambiguous) continue;
+    if (t.surface == '何') {
+      final n = word(i + 1);
+      const after = ['だ', 'です', 'の', 'と', 'ど'];
+      if (n != null && after.any(n.surface.startsWith)) {
+        final nn = word(i + 2);
+        final naniToNani = n.surface == 'と' && nn != null && nn.surface.startsWith('何');
+        final k = t.cands!.indexWhere((c) => c.reading == 'ナン');
+        if (!naniToNani && k >= 0) t.choose(k, 'nan-before-${after.firstWhere(n.surface.startsWith)}');
+      }
+      continue;
+    }
+    if (const {'一日', '1日', '１日'}.contains(t.surface)) {
+      final p = word(i - 1);
+      final k = t.cands!.indexWhere((c) => c.reading == 'ツイタチ');
+      if (p != null && k >= 0 && RegExp(r'^([0-9０-９]{1,2}|[一二三四五六七八九十]{1,3}|何)月$').hasMatch(p.surface)) {
+        t.choose(k, 'tsuitachi');
+      }
     }
   }
-  // Numeral + counter compound with a JMdict reading (一人 = hitori, 3日 = mikka).
-  final counter = _counterReading(g);
-  if (counter != null) {
-    final rom = readingToHepburn(counter.$1)!;
-    return [CoreToken(g.surface, toKatakana(counter.$1), rom, !counter.$2)];
-  }
+}
 
-  // Build the word's romaji morph by morph, keeping digits/latin verbatim.
+/// Reading of one morpheme (katakana) with JmdictFurigana boundary marks when they matter.
+String? _morphReading(Morph m) {
+  String? r = m.reading;
+  if (r == null && isKana(m.surface)) r = toKatakana(m.surface); // kana spells its own reading
+  if (r == null) return null;
+  return _marked(m.surface, r) ?? r;
+}
+
+/// [reading] of [form] with its '|' marks from the boundary table, or null when none apply.
+String? _marked(String form, String reading) {
+  final list = boundaryReadings[form];
+  if (list == null) return null;
+  final h = toHiragana(reading);
+  for (final m in list) {
+    if (m.replaceAll('|', '') == h) return toKatakana(m);
+  }
+  return null;
+}
+
+class _Rendered {
+  _Rendered(this.romaji, this.reading, this.uncertain, this.hasReading);
+  final String romaji;
+  final String reading;
+  final bool uncertain;
+  final bool hasReading;
+}
+
+/// Romaji of a word group from one reading per morpheme (null = no reading for that morpheme).
+_Rendered _render(_Group g, List<String?> readings) {
   final pieces = <String>[];
   final reading = StringBuffer();
   var kanaRun = StringBuffer();
@@ -250,30 +341,29 @@ List<CoreToken> _groupToTokens(_Group g) {
 
   for (var i = 0; i < g.morphs.length; i++) {
     final m = g.morphs[i];
-    String? r = readingOverrides[m.surface] ?? m.reading;
+    final r = readings[i];
+    if (r == '') continue; // folded into an earlier morpheme's reading (counter compounds)
     final ascii = _toAsciiWidth(m.surface);
-    if (r == null && isKana(m.surface)) r = toKatakana(m.surface); // kana spells its own reading
     if (r == null && RegExp(r'^[\x21-\x7E]+$').hasMatch(ascii)) {
       flushKana();
       pieces.add(ascii);
       reading.write(ascii);
       continue;
     }
-    if (r == null || !isKana(r)) {
+    if (r == null || !isKana(r.replaceAll('|', ''))) {
       uncertain = true;
       hasReading = false;
       continue;
     }
-    reading.write(r);
+    reading.write(r.replaceAll('|', ''));
+    // A prefix and a suffix are their own morphemes: no long vowel across them (お家 = ouchi).
+    if (i > 0 && kanaRun.isNotEmpty && (g.morphs[i - 1].pos == '接頭詞' || m.pos1 == '接尾')) kanaRun.write('|');
     kanaRun.write(r);
   }
   final last = g.last;
   flushKana(verbFinal: last.pos == '動詞' && last.cform == '基本形');
+  if (uncertain || pieces.isEmpty) return _Rendered(g.surface, reading.toString(), true, hasReading);
 
-  if (uncertain || pieces.isEmpty) {
-    // No dictionary reading: show the original text flagged, never a guess.
-    return [CoreToken(g.surface, hasReading ? reading.toString() : null, g.surface, true)];
-  }
   var rom = pieces.join(' ');
   // Particles: は→wa, へ→e, を→o (only when the analyzer says it is a particle).
   if (g.morphs.every((m) => m.pos == '助詞')) {
@@ -292,15 +382,147 @@ List<CoreToken> _groupToTokens(_Group g) {
     // 田中さん -> Tanaka-san
     final suffixStart = g.morphs.indexWhere((m) => m.pos1 == '接尾' && m.pos2 == '人名');
     if (suffixStart > 0) {
-      final a = readingToHepburn(g.morphs.take(suffixStart).map((m) => m.reading ?? toKatakana(m.surface)).join());
-      final b = readingToHepburn(g.morphs.skip(suffixStart).map((m) => m.reading ?? toKatakana(m.surface)).join());
+      String part(Iterable<int> idx) => idx.map((i) => readings[i] ?? toKatakana(g.morphs[i].surface)).join();
+      final a = readingToHepburn(part(Iterable.generate(suffixStart)));
+      final b = readingToHepburn(part(Iterable.generate(g.morphs.length - suffixStart, (i) => i + suffixStart)));
       if (a != null && b != null) rom = '$a-$b';
     }
   }
   if (g.head.pos1 == '固有名詞' && g.head.known && rom.isNotEmpty) {
     rom = rom[0].toUpperCase() + rom.substring(1);
   }
-  return [CoreToken(g.surface, reading.toString(), rom, false)];
+  return _Rendered(rom, reading.toString(), false, true);
+}
+
+List<CoreToken> _groupToTokens(_Group g) {
+  if (g.morphs.length == 1) {
+    final m = g.head;
+    if (_isSpace(m)) return [CoreToken(m.surface, null, m.surface.contains('\n') ? '\n' : ' ', false, kind: TokenKind.space)];
+    if (_isPunct(m) && (punctMap.containsKey(m.surface) || !isKana(m.surface))) {
+      final p = punctMap[m.surface];
+      final ascii = _toAsciiWidth(m.surface);
+      return [CoreToken(m.surface, null, p ?? ascii, false, kind: TokenKind.punct)];
+    }
+  }
+  // Numeral + counter compound with JMdict readings (一人 = hitori, 3日 = mikka, 何本 = nanbon),
+  // possibly followed by more suffixes (一日中 = ichinichi + jū).
+  final counter = _counterReading(g);
+  if (counter != null) {
+    final (key, list, k, rule) = counter;
+    final rest = [for (final m in g.morphs.skip(k)) _morphReading(m)];
+    final cands = <ReadingCand>[];
+    for (final r in list) {
+      final rr = _render(g, [_marked(key, r) != null ? toKatakana(_marked(key, r)!) : toKatakana(r), for (var i = 1; i < k; i++) '', ...rest]);
+      if (!rr.uncertain && !cands.any((c) => c.romaji == rr.romaji)) cands.add(ReadingCand(rr.reading, rr.romaji, key, r));
+    }
+    if (cands.isEmpty) return [CoreToken(g.surface, null, g.surface, true)];
+    if (cands.length == 1) return [CoreToken(g.surface, cands.single.reading, cands.single.romaji, false, rule: rule)];
+    return [CoreToken(g.surface, cands.first.reading, cands.map((c) => c.romaji).join('/'), false, cands: cands)];
+  }
+  final nanCounter = _nanCounter(g);
+  if (nanCounter != null) return [nanCounter];
+
+  final base = [for (final m in g.morphs) _morphReading(m)];
+  final r0 = _render(g, base);
+  if (r0.uncertain) {
+    // No dictionary reading: show the original text flagged, never a guess.
+    return [CoreToken(g.surface, r0.hasReading ? r0.reading : null, g.surface, true)];
+  }
+  // 何で: なんで "why" or なにで "by what"; only the meaning of the sentence decides.
+  if (g.morphs.length == 1 && g.surface == '何で') {
+    return [
+      CoreToken(g.surface, 'ナンデ', 'nande/nani de', false, cands: [
+        ReadingCand('ナンデ', 'nande', '何で', 'なんで'),
+        ReadingCand('ナニデ', 'nani de', '何', 'なに'),
+      ]),
+    ];
+  }
+  final amb = _ambiguity(g);
+  if (amb != null) {
+    final (idx, options) = amb;
+    final cands = <ReadingCand>[];
+    for (final o in options) {
+      final rs = [...base]..[idx] = o.$1;
+      final r = _render(g, rs);
+      if (r.uncertain || cands.any((c) => c.romaji == r.romaji)) continue;
+      cands.add(ReadingCand(r.reading, r.romaji, o.$2, o.$3));
+    }
+    if (cands.length > 1) {
+      return [CoreToken(g.surface, r0.reading, cands.map((c) => c.romaji).join('/'), false, cands: cands)];
+    }
+  }
+  return [CoreToken(g.surface, r0.reading, r0.romaji, false)];
+}
+
+/// Coarse part-of-speech class of a morpheme, matching gen_reading_tables.py's classes.
+String _posClass(Morph m) {
+  switch (m.pos) {
+    case '動詞':
+      return 'V';
+    case '形容詞':
+      return 'A';
+    case '接頭詞':
+      return 'P';
+    case '助詞':
+    case '助動詞':
+    case '記号':
+      return 'X';
+    case '名詞':
+      return m.pos1 == '接尾' ? 'S' : 'N';
+  }
+  return 'N';
+}
+
+/// First morpheme of [g] with two or more JMdict readings that fit its part of speech:
+/// (morpheme index, [(morpheme reading katakana with marks, lemma, lemma reading hiragana)]).
+/// Conjugated words are looked up by their dictionary form (開いた -> 開く: ひらいた / あいた).
+(int, List<(String, String, String)>)? _ambiguity(_Group g) {
+  for (var i = 0; i < g.morphs.length; i++) {
+    final m = g.morphs[i];
+    final r = m.reading;
+    if (r == null || !m.surface.runes.any(isKanji) || _isNumber(m)) continue;
+    final cls = _posClass(m);
+    var table = ambiguousReadings[m.surface];
+    var lemma = m.surface;
+    var tailS = '';
+    var tailB = '';
+    if (table == null && m.inflecting && m.basic != '*' && m.basic != m.surface) {
+      table = ambiguousReadings[m.basic];
+      lemma = m.basic;
+      var p = 0;
+      while (p < m.surface.length && p < m.basic.length && m.surface[p] == m.basic[p]) {
+        p++;
+      }
+      tailS = m.surface.substring(p);
+      tailB = m.basic.substring(p);
+      if (p == 0 || !isKana(tailB) || (tailS.isNotEmpty && !isKana(tailS))) table = null;
+      if (tailS.isNotEmpty && !r.endsWith(toKatakana(tailS))) table = null;
+    }
+    if (table == null) continue;
+    final out = <(String, String, String)>[];
+    String? morphReading(String dictHira) {
+      if (lemma == m.surface) return toKatakana(dictHira);
+      if (!dictHira.endsWith(tailB)) return null;
+      return toKatakana(dictHira.substring(0, dictHira.length - tailB.length)) + toKatakana(tailS);
+    }
+
+    for (final (hira, classes) in table) {
+      if (!classes.contains(cls)) continue;
+      final mr = morphReading(hira);
+      if (mr == null) continue;
+      // ゆく (行く) has no onbin form of its own: 行った/行って are read いっ-, never ゆっ-.
+      if (lemma != m.surface && hira.endsWith('ゆく') && tailS.startsWith('っ')) continue;
+      out.add((_marked(lemma, hira) != null && lemma == m.surface ? _marked(lemma, hira)! : mr, lemma, hira));
+    }
+    if (out.isEmpty) continue;
+    // The analyzer's own reading is an IPADIC dictionary reading: keep it among the candidates.
+    if (!out.any((o) => o.$1.replaceAll('|', '') == r)) {
+      final own = lemma == m.surface ? toHiragana(r) : toHiragana(r.substring(0, r.length - tailS.length)) + tailB;
+      out.add((_morphReading(m) ?? r, lemma, own));
+    }
+    if (out.length > 1) return (i, out);
+  }
+  return null;
 }
 
 String? _lemmaOf(_Group g) {
@@ -311,18 +533,60 @@ String? _lemmaOf(_Group g) {
   return g.surface;
 }
 
-(String, bool)? _counterReading(_Group g) {
-  if (g.morphs.length < 2) return null;
-  final counter = g.last;
-  if (!(counter.pos == '名詞' && counter.pos1 == '接尾')) return null;
-  final nums = g.morphs.sublist(0, g.morphs.length - 1);
-  if (!nums.every(_isNumber)) return null;
-  var numeral = nums.map((m) => _toAsciiWidth(m.surface)).join();
+bool _isCounter(Morph m) => m.pos == '名詞' && (m.pos1 == '接尾' || m.surface == '月');
+
+/// Numeral (or 何) + counter at the start of [g] -> (JMdict key, readings, morphemes used, rule)
+/// from counter_readings.g.dart. 何 + a counter JMdict does not list reads like 三 + that counter
+/// (さん -> なん: 三本 さんぼん / 何本 なんぼん, 三階 さんがい / 何階 なんがい), when 三's reading is certain.
+(String, List<String>, int, String?)? _counterReading(_Group g) {
+  final nan = g.head.surface == '何';
+  var n = nan ? 1 : 0;
+  if (!nan) {
+    while (n < g.morphs.length && _isNumber(g.morphs[n])) {
+      n++;
+    }
+  }
+  if (n == 0 || n >= g.morphs.length) return null;
+  var numeral = g.morphs.take(n).map((m) => _toAsciiWidth(m.surface)).join();
   if (RegExp(r'^\d+$').hasMatch(numeral)) {
     numeral = _intToKanji(int.parse(numeral)) ?? numeral;
   }
   if (!numeral.split('').every(_numeralChars.contains)) return null;
-  return counterReadings['$numeral${counter.surface}'];
+  if (nan && g.morphs[1].pos2 != '助数詞') return null;
+  // Longest numeral + counter (+ suffix) spelling JMdict has: 一日中 before 一日.
+  var end = n;
+  while (end < g.morphs.length && _isCounter(g.morphs[end])) {
+    end++;
+  }
+  for (var k = end; k > n; k--) {
+    final key = numeral + g.morphs.sublist(n, k).map((m) => m.surface).join();
+    final list = counterReadings[key];
+    if (list != null) return (key, list, k, nan ? 'nan+counter' : null);
+  }
+  if (nan) {
+    final c = g.morphs[1].surface;
+    final san = counterReadings['三$c'];
+    if (san != null && san.length == 1 && san.single.startsWith('さん')) {
+      return ('何$c', ['なん${san.single.substring(2)}'], 2, 'nan+counter(三)');
+    }
+  }
+  return null;
+}
+
+/// 何 + counter missing from JMdict: なん + the counter's reading. Certain only when the counter
+/// cannot change its first sound after なん (rendaku/handakuten hits k-, s-, t-, h- rows:
+/// 何本 なんぼん, 何杯 なんばい); otherwise the token is flagged uncertain instead of guessed.
+CoreToken? _nanCounter(_Group g) {
+  if (g.morphs.length != 2 || g.head.surface != '何') return null;
+  final c = g.last;
+  if (!_isCounter(c) || c.pos2 != '助数詞' || c.reading == null) return null;
+  final cr = c.reading!;
+  const changeable = 'カキクケコサシスセソタチツテトハヒフヘホ';
+  if (changeable.contains(cr[0])) return CoreToken(g.surface, null, g.surface, true);
+  final reading = 'ナン|$cr';
+  final rom = readingToHepburn(reading);
+  if (rom == null) return null;
+  return CoreToken(g.surface, reading.replaceAll('|', ''), rom, false, rule: 'nan+counter');
 }
 
 /// Join token romaji into one line with natural spacing.

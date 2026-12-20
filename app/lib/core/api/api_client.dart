@@ -39,9 +39,15 @@ abstract class CrimsonApi {
   Future<ModelRouterConfig> setRouterOrder(List<String>? order);
 }
 
+/// POST /v1/readings: which candidate reading an ambiguous word has in its sentence
+/// (features/readings/reading_resolver.dart). Separate from [CrimsonApi] so fakes need not grow.
+abstract class ReadingsApi {
+  Future<Map<String, dynamic>> readings(Map<String, dynamic> body);
+}
+
 typedef ErrorSink = void Function(ApiException e);
 
-class ApiClient implements CrimsonApi {
+class ApiClient implements CrimsonApi, ReadingsApi {
   ApiClient({
     required this.config,
     Dio? dio,
@@ -75,6 +81,11 @@ class ApiClient implements CrimsonApi {
   final ErrorSink? onError;
   final void Function()? onSuccess;
   final int maxRetries;
+
+  /// Extra fields for /v1/translate (the romaji engine's ambiguous words as reading_queries, so the
+  /// translation call also picks their readings), and a hook that receives the raw response.
+  Future<Map<String, dynamic>> Function(TranslateRequest req)? translateExtras;
+  void Function(Map<String, dynamic> json)? onTranslated;
 
   Dio get dio => _dio;
 
@@ -187,16 +198,25 @@ class ApiClient implements CrimsonApi {
 
   @override
   Future<TranslationResult> translate(TranslateRequest req, {CancelToken? cancelToken}) async {
+    var extras = const <String, dynamic>{};
+    try {
+      extras = await translateExtras?.call(req) ?? const {};
+    } catch (_) {
+      /* reading queries are optional */
+    }
     final j = await _request(
       'POST',
       '/v1/translate',
-      body: req.toJson(),
+      body: {...req.toJson(), ...extras},
       receiveTimeout: receiveTimeoutFor(req.text),
       cancelToken: cancelToken,
       // A long text that timed out is retried once only, to save quota.
       retries: req.isLong ? 1 : maxRetries,
     );
     final r = TranslationResult.fromJson(j);
+    try {
+      onTranslated?.call(j);
+    } catch (_) {}
     if (r.chunks.isEmpty &&
         (r.translationNatural == null || r.translationNatural!.trim().isEmpty) &&
         (r.japaneseText == null || r.japaneseText!.trim().isEmpty)) {
@@ -240,6 +260,15 @@ class ApiClient implements CrimsonApi {
     final j = await _request('PUT', '/v1/router', body: {'order': (order == null || order.isEmpty) ? null : order}, retries: 0, receiveTimeout: const Duration(seconds: 20));
     return ModelRouterConfig.fromJson(j);
   }
+
+  @override
+  Future<Map<String, dynamic>> readings(Map<String, dynamic> body) => _request(
+    'POST',
+    '/v1/readings',
+    body: body,
+    receiveTimeout: const Duration(seconds: 60),
+    retries: 1,
+  );
 
   @override
   Future<String> setup({required String setupCode, required String geminiKey}) async {

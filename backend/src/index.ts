@@ -8,6 +8,7 @@ import { checkToken, handleSetup } from "./auth";
 import { handleDictionaryExplain } from "./dictionary";
 import { handleHealth } from "./health";
 import { handleRouterConfig } from "./routercfg";
+import { handleReadings } from "./readings";
 import { GeminiProvider } from "./providers/gemini";
 import type { FetchLike } from "./providers/types";
 import { loadModels, Router } from "./router";
@@ -75,7 +76,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return finish(json(r.body, r.status));
     }
 
-    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router"];
+    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router", "/v1/readings"];
     if (!known.includes(path)) {
       const e = makeError("bad_request", "not found");
       e.message_fa = "چنین مسیری وجود ندارد.";
@@ -132,6 +133,8 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
     let r;
     if (path === "/v1/translate") {
       r = await handleTranslate(body, { kv, router, requestId, kvWriteBudget: num(env.KV_WRITE_BUDGET, LIMITS.kvWriteBudget) });
+    } else if (path === "/v1/readings") {
+      r = await handleReadings(body, router, requestId);
     } else if (path === "/v1/analyze") {
       r = await handleAnalyze(body, router, requestId);
     } else {

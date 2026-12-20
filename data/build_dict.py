@@ -11,9 +11,12 @@ Inputs (downloaded by build_assets.sh into --cache):
                       sequence numbers by stephenmk/yomitan-jlpt-vocab (CC BY-SA 4.0)
   kanji.json          davidluzgouveia/kanji-data (MIT): new-JLPT (N5..N1) levels for kanji,
                       also derived from Jonathan Waller's lists
+  JmdictFurigana.json.tar.gz  Doublevil/JmdictFurigana (CC BY-SA 4.0): reading aligned kanji by
+                      kanji; gives the morpheme boundaries for the romaji column (小売 = kouri)
 
 Everything in the database comes from these sources; nothing is generated or guessed except the
-romaji column, which is a deterministic kana->Hepburn conversion (data/hepburn.py).
+romaji column, which is a deterministic kana->Hepburn conversion (data/hepburn.py) that does not
+join vowels across a morpheme boundary (data/furigana.py).
 """
 from __future__ import annotations
 
@@ -34,6 +37,7 @@ from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hepburn import fold_romaji, is_kana, reading_to_hepburn  # noqa: E402
+from furigana import boundary_readings  # noqa: E402
 
 COMMON_PRI = {'news1', 'ichi1', 'spec1', 'spec2', 'gai1'}
 SCHEMA_VERSION = 1
@@ -375,6 +379,12 @@ def main():
     log(f'{len(entries)} entries, {len(ents)} tag codes ({time.time() - t0:.0f}s)')
     db.executemany('INSERT INTO tag VALUES(?,?)', sorted(ents.items()))
     jlpt = load_jlpt_vocab(args.cache)
+    try:
+        boundaries = boundary_readings(args.cache)  # (kanji form, reading) -> reading with '|' marks
+    except (OSError, StopIteration) as e:
+        log('WARNING no JmdictFurigana, romaji without morpheme boundaries:', e)
+        boundaries = {}
+    log(f'{len(boundaries)} readings with morpheme boundaries')
 
     entry_rows, form_rows, sense_rows, ex_rows = [], [], [], []
     gloss_fts, romaji_fts = [], []
@@ -390,10 +400,19 @@ def main():
                               None, None))
         romajis = []
         for i, r in enumerate(e['kana']):
-            rom = reading_to_hepburn(r['text'], is_verb=is_v5u) if is_kana(r['text']) else None
+            spell = r['text']
+            if boundaries and not r['nokanji']:
+                # the boundary marks of the first spelling this reading applies to (小売 こ|うり)
+                for k in (r['restr'] or [k['text'] for k in e['kanji']]):
+                    if (k, spell) in boundaries:
+                        spell = boundaries[(k, spell)]
+                        break
+            rom = reading_to_hepburn(spell, is_verb=is_v5u) if is_kana(r['text']) else None
             if rom is None:
                 no_romaji += 1
             romajis.append(rom)
+            if spell != r['text']:
+                romajis.append(reading_to_hepburn(r['text'], is_verb=is_v5u))  # also findable as kōri
             restr = '|'.join(r['restr']) or ('-' if r['nokanji'] else None)
             form_rows.append((seq, 1, i, r['text'], ','.join(r['info']) or None, ','.join(r['pri']) or None,
                               restr, rom))

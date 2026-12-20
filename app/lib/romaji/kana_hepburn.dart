@@ -7,6 +7,8 @@
 ///  * long vowels: おう / おお -> ō, うう -> ū, katakana ー -> macron on the previous vowel.
 ///    aa / ii / ee / ei are not joined (場合 = baai, 先生 = sensei), per Modified Hepburn.
 ///  * a verb whose dictionary form ends in う keeps it (思う = omou): pass [verbFinalU].
+///  * '|' marks a morpheme boundary (小売 = こ|うり = kouri, not kōri): a vowel right after it is never
+///    merged into the previous syllable; sokuon and n' still work across it, and it is not written.
 /// Particle rules (は→wa, へ→e, を→o) depend on part of speech and are applied by the engine.
 library;
 
@@ -231,9 +233,15 @@ String? kanaToHepburn(String kana, {bool verbFinalU = false}) {
   final chars = k.runes.map(String.fromCharCode).toList();
   final syl = <_Syl>[];
   var sokuon = false;
+  var boundary = false;
   var i = 0;
   while (i < chars.length) {
     final ch = chars[i];
+    if (ch == '|') {
+      boundary = true;
+      i++;
+      continue;
+    }
     if (ch == 'ッ') {
       sokuon = true;
       i++;
@@ -276,7 +284,8 @@ String? kanaToHepburn(String kana, {bool verbFinalU = false}) {
       }
       sokuon = false;
     }
-    syl.add(_Syl(r, ch, bare: r.length == 1 && 'アイウエオ'.contains(ch)));
+    syl.add(_Syl(r, ch, bare: !boundary && r.length == 1 && 'アイウエオ'.contains(ch)));
+    boundary = false;
   }
   // Long vowels (おう, おお, うう).
   final out = <_Syl>[];

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
+import '../features/readings/reading_resolver.dart';
 import 'api/api_client.dart';
 import 'connectivity/connectivity_service.dart';
 import 'offline_queue.dart';
@@ -50,6 +51,18 @@ class AppServices {
         return false;
       }
     };
+    // Context choice for words with several readings (cached; never asked offline).
+    try {
+      final readings = await ReadingResolver.open();
+      readings
+        ..api = api
+        ..isOnline = (() => connectivity.deviceOnline);
+      api
+        ..translateExtras = readings.translateExtras
+        ..onTranslated = readings.absorbTranslation;
+    } catch (_) {
+      /* without the cache the romaji shows every reading unresolved */
+    }
     final queue = TranslationQueue(db: db, api: api, connectivity: connectivity);
     final s = AppServices(settings: settings, db: db, connectivity: connectivity, api: api, queue: queue);
     _instance = s;

@@ -27,6 +27,8 @@ JLPT_VOCAB_REV="b062d4e38c4bdd0950ae1d4ec55f04b176182e03"   # github.com/stephen
 JLPT_KANJI_REV="00fd7079c3890f430759536f91aa5e854ec0ca4f"   # github.com/davidluzgouveia/kanji-data
 JLPT_VOCAB_BASE="https://raw.githubusercontent.com/stephenmk/yomitan-jlpt-vocab/${JLPT_VOCAB_REV}/original_data"
 JLPT_KANJI_URL="https://raw.githubusercontent.com/davidluzgouveia/kanji-data/${JLPT_KANJI_REV}/kanji.json"
+FURIGANA_TAG="${FURIGANA_TAG:-2.3.1+2026-11-25}"                     # github.com/Doublevil/JmdictFurigana
+FURIGANA_URL="https://github.com/Doublevil/JmdictFurigana/releases/download/${FURIGANA_TAG/+/%2B}/JmdictFurigana.json.tar.gz"
 
 fetch() { # fetch URL DEST [FALLBACK_URL] — skip when cached and non-empty
   local url="$1" dest="$2" fb="${3:-}"
@@ -45,11 +47,13 @@ fetch "$KANJIDIC_URL" "$CACHE/kanjidic2.xml.gz" "$KANJIDIC_FALLBACK_URL"
 fetch "$KANJIVG_URL" "$CACHE/kanjivg-main.zip"
 for n in 1 2 3 4 5; do fetch "$JLPT_VOCAB_BASE/n$n.csv" "$CACHE/n$n.csv"; done
 fetch "$JLPT_KANJI_URL" "$CACHE/kanji.json"
+fetch "$FURIGANA_URL" "$CACHE/JmdictFurigana.json.tar.gz"
 
 # sanity checks on what we downloaded
 gzip -t "$CACHE/JMdict_e_examp.gz"
 gzip -t "$CACHE/kanjidic2.xml.gz"
 python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).testzip()" "$CACHE/kanjivg-main.zip"
+python3 -c "import tarfile,sys; tarfile.open(sys.argv[1]).getmembers()" "$CACHE/JmdictFurigana.json.tar.gz"
 
 cat > "$CACHE/sources.json" <<JSON
 {
@@ -57,7 +61,8 @@ cat > "$CACHE/sources.json" <<JSON
   "kanjidic2": {"url": "$KANJIDIC_URL", "license": "CC BY-SA 4.0 (EDRDG)"},
   "kanjivg": {"url": "$KANJIVG_URL", "license": "CC BY-SA 3.0 (Ulrich Apel, KanjiVG)"},
   "jlpt_vocab": {"url": "$JLPT_VOCAB_BASE", "license": "CC BY-SA 4.0; lists by Jonathan Waller (tanos.co.uk, CC BY)"},
-  "jlpt_kanji": {"url": "$JLPT_KANJI_URL", "license": "MIT (David Luz Gouveia); levels from Jonathan Waller"}
+  "jlpt_kanji": {"url": "$JLPT_KANJI_URL", "license": "MIT (David Luz Gouveia); levels from Jonathan Waller"},
+  "jmdict_furigana": {"url": "$FURIGANA_URL", "license": "CC BY-SA 4.0 (Doublevil/JmdictFurigana, derived from JMdict)"}
 }
 JSON
 
@@ -77,6 +82,8 @@ def one(q, *a):
     assert r is not None, q
     return r
 assert one("SELECT romaji FROM form WHERE text='がっこう'")[0] == "gakkō"
+assert one("SELECT f.romaji FROM form f JOIN form k ON k.entry_id=f.entry_id AND k.kind=0 WHERE k.text='小売' AND f.text='こうり'")[0] == "kouri"
+assert one("SELECT f.romaji FROM form f JOIN form k ON k.entry_id=f.entry_id AND k.kind=0 WHERE k.text='湖' AND f.text='みずうみ'")[0] == "mizuumi"
 assert one("SELECT count(*) FROM entry")[0] > 150000
 assert one("SELECT count(*) FROM stroke")[0] > 6000
 assert one("SELECT count(*) FROM kanji WHERE jlpt IS NOT NULL")[0] > 2000
@@ -85,6 +92,15 @@ assert one("SELECT rowid FROM gloss_fts WHERE gloss_fts MATCH 'school' LIMIT 1")
 assert one("SELECT count(*) FROM stroke WHERE ch IN ('あ','ア','学')")[0] == 3
 print("checks  ok")
 PY
+
+# The romaji engine's generated tables come from this database + JmdictFurigana. They are committed;
+# CN_REGEN_TABLES=1 rewrites them (after a JMdict update), otherwise a difference is only reported.
+for gen in counter_readings reading_tables; do
+  if [[ $gen == counter_readings ]]; then python3 "$HERE/gen_counter_readings.py" "$TMP_DB" > "$BUILD_DIR/$gen.g.dart"
+  else python3 "$HERE/gen_reading_tables.py" "$TMP_DB" "$CACHE" > "$BUILD_DIR/$gen.g.dart"; fi
+  if [[ -n "${CN_REGEN_TABLES:-}" ]]; then cp "$BUILD_DIR/$gen.g.dart" "$ROOT/app/lib/romaji/$gen.g.dart"; echo "tables  $gen.g.dart regenerated"
+  elif ! cmp -s "$BUILD_DIR/$gen.g.dart" "$ROOT/app/lib/romaji/$gen.g.dart"; then echo "NOTE    $gen.g.dart differs from this JMdict build (rerun with CN_REGEN_TABLES=1)"; fi
+done
 
 gzip -9 -n -c "$TMP_DB" > "$OUT_DIR/dict.sqlite.gz.part"
 mv "$OUT_DIR/dict.sqlite.gz.part" "$OUT_DIR/dict.sqlite.gz"

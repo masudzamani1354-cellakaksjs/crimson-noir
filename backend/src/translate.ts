@@ -8,6 +8,7 @@ import { detectLanguage, type Lang } from "./detect";
 import { asArray, asString, parseModelJson } from "./jsonparse";
 import { normalizePersianDeep } from "./persian";
 import { buildTranslatePrompt, type TranslateTask } from "./prompts";
+import { parseReadingAnswers, validateTranslateQueries, withReadingQueries, type ReadingAnswer, type ReadingQuery } from "./readings";
 import { Router, RouterError } from "./router";
 import { recordCacheHit, recordKvWrite, kvWritesToday } from "./stats";
 import { clipEnd, sha256Hex } from "./util";
@@ -35,6 +36,7 @@ interface PieceOut {
   uncertainty: Uncertainty[];
   glossary: Gloss[];
   model: string;
+  readings?: ReadingAnswer[];
 }
 
 export interface ChunkOut {
@@ -54,6 +56,9 @@ export interface TranslateBody {
   mode?: unknown;
   register?: unknown;
   want_literal?: unknown;
+  /** Ambiguous words from the app's romaji engine, answered in the same model call (see readings.ts). */
+  reading_queries?: unknown;
+  want_gloss_fa?: unknown;
 }
 
 export interface Result {
@@ -128,6 +133,13 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
   if (input.mode !== undefined && !["standard", "manga"].includes(input.mode as string)) return bad("mode باید standard یا manga باشد.", d.requestId);
   const register = input.register === "casual" ? "casual" : "formal";
   const wantLiteral = input.want_literal === true;
+  let readingQueries: ReadingQuery[] = [];
+  if (input.reading_queries !== undefined) {
+    const v = validateTranslateQueries(input.reading_queries, typeof input.text === "string" ? input.text : "");
+    if ("error" in v) return bad(v.error, d.requestId);
+    readingQueries = v.queries;
+  }
+  const wantGlossFa = input.want_gloss_fa === true;
 
   const detected: Lang | null = detectLanguage(text);
   const warnings: string[] = [];
@@ -149,7 +161,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
     if (hit) {
       recordCacheHit();
       const body = JSON.parse(hit);
-      return { status: 200, body: { ...body, request_id: d.requestId, cached: true } };
+      return { status: 200, body: { ...body, readings: cachedReadings(body.readings, readingQueries), request_id: d.requestId, cached: true } };
     }
   } catch {
     /* cache miss */
@@ -166,7 +178,11 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
   let prev: { source: string; translation: string } | null = null;
   const errors: ClassifiedError[] = [];
 
-  const translatePiece = async (source: string, retryHint: string | undefined, depth: number): Promise<PieceOut> => {
+  // Each reading query rides with the chunk that contains its sentence (else the first chunk).
+  const queriesFor = (source: string, first: boolean) =>
+    readingQueries.filter((q) => source.includes(q.sentence) || (first && !chunks.some((c) => c.source.includes(q.sentence))));
+  const readingAnswers = new Map<string, ReadingAnswer>();
+  const translatePiece = async (source: string, retryHint: string | undefined, depth: number, queries: ReadingQuery[] = []): Promise<PieceOut> => {
     const task: TranslateTask = {
       direction, mode, register, wantLiteral, source,
       isPartOfLongText: long || depth > 0,
@@ -176,9 +192,14 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
       retryHint,
     };
     try {
-      const r = await d.router.run(buildTranslatePrompt(task), (txt) => parseTranslation(txt, wantLiteral, direction), {
-        timeoutMs: LIMITS.translateTimeoutMs,
-      });
+      const r = await d.router.run(
+        withReadingQueries(buildTranslatePrompt(task), queries, wantGlossFa),
+        (txt) => {
+          const p = parseTranslation(txt, wantLiteral, direction);
+          return p && { ...p, readings: parseReadingAnswers(txt, queries, wantGlossFa).answers };
+        },
+        { timeoutMs: LIMITS.translateTimeoutMs },
+      );
       const v = r.value;
       return {
         ...v,
@@ -191,7 +212,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
       if (e instanceof RouterError && e.final.detail === "truncated" && depth < 2 && source.length > 200) {
         const halves = chunkText(source, Math.ceil(source.length / 2) + 20);
         const parts: PieceOut[] = [];
-        for (const h of halves) parts.push(await translatePiece(h.source, retryHint, depth + 1));
+        for (const h of halves) parts.push(await translatePiece(h.source, retryHint, depth + 1, queries.filter((q) => h.source.includes(q.sentence))));
         const sepT = (i: number) => (i === 0 ? "" : joinSeparator(halves[i].sep_before, target));
         return {
           translation: parts.map((p, i) => sepT(i) + p.translation).join(""),
@@ -199,6 +220,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
           notes: parts.flatMap((p) => p.notes),
           uncertainty: parts.flatMap((p) => p.uncertainty),
           glossary: parts.flatMap((p) => p.glossary),
+          readings: parts.flatMap((p) => p.readings ?? []),
           model: parts[0].model,
         };
       }
@@ -212,13 +234,14 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
       continue;
     }
     try {
-      let piece = await translatePiece(c.source, undefined, 0);
+      const cq = queriesFor(c.source, c.index === 0);
+      let piece = await translatePiece(c.source, undefined, 0, cq);
       let qa = qaPiece(c.source, piece.translation, direction);
       if (qa.severe) {
         // One corrective retry; keep whichever attempt is more complete.
         try {
           const hint = `A previous attempt returned only ${qa.tr} lines for ${qa.src} source lines (or was far too short). Translate EVERY line of SOURCE completely; one output line per source line.`;
-          const again = await translatePiece(c.source, hint, 0);
+          const again = await translatePiece(c.source, hint, 0, cq);
           const qa2 = qaPiece(c.source, again.translation, direction);
           if (qa2.tr > qa.tr || (qa2.tr === qa.tr && again.translation.length > piece.translation.length)) {
             piece = again;
@@ -233,6 +256,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
       modelsUsed[piece.model] = (modelsUsed[piece.model] ?? 0) + 1;
       for (const g of piece.glossary) if (!glossary.has(g.source)) glossary.set(g.source, g.target);
       uncertainty.push(...piece.uncertainty);
+      for (const a of piece.readings ?? []) if (!readingAnswers.has(a.id) || readingAnswers.get(a.id)!.reading === null) readingAnswers.set(a.id, a);
       out.push({
         index: c.index,
         source: c.source,
@@ -283,6 +307,8 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
     translation_literal: literal,
     japanese_text: direction === "ja-fa" ? text : natural,
     uncertainty,
+    // Answers to reading_queries (null reading = not answered or rejected: not one of the candidates).
+    readings: readingQueries.map((q) => readingAnswers.get(q.id) ?? { id: q.id, reading: null, confidence: "low", reason_fa: "", gloss_fa: {} }),
     qa: {
       all_chunks_returned: okCount === out.length,
       chunks_total: out.length,
@@ -309,6 +335,15 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
     }
   }
   return { status: 200, body };
+}
+
+/** Readings stored with a cached translation, for the queries of this request (same id and candidates). */
+function cachedReadings(stored: unknown, queries: ReadingQuery[]): ReadingAnswer[] {
+  const arr = Array.isArray(stored) ? (stored as ReadingAnswer[]) : [];
+  return queries.map((q) => {
+    const a = arr.find((x) => x && x.id === q.id && x.reading !== null && q.candidates.some((c) => c.reading === x.reading));
+    return a ?? { id: q.id, reading: null, confidence: "low", reason_fa: "", gloss_fa: {} };
+  });
 }
 
 function failedChunk(c: Chunk, err: ClassifiedError): ChunkOut {

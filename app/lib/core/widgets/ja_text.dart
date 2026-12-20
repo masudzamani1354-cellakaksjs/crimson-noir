@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import '../../features/readings/reading_widgets.dart';
 import '../../romaji/romaji_engine.dart';
 
 /// Japanese text: always LTR, Noto Sans JP, selectable.
@@ -69,11 +70,16 @@ class RomajiMemo {
 
 /// Romaji line directly under Japanese text: bold, Pearl White, LTR, independently selectable.
 /// Tokens the engine is not sure about are shown in crimson with a dotted underline — never guessed.
+/// Words with several dictionary readings show ALL of them (AmbiguousRomajiLine): the one chosen from
+/// the sentence first and highlighted, the rest in smaller gold; tap one for its own meanings.
 class RomajiText extends StatelessWidget {
-  const RomajiText(this.japanese, {super.key, this.size = 15, this.showLegend = true});
+  const RomajiText(this.japanese, {super.key, this.size = 15, this.showLegend = true, this.autoResolve = true});
   final String japanese;
   final double size;
   final bool showLegend;
+
+  /// Ask the server which reading fits (cached; nothing is asked offline).
+  final bool autoResolve;
 
   static TextStyle style(double size) => TextStyle(
     fontFamily: CN.faFont,
@@ -107,6 +113,9 @@ class RomajiText extends StatelessWidget {
             ),
           );
         }
+        if (r.tokens.any((t) => t.ambiguous)) {
+          return AmbiguousRomajiLine(japanese: japanese, result: r, size: size, showLegend: showLegend, autoResolve: autoResolve);
+        }
         final base = style(size);
         final spans = <InlineSpan>[];
         if (r.tokens.isEmpty) {
@@ -124,7 +133,7 @@ class RomajiText extends StatelessWidget {
             }
             final piece = t.uncertain ? '${t.surface}?' : t.romaji;
             if (piece.isEmpty) continue;
-            if (prev.isNotEmpty && _needsSpace(prev, piece)) spans.add(TextSpan(text: ' ', style: base));
+            if (prev.isNotEmpty && needsRomajiSpace(prev, piece)) spans.add(TextSpan(text: ' ', style: base));
             spans.add(
               TextSpan(
                 text: piece,
@@ -163,14 +172,16 @@ class RomajiText extends StatelessWidget {
     );
   }
 
-  static bool _needsSpace(String a, String b) {
-    if (a.isEmpty || b.isEmpty) return false;
-    if (a.endsWith('\n')) return false;
-    const noSpaceBefore = '.,!?;:)]」』、。！？…~·»>';
-    if (noSpaceBefore.contains(b[0])) return false;
-    if ('([「『«<'.contains(a[a.length - 1])) return false;
-    return true;
-  }
+}
+
+/// Space between two romaji pieces? (none before closing punctuation or after an opening bracket)
+bool needsRomajiSpace(String a, String b) {
+  if (a.isEmpty || b.isEmpty) return false;
+  if (a.endsWith('\n')) return false;
+  const noSpaceBefore = '.,!?;:)]」』、。！？…~·»>';
+  if (noSpaceBefore.contains(b[0])) return false;
+  if ('([「『«<'.contains(a[a.length - 1])) return false;
+  return true;
 }
 
 /// Japanese with its romaji directly underneath.
