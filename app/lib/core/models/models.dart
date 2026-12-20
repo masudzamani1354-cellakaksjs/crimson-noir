@@ -66,6 +66,7 @@ class TranslationChunk {
     this.translationNatural,
     this.translationLiteral,
     this.notesFa = const [],
+    this.model,
   });
   final int index;
   final String source;
@@ -73,12 +74,16 @@ class TranslationChunk {
   final String? translationLiteral;
   final List<String> notesFa;
 
+  /// Model id that produced this chunk (null for a failed chunk).
+  final String? model;
+
   factory TranslationChunk.fromJson(Map<String, dynamic> j) => TranslationChunk(
     index: _int(j['index']) ?? 0,
     source: _str(j['source']) ?? '',
     translationNatural: _str(j['translation_natural']),
     translationLiteral: _str(j['translation_literal']),
     notesFa: _strList(j['notes_fa']),
+    model: _str(j['model']),
   );
 }
 
@@ -123,6 +128,8 @@ class TranslationResult {
     QaReport? qa,
     this.providerId,
     this.providerModel,
+    this.providerLabelFa,
+    this.providersUsed = const {},
     this.cached = false,
   }) : qa = qa ?? QaReport();
 
@@ -139,7 +146,22 @@ class TranslationResult {
   final QaReport qa;
   final String? providerId;
   final String? providerModel;
+  final String? providerLabelFa;
+
+  /// Model id → number of chunks it translated.
+  final Map<String, int> providersUsed;
   final bool cached;
+
+  /// Short label(s) of the model(s) that made this translation, e.g. «3.1 Flash-Lite» or «3.1 Flash-Lite ×۲، Gemma 4 31B ×۱».
+  String? get modelsLabelFa {
+    if (providersUsed.length > 1) {
+      final e = providersUsed.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
+      return e.map((x) => '${modelLabelFa(x.key)} ×${_faDigits(x.value)}').join('، ');
+    }
+    if (providerLabelFa != null && providerLabelFa!.isNotEmpty) return providerLabelFa;
+    if (providerModel != null) return modelLabelFa(providerModel!);
+    return null;
+  }
 
   factory TranslationResult.fromJson(Map<String, dynamic> j) {
     final p = _map(j['provider']);
@@ -157,6 +179,11 @@ class TranslationResult {
       qa: QaReport.fromJson(_map(j['qa'])),
       providerId: _str(p['id']),
       providerModel: _str(p['model']),
+      providerLabelFa: _str(p['label_fa']),
+      providersUsed: {
+        for (final e in _map(j['providers_used']).entries)
+          if (_int(e.value) != null) e.key: _int(e.value)!,
+      },
       cached: j['cached'] == true,
     );
   }
@@ -277,11 +304,18 @@ class PingResult {
 }
 
 class QuotaInfo {
-  QuotaInfo({this.usedToday = 0, this.estLimit});
+  QuotaInfo({this.usedToday = 0, this.estLimit, this.translationsToday = 0});
   final int usedToday;
   final int? estLimit;
-  factory QuotaInfo.fromJson(Map<String, dynamic> j) =>
-      QuotaInfo(usedToday: _int(j['used_today']) ?? 0, estLimit: _int(j['est_limit']));
+  final int translationsToday;
+  factory QuotaInfo.fromJson(Map<String, dynamic> j) => QuotaInfo(
+    usedToday: _int(j['used_today']) ?? 0,
+    estLimit: _int(j['est_limit']),
+    translationsToday: _int(j['translations_today']) ?? 0,
+  );
+
+  /// «۱۲/۲۰» (or just «۱۲» when the limit is unknown).
+  String get usageFa => estLimit != null ? '${_faDigits(usedToday)}/${_faDigits(estLimit!)}' : _faDigits(usedToday);
 }
 
 class ErrorInfo {
@@ -298,9 +332,24 @@ class ErrorInfo {
 }
 
 class ProviderStatus {
-  ProviderStatus({required this.id, required this.model, required this.ok, this.latencyMs, this.error, QuotaInfo? quota})
-    : quota = quota ?? QuotaInfo();
+  ProviderStatus({
+    required this.id,
+    required this.model,
+    required this.ok,
+    this.latencyMs,
+    this.error,
+    QuotaInfo? quota,
+    String? labelFa,
+    this.scarce = false,
+    this.probed = true,
+  }) : quota = quota ?? QuotaInfo(),
+       labelFa = labelFa ?? modelLabelFa(id.isNotEmpty ? id : model);
   final String id, model;
+  final String labelFa;
+
+  /// Low daily quota (≈20/day): the server never probes it live.
+  final bool scarce;
+  final bool probed;
   final bool ok;
   final int? latencyMs;
   final ErrorInfo? error;
@@ -312,7 +361,73 @@ class ProviderStatus {
     latencyMs: _int(j['latency_ms']),
     error: j['error'] is Map ? ErrorInfo.fromJson(_map(j['error'])) : null,
     quota: QuotaInfo.fromJson(_map(j['quota'])),
+    labelFa: _str(j['label_fa']),
+    scarce: j['scarce'] == true,
+    probed: j['probed'] != false,
   );
+}
+
+/// One model the server's router knows (GET /v1/router → catalog).
+class RouterModelInfo {
+  RouterModelInfo({required this.id, required this.labelFa, this.estLimit, this.rpm, this.scarce = false});
+  final String id;
+  final String labelFa;
+  final int? estLimit;
+  final int? rpm;
+  final bool scarce;
+  factory RouterModelInfo.fromJson(Map<String, dynamic> j) {
+    final id = _str(j['id']) ?? '';
+    return RouterModelInfo(
+      id: id,
+      labelFa: _str(j['label_fa']) ?? modelLabelFa(id),
+      estLimit: _int(j['est_limit']),
+      rpm: _int(j['rpm']),
+      scarce: j['scarce'] == true,
+    );
+  }
+}
+
+/// Server-side model order (KV cfg:router).
+class ModelRouterConfig {
+  ModelRouterConfig({required this.order, this.defaultOrder = const [], this.custom = false, this.catalog = const []});
+  final List<String> order;
+  final List<String> defaultOrder;
+  final bool custom;
+  final List<RouterModelInfo> catalog;
+  factory ModelRouterConfig.fromJson(Map<String, dynamic> j) => ModelRouterConfig(
+    order: _strList(j['order']),
+    defaultOrder: _strList(j['default_order']),
+    custom: j['custom'] == true,
+    catalog: _maps(j['catalog']).map(RouterModelInfo.fromJson).toList(),
+  );
+
+  RouterModelInfo? info(String id) {
+    for (final m in catalog) {
+      if (m.id == id) return m;
+    }
+    return null;
+  }
+}
+
+/// Short, readable name for a model id (the server also sends label_fa; this is the fallback).
+String modelLabelFa(String id) {
+  const known = {
+    'gemini-4-hydrogen': 'Hydrogen',
+    'gemini-3.8-flash': '3.8 Flash',
+    'gemini-3.1-flash-lite': '3.1 Flash-Lite',
+    'gemini-3.5-flash-lite': '3.5 Flash-Lite',
+    'gemma-4-31b-it': 'Gemma 4 31B',
+    'gemma-4-26b-a4b-it': 'Gemma 4 26B',
+  };
+  return known[id] ?? id;
+}
+
+String _faDigits(int n) {
+  const fa = '۰۱۲۳۴۵۶۷۸۹';
+  return n.toString().split('').map((c) {
+    final d = int.tryParse(c);
+    return d == null ? c : fa[d];
+  }).join();
 }
 
 /// A classified error with a timestamp (from the server's last_errors or the local log).

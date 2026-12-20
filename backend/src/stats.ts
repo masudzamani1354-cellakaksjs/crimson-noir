@@ -16,6 +16,8 @@ export interface ModelDay {
   input_tokens: number;
   output_tokens: number;
   latency_ms_sum: number;
+  /** Successful calls per endpoint (translate / analyze / explain / health). */
+  by_endpoint_ok?: Record<string, number>;
 }
 
 export interface ErrorEntry {
@@ -66,8 +68,11 @@ function rollPending() {
 export function recordCall(model: string, endpoint: string, ok: boolean, err?: ClassifiedError, usage?: { input_tokens: number; output_tokens: number }, latency = 0) {
   rollPending();
   const m = (pending.models[model] ??= emptyModel());
-  if (ok) m.ok++;
-  else m.errors++;
+  if (ok) {
+    m.ok++;
+    const be = (m.by_endpoint_ok ??= {});
+    be[endpoint] = (be[endpoint] ?? 0) + 1;
+  } else m.errors++;
   if (err) {
     m.by_kind[err.kind] = (m.by_kind[err.kind] ?? 0) + 1;
     recordError(model, endpoint, err);
@@ -122,6 +127,10 @@ function merge(base: StatsDoc, add: StatsDoc): StatsDoc {
       t.input_tokens += m.input_tokens;
       t.output_tokens += m.output_tokens;
       t.latency_ms_sum += m.latency_ms_sum;
+      if (m.by_endpoint_ok) {
+        const be = (t.by_endpoint_ok ??= {});
+        for (const [k, v] of Object.entries(m.by_endpoint_ok)) be[k] = (be[k] ?? 0) + v;
+      }
       for (const [k, v] of Object.entries(m.by_kind)) t.by_kind[k] = (t.by_kind[k] ?? 0) + v;
     }
     for (const [k, v] of Object.entries(add.requests)) out.requests[k] = (out.requests[k] ?? 0) + v;

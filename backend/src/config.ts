@@ -3,7 +3,7 @@
 
 export const VERSION = "1.0.0";
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
-export const PROMPT_VERSION = "p4";
+export const PROMPT_VERSION = "p5";
 
 export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 
@@ -23,48 +23,112 @@ export interface ModelSpec {
   temperature?: number;
   /** Max output tokens for big jobs. */
   max_output_tokens: number;
+  /** Gemini thinkingConfig: level ("minimal"|"low"|"medium"|"high") for Gemini 3+, or a token budget. */
+  thinking?: { level?: string; budget?: number };
+  /** Free-tier requests/minute (router waits up to RPM_WAIT_MAX_MS for a slot, else falls through). */
+  rpm?: number;
+  /** Low daily quota: never probed live by /v1/health (cached status only); usage persisted in KV. */
+  scarce?: boolean;
+  /** Per-call timeout override (ms); the shorter of this and the endpoint timeout is used. */
+  timeout_ms?: number;
+  /** Endpoints this model may serve (default: all). Scarce models serve only "translate". */
+  endpoints?: string[];
+  /** Short Persian label for the app. */
+  label_fa?: string;
 }
 
-export const DEFAULT_MODELS: ModelSpec[] = [
+/**
+ * Every model the router knows (the app's order editor lists these). Live QA 2026-12-20
+ * (tests/quality_cascade_results.md): gemini-4-hydrogen never answered within 90 s (2 timeouts,
+ * 1×503; thinkingLevel "low" is the lowest it accepts), gemini-3.8-flash took 56–68 s with
+ * thinking low and 503'd on 2 of 4 tries. Both are far above the ~30 s budget, so they are in the
+ * catalog (opt-in from Settings → advanced) but NOT in the default order.
+ */
+export const MODEL_CATALOG: ModelSpec[] = [
+  {
+    id: "gemini-4-hydrogen",
+    provider: "gemini",
+    model: "gemini-4-hydrogen",
+    est_limit: 20,
+    rpm: 5,
+    scarce: true,
+    endpoints: ["translate"],
+    timeout_ms: 45000,
+    thinking: { level: "low" },
+    json_schema: true,
+    system_instruction: true,
+    max_output_tokens: 32768,
+    label_fa: "Hydrogen",
+  },
+  {
+    id: "gemini-3.8-flash",
+    provider: "gemini",
+    model: "gemini-3.8-flash",
+    est_limit: 20,
+    rpm: 5,
+    scarce: true,
+    endpoints: ["translate"],
+    timeout_ms: 45000,
+    thinking: { level: "low" },
+    json_schema: true,
+    system_instruction: true,
+    max_output_tokens: 32768,
+    label_fa: "3.8 Flash",
+  },
   {
     id: "gemini-3.1-flash-lite",
     provider: "gemini",
     model: "gemini-3.1-flash-lite",
     est_limit: 500,
+    rpm: 15,
     json_schema: true,
     system_instruction: true,
     max_output_tokens: 16384,
+    label_fa: "3.1 Flash-Lite",
   },
   {
     id: "gemma-4-31b-it",
     provider: "gemini",
     model: "gemma-4-31b-it",
     est_limit: 14400,
+    rpm: 30,
     json_schema: false,
     system_instruction: false,
     temperature: 0.4,
     max_output_tokens: 8192,
-  },
-  {
-    id: "gemma-4-26b-a4b-it",
-    provider: "gemini",
-    model: "gemma-4-26b-a4b-it",
-    est_limit: 14400,
-    json_schema: false,
-    system_instruction: false,
-    temperature: 0.4,
-    max_output_tokens: 8192,
+    label_fa: "Gemma 4 31B",
   },
   {
     id: "gemini-3.5-flash-lite",
     provider: "gemini",
     model: "gemini-3.5-flash-lite",
     est_limit: 500,
+    rpm: 15,
     json_schema: true,
     system_instruction: true,
     max_output_tokens: 16384,
+    label_fa: "3.5 Flash-Lite",
+  },
+  {
+    id: "gemma-4-26b-a4b-it",
+    provider: "gemini",
+    model: "gemma-4-26b-a4b-it",
+    est_limit: 14400,
+    rpm: 30,
+    json_schema: false,
+    system_instruction: false,
+    temperature: 0.4,
+    max_output_tokens: 8192,
+    label_fa: "Gemma 4 26B",
   },
 ];
+
+/** Default order (quality-first among models that answer in time). */
+export const DEFAULT_ORDER = ["gemini-3.1-flash-lite", "gemma-4-31b-it", "gemini-3.5-flash-lite", "gemma-4-26b-a4b-it"];
+export const DEFAULT_MODELS: ModelSpec[] = DEFAULT_ORDER.map((id) => MODEL_CATALOG.find((m) => m.id === id)!);
+
+/** Longest the router waits for a free per-minute slot before falling through to the next model. */
+export const RPM_WAIT_MAX_MS = 15000;
 
 export const LIMITS = {
   /** Max chars of a single translate request. */
@@ -99,6 +163,7 @@ export const KV_KEYS = {
   tokenHash: "cfg:token_hash",
   router: "cfg:router",
   routerState: "state:router",
+  usage: "state:usage",
   stats: "stats:current",
   healthLast: "health:last",
   cachePrefix: "tr:",

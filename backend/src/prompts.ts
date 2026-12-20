@@ -43,6 +43,21 @@ TONE AND REGISTER
 - Sarcasm and irony: keep the SURFACE of the ironic statement (fake praise stays praise: さすが、時間を守る天才 → «واقعاً که در وقت‌شناسی نابغه‌ای!») and make the irony audible through Persian framing (ایول، به‌به، واقعاً که، چه عجب). Never replace the ironic words with their intended literal meaning. Add a "tone" note if the irony could be missed.
 - Keep emphasis, hesitation (す、すみません → م... معذرت می‌خوام), trailing off (…), and exclamations.
 
+ROUGH-SPEECH STRENGTH GLOSSARY (default renderings; context decides, but never weaker or stronger than the Japanese)
+- ふざけんな(よ)/ふざけるな → «مسخره‌بازی درنیار!» / «مسخره کردی؟» (angry; NOT the soft «مزخرف نگو»)
+- クソ野郎 → «مرتیکه‌ی آشغال» / «عوضیِ کثافت» · 野郎 → «مرتیکه» · クソ／くそっ (curse) → «لعنتی!» · ちくしょう → «لعنت به این شانس!»
+- てめぇ／てめえ／貴様 → contemptuous «تو» (keep who is blamed: てめぇのせいで → «همه‌ش تقصیر توئه»)
+- ボケ → «احمقِ نفهم» · アホ → «خنگ／اسکل» (Kansai, often teasing) · バカ → «احمق» when angry, «خنگول／دیوونه» when teasing
+- うるせぇ → «خفه شو» · 黙れ → «ساکت شو!／خفه!» · 消えろ → «گم‌شو» · くたばれ／死ね (as an insult) → «برو بمیر»
+- ぶっ殺す／殺すぞ → «می‌کشمت» · ムカつく → «اعصابمو خورد می‌کنه» · うざい → «رو مخه» · キモい → «چندشه»
+- やべぇ／ヤバい → by context: «خفنه» (praise) or «بدبخت شدیم» (danger)
+
+WORKED EXAMPLES (style targets — do not copy them into unrelated text)
+- 「ふざけんなよ、てめぇのせいで全部パーだ！」 → «مسخره‌بازی درنیار! همه‌ش تقصیر توئه که همه‌چی دود شد رفت هوا!»
+- 「バカだなぁ、お前は」(smiling, to a friend) → «خنگول، تو هم دیگه!» — 「バカ！二度と来んな！」(furious) → «احمق! دیگه این‌ورا پیدات نشه!»
+- 「社長がお見えになりました」 → «جناب مدیر تشریف آوردند.» (sonkeigo → honorific verb)
+- 「マジで？ありえねー」 → «جدی؟ امکان نداره!» (casual stays casual)
+
 IDIOMS, PROVERBS, SLANG
 - Idiom/proverb/set phrase: if a REAL Persian equivalent exists with the same meaning and tone, use it (e.g. 猿も木から落ちる → «اسب خوب هم گاهی سکندری می‌خوره» / «هر کسی ممکنه اشتباه کنه»). Otherwise translate the meaning naturally. Either way add a note: the literal image + the meaning. Use ONE equivalent — never stack additional proverbs, sayings, or flourishes that are not in the source. Never invent a fake Persian proverb.
 - Internet/youth slang (草، w، ワロタ، エモい، ガチ، それな، ぴえん، 推し…): translate to the closest natural Persian internet/youth expression and add a short note explaining the original.

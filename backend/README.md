@@ -41,4 +41,13 @@ npm ci && npx tsc --noEmit && npm test
   Without it the Worker answers 400 (it has no dictionary and won't let the model invent senses).
   Response: `{word, reading, source:"JMdict", ai_translated:true, label_fa, summary_fa, senses:[{sense_index, pos_fa, meanings_fa[], misc_fa[], usage_note_fa, gloss_en[], pos[]}], examples[], warnings_fa[], provider}`.
   Senses not in the input and examples not in the input are removed server-side.
+- `GET /v1/router` (token required) → `{order, default_order, custom, catalog:[{id,label_fa,est_limit,rpm,scarce,endpoints,timeout_ms}], exhausted_until}`.
+  `PUT /v1/router {order:["model-id",…]}` stores KV `cfg:router` (catalog ids only, at least one non-scarce model); `{order:null}` resets.
+- Quality cascade (see `tests/quality_cascade_results.md`): per-model RPM is tracked (scarce models in KV `state:usage`,
+  others in isolate memory to respect the 1,000 KV writes/day); a model at its RPM limit is waited for when a slot frees
+  within 15 s, else skipped; a per-minute 429 with retryDelay ≤ 15 s is waited out; a per-day 429 marks the model exhausted
+  until midnight America/Los_Angeles; a scarce model (≈20/day) is skipped once its tracked usage reaches est_limit,
+  serves `translate` only, and is never probed live by `/v1/health`.
+- `/v1/translate` adds `provider.label_fa`; every chunk carries `model`; `providers_used` maps model → chunks.
+- `/v1/health` adds `providers[].label_fa`, `scarce`, `quota.translations_today`.
 - `/v1/health` adds `providers[].probed`, `providers[].error.fix_fa`, `stats_today`, `cached`; `?force=1` bypasses the 60 s cache.

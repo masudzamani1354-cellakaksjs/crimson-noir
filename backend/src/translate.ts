@@ -1,6 +1,6 @@
 // POST /v1/translate — chunking, context carry-over, QA, reassembly. Never drops a chunk silently.
 
-import { KV_KEYS, LIMITS, PROMPT_VERSION } from "./config";
+import { KV_KEYS, LIMITS, MODEL_CATALOG, PROMPT_VERSION } from "./config";
 import type { KVLike } from "./env";
 import { type ClassifiedError, errorBody, KINDS, makeError } from "./errors";
 import { alignLineStructure, chunkText, countNonEmptyLines, joinSeparator, type Chunk } from "./chunker";
@@ -290,7 +290,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
       length_ratio: Number((trLen / Math.max(1, srcLen)).toFixed(3)),
       warnings_fa: warnings,
     },
-    provider: { id: "gemini", model: primary },
+    provider: { id: "gemini", model: primary, label_fa: MODEL_CATALOG.find((m) => m.id === primary)?.label_fa ?? primary },
     providers_used: modelsUsed,
     router_events: d.router.events,
     cached: false,

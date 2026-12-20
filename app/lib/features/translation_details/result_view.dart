@@ -246,7 +246,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
               if (r.direction == 'auto' || r.detected != null) TagChip('تشخیص: ${r.detected == 'fa' ? 'فارسی' : 'ژاپنی'}'),
               if (r.chunks.length > 1) TagChip('${faDigits(r.chunks.length)} بخش'),
               if (r.cached) const TagChip('از حافظه‌ی سرور', icon: Icons.bolt_rounded, color: CN.gold),
-              if (r.providerModel != null) TagChip(r.providerModel!, icon: Icons.memory_rounded),
+              if (r.modelsLabelFa != null) TagChip('مدل: ${r.modelsLabelFa}', icon: Icons.memory_rounded, color: CN.gold),
               ?widget.headerExtra,
             ],
           ),

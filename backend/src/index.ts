@@ -7,6 +7,7 @@ import { handleAnalyze } from "./analyze";
 import { checkToken, handleSetup } from "./auth";
 import { handleDictionaryExplain } from "./dictionary";
 import { handleHealth } from "./health";
+import { handleRouterConfig } from "./routercfg";
 import { GeminiProvider } from "./providers/gemini";
 import type { FetchLike } from "./providers/types";
 import { loadModels, Router } from "./router";
@@ -74,7 +75,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return finish(json(r.body, r.status));
     }
 
-    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain"];
+    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router"];
     if (!known.includes(path)) {
       const e = makeError("bad_request", "not found");
       e.message_fa = "چنین مسیری وجود ندارد.";
@@ -88,6 +89,13 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       const e = makeError("bad_request", "rate limited");
       e.message_fa = "درخواست‌ها بیش از حد سریع است؛ یک دقیقه صبر کنید.";
       return json(errorBody(e, requestId), 429);
+    }
+
+    if (path === "/v1/router") {
+      recordRequest("router");
+      const body = req.method === "GET" ? null : await readBody();
+      const r = await handleRouterConfig(kv, req.method, body, requestId);
+      return finish(json(r.body, r.status));
     }
 
     const apiKey = await kv.get(KV_KEYS.geminiKey);

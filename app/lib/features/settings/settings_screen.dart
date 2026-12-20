@@ -3,11 +3,11 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
 import '../../core/api/api_errors.dart';
-import '../../core/models/models.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../translator/translator_screen.dart' show QueueSheet;
+import 'model_order_editor.dart';
 
 const appVersion = '1.0.0';
 
@@ -25,9 +25,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool _testing = false;
   String? _testResult;
   bool _testOk = false;
-  HealthReport? _router;
-  bool _routerLoading = false;
-  ApiException? _routerError;
 
   @override
   void dispose() {
@@ -83,7 +80,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       try {
         final h = await AppServices.I.api.health();
         msg += h.overall == 'ok' ? ' توکن درست است و هوش مصنوعی آماده است.' : ' توکن درست است؛ وضعیت مدل‌ها: ${h.overall}.';
-        _router = h;
       } on ApiException catch (e) {
         ok = false;
         msg += ' اما: ${e.kind.titleFa} — ${e.displayFixFa}';
@@ -98,20 +94,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
         setState(() => _testing = false);
         _testOk ? Haptics.light() : Haptics.heavy();
       }
-    }
-  }
-
-  Future<void> _loadRouter() async {
-    setState(() {
-      _routerLoading = true;
-      _routerError = null;
-    });
-    try {
-      _router = await AppServices.I.api.health();
-    } on ApiException catch (e) {
-      _routerError = e;
-    } finally {
-      if (mounted) setState(() => _routerLoading = false);
     }
   }
 
@@ -255,38 +237,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ).stagger(i++),
             _Section(
-              title: 'ترتیب مدل‌ها (روی سرور)',
-              icon: Icons.alt_route_rounded,
+              title: 'پیشرفته',
+              icon: Icons.tune_rounded,
               children: [
-                if (_router == null && !_routerLoading && _routerError == null)
-                  Text(
-                    'ترتیب مسیریابی روی سرور تنظیم می‌شود. برای دیدن آن «دریافت» را بزنید.',
-                    style: TextStyle(fontSize: 13, color: CN.pearlDim),
-                  ),
-                if (_routerLoading) const SkeletonCard(lines: 3, title: false),
-                if (_routerError != null) WarnNote(text: '${_routerError!.kind.titleFa}: ${_routerError!.displayFixFa}'),
-                if (_router != null)
-                  for (var k = 0; k < _router!.providers.length; k++)
-                    ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(
-                        radius: 13,
-                        backgroundColor: CN.crimson.withValues(alpha: 0.15),
-                        child: Text(
-                          faDigits(k + 1),
-                          style: const TextStyle(color: CN.crimson, fontSize: 12, fontWeight: FontWeight.w800),
-                        ),
-                      ),
-                      title: Text(_router!.providers[k].model, textDirection: TextDirection.ltr, textAlign: TextAlign.right),
-                      trailing: TagChip(_router!.providers[k].ok ? 'سالم' : 'خطا', color: _router!.providers[k].ok ? CN.gold : CN.crimson),
-                    ),
-                Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: TextButton.icon(
-                    onPressed: _routerLoading ? null : _loadRouter,
-                    icon: const Icon(Icons.download_rounded, size: 18),
-                    label: const Text('دریافت'),
+                Theme(
+                  data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+                  child: ExpansionTile(
+                    key: const Key('advanced-models'),
+                    tilePadding: EdgeInsets.zero,
+                    childrenPadding: const EdgeInsets.only(bottom: 4),
+                    leading: const Icon(Icons.alt_route_rounded, color: CN.gold),
+                    title: const Text('ترتیب مدل‌های ترجمه (روی سرور)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                    children: const [ModelOrderEditor()],
                   ),
                 ),
               ],

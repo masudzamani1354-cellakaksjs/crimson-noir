@@ -1,16 +1,19 @@
 // Model router: tries models in order with per-kind policies.
 //  • 429 per-day quota  → model marked exhausted until next midnight Pacific (KV, shared)
-//  • 429 per-minute     → short in-memory cooldown, next model
+//  • 429 per-minute     → wait and retry when Google's retryDelay ≤ 15 s, else short cooldown, next model
+//  • own RPM tracking   → model at its RPM limit: wait when a slot frees within 15 s, else next model
+//  • scarce models (≈20 RPD) → skipped once today's tracked usage reaches est_limit; translate only
 //  • 503 / timeout / 5xx / unparseable output → backoff, 2 tries, then next model
 //  • safety block       → next model (never alter the text)
 //  • invalid key / region blocked / no key → stop immediately (no model can succeed)
 //  • truncated output   → stop; caller splits the chunk
 
-import { DEFAULT_MODELS, KV_KEYS, LIMITS, type ModelSpec } from "./config";
+import { DEFAULT_MODELS, KV_KEYS, LIMITS, MODEL_CATALOG, RPM_WAIT_MAX_MS, type ModelSpec } from "./config";
 import type { KVLike } from "./env";
 import { KINDS, makeError, mostRelevant, ProviderError, type ClassifiedError, type ErrorKind } from "./errors";
 import type { CallOpts, Prompt, Provider, ProviderResult } from "./providers/types";
 import { recordCall, recordKvWrite } from "./stats";
+import { loadUsage, noteCall, rpmWaitMs, usedToday, type UsageDoc } from "./usage";
 import { nextPacificMidnight, sleep as realSleep } from "./util";
 
 export interface RouterState {
@@ -57,22 +60,35 @@ export interface RouterSuccess<T> {
   errors: ClassifiedError[];
 }
 
-/** Router order from KV `cfg:router`: ["model-id", ...] or [{id, model, ...overrides}], else defaults. */
+function customSpec(model: string): ModelSpec {
+  return { id: model, provider: "gemini", model, est_limit: 500, json_schema: !model.startsWith("gemma"), system_instruction: !model.startsWith("gemma"), max_output_tokens: 8192 };
+}
+
+/** Resolve one stored router entry ("model-id" or {model, ...overrides}) against the catalog. */
+function resolveEntry(item: unknown): ModelSpec | null {
+  if (typeof item === "string" && item.trim()) {
+    return MODEL_CATALOG.find((m) => m.id === item || m.model === item) ?? customSpec(item.trim());
+  }
+  if (item && typeof item === "object" && typeof (item as any).model === "string") {
+    const it = item as Partial<ModelSpec> & { model: string };
+    const known = MODEL_CATALOG.find((m) => m.model === it.model || m.id === it.id);
+    return { ...(known ?? customSpec(it.model)), ...it, provider: "gemini" } as ModelSpec;
+  }
+  return null;
+}
+
+/** Router order from KV `cfg:router`: ["model-id", ...], [{model, ...overrides}] or {order: [...]}; else defaults. */
 export async function loadModels(kv: KVLike): Promise<ModelSpec[]> {
   try {
     const raw = await kv.get(KV_KEYS.router);
     if (!raw) return DEFAULT_MODELS;
-    const arr = JSON.parse(raw);
-    if (!Array.isArray(arr) || !arr.length) return DEFAULT_MODELS;
+    const j = JSON.parse(raw);
+    const arr = Array.isArray(j) ? j : Array.isArray(j?.order) ? j.order : null;
+    if (!arr || !arr.length) return DEFAULT_MODELS;
     const out: ModelSpec[] = [];
     for (const item of arr) {
-      if (typeof item === "string") {
-        const known = DEFAULT_MODELS.find((m) => m.id === item || m.model === item);
-        out.push(known ?? { id: item, provider: "gemini", model: item, est_limit: 500, json_schema: true, system_instruction: !item.startsWith("gemma"), max_output_tokens: 8192 });
-      } else if (item && typeof item === "object" && typeof item.model === "string") {
-        const known = DEFAULT_MODELS.find((m) => m.model === item.model);
-        out.push({ ...(known ?? { id: item.model, provider: "gemini", model: item.model, est_limit: 500, json_schema: true, system_instruction: true, max_output_tokens: 8192 }), ...item, provider: "gemini" });
-      }
+      const m = resolveEntry(item);
+      if (m && !out.some((x) => x.id === m.id)) out.push(m);
     }
     return out.length ? out : DEFAULT_MODELS;
   } catch {
@@ -126,6 +142,7 @@ export class Router {
   events: RouterEvent[] = [];
   private sleep: (ms: number) => Promise<void>;
   private state: RouterState | null = null;
+  private usage: UsageDoc | null = null;
   constructor(private d: RouterDeps) {
     this.sleep = d.sleep ?? realSleep;
   }
@@ -133,6 +150,16 @@ export class Router {
   async exhaustedNow(): Promise<RouterState> {
     if (!this.state) this.state = await loadRouterState(this.d.kv);
     return this.state;
+  }
+
+  private async usageDoc(): Promise<UsageDoc> {
+    if (!this.usage) this.usage = await loadUsage(this.d.kv);
+    return this.usage;
+  }
+
+  /** Models allowed on this router's endpoint (scarce models serve only "translate" by default). */
+  modelsForEndpoint(): ModelSpec[] {
+    return this.d.models.filter((m) => !m.endpoints || m.endpoints.includes(this.d.endpoint));
   }
 
   /**
@@ -144,7 +171,9 @@ export class Router {
     const state = await this.exhaustedNow();
     const tries = this.d.triesPerModel ?? LIMITS.triesPerModel;
     const base = this.d.backoffBaseMs ?? LIMITS.backoffBaseMs;
-    const models = onlyModel ? this.d.models.filter((m) => m.id === onlyModel) : this.d.models;
+    const usage = await this.usageDoc();
+    const pool = this.modelsForEndpoint();
+    const models = onlyModel ? pool.filter((m) => m.id === onlyModel) : pool;
     let skipped = 0;
     const cooledOnly: ModelSpec[] = [];
 
@@ -154,11 +183,26 @@ export class Router {
         errors.push(makeError("quota_exhausted", `${model.id} skipped (daily quota exhausted)`, null, "skipped"));
         continue;
       }
+      if (model.scarce && usedToday(usage, model.id) >= model.est_limit) {
+        skipped++;
+        errors.push(makeError("quota_exhausted", `${model.id} skipped (${usedToday(usage, model.id)}/${model.est_limit} used today)`, null, "skipped"));
+        continue;
+      }
       if (isCooling(model.id)) {
         skipped++;
         cooledOnly.push(model);
         errors.push(makeError(cooldownKind.get(model.id) ?? "model_overloaded", `${model.id} skipped (cooling down)`, null, "skipped"));
         continue;
+      }
+      const wait = rpmWaitMs(usage, model);
+      if (wait > RPM_WAIT_MAX_MS) {
+        errors.push(makeError("quota_exhausted", `${model.id} skipped (per-minute limit, next slot in ${Math.round(wait / 1000)} s)`, null, "skipped"));
+        this.events.push({ model: model.id, kind: "rpm_skip", http_status: null, detail: `wait ${wait} ms` });
+        continue;
+      }
+      if (wait > 0) {
+        this.events.push({ model: model.id, kind: "rpm_wait", http_status: null, detail: `${wait} ms` });
+        await this.sleep(wait);
       }
       const r = await this.tryModel(model, prompt, parse, opts, tries, base, state, errors);
       if (r) return r;
@@ -196,7 +240,9 @@ export class Router {
         const tCall = Date.now();
         try {
           this.d.budget.remaining--;
-          const result = await this.d.provider.translate(prompt, model, opts);
+          await noteCall(this.d.kv, await this.usageDoc(), model);
+          const callOpts = model.timeout_ms ? { ...opts, timeoutMs: Math.min(opts.timeoutMs, model.timeout_ms) } : opts;
+          const result = await this.d.provider.translate(prompt, model, callOpts);
           const value = parse(result.text);
           if (value !== undefined) {
             recordCall(model.id, this.d.endpoint, true, undefined, result.usage, result.latency_ms);
@@ -217,7 +263,15 @@ export class Router {
           if (err.detail === "per_day") {
             await markExhausted(this.d.kv, model.id);
             state.exhausted[model.id] = nextPacificMidnight();
-          } else coolDown(model.id, Date.now() + (err.retry_after_ms ?? 60000), "quota_exhausted");
+            break;
+          }
+          const ra = err.retry_after_ms ?? 60000;
+          if (ra <= RPM_WAIT_MAX_MS && t + 1 < tries) {
+            this.events.push({ model: model.id, kind: "rpm_wait", http_status: 429, detail: `${ra} ms` });
+            await this.sleep(ra);
+            continue;
+          }
+          coolDown(model.id, Date.now() + ra, "quota_exhausted");
           break;
         }
         if (err.kind === "safety_block") break;

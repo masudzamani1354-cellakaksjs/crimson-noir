@@ -15,7 +15,7 @@ export const SAFETY_CATEGORIES = [
 const SAFETY_FINISH = new Set(["SAFETY", "PROHIBITED_CONTENT", "BLOCKLIST", "SPII", "RECITATION", "IMAGE_SAFETY"]);
 
 /** Capabilities learned at runtime (a model answered 400 to JSON mode / systemInstruction). */
-const learned = new Map<string, { json_schema?: boolean; system_instruction?: boolean; civic?: boolean }>();
+const learned = new Map<string, { json_schema?: boolean; system_instruction?: boolean; civic?: boolean; thinking?: boolean }>();
 
 export function resetLearnedCapabilities() {
   learned.clear();
@@ -38,6 +38,10 @@ export class GeminiProvider implements Provider {
       maxOutputTokens: opts.maxOutputTokens ?? spec.max_output_tokens,
     };
     if (spec.temperature !== undefined) generationConfig.temperature = spec.temperature;
+    const th = learned.get(spec.model)?.thinking === false ? undefined : spec.thinking;
+    if (th && (th.level || th.budget !== undefined)) {
+      generationConfig.thinkingConfig = th.level ? { thinkingLevel: th.level } : { thinkingBudget: th.budget };
+    }
     if (useJson) {
       generationConfig.responseMimeType = "application/json";
       if (prompt.schema) generationConfig.responseSchema = prompt.schema;
@@ -54,8 +58,8 @@ export class GeminiProvider implements Provider {
 
   async translate(prompt: Prompt, spec: ModelSpec, opts: CallOpts): Promise<ProviderResult> {
     const degraded: string[] = [];
-    // Up to 3 capability downgrades (system / json / civic category), each a fresh request.
-    for (let attempt = 0; attempt < 4; attempt++) {
+    // Up to 4 capability downgrades (system / json / thinking / civic category), each a fresh request.
+    for (let attempt = 0; attempt < 5; attempt++) {
       const { body, useJson, useSystem } = this.buildBody(prompt, spec, opts);
       const url = `${GEMINI_BASE}/models/${encodeURIComponent(spec.model)}:generateContent`;
       const ctrl = new AbortController();
@@ -95,6 +99,11 @@ export class GeminiProvider implements Provider {
           if (useJson && /json mode|response_mime_type|responsemimetype|response_schema|responseschema|mime type/.test(lower)) {
             learned.set(spec.model, { ...cur, json_schema: false });
             degraded.push("no_json_mode");
+            continue;
+          }
+          if (spec.thinking && cur.thinking !== false && /thinking[ _]?(config|level|budget)/.test(lower)) {
+            learned.set(spec.model, { ...cur, thinking: false });
+            degraded.push("no_thinking_config");
             continue;
           }
           if (/civic_integrity|harm_category|safety_settings|safetysetting/.test(lower) && cur.civic !== false) {

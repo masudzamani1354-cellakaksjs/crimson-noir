@@ -31,6 +31,12 @@ abstract class CrimsonApi {
   /// backend refuses without it so the model cannot invent senses.
   Future<Map<String, dynamic>> explainWord(String word, {String? reading, Map<String, dynamic>? entry});
   Future<String> setup({required String setupCode, required String geminiKey});
+
+  /// GET /v1/router — the server's model order and catalog.
+  Future<ModelRouterConfig> routerConfig();
+
+  /// PUT /v1/router — store a new order; null or empty resets to the server default.
+  Future<ModelRouterConfig> setRouterOrder(List<String>? order);
 }
 
 typedef ErrorSink = void Function(ApiException e);
@@ -221,6 +227,18 @@ class ApiClient implements CrimsonApi {
       receiveTimeout: const Duration(seconds: 60),
       body: {'word': word, if (reading != null && reading.isNotEmpty) 'reading': reading, 'entry': ?entry},
     );
+  }
+
+  @override
+  Future<ModelRouterConfig> routerConfig() async {
+    final j = await _request('GET', '/v1/router', retries: 1, receiveTimeout: const Duration(seconds: 20));
+    return ModelRouterConfig.fromJson(j);
+  }
+
+  @override
+  Future<ModelRouterConfig> setRouterOrder(List<String>? order) async {
+    final j = await _request('PUT', '/v1/router', body: {'order': (order == null || order.isEmpty) ? null : order}, retries: 0, receiveTimeout: const Duration(seconds: 20));
+    return ModelRouterConfig.fromJson(j);
   }
 
   @override

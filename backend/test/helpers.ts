@@ -4,6 +4,7 @@ import { resetCooldowns } from "../src/router";
 import { resetStatsBuffer } from "../src/stats";
 import { resetHealthCache } from "../src/health";
 import { resetAuthThrottle } from "../src/auth";
+import { resetUsageMemory } from "../src/usage";
 
 export function resetAll() {
   resetLearnedCapabilities();
@@ -11,6 +12,7 @@ export function resetAll() {
   resetStatsBuffer();
   resetHealthCache();
   resetAuthThrottle();
+  resetUsageMemory();
 }
 
 export function geminiBody(payload: unknown, finishReason = "STOP") {

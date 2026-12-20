@@ -74,14 +74,42 @@ class FakeApi implements CrimsonApi {
   @override
   Future<Map<String, dynamic>> explainWord(String word, {String? reading, Map<String, dynamic>? entry}) async => {};
 
+  HealthReport? healthReport;
+
   @override
-  Future<HealthReport> health() async => HealthReport(overall: 'ok');
+  Future<HealthReport> health() async => healthReport ?? HealthReport(overall: 'ok');
 
   @override
   Future<PingResult> ping() async => PingResult(ok: true, latencyMs: 5);
 
   @override
   Future<String> setup({required String setupCode, required String geminiKey}) async => 'tok';
+
+  List<String> routerOrder = ['gemini-3.1-flash-lite', 'gemma-4-31b-it', 'gemini-3.5-flash-lite'];
+  final List<List<String>?> routerWrites = [];
+
+  ModelRouterConfig _routerCfg() => ModelRouterConfig.fromJson({
+    'order': routerOrder,
+    'default_order': ['gemini-3.1-flash-lite', 'gemma-4-31b-it', 'gemini-3.5-flash-lite'],
+    'custom': false,
+    'catalog': [
+      {'id': 'gemini-4-hydrogen', 'label_fa': 'Hydrogen', 'est_limit': 20, 'rpm': 5, 'scarce': true},
+      {'id': 'gemini-3.8-flash', 'label_fa': '3.8 Flash', 'est_limit': 20, 'rpm': 5, 'scarce': true},
+      {'id': 'gemini-3.1-flash-lite', 'label_fa': '3.1 Flash-Lite', 'est_limit': 500, 'rpm': 15},
+      {'id': 'gemma-4-31b-it', 'label_fa': 'Gemma 4 31B', 'est_limit': 14400, 'rpm': 30},
+      {'id': 'gemini-3.5-flash-lite', 'label_fa': '3.5 Flash-Lite', 'est_limit': 500, 'rpm': 15},
+    ],
+  });
+
+  @override
+  Future<ModelRouterConfig> routerConfig() async => _routerCfg();
+
+  @override
+  Future<ModelRouterConfig> setRouterOrder(List<String>? order) async {
+    routerWrites.add(order);
+    if (order != null && order.isNotEmpty) routerOrder = order;
+    return _routerCfg();
+  }
 }
 
 class TestEnv {

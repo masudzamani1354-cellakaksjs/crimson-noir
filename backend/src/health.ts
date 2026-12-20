@@ -9,6 +9,7 @@ import { buildHealthPrompt } from "./prompts";
 import type { Provider } from "./providers/types";
 import { isCooling, loadRouterState } from "./router";
 import { readStats, recordCall, recordKvWrite } from "./stats";
+import { loadUsage, usedToday } from "./usage";
 
 export interface ProviderHealth {
   id: string;
@@ -16,8 +17,10 @@ export interface ProviderHealth {
   status: "ok" | "error";
   latency_ms: number | null;
   error: { kind: string; http_status: number | null; message_fa: string; fix_fa: string; message_raw: string } | null;
-  quota: { used_today: number; est_limit: number };
+  quota: { used_today: number; est_limit: number; translations_today: number };
   probed: boolean;
+  label_fa: string;
+  scarce: boolean;
 }
 
 let memo: { at: number; body: any } | null = null;
@@ -48,15 +51,20 @@ export async function handleHealth(kv: KVLike, provider: Provider | null, models
   }
 
   const state = await loadRouterState(kv);
+  const usageNow = await loadUsage(kv);
   const live = opts.live !== false;
   const results: ProviderHealth[] = await Promise.all(
     models.map(async (m): Promise<ProviderHealth> => {
-      const base = { id: m.id, model: m.model, quota: { used_today: 0, est_limit: m.est_limit } };
+      const base = { id: m.id, model: m.model, label_fa: m.label_fa ?? m.id, scarce: !!m.scarce, quota: { used_today: 0, est_limit: m.est_limit, translations_today: 0 } };
       if (!provider) return { ...base, status: "error", latency_ms: null, error: errOut(makeError("no_key", "no Gemini key stored")), probed: false };
       if ((state.exhausted[m.id] ?? 0) > now || isCooling(m.id)) {
         return { ...base, status: "error", latency_ms: null, error: errOut(makeError("quota_exhausted", "known exhausted / cooling down; not probed", 429)), probed: false };
       }
-      if (!live) return { ...base, status: "ok", latency_ms: null, error: null, probed: false };
+      if (m.scarce && usedToday(usageNow, m.id) >= m.est_limit) {
+        return { ...base, status: "error", latency_ms: null, error: errOut(makeError("quota_exhausted", `${usedToday(usageNow, m.id)}/${m.est_limit} used today; not probed`, 429)), probed: false };
+      }
+      // Scarce models (≈20 requests/day) are never probed live: a probe would burn real quota.
+      if (!live || m.scarce) return { ...base, status: "ok", latency_ms: null, error: null, probed: false };
       const t0 = Date.now();
       try {
         const r = await provider.translate(buildHealthPrompt(), m, { timeoutMs: LIMITS.healthTimeoutMs, maxOutputTokens: 64, plainText: true });
@@ -76,10 +84,12 @@ export async function handleHealth(kv: KVLike, provider: Provider | null, models
   );
 
   const stats = await readStats(kv);
+  const usage = await loadUsage(kv);
   for (const r of results) {
     const s = stats.models[r.id];
     // Calls that reached Google (rejected 429s are not billed, but count them as an upper bound).
-    r.quota.used_today = s ? s.ok + s.errors : 0;
+    r.quota.used_today = Math.max(s ? s.ok + s.errors : 0, usedToday(usage, r.id));
+    r.quota.translations_today = s?.by_endpoint_ok?.translate ?? 0;
   }
   const okCount = results.filter((r) => r.status === "ok").length;
   const overall = okCount === results.length ? "ok" : okCount > 0 ? "degraded" : "down";

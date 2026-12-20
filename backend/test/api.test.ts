@@ -294,3 +294,21 @@ describe("/v1/analyze and /v1/dictionary/explain", () => {
     expect(r.body.warnings_fa.join(" ")).toMatch(/حذف/);
   });
 });
+
+describe("/v1/router", () => {
+  it("requires the token, then reads and writes cfg:router", async () => {
+    const env = makeEnv();
+    const g = echoTranslator();
+    const token = await setup(env, g.fetchFn);
+    expect((await call(env, g.fetchFn, "GET", "/v1/router", undefined, "wrong-token")).status).toBe(401);
+    const r0 = await call(env, g.fetchFn, "GET", "/v1/router", undefined, token);
+    expect(r0.status).toBe(200);
+    expect(r0.body.order[0]).toBe("gemini-3.1-flash-lite");
+    const r1 = await call(env, g.fetchFn, "PUT", "/v1/router", { order: ["gemini-3.8-flash", "gemini-3.1-flash-lite"] }, token);
+    expect(r1.body.order).toEqual(["gemini-3.8-flash", "gemini-3.1-flash-lite"]);
+    expect(JSON.parse((await env.CN_KV.get(KV_KEYS.router))!)).toEqual(["gemini-3.8-flash", "gemini-3.1-flash-lite"]);
+    const tr = await call(env, g.fetchFn, "POST", "/v1/translate", { text: "こんにちは、元気ですか。", direction: "ja-fa" }, token);
+    expect(tr.body.provider).toMatchObject({ model: "gemini-3.8-flash", label_fa: "3.8 Flash" });
+    expect(tr.body.chunks[0].model).toBe("gemini-3.8-flash");
+  });
+});

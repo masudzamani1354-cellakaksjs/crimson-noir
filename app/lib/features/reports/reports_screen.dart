@@ -399,6 +399,21 @@ class _QuotaCard extends StatelessWidget {
             ],
           ),
           if (frac != null) ...[const SizedBox(height: 10), _AnimatedBar(value: frac, color: frac > 0.85 ? CN.crimson : CN.gold)],
+          if (h.providers.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Wrap(
+              key: const Key('per-model-usage'),
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final p in h.providers)
+                  TagChip(
+                    '${p.labelFa}  ${p.quota.usageFa}',
+                    color: (p.quota.estLimit != null && p.quota.usedToday >= p.quota.estLimit!) ? CN.crimson : (p.scarce ? CN.gold : null),
+                  ),
+              ],
+            ),
+          ],
           const SizedBox(height: 6),
           Text(
             'روز سهمیه با نیمه‌شب آمریکا (حدود ۱۱:۳۰ صبح تهران) عوض می‌شود. «حد» تخمینی است.',
@@ -454,11 +469,13 @@ class _ProviderCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: Text(
-                  p.model,
-                  textDirection: TextDirection.ltr,
-                  textAlign: TextAlign.right,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(p.labelFa, style: const TextStyle(fontWeight: FontWeight.w700)),
+                    if (p.labelFa != p.model)
+                      Text(p.model, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 10.5, color: CN.pearlFaint)),
+                  ],
                 ),
               ),
               const SizedBox(width: 8),
@@ -471,11 +488,19 @@ class _ProviderCard extends StatelessWidget {
               if (p.latencyMs != null) Text('تأخیر: ${faDigits(p.latencyMs!)} ms', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
               const Spacer(),
               Text(
-                'امروز: ${faDigits(p.quota.usedToday)}${limit != null ? ' / ${faDigits(limit)}' : ''}',
+                'امروز: ${p.quota.usageFa}',
                 style: TextStyle(fontSize: 12, color: CN.pearlDim),
               ),
             ],
           ),
+          if (p.scarce && !p.probed && p.error == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                'سهمیه‌ی این مدل کم است (حدود ${faDigits(limit ?? 20)} در روز)؛ برای هدر نرفتن، زنده آزمایش نمی‌شود.',
+                style: TextStyle(fontSize: 11.5, color: CN.pearlFaint),
+              ),
+            ),
           if (limit != null && limit > 0) ...[
             const SizedBox(height: 6),
             _AnimatedBar(value: math.min(1, p.quota.usedToday / limit), color: color),
