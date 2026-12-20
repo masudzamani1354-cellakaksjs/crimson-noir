@@ -144,19 +144,29 @@ const kanjiFaSourceLabel = 'ترجمه هوش مصنوعی از KANJIDIC2';
 
 /// Kanji meanings: Persian first (RTL, main), English from KANJIDIC2 below in smaller text, plus the
 /// source label. Falls back to English only when there is no Persian.
+///
+/// The full (non-compact) form is the kanji's detail view: it shows EVERY Persian meaning as a numbered
+/// list (KANJIDIC order, most common first) and every English meaning below, never truncated.
+/// The compact form (headers, cards) shows the first [maxFa] Persian / 3 English meanings with "…".
 class KanjiMeanings extends StatelessWidget {
   const KanjiMeanings(this.kanji, {super.key, this.compact = false, this.maxFa});
   final KanjiInfo kanji;
 
   /// Compact: header use (bigger Persian, short English line, no label).
   final bool compact;
+
+  /// Compact only: how many Persian meanings to show before "…".
   final int? maxFa;
 
   @override
   Widget build(BuildContext context) {
-    final fa = maxFa == null ? kanji.meaningsFa : kanji.meaningsFa.take(maxFa!).toList();
-    final en = compact ? kanji.meanings.take(3).toList() : kanji.meanings;
-    if (fa.isEmpty && en.isEmpty) return const SizedBox.shrink();
+    if (kanji.meaningsFa.isEmpty && kanji.meanings.isEmpty) return const SizedBox.shrink();
+    return compact ? _compact() : _full();
+  }
+
+  Widget _compact() {
+    final fa = kanjiMeaningsPreview(kanji.meaningsFa, maxFa ?? 3, '، ');
+    final en = kanjiMeaningsPreview(kanji.meanings, 3, kanji.meaningsFa.isEmpty ? ', ' : ' · ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
@@ -165,11 +175,11 @@ class KanjiMeanings extends StatelessWidget {
           Directionality(
             textDirection: TextDirection.rtl,
             child: Text(
-              fa.join('، '),
+              fa,
               textAlign: TextAlign.start,
-              maxLines: compact ? 2 : null,
-              overflow: compact ? TextOverflow.ellipsis : null,
-              style: TextStyle(fontSize: compact ? 19 : 17, fontWeight: FontWeight.w700, color: CN.pearl, height: 1.5),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: CN.pearl, height: 1.5),
             ),
           ),
         if (en.isNotEmpty)
@@ -178,17 +188,71 @@ class KanjiMeanings extends StatelessWidget {
             child: Directionality(
               textDirection: TextDirection.ltr,
               child: Text(
-                en.join(fa.isEmpty ? ', ' : ' · '),
+                en,
                 textAlign: TextAlign.start,
-                maxLines: compact ? 1 : null,
-                overflow: compact ? TextOverflow.ellipsis : null,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
                 style: fa.isEmpty
-                    ? TextStyle(fontSize: compact ? 17 : 15.5, fontWeight: FontWeight.w600, color: CN.pearl)
-                    : TextStyle(fontSize: compact ? 12.5 : 13, color: CN.pearlDim),
+                    ? const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: CN.pearl)
+                    : TextStyle(fontSize: 12.5, color: CN.pearlDim),
               ),
             ),
           ),
-        if (fa.isNotEmpty && !compact)
+      ],
+    );
+  }
+
+  Widget _full() {
+    final fa = kanji.meaningsFa;
+    final en = kanji.meanings;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (fa.isNotEmpty)
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: Wrap(
+              spacing: 14,
+              runSpacing: 4,
+              children: [
+                for (var i = 0; i < fa.length; i++)
+                  Text.rich(
+                    key: ValueKey('kanji-fa-$i'),
+                    TextSpan(children: [
+                      TextSpan(
+                        text: '${faDigits(i + 1)}. ',
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: CN.gold.withValues(alpha: 0.85)),
+                      ),
+                      TextSpan(
+                        text: fa[i],
+                        style: TextStyle(
+                          fontSize: i == 0 ? 18 : 16,
+                          fontWeight: i == 0 ? FontWeight.w800 : FontWeight.w600,
+                          color: CN.pearl,
+                          height: 1.5,
+                        ),
+                      ),
+                    ]),
+                  ),
+              ],
+            ),
+          ),
+        if (en.isNotEmpty)
+          Padding(
+            padding: EdgeInsets.only(top: fa.isEmpty ? 0 : 8),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Text(
+                en.join(fa.isEmpty ? ', ' : ' · '),
+                textAlign: TextAlign.start,
+                style: fa.isEmpty
+                    ? const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: CN.pearl)
+                    : TextStyle(fontSize: 13, color: CN.pearlDim, height: 1.4),
+              ),
+            ),
+          ),
+        if (fa.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Row(
@@ -203,6 +267,10 @@ class KanjiMeanings extends StatelessWidget {
     );
   }
 }
+
+/// The first [n] meanings joined by [sep], with "…" when more follow (cards, grids, headers).
+String kanjiMeaningsPreview(List<String> meanings, int n, String sep) =>
+    meanings.length <= n ? meanings.join(sep) : '${meanings.take(n).join(sep)}${sep.trim()}…';
 
 /// Shows the dictionary once its database is ready (extracting it on first launch).
 class DictGate extends StatefulWidget {

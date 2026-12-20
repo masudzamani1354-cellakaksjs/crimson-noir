@@ -572,7 +572,7 @@ class _KanjiChip extends StatelessWidget {
               Directionality(
                 textDirection: TextDirection.rtl,
                 child: Text(
-                  info!.meaningsFa.take(2).join('، '),
+                  kanjiMeaningsPreview(info!.meaningsFa, 2, '، '),
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -583,7 +583,7 @@ class _KanjiChip extends StatelessWidget {
               Directionality(
                 textDirection: TextDirection.ltr,
                 child: Text(
-                  info!.meanings.take(2).join(', '),
+                  kanjiMeaningsPreview(info!.meanings, 2, ', '),
                   textAlign: TextAlign.center,
                   maxLines: info!.meaningsFa.isEmpty ? 2 : 1,
                   overflow: TextOverflow.ellipsis,

@@ -79,6 +79,21 @@ void main() {
       expect(find.text('ترتیب خطوط'), findsOneWidget);
     });
 
+    testWidgets('kanji detail shows ALL Persian meanings and the full English list', (t) async {
+      big(t);
+      final k = DictDb.instance.kanji('行')!;
+      expect(k.meaningsFa.length, greaterThan(4));
+      await t.pumpWidget(wrap(const CharacterDetailScreen(character: '行')));
+      await frames(t, 30);
+      // every Persian meaning is its own numbered item in the detail list (none cut off)
+      for (var i = 0; i < k.meaningsFa.length; i++) {
+        expect(find.byKey(ValueKey('kanji-fa-$i')), findsOneWidget, reason: k.meaningsFa[i]);
+      }
+      expect(find.text(k.meanings.join(' · ')), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 3));
+    });
+
     testWidgets('stroke practice: draw, check, see Persian report', (t) async {
       big(t);
       await t.pumpWidget(wrap(const StrokePracticeScreen(character: '一')));

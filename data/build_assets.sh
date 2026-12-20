@@ -87,7 +87,11 @@ assert one("SELECT f.romaji FROM form f JOIN form k ON k.entry_id=f.entry_id AND
 assert one("SELECT count(*) FROM entry")[0] > 150000
 assert one("SELECT count(*) FROM stroke")[0] > 6000
 assert one("SELECT count(*) FROM kanji WHERE jlpt IS NOT NULL")[0] > 2000
-assert one("SELECT count(*) FROM kanji WHERE jlpt IS NOT NULL AND meanings_fa IS NOT NULL")[0] > 2200
+# every graded (school / jōyō / jinmeiyō) and frequency-ranked kanji has Persian meanings (data/kanji_fa.json)
+no_fa = [r[0] for r in db.execute("SELECT literal FROM kanji WHERE (grade IS NOT NULL OR freq IS NOT NULL) "
+                                  "AND (meanings_fa IS NULL OR meanings_fa = '')")]
+assert not no_fa, f"graded/freq kanji without Persian meanings ({len(no_fa)}): {''.join(no_fa[:80])} — run data/gen_kanji_fa.py"
+assert one("SELECT count(*) FROM kanji WHERE grade IS NOT NULL OR freq IS NOT NULL")[0] > 3000
 assert one("SELECT rowid FROM gloss_fts WHERE gloss_fts MATCH 'school' LIMIT 1")
 assert one("SELECT count(*) FROM stroke WHERE ch IN ('あ','ア','学')")[0] == 3
 print("checks  ok")

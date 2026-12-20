@@ -30,6 +30,7 @@ import re
 import sqlite3
 import sys
 import time
+import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
@@ -460,10 +461,15 @@ def main():
             kfa = json.load(f)
     kanji_rows = []
     for ch, v in kd.items():
-        kanji_rows.append((ch, '; '.join(v['meanings']), '、'.join(v['on']), '、'.join(v['kun']),
+        # CJK compatibility ideographs (e.g. U+FA45 海, grade-10 variants) have no English meanings in
+        # KANJIDIC2: borrow the English and Persian of the unified kanji they normalise to.
+        base = unicodedata.normalize('NFKC', ch)
+        meanings = v['meanings'] or (kd[base]['meanings'] if base != ch and base in kd else [])
+        fa = kfa.get(ch) or (kfa.get(base) if base != ch else None)
+        kanji_rows.append((ch, '; '.join(meanings), '、'.join(v['on']), '、'.join(v['kun']),
                            '、'.join(v['nanori']) or None, v['strokes'], v['grade'], v['freq'], kjlpt.get(ch),
                            v['radical'], json.dumps(comps.get(ch, []), ensure_ascii=False) if ch in comps else None,
-                           '؛ '.join(kfa[ch]) if kfa.get(ch) else None))
+                           '؛ '.join(fa) if fa else None))
     db.executemany('INSERT INTO kanji VALUES(?,?,?,?,?,?,?,?,?,?,?,?)', kanji_rows)
     db.executemany('INSERT INTO stroke VALUES(?,?)',
                    [(ch, zlib.compress(json.dumps({'d': d, 'n': n}, separators=(',', ':')).encode(), 9))

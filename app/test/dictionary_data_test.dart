@@ -79,6 +79,16 @@ void main() {
       expect(k.meaningsFa, isNotEmpty);
       expect(k.meaningsFa.join(' '), contains('یادگیری'));
     });
+    test('kanji Persian meanings are complete (one per KANJIDIC sense, no 1-4 cap)', () {
+      final k = db.kanji('行')!; // going; journey; carry out; conduct; act; line; row; bank
+      expect(k.meaningsFa.length, greaterThanOrEqualTo(6));
+      expect(db.kanji('代')!.meaningsFa.length, greaterThanOrEqualTo(10)); // 11 senses
+      final all = [...db.kanjiByJlpt(5), ...db.kanjiByJlpt(1)];
+      expect(all.where((k) => k.meaningsFa.isEmpty && k.meanings.isNotEmpty), isEmpty);
+      for (final k in all) {
+        expect(k.meaningsFa.join(), isNot(matches(RegExp('[يك]'))), reason: k.literal);
+      }
+    });
     test('stroke data for kana and kanji parses into ordered strokes', () {
       for (final (ch, n) in [('あ', 3), ('ア', 2), ('学', 8), ('書', 10), ('ゃ', 3)]) {
         final s = db.strokes(ch)!;
