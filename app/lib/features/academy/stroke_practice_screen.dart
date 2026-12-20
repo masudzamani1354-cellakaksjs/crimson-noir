@@ -109,19 +109,30 @@ class _PracticeState extends State<_Practice> {
       );
     }
     final r = _report;
+    final complete = _strokes.length >= t.strokes.length;
     return LayoutBuilder(
       builder: (context, box) {
-        final side = math.min(box.maxWidth - 32, 420.0);
+        // The canvas must leave room for the header, the controls right under it and the bottom
+        // insets (system bar + floating nav bar), so the buttons are always on screen.
+        final bottom = cnBottomInset(context);
+        final byHeight = box.maxHeight.isFinite ? box.maxHeight - bottom - 270 - (_queue.length > 1 ? 48 : 0) : 420.0;
+        final side = math.max(200.0, math.min(math.min(box.maxWidth - 32, 420.0), byHeight));
         _canvas = Size(side, side);
         return ListView(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
+          padding: EdgeInsets.fromLTRB(16, 4, 16, bottom),
           children: [
             Row(
               children: [
-                Text(_queue.join(), style: JaText.style(size: 34, weight: FontWeight.w700)),
+                Text(_queue.join(), style: JaText.style(size: 30, weight: FontWeight.w700)),
                 const SizedBox(width: 10),
                 if (isKana(_queue.join()))
-                  Text(kanaRomaji(_queue.join()), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  Flexible(
+                    child: Text(
+                      kanaRomaji(_queue.join()),
+                      overflow: TextOverflow.ellipsis,
+                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
+                    ),
+                  ),
                 const Spacer(),
                 Text('${faDigits(t.strokes.length)} خط', style: TextStyle(color: CN.pearlDim)),
                 IconButton(
@@ -147,8 +158,10 @@ class _PracticeState extends State<_Practice> {
                     ),
                 ],
               ),
-            const SizedBox(height: 6),
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 FilterChip(
                   label: const Text('الگوی کم‌رنگ'),
@@ -156,7 +169,6 @@ class _PracticeState extends State<_Practice> {
                   selectedColor: CN.crimson.withValues(alpha: 0.35),
                   onSelected: (v) => setState(() => _ghost = v),
                 ),
-                const SizedBox(width: 8),
                 FilterChip(
                   label: const Text('نمایش ترتیب'),
                   selected: _showDemo,
@@ -177,7 +189,22 @@ class _PracticeState extends State<_Practice> {
                     )
                   : const SizedBox(width: double.infinity),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
+            Center(
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 250),
+                child: Text(
+                  r != null
+                      ? 'خط‌های قرمزِ چشمک‌زن نقاط ضعف هستند'
+                      : complete
+                      ? 'همهٔ ${faDigits(t.strokes.length)} خط کشیده شد؛ «بررسی» را بزنید'
+                      : 'خط ${faDigits(_strokes.length + 1)} از ${faDigits(t.strokes.length)} را بکشید',
+                  key: ValueKey('hint-${_strokes.length}-${r != null}'),
+                  style: TextStyle(fontSize: 12.5, color: complete && r == null ? CN.gold : CN.pearlDim),
+                ),
+              ),
+            ),
+            const SizedBox(height: 6),
             Center(
               child: SizedBox.square(
                 dimension: side,
@@ -195,44 +222,43 @@ class _PracticeState extends State<_Practice> {
                 ),
               ),
             ),
-            const SizedBox(height: 8),
-            Center(
-              child: Text(
-                r == null
-                    ? 'خط ${faDigits(math.min(_strokes.length + 1, t.strokes.length))} از ${faDigits(t.strokes.length)} را بکشید'
-                    : 'خط‌های قرمزِ چشمک‌زن نقاط ضعف هستند',
-                style: TextStyle(fontSize: 12.5, color: CN.pearlDim),
-              ),
-            ),
             const SizedBox(height: 10),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  OutlinedButton.icon(
+            // Controls right under the canvas: always reachable, 48dp+ targets.
+            Row(
+              children: [
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('practice-undo'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
                     onPressed: _strokes.isEmpty || r != null
                         ? null
-                        : () => setState(() => _strokes = _strokes.sublist(0, _strokes.length - 1)),
+                        : () {
+                            Haptics.tap();
+                            setState(() => _strokes = _strokes.sublist(0, _strokes.length - 1));
+                          },
                     icon: const Icon(Icons.undo_rounded),
-                    label: const Text('برگشت'),
+                    label: const FittedBox(fit: BoxFit.scaleDown, child: Text('برگشت')),
                   ),
-                  const SizedBox(width: 8),
-                  OutlinedButton.icon(
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: OutlinedButton.icon(
+                    key: const Key('practice-clear'),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
                     onPressed: _strokes.isEmpty && r == null ? null : () => setState(_reset),
                     icon: const Icon(Icons.restart_alt_rounded),
-                    label: Text(r == null ? 'پاک کردن' : 'دوباره'),
+                    label: FittedBox(fit: BoxFit.scaleDown, child: Text(r == null ? 'پاک کردن' : 'دوباره')),
                   ),
-                  const SizedBox(width: 8),
-                  FilledButton.icon(
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  flex: 2,
+                  child: _CheckButton(
+                    highlight: complete && r == null,
                     onPressed: _strokes.isEmpty || r != null ? null : () => _check(t),
-                    icon: const Icon(Icons.fact_check_rounded),
-                    label: const Text('بررسی'),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
             if (r != null) ...[
               const SizedBox(height: 16),
@@ -240,6 +266,7 @@ class _PracticeState extends State<_Practice> {
               if (_queue.length > 1 && _idx < _queue.length - 1) ...[
                 const SizedBox(height: 10),
                 FilledButton(
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
                   onPressed: () => setState(() {
                     _idx++;
                     _reset();
@@ -274,7 +301,7 @@ class _PracticeState extends State<_Practice> {
       ('کانجی N5', [for (final k in widget.db.kanjiByJlpt(5, limit: 80)) k.literal]),
     ];
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+      padding: cnPagePadding(context, top: 8),
       children: [
         TextField(
           controller: _pick,
@@ -318,6 +345,34 @@ class _PracticeState extends State<_Practice> {
         ],
       ],
     );
+  }
+}
+
+/// The "check" button; it glows and breathes once every stroke has been drawn.
+class _CheckButton extends StatelessWidget {
+  const _CheckButton({required this.highlight, required this.onPressed});
+  final bool highlight;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget b = FilledButton.icon(
+      key: const Key('practice-check'),
+      style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+      onPressed: onPressed,
+      icon: const Icon(Icons.fact_check_rounded),
+      label: const FittedBox(fit: BoxFit.scaleDown, child: Text('بررسی')),
+    );
+    if (highlight) {
+      b = DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [BoxShadow(color: CN.crimson.withValues(alpha: 0.45), blurRadius: 18)],
+        ),
+        child: b,
+      ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 700.ms, curve: Curves.easeInOut);
+    }
+    return b;
   }
 }
 

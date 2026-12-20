@@ -191,7 +191,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ),
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(16, 18, 16, 120),
+                  padding: cnPagePadding(context, top: 18),
                   sliver: SliverList.list(
                     children: [
                       GoldNote(title: 'نکته‌ی امروز', text: tip).stagger(14),

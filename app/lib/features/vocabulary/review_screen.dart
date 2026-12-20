@@ -98,7 +98,7 @@ class _ReviewState extends State<_Review> {
     }
     final fa = widget.user.persianGloss(e.id);
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      padding: EdgeInsets.fromLTRB(16, 8, 16, cnBottomInset(context, extra: 24)),
       child: Column(
         children: [
           ClipRRect(

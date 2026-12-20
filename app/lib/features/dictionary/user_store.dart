@@ -205,6 +205,14 @@ PRAGMA user_version = 1;
     notifyListeners();
   }
 
+  /// Offline Persian search: entries whose cached AI Persian meanings contain [q], newest first.
+  List<int> searchPersianCache(String q, {int limit = 60}) {
+    final v = normalizePersian(q).trim();
+    if (v.isEmpty) return const [];
+    final rows = _db.select('SELECT entry_id FROM fa_cache WHERE json LIKE ? ORDER BY fetched_at DESC LIMIT ?', ['%$v%', limit]);
+    return [for (final r in rows) r['entry_id'] as int];
+  }
+
   /// Short Persian gloss for lists (first meaning of the first sense), if cached.
   String? persianGloss(int entryId) {
     final j = cachedPersian(entryId);
@@ -231,3 +239,6 @@ PRAGMA user_version = 1;
     for (final r in _db.select('SELECT ch, max(score) AS s FROM practice GROUP BY ch')) r['ch'] as String: r['s'] as int,
   };
 }
+
+/// Arabic yeh/kaf → Persian, and no zero-width non-joiner, so typed and stored Persian compare equal.
+String normalizePersian(String s) => s.replaceAll('ي', 'ی').replaceAll('ك', 'ک').replaceAll('\u200c', ' ').replaceAll(RegExp(r'\s+'), ' ');

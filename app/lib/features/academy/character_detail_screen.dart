@@ -55,7 +55,7 @@ class _Body extends StatelessWidget {
     final playerSize = chars.length == 1 ? (width - 64).clamp(200.0, 340.0) : ((width - 64) / chars.length).clamp(130.0, 200.0);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 110),
+      padding: cnPagePadding(context, extra: 88), // room for the FAB
       children: [
         // big glyph + summary
         Container(
@@ -91,8 +91,8 @@ class _Body extends StatelessWidget {
                           TagChip('${faDigits(templates.fold<int>(0, (a, t) => a + t!.strokes.length))} خط', color: CN.pearl),
                         if (kanji?.jlpt != null) TagChip(jlptLabel(kanji!.jlpt!), color: CN.crimson),
                         if (kanji?.grade != null)
-                          TagChip(kanji!.grade! <= 6 ? 'پایهٔ ${faDigits(kanji.grade!)} مدرسه' : 'جویو (دبیرستان)', color: CN.pearlDim),
-                        if (kanji?.freq != null) TagChip('بسامد #${faDigits(kanji!.freq!)}', color: CN.gold),
+                          TagChip(kanji!.grade! <= 6 ? 'کلاس ${faDigits(kanji.grade!)} دبستان ژاپن' : 'دبیرستان ژاپن', color: CN.pearlDim),
+                        if (kanji?.freq != null) TagChip('رتبهٔ ${faDigits(kanji!.freq!)} در کاربرد', color: CN.gold),
                         if (best != null)
                           TagChip(
                             'بهترین امتیاز ${faDigits(best)}',
@@ -131,7 +131,7 @@ class _Body extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 8),
-              Text('عدد = ترتیب خط · نقطهٔ قرمز = شروع · فلش طلایی = جهت کشیدن', style: TextStyle(fontSize: 11.5, color: CN.pearlDim)),
+              Text('عدد: ترتیب خط، نقطهٔ قرمز: شروع، فلش طلایی: جهت کشیدن', style: TextStyle(fontSize: 11.5, color: CN.pearlDim)),
             ],
           ),
         ).stagger(i++),
@@ -176,13 +176,13 @@ class _Body extends StatelessWidget {
             const SizedBox(height: 4),
             KanjiMeanings(k),
             const SizedBox(height: 12),
-            Text('اون‌یومی (خوانش چینی‌تبار، با کاتاکانا)', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+            Text('خوانش چینی‌تبار (اون‌یومی)، با کاتاکانا', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
             const SizedBox(height: 6),
             k.onyomi.isEmpty
                 ? Text('—', style: TextStyle(color: CN.pearlDim))
                 : Wrap(spacing: 8, runSpacing: 8, children: [for (final r in k.onyomi) readingChip(r, on: true)]),
             const SizedBox(height: 12),
-            Text('کون‌یومی (خوانش ژاپنی؛ بعد از نقطه = اوکوریگانا)', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+            Text('خوانش ژاپنی (کون‌یومی)؛ بخشِ بعد از نقطه با هیراگانا نوشته می‌شود', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
             const SizedBox(height: 6),
             k.kunyomi.isEmpty
                 ? Text('—', style: TextStyle(color: CN.pearlDim))
@@ -243,7 +243,7 @@ class _Body extends StatelessWidget {
       ],
       const SizedBox(height: 10),
       Text(
-        'منابع: KANJIDIC2 (EDRDG)، KanjiVG (CC BY-SA 3.0)، سطح JLPT: فهرست غیررسمی جاناتان والر',
+        'منابع: KANJIDIC2 (EDRDG)، KanjiVG (CC BY-SA 3.0)؛ سطح آزمون JLPT از فهرست غیررسمی جاناتان والر',
         textAlign: TextAlign.center,
         style: TextStyle(fontSize: 11, color: CN.pearlFaint),
       ),

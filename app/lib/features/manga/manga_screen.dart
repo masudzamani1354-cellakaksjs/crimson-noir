@@ -122,10 +122,12 @@ class MangaDialogueView extends StatelessWidget {
                     onPressed: () {
                       Haptics.tap();
                       showModalBottomSheet<void>(
-                        context: context,
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
                         showDragHandle: true,
                         builder: (_) => Padding(
-                          padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
+                          padding: EdgeInsets.fromLTRB(20, 0, 20, sheetBottomInset(context, extra: 24)),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.stretch,

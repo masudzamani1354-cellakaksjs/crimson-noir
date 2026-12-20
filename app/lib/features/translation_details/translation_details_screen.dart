@@ -100,7 +100,7 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
           }
           final r = e.result;
           return ListView(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 110),
+            padding: cnPagePadding(context),
             children: [
               Hero(
                 tag: 'history-${e.id}',

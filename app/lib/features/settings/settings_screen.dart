@@ -109,6 +109,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (!mounted) return;
     final token = await showModalBottomSheet<String>(
       context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
       builder: (_) => const _SetupSheet(),
@@ -150,7 +152,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListenableBuilder(
         listenable: s,
         builder: (context, _) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+          padding: cnPagePadding(context, top: 8),
           children: [
             _Section(
               title: 'اتصال به سرور',
@@ -317,7 +319,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       '${faDigits(AppServices.I.queue.items.length)} مورد',
                       style: TextStyle(fontSize: 12, color: CN.pearlFaint),
                     ),
-                    onTap: () => showModalBottomSheet<void>(context: context, showDragHandle: true, builder: (_) => const QueueSheet()),
+                    onTap: () => showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true, showDragHandle: true, builder: (_) => const QueueSheet()),
                   ),
                 ),
                 ListTile(
@@ -424,7 +429,7 @@ class _SetupSheetState extends State<_SetupSheet> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, 0, 20, MediaQuery.viewInsetsOf(context).bottom + 24),
+      padding: EdgeInsets.fromLTRB(20, 0, 20, sheetBottomInset(context, extra: 24)),
       child: AnimatedSwitcher(
         duration: CN.medium,
         child: _done

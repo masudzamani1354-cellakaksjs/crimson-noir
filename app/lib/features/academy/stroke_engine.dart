@@ -254,9 +254,56 @@ String _fa(String s) {
   return s.replaceAllMapped(RegExp(r'\d'), (m) => fa[int.parse(m[0]!)]);
 }
 
+/// Dynamic-time-warping distance between two resampled polylines: the mean distance along the best
+/// monotone alignment. Unlike a point-by-point comparison it forgives uneven speed, a slightly
+/// longer/shorter stroke and small wobbles, while a different shape or direction still costs a lot.
+double dtwDistance(List<Offset> a, List<Offset> b, {int window = 8}) {
+  final n = a.length, m = b.length;
+  if (n == 0 || m == 0) return kvgSize;
+  const inf = double.infinity;
+  final cost = List.generate(n + 1, (_) => List<double>.filled(m + 1, inf));
+  final steps = List.generate(n + 1, (_) => List<int>.filled(m + 1, 0));
+  cost[0][0] = 0;
+  final w = math.max(window, (n - m).abs());
+  for (var i = 1; i <= n; i++) {
+    final centre = (i * m / n).round();
+    for (var j = math.max(1, centre - w); j <= math.min(m, centre + w); j++) {
+      var best = cost[i - 1][j - 1], len = steps[i - 1][j - 1];
+      if (cost[i - 1][j] < best) {
+        best = cost[i - 1][j];
+        len = steps[i - 1][j];
+      }
+      if (cost[i][j - 1] < best) {
+        best = cost[i][j - 1];
+        len = steps[i][j - 1];
+      }
+      if (best == inf) continue;
+      cost[i][j] = best + (a[i - 1] - b[j - 1]).distance;
+      steps[i][j] = len + 1;
+    }
+  }
+  final total = cost[n][m];
+  if (total == inf) return meanDistance(a, b);
+  return total / math.max(steps[n][m], 1);
+}
+
+/// Tolerance used by [compareStrokes] (KanjiVG units; the box is 109 wide).
+class StrokeTolerance {
+  /// Mean DTW distance up to which a stroke's shape is accepted (≈20% of the box).
+  static const double shapeLimit = 22;
+
+  /// Distance below which a stroke gets full shape credit.
+  static const double freeZone = 9;
+
+  /// Strokes shorter than this (dots, ticks) are never judged on direction.
+  static const double dotLength = 12;
+}
+
 /// Compares user strokes (any coordinate space, e.g. canvas pixels) with template strokes (KanjiVG
-/// space). The user's drawing is aligned to the template's bounding box first (uniform scale +
-/// translation), so writing a bit small or off-centre is not punished; relative shape still is.
+/// space). The whole drawing is aligned to the template first (uniform scale + translation), so
+/// writing small or off-centre is not punished. Each stroke is compared with DTW over resampled
+/// points, with generous thresholds: only a clearly reversed direction, a clearly wrong order, a
+/// wrong count or a clearly different shape are reported.
 StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user, {int samples = 32}) {
   final tRes = [for (final t in template) resample(t, samples)];
   final userClean = user.where((s) => s.isNotEmpty).toList();
@@ -271,7 +318,7 @@ StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user
       alignedUser: const [],
     );
   }
-  // Align user drawing onto the template's bounds.
+  // Align the user's drawing onto the template's bounds (uniform scale keeps proportions).
   final tb = boundsOf(template.expand((s) => s));
   final ub = boundsOf(userClean.expand((s) => s));
   final tSize = math.max(math.max(tb.width, tb.height), 1.0);
@@ -281,16 +328,19 @@ StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user
   final aligned = [for (final s in userClean) s.map(map).toList()];
   final uRes = [for (final s in aligned) resample(s, samples)];
 
-  // Cost matrix: best of forward / reversed mean distance.
   final nT = tRes.length, nU = uRes.length;
-  final fwd = List.generate(nU, (u) => List.generate(nT, (t) => meanDistance(uRes[u], tRes[t])));
-  final rev = List.generate(nU, (u) => List.generate(nT, (t) => meanDistance(uRes[u].reversed.toList(), tRes[t])));
+  final tLen = [for (final t in template) polylineLength(t)];
+  final fwd = List.generate(nU, (u) => List.generate(nT, (t) => dtwDistance(uRes[u], tRes[t])));
+  final rev = List.generate(nU, (u) => List.generate(nT, (t) => dtwDistance(uRes[u].reversed.toList(), tRes[t])));
 
-  // Greedy global matching on the smallest costs (good enough for ≤ 30 strokes).
+  // Assignment: smallest costs first, with a small bias towards the drawing order, so two similar
+  // strokes (三, 川, 二) are not swapped by a wobble and then reported as "wrong order".
   final pairs = <(int, int, double)>[];
   for (var u = 0; u < nU; u++) {
     for (var t = 0; t < nT; t++) {
-      pairs.add((u, t, math.min(fwd[u][t], rev[u][t])));
+      final expectedT = nU == nT ? u : (u * nT / nU).round();
+      final bias = 3.0 * math.min((t - expectedT).abs(), 3);
+      pairs.add((u, t, math.min(fwd[u][t], rev[u][t]) + bias));
     }
   }
   pairs.sort((a, b) => a.$3.compareTo(b.$3));
@@ -302,15 +352,13 @@ StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user
   }
 
   // Order: strokes outside the longest increasing run of template indices (in drawing order) are
-  // out of order. This way one missing stroke does not mark every later stroke as wrong.
+  // out of order. One missing stroke therefore does not mark every later stroke as wrong.
   final drawn = [
     for (var u = 0; u < nU; u++)
       if (uToT.containsKey(u)) uToT[u]!,
   ];
   final inOrder = _longestIncreasing(drawn).toSet();
 
-  const shapeLimit = 13.0; // KanjiVG units (~12% of the box)
-  const startLimit = 18.0;
   final feedback = <StrokeFeedback>[];
   var good = 0.0;
   for (var t = 0; t < nT; t++) {
@@ -321,19 +369,24 @@ StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user
     }
     final issues = <StrokeIssue>{};
     final f = fwd[u][t], r = rev[u][t];
-    final reversed = r < f * 0.75 && (uRes[u].first - tRes[t].first).distance > 12;
+    final ts = tRes[t].first, te = tRes[t].last, us = uRes[u].first;
+    // Reversed only when clearly so: the reversed match is much better AND the pen started near the
+    // template's end rather than its start. Dots and tiny ticks are never judged on direction.
+    final reversed =
+        tLen[t] >= StrokeTolerance.dotLength &&
+        (ts - te).distance >= StrokeTolerance.dotLength &&
+        r < f * 0.6 &&
+        (us - te).distance + 6 < (us - ts).distance;
     if (reversed) issues.add(StrokeIssue.direction);
     if (!inOrder.contains(t)) issues.add(StrokeIssue.order);
-    final d = math.min(f, r);
-    if (d > shapeLimit) issues.add(StrokeIssue.shape);
-    if (!reversed && (uRes[u].first - tRes[t].first).distance > startLimit) issues.add(StrokeIssue.start);
+    final d = reversed ? r : f;
+    if (d > StrokeTolerance.shapeLimit) issues.add(StrokeIssue.shape);
     feedback.add(StrokeFeedback(templateIndex: t, userIndex: u, issues: issues, distance: d));
     // per-stroke credit
     var c = 1.0;
     if (issues.contains(StrokeIssue.direction)) c -= 0.35;
     if (issues.contains(StrokeIssue.order)) c -= 0.25;
-    if (issues.contains(StrokeIssue.start)) c -= 0.1;
-    c -= (d / (shapeLimit * 2.5)).clamp(0.0, 0.6);
+    c -= ((d - StrokeTolerance.freeZone) / 40).clamp(0.0, 0.6);
     good += c.clamp(0.0, 1.0);
   }
   for (var u = 0; u < nU; u++) {

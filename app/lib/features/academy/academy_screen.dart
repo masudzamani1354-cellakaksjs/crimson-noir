@@ -86,7 +86,7 @@ class _KanaGridState extends State<_KanaGrid> {
     var cell = 0;
     final learned = _scores.entries.where((e) => e.value >= 80).length;
     return ListView(
-      padding: const EdgeInsets.fromLTRB(14, 4, 14, 40),
+      padding: cnPagePadding(context, start: 14, end: 14),
       children: [
         Container(
           padding: const EdgeInsets.all(16),
@@ -105,7 +105,7 @@ class _KanaGridState extends State<_KanaGrid> {
                     const Text('روی هر حرف بزنید تا ترتیب خطوطش را ببینید و تمرین کنید.', style: TextStyle(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
                     Text(
-                      'حروفی که با امتیاز ۸۰+ نوشته‌اید طلایی می‌شوند · ${faDigits(learned)} حرف',
+                      'حرف‌هایی که با امتیاز ۸۰ یا بیشتر بنویسید طلایی می‌شوند. تا حالا: ${faDigits(learned)} حرف',
                       style: TextStyle(fontSize: 12, color: CN.pearlDim),
                     ),
                   ],
@@ -251,7 +251,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
 
   @override
   Widget build(BuildContext context) {
-    const levels = [(5, 'N5'), (4, 'N4'), (3, 'N3'), (2, 'N2'), (1, 'N1'), (0, 'سایر')];
+    const levels = [(5, 'N5'), (4, 'N4'), (3, 'N3'), (2, 'N2'), (1, 'N1'), (0, 'دیگر')];
     final searching = _q.text.trim().isNotEmpty;
     return CustomScrollView(
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -301,18 +301,27 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(18, 6, 18, 10),
-            child: Text(
-              searching
-                  ? '${faDigits(_items.length)} نتیجه'
-                  : _level == 0
-                  ? 'کانجی‌های پرکاربرد خارج از فهرست JLPT · ${faDigits(_items.length)}'
-                  : 'سطح N$_level (فهرست غیررسمی جاناتان والر) · ${faDigits(_items.length)} کانجی',
-              style: TextStyle(fontSize: 12, color: CN.pearlDim),
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 250),
+              child: Column(
+                key: ValueKey('lvl-$_level-$searching-${_items.length}'),
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    kanjiLevelTitle(searching ? null : _level, _items.length),
+                    style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w800),
+                  ),
+                  if (!searching) ...[
+                    const SizedBox(height: 2),
+                    Text(kanjiLevelSubtitle(_level, _items.length), style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+                  ],
+                ],
+              ),
             ),
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(14, 0, 14, 40),
+          padding: cnPagePadding(context, start: 14, top: 0, end: 14),
           sliver: SliverGrid.builder(
             gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
               maxCrossAxisExtent: 96,
@@ -367,3 +376,20 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
     );
   }
 }
+
+/// Wraps Latin text (N5, JLPT) in a left-to-right isolate so it never swaps places with Persian
+/// digits around it in a right-to-left line.
+String ltr(String s) => '\u2066$s\u2069';
+
+/// Plain-Persian heading of the kanji list. [level] null = search results.
+String kanjiLevelTitle(int? level, int count) => switch (level) {
+  null => '${faDigits(count)} نتیجه',
+  0 => 'کانجی‌های پرکاربرد دیگر',
+  5 => 'کانجی‌های سطح ${ltr('N5')} (ساده‌ترین)',
+  1 => 'کانجی‌های سطح ${ltr('N1')} (سخت‌ترین)',
+  final l => 'کانجی‌های سطح ${ltr('N$l')}',
+};
+
+String kanjiLevelSubtitle(int level, int count) => level == 0
+    ? '${faDigits(count)} کانجی رایج که در سطح‌بندی آزمون ${ltr('JLPT')} نیامده‌اند (مثلاً در اسم‌ها و روزنامه‌ها)'
+    : '${faDigits(count)} کانجی، بر پایهٔ سطح‌بندی آزمون ${ltr('JLPT')} (فهرست غیررسمی جاناتان والر)';

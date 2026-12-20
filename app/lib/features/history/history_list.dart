@@ -104,7 +104,7 @@ class _HistoryListState extends State<HistoryList> {
                   color: CN.crimson,
                   onRefresh: _load,
                   child: ListView.builder(
-                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 110),
+                    padding: cnPagePadding(context),
                     itemCount: items.length,
                     itemBuilder: (context, i) {
                       final e = items[i];

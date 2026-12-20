@@ -3,6 +3,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
 import '../../core/api/api_errors.dart';
+import '../../core/connectivity/connectivity_service.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
@@ -43,7 +44,7 @@ class _EntryBody extends StatefulWidget {
 class _EntryBodyState extends State<_EntryBody> {
   Map<String, dynamic>? _fa;
   bool _loadingFa = false;
-  ApiException? _faError;
+  String? _faError; // short Persian notice; the offline content stays usable
 
   DictEntry get e => widget.entry;
 
@@ -52,7 +53,8 @@ class _EntryBodyState extends State<_EntryBody> {
     super.initState();
     _fa = widget.user.cachedPersian(e.id);
     widget.user.addListener(_refresh);
-    if (_fa == null && AppServices.isReady && AppServices.I.connectivity.deviceOnline) {
+    // Ask for the AI Persian meaning only when the server is reachable; offline nothing is waited on.
+    if (_fa == null && AppServices.isReady && AppServices.I.connectivity.level == NetLevel.online) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _fetchPersian());
     }
   }
@@ -74,11 +76,20 @@ class _EntryBodyState extends State<_EntryBody> {
       _faError = null;
     });
     try {
-      final j = await AppServices.I.api.explainWord(e.headword, reading: e.reading, entry: e.toExplainJson());
+      final j = await AppServices.I.api
+          .explainWord(e.headword, reading: e.reading, entry: e.toExplainJson())
+          .timeout(const Duration(seconds: 45));
       widget.user.cachePersian(e.id, j);
       if (mounted) setState(() => _fa = j);
-    } on ApiException catch (err) {
-      if (mounted) setState(() => _faError = err);
+    } catch (err) {
+      final offline = err is ApiException && err.kind == ApiErrorKind.offline;
+      if (mounted) {
+        setState(
+          () => _faError = offline
+              ? 'آفلاین هستید؛ معنی فارسی هوش مصنوعی بعداً با اینترنت گرفته می‌شود.'
+              : 'معنی فارسی هوش مصنوعی گرفته نشد (اتصال یا سرور).',
+        );
+      }
     } finally {
       if (mounted) setState(() => _loadingFa = false);
     }
@@ -113,7 +124,7 @@ class _EntryBodyState extends State<_EntryBody> {
     var i = 0;
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 4, 16, 40),
+      padding: cnPagePadding(context),
       children: [
         // ---------------------------------------------------------------- header
         Container(
@@ -244,7 +255,20 @@ class _EntryBodyState extends State<_EntryBody> {
                     child: WarnNote(text: '$w'),
                   ),
               ],
-              if (!_loadingFa && _fa == null && _faError != null) ErrorPanel(error: _faError!, onRetry: _fetchPersian),
+              if (!_loadingFa && _fa == null && _faError != null)
+                Row(
+                  key: const Key('entry-net-note'),
+                  children: [
+                    Icon(Icons.cloud_off_rounded, size: 16, color: CN.pearlDim),
+                    const SizedBox(width: 6),
+                    Expanded(child: Text(_faError!, style: TextStyle(fontSize: 12, color: CN.pearlDim))),
+                    TextButton(
+                      style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
+                      onPressed: _fetchPersian,
+                      child: const Text('تلاش دوباره'),
+                    ),
+                  ],
+                ),
               if (!_loadingFa && _fa == null && _faError == null)
                 Align(
                   alignment: AlignmentDirectional.centerStart,

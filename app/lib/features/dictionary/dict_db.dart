@@ -185,6 +185,10 @@ class DictDb {
   @visibleForTesting
   static void debugUse(DictDb db) => instance = db;
 
+  /// Tests: an unopened instance that goes through the real first-run unpack in [open].
+  @visibleForTesting
+  static DictDb fresh() => DictDb._();
+
   /// Test hook / alternative source: open a database file directly.
   static DictDb openFile(String path) {
     final d = DictDb._();
@@ -222,6 +226,12 @@ class DictDb {
       }
       final dir = await getApplicationSupportDirectory();
       final file = File('${dir.path}/dict-$version.sqlite');
+      // A file left broken by an interrupted first run is thrown away and extracted again.
+      if (file.existsSync() && !_looksValid(file.path)) {
+        try {
+          file.deleteSync();
+        } catch (_) {}
+      }
       if (!file.existsSync()) {
         progress.value = 0;
         final data = await rootBundle.load('assets/db/dict.sqlite.gz');
@@ -247,6 +257,20 @@ class DictDb {
     } catch (e) {
       error = e.toString();
       status.value = DictStatus.failed;
+      return false;
+    }
+  }
+
+  static bool _looksValid(String path) {
+    try {
+      final d = sqlite3.open(path, mode: OpenMode.readOnly);
+      try {
+        d.select('SELECT value FROM meta LIMIT 1');
+        return true;
+      } finally {
+        d.close();
+      }
+    } catch (_) {
       return false;
     }
   }

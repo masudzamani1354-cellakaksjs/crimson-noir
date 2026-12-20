@@ -138,7 +138,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
             color: CN.crimson,
             onRefresh: _c.run,
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 40),
+              padding: cnPagePadding(context, top: 8),
               children: [
                 _StatusOrb(overall: _c.overall, running: _c.running).stagger(i++),
                 const SizedBox(height: 10),

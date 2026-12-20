@@ -168,6 +168,14 @@ CREATE TABLE IF NOT EXISTS reading_gloss(lemma TEXT NOT NULL, reading TEXT NOT N
     return rows.isEmpty ? null : rows.first['fa'] as String;
   }
 
+  /// Words whose cached Persian reading gloss contains [q] (offline Persian dictionary search).
+  List<String> lemmasForGloss(String q, {int limit = 30}) {
+    final v = q.trim();
+    if (v.isEmpty) return const [];
+    final rows = _db.select('SELECT DISTINCT lemma FROM reading_gloss WHERE fa LIKE ? LIMIT ?', ['%$v%', limit]);
+    return [for (final r in rows) r['lemma'] as String];
+  }
+
   void storeGloss(String lemma, String dictReading, String fa) {
     if (fa.trim().isEmpty) return;
     _db.execute('INSERT OR REPLACE INTO reading_gloss VALUES(?, ?, ?, ?)', [lemma, dictReading, fa.trim(), DateTime.now().millisecondsSinceEpoch]);

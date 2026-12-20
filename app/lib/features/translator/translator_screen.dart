@@ -14,7 +14,6 @@ import '../../core/widgets/cn_widgets.dart';
 import '../translation_details/result_view.dart';
 import 'translator_controller.dart';
 
-const double kNavPad = 110;
 
 class TranslatorScreen extends StatelessWidget {
   const TranslatorScreen({super.key});
@@ -123,7 +122,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
             child: ListView(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, kNavPad),
+              padding: cnPagePadding(context),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               children: [
                 if (widget.intro != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: widget.intro!.stagger(i++)),
@@ -439,7 +438,10 @@ class _QueueBanner extends StatelessWidget {
           child: PressableCard(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
             border: CN.gold.withValues(alpha: 0.35),
-            onTap: () => showModalBottomSheet<void>(context: context, showDragHandle: true, builder: (_) => const QueueSheet()),
+            onTap: () => showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true, showDragHandle: true, builder: (_) => const QueueSheet()),
             child: Row(
               children: [
                 q.isRunning

@@ -746,3 +746,41 @@ String faTime(DateTime t) {
   if (y.year == t.year && y.month == t.month && y.day == t.day) return 'دیروز ${faDigits('$hh:$mm')}';
   return faDigits('${t.year}/${t.month.toString().padLeft(2, '0')}/${t.day.toString().padLeft(2, '0')} $hh:$mm');
 }
+
+// =============================================================================================
+// Bottom insets (edge-to-edge): system navigation bar + the app's floating nav bar.
+
+/// Height the floating bottom nav bar takes above the system inset (66 bar + 10 margin).
+const double kFloatingNavHeight = 76;
+
+/// Marks the subtree drawn under the shell's floating nav bar (every tab and the pages pushed
+/// inside a tab). Pages on the root navigator (settings, reports, manga, …) are outside it.
+class FloatingNavScope extends InheritedWidget {
+  const FloatingNavScope({super.key, required super.child});
+  static bool present(BuildContext context) => context.getInheritedWidgetOfExactType<FloatingNavScope>() != null;
+  @override
+  bool updateShouldNotify(FloatingNavScope oldWidget) => false;
+}
+
+/// System bottom inset (gesture bar / 3-button bar) in logical pixels, read from the view so that a
+/// SafeArea or Scaffold higher up cannot hide it.
+double systemBottomInset(BuildContext context) {
+  final view = View.maybeOf(context);
+  final fromView = view == null ? 0.0 : view.viewPadding.bottom / view.devicePixelRatio;
+  return math.max(fromView, MediaQuery.viewPaddingOf(context).bottom);
+}
+
+/// Bottom padding for any scrollable page: system inset + floating nav bar (inside the shell) + [extra].
+double cnBottomInset(BuildContext context, {double extra = 16}) {
+  final nav = FloatingNavScope.present(context) ? kFloatingNavHeight : 0.0;
+  final viaScaffold = MediaQuery.paddingOf(context).bottom; // extendBody already adds the bar here
+  return math.max(systemBottomInset(context) + nav, viaScaffold) + extra;
+}
+
+/// Page padding with the safe bottom inset.
+EdgeInsets cnPagePadding(BuildContext context, {double start = 16, double top = 4, double end = 16, double extra = 16}) =>
+    EdgeInsetsDirectional.fromSTEB(start, top, end, cnBottomInset(context, extra: extra)).resolve(Directionality.of(context));
+
+/// Bottom padding for a modal bottom sheet (it is not under the floating nav bar).
+double sheetBottomInset(BuildContext context, {double extra = 16}) =>
+    systemBottomInset(context) + MediaQuery.viewInsetsOf(context).bottom + extra;

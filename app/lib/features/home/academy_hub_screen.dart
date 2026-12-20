@@ -12,7 +12,7 @@ class AcademyHubScreen extends StatelessWidget {
   static const _items = [
     ('hiragana', 'あ', 'آکادمی هیراگانا', '۴۶ حرف پایه + صداداری‌ها؛ ترتیب خطوط متحرک'),
     ('katakana', 'ア', 'آکادمی کاتاکانا', 'برای واژه‌های خارجی و صداها'),
-    ('kanji', '漢', 'آکادمی کانجی', 'معنی، اون‌یومی، کون‌یومی، اجزا و سطح JLPT'),
+    ('kanji', '漢', 'آکادمی کانجی', 'معنی فارسی، خوانش‌ها، اجزا و سطح آزمون JLPT'),
     ('practice', '筆', 'تمرین نگارش', 'با انگشت بنویسید و خطاهای ترتیب و جهت را ببینید'),
   ];
 
@@ -21,7 +21,7 @@ class AcademyHubScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('آکادمی نگارش'), actions: const [NetIndicator(compact: true)]),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 110),
+        padding: cnPagePadding(context, top: 8),
         children: [
           for (var i = 0; i < _items.length; i++)
             Padding(

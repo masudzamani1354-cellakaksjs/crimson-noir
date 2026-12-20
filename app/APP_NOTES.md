@@ -24,3 +24,19 @@
 ## Tests
 `test/api_error_classification_test.dart`, `test/offline_queue_test.dart`, `test/translator_screen_test.dart`, `test/screens_smoke_test.dart` (shared fakes in `test/helpers.dart`).
 In this sandbox, run them with `NO_PROXY=127.0.0.1,localhost` set, or the test harness's local websocket is blocked.
+
+## 2026-12-20 fixes (offline dictionary, stroke practice, bottom insets)
+- Bottom insets: every scrollable page pads with `cnPagePadding(context)` / `cnBottomInset(context)` (cn_widgets.dart) =
+  system bar (`viewPadding.bottom`, read from the View) + floating nav bar (`kFloatingNavHeight`, only under
+  `FloatingNavScope`, which AppShell puts around the tabs) + 16. Bottom sheets: `useRootNavigator: true`
+  (so they sit above the floating nav bar), `useSafeArea: true`, bottom padding `sheetBottomInset(context)`.
+  Test: test/bottom_insets_test.dart (48 dp system bar, every tab).
+- Dictionary offline: Persian queries search locally first (kanji `meanings_fa`, cached AI meanings in
+  `fa_cache`, cached reading glosses); the AI equivalent search is an optional button / Enter, with a 20 s
+  timeout and a one-line Persian notice on failure. The entry page asks for the AI Persian meaning only when
+  the server is reachable (NetLevel.online). `DictDb.open()` re-extracts a broken dict file.
+  Test: test/dictionary_offline_test.dart (throwing API, device offline, real first-run unpack).
+- Stroke practice: `PracticeCanvas` reads raw pointers (Listener) and claims the gesture arena
+  (EagerGestureRecognizer), so the ListView cannot steal vertical strokes; live ink repaints on every move.
+  Scoring uses DTW with generous thresholds (`StrokeTolerance`). Controls sit right under the canvas (52 dp).
+  Tests: test/practice_canvas_test.dart, test/stroke_tolerance_test.dart.

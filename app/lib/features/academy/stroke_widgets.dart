@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
 
 import '../../app/theme.dart';
 import '../../core/widgets/cn_widgets.dart';
@@ -362,6 +363,12 @@ class _PlayerPainter extends CustomPainter {
 }
 
 /// Finger practice canvas. Reports finished strokes through [onChanged].
+/// Finger-drawing canvas. Every pointer-down starts a new stroke, so any number of strokes can be
+/// drawn (one per stroke of the character) until [enabled] turns false (after "check").
+///
+/// Pointer events are read with a raw [Listener] (no pan slop: the ink starts under the finger and is
+/// repainted on every move), and an eager recognizer claims the gesture arena so the surrounding
+/// scroll view can never steal a vertical stroke.
 class PracticeCanvas extends StatefulWidget {
   const PracticeCanvas({
     super.key,
@@ -385,12 +392,67 @@ class PracticeCanvas extends StatefulWidget {
 
 class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProviderStateMixin {
   List<Offset>? _active;
-  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400))..repeat();
+  int? _pointer;
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
+
+  @override
+  void initState() {
+    super.initState();
+    _syncPulse();
+  }
+
+  @override
+  void didUpdateWidget(covariant PracticeCanvas old) {
+    super.didUpdateWidget(old);
+    _syncPulse();
+    if (!widget.enabled && _active != null) {
+      _active = null;
+      _pointer = null;
+    }
+  }
+
+  void _syncPulse() {
+    // the weak-stroke blink only runs while a report is shown
+    if (widget.report != null) {
+      if (!_pulse.isAnimating) _pulse.repeat();
+    } else if (_pulse.isAnimating) {
+      _pulse.stop();
+    }
+  }
 
   @override
   void dispose() {
     _pulse.dispose();
     super.dispose();
+  }
+
+  void _down(PointerDownEvent e) {
+    if (!widget.enabled || _pointer != null) return; // one finger draws; a second one is ignored
+    _pointer = e.pointer;
+    setState(() => _active = [e.localPosition]);
+  }
+
+  void _move(PointerMoveEvent e) {
+    final a = _active;
+    if (e.pointer != _pointer || a == null) return;
+    if ((e.localPosition - a.last).distance >= 1.0) setState(() => a.add(e.localPosition));
+  }
+
+  void _up(PointerEvent e) {
+    if (e.pointer != _pointer) return;
+    final a = _active;
+    _pointer = null;
+    _active = null;
+    if (a == null || !widget.enabled) {
+      setState(() {});
+      return;
+    }
+    final stroke = a.length > 1 && polylineLength(a) >= 2
+        ? a
+        // a tap: a dot stroke (e.g. dakuten) as a tiny segment
+        : [a.first, a.first + const Offset(1.5, 1.5)];
+    widget.onChanged([...widget.strokes, stroke]);
+    setState(() {});
   }
 
   @override
@@ -401,42 +463,33 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
         return Center(
           child: SizedBox.square(
             dimension: side,
-            child: GestureDetector(
+            child: RawGestureDetector(
               behavior: HitTestBehavior.opaque,
-              onPanStart: widget.enabled ? (d) => setState(() => _active = [d.localPosition]) : null,
-              onPanUpdate: widget.enabled
-                  ? (d) {
-                      final a = _active;
-                      if (a == null) return;
-                      if ((d.localPosition - a.last).distance >= 1.5) setState(() => a.add(d.localPosition));
-                    }
-                  : null,
-              onPanEnd: widget.enabled
-                  ? (_) {
-                      final a = _active;
-                      _active = null;
-                      if (a != null && a.length > 1) {
-                        widget.onChanged([...widget.strokes, a]);
-                      } else if (a != null) {
-                        // a tap: record a dot stroke (e.g. dakuten) as a tiny segment
-                        widget.onChanged([
-                          ...widget.strokes,
-                          [a.first, a.first + const Offset(1.5, 1.5)],
-                        ]);
-                      }
-                      setState(() {});
-                    }
-                  : null,
-              child: AnimatedBuilder(
-                animation: _pulse,
-                builder: (context, _) => CustomPaint(
-                  painter: _PracticePainter(
-                    template: widget.template,
-                    strokes: widget.strokes,
-                    active: _active,
-                    ghost: widget.showGhost,
-                    report: widget.report,
-                    pulse: _pulse.value,
+              gestures: {
+                if (widget.enabled)
+                  EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(
+                    () => EagerGestureRecognizer(),
+                    (_) {},
+                  ),
+              },
+              child: Listener(
+                behavior: HitTestBehavior.opaque,
+                onPointerDown: _down,
+                onPointerMove: _move,
+                onPointerUp: _up,
+                onPointerCancel: _up,
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    key: const Key('practice-paint'),
+                    size: Size.square(side),
+                    painter: _PracticePainter(
+                      template: widget.template,
+                      strokes: widget.strokes,
+                      active: _active == null ? null : List.of(_active!),
+                      ghost: widget.showGhost,
+                      report: widget.report,
+                      anim: _pulse,
+                    ),
                   ),
                 ),
               ),
@@ -449,13 +502,15 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
 }
 
 class _PracticePainter extends CustomPainter {
-  _PracticePainter({required this.template, required this.strokes, this.active, required this.ghost, this.report, required this.pulse});
+  _PracticePainter({required this.template, required this.strokes, this.active, required this.ghost, this.report, required this.anim})
+    : super(repaint: anim);
   final StrokeTemplate template;
   final List<List<Offset>> strokes;
   final List<Offset>? active;
   final bool ghost;
   final StrokeReport? report;
-  final double pulse;
+  final Animation<double> anim;
+  double get pulse => anim.value;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -541,7 +596,24 @@ class _PracticePainter extends CustomPainter {
       drawStroke(strokes[i], color);
     }
     final a = active;
-    if (a != null && a.isNotEmpty) drawStroke(a, CN.pearl);
+    if (a != null && a.isNotEmpty) {
+      // live stroke: a soft crimson glow under bright ink, repainted on every pointer move
+      final glow = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = ink.strokeWidth * 2.2
+        ..color = CN.crimson.withValues(alpha: 0.35)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+      if (a.length > 1) {
+        final gp = Path()..moveTo(a.first.dx, a.first.dy);
+        for (final p in a.skip(1)) {
+          gp.lineTo(p.dx, p.dy);
+        }
+        canvas.drawPath(gp, glow);
+      }
+      drawStroke(a, CN.pearl);
+    }
   }
 
   @override

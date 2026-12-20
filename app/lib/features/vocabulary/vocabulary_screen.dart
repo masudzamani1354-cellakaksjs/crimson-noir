@@ -115,7 +115,7 @@ class _WordList extends StatelessWidget {
       );
     }
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
+      padding: cnPagePadding(context, top: 12),
       children: [
         _ReviewBanner(user: user, collectionId: collectionId, total: items.length).stagger(0),
         const SizedBox(height: 14),
@@ -184,7 +184,7 @@ class _Collections extends StatelessWidget {
   Widget build(BuildContext context) {
     final cols = user.collections();
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 40),
+      padding: cnPagePadding(context, top: 12),
       children: [
         OutlinedButton.icon(
           onPressed: () async {

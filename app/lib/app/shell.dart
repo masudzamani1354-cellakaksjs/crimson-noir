@@ -78,7 +78,7 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBody: true,
-      body: widget.shell,
+      body: FloatingNavScope(child: widget.shell),
       bottomNavigationBar: _NavBar(index: widget.shell.currentIndex, onTap: _go),
     );
   }

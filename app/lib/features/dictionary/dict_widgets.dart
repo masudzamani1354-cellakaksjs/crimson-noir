@@ -137,7 +137,7 @@ class MiscChip extends StatelessWidget {
   }
 }
 
-String jlptLabel(int level) => 'JLPT N$level';
+String jlptLabel(int level) => 'سطح \u2066JLPT N$level\u2069';
 
 /// Label for the kanji Persian meanings (AI translation of KANJIDIC2's English).
 const kanjiFaSourceLabel = 'ترجمه هوش مصنوعی از KANJIDIC2';
@@ -420,7 +420,9 @@ Route<T> cnRoute<T>(Widget page) => PageRouteBuilder<T>(
 /// Bottom sheet: add/remove an entry to/from personal collections (and create a new one).
 Future<void> showCollectionsSheet(BuildContext context, UserStore store, int entryId) {
   return showModalBottomSheet(
-    context: context,
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
     backgroundColor: CN.graphite,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
@@ -450,7 +452,7 @@ class _CollectionsSheetState extends State<_CollectionsSheet> {
     final cols = widget.store.collections();
     final mine = widget.store.collectionsOf(widget.entryId);
     return Padding(
-      padding: EdgeInsets.fromLTRB(18, 14, 18, 18 + MediaQuery.of(context).viewInsets.bottom),
+      padding: EdgeInsets.fromLTRB(18, 14, 18, sheetBottomInset(context, extra: 18)),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,

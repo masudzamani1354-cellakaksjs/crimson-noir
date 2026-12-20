@@ -86,7 +86,9 @@ String confidenceFa(String c) => switch (c) {
 /// Opens the meanings sheet for [token], starting on candidate [index].
 Future<void> showReadingSheet(BuildContext context, RomajiToken token, int index, {ReadingChoice? choice}) {
   return showModalBottomSheet<void>(
-    context: context,
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
     backgroundColor: CN.graphite,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
@@ -139,10 +141,11 @@ class _ReadingSheetState extends State<ReadingSheet> {
     return Directionality(
       textDirection: TextDirection.rtl,
       child: SafeArea(
+        bottom: false, // the bottom inset is in the scroll padding below
         child: ConstrainedBox(
           constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
+            padding: EdgeInsets.fromLTRB(18, 12, 18, sheetBottomInset(context, extra: 18)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
