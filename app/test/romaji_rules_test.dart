@@ -103,6 +103,10 @@ void main() {
     test('一日中 has its own JMdict reading', () async => expect((await conv('一日中')).romaji, 'ichinichijū'));
   });
 
+  test('compound particles are separate words: によっては = ni yotte wa', () async {
+    expect((await conv('場合によっては無理だ')).romaji, 'baai ni yotte wa muri da');
+  });
+
   group('何で stays ambiguous', () {
     test('nande / nani de', () async {
       final t = await tok('何で来たの', '何で');

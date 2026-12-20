@@ -93,6 +93,9 @@ assert one("SELECT count(*) FROM stroke WHERE ch IN ('あ','ア','学')")[0] == 
 print("checks  ok")
 PY
 
+# golden romaji sentences vs this JMdict + hepburn.py (warning only: JMdict is a rolling release)
+python3 "$HERE/check_golden.py" "$TMP_DB" "$CACHE" | tail -3 || echo "WARNING golden romaji data disagrees with this JMdict build"
+
 # The romaji engine's generated tables come from this database + JmdictFurigana. They are committed;
 # CN_REGEN_TABLES=1 rewrites them (after a JMdict update), otherwise a difference is only reported.
 for gen in counter_readings reading_tables; do

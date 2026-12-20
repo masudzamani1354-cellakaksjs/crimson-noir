@@ -1,0 +1,1148 @@
+{
+ "about": "Golden romaji test for Crimson Noir. romaji = the correct line for THIS sentence (Modified Hepburn, the engine's word spacing). accept = other lines that are also correct here. ambiguous = words the engine must show with exactly these candidate readings (offline, nothing decided). readings = context-correct JMdict reading of key words, checked against JMdict and data/hepburn.py by data/check_golden.py. Checked by app/test/romaji_golden_test.dart.",
+ "sentences": [
+  {
+   "id": 1,
+   "ja": "何人いますか。",
+   "romaji": "nannin imasu ka.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "何人",
+     "lemma": "何人",
+     "reading": "なんにん",
+     "surface_reading": "なんにん"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "ja": "何本ありますか。",
+   "romaji": "nanbon arimasu ka.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "何",
+     "lemma": "何",
+     "reading": "なん",
+     "surface_reading": "なん"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "ja": "何回も言った。",
+   "romaji": "nankai mo itta.",
+   "accept": [],
+   "ambiguous": {
+    "言った": [
+     "itta",
+     "yutta"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "何回",
+     "lemma": "何回",
+     "reading": "なんかい",
+     "surface_reading": "なんかい"
+    },
+    {
+     "surface": "言った",
+     "lemma": "言う",
+     "reading": "いう",
+     "surface_reading": "いった"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "ja": "何階に住んでいますか。",
+   "romaji": "nangai ni sunde imasu ka.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "何階",
+     "lemma": "何階",
+     "reading": "なんがい",
+     "surface_reading": "なんがい"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "ja": "何ですか。",
+   "romaji": "nan desu ka.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "何",
+     "lemma": "何",
+     "reading": "なん",
+     "surface_reading": "なん"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "ja": "これは何の本ですか。",
+   "romaji": "kore wa nan no hon desu ka.",
+   "accept": [],
+   "ambiguous": {
+    "本": [
+     "moto",
+     "hon"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "何",
+     "lemma": "何",
+     "reading": "なん",
+     "surface_reading": "なん"
+    },
+    {
+     "surface": "本",
+     "lemma": "本",
+     "reading": "ほん",
+     "surface_reading": "ほん"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "ja": "彼は何と言った？",
+   "romaji": "kare wa nan to itta?",
+   "accept": [],
+   "ambiguous": {
+    "言った": [
+     "itta",
+     "yutta"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "何",
+     "lemma": "何",
+     "reading": "なん",
+     "surface_reading": "なん"
+    },
+    {
+     "surface": "言った",
+     "lemma": "言う",
+     "reading": "いう",
+     "surface_reading": "いった"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "ja": "何と何を買ったの？",
+   "romaji": "nani to nani o katta no?",
+   "accept": [],
+   "ambiguous": {
+    "何": [
+     "nani",
+     "nan"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "何",
+     "lemma": "何",
+     "reading": "なに",
+     "surface_reading": "なに"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "ja": "何がいい？",
+   "romaji": "nani ga ii?",
+   "accept": [],
+   "ambiguous": {
+    "何": [
+     "nani",
+     "nan"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "何",
+     "lemma": "何",
+     "reading": "なに",
+     "surface_reading": "なに"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "ja": "何で来たの？",
+   "romaji": "nande kita no?",
+   "accept": [
+    "nani de kita no?"
+   ],
+   "ambiguous": {
+    "何で": [
+     "nande",
+     "nani de"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "何で",
+     "lemma": "何で",
+     "reading": "なんで",
+     "surface_reading": "なんで"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "ja": "何を食べたい？",
+   "romaji": "nani o tabetai?",
+   "accept": [],
+   "ambiguous": {
+    "何": [
+     "nani",
+     "nan"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "何",
+     "lemma": "何",
+     "reading": "なに",
+     "surface_reading": "なに"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "ja": "明日は雨が降るでしょう。",
+   "romaji": "ashita wa ame ga furu deshō.",
+   "accept": [
+    "asu wa ame ga furu deshō."
+   ],
+   "ambiguous": {
+    "明日": [
+     "myōnichi",
+     "ashita",
+     "asu"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "明日",
+     "lemma": "明日",
+     "reading": "あした",
+     "surface_reading": "あした"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "ja": "明日、学校に行きます。",
+   "romaji": "ashita, gakkō ni ikimasu.",
+   "accept": [
+    "asu, gakkō ni ikimasu."
+   ],
+   "ambiguous": {
+    "明日": [
+     "myōnichi",
+     "ashita",
+     "asu"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "明日",
+     "lemma": "明日",
+     "reading": "あした",
+     "surface_reading": "あした"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "ja": "一日中寝ていた。",
+   "romaji": "ichinichijū nete ita.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "一日中",
+     "lemma": "一日中",
+     "reading": "いちにちじゅう",
+     "surface_reading": "いちにちじゅう"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "ja": "四月一日に入学式がある。",
+   "romaji": "shigatsu tsuitachi ni nyūgakushiki ga aru.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "一日",
+     "lemma": "一日",
+     "reading": "ついたち",
+     "surface_reading": "ついたち"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "ja": "4月1日は休みです。",
+   "romaji": "shigatsu tsuitachi wa yasumi desu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "一日",
+     "lemma": "一日",
+     "reading": "ついたち",
+     "surface_reading": "ついたち"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "ja": "一日に三回薬を飲む。",
+   "romaji": "ichinichi ni sankai kusuri o nomu.",
+   "accept": [],
+   "ambiguous": {
+    "一日": [
+     "ichinichi",
+     "tsuitachi"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "一日",
+     "lemma": "一日",
+     "reading": "いちにち",
+     "surface_reading": "いちにち"
+    },
+    {
+     "surface": "薬",
+     "lemma": "薬",
+     "reading": "くすり",
+     "surface_reading": "くすり"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "ja": "この店は人気がある。",
+   "romaji": "kono mise wa ninki ga aru.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "人気",
+     "lemma": "人気",
+     "reading": "にんき",
+     "surface_reading": "にんき"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "ja": "小売店で働いています。",
+   "romaji": "kouriten de hataraite imasu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "小売店",
+     "lemma": "小売店",
+     "reading": "こうりてん",
+     "surface_reading": "こうりてん"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "ja": "小売価格は千円です。",
+   "romaji": "kouri kakaku wa sen'en desu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "小売",
+     "lemma": "小売",
+     "reading": "こうり",
+     "surface_reading": "こうり"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "ja": "扉が開いた。",
+   "romaji": "tobira ga aita.",
+   "accept": [
+    "tobira ga hiraita."
+   ],
+   "ambiguous": {
+    "開いた": [
+     "aita",
+     "hiraita"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "開いた",
+     "lemma": "開く",
+     "reading": "あく",
+     "surface_reading": "あいた"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "ja": "本を開いた。",
+   "romaji": "hon o hiraita.",
+   "accept": [],
+   "ambiguous": {
+    "本": [
+     "moto",
+     "hon"
+    ],
+    "開いた": [
+     "aita",
+     "hiraita"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "開いた",
+     "lemma": "開く",
+     "reading": "ひらく",
+     "surface_reading": "ひらいた"
+    },
+    {
+     "surface": "本",
+     "lemma": "本",
+     "reading": "ほん",
+     "surface_reading": "ほん"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "ja": "窓が開いている。",
+   "romaji": "mado ga aite iru.",
+   "accept": [],
+   "ambiguous": {
+    "開いて": [
+     "aite",
+     "hiraite"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "開いて",
+     "lemma": "開く",
+     "reading": "あく",
+     "surface_reading": "あいて"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "ja": "冷蔵庫の生物は早く食べてね。",
+   "romaji": "reizōko no namamono wa hayaku tabete ne.",
+   "accept": [],
+   "ambiguous": {
+    "生物": [
+     "seibutsu",
+     "namamono"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "生物",
+     "lemma": "生物",
+     "reading": "なまもの",
+     "surface_reading": "なまもの"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "ja": "生物の授業が好きだ。",
+   "romaji": "seibutsu no jugyō ga suki da.",
+   "accept": [],
+   "ambiguous": {
+    "生物": [
+     "seibutsu",
+     "namamono"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "生物",
+     "lemma": "生物",
+     "reading": "せいぶつ",
+     "surface_reading": "せいぶつ"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "ja": "今日は暑いですね。",
+   "romaji": "kyō wa atsui desu ne.",
+   "accept": [],
+   "ambiguous": {
+    "今日": [
+     "konnichi",
+     "kyō"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "今日",
+     "lemma": "今日",
+     "reading": "きょう",
+     "surface_reading": "きょう"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "ja": "私は学生です。",
+   "romaji": "watashi wa gakusei desu.",
+   "accept": [
+    "watakushi wa gakusei desu.",
+    "atashi wa gakusei desu."
+   ],
+   "ambiguous": {
+    "私": [
+     "watashi",
+     "atashi",
+     "watakushi"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "私",
+     "lemma": "私",
+     "reading": "わたし",
+     "surface_reading": "わたし"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "ja": "日本へ行きたい。",
+   "romaji": "Nihon e ikitai.",
+   "accept": [
+    "Nippon e ikitai."
+   ],
+   "ambiguous": {
+    "日本": [
+     "Nihon",
+     "Nippon"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "日本",
+     "lemma": "日本",
+     "reading": "にほん",
+     "surface_reading": "にほん"
+    }
+   ]
+  },
+  {
+   "id": 29,
+   "ja": "湖へ行きましょう。",
+   "romaji": "mizuumi e ikimashō.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "湖",
+     "lemma": "湖",
+     "reading": "みずうみ",
+     "surface_reading": "みずうみ"
+    }
+   ]
+  },
+  {
+   "id": 30,
+   "ja": "夕方に帰ります。",
+   "romaji": "yūgata ni kaerimasu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "夕方",
+     "lemma": "夕方",
+     "reading": "ゆうがた",
+     "surface_reading": "ゆうがた"
+    }
+   ]
+  },
+  {
+   "id": 31,
+   "ja": "大人が二人います。",
+   "romaji": "otona ga futari imasu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "大人",
+     "lemma": "大人",
+     "reading": "おとな",
+     "surface_reading": "おとな"
+    },
+    {
+     "surface": "二人",
+     "lemma": "二人",
+     "reading": "ふたり",
+     "surface_reading": "ふたり"
+    }
+   ]
+  },
+  {
+   "id": 32,
+   "ja": "三日前に来た。",
+   "romaji": "mikka mae ni kita.",
+   "accept": [],
+   "ambiguous": {
+    "前": [
+     "zen",
+     "mae"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "三日",
+     "lemma": "三日",
+     "reading": "みっか",
+     "surface_reading": "みっか"
+    },
+    {
+     "surface": "前",
+     "lemma": "前",
+     "reading": "まえ",
+     "surface_reading": "まえ"
+    }
+   ]
+  },
+  {
+   "id": 33,
+   "ja": "二十歳になった。",
+   "romaji": "hatachi ni natta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "二十歳",
+     "lemma": "二十歳",
+     "reading": "はたち",
+     "surface_reading": "はたち"
+    }
+   ]
+  },
+  {
+   "id": 34,
+   "ja": "六本の鉛筆。",
+   "romaji": "roppon no enpitsu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "六本",
+     "lemma": "六本",
+     "reading": "ろっぽん",
+     "surface_reading": "ろっぽん"
+    }
+   ]
+  },
+  {
+   "id": 35,
+   "ja": "昨日、友達に会った。",
+   "romaji": "kinō, tomodachi ni atta.",
+   "accept": [],
+   "ambiguous": {
+    "昨日": [
+     "sakujitsu",
+     "kinō"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "昨日",
+     "lemma": "昨日",
+     "reading": "きのう",
+     "surface_reading": "きのう"
+    }
+   ]
+  },
+  {
+   "id": 36,
+   "ja": "田中さんは先生です。",
+   "romaji": "Tanaka-san wa sensei desu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "先生",
+     "lemma": "先生",
+     "reading": "せんせい",
+     "surface_reading": "せんせい"
+    }
+   ]
+  },
+  {
+   "id": 37,
+   "ja": "学校に行った。",
+   "romaji": "gakkō ni itta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "学校",
+     "lemma": "学校",
+     "reading": "がっこう",
+     "surface_reading": "がっこう"
+    }
+   ]
+  },
+  {
+   "id": 38,
+   "ja": "東京は大きい町だ。",
+   "romaji": "Tōkyō wa ōkii machi da.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "東京",
+     "lemma": "東京",
+     "reading": "とうきょう",
+     "surface_reading": "とうきょう"
+    }
+   ]
+  },
+  {
+   "id": 39,
+   "ja": "金曜日に会いましょう。",
+   "romaji": "kin'yōbi ni aimashō.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "金曜日",
+     "lemma": "金曜日",
+     "reading": "きんようび",
+     "surface_reading": "きんようび"
+    }
+   ]
+  },
+  {
+   "id": 40,
+   "ja": "原因は分からない。",
+   "romaji": "gen'in wa wakaranai.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "原因",
+     "lemma": "原因",
+     "reading": "げんいん",
+     "surface_reading": "げんいん"
+    }
+   ]
+  },
+  {
+   "id": 41,
+   "ja": "本屋で雑誌を買った。",
+   "romaji": "hon'ya de zasshi o katta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "本屋",
+     "lemma": "本屋",
+     "reading": "ほんや",
+     "surface_reading": "ほんや"
+    }
+   ]
+  },
+  {
+   "id": 42,
+   "ja": "コーヒーを飲みましょう。",
+   "romaji": "kōhī o nomimashō.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 43,
+   "ja": "ちょっと待って。",
+   "romaji": "chotto matte.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 44,
+   "ja": "こんにちは。",
+   "romaji": "konnichiwa.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 45,
+   "ja": "空気がきれいだ。",
+   "romaji": "kūki ga kirei da.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "空気",
+     "lemma": "空気",
+     "reading": "くうき",
+     "surface_reading": "くうき"
+    }
+   ]
+  },
+  {
+   "id": 46,
+   "ja": "大阪に住んでいる。",
+   "romaji": "Ōsaka ni sunde iru.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 47,
+   "ja": "子牛が生まれた。",
+   "romaji": "koushi ga umareta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "子牛",
+     "lemma": "子牛",
+     "reading": "こうし",
+     "surface_reading": "こうし"
+    }
+   ]
+  },
+  {
+   "id": 48,
+   "ja": "お父さんは元気です。",
+   "romaji": "otōsan wa genki desu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "お父さん",
+     "lemma": "お父さん",
+     "reading": "おとうさん",
+     "surface_reading": "おとうさん"
+    }
+   ]
+  },
+  {
+   "id": 49,
+   "ja": "一人で行く。",
+   "romaji": "hitori de iku.",
+   "accept": [
+    "hitori de yuku."
+   ],
+   "ambiguous": {
+    "行く": [
+     "iku",
+     "yuku"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "一人",
+     "lemma": "一人",
+     "reading": "ひとり",
+     "surface_reading": "ひとり"
+    },
+    {
+     "surface": "行く",
+     "lemma": "行く",
+     "reading": "いく",
+     "surface_reading": "いく"
+    }
+   ]
+  },
+  {
+   "id": 50,
+   "ja": "彼の方が背が高い。",
+   "romaji": "kare no hō ga se ga takai.",
+   "accept": [
+    "kare no hō ga sei ga takai."
+   ],
+   "ambiguous": {
+    "方": [
+     "hō",
+     "kata"
+    ],
+    "背": [
+     "sei",
+     "se"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "方",
+     "lemma": "方",
+     "reading": "ほう",
+     "surface_reading": "ほう"
+    },
+    {
+     "surface": "背",
+     "lemma": "背",
+     "reading": "せ",
+     "surface_reading": "せ"
+    }
+   ]
+  },
+  {
+   "id": 51,
+   "ja": "辛いカレーが好きだ。",
+   "romaji": "karai karē ga suki da.",
+   "accept": [],
+   "ambiguous": {
+    "辛い": [
+     "karai",
+     "tsurai"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "辛い",
+     "lemma": "辛い",
+     "reading": "からい",
+     "surface_reading": "からい"
+    }
+   ]
+  },
+  {
+   "id": 52,
+   "ja": "部屋に入った。",
+   "romaji": "heya ni haitta.",
+   "accept": [],
+   "ambiguous": {
+    "入った": [
+     "haitta",
+     "itta"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "入った",
+     "lemma": "入る",
+     "reading": "はいる",
+     "surface_reading": "はいった"
+    }
+   ]
+  },
+  {
+   "id": 53,
+   "ja": "上手ですね。",
+   "romaji": "jōzu desu ne.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "上手",
+     "lemma": "上手",
+     "reading": "じょうず",
+     "surface_reading": "じょうず"
+    }
+   ]
+  },
+  {
+   "id": 54,
+   "ja": "一週間待った。",
+   "romaji": "isshūkan matta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "一週間",
+     "lemma": "一週間",
+     "reading": "いっしゅうかん",
+     "surface_reading": "いっしゅうかん"
+    }
+   ]
+  },
+  {
+   "id": 55,
+   "ja": "三日間かかった。",
+   "romaji": "mikkakan kakatta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "三日",
+     "lemma": "三日",
+     "reading": "みっか",
+     "surface_reading": "みっか"
+    }
+   ]
+  },
+  {
+   "id": 56,
+   "ja": "早く寝たほうがいいですよ。",
+   "romaji": "hayaku neta hō ga ii desu yo.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 57,
+   "ja": "思う。",
+   "romaji": "omou.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "思う",
+     "lemma": "思う",
+     "reading": "おもう",
+     "surface_reading": "おもう"
+    }
+   ]
+  },
+  {
+   "id": 58,
+   "ja": "新しい車を買った。",
+   "romaji": "atarashii kuruma o katta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 59,
+   "ja": "映画を見に行こう。",
+   "romaji": "eiga o mi ni ikō.",
+   "accept": [
+    "eiga o mi ni yukō."
+   ],
+   "ambiguous": {
+    "行こう": [
+     "ikō",
+     "yukō"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "行こう",
+     "lemma": "行く",
+     "reading": "いく",
+     "surface_reading": "いこう"
+    }
+   ]
+  },
+  {
+   "id": 60,
+   "ja": "場合によっては無理だ。",
+   "romaji": "baai ni yotte wa muri da.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "場合",
+     "lemma": "場合",
+     "reading": "ばあい",
+     "surface_reading": "ばあい"
+    }
+   ]
+  },
+  {
+   "id": 61,
+   "ja": "先生に聞いてください。",
+   "romaji": "sensei ni kiite kudasai.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 62,
+   "ja": "電車が遅れた。",
+   "romaji": "densha ga okureta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 63,
+   "ja": "人気のない道。",
+   "romaji": "hitoke no nai michi.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "人気",
+     "lemma": "人気",
+     "reading": "ひとけ",
+     "surface_reading": "ひとけ"
+    }
+   ]
+  },
+  {
+   "id": 64,
+   "ja": "十日に会おう。",
+   "romaji": "tōka ni aō.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "十日",
+     "lemma": "十日",
+     "reading": "とおか",
+     "surface_reading": "とおか"
+    }
+   ]
+  },
+  {
+   "id": 65,
+   "ja": "二人で話した。",
+   "romaji": "futari de hanashita.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "二人",
+     "lemma": "二人",
+     "reading": "ふたり",
+     "surface_reading": "ふたり"
+    }
+   ]
+  },
+  {
+   "id": 66,
+   "ja": "この湖は深い。",
+   "romaji": "kono mizuumi wa fukai.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "湖",
+     "lemma": "湖",
+     "reading": "みずうみ",
+     "surface_reading": "みずうみ"
+    }
+   ]
+  }
+ ]
+}

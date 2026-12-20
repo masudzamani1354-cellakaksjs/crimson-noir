@@ -36,6 +36,15 @@ npm ci && npx tsc --noEmit && npm test
 - For `fa-ja`, `translation_literal` (when `want_literal`) is a literal **Persian back-translation** of the generated Japanese.
 - Cache key includes prompt version, direction, mode, register and want_literal (not only direction|mode|text).
 - `/v1/analyze` adds `japanese_sentence`, `provider`, `router_events`, `readings_are_advisory:true`. Max 400 chars.
+- `POST /v1/readings` (src/readings.ts): which reading an ambiguous word has in its sentence.
+  Body `{items:[{sentence, context?, queries:[{id, surface, candidates:[{reading (kana), romaji?, glosses?:[English JMdict glosses]}]}]}], want_gloss_fa?}`,
+  at most 20 sentences, 12 queries per sentence, 2–6 candidates; `surface` must occur in `sentence`.
+  Answer `{results:[{id, reading|null, confidence: high|medium|low, reason_fa, gloss_fa:{reading: Persian}}], rejected:[ids], ai:true, provider}`.
+  A reading that is not one of the sent candidates is rejected (`reading:null`, id in `rejected`), never passed on.
+  `gloss_fa` only for candidates that sent glosses, rendered only from those glosses (`want_gloss_fa:true`).
+- `/v1/translate` accepts `reading_queries:[{id, sentence (exact substring of text), surface, candidates}]` (≤ 40) and
+  `want_gloss_fa`; they are answered inside the same model call and returned as `readings` (same shape as
+  `/v1/readings` results; `[]` when none were sent). Cached translations keep their answers.
 - `/v1/dictionary/explain` REQUIRES the JMdict entry the app already has offline:
   `{word, reading?, entry:{senses:[{glosses:[..], pos:[..], misc?:[..], field?:[..], dial?:[..], info?:[..]}], examples?:[{ja, en?}]}}`.
   Without it the Worker answers 400 (it has no dictionary and won't let the model invent senses).

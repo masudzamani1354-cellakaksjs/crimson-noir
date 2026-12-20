@@ -6,6 +6,7 @@ import 'package:crimson_noir/features/academy/stroke_engine.dart';
 import 'package:crimson_noir/features/dictionary/dict_db.dart';
 import 'package:crimson_noir/features/dictionary/user_store.dart';
 import 'package:crimson_noir/romaji/romaji_engine.dart';
+import 'package:crimson_noir/romaji/reading_tables.g.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -89,13 +90,27 @@ void main() {
     });
     test('Dart Hepburn matches the Python build-time romaji (twin implementations)', () {
       final rows = db.db.select(
-          "SELECT text, romaji FROM form WHERE kind = 1 AND romaji IS NOT NULL AND text NOT LIKE '%う' AND text NOT LIKE '%ウ' "
-          'ORDER BY entry_id LIMIT 20000');
+          "SELECT f.text, f.romaji, (SELECT group_concat(text, '|') FROM form k WHERE k.entry_id = f.entry_id AND k.kind = 0) AS k "
+          "FROM form f WHERE f.kind = 1 AND f.romaji IS NOT NULL AND f.text NOT LIKE '%う' AND f.text NOT LIKE '%ウ' "
+          'ORDER BY f.entry_id LIMIT 20000');
+      String? dart(String kana, String? kanji) {
+        // the build marks morpheme boundaries from JmdictFurigana (小売 = こ|うり = kouri)
+        for (final k in (kanji ?? '').split('|')) {
+          for (final m in boundaryReadings[k] ?? const <String>[]) {
+            if (m.replaceAll('|', '') == kana) return readingToHepburn(m);
+          }
+        }
+        return readingToHepburn(kana);
+      }
       final bad = [
         for (final r in rows)
-          if (readingToHepburn(r['text'] as String) != r['romaji']) '${r['text']}: ${readingToHepburn(r['text'] as String)} != ${r['romaji']}',
+          if (dart(r['text'] as String, r['k'] as String?) != r['romaji'] && readingToHepburn(r['text'] as String) != r['romaji'])
+            '${r['text']}: ${dart(r['text'] as String, r['k'] as String?)} != ${r['romaji']}',
       ];
       expect(bad, isEmpty);
+      final kouri = db.db.select(
+          "SELECT f.romaji FROM form f JOIN form k ON k.entry_id = f.entry_id AND k.kind = 0 WHERE k.text = '小売' AND f.text = 'こうり'");
+      expect(kouri.first['romaji'], 'kouri');
     });
     test('readingsOf feeds the romaji fallback', () {
       expect(db.readingsOf('東京'), contains('とうきょう'));

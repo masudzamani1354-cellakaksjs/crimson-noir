@@ -142,6 +142,21 @@ const Map<String, String> punctMap = {
   '〇': '0',
 };
 
+const Map<String, String> _compoundParticles = {
+  'によって': 'ni yotte',
+  'により': 'ni yori',
+  'について': 'ni tsuite',
+  'にとって': 'ni totte',
+  'として': 'to shite',
+  'に対して': 'ni taishite',
+  'に関して': 'ni kanshite',
+  'において': 'ni oite',
+  'に従って': 'ni shitagatte',
+  'に沿って': 'ni sotte',
+  'によると': 'ni yoru to',
+  'によれば': 'ni yoreba',
+};
+
 const String _numeralChars = '〇一二三四五六七八九十百千万何';
 
 String _toAsciiWidth(String s) {
@@ -376,6 +391,12 @@ _Rendered _render(_Group g, List<String?> readings) {
       rom = 'o';
     } else if (s.length > 1 && s.endsWith('は') && rom.endsWith('ha')) {
       rom = '${rom.substring(0, rom.length - 2)}wa'; // では, には, とは
+    }
+    // Compound particles (IPADIC 連語) are several words in Hepburn: によっては = ni yotte wa.
+    final head = _compoundParticles[g.head.surface];
+    if (head != null && g.head.pos2 == '連語') {
+      const single = {'は': 'wa', 'へ': 'e', 'を': 'o'};
+      rom = [head, for (final m in g.morphs.skip(1)) single[m.surface] ?? readingToHepburn(m.reading ?? toKatakana(m.surface)) ?? m.surface].join(' ');
     }
   }
   if (g.hyphenSuffix && g.morphs.length >= 2) {
