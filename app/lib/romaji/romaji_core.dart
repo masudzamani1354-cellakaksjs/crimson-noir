@@ -271,6 +271,9 @@ List<CoreToken> wordsFromMorphs(List<Morph> morphs) {
 ///  * 何 + だ/です/の/と/ど -> なん (何だ, 何です, 何の, 何と言った, 何ど…), except 何と何 (nani to nani,
 ///    also when IPADIC took 何と as the adverb なんと)
 ///  * `<number>月` + 一日 -> ついたち (四月一日 shigatsu tsuitachi)
+///  * a verb reading JMdict marks as fixed-expression only (入る いる, idiomOnlyReadings) is dropped
+///    unless a verb stem (聞き|入る) or a JMdict expression start (堂に, 悦に, 念の) comes right
+///    before it: 部屋に入って = haitte, certain; 堂に入っている keeps haitte / itte
 /// (何 + counter -> なん is applied while reading the counter compound; 何で stays ambiguous.)
 void applyContextRules(List<CoreToken> ts) {
   CoreToken? word(int i) => (i >= 0 && i < ts.length && ts[i].kind == TokenKind.word) ? ts[i] : null;
@@ -287,6 +290,23 @@ void applyContextRules(List<CoreToken> ts) {
       continue;
     }
     if (!t.ambiguous) continue;
+    final idiom = t.pos == '動詞' ? idiomOnlyReadings[t.lemma] : null;
+    if (idiom != null) {
+      final prev = word(i - 1);
+      final afterStem = prev != null && prev.pos == '動詞' && !RegExp(r'[てでただ]$').hasMatch(prev.surface);
+      final before = ts.take(i).map((x) => x.surface).join();
+      for (final MapEntry(key: hira, value: prefixes) in idiom.entries) {
+        if (afterStem || prefixes.any(before.endsWith)) continue;
+        t.cands!.removeWhere((c) => c.dictReading == hira);
+      }
+      if (t.cands!.length == 1) {
+        t.choose(0, 'idiom-only:${t.lemma}');
+      } else {
+        t.romaji = t.cands!.map((c) => c.romaji).join('/');
+        t.reading = t.cands!.first.reading;
+      }
+      continue;
+    }
     if (t.surface == '何') {
       final n = word(i + 1);
       const after = ['だ', 'です', 'の', 'と', 'ど'];

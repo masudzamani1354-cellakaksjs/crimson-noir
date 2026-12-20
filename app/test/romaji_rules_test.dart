@@ -3,6 +3,7 @@
 import 'package:crimson_noir/romaji/romaji_core.dart';
 import 'package:crimson_noir/romaji/romaji_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:crimson_noir/romaji/reading_tables.g.dart';
 
 void main() {
   final engine = RomajiEngine.instance;
@@ -141,5 +142,41 @@ void main() {
       expect(r.romajiWith({0: 'ナマモノ'}), 'namamono');
       expect(r.romaji, 'seibutsu/namamono');
     });
+  });
+
+  group('idiom-only readings: standalone 入る is hairu (いる only in fixed expressions)', () {
+    test('the table holds exactly 入る いる, with JMdict expression starts', () {
+      expect(idiomOnlyReadings.keys.toList(), ['入る']);
+      expect(idiomOnlyReadings['入る']!.keys.toList(), ['いる']);
+      expect(idiomOnlyReadings['入る']!['いる'], containsAll(['堂に', '悦に', '念の', '聞き', '恐れ']));
+      expect(idiomOnlyReadings['入る']!['いる'], isNot(contains('手に'))); // 手に入る = てにはいる
+    });
+    test('入る / 入って / 入った / 入ります standalone are certain', () async {
+      for (final (ja, surface, rom) in [
+        ('部屋に入る', '入る', 'hairu'),
+        ('冷蔵庫に入っていた生物を食べた', '入って', 'haitte'),
+        ('入った', '入った', 'haitta'),
+        ('手に入った', '入った', 'haitta'),
+        ('歩いて入った', '入った', 'haitta'),
+        ('風呂に入ります', '入ります', 'hairimasu'),
+      ]) {
+        final t = await tok(ja, surface);
+        expect(t.romaji, rom, reason: ja);
+        expect(t.ambiguous, isFalse, reason: ja);
+        expect(t.rule, 'idiom-only:入る', reason: ja);
+      }
+      expect((await conv('冷蔵庫に入っていた生物を食べた')).romaji, 'reizōko ni haitte ita seibutsu/namamono o tabeta');
+    });
+    test('after a JMdict expression start いる stays a candidate', () async {
+      expect(roms(await tok('堂に入っている', '入って')), ['haitte', 'itte']);
+      expect(roms(await tok('念の入った仕事', '入った')), ['haitta', 'itta']);
+      expect(roms(await tok('話が佳境に入った', '入った')), ['haitta', 'itta']);
+    });
+    test('idioms IPADIC keeps as one word keep their own いる reading', () async {
+      expect((await conv('気に入った')).romaji, 'kiniitta');
+      expect((await conv('恐れ入ります')).romaji, 'osoreirimasu');
+      expect((await conv('聞き入る')).romaji, 'kikiiru');
+    });
+    test('入れる is a different verb and stays ireru', () async => expect((await conv('箱に入れる')).romaji, 'hako ni ireru'));
   });
 }

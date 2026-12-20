@@ -940,12 +940,7 @@
    "ja": "部屋に入った。",
    "romaji": "heya ni haitta.",
    "accept": [],
-   "ambiguous": {
-    "入った": [
-     "haitta",
-     "itta"
-    ]
-   },
+   "ambiguous": {},
    "readings": [
     {
      "surface": "入った",
@@ -1141,6 +1136,102 @@
      "lemma": "湖",
      "reading": "みずうみ",
      "surface_reading": "みずうみ"
+    }
+   ]
+  },
+  {
+   "id": 67,
+   "ja": "冷蔵庫に入っていた生物を食べた。",
+   "romaji": "reizōko ni haitte ita namamono o tabeta.",
+   "accept": [],
+   "ambiguous": {
+    "生物": [
+     "seibutsu",
+     "namamono"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "入って",
+     "lemma": "入る",
+     "reading": "はいる",
+     "surface_reading": "はいって"
+    },
+    {
+     "surface": "生物",
+     "lemma": "生物",
+     "reading": "なまもの",
+     "surface_reading": "なまもの"
+    }
+   ]
+  },
+  {
+   "id": 68,
+   "ja": "冷蔵庫の生物を食べた。",
+   "romaji": "reizōko no namamono o tabeta.",
+   "accept": [],
+   "ambiguous": {
+    "生物": [
+     "seibutsu",
+     "namamono"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "生物",
+     "lemma": "生物",
+     "reading": "なまもの",
+     "surface_reading": "なまもの"
+    }
+   ]
+  },
+  {
+   "id": 69,
+   "ja": "彼の演技は堂に入っている。",
+   "romaji": "kare no engi wa dō ni itte iru.",
+   "accept": [],
+   "ambiguous": {
+    "入って": [
+     "haitte",
+     "itte"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "入って",
+     "lemma": "入る",
+     "reading": "いる",
+     "surface_reading": "いって"
+    }
+   ]
+  },
+  {
+   "id": 70,
+   "ja": "毎晩風呂に入ります。",
+   "romaji": "maiban furo ni hairimasu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "入ります",
+     "lemma": "入る",
+     "reading": "はいる",
+     "surface_reading": "はいります"
+    }
+   ]
+  },
+  {
+   "id": 71,
+   "ja": "このシャツが気に入った。",
+   "romaji": "kono shatsu ga kiniitta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": [
+    {
+     "surface": "気に入った",
+     "lemma": "気に入る",
+     "reading": "きにいる",
+     "surface_reading": "きにいった"
     }
    ]
   }

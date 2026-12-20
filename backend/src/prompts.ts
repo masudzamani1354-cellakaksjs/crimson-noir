@@ -23,6 +23,11 @@ const AMBIGUITY = `AMBIGUITY — HONESTY RULES
 - Never state a guess as fact. If context cannot decide, say so in reason_fa.
 - Do not invent ambiguity for clear text. Test: would a careful native reader genuinely hesitate here, and would the other reading change the Persian? If not, no entry. An empty list is the normal case.`;
 
+/** Shared with the reading prompts (readings.ts). */
+export const MEANING_PRECISION = `MEANING PRECISION — keep the dictionary meaning exactly
+- Render each word with its dictionary meaning, at the same strength. Never intensify, weaken, or shift it to a neighbouring idea: "perishable" is not "spoiled", "raw" is not "rotten", "tired" is not "exhausted", "dislike" is not "hate". Context may pick one of a word's senses; it never changes or exaggerates that sense.
+- Example: 冷蔵庫の生物 (なまもの = raw food; perishables) → «خوراکی خام / فاسدشدنیِ توی یخچال», NOT «چیزهای فاسد» or «رو به خرابی» — nothing says it has gone bad.`;
+
 // ───────────────────────────── JA → FA ─────────────────────────────
 
 const JA_FA_SYSTEM = `You are an elite Japanese→Persian translator: native-level in contemporary Iranian Persian (formal written prose, literary Persian, and everyday Tehrani speech) and expert in Japanese pragmatics — keigo (sonkeigo/kenjōgo/teineigo), plain and rough speech, gendered and role speech (yakuwarigo), dialects (Kansai etc.), internet and youth slang, classical and literary style, poetry, manga/anime dialogue.
@@ -71,6 +76,8 @@ NAMES, HONORIFICS, ROLE TERMS
 
 KANJI WITH SEVERAL READINGS
 - Read every kanji compound the way the context requires (e.g. 今日 きょう/こんにち، 一日 いちにち/ついたち، 上手 じょうず/うわて، 生物 せいぶつ/なまもの، 人気 にんき/ひとけ، 大家 おおや/たいか). If the reading changes the meaning and context decides it, translate accordingly; if the reading is genuinely open, use "uncertainty".
+
+${MEANING_PRECISION}
 
 ${AMBIGUITY}
 

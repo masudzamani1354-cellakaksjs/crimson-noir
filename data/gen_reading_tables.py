@@ -19,6 +19,13 @@
      N nominal (nouns, pronouns, na/no-adjectives, adverbs, expressions, interjections, conjunctions)
      V verb   A i-adjective   S suffix/counter   P prefix
    Order: most frequent first (nf rank, then other common tags, then the rest).
+
+3. idiomOnlyReadings: verb readings in the ambiguity table that JMdict marks as used only in fixed
+   expressions (sense note "mainly used in fixed expressions ..."): 入る いる. A standalone 入る /
+   入って / 入った is はいる; いる stays a candidate only after a verb stem (聞き入る, when the analyzer
+   splits it) or after the start of a JMdict expression that reads 入 as い (念の入った, 堂に入る,
+   手に入る). Value: the lemma's reading -> those expression prefixes (text before 入).
+   The detected set must equal IDIOM_ONLY_EXPECTED, so a JMdict change is reviewed, not absorbed.
 """
 from __future__ import annotations
 
@@ -101,6 +108,52 @@ def ambiguous(db: sqlite3.Connection) -> dict[str, list[tuple[str, str]]]:
     return out
 
 
+IDIOM_NOTE = re.compile(r'(mainly|only|usu\.?) used in fixed expressions', re.I)
+IDIOM_ONLY_EXPECTED = {('入る', 'いる')}
+# Common idioms that read 入 as い but are not JMdict headwords: 念の入った / 念が入る (ねんのいった,
+# ねんがいる), 佳境に入る (かきょうにいる, also はいる). They keep いる as a candidate (never forced).
+IDIOM_EXTRA_PREFIXES = {('入る', 'いる'): ['念の', '念が', '佳境に']}
+
+
+def idiom_only(db: sqlite3.Connection, amb: dict[str, list[tuple[str, str]]]) -> dict[str, dict[str, list[str]]]:
+    """(kanji verb, reading) pairs of the ambiguity table whose entry says the reading is for fixed
+    expressions, with every JMdict expression prefix that keeps that reading (see the module doc)."""
+    found: dict[str, dict[str, list[str]]] = {}
+    for k, rs in amb.items():
+        if k[-1] not in 'うくぐすつぬぶむる':
+            continue
+        for r, cls in rs:
+            if 'V' not in cls:
+                continue
+            q = ('SELECT DISTINCT s.entry_id, s.info FROM sense s JOIN form kf ON kf.entry_id=s.entry_id AND kf.kind=0 '
+                 'JOIN form rf ON rf.entry_id=s.entry_id AND rf.kind=1 WHERE kf.text=? AND rf.text=? AND rf.pri IS NOT NULL')
+            notes = [info for _, info in db.execute(q, (k, r))]
+            if not any(IDIOM_NOTE.search(n or '') for n in notes):
+                continue
+            # the expression prefixes: JMdict spellings <prefix><stem><kana tail> read <...><r stem><tail>
+            stem_k, okuri = k[:-1], k[-1]
+            stem_r = r[:-1]
+            tails = {okuri, 'った', 'って'} if okuri in 'るうつ' else {okuri}
+            prefixes: set[str] = set()
+            for (text,) in db.execute('SELECT DISTINCT text FROM form WHERE kind=0 AND text LIKE ?', (f'%{stem_k}%',)):
+                i = text.rfind(stem_k)
+                pre, tail = text[:i], text[i + len(stem_k):]
+                # the verb itself (入る, 入った, 入って), not another word on the same kanji (入れる, 入り口)
+                if not pre or tail not in tails:
+                    continue
+                for (rd,) in db.execute('SELECT f.text FROM form f JOIN form k ON k.entry_id=f.entry_id '
+                                        'WHERE k.kind=0 AND k.text=? AND f.kind=1', (text,)):
+                    if rd.endswith(stem_r + tail) and not any(
+                            rd.endswith(o[:-1] + tail) for o, _ in rs if o != r and len(o) > len(r)):
+                        prefixes.add(pre)
+            prefixes.update(IDIOM_EXTRA_PREFIXES.get((k, r), []))
+            found.setdefault(k, {})[r] = sorted(prefixes)
+    got = {(k, r) for k, d in found.items() for r in d}
+    if got != IDIOM_ONLY_EXPECTED:
+        raise SystemExit(f'idiom-only readings changed: {sorted(got)} (expected {sorted(IDIOM_ONLY_EXPECTED)}); review them')
+    return found
+
+
 def dart_str(s: str) -> str:
     return "'" + s.replace('\\', '\\\\').replace("'", "\\'").replace('$', '\\$') + "'"
 
@@ -108,6 +161,7 @@ def dart_str(s: str) -> str:
 def main(db_path: str, cache: str) -> None:
     db = sqlite3.connect(db_path)
     amb = ambiguous(db)
+    idiom = idiom_only(db, amb)
     bnd: dict[str, list[str]] = defaultdict(list)
     for (text, _), marked in sorted(boundary_readings(cache).items()):
         bnd[text].append(marked)
@@ -125,8 +179,17 @@ def main(db_path: str, cache: str) -> None:
     w('const Map<String, List<(String, String)>> ambiguousReadings = {\n')
     for k in sorted(amb):
         w(f"  {dart_str(k)}: [{', '.join(f'({dart_str(r)}, {dart_str(c)})' for r, c in amb[k])}],\n")
+    w('};\n\n')
+    w('/// Verb readings JMdict marks as used only in fixed expressions (入る いる): lemma -> reading ->\n')
+    w('/// the JMdict expression prefixes after which that reading stays a candidate (念の入った, 堂に入る).\n')
+    w('const Map<String, Map<String, List<String>>> idiomOnlyReadings = {\n')
+    for k in sorted(idiom):
+        w(f'  {dart_str(k)}: {{\n')
+        for r in sorted(idiom[k]):
+            w(f"    {dart_str(r)}: [{', '.join(dart_str(p) for p in idiom[k][r])}],\n")
+        w('  },\n')
     w('};\n')
-    print(f'// boundary={len(bnd)} ambiguous={len(amb)}', file=sys.stderr)
+    print(f'// boundary={len(bnd)} ambiguous={len(amb)} idiom-only={sum(len(d) for d in idiom.values())}', file=sys.stderr)
 
 
 if __name__ == '__main__':

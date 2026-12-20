@@ -148,3 +148,23 @@ describe("unit", () => {
     expect(checkAnswers([], v.queries, false).answers[0]).toMatchObject({ id: "a", reading: null });
   });
 });
+
+describe("meaning precision rule (p6)", () => {
+  it("translate and reading prompts carry the keep-the-dictionary-meaning rule", async () => {
+    const { buildTranslatePrompt, MEANING_PRECISION } = await import("../src/prompts");
+    const { buildReadingsPrompt, withReadingQueries } = await import("../src/readings");
+    const { PROMPT_VERSION } = await import("../src/config");
+    expect(PROMPT_VERSION).toBe("p6");
+    expect(MEANING_PRECISION).toContain("perishable");
+    const t = buildTranslatePrompt({ source: "冷蔵庫の生物を食べた", direction: "ja-fa", mode: "standard", wantLiteral: false });
+    expect(t.system).toContain("MEANING PRECISION");
+    const v = validateReadingsBody({ items: [seibutsu], want_gloss_fa: true });
+    if ("error" in v) throw new Error(v.error);
+    const r = buildReadingsPrompt(v.queries, true);
+    expect(r.system).toContain("MEANING PRECISION");
+    expect(r.system).toContain("FAITHFUL TRANSLATION of exactly those English glosses");
+    const w = withReadingQueries(t, v.queries, true);
+    expect(w.user).toContain("MEANING PRECISION");
+    expect(w.user).toContain("FAITHFUL TRANSLATION");
+  });
+});

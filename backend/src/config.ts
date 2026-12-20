@@ -3,7 +3,7 @@
 
 export const VERSION = "1.0.0";
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
-export const PROMPT_VERSION = "p5";
+export const PROMPT_VERSION = "p6";
 
 export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 
