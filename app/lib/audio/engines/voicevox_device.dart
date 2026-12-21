@@ -53,7 +53,7 @@ class VoicevoxDevice {
     return d.path;
   }
 
-  /// .vvm files on the phone (bundled ones are unpacked on first use).
+  /// .vvm files on the phone (all downloaded; none are bundled).
   Future<Set<String>> installedModels() async {
     final d = Directory(await modelsDir());
     return {for (final f in d.listSync().whereType<File>()) if (f.path.endsWith('.vvm')) p.basename(f.path)};
@@ -138,18 +138,52 @@ class VoicevoxDevice {
     tmp.renameSync(out.path);
   }
 
-  /// Streams [url] into [out]; deletes it and throws when the SHA256 does not match [expectSha].
-  static Future<void> _fetch(String url, File out, String? expectSha, void Function(double) progress) async {
+  /// Removes the downloaded Open JTalk dictionary (and any half-downloaded archive).
+  Future<void> deleteDict() async {
+    final root = await _rootDir();
+    final d = Directory(p.join(root, 'dict'));
+    if (d.existsSync()) d.deleteSync(recursive: true);
+    final tmp = File(p.join(root, 'open_jtalk_dic.tar.gz.part'));
+    if (tmp.existsSync()) tmp.deleteSync();
+  }
+
+  /// Removes a downloaded voice model (and any half-downloaded copy).
+  Future<void> deleteModel(String vvm) async {
+    for (final f in [File(p.join(await modelsDir(), vvm)), File(p.join(await modelsDir(), '$vvm.part'))]) {
+      if (f.existsSync()) f.deleteSync();
+    }
+  }
+
+  /// Streams [url] into [out]; resumes a leftover partial file with an HTTP Range request (the server may
+  /// answer 200, then it starts over). Deletes the file and throws when the SHA256 does not match [expectSha].
+  static Future<void> _fetch(String url, File out, String? expectSha, void Function(double) progress, {bool allowResume = true}) async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 20);
     try {
+      var have = allowResume && out.existsSync() ? out.lengthSync() : 0;
       final req = await client.getUrl(Uri.parse(url));
+      if (have > 0) req.headers.set(HttpHeaders.rangeHeader, 'bytes=$have-');
       final res = await req.close();
-      if (res.statusCode != 200) throw HttpException('HTTP ${res.statusCode}');
-      final total = res.contentLength;
-      var got = 0;
+      if (res.statusCode == 416 && have > 0) {
+        await res.drain<void>();
+        out.deleteSync();
+        client.close(force: true);
+        return await _fetch(url, out, expectSha, progress, allowResume: false);
+      }
+      if (res.statusCode != 200 && res.statusCode != 206) throw HttpException('HTTP ${res.statusCode}');
       final digestOut = _DigestSink();
       final hasher = sha256.startChunkedConversion(digestOut);
-      final sink = out.openWrite();
+      final IOSink sink;
+      if (res.statusCode == 206 && have > 0) {
+        await for (final c in out.openRead()) {
+          hasher.add(c);
+        }
+        sink = out.openWrite(mode: FileMode.append);
+      } else {
+        have = 0;
+        sink = out.openWrite();
+      }
+      final total = res.contentLength > 0 ? have + res.contentLength : -1;
+      var got = have;
       await for (final chunk in res) {
         sink.add(chunk);
         hasher.add(chunk);

@@ -7,10 +7,12 @@ import 'package:flutter/material.dart';
 import '../../app/theme.dart';
 import '../../audio/engines/voicevox_device.dart';
 import '../../audio/engines/voicevox_ffi.dart';
+import '../../audio/packs.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
+import '../packs/packs_screen.dart';
 
 class VoiceSettingsScreen extends StatefulWidget {
   const VoiceSettingsScreen({super.key});
@@ -28,6 +30,36 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
   void initState() {
     super.initState();
     unawaited(_refresh());
+  }
+
+  /// Turning the on-device engine on needs the «صدای آفلاین ژاپنی» pack; without it, offer the download.
+  Future<void> _setOnDevice(VoiceService vs, bool on) async {
+    if (!on) return vs.prefs.setOnDevice(false);
+    final pm = PackManager.instance;
+    if (!pm.loaded) await pm.refresh();
+    if (pm.isInstalled(voicePackId)) return vs.prefs.setOnDevice(true);
+    if (!mounted) return;
+    final pack = packById(voicePackId)!;
+    final go = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text('بسته‌ی «${pack.titleFa}» لازم است'),
+        content: Text('برای روشن کردن موتور روی گوشی باید این بسته (${faMb(pack.bytes)}) یک بار دانلود شود.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('بعداً')),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: VoiceColors.turquoise, foregroundColor: CN.obsidian), onPressed: () => Navigator.pop(c, true), child: const Text('دانلود')),
+        ],
+      ),
+    );
+    if (go != true || !mounted) return;
+    if (!await confirmPackDownload(context, pack.bytes)) return;
+    try {
+      await pm.install(pack);
+      await vs.prefs.setOnDevice(true);
+    } catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('دانلود نشد: $e')));
+    }
+    await _refresh();
   }
 
   Future<void> _refresh() async {
@@ -87,7 +119,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             ),
             SwitchListTile(
               value: vs.prefs.onDevice,
-              onChanged: _shipped == true ? vs.prefs.setOnDevice : null,
+              onChanged: _shipped == true ? (v) => _setOnDevice(vs, v) : null,
               title: const Text('موتور VOICEVOX روی گوشی (آزمایشی)'),
               subtitle: Text(_shipped == null
                   ? '…'
@@ -131,6 +163,13 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                 ]),
               ),
             ],
+            ListTile(
+              key: const Key('voice-packs'),
+              leading: const Icon(Icons.download_for_offline_rounded, color: VoiceColors.turquoise),
+              title: const Text('بسته‌های دانلودی'),
+              subtitle: const Text('صدای آفلاین ژاپنی و محتوای اختیاری دیگر'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PacksScreen())).then((_) => _refresh()),
+            ),
             const SizedBox(height: 8),
             ListTile(
               leading: const Icon(Icons.record_voice_over_rounded, color: VoiceColors.turquoise),

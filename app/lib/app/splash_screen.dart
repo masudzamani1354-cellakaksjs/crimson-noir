@@ -6,7 +6,7 @@
 //  5) a crimson glow pulse + shockwave ring
 //  6) title glitch-decodes 紅黒 → «Crimson Noir» (Pearl) with the gold tagline «ژاپنی ⇄ فارسی» fading in RTL
 //  7) zoom-through into Home.
-// Tap to skip. Settings → «انیمیشن شروع»: کامل / کوتاه / خاموش, and an optional whoosh sound (off by default).
+// No tap-to-skip: it advances to Home only when the animation completes. Settings → «انیمیشن شروع»: کامل / کوتاه / خاموش, and an optional whoosh sound (off by default).
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -117,11 +117,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      body: GestureDetector(
-        key: const Key('intro-skip'),
-        behavior: HitTestBehavior.opaque,
-        onTap: _finish,
-        child: AnimatedBuilder(
+      body: AnimatedBuilder(
           animation: _c,
           builder: (context, _) {
             final t = _c.value;
@@ -137,7 +133,6 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               ),
             );
           },
-        ),
       ),
     );
   }

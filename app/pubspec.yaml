@@ -57,8 +57,7 @@ flutter:
     - assets/audio/dl/
     - assets/audio/gr/
     - assets/audio/kana/
-    - assets/voicevox/    # on-device engine: Open JTalk dictionary (added by CI)
-    - assets/voicevox/models/  # bundled VOICEVOX models 0.vvm, 15.vvm (added by CI)
+    - assets/voicevox/    # engine.txt marker (added by CI); dictionary + models download in the app
   fonts:
     - family: Vazirmatn
       fonts:

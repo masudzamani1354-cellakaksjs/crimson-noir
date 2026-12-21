@@ -329,6 +329,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onTap: () => context.push('/voice'),
                 ),
                 ListTile(
+                  key: const Key('settings-packs'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.download_for_offline_rounded, color: CN.gold),
+                  title: const Text('بسته‌های دانلودی'),
+                  subtitle: Text('محتوای اختیاری (مثل صدای آفلاین ژاپنی) فقط با انتخاب شما دانلود می‌شود', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+                  onTap: () => context.push('/packs'),
+                ),
+                ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.delete_sweep_outlined),
                   title: const Text('پاک کردن تاریخچه'),

@@ -144,19 +144,19 @@ jobs:
           if-no-files-found: ignore
 
       # ---------------------------------------------------------------- on-device VOICEVOX
-      # Android arm64 engine (C API + VOICEVOX's ONNX Runtime build) into jniLibs, and the Open JTalk
-      # dictionary + two bundled voice models into assets/voicevox (other models download in the app).
+      # Android arm64 engine (C API + VOICEVOX's ONNX Runtime build + libc++_shared) into jniLibs, plus the
+      # assets/voicevox/engine.txt marker. The Open JTalk dictionary and the voice models are NOT bundled: the
+      # app downloads them on demand («بسته‌های دانلودی» → «صدای آفلاین ژاپنی»).
       - name: Cache VOICEVOX files
         uses: actions/cache@v4
         with:
           path: .vv-cache
-          key: vv-core0.17.1-ort1.17.3-vvm0.17.1-dic1.11-v1
+          key: vv-core0.17.1-ort1.17.3-v2
 
-      - name: VOICEVOX engine, dictionary and models
+      - name: VOICEVOX engine (.so only)
         env:
           VV_CORE: "0.17.1"
           VV_ORT: "1.17.3"
-          VV_VVM: "0.17.1"
         run: |
           set -euo pipefail
           C=.vv-cache; mkdir -p $C
@@ -168,9 +168,6 @@ jobs:
           }
           get "https://github.com/VOICEVOX/voicevox_core/releases/download/$VV_CORE/voicevox_core-android-arm64-$VV_CORE.zip" core.zip
           get "https://github.com/VOICEVOX/onnxruntime-builder/releases/download/voicevox_onnxruntime-$VV_ORT/voicevox_onnxruntime-android-arm64-$VV_ORT.tgz" ort.tgz
-          get "https://github.com/r9y9/open_jtalk/releases/download/v1.11.1/open_jtalk_dic_utf_8-1.11.tar.gz" open_jtalk_dic.tar.gz
-          get "https://github.com/VOICEVOX/voicevox_vvm/releases/download/$VV_VVM/0.vvm" 0.vvm
-          get "https://github.com/VOICEVOX/voicevox_vvm/releases/download/$VV_VVM/15.vvm" 15.vvm
           J=app/android/app/src/main/jniLibs/arm64-v8a; mkdir -p $J x
           unzip -o -q $C/core.zip -d x/core
           find x/core -name '*.so' -exec cp {} $J/ \;
@@ -184,13 +181,13 @@ jobs:
             [[ -n "$cxx" ]] || { echo "::error::libc++_shared.so (arm64) not found in the Android NDK"; exit 1; }
             cp "$cxx" $J/
           fi
-          mkdir -p app/assets/voicevox/models
-          cp $C/open_jtalk_dic.tar.gz app/assets/voicevox/open_jtalk_dic.tar.gz
-          cp $C/0.vvm $C/15.vvm app/assets/voicevox/models/
-          ls -la $J app/assets/voicevox app/assets/voicevox/models
+          mkdir -p app/assets/voicevox
+          rm -rf app/assets/voicevox/models app/assets/voicevox/open_jtalk_dic.tar.gz
+          echo "voicevox_core $VV_CORE · onnxruntime $VV_ORT · arm64-v8a (dictionary + models download in the app)" > app/assets/voicevox/engine.txt
+          ls -la $J app/assets/voicevox
           {
             echo "## VOICEVOX on-device"
-            echo '```'; ls -la $J app/assets/voicevox/models; echo '```'
+            echo '```'; ls -la $J app/assets/voicevox; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
       # ---------------------------------------------------------------- build

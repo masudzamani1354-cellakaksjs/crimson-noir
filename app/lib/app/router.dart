@@ -9,6 +9,7 @@ import '../features/history/history_screen.dart';
 import '../features/home/academy_hub_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/manga/manga_screen.dart';
+import '../features/packs/packs_screen.dart';
 import '../features/reports/reports_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/translation_details/translation_details_screen.dart';
@@ -143,6 +144,7 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/dialogues', pageBuilder: (c, s) => _fadePage(s, const DialoguesScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/grammar', pageBuilder: (c, s) => _fadePage(s, const GrammarScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/packs', pageBuilder: (c, s) => _fadePage(s, const PacksScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/voice', pageBuilder: (c, s) => _fadePage(s, const VoiceSettingsScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/credits', pageBuilder: (c, s) => _fadePage(s, const CreditsScreen())),
   ],

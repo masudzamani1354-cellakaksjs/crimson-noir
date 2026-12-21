@@ -1,0 +1,212 @@
+// Optional content packs («بسته‌های دانلودی»). Nothing here ships in the APK: each pack downloads only when the
+// user asks for it, every file SHA256-checked, and a pack counts as installed only when ALL its files are.
+// The list is plain data: add a pack (e.g. extra grammar audio) by adding a const entry and, for a new
+// file kind, a branch in [DevicePackBackend].
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
+import 'engines/voicevox_device.dart';
+
+enum PackFileKind { openJtalkDict, vvm }
+
+class PackFile {
+  const PackFile({required this.kind, required this.name, required this.url, required this.bytes, required this.sha256});
+  final PackFileKind kind;
+  final String name;
+  final String url;
+  final int bytes;
+  final String sha256;
+}
+
+class DownloadPack {
+  const DownloadPack({required this.id, required this.titleFa, required this.descFa, required this.files});
+  final String id;
+  final String titleFa;
+  final String descFa;
+  final List<PackFile> files;
+  int get bytes => files.fold(0, (a, f) => a + f.bytes);
+}
+
+/// On-device Japanese voice: VOICEVOX needs the Open JTalk dictionary plus at least one voice model.
+const voicePackId = 'voice-offline-ja';
+
+const List<DownloadPack> kDownloadPacks = [
+  DownloadPack(
+    id: voicePackId,
+    titleFa: 'صدای آفلاین ژاپنی',
+    descFa: 'موتور VOICEVOX روی گوشی: واژه‌نامه‌ی تلفظ Open JTalk + صداهای ずんだもん (0) و 青山龍星 (15). هر جمله‌ای، بدون اینترنت.',
+    files: [
+      PackFile(
+        kind: PackFileKind.openJtalkDict,
+        name: 'open_jtalk_dic_utf_8-1.11.tar.gz',
+        url: VoicevoxDevice.dictUrl,
+        bytes: 23646843,
+        sha256: VoicevoxDevice.dictSha256,
+      ),
+      PackFile(
+        kind: PackFileKind.vvm,
+        name: '0.vvm',
+        url: 'https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/0.vvm',
+        bytes: 59308488,
+        sha256: 'ecd35374d4182cd883cba5040376f7f888cc6ba248b1c2f4cea07cdb34bb1318',
+      ),
+      PackFile(
+        kind: PackFileKind.vvm,
+        name: '15.vvm',
+        url: 'https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/15.vvm',
+        bytes: 67265793,
+        sha256: 'c29b0c0f8e332fcedc2a5de4b4426feb75fc9f587c314da99af8dbc964287221',
+      ),
+    ],
+  ),
+];
+
+DownloadPack? packById(String id) {
+  for (final p in kDownloadPacks) {
+    if (p.id == id) return p;
+  }
+  return null;
+}
+
+/// Where pack files live; swapped for a fake in tests.
+abstract class PackBackend {
+  Future<bool> installed(PackFile f);
+  Future<void> fetch(PackFile f, void Function(double) progress);
+  Future<void> remove(PackFile f);
+}
+
+class DevicePackBackend implements PackBackend {
+  const DevicePackBackend();
+  VoicevoxDevice get _vv => VoicevoxDevice.instance;
+
+  @override
+  Future<bool> installed(PackFile f) async => switch (f.kind) {
+        PackFileKind.openJtalkDict => _vv.dictInstalled(),
+        PackFileKind.vvm => (await _vv.installedModels()).contains(f.name),
+      };
+
+  @override
+  Future<void> fetch(PackFile f, void Function(double) progress) => switch (f.kind) {
+        PackFileKind.openJtalkDict => _vv.downloadDict(progress),
+        PackFileKind.vvm => _vv.download(f.name, f.url, progress, sha256: f.sha256),
+      };
+
+  @override
+  Future<void> remove(PackFile f) => switch (f.kind) {
+        PackFileKind.openJtalkDict => _vv.deleteDict(),
+        PackFileKind.vvm => _vv.deleteModel(f.name),
+      };
+}
+
+enum PackState { notInstalled, downloading, installed }
+
+/// Status + downloads of every pack; the packs screen and the voice settings listen to it.
+class PackManager extends ChangeNotifier {
+  PackManager({PackBackend? backend, List<DownloadPack>? packs})
+      : backend = backend ?? const DevicePackBackend(),
+        packs = packs ?? kDownloadPacks;
+
+  static PackManager? _instance;
+  static PackManager get instance => _instance ??= PackManager();
+  @visibleForTesting
+  static set instance(PackManager m) => _instance = m;
+
+  final PackBackend backend;
+  final List<DownloadPack> packs;
+  final Map<String, bool> _installed = {};
+  final Map<String, double> _progress = {}; // packId → 0..1 while downloading
+  final Map<String, String> errors = {};
+  bool loaded = false;
+
+  PackState state(DownloadPack p) => _progress.containsKey(p.id)
+      ? PackState.downloading
+      : (_installed[p.id] ?? false)
+          ? PackState.installed
+          : PackState.notInstalled;
+  double progress(DownloadPack p) => _progress[p.id] ?? 0;
+  bool isInstalled(String id) => _installed[id] ?? false;
+
+  List<DownloadPack> get pending => [for (final p in packs) if (state(p) == PackState.notInstalled) p];
+  bool get anyDownloading => _progress.isNotEmpty;
+
+  /// Byte-weighted progress over every pack currently downloading (for «دانلود همه»).
+  double? get combinedProgress {
+    if (_progress.isEmpty) return null;
+    var total = 0, done = 0.0;
+    for (final p in packs) {
+      final x = _progress[p.id];
+      if (x == null) continue;
+      total += p.bytes;
+      done += x * p.bytes;
+    }
+    return total == 0 ? 0 : done / total;
+  }
+
+  Future<void> refresh() async {
+    for (final p in packs) {
+      var ok = true;
+      try {
+        for (final f in p.files) {
+          if (!await backend.installed(f)) {
+            ok = false;
+            break;
+          }
+        }
+      } catch (_) {
+        ok = false;
+      }
+      _installed[p.id] = ok;
+    }
+    loaded = true;
+    notifyListeners();
+  }
+
+  /// Downloads every missing file of [p] (already-present files are kept). Throws on failure.
+  Future<void> install(DownloadPack p) async {
+    if (_progress.containsKey(p.id)) return;
+    errors.remove(p.id);
+    _progress[p.id] = 0;
+    notifyListeners();
+    try {
+      var base = 0;
+      for (final f in p.files) {
+        if (!await backend.installed(f)) {
+          await backend.fetch(f, (x) {
+            _progress[p.id] = (base + x.clamp(0.0, 1.0) * f.bytes) / p.bytes;
+            notifyListeners();
+          });
+        }
+        base += f.bytes;
+        _progress[p.id] = base / p.bytes;
+        notifyListeners();
+      }
+    } catch (e) {
+      errors[p.id] = '$e';
+      rethrow;
+    } finally {
+      _progress.remove(p.id);
+      await refresh();
+    }
+  }
+
+  /// «دانلود همه»: every pending pack at once (concurrently); returns the packs that failed.
+  Future<List<DownloadPack>> installAll() async {
+    final todo = pending;
+    final failed = <DownloadPack>[];
+    await Future.wait([
+      for (final p in todo)
+        install(p).catchError((Object _) {
+          failed.add(p);
+        }),
+    ]);
+    return failed;
+  }
+
+  Future<void> remove(DownloadPack p) async {
+    for (final f in p.files) {
+      await backend.remove(f);
+    }
+    await refresh();
+  }
+}

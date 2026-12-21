@@ -1,1 +1,1 @@
-Filled by CI (build-apk.yml): open_jtalk_dic.tar.gz and models/*.vvm from VOICEVOX's official releases.
+Filled by CI (build-apk.yml): engine.txt only (marks a build that carries the VOICEVOX .so files). The Open JTalk dictionary and voice models are downloaded in the app (Settings → بسته‌های دانلودی).

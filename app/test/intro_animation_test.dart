@@ -1,4 +1,4 @@
-// Opening animation: it plays, can be skipped, and always lands on Home.
+// Opening animation: it plays (no tap-to-skip) and always lands on Home.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -27,13 +27,14 @@ void main() {
     expect(done, 1);
   });
 
-  testWidgets('tap skips', (tester) async {
+  testWidgets('a tap does not skip; it lands on Home only when the animation completes', (tester) async {
     var done = 0;
     await tester.pumpWidget(host(() => done++));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump(const Duration(milliseconds: 300));
-    await tester.tap(find.byKey(const Key('intro-skip')));
+    await tester.tapAt(const Offset(200, 300));
     await tester.pump();
-    expect(done, 1);
+    expect(done, 0);
     for (var i = 0; i < 40; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
