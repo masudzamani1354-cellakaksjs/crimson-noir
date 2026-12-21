@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -48,7 +49,6 @@ class _PracticeState extends State<_Practice> {
   List<List<Offset>> _strokes = [];
   StrokeReport? _report;
   bool _ghost = true;
-  bool _showDemo = false;
   WritingLevel _level = WritingLevel.normal;
   final _canvasKey = GlobalKey();
   final _pick = TextEditingController();
@@ -68,6 +68,7 @@ class _PracticeState extends State<_Practice> {
 
   @override
   void dispose() {
+    _noticeTimer?.cancel();
     _pick.dispose();
     super.dispose();
   }
@@ -82,27 +83,45 @@ class _PracticeState extends State<_Practice> {
   void _reset() {
     _strokes = [];
     _report = null;
+    _notice = null;
   }
 
   /// Android 10+: the canvas is excluded from the system back/home gestures (MainActivity.kt).
   static const _gestures = MethodChannel('crimson_noir/gestures');
   Rect? _lastExcl;
+  bool _exclSet = false;
+  bool _onScreen = true; // read in build (TickerMode + route), so a tab switch or a pushed page rebuilds
   void _excludeGestures() {
+    if (!mounted) return;
     final box = _canvasKey.currentContext?.findRenderObject() as RenderBox?;
-    if (box == null || !box.hasSize || !mounted) return;
+    // Only while the canvas takes strokes and this page is the one on screen: a page kept alive in
+    // another tab (indexed stack) or under a pushed route must not keep the back gesture blocked.
+    final visible = _onScreen && _report == null;
+    if (box == null || !box.hasSize || !box.attached || !visible) {
+      _clearExclusion();
+      return;
+    }
     final dpr = MediaQuery.devicePixelRatioOf(context);
     final o = box.localToGlobal(Offset.zero) * dpr;
     final r = Rect.fromLTWH(o.dx, o.dy, box.size.width * dpr, box.size.height * dpr);
-    if (r == _lastExcl) return;
+    if (_exclSet && r == _lastExcl) return;
     _lastExcl = r;
+    _exclSet = true;
     _gestures.invokeMethod<void>('setExclusion', [
       [r.left.round(), r.top.round(), r.right.round(), r.bottom.round()],
     ]).catchError((_) {});
   }
 
+  void _clearExclusion() {
+    if (!_exclSet) return;
+    _exclSet = false;
+    _lastExcl = null;
+    _gestures.invokeMethod<void>('setExclusion', const []).catchError((_) {});
+  }
+
   @override
   void deactivate() {
-    _gestures.invokeMethod<void>('setExclusion', const []).catchError((_) {});
+    _clearExclusion();
     super.deactivate();
   }
 
@@ -121,42 +140,108 @@ class _PracticeState extends State<_Practice> {
     }
   }
 
+  /// Short feedback shown in the hint line when a button is pressed while it has nothing to do, so a
+  /// press is never silently ignored ("nothing to undo", "draw first", …).
+  String? _notice;
+  Timer? _noticeTimer;
+  void _say(String msg) {
+    Haptics.light();
+    _noticeTimer?.cancel();
+    setState(() => _notice = msg);
+    _noticeTimer = Timer(const Duration(milliseconds: 2600), () {
+      if (mounted) setState(() => _notice = null);
+    });
+  }
+
+  void _undo() {
+    if (_report != null) {
+      // after a check, undo takes back the last stroke and re-opens the canvas to fix it
+      Haptics.tap();
+      setState(() {
+        _report = null;
+        if (_strokes.isNotEmpty) _strokes = _strokes.sublist(0, _strokes.length - 1);
+      });
+      return;
+    }
+    if (_strokes.isEmpty) return _say('هنوز خطی نکشیده‌اید که برگردانده شود.');
+    Haptics.tap();
+    setState(() => _strokes = _strokes.sublist(0, _strokes.length - 1));
+  }
+
+  void _clear() {
+    if (_strokes.isEmpty && _report == null) return _say('صفحه خالی است؛ خط‌ها را بکشید.');
+    Haptics.tap();
+    setState(_reset);
+  }
+
+  void _onCheck(StrokeTemplate t) {
+    if (_strokes.isEmpty) return _say('اول خط‌ها را روی صفحه بکشید، بعد «بررسی» را بزنید.');
+    _check(t);
+  }
+
+  Future<void> _showOrder(StrokeTemplate t, String ch) async {
+    Haptics.tap();
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => Dialog(
+        backgroundColor: CN.graphite,
+        insetPadding: const EdgeInsets.all(20),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              StrokeOrderPlayer(key: ValueKey('demo-$ch'), template: t, size: math.min(240, MediaQuery.sizeOf(ctx).width - 100)),
+              TextButton(key: const Key('practice-demo-close'), onPressed: () => Navigator.of(ctx).pop(), child: const Text('بستن')),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final ch = _char;
     if (ch == null) return _picker();
     final t = StrokeTemplate.of(ch);
     if (t == null) {
-      return Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            WarnNote(text: 'برای «$ch» دادهٔ ترتیب خطوط در KanjiVG نیست، پس تمرین و مقایسه ممکن نیست.'),
-            const SizedBox(height: 12),
-            OutlinedButton(onPressed: () => setState(() => _setTarget(null)), child: const Text('انتخاب نویسهٔ دیگر')),
-          ],
-        ),
+      return ListView(
+        padding: cnPagePadding(context, start: 20, end: 20, top: 20),
+        children: [
+          WarnNote(text: 'برای «$ch» دادهٔ ترتیب خطوط در KanjiVG نیست، پس تمرین و مقایسه ممکن نیست.'),
+          const SizedBox(height: 12),
+          OutlinedButton(onPressed: () => setState(() => _setTarget(null)), child: const Text('انتخاب نویسهٔ دیگر')),
+        ],
       );
     }
     final r = _report;
     final complete = _strokes.length >= t.strokes.length;
-    return LayoutBuilder(
-      builder: (context, box) {
-        // The canvas must leave room for the header, the controls right under it and the bottom
-        // insets (system bar + floating nav bar), so the buttons are always on screen.
-        final gest = MediaQuery.systemGestureInsetsOf(context);
-        final bottom = cnBottomInset(context) + math.max(gest.bottom, 0) + 12;
-        WidgetsBinding.instance.addPostFrameCallback((_) => _excludeGestures());
-        final byHeight = box.maxHeight.isFinite ? box.maxHeight - bottom - 270 - (_queue.length > 1 ? 48 : 0) : 420.0;
-        final side = math.max(200.0, math.min(math.min(box.maxWidth - 32 - gest.left - gest.right, 420.0), byHeight - 20));
-        _canvas = Size(side, side);
-        return ListView(
-          padding: EdgeInsets.fromLTRB(16, 4, 16, bottom),
-          children: [
-            Row(
-              children: [
-                // the character being written glows in the karaoke yellow (same as audio highlighting)
-                Text.rich(
+    // Fixed layout (no page scroll while drawing): header and options on top, the canvas takes the
+    // space that is really left, and the controls are pinned above the system navigation/gesture bar
+    // and the app's floating nav bar. Nothing can end up behind a bar, whatever the font size, chip
+    // wrapping or phone height.
+    final gest = MediaQuery.systemGestureInsetsOf(context);
+    final sys = systemBottomInset(context);
+    final bottom = cnBottomInset(context, extra: 10 + math.max(0.0, gest.bottom - sys));
+    final hint = _notice ??
+        (r != null
+            ? 'خط‌های قرمزِ چشمک‌زن نقاط ضعف هستند'
+            : complete
+            ? 'همهٔ ${faDigits(t.strokes.length)} خط کشیده شد؛ «بررسی» را بزنید'
+            : 'خط ${faDigits(_strokes.length + 1)} از ${faDigits(t.strokes.length)} را بکشید');
+    _onScreen = TickerMode.valuesOf(context).enabled && (ModalRoute.of(context)?.isCurrent ?? true);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _excludeGestures());
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16 + gest.left, 4, 16 + gest.right, bottom),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              // the character being written glows in the karaoke yellow (same as audio highlighting)
+              Flexible(
+                child: Text.rich(
                   key: const Key('practice-current'),
                   TextSpan(children: [
                     for (var j = 0; j < _queue.length; j++)
@@ -167,177 +252,207 @@ class _PracticeState extends State<_Practice> {
                             : JaText.style(size: 30, weight: FontWeight.w700),
                       ),
                   ]),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                   textDirection: TextDirection.ltr,
                 ),
-                const SizedBox(width: 10),
-                if (isKana(_queue.join()))
-                  Flexible(
-                    child: Text(
-                      kanaRomaji(_queue.join()),
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
-                    ),
+              ),
+              const SizedBox(width: 10),
+              if (isKana(_queue.join()))
+                Flexible(
+                  child: Text(
+                    kanaRomaji(_queue.join()),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
-                const Spacer(),
-                Text('${faDigits(t.strokes.length)} خط', style: TextStyle(color: CN.pearlDim)),
-                IconButton(
-                  tooltip: 'نویسهٔ دیگر',
-                  icon: const Icon(Icons.swap_horiz_rounded),
-                  onPressed: () => setState(() => _setTarget(null)),
                 ),
-              ],
-            ),
-            if (_queue.length > 1)
-              Wrap(
-                spacing: 8,
+              const Spacer(),
+              Text('${faDigits(t.strokes.length)} خط', style: TextStyle(color: CN.pearlDim)),
+              IconButton(
+                key: const Key('practice-swap'),
+                tooltip: 'نویسهٔ دیگر',
+                icon: const Icon(Icons.swap_horiz_rounded),
+                onPressed: () => setState(() => _setTarget(null)),
+              ),
+            ],
+          ),
+          if (_queue.length > 1)
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
                 children: [
                   for (var j = 0; j < _queue.length; j++)
-                    ChoiceChip(
-                      label: Text(_queue[j], style: JaText.style(size: 16)),
-                      selected: j == _idx,
-                      selectedColor: CN.crimson,
-                      onSelected: (_) => setState(() {
-                        _idx = j;
-                        _reset();
-                      }),
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(end: 8),
+                      child: ChoiceChip(
+                        key: Key('practice-item-$j'),
+                        label: Text(_queue[j], style: JaText.style(size: 16)),
+                        selected: j == _idx,
+                        selectedColor: CN.crimson,
+                        onSelected: (_) => setState(() {
+                          _idx = j;
+                          _reset();
+                        }),
+                      ),
                     ),
                 ],
               ),
-            Wrap(
-              spacing: 8,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
+            ),
+          // one row of options; it scrolls sideways instead of wrapping, so its height is fixed
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
               children: [
                 FilterChip(
+                  key: const Key('practice-ghost'),
                   label: const Text('الگوی کم‌رنگ'),
                   selected: _ghost,
                   selectedColor: CN.crimson.withValues(alpha: 0.35),
                   onSelected: (v) => setState(() => _ghost = v),
                 ),
                 for (final l in WritingLevel.values)
-                  ChoiceChip(
-                    key: Key('level-${l.name}'),
-                    label: Text(LevelParams.of(l).fa),
-                    selected: _level == l,
-                    selectedColor: CN.crimson,
-                    onSelected: (_) {
-                      setState(() {
-                        _level = l;
-                        _report = null;
-                      });
-                      SharedPreferences.getInstance().then((p) => p.setInt('writing_level', l.index));
-                    },
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(start: 8),
+                    child: ChoiceChip(
+                      key: Key('level-${l.name}'),
+                      label: Text(LevelParams.of(l).fa),
+                      selected: _level == l,
+                      selectedColor: CN.crimson,
+                      onSelected: (_) {
+                        setState(() {
+                          _level = l;
+                          _report = null;
+                        });
+                        SharedPreferences.getInstance().then((p) => p.setInt('writing_level', l.index));
+                      },
+                    ),
                   ),
-                FilterChip(
-                  label: const Text('نمایش ترتیب'),
-                  selected: _showDemo,
-                  selectedColor: CN.gold.withValues(alpha: 0.35),
-                  onSelected: (v) => setState(() => _showDemo = v),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 8),
+                  child: ActionChip(
+                    key: const Key('practice-demo'),
+                    avatar: const Icon(Icons.play_circle_outline_rounded, size: 18, color: CN.gold),
+                    label: const Text('نمایش ترتیب'),
+                    onPressed: () => _showOrder(t, ch),
+                  ),
                 ),
               ],
             ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 350),
-              curve: Curves.easeOutCubic,
-              child: _showDemo
-                  ? Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      child: Center(
-                        child: StrokeOrderPlayer(key: ValueKey('demo-$ch'), template: t, size: math.min(220, side * 0.6)),
-                      ),
-                    )
-                  : const SizedBox(width: double.infinity),
-            ),
-            const SizedBox(height: 6),
-            Center(
+          ),
+          const SizedBox(height: 4),
+          SizedBox(
+            height: 22,
+            child: Center(
               child: AnimatedSwitcher(
                 duration: const Duration(milliseconds: 250),
                 child: Text(
-                  r != null
-                      ? 'خط‌های قرمزِ چشمک‌زن نقاط ضعف هستند'
-                      : complete
-                      ? 'همهٔ ${faDigits(t.strokes.length)} خط کشیده شد؛ «بررسی» را بزنید'
-                      : 'خط ${faDigits(_strokes.length + 1)} از ${faDigits(t.strokes.length)} را بکشید',
-                  key: ValueKey('hint-${_strokes.length}-${r != null}'),
-                  style: TextStyle(fontSize: 12.5, color: complete && r == null ? CN.gold : CN.pearlDim),
+                  hint,
+                  key: ValueKey('hint-$hint'),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 12.5, color: _notice != null || (complete && r == null) ? CN.gold : CN.pearlDim),
                 ),
               ),
             ),
-            const SizedBox(height: 6),
-            Center(
-              child: SizedBox.square(
-                key: _canvasKey,
-                dimension: side,
-                child: PracticeCanvas(
-                  key: ValueKey('canvas-$ch'),
-                  template: t,
-                  strokes: _strokes,
-                  showGhost: _ghost,
-                  report: r,
-                  enabled: r == null,
-                  onChanged: (s) {
-                    Haptics.tap();
-                    setState(() => _strokes = s);
-                  },
+          ),
+          const SizedBox(height: 4),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, box) {
+                final fit = math.max(120.0, math.min(math.min(box.maxWidth, box.maxHeight), 460.0));
+                // the canvas keeps its size while a report is shown (the strokes are in its pixels)
+                final side = r != null && _canvas.width > 0 ? _canvas.width : fit;
+                if (_canvas.width > 0 && side != _canvas.width && _strokes.isNotEmpty) {
+                  final k = side / _canvas.width; // the space changed (rotation, split screen): keep the ink
+                  _strokes = [for (final s in _strokes) s.map((p) => p * k).toList()];
+                }
+                _canvas = Size(side, side);
+                final canvas = Center(
+                  child: SizedBox.square(
+                    key: _canvasKey,
+                    dimension: side,
+                    child: PracticeCanvas(
+                      key: ValueKey('canvas-$ch'),
+                      template: t,
+                      strokes: _strokes,
+                      showGhost: _ghost,
+                      report: r,
+                      enabled: r == null,
+                      onChanged: (s) {
+                        Haptics.tap();
+                        setState(() => _strokes = s);
+                      },
+                    ),
+                  ),
+                );
+                if (r == null) return canvas;
+                // with a report the canvas is shown smaller (scaled, the ink keeps its pixels) so the
+                // result is visible without scrolling
+                final small = math.min(side, math.max(140.0, box.maxHeight * 0.42));
+                return ListView(
+                  key: const Key('practice-report-scroll'),
+                  padding: EdgeInsets.zero,
+                  children: [
+                    Center(
+                      child: SizedBox.square(
+                        dimension: small,
+                        child: FittedBox(child: SizedBox.square(dimension: side, child: canvas)),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _ReportCard(report: r),
+                  ],
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 10),
+          // Controls pinned under the canvas, above every bar: 60 dp targets that always respond.
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('practice-undo'),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 60), padding: const EdgeInsets.symmetric(horizontal: 6)),
+                  onPressed: _undo,
+                  icon: const Icon(Icons.undo_rounded),
+                  label: const FittedBox(fit: BoxFit.scaleDown, child: Text('برگشت')),
                 ),
               ),
-            ),
-            const SizedBox(height: 10),
-            // Controls right under the canvas: always reachable, 48dp+ targets.
-            Row(
-              children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    key: const Key('practice-undo'),
-                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 60)),
-                    onPressed: _strokes.isEmpty || r != null
-                        ? null
-                        : () {
-                            Haptics.tap();
-                            setState(() => _strokes = _strokes.sublist(0, _strokes.length - 1));
-                          },
-                    icon: const Icon(Icons.undo_rounded),
-                    label: const FittedBox(fit: BoxFit.scaleDown, child: Text('برگشت')),
-                  ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('practice-clear'),
+                  style: OutlinedButton.styleFrom(minimumSize: const Size(0, 60), padding: const EdgeInsets.symmetric(horizontal: 6)),
+                  onPressed: _clear,
+                  icon: const Icon(Icons.restart_alt_rounded),
+                  label: FittedBox(fit: BoxFit.scaleDown, child: Text(r == null ? 'پاک کردن' : 'دوباره')),
                 ),
-                const SizedBox(width: 8),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    key: const Key('practice-clear'),
-                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 60)),
-                    onPressed: _strokes.isEmpty && r == null ? null : () => setState(_reset),
-                    icon: const Icon(Icons.restart_alt_rounded),
-                    label: FittedBox(fit: BoxFit.scaleDown, child: Text(r == null ? 'پاک کردن' : 'دوباره')),
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Expanded(
-                  flex: 2,
-                  child: _CheckButton(
-                    highlight: complete && r == null,
-                    onPressed: _strokes.isEmpty || r != null ? null : () => _check(t),
-                  ),
-                ),
-              ],
-            ),
-            if (r != null) ...[
-              const SizedBox(height: 16),
-              _ReportCard(report: r),
-              if (_queue.length > 1 && _idx < _queue.length - 1) ...[
-                const SizedBox(height: 10),
-                FilledButton(
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 60)),
-                  onPressed: () => setState(() {
-                    _idx++;
-                    _reset();
-                  }),
-                  child: Text('نویسهٔ بعدی: ${_queue[_idx + 1]}'),
-                ),
-              ],
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                flex: 2,
+                child: r != null && _queue.length > 1 && _idx < _queue.length - 1
+                    ? FilledButton(
+                        key: const Key('practice-next'),
+                        style: FilledButton.styleFrom(minimumSize: const Size(0, 60)),
+                        onPressed: () => setState(() {
+                          _idx++;
+                          _reset();
+                        }),
+                        child: FittedBox(fit: BoxFit.scaleDown, child: Text('نویسهٔ بعدی: ${_queue[_idx + 1]}')),
+                      )
+                    : _CheckButton(
+                        highlight: complete && r == null,
+                        onPressed: r != null ? () => _say('نتیجه پایین صفحه است؛ برای تلاش دوباره «دوباره» را بزنید.') : () => _onCheck(t),
+                      ),
+              ),
             ],
-          ],
-        );
-      },
+          ),
+        ],
+      ),
     );
   }
 
@@ -449,7 +564,7 @@ class _ReportCard extends StatelessWidget {
       children: [
         Icon(ok ? Icons.check_circle_rounded : Icons.cancel_rounded, size: 18, color: ok ? CN.gold : CN.crimson),
         const SizedBox(width: 4),
-        Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+        Flexible(child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700))),
       ],
     );
     return Container(
@@ -484,8 +599,14 @@ class _ReportCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      r.score >= 80 ? 'عالی نوشتید!' : (r.score >= 50 ? 'خوب است؛ چند نکته:' : 'دوباره تمرین کنید:'),
+                      r.score >= 80 && r.passed ? 'عالی نوشتید!' : (r.passed ? 'قبول؛ چند نکته:' : (r.score >= 50 ? 'خوب است؛ چند نکته:' : 'دوباره تمرین کنید:')),
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      r.passed ? 'در سطح «${LevelParams.of(r.level).fa}» قبول شد' : 'در سطح «${LevelParams.of(r.level).fa}» قبول نشد',
+                      key: const Key('practice-verdict'),
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: r.passed ? CN.gold : CN.crimson),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -496,6 +617,7 @@ class _ReportCard extends StatelessWidget {
                         check('ترتیب', r.orderOk),
                         check('جهت', r.directionOk),
                         check('شکل', r.shapeOk),
+                        check('جا و اندازه', !r.perStroke.any((f) => f.issues.contains(StrokeIssue.length) || f.issues.contains(StrokeIssue.start))),
                       ],
                     ),
                   ],
