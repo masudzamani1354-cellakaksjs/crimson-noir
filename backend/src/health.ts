@@ -123,7 +123,9 @@ export function voiceSection(stats: Awaited<ReturnType<typeof readStats>>) {
     engines,
     tts_requests_today: stats.requests?.tts ?? 0,
     converse_requests_today: stats.requests?.converse ?? 0,
+    // speech input: the phone's recognizer (free) vs the optional Gemini audio fallback; typed text
+    stt_today: { device: stats.requests?.converse_device ?? 0, gemini: stats.requests?.converse_gemini ?? 0, typed: stats.requests?.converse_typed ?? 0 },
     model_fallbacks_isolate: ttsModelFallbacks(),
-    note_fa: "صداهای آفلاین (VOICEVOX داخل برنامه و صدای گوشی) سهمیه ندارند؛ این بخش فقط صداهای آنلاین Gemini است.",
+    note_fa: "صداهای آفلاین (VOICEVOX داخل برنامه و صدای گوشی) و تشخیص گفتار گوشی سهمیه ندارند؛ هر مکالمه فقط یک درخواست ترجمه حساب می‌شود.",
   };
 }

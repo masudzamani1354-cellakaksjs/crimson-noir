@@ -12,6 +12,7 @@ import { normalizePersian } from "./persian";
 import { MEANING_PRECISION } from "./prompts";
 import type { Prompt } from "./providers/types";
 import { Router, RouterError } from "./router";
+import { recordRequest } from "./stats";
 import type { Result } from "./translate";
 
 export const CONVERSE_LIMITS = { maxChars: 1200, maxAudioB64: 2_700_000, minVariants: 12, maxContext: 6 };
@@ -41,7 +42,7 @@ export const VARIANT_STYLES: { style: string; label_fa: string; emotion: string;
 const SYSTEM = `You are an interpreter for an Iranian tourist in Japan (Persian ⇄ Japanese, English optional) and a Japanese speech-style coach.
 
 TASK
-1. If audio is attached, transcribe exactly what was said (in its own language/script) as "transcript"; otherwise transcript = the typed text.
+1. If audio is attached, transcribe exactly what was said (in its own language/script) as "transcript"; otherwise transcript = the given text (typed, or already transcribed by the phone's speech recognizer: it may lack punctuation or contain small recognition slips — translate what was clearly meant, and keep transcript = the given text).
 2. Detect its language: "fa", "ja" or "en".
 3. Translate it FAITHFULLY and UNCENSORED into the target language: same meaning, tone and strength. Insults stay insults, swearing stays swearing (no asterisks, no softening, no moralizing). No sexual explicit content is ever added.
 4. "japanese": the Japanese side of the exchange (the source if it was Japanese, else the translation into natural Japanese with the register the speaker used; default polite です/ます for a tourist talking to a stranger). "japanese_kana": its full reading in hiragana (katakana words may stay katakana).
@@ -82,6 +83,8 @@ export interface ConverseBody {
   to: Lang;
   want_variants: boolean;
   context: { who: "me" | "them"; text: string }[];
+  /** Where the text came from: "typed", "device" (the phone's own speech recognizer) or "gemini" (audio sent here). */
+  stt: "typed" | "device" | "gemini";
 }
 
 export function validateConverse(b: any): ConverseBody | { error: string } {
@@ -98,7 +101,9 @@ export function validateConverse(b: any): ConverseBody | { error: string } {
     .slice(-CONVERSE_LIMITS.maxContext)
     .map((c: any) => ({ who: c?.who === "them" ? ("them" as const) : ("me" as const), text: asString(c?.text).slice(0, 300) }))
     .filter((c) => c.text);
-  return { text: text || undefined, audio, from, to, want_variants: b.want_variants !== false, context };
+  // Audio wins over text only when no text came with it; device speech recognition sends TEXT (stt="device").
+  const stt = audio && !text ? "gemini" : b.stt === "device" ? "device" : "typed";
+  return { text: text || undefined, audio: stt === "gemini" ? audio : undefined, from, to, want_variants: b.want_variants !== false, context, stt };
 }
 
 export function buildConversePrompt(v: ConverseBody): Prompt {
@@ -181,12 +186,15 @@ export async function handleConverse(body: unknown, router: Router, requestId: s
     e.message_fa = v.error;
     return { status: 400, body: errorBody(e, requestId) };
   }
+  // Reports: how speech reached us. Quota is one model call per converse either way (translation + variants);
+  // device recognition costs nothing; the optional Gemini audio fallback rides on the same single call.
+  recordRequest(`converse_${v.stt}`);
   try {
     const r = await router.run(buildConversePrompt(v), (t) => parseConverse(t, v), {
       timeoutMs: v.audio ? LIMITS.smallTimeoutMs * 2 : LIMITS.smallTimeoutMs * 1.5,
       maxOutputTokens: 6000,
     });
-    return { status: 200, body: { request_id: requestId, ...r.value, provider: { id: "gemini", model: r.model.id } } };
+    return { status: 200, body: { request_id: requestId, ...r.value, stt: v.stt, provider: { id: "gemini", model: r.model.id } } };
   } catch (e) {
     const err = e instanceof RouterError ? e.final : makeError("unknown", String((e as Error)?.message ?? e));
     return { status: KINDS[err.kind].http || 502, body: errorBody(err, requestId) };
