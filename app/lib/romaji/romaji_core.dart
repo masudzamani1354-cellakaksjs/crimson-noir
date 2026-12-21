@@ -233,7 +233,12 @@ bool _attaches(_Group g, Morph m) {
       return m.pos1 == '接尾'; // っぽい
     case '名詞':
       if (m.pos1 == '数') return _isNumber(prev);
-      if (m.pos1 == '接尾') return true;
+      // あいつ頭いい, いつ金返す: after a pronoun 頭/金 are the nouns あたま/かね, not the suffixes とう/きん.
+      // 教師たる者, 色といい形といい, 声 after あまり: a "suffix" after a non-noun is the noun itself (もの, かたち).
+      if (m.pos1 == '接尾') {
+        if (!_suffixAsNoun.containsKey(m.surface)) return true;
+        return prev.pos == '名詞' && prev.pos1 != '代名詞' || prev.pos == '接頭詞';
+      }
       if (m.surface == '月' && _isNumber(prev)) return true; // 4月: IPADIC reads 月 after digits as つき
       return false;
   }
@@ -286,6 +291,7 @@ List<CoreToken> wordsFromMorphs(List<Morph> morphs) {
               )
             : t,
   ];
+  _fixAnalyzerSplits(out);
   applyContextRules(out);
   return out;
 }
@@ -470,6 +476,10 @@ List<CoreToken> _groupToTokens(_Group g) {
   }
   // Numeral + counter compound with JMdict readings (一人 = hitori, 3日 = mikka, 何本 = nanbon),
   // possibly followed by more suffixes (一日中 = ichinichi + jū).
+  if (g.morphs.length == 1 && g.head.pos1 == '接尾' && _suffixAsNoun.containsKey(g.surface)) {
+    final rd = _suffixAsNoun[g.surface]!;
+    return [CoreToken(g.surface, rd, readingToHepburn(rd) ?? g.surface, false, rule: 'noun-not-suffix')];
+  }
   // 三回薬を飲む: 薬 right after a counter is the word くすり, not the suffix やく of 風邪薬.
   final ki = g.morphs.indexWhere((m) => m.surface == '薬');
   if (ki > 0 && g.morphs[ki - 1].pos2 == '助数詞' && ki == g.morphs.length - 1) {
@@ -497,9 +507,10 @@ List<CoreToken> _groupToTokens(_Group g) {
 
   // Noun compounds IPADIC reads morpheme by morpheme against JMdict (両替所 りょうがえじょ, 風邪薬 かぜぐすり,
   // 痛み止め いたみどめ): the whole group takes JMdict's reading (compound_readings.g.dart).
-  final comp = g.pairKey != null
-      ? compoundPairReadings[g.pairKey]
-      : (g.morphs.length > 1 || g.head.reading == null ? compoundReadings[g.surface] : null);
+  final comp = extraCompoundReadings[g.surface] ??
+      (g.pairKey != null
+          ? compoundPairReadings[g.pairKey]
+          : (g.morphs.length > 1 || g.head.reading == null ? compoundReadings[g.surface] : null));
   if (comp != null) {
     final cands = <ReadingCand>[];
     for (final r in comp) {
@@ -589,7 +600,8 @@ String _posClass(Morph m) {
     final r = m.reading;
     if (r == null || !m.surface.runes.any(isKanji) || _isNumber(m)) continue;
     final cls = _posClass(m);
-    var table = ambiguousReadings[m.surface] ?? extraAmbiguousReadings[m.surface];
+    // 行っ: only when IPADIC took it for 行う (its 行く reading いっ is the common one and stays certain)
+    var table = ambiguousReadings[m.surface] ?? (m.surface == '行っ' && m.basic != '行う' ? null : extraAmbiguousReadings[m.surface]);
     var lemma = m.surface;
     var tailS = '';
     var tailB = '';
@@ -726,7 +738,99 @@ bool _isCounter(Morph m) => m.pos == '名詞' && (m.pos1 == '接尾' || m.surfac
 /// priority tag): context decides, so both stay candidates (人気のない ひとけ, 人気歌手 にんき).
 const Map<String, List<(String, String)>> extraAmbiguousReadings = {
   '人気': [('にんき', 'N'), ('ひとけ', 'N')],
+  '術': [('じゅつ', 'N'), ('すべ', 'N')],
+  '何時': [('なんじ', 'N'), ('いつ', 'N')],
+  '金': [('かね', 'N'), ('きん', 'N')],
+  '日本人': [('にほんじん', 'N'), ('にっぽんじん', 'N')],
+  '描く': [('かく', 'V'), ('えがく', 'V')],
+  '怒る': [('おこる', 'V'), ('いかる', 'V')],
+  // inflected surfaces IPADIC files under one verb only (行っ = 行う, 降り = 降りる, 通っ = 通る)
+  '行っ': [('いっ', 'V'), ('おこなっ', 'V')],
+  '降り': [('ふり', 'V'), ('おり', 'V')],
+  '降ろ': [('ふろ', 'V'), ('おろ', 'V')],
+  '通っ': [('かよっ', 'V'), ('とおっ', 'V')],
+  '下り': [('おり', 'V'), ('くだり', 'V')],
+  '怒り': [('いかり', 'N'), ('おこり', 'N')],
+  '堪能': [('たんのう', 'N'), ('かんのう', 'N')],
+  '得る': [('える', 'V'), ('うる', 'V')],
 };
+
+/// Compounds the generated table misses (入り口 いりぐち, not いりくち).
+const Map<String, List<String>> extraCompoundReadings = {
+  '入り口': ['いりぐち'],
+  '入口': ['いりぐち'],
+  '私共': ['わたくしども'],
+  '役立たず': ['やくたたず'],
+  'お使い': ['おつかい'],
+  'いつも通り': ['いつもどおり'],
+  '奴': ['やつ'],
+};
+
+const Map<String, String> _suffixAsNoun = {'頭': 'アタマ', '金': 'カネ', '者': 'モノ', '形': 'カタチ', '水': 'ミズ', '時': 'トキ', '声': 'コエ', '中': 'ナカ', '奴': 'ヤツ'};
+
+/// Verbs the analyzer splits into a lone kanji + kana (謝|ろう, 敵|わ|ない): kanji -> its kun stem.
+const Map<String, String> _splitVerbStems = {'謝': 'アヤマ', '敵': 'カナ'};
+const Map<String, String> _splitVerbNext = {'謝': 'らりるれろ', '敵': 'わいうえ'};
+
+/// Whole tokens IPADIC reads wrongly (colloquial contractions and odd splits).
+const Map<String, String> _tokenReadings = {
+  '汚ねえ': 'キタネエ', '高え': 'タケエ', '手洗え': 'テアラエ', '飯食い': 'メシクイ', 'ぶっ殺す': 'ブッコロス', 'ぶっ殺し': 'ブッコロシ',
+};
+
+/// Post-fixes on the token line for analyzer misparses:
+///  * 謝ろう / 敵わない — a lone kanji plus kana: one verb, read with its kun stem;
+///  * 来られる / 来させる / 来よう — 来 read きた (来る きたる) before られ/させ/よう is こ;
+///  * 愛でない / 愛でなくて — the verb 愛でる or 愛 + で + ない: both stay candidates.
+void _fixAnalyzerSplits(List<CoreToken> t) {
+  for (var i = 0; i < t.length; i++) {
+    final stem = _splitVerbStems[t[i].surface];
+    if (stem != null && i + 1 < t.length && t[i + 1].kind == TokenKind.word && isKana(t[i + 1].surface) &&
+        _splitVerbNext[t[i].surface]!.contains(t[i + 1].surface[0])) {
+      var j = i + 1;
+      final b = StringBuffer(t[i].surface);
+      final r = StringBuffer(stem);
+      // the verb ending, plus a directly following negative/polite auxiliary (ない ねえ ず ません)
+      while (j < t.length && t[j].kind == TokenKind.word && isKana(t[j].surface) &&
+          (j == i + 1 || const {'ない', 'ねえ', 'ず', 'ません', 'なかった', 'ねえよ'}.contains(t[j].surface))) {
+        b.write(t[j].surface);
+        r.write(toKatakana(t[j].surface));
+        j++;
+      }
+      final rd = r.toString();
+      t.replaceRange(i, j, [CoreToken(b.toString(), rd, readingToHepburn(rd) ?? b.toString(), false, rule: 'split-verb')]);
+      continue;
+    }
+    final w = t[i];
+    final fixed = _tokenReadings[w.surface];
+    if (fixed != null) {
+      w.reading = fixed;
+      w.romaji = readingToHepburn(fixed) ?? w.romaji;
+      w.cands = null;
+      w.uncertain = false;
+      w.rule = 'token-fix';
+      continue;
+    }
+    if (w.surface.startsWith('癒や') && w.reading != null && w.reading!.startsWith('ヤ')) {
+      w.reading = 'イ${w.reading}';
+      w.romaji = readingToHepburn(w.reading!) ?? w.romaji;
+    }
+    if (w.surface.startsWith('来') && w.reading != null && w.reading!.startsWith('キ') &&
+        RegExp(r'^来(られ|させ|よう|ない|なかっ|なけれ|ず)').hasMatch(w.surface)) {
+      final rd = 'コ${w.reading!.substring(w.reading!.startsWith('キタ') ? 2 : 1)}';
+      w.reading = rd;
+      w.romaji = readingToHepburn(rd) ?? w.romaji;
+      w.rule = 'ko-before-rare';
+      w.cands = null;
+    }
+    if (w.surface.startsWith('愛でな') && w.reading != null && w.reading!.startsWith('メデ') && w.cands == null) {
+      final rest = w.reading!.substring(2);
+      final verb = readingToHepburn(w.reading!) ?? w.romaji;
+      final noun = 'ai de ${readingToHepburn(rest) ?? ''}';
+      w.cands = [ReadingCand(w.reading!, verb, '愛でる', 'めでる'), ReadingCand('アイデ$rest', noun, '愛', 'あい')];
+      w.romaji = '$verb/$noun';
+    }
+  }
+}
 
 const _digitKana = {'一': 'いち', '二': 'に', '三': 'さん', '四': 'よん', '五': 'ご', '六': 'ろく', '七': 'なな', '八': 'はち', '九': 'きゅう'};
 const _digitVal = {'一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9};

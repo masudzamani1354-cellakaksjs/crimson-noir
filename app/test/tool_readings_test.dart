@@ -61,7 +61,17 @@ void main() {
         if (matches.isNotEmpty) pick = matches.first;
       } else if (matches.isEmpty) {
         status = 'mismatch';
-        pick = combos.first;
+        // the engine line closest to the given kana: the diff shows where the given kana or the engine errs
+        var best = combos.first;
+        var bd = 1 << 30;
+        for (final c in combos) {
+          final d = _lev(kanaOf(c), want);
+          if (d < bd) {
+            bd = d;
+            best = c;
+          }
+        }
+        pick = best;
       } else {
         pick = matches.first;
         status = r.ambiguousIndexes.isEmpty ? 'exact' : 'resolved';
@@ -97,4 +107,17 @@ void main() {
     // ignore: avoid_print
     print('readings: $counts');
   }, skip: inPath == null ? 'data tool: set CN_READINGS_IN' : null, timeout: const Timeout(Duration(minutes: 30)));
+}
+
+int _lev(String a, String b) {
+  var prev = List<int>.generate(b.length + 1, (i) => i);
+  for (var i = 1; i <= a.length; i++) {
+    final cur = List<int>.filled(b.length + 1, 0)..[0] = i;
+    for (var j = 1; j <= b.length; j++) {
+      final cost = a[i - 1] == b[j - 1] ? 0 : 1;
+      cur[j] = [prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost].reduce((x, y) => x < y ? x : y);
+    }
+    prev = cur;
+  }
+  return prev[b.length];
 }
