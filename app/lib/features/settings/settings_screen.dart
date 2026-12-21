@@ -303,14 +303,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ListenableBuilder(
                   listenable: AppServices.I.settings,
                   builder: (context, _) => Column(children: [
+                    // the three-way choice sits under the title: as a trailing widget it took the whole
+                    // tile width on 360 dp phones (ListTile layout error)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.movie_filter_rounded),
                       title: const Text('انیمیشن شروع'),
-                      trailing: SegmentedButton<String>(
-                        segments: const [ButtonSegment(value: 'full', label: Text('کامل')), ButtonSegment(value: 'short', label: Text('کوتاه')), ButtonSegment(value: 'off', label: Text('خاموش'))],
-                        selected: {AppServices.I.settings.introMode},
-                        onSelectionChanged: (v) => AppServices.I.settings.setIntroMode(v.first),
+                      subtitle: Padding(
+                        padding: const EdgeInsets.only(top: 8),
+                        child: SegmentedButton<String>(
+                          key: const Key('intro-mode'),
+                          showSelectedIcon: false,
+                          segments: const [ButtonSegment(value: 'full', label: Text('کامل')), ButtonSegment(value: 'short', label: Text('کوتاه')), ButtonSegment(value: 'off', label: Text('خاموش'))],
+                          selected: {AppServices.I.settings.introMode},
+                          onSelectionChanged: (v) => AppServices.I.settings.setIntroMode(v.first),
+                        ),
                       ),
                     ),
                     SwitchListTile(
@@ -451,12 +458,13 @@ class _SetupSheetState extends State<_SetupSheet> {
       final token = await AppServices.I.api.setup(setupCode: _code.text.trim(), geminiKey: _key.text.trim());
       await AppServices.I.settings.setToken(token);
       _key.clear(); // the Gemini key is never kept on the phone
+      if (!mounted) return; // the sheet was closed while the server answered
       setState(() => _done = true);
       Haptics.heavy();
       await Future<void>.delayed(const Duration(milliseconds: 1300));
       if (mounted) Navigator.pop(context, token);
     } on ApiException catch (e) {
-      setState(() => _err = e);
+      if (mounted) setState(() => _err = e);
       Haptics.heavy();
     } finally {
       if (mounted) setState(() => _busy = false);

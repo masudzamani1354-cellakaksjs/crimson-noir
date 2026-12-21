@@ -26,7 +26,7 @@ class MangaScreen extends StatelessWidget {
               child: Icon(Icons.auto_stories_rounded, color: CN.crimson, size: 22),
             ),
             const SizedBox(width: 8),
-            const Text('مانگا و داستان'),
+            const Flexible(child: Text('مانگا و داستان', maxLines: 1, overflow: TextOverflow.ellipsis)),
           ],
         ),
         actions: const [NetIndicator(compact: true)],

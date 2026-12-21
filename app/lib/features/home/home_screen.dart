@@ -186,11 +186,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverGrid.builder(
-                    gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    // fixed tile height that grows with the text size (an aspect ratio overflowed on
+                    // narrow phones and with large text)
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                       maxCrossAxisExtent: 220,
                       mainAxisSpacing: 12,
                       crossAxisSpacing: 12,
-                      childAspectRatio: 1.25,
+                      mainAxisExtent: 98 + MediaQuery.textScalerOf(context).scale(15) * 1.9 + MediaQuery.textScalerOf(context).scale(11.5) * 1.9,
                     ),
                     itemCount: _features.length,
                     itemBuilder: (context, k) => _FeatureTile(f: _features[k], onTap: () => _open(_features[k])).stagger(k + 2, stepMs: 55),
@@ -340,7 +342,7 @@ class _FeatureTile extends StatelessWidget {
             child: visual,
           ),
           const Spacer(),
-          Text(f.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          Text(f.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
           Text(
             f.subtitle,
             maxLines: 1,

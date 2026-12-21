@@ -3,7 +3,6 @@
 // 109-unit box: 1 ≈ neat, 2 ≈ careful finger, 3 ≈ normal finger, 5 ≈ hasty, 8 ≈ sloppy).
 // Bad samples: wrong order, reversed stroke, missing / extra stroke, a moved stroke, a hook, and
 // look-alike characters written instead of the target.
-import 'dart:ui';
 
 import 'package:crimson_noir/features/academy/stroke_engine.dart';
 import 'package:crimson_noir/features/dictionary/dict_db.dart';

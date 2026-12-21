@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -23,6 +25,6 @@ Future<void> main() async {
   });
   await AppServices.init();
   // Start the on-device analyzer in the background so the first romaji line appears quickly.
-  RomajiEngine.instance.warmUp().catchError((Object _) {});
+  unawaited(RomajiEngine.instance.warmUp().catchError((Object _) {}));
   runApp(const CrimsonNoirApp());
 }

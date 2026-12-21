@@ -179,12 +179,15 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 Row(
                   children: [
                     Expanded(child: _sectionTitle('آخرین خطاها')),
-                    TextButton(
-                      onPressed: () async {
-                        await AppServices.I.db.clearErrors();
-                        await _c.run();
-                      },
-                      child: const Text('پاک کردن خطاهای برنامه'),
+                    Flexible(
+                      child: TextButton(
+                        key: const Key('clear-errors'),
+                        onPressed: () async {
+                          await AppServices.I.db.clearErrors();
+                          await _c.run();
+                        },
+                        child: const Text('پاک کردن خطاهای برنامه', maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
                     ),
                   ],
                 ),
