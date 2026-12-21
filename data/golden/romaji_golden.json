@@ -343,7 +343,12 @@
    "ja": "この店は人気がある。",
    "romaji": "kono mise wa ninki ga aru.",
    "accept": [],
-   "ambiguous": {},
+   "ambiguous": {
+    "人気": [
+     "ninki",
+     "hitoke"
+    ]
+   },
    "readings": [
     {
      "surface": "人気",
@@ -1084,7 +1089,12 @@
    "ja": "人気のない道。",
    "romaji": "hitoke no nai michi.",
    "accept": [],
-   "ambiguous": {},
+   "ambiguous": {
+    "人気": [
+     "ninki",
+     "hitoke"
+    ]
+   },
    "readings": [
     {
      "surface": "人気",
@@ -1234,6 +1244,136 @@
      "surface_reading": "きにいった"
     }
    ]
+  },
+  {
+   "id": 72,
+   "ja": "２時に駅で会いましょう。",
+   "romaji": "niji ni eki de aimashō.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 73,
+   "ja": "十五分待ってください。",
+   "romaji": "jūgofun matte kudasai.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 74,
+   "ja": "この本は八千円です。",
+   "romaji": "kono hon wa hassen'en desu.",
+   "accept": [],
+   "ambiguous": {
+    "本": [
+     "moto",
+     "hon"
+    ]
+   },
+   "readings": []
+  },
+  {
+   "id": 75,
+   "ja": "春には桜を愛でる。",
+   "romaji": "haru niwa sakura o mederu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 76,
+   "ja": "愛で世界を救う。",
+   "romaji": "ai de sekai o sukuu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 77,
+   "ja": "ビールを三十杯も飲んだ。",
+   "romaji": "bīru o sanjuppai mo non da.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 78,
+   "ja": "猫が八匹いる。",
+   "romaji": "neko ga happiki iru.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 79,
+   "ja": "鉛筆を六本ください。",
+   "romaji": "enpitsu o roppon kudasai.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 80,
+   "ja": "二十三人が来た。",
+   "romaji": "nijūsannin ga kita.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 81,
+   "ja": "十八歳です。",
+   "romaji": "jūhassai desu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 82,
+   "ja": "三階に行きます。",
+   "romaji": "sangai ni ikimasu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 83,
+   "ja": "四時間かかります。",
+   "romaji": "yojikan kakarimasu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 84,
+   "ja": "三十分後に出ます。",
+   "romaji": "sanjuppungo ni demasu.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 85,
+   "ja": "一ヶ月前に来た。",
+   "romaji": "ikkagetsu mae ni kita.",
+   "accept": [],
+   "ambiguous": {
+    "前": [
+     "zen",
+     "mae"
+    ]
+   },
+   "readings": []
+  },
+  {
+   "id": 86,
+   "ja": "切符を六百円で買った。",
+   "romaji": "kippu o roppyakuen de katta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
   }
  ]
 }

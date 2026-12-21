@@ -470,6 +470,15 @@ List<CoreToken> _groupToTokens(_Group g) {
   }
   // Numeral + counter compound with JMdict readings (一人 = hitori, 3日 = mikka, 何本 = nanbon),
   // possibly followed by more suffixes (一日中 = ichinichi + jū).
+  // 三回薬を飲む: 薬 right after a counter is the word くすり, not the suffix やく of 風邪薬.
+  final ki = g.morphs.indexWhere((m) => m.surface == '薬');
+  if (ki > 0 && g.morphs[ki - 1].pos2 == '助数詞' && ki == g.morphs.length - 1) {
+    final sub = _Group(g.morphs.first);
+    for (final m in g.morphs.sublist(1, ki)) {
+      sub.morphs.add(m);
+    }
+    return [..._groupToTokens(sub), CoreToken('薬', 'クスリ', 'kusuri', false, rule: 'counter+薬')];
+  }
   final counter = _counterReading(g);
   if (counter != null) {
     final (key, list, k, rule) = counter;
@@ -517,15 +526,33 @@ List<CoreToken> _groupToTokens(_Group g) {
       ]),
     ];
   }
-  final amb = _ambiguity(g);
-  if (amb != null) {
-    final (idx, options) = amb;
+  // Every ambiguous morpheme of the group gets its candidates (not only the first): the token's
+  // candidates are the combinations, most frequent first, capped at 8.
+  final ambs = <(int, List<(String, String, String)>)>[];
+  for (var from = 0; from < g.morphs.length;) {
+    final a = _ambiguity(g, from: from);
+    if (a == null) break;
+    ambs.add(a);
+    from = a.$1 + 1;
+  }
+  if (ambs.isNotEmpty) {
+    var combos = <(List<String?>, String, String)>[(List<String?>.of(base), '', '')];
+    for (final (idx, options) in ambs) {
+      final next = <(List<String?>, String, String)>[];
+      for (final c in combos) {
+        for (final o in options) {
+          next.add(([...c.$1]..[idx] = o.$1, c.$2.isEmpty ? o.$2 : c.$2, c.$3.isEmpty ? o.$3 : c.$3));
+          if (next.length >= 8) break;
+        }
+        if (next.length >= 8) break;
+      }
+      combos = next;
+    }
     final cands = <ReadingCand>[];
-    for (final o in options) {
-      final rs = [...base]..[idx] = o.$1;
+    for (final (rs, lemma, dict) in combos) {
       final r = _render(g, rs);
       if (r.uncertain || cands.any((c) => c.romaji == r.romaji)) continue;
-      cands.add(ReadingCand(r.reading, r.romaji, o.$2, o.$3));
+      cands.add(ReadingCand(r.reading, r.romaji, lemma, dict));
     }
     if (cands.length > 1) {
       return [CoreToken(g.surface, r0.reading, cands.map((c) => c.romaji).join('/'), false, cands: cands)];
@@ -556,18 +583,18 @@ String _posClass(Morph m) {
 /// First morpheme of [g] with two or more JMdict readings that fit its part of speech:
 /// (morpheme index, [(morpheme reading katakana with marks, lemma, lemma reading hiragana)]).
 /// Conjugated words are looked up by their dictionary form (開いた -> 開く: ひらいた / あいた).
-(int, List<(String, String, String)>)? _ambiguity(_Group g) {
-  for (var i = 0; i < g.morphs.length; i++) {
+(int, List<(String, String, String)>)? _ambiguity(_Group g, {int from = 0}) {
+  for (var i = from; i < g.morphs.length; i++) {
     final m = g.morphs[i];
     final r = m.reading;
     if (r == null || !m.surface.runes.any(isKanji) || _isNumber(m)) continue;
     final cls = _posClass(m);
-    var table = ambiguousReadings[m.surface];
+    var table = ambiguousReadings[m.surface] ?? extraAmbiguousReadings[m.surface];
     var lemma = m.surface;
     var tailS = '';
     var tailB = '';
     if (table == null && m.inflecting && m.basic != '*' && m.basic != m.surface) {
-      table = ambiguousReadings[m.basic];
+      table = ambiguousReadings[m.basic] ?? extraAmbiguousReadings[m.basic];
       lemma = m.basic;
       var p = 0;
       while (p < m.surface.length && p < m.basic.length && m.surface[p] == m.basic[p]) {
@@ -638,10 +665,52 @@ bool _isCounter(Morph m) => m.pos == '名詞' && (m.pos1 == '接尾' || m.surfac
   while (end < g.morphs.length && _isCounter(g.morphs[end])) {
     end++;
   }
+  // Clock hours and minutes (２時 niji, 十五分 jūgofun, 五分 gofun before gobu): computed from the
+  // number, since JMdict lists rarer senses first (二時 ふたとき) or not at all (十五分).
+  if (!nan) {
+    final c = g.morphs[n].surface;
+    final hasHan = n + 1 < g.morphs.length && g.morphs[n + 1].surface == '半';
+    if ((c == '時' || c == '分') && !hasHan || c == '時' && hasHan) {
+      final timed = _clockReading(numeral, c);
+      if (timed != null) {
+        final key = numeral + c;
+        final jm = counterReadings[key] ?? const <String>[];
+        final list = <String>[timed];
+        // 一時 いちじ/ひととき and 五分 ごふん/ごぶ (half, 50%): the other JMdict senses stay candidates.
+        if (c == '分' && numeral.length == 1) list.addAll(jm.where((r) => r.endsWith('ぶ') && r != timed));
+        if (c == '時' && numeral == '一') list.addAll(jm.where((r) => r != timed));
+        return (key, list, n + 1, 'number+$c');
+      }
+    }
+  }
+  // h/k/s-row counters follow the sound-change module even where JMdict lists one rarer form (八本 はっぽん).
+  if (!nan) {
+    final c = g.morphs[n].surface;
+    final jm = counterReadings[numeral + c];
+    final nk = _numeralKana(numeral);
+    // A JMdict reading that is not built from the number at all (二十歳 はたち) wins over the module.
+    final special = jm != null && nk != null && jm.any((r) => !r.startsWith(nk.substring(0, 1)));
+    if (!special && (_hRow.containsKey(c) || _kRow.containsKey(c) || _sRow.containsKey(c))) {
+      final gen = _numberCounter(numeral, c);
+      if (gen != null) return (numeral + c, gen, n + 1, 'number+counter');
+    }
+  }
   for (var k = end; k > n; k--) {
     final key = numeral + g.morphs.sublist(n, k).map((m) => m.surface).join();
     final list = counterReadings[key];
     if (list != null) return (key, list, k, nan ? 'nan+counter' : null);
+  }
+  // A longer number + counter JMdict does not list (八千円 はっせんえん, 二十三本 にじゅうさんぼん,
+  // 二十四日 にじゅうよっか, 二〇二六年 is positional and stays out): the head of the number with its own
+  // sound changes, then the last digit (or 十) + counter as JMdict reads it (三本 さんぼん, 十本 じゅっぽん).
+  if (!nan) {
+    // Years, prices and other Arabic numbers of 1000+ stay digits (2026 nen, 8000 en).
+    final digits = RegExp(r'^\d+$').hasMatch(g.morphs.take(n).map((m) => _toAsciiWidth(m.surface)).join());
+    for (var k = end; k > n && !(digits && numeral.contains(RegExp('[千万]'))); k--) {
+      final c = g.morphs.sublist(n, k).map((m) => m.surface).join();
+      final gen = _numberCounter(numeral, c);
+      if (gen != null) return (numeral + c, gen, k, 'number+counter');
+    }
   }
   if (nan) {
     final c = g.morphs[1].surface;
@@ -651,6 +720,173 @@ bool _isCounter(Morph m) => m.pos == '名詞' && (m.pos1 == '接尾' || m.surfac
     }
   }
   return null;
+}
+
+/// Words with a second common reading the generated table leaves out (JMdict lists it without a
+/// priority tag): context decides, so both stay candidates (人気のない ひとけ, 人気歌手 にんき).
+const Map<String, List<(String, String)>> extraAmbiguousReadings = {
+  '人気': [('にんき', 'N'), ('ひとけ', 'N')],
+};
+
+const _digitKana = {'一': 'いち', '二': 'に', '三': 'さん', '四': 'よん', '五': 'ご', '六': 'ろく', '七': 'なな', '八': 'はち', '九': 'きゅう'};
+const _digitVal = {'一': 1, '二': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9};
+const _lastYo = {'四': 'よ'};
+
+/// Kanji numeral (units 十百千万, up to 9999万9999) -> hiragana with the standard sound changes
+/// (三百 さんびゃく, 六百 ろっぴゃく, 八百 はっぴゃく, 三千 さんぜん, 八千 はっせん). [last] overrides the
+/// reading of a final ones digit (四 よ before 円/時). Positional numerals (二〇二六) return null.
+String? _numeralKana(String s, {Map<String, String> last = const {}}) {
+  if (s.isEmpty || s.contains('〇') || s.contains('何')) return null;
+  final mi = s.indexOf('万');
+  if (mi >= 0) {
+    if (s.indexOf('万', mi + 1) >= 0) return null;
+    final hi = s.substring(0, mi);
+    final hk = hi.isEmpty ? 'いち' : _numeralKana(hi);
+    if (hk == null) return null;
+    final lo = s.substring(mi + 1);
+    if (lo.isEmpty) return '$hkまん';
+    final lk = _numeralKana(lo, last: last);
+    return lk == null ? null : '$hkまん$lk';
+  }
+  final b = StringBuffer();
+  var i = 0;
+  String? pending;
+  var lastUnit = 10000;
+  while (i < s.length) {
+    final ch = s[i];
+    if (_digitVal.containsKey(ch)) {
+      if (pending != null) return null; // two digits in a row: positional
+      pending = ch;
+      i++;
+      continue;
+    }
+    const units = {'千': 1000, '百': 100, '十': 10};
+    final u = units[ch];
+    if (u == null || u >= lastUnit) return null;
+    lastUnit = u;
+    final d = pending;
+    pending = null;
+    if (u == 1000) {
+      b.write(d == null ? 'せん' : d == '三' ? 'さんぜん' : d == '八' ? 'はっせん' : '${_digitKana[d]}せん');
+    } else if (u == 100) {
+      b.write(d == null ? 'ひゃく' : d == '三' ? 'さんびゃく' : d == '六' ? 'ろっぴゃく' : d == '八' ? 'はっぴゃく' : '${_digitKana[d]}ひゃく');
+    } else {
+      b.write(d == null ? 'じゅう' : '${_digitKana[d]}じゅう');
+    }
+    i++;
+  }
+  if (pending != null) b.write(last[pending] ?? _digitKana[pending]);
+  final out = b.toString();
+  return out.isEmpty ? null : out;
+}
+
+/// Number + 時 (hour: 四時 よじ, 七時 しちじ, 九時 くじ) or + 分 (minutes: 一分 いっぷん, 三分 さんぷん,
+/// 十五分 じゅうごふん, 三十分 さんじゅっぷん). Null when the number is not a plain kanji numeral.
+String? _clockReading(String numeral, String counter) {
+  if (counter == '時') {
+    final k = _numeralKana(numeral, last: const {'四': 'よ', '七': 'しち', '九': 'く'});
+    return k == null ? null : '$kじ';
+  }
+  final lastCh = numeral[numeral.length - 1];
+  final head = numeral.substring(0, numeral.length - 1);
+  final hk = head.isEmpty ? '' : _numeralKana(head);
+  if (hk == null) return null;
+  const minute = {'一': 'いっぷん', '二': 'にふん', '三': 'さんぷん', '四': 'よんぷん', '五': 'ごふん', '六': 'ろっぷん', '七': 'ななふん', '八': 'はっぷん', '九': 'きゅうふん'};
+  if (minute.containsKey(lastCh)) {
+    // 十五 = head 十 + 五; but 二十 ends in a unit, handled below.
+    return '$hk${minute[lastCh]}';
+  }
+  final whole = _numeralKana(numeral);
+  if (whole == null) return null;
+  if (whole.endsWith('じゅう')) return '${whole.substring(0, whole.length - 1)}っぷん';
+  if (whole.endsWith('ひゃく')) return '${whole.substring(0, whole.length - 1)}っぷん';
+  return '$wholeぷん';
+}
+
+/// Sound changes of the common counters after the last digit (or 十), as one module:
+/// h-row (本 匹 杯 泊 発 編 歩): 1 3 6 8 10 change (いっぽん さんぼん ろっぽん はっぽん じゅっぽん);
+/// k-row (回 個 階 軒 曲 課 か月 ヶ月): 1 6 8 10 take っ, 階/軒 voice after 3 (さんがい);
+/// s/t-row (冊 足 歳 才 着 通 頭 点 センチ): 1 8 10 take っ, 足 voices after 3 (さんぞく);
+/// plain (枚 年 人 円 時 秒 度 台 番 名 週 倍 ページ): 四 よ before 年/人/円/時, 七 しち before 時, 九 く before 時.
+const _hRow = {'本': 'ほん', '匹': 'ひき', '杯': 'はい', '泊': 'はく', '発': 'はつ', '編': 'へん', '歩': 'ほ'};
+const _kRow = {'回': 'かい', '個': 'こ', '階': 'かい', '軒': 'けん', '曲': 'きょく', '課': 'か', 'ヶ月': 'かげつ', 'か月': 'かげつ', 'カ月': 'かげつ', 'ヵ月': 'かげつ', '箇月': 'かげつ'};
+const _sRow = {'冊': 'さつ', '足': 'そく', '歳': 'さい', '才': 'さい', '着': 'ちゃく', '通': 'つう', '頭': 'とう', '点': 'てん', '週間': 'しゅうかん', '世紀': 'せいき'};
+const _plain = {'枚': 'まい', '年': 'ねん', '人': 'にん', '円': 'えん', '時': 'じ', '秒': 'びょう', '度': 'ど', '台': 'だい', '番': 'ばん', '名': 'めい', '週': 'しゅう', '倍': 'ばい', '年間': 'ねんかん', '時間': 'じかん', '秒間': 'びょうかん', '日目': 'にちめ', '番目': 'ばんめ', '回目': 'かいめ', '人目': 'にんめ'};
+const _digitKana2 = {'一': 'いち', '二': 'に', '三': 'さん', '四': 'よん', '五': 'ご', '六': 'ろく', '七': 'なな', '八': 'はち', '九': 'きゅう', '十': 'じゅう'};
+const _sokuon = {'一': 'いっ', '六': 'ろっ', '八': 'はっ', '十': 'じゅっ'};
+const _toDaku = {'か': 'が', 'き': 'ぎ', 'く': 'ぐ', 'け': 'げ', 'こ': 'ご', 'さ': 'ざ', 'し': 'じ', 'す': 'ず', 'せ': 'ぜ', 'そ': 'ぞ', 'は': 'ば', 'ひ': 'び', 'ふ': 'ぶ', 'へ': 'べ', 'ほ': 'ぼ'};
+const _toHan = {'は': 'ぱ', 'ひ': 'ぴ', 'ふ': 'ぷ', 'へ': 'ぺ', 'ほ': 'ぽ'};
+
+/// Reading of one digit (or 十) + counter by the module's rules, or null for a counter it does not know.
+String? counterTailKana(String d, String counter) {
+  final dk = _digitKana2[d];
+  if (dk == null) return null;
+  final h = _hRow[counter];
+  if (h != null) {
+    final so = _sokuon[d];
+    if (so != null) return '$so${_toHan[h[0]]}${h.substring(1)}';
+    if (d == '三') return 'さん${_toDaku[h[0]]}${h.substring(1)}';
+    return '$dk$h';
+  }
+  final k = _kRow[counter] ?? _sRow[counter];
+  if (k != null) {
+    final kRow = _kRow.containsKey(counter);
+    final so = _sokuon[d];
+    if (so != null && (d != '六' || kRow)) return '$so$k';
+    if (d == '三' && (counter == '階' || counter == '軒' || counter == '足')) return 'さん${_toDaku[k[0]]}${k.substring(1)}';
+    if (counter == '歳' || counter == '才') return '$dk$k';
+    return '$dk$k';
+  }
+  final p = _plain[counter];
+  if (p != null) {
+    if (d == '四' && (p.startsWith('ねん') || p.startsWith('にん') || p == 'えん' || p.startsWith('じ'))) return 'よ$p';
+    if (d == '七' && p.startsWith('じ')) return 'しち$p';
+    if (d == '九' && p.startsWith('じ')) return 'く$p';
+    return '$dk$p';
+  }
+  return null;
+}
+
+/// Number + counter for numbers JMdict does not list whole (see [_counterReading]).
+List<String>? _numberCounter(String numeral, String counter) {
+  if (numeral.isEmpty) return null;
+  if (counter == '円') {
+    final nk = _numeralKana(numeral, last: _lastYo);
+    return nk == null ? null : ['$nkえん'];
+  }
+  // 三日間 みっかかん, 二十日間 はつかかん: the 日 reading, then かん (一日間 いちにちかん).
+  if (counter == '分間') {
+    final m = _clockReading(numeral, '分');
+    return m == null ? null : ['$mかん'];
+  }
+  if (counter == '日間') {
+    if (numeral == '一') return ['いちにちかん'];
+    final d = counterReadings['$numeral日'] ?? _numberCounter(numeral, '日');
+    if (d == null) return null;
+    return [for (final r in d.where((r) => r != 'ついたち')) '$rかん'];
+  }
+  final tail = numeral[numeral.length - 1];
+  final head = numeral.substring(0, numeral.length - 1);
+  if (tail == '百' || tail == '千' || tail == '万') {
+    // 三百人 さんびゃくにん, 千円: plain counters only.
+    final p = _plain[counter];
+    final nk = _numeralKana(numeral);
+    return p == null || nk == null ? null : ['$nk$p'];
+  }
+  if (tail == '十' && head.isNotEmpty && !_digitVal.containsKey(head[head.length - 1])) return null;
+  final hk = head.isEmpty ? '' : _numeralKana(head);
+  if (hk == null) return null;
+  final mod = counterTailKana(tail, counter);
+  if (mod != null) {
+    return ['$hk$mod']; // single digits reach here only when JMdict lacks them (一人 ひとり is listed)
+  }
+  if (head.isEmpty) return null;
+  // Inside a longer number 一日/二日 are regular (二十一日 にじゅういちにち); 四日 よっか stays.
+  const regular = {'一日': 'いちにち', '二日': 'ににち'};
+  final tk = regular['$tail$counter'];
+  final tl = tk != null ? [tk] : counterReadings['$tail$counter'];
+  if (tl == null || tl.isEmpty) return null;
+  return [for (final r in tl) '$hk$r'];
 }
 
 /// 何 + counter missing from JMdict: なん + the counter's reading. Certain only when the counter

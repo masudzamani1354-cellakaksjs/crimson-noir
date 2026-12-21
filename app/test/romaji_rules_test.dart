@@ -129,7 +129,7 @@ void main() {
       expect(t.candidates.map((c) => c.dictReading).toSet(), {'あく', 'ひらく'});
     });
     test('明日: all three marked readings', () async => expect(roms(await tok('明日行く', '明日')).toSet(), {'ashita', 'asu', 'myōnichi'}));
-    test('人気 has one marked reading: certain', () async => expect((await conv('人気がある')).romaji, 'ninki ga aru'));
+    test('人気: にんき and ひとけ both stay candidates (context decides)', () async => expect((await conv('人気がある')).romaji, 'ninki/hitoke ga aru'));
     test('readings are filtered by part of speech: 人 as a noun is hito only', () async {
       expect((await conv('あの人')).romaji, 'ano hito');
     });
