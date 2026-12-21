@@ -473,7 +473,8 @@ class _SetupSheetState extends State<_SetupSheet> {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
+    // scrolls when the form is taller than the sheet (small phone, large text, keyboard, an error note)
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 0, 20, sheetBottomInset(context, extra: 24)),
       child: AnimatedSwitcher(
         duration: CN.medium,

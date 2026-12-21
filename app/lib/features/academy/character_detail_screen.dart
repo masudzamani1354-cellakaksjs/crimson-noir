@@ -23,16 +23,29 @@ class CharacterDetailScreen extends StatelessWidget {
     final kana = isKana(character);
     return Scaffold(
       appBar: AppBar(title: Text(kana ? 'حرف $character' : 'کانجی $character')),
-      body: DictGate(
-        builder: (context, db, user) => _Body(character: character, db: db, user: user),
+      // The practice button sits in the body, above the system bar and (inside a tab) the floating
+      // nav bar: the Scaffold's own FAB slot only clears the system bar, so there a tap on it could
+      // land on the nav bar instead.
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: DictGate(
+              builder: (context, db, user) => _Body(character: character, db: db, user: user),
+            ),
+          ),
+          PositionedDirectional(
+            end: 16,
+            bottom: cnBottomInset(context, extra: 16),
+            child: FloatingActionButton.extended(
+              backgroundColor: CN.crimson,
+              foregroundColor: CN.pearl,
+              onPressed: () => Navigator.of(context).push(cnRoute(StrokePracticeScreen(character: character))),
+              icon: const Icon(Icons.draw_rounded),
+              label: const Text('تمرین با انگشت', style: TextStyle(fontWeight: FontWeight.w800)),
+            ).animate().scale(delay: 500.ms, duration: 420.ms, curve: Curves.easeOutBack),
+          ),
+        ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: CN.crimson,
-        foregroundColor: CN.pearl,
-        onPressed: () => Navigator.of(context).push(cnRoute(StrokePracticeScreen(character: character))),
-        icon: const Icon(Icons.draw_rounded),
-        label: const Text('تمرین با انگشت', style: TextStyle(fontWeight: FontWeight.w800)),
-      ).animate().scale(delay: 500.ms, duration: 420.ms, curve: Curves.easeOutBack),
     );
   }
 }

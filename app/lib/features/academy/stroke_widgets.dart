@@ -245,7 +245,7 @@ class _CtlButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final s = big ? 52.0 : 40.0;
+    final s = big ? 52.0 : 48.0; // ≥ 48 dp tap targets
     return Tooltip(
       message: tooltip,
       child: Material(

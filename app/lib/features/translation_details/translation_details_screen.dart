@@ -117,6 +117,8 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
                         Expanded(
                           child: Text(
                             e.sourceText.replaceAll('\n', ' '),
+                            // a Japanese source reads left to right (its 。 and Latin stay in place)
+                            textDirection: TranslatorController.looksPersian(e.sourceText) ? TextDirection.rtl : TextDirection.ltr,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontWeight: FontWeight.w600),

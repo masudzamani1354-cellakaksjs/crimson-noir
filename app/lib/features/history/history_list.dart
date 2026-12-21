@@ -157,9 +157,17 @@ class _HistoryCard extends StatelessWidget {
                 children: [
                   Icon(e.mode == 'manga' ? Icons.auto_stories_rounded : Icons.translate_rounded, size: 16, color: CN.crimson),
                   const SizedBox(width: 6),
-                  Text(faJa ? 'فارسی → ژاپنی' : 'ژاپنی → فارسی', style: TextStyle(fontSize: 11.5, color: CN.pearlDim)),
-                  const Spacer(),
-                  Text(faTime(e.createdAt), style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                  Expanded(
+                    child: Text(
+                      faJa ? 'فارسی → ژاپنی' : 'ژاپنی → فارسی',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 11.5, color: CN.pearlDim),
+                    ),
+                  ),
+                  Flexible(
+                    child: Text(faTime(e.createdAt), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                  ),
                   const SizedBox(width: 4),
                   _FavButton(e: e),
                 ],
@@ -186,7 +194,6 @@ class _FavButton extends StatelessWidget {
   final HistoryEntry e;
   @override
   Widget build(BuildContext context) => IconButton(
-    visualDensity: VisualDensity.compact,
     tooltip: e.favorite ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها',
     onPressed: () {
       Haptics.light();

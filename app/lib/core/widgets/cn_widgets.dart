@@ -83,7 +83,13 @@ class _CopyButtonState extends State<CopyButton> {
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
         onTap: _copy,
-        child: AnimatedContainer(
+        // the chip stays small; its tap area is the 48 dp the Android guideline asks for
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          child: Center(
+            widthFactor: 1,
+            heightFactor: 1,
+            child: AnimatedContainer(
           duration: CN.fast,
           padding: EdgeInsets.symmetric(horizontal: widget.compact ? 8 : 10, vertical: 6),
           decoration: BoxDecoration(
@@ -103,6 +109,8 @@ class _CopyButtonState extends State<CopyButton> {
                 ),
               ],
             ],
+          ),
+        ),
           ),
         ),
       ),
@@ -319,7 +327,9 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
             );
           },
           child: Center(
-            child: AnimatedSwitcher(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: AnimatedSwitcher(
               duration: CN.fast,
               child: widget.loading
                   ? const Row(
@@ -350,6 +360,7 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                         ),
                       ],
                     ),
+              ),
             ),
           ),
         ),
@@ -441,7 +452,12 @@ class NetIndicator extends StatelessWidget {
               Haptics.tap();
               context.push('/reports');
             },
-            child: AnimatedContainer(
+            // the pill stays small; the tap area around it is 48 dp high
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+              child: Center(
+                widthFactor: 1,
+                child: AnimatedContainer(
               duration: CN.medium,
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               margin: const EdgeInsetsDirectional.only(end: 8),
@@ -468,6 +484,8 @@ class NetIndicator extends StatelessWidget {
                     ),
                   ],
                 ],
+              ),
+            ),
               ),
             ),
           ),
@@ -717,9 +735,13 @@ class TagChip extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (icon != null) ...[Icon(icon, size: 12, color: c), const SizedBox(width: 4)],
-          Text(
-            text,
-            style: TextStyle(fontSize: 11, color: c, fontWeight: FontWeight.w600),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 11, color: c, fontWeight: FontWeight.w600),
+            ),
           ),
         ],
       ),

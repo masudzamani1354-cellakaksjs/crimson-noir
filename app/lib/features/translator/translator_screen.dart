@@ -68,8 +68,13 @@ class _TranslatorBodyState extends State<TranslatorBody> {
   @override
   void initState() {
     super.initState();
+    _lastState = c.state;
     c.addListener(_onChange);
   }
+
+  final _resultKey = GlobalKey();
+  final _scroll = ScrollController();
+  TranslateState? _lastState;
 
   void _onChange() {
     if (c.isLoading && _ticker == null) {
@@ -78,6 +83,25 @@ class _TranslatorBodyState extends State<TranslatorBody> {
       _ticker?.cancel();
       _ticker = null;
     }
+    // On a small phone the result (or the error / queued card) lands below the fold: bring it into
+    // view when a translation ends, so the tap on «ترجمه کن» visibly does something.
+    final was = _lastState;
+    _lastState = c.state;
+    final ended = (was == TranslateState.loading || was == TranslateState.idle) &&
+        (c.state == TranslateState.done || c.state == TranslateState.error || c.state == TranslateState.queued);
+    if (ended) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final ctx = _resultKey.currentContext;
+        if (ctx != null) {
+          // the top of the result just under the app bar, with a little of the button above it
+          Scrollable.ensureVisible(ctx, duration: CN.medium, curve: Curves.easeOutCubic, alignment: 0.08);
+        } else if (_scroll.hasClients) {
+          // not built yet (below the list's cache extent): go down to it
+          _scroll.animateTo(_scroll.position.maxScrollExtent, duration: CN.medium, curve: Curves.easeOutCubic);
+        }
+      });
+    }
   }
 
   @override
@@ -85,6 +109,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     c.removeListener(_onChange);
     _ticker?.cancel();
     _focus.dispose();
+    _scroll.dispose();
     super.dispose();
   }
 
@@ -122,6 +147,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
             child: ListView(
+              controller: _scroll,
               padding: cnPagePadding(context),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               children: [
@@ -193,10 +219,14 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                                 },
                                 icon: Icon(Icons.swap_vert_rounded, color: CN.pearlDim, size: 22),
                               ),
-                            const Spacer(),
-                            Text(
-                              '${faDigits(text.characters.length)} نویسه · ${faDigits(words)} واژه',
-                              style: TextStyle(fontSize: 11.5, color: CN.pearlFaint),
+                            Expanded(
+                              child: Text(
+                                '${faDigits(text.characters.length)} نویسه · ${faDigits(words)} واژه',
+                                textAlign: TextAlign.end,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 11.5, color: CN.pearlFaint),
+                              ),
                             ),
                             const SizedBox(width: 8),
                           ],
@@ -234,6 +264,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                 _QueueBanner(),
                 const SizedBox(height: 16),
                 AnimatedSwitcher(
+                  key: _resultKey,
                   duration: CN.slow,
                   switchInCurve: Curves.easeOutCubic,
                   transitionBuilder: (child, a) => FadeTransition(
