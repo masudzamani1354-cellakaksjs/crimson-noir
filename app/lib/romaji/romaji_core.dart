@@ -211,7 +211,9 @@ bool _isNumber(Morph m) => m.pos == '名詞' && m.pos1 == '数';
 bool _attaches(_Group g, Morph m) {
   final prev = g.last;
   if (_isPunct(prev) || _isSpace(prev)) return false;
-  if (prev.pos == '接頭詞') return true; // お茶, ご飯
+  // お茶, ご飯; but the prefix 本 "this, the present" before a whole noun is a word of its own
+  // (本日本人 hon nihonjin, never honnihonjin; 本研究 hon kenkyū).
+  if (prev.pos == '接頭詞') return !(prev.surface == '本' && m.pos == '名詞' && m.surface.length >= 2);
   final headInflects = g.morphs.any((x) => x.pos == '動詞' || x.pos == '形容詞') || prev.pos == '助動詞';
   switch (m.pos) {
     case '助動詞':
@@ -458,7 +460,9 @@ _Rendered _render(_Group g, List<String?> readings) {
       if (a != null && b != null) rom = '$a-$b';
     }
   }
-  if (g.head.pos1 == '固有名詞' && g.head.known && rom.isNotEmpty) {
+  // A name is capitalised only in its name reading: 金がない read かね/きん is the noun (kane), only キム is Kim.
+  final headReading = readings.isEmpty ? null : readings.first?.replaceAll('|', '');
+  if (g.head.pos1 == '固有名詞' && g.head.known && rom.isNotEmpty && (g.head.pos2 != '人名' || headReading == null || headReading == g.head.reading)) {
     rom = rom[0].toUpperCase() + rom.substring(1);
   }
   return _Rendered(rom, reading.toString(), false, true);
@@ -641,10 +645,30 @@ String _posClass(Morph m) {
       final own = lemma == m.surface ? toHiragana(r) : toHiragana(r.substring(0, r.length - tailS.length)) + tailB;
       out.add((_morphReading(m) ?? r, lemma, own));
     }
-    if (out.length > 1) return (i, out);
+    if (out.length > 1) {
+      // A surname reading the analyzer guessed (金 キム at the start of a sentence) is the last
+      // candidate, unless a name suffix follows (金さん Kimu-san).
+      if (m.pos1 == '固有名詞' && m.pos2 == '人名') {
+        final ownIdx = out.indexWhere((o) => o.$1.replaceAll('|', '') == r);
+        if (ownIdx >= 0) {
+          final o = out.removeAt(ownIdx);
+          g.hyphenSuffix ? out.insert(0, o) : out.add(o);
+        }
+      }
+      // The everyday reading first where the generated order puts a rare one ahead (字 じ, not あざ).
+      final pref = _preferredReading[lemma];
+      if (pref != null) {
+        final k = out.indexWhere((o) => o.$3 == pref);
+        if (k > 0) out.insert(0, out.removeAt(k));
+      }
+      return (i, out);
+    }
   }
   return null;
 }
+
+/// Lemma -> its everyday reading, put first among the candidates (the rest stay, as rarer options).
+const Map<String, String> _preferredReading = {'字': 'じ'};
 
 String? _lemmaOf(_Group g) {
   final content = g.morphs.firstWhere((m) => m.pos != '接頭詞', orElse: () => g.head);

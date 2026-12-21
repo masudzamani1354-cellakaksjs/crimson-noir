@@ -1500,6 +1500,109 @@
     ]
    },
    "readings": []
+  },
+  {
+   "id": 99,
+   "ja": "金がない。",
+   "romaji": "kane ga nai.",
+   "accept": [],
+   "ambiguous": {
+    "金": [
+     "kane",
+     "kin",
+     "Kimu"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "金",
+     "lemma": "金",
+     "reading": "かね",
+     "surface_reading": "かね"
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "ja": "金はどこにある？",
+   "romaji": "kane wa doko ni aru?",
+   "accept": [],
+   "ambiguous": {
+    "金": [
+     "kane",
+     "kin"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "金",
+     "lemma": "金",
+     "reading": "かね",
+     "surface_reading": "かね"
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "ja": "本日本人が来た。",
+   "romaji": "hon nihonjin ga kita.",
+   "accept": [
+    "hon nipponjin ga kita."
+   ],
+   "ambiguous": {
+    "日本人": [
+     "nihonjin",
+     "nipponjin"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "日本人",
+     "lemma": "日本人",
+     "reading": "にほんじん",
+     "surface_reading": "にほんじん"
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "ja": "この字は読めない。",
+   "romaji": "kono ji wa yomenai.",
+   "accept": [],
+   "ambiguous": {
+    "字": [
+     "ji",
+     "aza"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "字",
+     "lemma": "字",
+     "reading": "じ",
+     "surface_reading": "じ"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "ja": "字を書く。",
+   "romaji": "ji o kaku.",
+   "accept": [],
+   "ambiguous": {
+    "字": [
+     "ji",
+     "aza"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "字",
+     "lemma": "字",
+     "reading": "じ",
+     "surface_reading": "じ"
+    }
+   ]
   }
  ]
 }

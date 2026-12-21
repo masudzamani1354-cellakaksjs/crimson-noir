@@ -179,4 +179,25 @@ void main() {
     });
     test('入れる is a different verb and stays ireru', () async => expect((await conv('箱に入れる')).romaji, 'hako ni ireru'));
   });
+
+  group('candidate order (everyday reading first)', () {
+    test('金 at the start of a sentence is the noun: kane/kin first, the surname Kimu last', () async {
+      final t = await tok('金がない。', '金');
+      expect(roms(t), ['kane', 'kin', 'Kimu']);
+      expect((await conv('金がない。')).romaji, startsWith('kane/kin/Kimu ga nai'));
+      expect(roms(await tok('金はどこ？', '金')), ['kane', 'kin']);
+    });
+    test('金さん: with a name suffix the surname comes first', () async {
+      final r = await conv('金さんが来た。');
+      expect(r.tokens.first.candidates.first.romaji, 'Kimu-san');
+    });
+    test('本日本人 = hon nihonjin (the prefix 本 is its own word before a whole noun)', () async {
+      expect((await conv('本日本人が来た。')).romaji, 'hon nihonjin/nipponjin ga kita.');
+      expect((await conv('本研究')).romaji, 'hon kenkyū');
+    });
+    test('字 = ji first, the rare aza after it', () async {
+      expect(roms(await tok('この字は読めない。', '字')), ['ji', 'aza']);
+      expect(roms(await tok('字を書く。', '字')), ['ji', 'aza']);
+    });
+  });
 }

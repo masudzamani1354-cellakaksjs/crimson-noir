@@ -30,6 +30,9 @@ ENGINE_RULES = {'何で': 'なんで "why" / 何 + で "by what"'}
 # (extraAmbiguousReadings in app/lib/romaji/romaji_core.dart): every candidate must still be a real
 # JMdict reading of the spelling
 EXTRA_UNMARKED = {'人気', '術', '何時', '金', '日本人', '描く', '怒る', '堪能', '得る'}
+# surname readings the analyzer (IPADIC) gives a word at the start of a sentence: the engine keeps
+# them as the LAST candidate (capitalised), so they are allowed beside the JMdict readings
+ANALYZER_NAMES = {'金': {'kimu'}}
 
 
 def bad(info):
@@ -95,7 +98,7 @@ def main(db_path: str, cache: str) -> int:
             n_amb += 1
             if lemma == surface:
                 roms = {kana_to_hepburn(r) for r in m}
-                miss = [c for c in cands if c.lower() not in roms]
+                miss = [c for c in cands if c.lower() not in roms | ANALYZER_NAMES.get(surface, set())]
                 if miss or len(cands) < 2:
                     fails.append(f"#{s['id']} {surface}: {cands} vs JMdict marked {sorted(roms)}")
             elif len(m) < 2 or len(cands) > len(m):
