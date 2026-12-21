@@ -1,0 +1,38 @@
+123 to do; 31 calls planned with gemini-3.1-flash-lite
+ok ['N5-048', 'N4-006', 'N4-017', 'N4-055'] 7s tokens=2282 done=729
+ok ['N5-025', 'N5-031', 'N5-034', 'N5-038'] 10s tokens=3780 done=732
+ok ['N4-063', 'N4-099', 'N4-101', 'N4-102'] 14s tokens=3989 done=735
+ok ['N3-006', 'N3-007', 'N3-008', 'N3-009'] 18s tokens=3292 done=739
+109 to do; 28 calls planned with gemini-3.1-flash-lite
+ok ['N5-038', 'N4-063', 'N4-106', 'N4-114'] 12s tokens=2918 done=743
+ok ['N4-118', 'N3-005', 'N3-010', 'N3-038'] 12s tokens=2704 done=747
+HTTP 503 ['N3-058', 'N3-114', 'N3-115', 'N3-116'] {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are u
+ok ['N3-117', 'N3-118', 'N3-175', 'N2-009'] 20s tokens=4139 done=751
+ok ['N2-014', 'N2-017', 'N2-027', 'N2-028'] 11s tokens=4180 done=755
+ok ['N2-029', 'N2-030', 'N2-031', 'N2-032'] 10s tokens=3973 done=759
+ok ['N2-044', 'N2-057', 'N2-067', 'N2-082'] 11s tokens=4169 done=763
+ok ['N2-083', 'N2-084', 'N2-085', 'N2-086'] 11s tokens=4237 done=767
+ok ['N2-010', 'N2-011', 'N2-012', 'N2-013'] 147s tokens=4151 done=771
+ok ['N2-125', 'N2-126', 'N2-127', 'N2-128'] 10s tokens=3201 done=775
+ok ['N2-153', 'N2-154', 'N2-155', 'N2-156'] 11s tokens=2741 done=778
+ok ['N2-157', 'N2-158', 'N2-164', 'N2-177'] 10s tokens=3463 done=782
+ok ['N2-178', 'N2-189', 'N2-190', 'N2-191'] 11s tokens=4118 done=786
+ok ['N2-103', 'N2-115', 'N2-123', 'N2-124'] 147s tokens=4477 done=790
+ok ['N1-023', 'N1-024', 'N1-025', 'N1-026'] 13s tokens=4466 done=794
+ok ['N2-192', 'N2-193', 'N2-194', 'N1-012'] 17s tokens=3060 done=797
+ok ['N1-091', 'N1-092', 'N1-093', 'N1-130'] 9s tokens=2723 done=801
+ok ['N1-027', 'N1-088', 'N1-089', 'N1-090'] 11s tokens=4237 done=805
+ok ['N1-135', 'N1-156', 'N1-158', 'N1-160'] 9s tokens=2801 done=809
+ok ['N1-131', 'N1-132', 'N1-133', 'N1-134'] 11s tokens=4171 done=813
+ok ['N1-161', 'N1-162', 'N1-163', 'N1-164'] 8s tokens=2590 done=817
+ok ['N1-165', 'N1-166', 'N1-167', 'N1-168'] 9s tokens=2985 done=821
+ok ['N1-191', 'N1-192', 'N1-193', 'N1-194'] 8s tokens=2834 done=825
+ok ['N1-195', 'N1-196', 'N1-197', 'N1-198'] 13s tokens=2973 done=829
+HTTP 504 ['N1-169', 'N1-170', 'N1-171', 'N1-190'] upstream request deadline exceeded
+ok ['N1-199', 'N1-200', 'N1-201', 'N1-208'] 9s tokens=3143 done=833
+ok ['N1-209', 'N1-210', 'N1-211', 'N1-212'] 11s tokens=3474 done=836
+ok ['N1-213'] 4s tokens=1154 done=837
+FINISHED: 837/848 done

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
@@ -298,6 +299,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           if (context.mounted) showCnSnack(context, 'حافظه‌ی موقت پاک شد');
                         }),
                   ),
+                ),
+                ListenableBuilder(
+                  listenable: AppServices.I.settings,
+                  builder: (context, _) => Column(children: [
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.movie_filter_rounded),
+                      title: const Text('انیمیشن شروع'),
+                      trailing: SegmentedButton<String>(
+                        segments: const [ButtonSegment(value: 'full', label: Text('کامل')), ButtonSegment(value: 'short', label: Text('کوتاه')), ButtonSegment(value: 'off', label: Text('خاموش'))],
+                        selected: {AppServices.I.settings.introMode},
+                        onSelectionChanged: (v) => AppServices.I.settings.setIntroMode(v.first),
+                      ),
+                    ),
+                    SwitchListTile(
+                      contentPadding: EdgeInsets.zero,
+                      value: AppServices.I.settings.introSound,
+                      onChanged: AppServices.I.settings.setIntroSound,
+                      title: const Text('صدای شمشیر در انیمیشن شروع'),
+                    ),
+                  ]),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.graphic_eq_rounded, color: Color(0xFF2ED3C6)),
+                  title: const Text('صدا و مکالمه'),
+                  subtitle: Text('صداها، صدای جایگزین، موتور روی گوشی، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+                  onTap: () => context.push('/voice'),
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,

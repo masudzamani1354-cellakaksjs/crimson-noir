@@ -1,5 +1,6 @@
 // Synchronous romaji analysis: morphemes (from the kuromoji IPADIC analyzer) -> word tokens with
 // dictionary readings -> Modified Hepburn. Pure Dart; runs inside the engine's worker isolate.
+import 'compound_readings.g.dart';
 import 'counter_readings.g.dart';
 import 'kana_hepburn.dart';
 import 'reading_tables.g.dart';
@@ -194,6 +195,9 @@ class _Group {
   _Group(Morph m) : morphs = [m];
   final List<Morph> morphs;
   bool hyphenSuffix = false;
+
+  /// Set when two analyzer words were joined as one JMdict compound ('振り|仮名').
+  String? pairKey;
   Morph get head => morphs.first;
   Morph get last => morphs.last;
   String get surface => morphs.map((m) => m.surface).join();
@@ -245,6 +249,25 @@ List<CoreToken> wordsFromMorphs(List<Morph> morphs) {
       groups.last.morphs.add(m);
     } else {
       groups.add(_Group(m));
+    }
+  }
+  // Common compounds the analyzer splits into two noun words (振り仮名, 旅行会社): one word, JMdict reading.
+  for (var i = 0; i + 1 < groups.length; i++) {
+    final a = groups[i], b = groups[i + 1];
+    bool nounish(_Group g) => g.morphs.every((m) => m.pos == '名詞' || m.pos == '接頭詞' || m.pos == '動詞' && m.cform == '連用形');
+    final key = '${a.surface}|${b.surface}';
+    final unknownJoin = (a.morphs.any((m) => m.reading == null) || b.morphs.any((m) => m.reading == null)) &&
+        compoundReadings.containsKey('${a.surface}${b.surface}');
+    if (unknownJoin && nounish(a) && nounish(b)) {
+      // 試 (unknown) + 着 → 試着 しちゃく: JMdict knows the whole word
+      a.morphs.addAll(b.morphs);
+      groups.removeAt(i + 1);
+      continue;
+    }
+    if (compoundPairReadings.containsKey(key) && nounish(a) && nounish(b)) {
+      a.morphs.addAll(b.morphs);
+      a.pairKey = key;
+      groups.removeAt(i + 1);
     }
   }
   final out = [
@@ -463,6 +486,22 @@ List<CoreToken> _groupToTokens(_Group g) {
   final nanCounter = _nanCounter(g);
   if (nanCounter != null) return [nanCounter];
 
+  // Noun compounds IPADIC reads morpheme by morpheme against JMdict (両替所 りょうがえじょ, 風邪薬 かぜぐすり,
+  // 痛み止め いたみどめ): the whole group takes JMdict's reading (compound_readings.g.dart).
+  final comp = g.pairKey != null
+      ? compoundPairReadings[g.pairKey]
+      : (g.morphs.length > 1 || g.head.reading == null ? compoundReadings[g.surface] : null);
+  if (comp != null) {
+    final cands = <ReadingCand>[];
+    for (final r in comp) {
+      final m = _marked(g.surface, toKatakana(r));
+      final rr = _render(g, [m ?? toKatakana(r), for (var i = 1; i < g.morphs.length; i++) '']);
+      if (!rr.uncertain && !cands.any((c) => c.romaji == rr.romaji)) cands.add(ReadingCand(rr.reading, rr.romaji, g.surface, r));
+    }
+    if (cands.length == 1) return [CoreToken(g.surface, cands.single.reading, cands.single.romaji, false, rule: 'jmdict-compound')];
+    if (cands.length > 1) return [CoreToken(g.surface, cands.first.reading, cands.map((c) => c.romaji).join('/'), false, cands: cands)];
+  }
+
   final base = [for (final m in g.morphs) _morphReading(m)];
   final r0 = _render(g, base);
   if (r0.uncertain) {
@@ -654,6 +693,8 @@ String joinRomaji(List<CoreToken> tokens) {
 bool needsSpace(String a, String b) {
   if (a.isEmpty || b.isEmpty) return false;
   if (a.endsWith('\n')) return false;
+  // Latin words with a hyphen stay joined (Wi-Fi, T-shirt), as they are written.
+  if (b == '-' || a.endsWith('-')) return false;
   const noSpaceBefore = '.,!?;:)]」』、。！？…~·»>';
   if (noSpaceBefore.contains(b[0])) return false;
   if ('([「『«<'.contains(a[a.length - 1])) return false;

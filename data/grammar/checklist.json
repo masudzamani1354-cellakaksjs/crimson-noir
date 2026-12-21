@@ -1,0 +1,6786 @@
+[
+{
+"level": "N5",
+"n": 1,
+"romaji": "cha ikenai / ja ikenai",
+"ja": "ちゃいけない・じゃいけない",
+"meaning_en": "must not do (spoken Japanese)",
+"id": "N5-001"
+},
+{
+"level": "N5",
+"n": 2,
+"romaji": "da / desu",
+"ja": "だ / です",
+"meaning_en": "to be (am, is, are, were, used to)",
+"id": "N5-002"
+},
+{
+"level": "N5",
+"n": 3,
+"romaji": "dake",
+"ja": "だけ",
+"meaning_en": "only; just; as much as ~",
+"id": "N5-003"
+},
+{
+"level": "N5",
+"n": 4,
+"romaji": "darou",
+"ja": "だろう",
+"meaning_en": "I think; it seems; probably; right?",
+"id": "N5-004"
+},
+{
+"level": "N5",
+"n": 5,
+"romaji": "de",
+"ja": "で",
+"meaning_en": "in; at; on; by; with; via ~",
+"id": "N5-005"
+},
+{
+"level": "N5",
+"n": 6,
+"romaji": "demo",
+"ja": "でも",
+"meaning_en": "but; however; though ~",
+"id": "N5-006"
+},
+{
+"level": "N5",
+"n": 7,
+"romaji": "deshou",
+"ja": "でしょう",
+"meaning_en": "I think; it seems; probably; right?",
+"id": "N5-007"
+},
+{
+"level": "N5",
+"n": 8,
+"romaji": "donna",
+"ja": "どんな",
+"meaning_en": "what kind of; what sort of",
+"id": "N5-008"
+},
+{
+"level": "N5",
+"n": 9,
+"romaji": "doushite",
+"ja": "どうして",
+"meaning_en": "why; for what reason; how",
+"id": "N5-009"
+},
+{
+"level": "N5",
+"n": 10,
+"romaji": "douyatte",
+"ja": "どうやって",
+"meaning_en": "how; in what way; by what means",
+"id": "N5-010"
+},
+{
+"level": "N5",
+"n": 11,
+"romaji": "ga",
+"ja": "が",
+"meaning_en": "subject marker; however; but ~",
+"id": "N5-011"
+},
+{
+"level": "N5",
+"n": 12,
+"romaji": "ga arimasu",
+"ja": "があります",
+"meaning_en": "there is; is (non-living things)",
+"id": "N5-012"
+},
+{
+"level": "N5",
+"n": 13,
+"romaji": "ga hoshii",
+"ja": "がほしい",
+"meaning_en": "to want something",
+"id": "N5-013"
+},
+{
+"level": "N5",
+"n": 14,
+"romaji": "ga imasu",
+"ja": "がいます",
+"meaning_en": "there is; to be; is (living things)",
+"id": "N5-014"
+},
+{
+"level": "N5",
+"n": 15,
+"romaji": "hou ga ii",
+"ja": "ほうがいい",
+"meaning_en": "had better; it'd be better to; should ~",
+"id": "N5-015"
+},
+{
+"level": "N5",
+"n": 16,
+"romaji": "i-adjectives",
+"ja": "い-adjectives",
+"meaning_en": "i-adjectives",
+"id": "N5-016"
+},
+{
+"level": "N5",
+"n": 17,
+"romaji": "ichiban",
+"ja": "一番（いちばん）",
+"meaning_en": "the most; the best",
+"id": "N5-017"
+},
+{
+"level": "N5",
+"n": 18,
+"romaji": "issho ni",
+"ja": "一緒に（いっしょに）",
+"meaning_en": "together",
+"id": "N5-018"
+},
+{
+"level": "N5",
+"n": 19,
+"romaji": "itsumo",
+"ja": "いつも",
+"meaning_en": "always; usually; habitually",
+"id": "N5-019"
+},
+{
+"level": "N5",
+"n": 20,
+"romaji": "janai / dewa nai",
+"ja": "じゃない・ではない",
+"meaning_en": "to not be (am not; is not; are not)",
+"id": "N5-020"
+},
+{
+"level": "N5",
+"n": 21,
+"romaji": "ka",
+"ja": "か",
+"meaning_en": "question particle",
+"id": "N5-021"
+},
+{
+"level": "N5",
+"n": 22,
+"romaji": "ka~ka",
+"ja": "か～か",
+"meaning_en": "or",
+"id": "N5-022"
+},
+{
+"level": "N5",
+"n": 23,
+"romaji": "kara",
+"ja": "から",
+"meaning_en": "because; since; from",
+"id": "N5-023"
+},
+{
+"level": "N5",
+"n": 24,
+"romaji": "kata",
+"ja": "方（かた）",
+"meaning_en": "the way of doing something; how to do ~",
+"id": "N5-024"
+},
+{
+"level": "N5",
+"n": 25,
+"romaji": "kedo",
+"ja": "けど",
+"meaning_en": "but; however; although ~",
+"id": "N5-025"
+},
+{
+"level": "N5",
+"n": 26,
+"romaji": "keredo mo",
+"ja": "けれども",
+"meaning_en": "but; however; although ~",
+"id": "N5-026"
+},
+{
+"level": "N5",
+"n": 27,
+"romaji": "mada",
+"ja": "まだ",
+"meaning_en": "still; not yet",
+"id": "N5-027"
+},
+{
+"level": "N5",
+"n": 28,
+"romaji": "mada ~te imasen",
+"ja": "まだ～ていません",
+"meaning_en": "have not yet ~",
+"id": "N5-028"
+},
+{
+"level": "N5",
+"n": 29,
+"romaji": "made",
+"ja": "まで",
+"meaning_en": "until; as far as; to (an extent); even ~",
+"id": "N5-029"
+},
+{
+"level": "N5",
+"n": 30,
+"romaji": "mae ni",
+"ja": "前に（まえに）",
+"meaning_en": "before; in front of ~",
+"id": "N5-030"
+},
+{
+"level": "N5",
+"n": 31,
+"romaji": "masen ka",
+"ja": "ませんか",
+"meaning_en": "would you; do you want to; shall we ~",
+"id": "N5-031"
+},
+{
+"level": "N5",
+"n": 32,
+"romaji": "mashou",
+"ja": "ましょう",
+"meaning_en": "let's ~; shall we ~",
+"id": "N5-032"
+},
+{
+"level": "N5",
+"n": 33,
+"romaji": "mashouka",
+"ja": "ましょうか",
+"meaning_en": "shall I ~; used to offer help to the listener",
+"id": "N5-033"
+},
+{
+"level": "N5",
+"n": 34,
+"romaji": "mo",
+"ja": "も",
+"meaning_en": "too; also; as well",
+"id": "N5-034"
+},
+{
+"level": "N5",
+"n": 35,
+"romaji": "mou",
+"ja": "もう",
+"meaning_en": "already; anymore; again; other",
+"id": "N5-035"
+},
+{
+"level": "N5",
+"n": 36,
+"romaji": "na-adjectives",
+"ja": "な-adjectives",
+"meaning_en": "na-adjectives",
+"id": "N5-036"
+},
+{
+"level": "N5",
+"n": 37,
+"romaji": "naa",
+"ja": "なあ",
+"meaning_en": "sentence ending particle; confirmation; admiration, etc",
+"id": "N5-037"
+},
+{
+"level": "N5",
+"n": 38,
+"romaji": "naide",
+"ja": "ないで",
+"meaning_en": "without doing ~; to do [B] without doing [A]",
+"id": "N5-038"
+},
+{
+"level": "N5",
+"n": 39,
+"romaji": "naide kudasai",
+"ja": "ないでください",
+"meaning_en": "please don't do ~",
+"id": "N5-039"
+},
+{
+"level": "N5",
+"n": 40,
+"romaji": "naito ikenai",
+"ja": "ないといけない",
+"meaning_en": "must do; have an obligation to do ~",
+"id": "N5-040"
+},
+{
+"level": "N5",
+"n": 41,
+"romaji": "naku temo ii",
+"ja": "なくてもいい",
+"meaning_en": "don't have to",
+"id": "N5-041"
+},
+{
+"level": "N5",
+"n": 42,
+"romaji": "nakucha",
+"ja": "なくちゃ",
+"meaning_en": "must do; need to; gotta do ~",
+"id": "N5-042"
+},
+{
+"level": "N5",
+"n": 43,
+"romaji": "nakute wa ikenai",
+"ja": "なくてはいけない",
+"meaning_en": "must do; need to do",
+"id": "N5-043"
+},
+{
+"level": "N5",
+"n": 44,
+"romaji": "nakute wa naranai",
+"ja": "なくてはならない",
+"meaning_en": "must do; need to do ~",
+"id": "N5-044"
+},
+{
+"level": "N5",
+"n": 45,
+"romaji": "naru",
+"ja": "なる",
+"meaning_en": "to become",
+"id": "N5-045"
+},
+{
+"level": "N5",
+"n": 46,
+"romaji": "ndesu",
+"ja": "んです",
+"meaning_en": "to explain something; show emphasis",
+"id": "N5-046"
+},
+{
+"level": "N5",
+"n": 47,
+"romaji": "ne",
+"ja": "ね",
+"meaning_en": "isn't it? right? eh?",
+"id": "N5-047"
+},
+{
+"level": "N5",
+"n": 48,
+"romaji": "ni",
+"ja": "に",
+"meaning_en": "destination particle; in; at; on; to",
+"id": "N5-048"
+},
+{
+"level": "N5",
+"n": 49,
+"romaji": "ni iku",
+"ja": "に行く（にいく）",
+"meaning_en": "go to do ~",
+"id": "N5-049"
+},
+{
+"level": "N5",
+"n": 50,
+"romaji": "ni suru",
+"ja": "にする",
+"meaning_en": "to decide on",
+"id": "N5-050"
+},
+{
+"level": "N5",
+"n": 51,
+"romaji": "ni/e",
+"ja": "に/へ",
+"meaning_en": "to (indicates direction / destination)",
+"id": "N5-051"
+},
+{
+"level": "N5",
+"n": 52,
+"romaji": "no",
+"ja": "の",
+"meaning_en": "possessive particle",
+"id": "N5-052"
+},
+{
+"level": "N5",
+"n": 53,
+"romaji": "no desu",
+"ja": "のです",
+"meaning_en": "to explain something; show emphasis",
+"id": "N5-053"
+},
+{
+"level": "N5",
+"n": 54,
+"romaji": "no ga heta",
+"ja": "のが下手（のがへた）",
+"meaning_en": "to be bad at doing something",
+"id": "N5-054"
+},
+{
+"level": "N5",
+"n": 55,
+"romaji": "no ga jouzu",
+"ja": "のが上手（のがじょうず）",
+"meaning_en": "to be good at",
+"id": "N5-055"
+},
+{
+"level": "N5",
+"n": 56,
+"romaji": "no ga suki",
+"ja": "のが好き（のがすき）",
+"meaning_en": "to like doing something",
+"id": "N5-056"
+},
+{
+"level": "N5",
+"n": 57,
+"romaji": "no naka de [A] ga ichiban",
+"ja": "の中で[A]が一番（のなかで[A]がいちばん）",
+"meaning_en": "out of this group, [A] is best",
+"id": "N5-057"
+},
+{
+"level": "N5",
+"n": 58,
+"romaji": "node",
+"ja": "ので",
+"meaning_en": "because of; given that; since ~",
+"id": "N5-058"
+},
+{
+"level": "N5",
+"n": 59,
+"romaji": "o / go",
+"ja": "お / ご",
+"meaning_en": "polite marker; honorific prefix particle",
+"id": "N5-059"
+},
+{
+"level": "N5",
+"n": 60,
+"romaji": "o / wo",
+"ja": "を",
+"meaning_en": "object marker particle",
+"id": "N5-060"
+},
+{
+"level": "N5",
+"n": 61,
+"romaji": "o kudasai",
+"ja": "をください",
+"meaning_en": "please give me ~",
+"id": "N5-061"
+},
+{
+"level": "N5",
+"n": 62,
+"romaji": "shikashi",
+"ja": "しかし",
+"meaning_en": "but; however ~",
+"id": "N5-062"
+},
+{
+"level": "N5",
+"n": 63,
+"romaji": "sore kara",
+"ja": "それから",
+"meaning_en": "and; and then; after that; since then",
+"id": "N5-063"
+},
+{
+"level": "N5",
+"n": 64,
+"romaji": "soshite",
+"ja": "そして",
+"meaning_en": "and; and then; thus; and now ~",
+"id": "N5-064"
+},
+{
+"level": "N5",
+"n": 65,
+"romaji": "sugiru",
+"ja": "すぎる",
+"meaning_en": "too much",
+"id": "N5-065"
+},
+{
+"level": "N5",
+"n": 66,
+"romaji": "ta koto ga aru",
+"ja": "たことがある",
+"meaning_en": "to have done something before",
+"id": "N5-066"
+},
+{
+"level": "N5",
+"n": 67,
+"romaji": "tai",
+"ja": "たい",
+"meaning_en": "want to do something",
+"id": "N5-067"
+},
+{
+"level": "N5",
+"n": 68,
+"romaji": "tari~tari",
+"ja": "たり～たり",
+"meaning_en": "do such things as A and B",
+"id": "N5-068"
+},
+{
+"level": "N5",
+"n": 69,
+"romaji": "te aru",
+"ja": "てある",
+"meaning_en": "is/has been done (resulting state)",
+"id": "N5-069"
+},
+{
+"level": "N5",
+"n": 70,
+"romaji": "te iru",
+"ja": "ている",
+"meaning_en": "ongoing action or current state",
+"id": "N5-070"
+},
+{
+"level": "N5",
+"n": 71,
+"romaji": "te kara",
+"ja": "てから",
+"meaning_en": "after doing ~",
+"id": "N5-071"
+},
+{
+"level": "N5",
+"n": 72,
+"romaji": "te kudasai",
+"ja": "てください",
+"meaning_en": "please do",
+"id": "N5-072"
+},
+{
+"level": "N5",
+"n": 73,
+"romaji": "te wa ikenai",
+"ja": "てはいけない",
+"meaning_en": "must not; may not; cannot",
+"id": "N5-073"
+},
+{
+"level": "N5",
+"n": 74,
+"romaji": "temo ii desu",
+"ja": "てもいいです",
+"meaning_en": "is OK to ~; is alright to ~; may I ~?",
+"id": "N5-074"
+},
+{
+"level": "N5",
+"n": 75,
+"romaji": "to",
+"ja": "と",
+"meaning_en": "and; with; as; connecting particle",
+"id": "N5-075"
+},
+{
+"level": "N5",
+"n": 76,
+"romaji": "toki",
+"ja": "とき",
+"meaning_en": "when; at this time",
+"id": "N5-076"
+},
+{
+"level": "N5",
+"n": 77,
+"romaji": "totemo",
+"ja": "とても",
+"meaning_en": "very; awfully; exceedingly",
+"id": "N5-077"
+},
+{
+"level": "N5",
+"n": 78,
+"romaji": "tsumori",
+"ja": "つもり",
+"meaning_en": "plan to ~; intend to ~",
+"id": "N5-078"
+},
+{
+"level": "N5",
+"n": 79,
+"romaji": "wa - topic marker",
+"ja": "は",
+"meaning_en": "topic marker",
+"id": "N5-079"
+},
+{
+"level": "N5",
+"n": 80,
+"romaji": "wa ~yori... desu",
+"ja": "は〜より・・・です",
+"meaning_en": "[Noun-1] is more ~ than [Noun-2]",
+"id": "N5-080"
+},
+{
+"level": "N5",
+"n": 81,
+"romaji": "wa dou desu ka",
+"ja": "はどうですか",
+"meaning_en": "how about; how is",
+"id": "N5-081"
+},
+{
+"level": "N5",
+"n": 82,
+"romaji": "ya",
+"ja": "や",
+"meaning_en": "and; or; connecting particle",
+"id": "N5-082"
+},
+{
+"level": "N5",
+"n": 83,
+"romaji": "yo",
+"ja": "よ",
+"meaning_en": "you know; emphasis (ending particle)",
+"id": "N5-083"
+},
+{
+"level": "N5",
+"n": 84,
+"romaji": "yori ~hou ga",
+"ja": "より～ほうが",
+"meaning_en": "[2] is more than [1]",
+"id": "N5-084"
+},
+{
+"level": "N4",
+"n": 1,
+"romaji": "aida",
+"ja": "間（あいだ）",
+"meaning_en": "while; during; between ~",
+"id": "N4-001"
+},
+{
+"level": "N4",
+"n": 2,
+"romaji": "aida ni",
+"ja": "間に（あいだに）",
+"meaning_en": "while; during~ something happened",
+"id": "N4-002"
+},
+{
+"level": "N4",
+"n": 3,
+"romaji": "amari~nai",
+"ja": "あまり～ない",
+"meaning_en": "not very, not much ~",
+"id": "N4-003"
+},
+{
+"level": "N4",
+"n": 4,
+"romaji": "ato de",
+"ja": "後で（あとで）",
+"meaning_en": "after~; later",
+"id": "N4-004"
+},
+{
+"level": "N4",
+"n": 5,
+"romaji": "ba",
+"ja": "ば",
+"meaning_en": "conditional form; If [A] then [B]",
+"id": "N4-005"
+},
+{
+"level": "N4",
+"n": 6,
+"romaji": "baai wa",
+"ja": "場合は（ばあいは）",
+"meaning_en": "in the event of; in the case that ~",
+"id": "N4-006"
+},
+{
+"level": "N4",
+"n": 7,
+"romaji": "bakari",
+"ja": "ばかり",
+"meaning_en": "only; nothing but ~",
+"id": "N4-007"
+},
+{
+"level": "N4",
+"n": 8,
+"romaji": "dake de",
+"ja": "だけで",
+"meaning_en": "just by; just by doing",
+"id": "N4-008"
+},
+{
+"level": "N4",
+"n": 9,
+"romaji": "dasu",
+"ja": "出す（だす）",
+"meaning_en": "to begin to; to start to; to burst into; ... out (e.g. to jump out, to carry out)",
+"id": "N4-009"
+},
+{
+"level": "N4",
+"n": 10,
+"romaji": "de gozaimasu",
+"ja": "でございます",
+"meaning_en": "to be (honorific)",
+"id": "N4-010"
+},
+{
+"level": "N4",
+"n": 11,
+"romaji": "demo",
+"ja": "でも",
+"meaning_en": "... or something; how about~",
+"id": "N4-011"
+},
+{
+"level": "N4",
+"n": 12,
+"romaji": "dewa nai ka",
+"ja": "ではないか",
+"meaning_en": "right?; isn't it?",
+"id": "N4-012"
+},
+{
+"level": "N4",
+"n": 13,
+"romaji": "ga hitsuyou",
+"ja": "が必要（がひつよう）",
+"meaning_en": "need; necessary",
+"id": "N4-013"
+},
+{
+"level": "N4",
+"n": 14,
+"romaji": "ga suru",
+"ja": "がする",
+"meaning_en": "to smell; hear; taste",
+"id": "N4-014"
+},
+{
+"level": "N4",
+"n": 15,
+"romaji": "gari",
+"ja": "がり",
+"meaning_en": "personality (someone tends to; has a tendency to; has a sensitivity to ~)",
+"id": "N4-015"
+},
+{
+"level": "N4",
+"n": 16,
+"romaji": "garu / gatteiru",
+"ja": "がる / がっている",
+"meaning_en": "to show signs of; to appear; to feel, to think ~",
+"id": "N4-016"
+},
+{
+"level": "N4",
+"n": 17,
+"romaji": "gozaimasu",
+"ja": "ございます",
+"meaning_en": "to be, to exist (the polite form of いる/ある)",
+"id": "N4-017"
+},
+{
+"level": "N4",
+"n": 18,
+"romaji": "hajimeru",
+"ja": "始める（はじめる）",
+"meaning_en": "to start; to begin to ~",
+"id": "N4-018"
+},
+{
+"level": "N4",
+"n": 19,
+"romaji": "hazu da",
+"ja": "はずだ",
+"meaning_en": "it must be; it should be (expectation)",
+"id": "N4-019"
+},
+{
+"level": "N4",
+"n": 20,
+"romaji": "hazu ga nai",
+"ja": "はずがない",
+"meaning_en": "cannot be (impossible)",
+"id": "N4-020"
+},
+{
+"level": "N4",
+"n": 21,
+"romaji": "hitsuyou ga aru",
+"ja": "必要がある（ひつようがある）",
+"meaning_en": "need to; it is necessary to",
+"id": "N4-021"
+},
+{
+"level": "N4",
+"n": 22,
+"romaji": "ikou kei - volitional form",
+"ja": "意向形 （いこうけい）",
+"meaning_en": "volitional form; let's do ~",
+"id": "N4-022"
+},
+{
+"level": "N4",
+"n": 23,
+"romaji": "irassharu",
+"ja": "いらっしゃる",
+"meaning_en": "to be; to come; to go (polite version)",
+"id": "N4-023"
+},
+{
+"level": "N4",
+"n": 24,
+"romaji": "itashimasu",
+"ja": "いたします",
+"meaning_en": "to do (polite form of する)",
+"id": "N4-024"
+},
+{
+"level": "N4",
+"n": 25,
+"romaji": "janai ka",
+"ja": "じゃないか",
+"meaning_en": "right? isn't it? let's~; confirmation",
+"id": "N4-025"
+},
+{
+"level": "N4",
+"n": 26,
+"romaji": "ka dou ka",
+"ja": "かどうか",
+"meaning_en": "whether or not ~",
+"id": "N4-026"
+},
+{
+"level": "N4",
+"n": 27,
+"romaji": "ka shira",
+"ja": "かしら",
+"meaning_en": "I wonder (feminine)",
+"id": "N4-027"
+},
+{
+"level": "N4",
+"n": 28,
+"romaji": "kai",
+"ja": "かい",
+"meaning_en": "turns a sentence into a yes/no question",
+"id": "N4-028"
+},
+{
+"level": "N4",
+"n": 29,
+"romaji": "kamo shirenai",
+"ja": "かもしれない",
+"meaning_en": "might; perhaps; indicates possibility",
+"id": "N4-029"
+},
+{
+"level": "N4",
+"n": 30,
+"romaji": "kana",
+"ja": "かな",
+"meaning_en": "I wonder; should I?",
+"id": "N4-030"
+},
+{
+"level": "N4",
+"n": 31,
+"romaji": "kara tsukuru",
+"ja": "から作る（からつくる）",
+"meaning_en": "made from; made with",
+"id": "N4-031"
+},
+{
+"level": "N4",
+"n": 32,
+"romaji": "kitto",
+"ja": "きっと",
+"meaning_en": "surely; undoubtedly; almost certainly; most likely",
+"id": "N4-032"
+},
+{
+"level": "N4",
+"n": 33,
+"romaji": "koro / goro",
+"ja": "頃（ころ / ごろ）",
+"meaning_en": "around; about; when",
+"id": "N4-033"
+},
+{
+"level": "N4",
+"n": 34,
+"romaji": "koto",
+"ja": "こと",
+"meaning_en": "Verb nominalizer",
+"id": "N4-034"
+},
+{
+"level": "N4",
+"n": 35,
+"romaji": "koto ga aru",
+"ja": "ことがある",
+"meaning_en": "there are times when",
+"id": "N4-035"
+},
+{
+"level": "N4",
+"n": 36,
+"romaji": "koto ga dekiru",
+"ja": "ことができる",
+"meaning_en": "can; able to",
+"id": "N4-036"
+},
+{
+"level": "N4",
+"n": 37,
+"romaji": "koto ni naru",
+"ja": "ことになる",
+"meaning_en": "It has been decided that..; it turns out that..",
+"id": "N4-037"
+},
+{
+"level": "N4",
+"n": 38,
+"romaji": "koto ni suru",
+"ja": "ことにする",
+"meaning_en": "to decide on",
+"id": "N4-038"
+},
+{
+"level": "N4",
+"n": 39,
+"romaji": "ku suru",
+"ja": "くする",
+"meaning_en": "to make something ~",
+"id": "N4-039"
+},
+{
+"level": "N4",
+"n": 40,
+"romaji": "kyuu ni",
+"ja": "急に（きゅうに）",
+"meaning_en": "quickly; immediately; hastily; suddenly; abruptly; unexpectedly ~",
+"id": "N4-040"
+},
+{
+"level": "N4",
+"n": 41,
+"romaji": "made ni",
+"ja": "までに",
+"meaning_en": "by; by the time; indicates time limit",
+"id": "N4-041"
+},
+{
+"level": "N4",
+"n": 42,
+"romaji": "mama",
+"ja": "まま",
+"meaning_en": "as it is; current state; without changing",
+"id": "N4-042"
+},
+{
+"level": "N4",
+"n": 43,
+"romaji": "matawa",
+"ja": "または",
+"meaning_en": "both; or; otherwise; choice between [A] or [B]",
+"id": "N4-043"
+},
+{
+"level": "N4",
+"n": 44,
+"romaji": "mitai da",
+"ja": "みたいだ",
+"meaning_en": "like; similar to; resembling ~",
+"id": "N4-044"
+},
+{
+"level": "N4",
+"n": 45,
+"romaji": "mitai na",
+"ja": "みたいな",
+"meaning_en": "like, similar to ~",
+"id": "N4-045"
+},
+{
+"level": "N4",
+"n": 46,
+"romaji": "mitai ni",
+"ja": "みたいに",
+"meaning_en": "like; similar to ~",
+"id": "N4-046"
+},
+{
+"level": "N4",
+"n": 47,
+"romaji": "mo",
+"ja": "も",
+"meaning_en": "as many as; as much as; up to; nearly ~",
+"id": "N4-047"
+},
+{
+"level": "N4",
+"n": 48,
+"romaji": "na",
+"ja": "な",
+"meaning_en": "don’t ~ (order somebody to not do something)",
+"id": "N4-048"
+},
+{
+"level": "N4",
+"n": 49,
+"romaji": "nado",
+"ja": "など",
+"meaning_en": "such as; things like ~",
+"id": "N4-049"
+},
+{
+"level": "N4",
+"n": 50,
+"romaji": "nagara",
+"ja": "ながら",
+"meaning_en": "while; during; as; simultaneously",
+"id": "N4-050"
+},
+{
+"level": "N4",
+"n": 51,
+"romaji": "nakanaka~nai",
+"ja": "なかなか～ない",
+"meaning_en": "not easy to; struggling to; not able to ~",
+"id": "N4-051"
+},
+{
+"level": "N4",
+"n": 52,
+"romaji": "nakereba ikenai",
+"ja": "なければいけない",
+"meaning_en": "must do something; have to do something",
+"id": "N4-052"
+},
+{
+"level": "N4",
+"n": 53,
+"romaji": "nakereba naranai",
+"ja": "なければならない",
+"meaning_en": "must do something; have to do something",
+"id": "N4-053"
+},
+{
+"level": "N4",
+"n": 54,
+"romaji": "nara",
+"ja": "なら",
+"meaning_en": "if; in the case that ~",
+"id": "N4-054"
+},
+{
+"level": "N4",
+"n": 55,
+"romaji": "nasai",
+"ja": "なさい",
+"meaning_en": "do this (soft/firm command)",
+"id": "N4-055"
+},
+{
+"level": "N4",
+"n": 56,
+"romaji": "nasaru",
+"ja": "なさる",
+"meaning_en": "to do (honorific)",
+"id": "N4-056"
+},
+{
+"level": "N4",
+"n": 57,
+"romaji": "ni ki ga tsuku",
+"ja": "に気がつく（にきがつく）",
+"meaning_en": "to notice; to realize",
+"id": "N4-057"
+},
+{
+"level": "N4",
+"n": 58,
+"romaji": "ni mieru",
+"ja": "に見える（にみえる）",
+"meaning_en": "to look; to seem; to appear",
+"id": "N4-058"
+},
+{
+"level": "N4",
+"n": 59,
+"romaji": "ni suru",
+"ja": "にする",
+"meaning_en": "to make something ~",
+"id": "N4-059"
+},
+{
+"level": "N4",
+"n": 60,
+"romaji": "nikui",
+"ja": "にくい",
+"meaning_en": "difficult to do ~",
+"id": "N4-060"
+},
+{
+"level": "N4",
+"n": 61,
+"romaji": "no naka de",
+"ja": "の中で（のなかで）",
+"meaning_en": "in; among ~",
+"id": "N4-061"
+},
+{
+"level": "N4",
+"n": 62,
+"romaji": "noni",
+"ja": "のに",
+"meaning_en": "although, in spite of, even though ~",
+"id": "N4-062"
+},
+{
+"level": "N4",
+"n": 63,
+"romaji": "noni",
+"ja": "のに",
+"meaning_en": "to (do something); in order to ~",
+"id": "N4-063"
+},
+{
+"level": "N4",
+"n": 64,
+"romaji": "nowa~da",
+"ja": "のは〜だ",
+"meaning_en": "[A] is [B]; the reason for [A] is [B]",
+"id": "N4-064"
+},
+{
+"level": "N4",
+"n": 65,
+"romaji": "o~kudasai",
+"ja": "お～ください",
+"meaning_en": "please do ~ (honorific)",
+"id": "N4-065"
+},
+{
+"level": "N4",
+"n": 66,
+"romaji": "o~ni naru",
+"ja": "お～になる",
+"meaning_en": "to do (honorific)",
+"id": "N4-066"
+},
+{
+"level": "N4",
+"n": 67,
+"romaji": "oki ni",
+"ja": "おきに",
+"meaning_en": "repeated at intervals, every ~",
+"id": "N4-067"
+},
+{
+"level": "N4",
+"n": 68,
+"romaji": "owaru",
+"ja": "終わる（おわる）",
+"meaning_en": "to finish; to end~",
+"id": "N4-068"
+},
+{
+"level": "N4",
+"n": 69,
+"romaji": "rareru",
+"ja": "られる",
+"meaning_en": "potential form; ability or inability to do something",
+"id": "N4-069"
+},
+{
+"level": "N4",
+"n": 70,
+"romaji": "rashii",
+"ja": "らしい",
+"meaning_en": "it seems like; I heard; apparently ~",
+"id": "N4-070"
+},
+{
+"level": "N4",
+"n": 71,
+"romaji": "sa",
+"ja": "さ",
+"meaning_en": "-ness ; nominalizer for adjective",
+"id": "N4-071"
+},
+{
+"level": "N4",
+"n": 72,
+"romaji": "sakki",
+"ja": "さっき",
+"meaning_en": "some time ago; just now",
+"id": "N4-072"
+},
+{
+"level": "N4",
+"n": 73,
+"romaji": "saserareru",
+"ja": "させられる",
+"meaning_en": "causative-passive; to be made to do something",
+"id": "N4-073"
+},
+{
+"level": "N4",
+"n": 74,
+"romaji": "saseru",
+"ja": "させる",
+"meaning_en": "causative form; to make/let somebody do something",
+"id": "N4-074"
+},
+{
+"level": "N4",
+"n": 75,
+"romaji": "sasete kudasai",
+"ja": "させてください",
+"meaning_en": "please let me do",
+"id": "N4-075"
+},
+{
+"level": "N4",
+"n": 76,
+"romaji": "sasuga",
+"ja": "さすが",
+"meaning_en": "as one would expect; as is to be expected; even ~",
+"id": "N4-076"
+},
+{
+"level": "N4",
+"n": 77,
+"romaji": "shi",
+"ja": "し",
+"meaning_en": "and; and what’s more ~ (emphasis)",
+"id": "N4-077"
+},
+{
+"level": "N4",
+"n": 78,
+"romaji": "sonna ni",
+"ja": "そんなに",
+"meaning_en": "so much; so; like that",
+"id": "N4-078"
+},
+{
+"level": "N4",
+"n": 79,
+"romaji": "sore demo",
+"ja": "それでも",
+"meaning_en": "but still; and yet; even so ~",
+"id": "N4-079"
+},
+{
+"level": "N4",
+"n": 80,
+"romaji": "sore ni",
+"ja": "それに",
+"meaning_en": "besides; in addition; also; moreover ~",
+"id": "N4-080"
+},
+{
+"level": "N4",
+"n": 81,
+"romaji": "sou da [1]",
+"ja": "そうだ",
+"meaning_en": "I heard that; it is said that ~",
+"id": "N4-081"
+},
+{
+"level": "N4",
+"n": 82,
+"romaji": "sou da [2]",
+"ja": "そうだ",
+"meaning_en": "looks like; appears like; seeming ~",
+"id": "N4-082"
+},
+{
+"level": "N4",
+"n": 83,
+"romaji": "sou ni / sou na",
+"ja": "そうに / そうな",
+"meaning_en": "seems like; looks like ~",
+"id": "N4-083"
+},
+{
+"level": "N4",
+"n": 84,
+"romaji": "ta bakari",
+"ja": "たばかり",
+"meaning_en": "just finished; something just occurred",
+"id": "N4-084"
+},
+{
+"level": "N4",
+"n": 85,
+"romaji": "ta tokoro",
+"ja": "たところ",
+"meaning_en": "just finished doing, was just doing",
+"id": "N4-085"
+},
+{
+"level": "N4",
+"n": 86,
+"romaji": "tadoushi & jidoushi",
+"ja": "他動詞 & 自動詞（たどうし & じどうし）",
+"meaning_en": "Transitive & Intransitive Verbs",
+"id": "N4-086"
+},
+{
+"level": "N4",
+"n": 87,
+"romaji": "tagaru",
+"ja": "たがる",
+"meaning_en": "wants to do ~ (third person)",
+"id": "N4-087"
+},
+{
+"level": "N4",
+"n": 88,
+"romaji": "tara",
+"ja": "たら",
+"meaning_en": "if; after; when ~",
+"id": "N4-088"
+},
+{
+"level": "N4",
+"n": 89,
+"romaji": "tara dou",
+"ja": "たらどう",
+"meaning_en": "why don't you; how about ~ (used to give advice)",
+"id": "N4-089"
+},
+{
+"level": "N4",
+"n": 90,
+"romaji": "tara ii desu ka",
+"ja": "たらいいですか",
+"meaning_en": "what should I do?; speaker seeking instructions from listener",
+"id": "N4-090"
+},
+{
+"level": "N4",
+"n": 91,
+"romaji": "te / de",
+"ja": "て / で",
+"meaning_en": "conjunctive particle; so; because of [A], [B]...",
+"id": "N4-091"
+},
+{
+"level": "N4",
+"n": 92,
+"romaji": "te ageru",
+"ja": "てあげる",
+"meaning_en": "to do for; to do a favor",
+"id": "N4-092"
+},
+{
+"level": "N4",
+"n": 93,
+"romaji": "te hoshii",
+"ja": "てほしい",
+"meaning_en": "I want you to; need you to ~",
+"id": "N4-093"
+},
+{
+"level": "N4",
+"n": 94,
+"romaji": "te iku",
+"ja": "ていく",
+"meaning_en": "to start; to continue; to go on",
+"id": "N4-094"
+},
+{
+"level": "N4",
+"n": 95,
+"romaji": "te ita",
+"ja": "ていた",
+"meaning_en": "was doing something (past continuous)",
+"id": "N4-095"
+},
+{
+"level": "N4",
+"n": 96,
+"romaji": "te itadakemasen ka",
+"ja": "ていただけませんか",
+"meaning_en": "could you please ~",
+"id": "N4-096"
+},
+{
+"level": "N4",
+"n": 97,
+"romaji": "te kureru",
+"ja": "てくれる",
+"meaning_en": "to do a favor; do something for someone",
+"id": "N4-097"
+},
+{
+"level": "N4",
+"n": 98,
+"romaji": "te kuru",
+"ja": "てくる",
+"meaning_en": "to do… and come back; to become; to continue; to start ~",
+"id": "N4-098"
+},
+{
+"level": "N4",
+"n": 99,
+"romaji": "te miru",
+"ja": "てみる",
+"meaning_en": "try doing",
+"id": "N4-099"
+},
+{
+"level": "N4",
+"n": 100,
+"romaji": "te morau",
+"ja": "てもらう",
+"meaning_en": "to get somebody to do something",
+"id": "N4-100"
+},
+{
+"level": "N4",
+"n": 101,
+"romaji": "te oku",
+"ja": "ておく",
+"meaning_en": "to do something in advance",
+"id": "N4-101"
+},
+{
+"level": "N4",
+"n": 102,
+"romaji": "te shimau / chau",
+"ja": "てしまう / ちゃう",
+"meaning_en": "to do something by accident, to finish completely",
+"id": "N4-102"
+},
+{
+"level": "N4",
+"n": 103,
+"romaji": "te sumimasen",
+"ja": "てすみません",
+"meaning_en": "I’m sorry for",
+"id": "N4-103"
+},
+{
+"level": "N4",
+"n": 104,
+"romaji": "te yaru",
+"ja": "てやる",
+"meaning_en": "to do for; to do a favor (casual)",
+"id": "N4-104"
+},
+{
+"level": "N4",
+"n": 105,
+"romaji": "te yokatta",
+"ja": "てよかった",
+"meaning_en": "I’m glad that ~",
+"id": "N4-105"
+},
+{
+"level": "N4",
+"n": 106,
+"romaji": "teiru tokoro",
+"ja": "ているところ",
+"meaning_en": "in the process of doing",
+"id": "N4-106"
+},
+{
+"level": "N4",
+"n": 107,
+"romaji": "temo",
+"ja": "ても",
+"meaning_en": "even; even if; even though ~",
+"id": "N4-107"
+},
+{
+"level": "N4",
+"n": 108,
+"romaji": "to",
+"ja": "と",
+"meaning_en": "whenever [A] happens, [B] also happens",
+"id": "N4-108"
+},
+{
+"level": "N4",
+"n": 109,
+"romaji": "to ittemo ii",
+"ja": "と言ってもいい（といってもいい）",
+"meaning_en": "you could say; one might say; I'd say ~",
+"id": "N4-109"
+},
+{
+"level": "N4",
+"n": 110,
+"romaji": "to iu",
+"ja": "という",
+"meaning_en": "called; named; that ~",
+"id": "N4-110"
+},
+{
+"level": "N4",
+"n": 111,
+"romaji": "to iu koto",
+"ja": "ということ",
+"meaning_en": "convert phrase into noun",
+"id": "N4-111"
+},
+{
+"level": "N4",
+"n": 112,
+"romaji": "to iwarete iru",
+"ja": "と言われている（といわれている）",
+"meaning_en": "it is said that ~",
+"id": "N4-112"
+},
+{
+"level": "N4",
+"n": 113,
+"romaji": "to kiita",
+"ja": "と聞いた（ときいた）",
+"meaning_en": "I heard...",
+"id": "N4-113"
+},
+{
+"level": "N4",
+"n": 114,
+"romaji": "to omou",
+"ja": "と思う（とおもう）",
+"meaning_en": "to think…; I think…; you think…",
+"id": "N4-114"
+},
+{
+"level": "N4",
+"n": 115,
+"romaji": "toka~toka",
+"ja": "とか～とか",
+"meaning_en": "among other things; such as; like ~",
+"id": "N4-115"
+},
+{
+"level": "N4",
+"n": 116,
+"romaji": "tokoro",
+"ja": "ところ",
+"meaning_en": "just about to; on the verge of doing something",
+"id": "N4-116"
+},
+{
+"level": "N4",
+"n": 117,
+"romaji": "tsuzukeru",
+"ja": "続ける（つづける）",
+"meaning_en": "continue to; keen on ~",
+"id": "N4-117"
+},
+{
+"level": "N4",
+"n": 118,
+"romaji": "tte",
+"ja": "って",
+"meaning_en": "named; called ~",
+"id": "N4-118"
+},
+{
+"level": "N4",
+"n": 119,
+"romaji": "ukemi kei",
+"ja": "受身形（うけみけい）",
+"meaning_en": "passive form; passive voice",
+"id": "N4-119"
+},
+{
+"level": "N4",
+"n": 120,
+"romaji": "wa~ga... wa",
+"ja": "は〜が… は",
+"meaning_en": "[A] but [B]; however; comparison",
+"id": "N4-120"
+},
+{
+"level": "N4",
+"n": 121,
+"romaji": "yasui",
+"ja": "やすい",
+"meaning_en": "easy to; likely to; prone to; have a tendency to ~",
+"id": "N4-121"
+},
+{
+"level": "N4",
+"n": 122,
+"romaji": "yatto",
+"ja": "やっと",
+"meaning_en": "at last; finally; barely; narrowly ~",
+"id": "N4-122"
+},
+{
+"level": "N4",
+"n": 123,
+"romaji": "yori",
+"ja": "より",
+"meaning_en": "than; rather than; more than ~",
+"id": "N4-123"
+},
+{
+"level": "N4",
+"n": 124,
+"romaji": "yotei da",
+"ja": "予定だ（よていだ）",
+"meaning_en": "plan to, intend to",
+"id": "N4-124"
+},
+{
+"level": "N4",
+"n": 125,
+"romaji": "you da",
+"ja": "ようだ",
+"meaning_en": "appears; seems; looks as if ~",
+"id": "N4-125"
+},
+{
+"level": "N4",
+"n": 126,
+"romaji": "you ni / you na",
+"ja": "ように / ような",
+"meaning_en": "like; as; similar to ~",
+"id": "N4-126"
+},
+{
+"level": "N4",
+"n": 127,
+"romaji": "you ni naru",
+"ja": "ようになる",
+"meaning_en": "to reach the point that; to come to be that; to turn into ~",
+"id": "N4-127"
+},
+{
+"level": "N4",
+"n": 128,
+"romaji": "you ni suru",
+"ja": "ようにする",
+"meaning_en": "to try to; to make sure that ~",
+"id": "N4-128"
+},
+{
+"level": "N4",
+"n": 129,
+"romaji": "you to omou",
+"ja": "ようと思う（ようとおもう）",
+"meaning_en": "thinking of doing; planning to ~",
+"id": "N4-129"
+},
+{
+"level": "N4",
+"n": 130,
+"romaji": "zehi",
+"ja": "ぜひ",
+"meaning_en": "by all means; certainly; definitely ~",
+"id": "N4-130"
+},
+{
+"level": "N4",
+"n": 131,
+"romaji": "zenzen~nai",
+"ja": "全然～ない（ぜんぜん～ない）",
+"meaning_en": "(not) at all",
+"id": "N4-131"
+},
+{
+"level": "N4",
+"n": 132,
+"romaji": "zurai",
+"ja": "づらい",
+"meaning_en": "difficult to do ~",
+"id": "N4-132"
+},
+{
+"level": "N3",
+"n": 1,
+"romaji": "ageru",
+"ja": "上げる（あげる）",
+"meaning_en": "to finish doing ~",
+"id": "N3-001"
+},
+{
+"level": "N3",
+"n": 2,
+"romaji": "amari",
+"ja": "あまり",
+"meaning_en": "so much… that",
+"id": "N3-002"
+},
+{
+"level": "N3",
+"n": 3,
+"romaji": "amari ni mo",
+"ja": "あまりにも",
+"meaning_en": "too much; so much… that; excessively ~",
+"id": "N3-003"
+},
+{
+"level": "N3",
+"n": 4,
+"romaji": "au",
+"ja": "合う（あう）",
+"meaning_en": "do something together",
+"id": "N3-004"
+},
+{
+"level": "N3",
+"n": 5,
+"romaji": "ba ii",
+"ja": "ばいい",
+"meaning_en": "should; can; it’d be good if ~",
+"id": "N3-005"
+},
+{
+"level": "N3",
+"n": 6,
+"romaji": "ba yokatta",
+"ja": "ばよかった",
+"meaning_en": "should have; would have been better if ~",
+"id": "N3-006"
+},
+{
+"level": "N3",
+"n": 7,
+"romaji": "ba~hodo",
+"ja": "ば～ほど",
+"meaning_en": "the more… the more ~",
+"id": "N3-007"
+},
+{
+"level": "N3",
+"n": 8,
+"romaji": "ba~noni",
+"ja": "ば～のに",
+"meaning_en": "would have; should have; if only ~",
+"id": "N3-008"
+},
+{
+"level": "N3",
+"n": 9,
+"romaji": "bakari de",
+"ja": "ばかりで",
+"meaning_en": "only; just ~ (negative description)",
+"id": "N3-009"
+},
+{
+"level": "N3",
+"n": 10,
+"romaji": "bakari denaku",
+"ja": "ばかりでなく",
+"meaning_en": "not only... but also; as well as ~",
+"id": "N3-010"
+},
+{
+"level": "N3",
+"n": 11,
+"romaji": "beki da",
+"ja": "べきだ",
+"meaning_en": "should do; must do ~",
+"id": "N3-011"
+},
+{
+"level": "N3",
+"n": 12,
+"romaji": "beki dewa nai",
+"ja": "べきではない",
+"meaning_en": "should not do; must not do ~",
+"id": "N3-012"
+},
+{
+"level": "N3",
+"n": 13,
+"romaji": "betsu ni~nai",
+"ja": "別に～ない（べつに～ない）",
+"meaning_en": "not really, not particularly",
+"id": "N3-013"
+},
+{
+"level": "N3",
+"n": 14,
+"romaji": "buri ni",
+"ja": "ぶりに",
+"meaning_en": "for the first time in (period of time)",
+"id": "N3-014"
+},
+{
+"level": "N3",
+"n": 15,
+"romaji": "chuu / juu",
+"ja": "中（ちゅう）",
+"meaning_en": "currently; during; at some point; throughout; before the end of ~",
+"id": "N3-015"
+},
+{
+"level": "N3",
+"n": 16,
+"romaji": "dake",
+"ja": "だけ",
+"meaning_en": "as much as ~",
+"id": "N3-016"
+},
+{
+"level": "N3",
+"n": 17,
+"romaji": "dake de naku",
+"ja": "だけでなく",
+"meaning_en": "not only… but also ~",
+"id": "N3-017"
+},
+{
+"level": "N3",
+"n": 18,
+"romaji": "dakedo",
+"ja": "だけど",
+"meaning_en": "but; however; although; regarding ~",
+"id": "N3-018"
+},
+{
+"level": "N3",
+"n": 19,
+"romaji": "darake",
+"ja": "だらけ",
+"meaning_en": "full of; covered with; a lot of (something undesirable)",
+"id": "N3-019"
+},
+{
+"level": "N3",
+"n": 20,
+"romaji": "donna ni~temo",
+"ja": "どんなに～ても",
+"meaning_en": "no matter how (much)",
+"id": "N3-020"
+},
+{
+"level": "N3",
+"n": 21,
+"romaji": "doushitemo",
+"ja": "どうしても",
+"meaning_en": "no matter what; at any cost; after all ~",
+"id": "N3-021"
+},
+{
+"level": "N3",
+"n": 22,
+"romaji": "furi o suru",
+"ja": "ふりをする",
+"meaning_en": "to pretend; to act as if ~",
+"id": "N3-022"
+},
+{
+"level": "N3",
+"n": 23,
+"romaji": "futo",
+"ja": "ふと",
+"meaning_en": "suddenly; accidentally; unexpectedly; unintentionally ~",
+"id": "N3-023"
+},
+{
+"level": "N3",
+"n": 24,
+"romaji": "gachi",
+"ja": "がち",
+"meaning_en": "tend to; tendency to; frequently; often; to do something easily",
+"id": "N3-024"
+},
+{
+"level": "N3",
+"n": 25,
+"romaji": "gatai",
+"ja": "がたい",
+"meaning_en": "very difficult to; hard to ~",
+"id": "N3-025"
+},
+{
+"level": "N3",
+"n": 26,
+"romaji": "gimi",
+"ja": "気味（ぎみ）",
+"meaning_en": "-like; -looking; -looked; tending to ~",
+"id": "N3-026"
+},
+{
+"level": "N3",
+"n": 27,
+"romaji": "goto ni",
+"ja": "ごとに",
+"meaning_en": "each; every; at intervals of ~",
+"id": "N3-027"
+},
+{
+"level": "N3",
+"n": 28,
+"romaji": "hodo",
+"ja": "ほど",
+"meaning_en": "degree; extent; bounds; upper limit",
+"id": "N3-028"
+},
+{
+"level": "N3",
+"n": 29,
+"romaji": "hodo~nai",
+"ja": "ほど～ない",
+"meaning_en": "is not as… as ~",
+"id": "N3-029"
+},
+{
+"level": "N3",
+"n": 30,
+"romaji": "ichido ni",
+"ja": "一度に（いちどに）",
+"meaning_en": "all at once",
+"id": "N3-030"
+},
+{
+"level": "N3",
+"n": 31,
+"romaji": "ikura~temo",
+"ja": "いくら～ても",
+"meaning_en": "no matter how ~",
+"id": "N3-031"
+},
+{
+"level": "N3",
+"n": 32,
+"romaji": "ippou da",
+"ja": "一方だ（いっぽうだ）",
+"meaning_en": "more and more; continue to ~",
+"id": "N3-032"
+},
+{
+"level": "N3",
+"n": 33,
+"romaji": "ittai",
+"ja": "一体（いったい）",
+"meaning_en": "emphasis; what on earth; what in the world",
+"id": "N3-033"
+},
+{
+"level": "N3",
+"n": 34,
+"romaji": "janai",
+"ja": "じゃない",
+"meaning_en": "maybe; most likely; confirmation of information; express surprise towards listener",
+"id": "N3-034"
+},
+{
+"level": "N3",
+"n": 35,
+"romaji": "ka nani ka",
+"ja": "か何か（かなにか）",
+"meaning_en": "or something ~",
+"id": "N3-035"
+},
+{
+"level": "N3",
+"n": 36,
+"romaji": "kakeru",
+"ja": "かける",
+"meaning_en": "half-; not yet finished; in the middle of~",
+"id": "N3-036"
+},
+{
+"level": "N3",
+"n": 37,
+"romaji": "kara~ni kakete",
+"ja": "から〜にかけて",
+"meaning_en": "through; from [A] to [B]",
+"id": "N3-037"
+},
+{
+"level": "N3",
+"n": 38,
+"romaji": "kawari ni",
+"ja": "代わりに（かわりに）",
+"meaning_en": "instead of; as a substitute for; in exchange for; in return for",
+"id": "N3-038"
+},
+{
+"level": "N3",
+"n": 39,
+"romaji": "kekka",
+"ja": "結果（けっか）",
+"meaning_en": "as a result of; after ~",
+"id": "N3-039"
+},
+{
+"level": "N3",
+"n": 40,
+"romaji": "kekkyoku",
+"ja": "結局（けっきょく）",
+"meaning_en": "after all; eventually; in the end ~",
+"id": "N3-040"
+},
+{
+"level": "N3",
+"n": 41,
+"romaji": "kesshite~nai",
+"ja": "決して～ない（けっして～ない）",
+"meaning_en": "never; by no means ~",
+"id": "N3-041"
+},
+{
+"level": "N3",
+"n": 42,
+"romaji": "kirenai",
+"ja": "切れない（きれない）",
+"meaning_en": "unable to do; too much to finish/complete",
+"id": "N3-042"
+},
+{
+"level": "N3",
+"n": 43,
+"romaji": "kiri",
+"ja": "きり",
+"meaning_en": "only; just; since; after ~",
+"id": "N3-043"
+},
+{
+"level": "N3",
+"n": 44,
+"romaji": "kiru",
+"ja": "切る（きる）",
+"meaning_en": "to do something completely to the end",
+"id": "N3-044"
+},
+{
+"level": "N3",
+"n": 45,
+"romaji": "kke",
+"ja": "っけ",
+"meaning_en": "a casual suffix to confirm something you are trying to remember",
+"id": "N3-045"
+},
+{
+"level": "N3",
+"n": 46,
+"romaji": "komu",
+"ja": "込む（こむ）",
+"meaning_en": "to do something for a long time or to move something inside",
+"id": "N3-046"
+},
+{
+"level": "N3",
+"n": 47,
+"romaji": "koso",
+"ja": "こそ",
+"meaning_en": "for sure (emphasize preceding word); precisely; definitely ~",
+"id": "N3-047"
+},
+{
+"level": "N3",
+"n": 48,
+"romaji": "koto",
+"ja": "こと",
+"meaning_en": "(must) do",
+"id": "N3-048"
+},
+{
+"level": "N3",
+"n": 49,
+"romaji": "koto kara",
+"ja": "ことから",
+"meaning_en": "from the fact that ~",
+"id": "N3-049"
+},
+{
+"level": "N3",
+"n": 50,
+"romaji": "koto ni natteiru",
+"ja": "ことになっている",
+"meaning_en": "expresses a standard, rule or expectation",
+"id": "N3-050"
+},
+{
+"level": "N3",
+"n": 51,
+"romaji": "koto wa nai",
+"ja": "ことはない",
+"meaning_en": "there is no need to; (something) never happens; there is no possibility that ~",
+"id": "N3-051"
+},
+{
+"level": "N3",
+"n": 52,
+"romaji": "koto wa~ga",
+"ja": "ことは～が",
+"meaning_en": "although; but ~",
+"id": "N3-052"
+},
+{
+"level": "N3",
+"n": 53,
+"romaji": "kurai / gurai",
+"ja": "くらい / ぐらい",
+"meaning_en": "approximately; about; around; to the extent ~",
+"id": "N3-053"
+},
+{
+"level": "N3",
+"n": 54,
+"romaji": "kuse ni",
+"ja": "くせに",
+"meaning_en": "and yet; though; in spite of; despite ~",
+"id": "N3-054"
+},
+{
+"level": "N3",
+"n": 55,
+"romaji": "maru de",
+"ja": "まるで",
+"meaning_en": "as if; as though; just like ~",
+"id": "N3-055"
+},
+{
+"level": "N3",
+"n": 56,
+"romaji": "masaka",
+"ja": "まさか",
+"meaning_en": "there's no way; that's impossible; you must be joking",
+"id": "N3-056"
+},
+{
+"level": "N3",
+"n": 57,
+"romaji": "metta ni~nai",
+"ja": "めったに～ない",
+"meaning_en": "hardly; rarely; seldom",
+"id": "N3-057"
+},
+{
+"level": "N3",
+"n": 58,
+"romaji": "mo~ba~mo",
+"ja": "も～ば～も",
+"meaning_en": "and; also; as well; either/or; neither/nor",
+"id": "N3-058"
+},
+{
+"level": "N3",
+"n": 59,
+"romaji": "moshika shitara",
+"ja": "もしかしたら",
+"meaning_en": "perhaps; maybe; perchance; by any chance ~",
+"id": "N3-059"
+},
+{
+"level": "N3",
+"n": 60,
+"romaji": "moshimo~tara",
+"ja": "もしも〜たら",
+"meaning_en": "if; in the case; supposing ~",
+"id": "N3-060"
+},
+{
+"level": "N3",
+"n": 61,
+"romaji": "muke",
+"ja": "向け（むけ）",
+"meaning_en": "intended for; aimed at ~",
+"id": "N3-061"
+},
+{
+"level": "N3",
+"n": 62,
+"romaji": "muki",
+"ja": "向き（むき）",
+"meaning_en": "suitable for ~",
+"id": "N3-062"
+},
+{
+"level": "N3",
+"n": 63,
+"romaji": "mushiro",
+"ja": "むしろ",
+"meaning_en": "rather; instead; better ~",
+"id": "N3-063"
+},
+{
+"level": "N3",
+"n": 64,
+"romaji": "nagara mo",
+"ja": "ながらも",
+"meaning_en": "but; although; despite ~",
+"id": "N3-064"
+},
+{
+"level": "N3",
+"n": 65,
+"romaji": "nai koto wa nai",
+"ja": "ないことはない",
+"meaning_en": "can do; is not impossible to ~",
+"id": "N3-065"
+},
+{
+"level": "N3",
+"n": 66,
+"romaji": "naito",
+"ja": "ないと",
+"meaning_en": "must do; unless/if you don't ~",
+"id": "N3-066"
+},
+{
+"level": "N3",
+"n": 67,
+"romaji": "nakanaka",
+"ja": "なかなか",
+"meaning_en": "very; quite; pretty; rather; just not ~",
+"id": "N3-067"
+},
+{
+"level": "N3",
+"n": 68,
+"romaji": "nanka / nante / nado",
+"ja": "なんか / なんて / など",
+"meaning_en": "give examples; show modesty; make light of ~",
+"id": "N3-068"
+},
+{
+"level": "N3",
+"n": 69,
+"romaji": "naosu",
+"ja": "直す（なおす）",
+"meaning_en": "to do something again; to do over",
+"id": "N3-069"
+},
+{
+"level": "N3",
+"n": 70,
+"romaji": "naru beku",
+"ja": "なるべく",
+"meaning_en": "as much as possible",
+"id": "N3-070"
+},
+{
+"level": "N3",
+"n": 71,
+"romaji": "nazenara",
+"ja": "なぜなら",
+"meaning_en": "because; the reason is; if you want to know why",
+"id": "N3-071"
+},
+{
+"level": "N3",
+"n": 72,
+"romaji": "ndatte",
+"ja": "んだって",
+"meaning_en": "I hear that; heard that ~",
+"id": "N3-072"
+},
+{
+"level": "N3",
+"n": 73,
+"romaji": "ni chigai nai",
+"ja": "に違いない（にちがいない）",
+"meaning_en": "I’m sure/ certain; no doubt that ~",
+"id": "N3-073"
+},
+{
+"level": "N3",
+"n": 74,
+"romaji": "ni hanshite",
+"ja": "に反して（にはんして）",
+"meaning_en": "against; contrary to; in contrast to ~",
+"id": "N3-074"
+},
+{
+"level": "N3",
+"n": 75,
+"romaji": "ni kakete",
+"ja": "にかけて",
+"meaning_en": "over (a period); through; concerning; regarding ~",
+"id": "N3-075"
+},
+{
+"level": "N3",
+"n": 76,
+"romaji": "ni kan suru / ni kan shite",
+"ja": "に関する / に関して（にかんする / にかんして）",
+"meaning_en": "about; regarding; related to ~",
+"id": "N3-076"
+},
+{
+"level": "N3",
+"n": 77,
+"romaji": "ni kawatte / ni kawari",
+"ja": "にかわって / にかわり",
+"meaning_en": "instead of; replacing; on behalf of ~",
+"id": "N3-077"
+},
+{
+"level": "N3",
+"n": 78,
+"romaji": "ni kurabete",
+"ja": "に比べて（にくらべて）",
+"meaning_en": "compared to; in comparison to ~",
+"id": "N3-078"
+},
+{
+"level": "N3",
+"n": 79,
+"romaji": "ni nareru",
+"ja": "に慣れる（になれる）",
+"meaning_en": "to be used to something",
+"id": "N3-079"
+},
+{
+"level": "N3",
+"n": 80,
+"romaji": "ni oite / ni okeru",
+"ja": "において / における",
+"meaning_en": "in; at (place); regarding; as for; in relation to ~",
+"id": "N3-080"
+},
+{
+"level": "N3",
+"n": 81,
+"romaji": "ni shitagatte",
+"ja": "にしたがって",
+"meaning_en": "as; therefore; in accordance with; according to; consequently ~",
+"id": "N3-081"
+},
+{
+"level": "N3",
+"n": 82,
+"romaji": "ni shite mo",
+"ja": "にしても",
+"meaning_en": "even if; even though; regardless of ~",
+"id": "N3-082"
+},
+{
+"level": "N3",
+"n": 83,
+"romaji": "ni shite wa",
+"ja": "にしては",
+"meaning_en": "for; considering it’s (something or someone)",
+"id": "N3-083"
+},
+{
+"level": "N3",
+"n": 84,
+"romaji": "ni taishite",
+"ja": "に対して（にたいして）",
+"meaning_en": "towards; against; regarding; in contrast with ~",
+"id": "N3-084"
+},
+{
+"level": "N3",
+"n": 85,
+"romaji": "ni totte",
+"ja": "にとって",
+"meaning_en": "to; for; concerning; as far as ... is concerned; regarding ~",
+"id": "N3-085"
+},
+{
+"level": "N3",
+"n": 86,
+"romaji": "ni tsuite",
+"ja": "について",
+"meaning_en": "concerning; regarding; about; on ~",
+"id": "N3-086"
+},
+{
+"level": "N3",
+"n": 87,
+"romaji": "ni tsurete",
+"ja": "につれて",
+"meaning_en": "as; in proportion to; with; as… then ~",
+"id": "N3-087"
+},
+{
+"level": "N3",
+"n": 88,
+"romaji": "ni wa",
+"ja": "には",
+"meaning_en": "for the purpose of; in order to ~",
+"id": "N3-088"
+},
+{
+"level": "N3",
+"n": 89,
+"romaji": "ni yoru to/ni yoreba",
+"ja": "によると /によれば",
+"meaning_en": "according to ~",
+"id": "N3-089"
+},
+{
+"level": "N3",
+"n": 90,
+"romaji": "ni yotte / ni yoru",
+"ja": "によって / による",
+"meaning_en": "by means of; due to; owing to; because of ~",
+"id": "N3-090"
+},
+{
+"level": "N3",
+"n": 91,
+"romaji": "no deshou ka",
+"ja": "のでしょうか",
+"meaning_en": "ask a question in a polite way",
+"id": "N3-091"
+},
+{
+"level": "N3",
+"n": 92,
+"romaji": "o chuushin ni",
+"ja": "を中心に（をちゅうしんに）",
+"meaning_en": "focused on; centered on",
+"id": "N3-092"
+},
+{
+"level": "N3",
+"n": 93,
+"romaji": "o hajime",
+"ja": "をはじめ",
+"meaning_en": "for example; starting with ~",
+"id": "N3-093"
+},
+{
+"level": "N3",
+"n": 94,
+"romaji": "o komete",
+"ja": "を込めて（をこめて）",
+"meaning_en": "filled with; full of",
+"id": "N3-094"
+},
+{
+"level": "N3",
+"n": 95,
+"romaji": "o tsuujite / o tooshite",
+"ja": "を通じて / を通して（をつうじて / をとおして）",
+"meaning_en": "through; via; throughout; by ~",
+"id": "N3-095"
+},
+{
+"level": "N3",
+"n": 96,
+"romaji": "okage de",
+"ja": "おかげで",
+"meaning_en": "thanks to; owing to; because of ~",
+"id": "N3-096"
+},
+{
+"level": "N3",
+"n": 97,
+"romaji": "ppanashi",
+"ja": "っぱなし",
+"meaning_en": "leaving (something) on; leaving (something) still in use",
+"id": "N3-097"
+},
+{
+"level": "N3",
+"n": 98,
+"romaji": "ppoi",
+"ja": "っぽい",
+"meaning_en": "seems like; somewhat; -ish; easily does; often does ~",
+"id": "N3-098"
+},
+{
+"level": "N3",
+"n": 99,
+"romaji": "sae",
+"ja": "さえ",
+"meaning_en": "even; so much as; not even",
+"id": "N3-099"
+},
+{
+"level": "N3",
+"n": 100,
+"romaji": "sae~ba",
+"ja": "さえ～ば",
+"meaning_en": "if only; as long as ~",
+"id": "N3-100"
+},
+{
+"level": "N3",
+"n": 101,
+"romaji": "sai ni",
+"ja": "際に（さいに）",
+"meaning_en": "when; at the time of; in the case of ~",
+"id": "N3-101"
+},
+{
+"level": "N3",
+"n": 102,
+"romaji": "saichuu ni",
+"ja": "最中に（さいちゅうに）",
+"meaning_en": "while; during; in the middle of ~",
+"id": "N3-102"
+},
+{
+"level": "N3",
+"n": 103,
+"romaji": "sara ni",
+"ja": "さらに",
+"meaning_en": "furthermore; again; more and more ~",
+"id": "N3-103"
+},
+{
+"level": "N3",
+"n": 104,
+"romaji": "sate",
+"ja": "さて",
+"meaning_en": "conjunction: well; now; then ~",
+"id": "N3-104"
+},
+{
+"level": "N3",
+"n": 105,
+"romaji": "sei de",
+"ja": "せいで",
+"meaning_en": "because of; due to; as a result of ~",
+"id": "N3-105"
+},
+{
+"level": "N3",
+"n": 106,
+"romaji": "seizei",
+"ja": "せいぜい",
+"meaning_en": "at the most; at best; to the utmost",
+"id": "N3-106"
+},
+{
+"level": "N3",
+"n": 107,
+"romaji": "shibaraku",
+"ja": "しばらく",
+"meaning_en": "for a moment; for a while; for the time being",
+"id": "N3-107"
+},
+{
+"level": "N3",
+"n": 108,
+"romaji": "shikanai",
+"ja": "しかない",
+"meaning_en": "have no choice but ~",
+"id": "N3-108"
+},
+{
+"level": "N3",
+"n": 109,
+"romaji": "sono tame ni",
+"ja": "そのために",
+"meaning_en": "hence; for that reason; because of ~",
+"id": "N3-109"
+},
+{
+"level": "N3",
+"n": 110,
+"romaji": "soretomo",
+"ja": "それとも",
+"meaning_en": "or; or else ~",
+"id": "N3-110"
+},
+{
+"level": "N3",
+"n": 111,
+"romaji": "sou mo nai /sou ni nai",
+"ja": "そうもない /そうにない",
+"meaning_en": "very unlikely to; showing no signs of ~",
+"id": "N3-111"
+},
+{
+"level": "N3",
+"n": 112,
+"romaji": "sude ni",
+"ja": "すでに",
+"meaning_en": "something has already been done/taken place; is already the case",
+"id": "N3-112"
+},
+{
+"level": "N3",
+"n": 113,
+"romaji": "sunawachi",
+"ja": "すなわち",
+"meaning_en": "in other words; namely ~",
+"id": "N3-113"
+},
+{
+"level": "N3",
+"n": 114,
+"romaji": "suuryou + wa",
+"ja": "数量 + は（すうりょう + は）",
+"meaning_en": "at least ~",
+"id": "N3-114"
+},
+{
+"level": "N3",
+"n": 115,
+"romaji": "ta mono da",
+"ja": "たものだ",
+"meaning_en": "used to do; would often do",
+"id": "N3-115"
+},
+{
+"level": "N3",
+"n": 116,
+"romaji": "ta totan",
+"ja": "たとたん",
+"meaning_en": "as soon as; just as ~",
+"id": "N3-116"
+},
+{
+"level": "N3",
+"n": 117,
+"romaji": "tabi ni",
+"ja": "たびに",
+"meaning_en": "whenever; every time ~",
+"id": "N3-117"
+},
+{
+"level": "N3",
+"n": 118,
+"romaji": "tame ni",
+"ja": "ために",
+"meaning_en": "for; in order to; for the benefit of; because of; as a result of ~",
+"id": "N3-118"
+},
+{
+"level": "N3",
+"n": 119,
+"romaji": "tashika ni",
+"ja": "確かに（たしかに）",
+"meaning_en": "surely, certainly ~",
+"id": "N3-119"
+},
+{
+"level": "N3",
+"n": 120,
+"romaji": "tate",
+"ja": "たて",
+"meaning_en": "just done; freshly done; newly done",
+"id": "N3-120"
+},
+{
+"level": "N3",
+"n": 121,
+"romaji": "tatoe~temo",
+"ja": "たとえ～ても",
+"meaning_en": "even if… is the case",
+"id": "N3-121"
+},
+{
+"level": "N3",
+"n": 122,
+"romaji": "tatoeba",
+"ja": "例えば（たとえば）",
+"meaning_en": "for example; for instance ~",
+"id": "N3-122"
+},
+{
+"level": "N3",
+"n": 123,
+"romaji": "tatte",
+"ja": "たって",
+"meaning_en": "even if; even though; no matter how ~",
+"id": "N3-123"
+},
+{
+"level": "N3",
+"n": 124,
+"romaji": "te bakari iru",
+"ja": "てばかりいる",
+"meaning_en": "only; nothing but ~",
+"id": "N3-124"
+},
+{
+"level": "N3",
+"n": 125,
+"romaji": "te goran",
+"ja": "てごらん",
+"meaning_en": "(please) try to; (please) look",
+"id": "N3-125"
+},
+{
+"level": "N3",
+"n": 126,
+"romaji": "te hajimete",
+"ja": "てはじめて",
+"meaning_en": "not until; only after [x] did I",
+"id": "N3-126"
+},
+{
+"level": "N3",
+"n": 127,
+"romaji": "te kara de nai to",
+"ja": "てからでないと",
+"meaning_en": "must first do; cannot do without first doing ~",
+"id": "N3-127"
+},
+{
+"level": "N3",
+"n": 128,
+"romaji": "te shou ga nai/te shikata ga nai",
+"ja": "てしょうがない・てしかたがない",
+"meaning_en": "can't help but; very; extremely ~",
+"id": "N3-128"
+},
+{
+"level": "N3",
+"n": 129,
+"romaji": "te sumu",
+"ja": "て済む（てすむ）",
+"meaning_en": "sufficient by; no problem to; resolve by ~",
+"id": "N3-129"
+},
+{
+"level": "N3",
+"n": 130,
+"romaji": "te wa ikenai kara",
+"ja": "てはいけないから",
+"meaning_en": "in order to not~; to prevent a negative situation",
+"id": "N3-130"
+},
+{
+"level": "N3",
+"n": 131,
+"romaji": "teiru baai janai",
+"ja": "ている場合じゃない（ているばあいじゃない）",
+"meaning_en": "this is no time to be doing ~",
+"id": "N3-131"
+},
+{
+"level": "N3",
+"n": 132,
+"romaji": "teki",
+"ja": "的（てき）",
+"meaning_en": "change noun into na-adjective or adverb",
+"id": "N3-132"
+},
+{
+"level": "N3",
+"n": 133,
+"romaji": "temo hajimaranai",
+"ja": "ても始まらない（てもはじまらない）",
+"meaning_en": "even if you... it’s no use; there is no point to ~",
+"id": "N3-133"
+},
+{
+"level": "N3",
+"n": 134,
+"romaji": "temo kamawanai",
+"ja": "ても構わない（てもかまわない）",
+"meaning_en": "it doesn't matter if ~",
+"id": "N3-134"
+},
+{
+"level": "N3",
+"n": 135,
+"romaji": "temo shou ga nai / temo shikata ga nai",
+"ja": "てもしょうがない / てもしかたがない",
+"meaning_en": "there's no point to~; it's no use to~; it cannot be helped",
+"id": "N3-135"
+},
+{
+"level": "N3",
+"n": 136,
+"romaji": "to ieba",
+"ja": "と言えば（といえば）",
+"meaning_en": "speaking of; when you talk of; when you say; if it were the case that ~",
+"id": "N3-136"
+},
+{
+"level": "N3",
+"n": 137,
+"romaji": "to ii / tara ii",
+"ja": "といい / たらいい",
+"meaning_en": "it would be nice if; should; I hope ~",
+"id": "N3-137"
+},
+{
+"level": "N3",
+"n": 138,
+"romaji": "to ittemo",
+"ja": "といっても",
+"meaning_en": "although I say; although one might say ~",
+"id": "N3-138"
+},
+{
+"level": "N3",
+"n": 139,
+"romaji": "to iu koto da",
+"ja": "ということだ",
+"meaning_en": "I heard; it means that; in other words ~",
+"id": "N3-139"
+},
+{
+"level": "N3",
+"n": 140,
+"romaji": "to iu nowa",
+"ja": "というのは",
+"meaning_en": "this means; the meaning of … is; because; that is to say ~",
+"id": "N3-140"
+},
+{
+"level": "N3",
+"n": 141,
+"romaji": "to iu to",
+"ja": "と言うと（というと）",
+"meaning_en": "speaking of; when you talk of; when you say ~",
+"id": "N3-141"
+},
+{
+"level": "N3",
+"n": 142,
+"romaji": "to iu yori",
+"ja": "というより",
+"meaning_en": "rather than ~",
+"id": "N3-142"
+},
+{
+"level": "N3",
+"n": 143,
+"romaji": "to mieru / to miete",
+"ja": "とみえる / とみえて",
+"meaning_en": "it seems that ~",
+"id": "N3-143"
+},
+{
+"level": "N3",
+"n": 144,
+"romaji": "to sureba / to shitara / to suru to",
+"ja": "とすれば・としたら・とすると",
+"meaning_en": "in the case of~; assuming~; if A then B",
+"id": "N3-144"
+},
+{
+"level": "N3",
+"n": 145,
+"romaji": "to tomo ni",
+"ja": "と共に（とともに）",
+"meaning_en": "together with; at the same time as; as well as ~",
+"id": "N3-145"
+},
+{
+"level": "N3",
+"n": 146,
+"romaji": "tochuu de / tochuu ni",
+"ja": "途中で/途中に（とちゅうで/とちゅうに）",
+"meaning_en": "on the way; in the middle of ~",
+"id": "N3-146"
+},
+{
+"level": "N3",
+"n": 147,
+"romaji": "tokoro de",
+"ja": "ところで",
+"meaning_en": "by the way ~",
+"id": "N3-147"
+},
+{
+"level": "N3",
+"n": 148,
+"romaji": "tokoro ga",
+"ja": "ところが",
+"meaning_en": "even so; however; even though ~",
+"id": "N3-148"
+},
+{
+"level": "N3",
+"n": 149,
+"romaji": "toori ni",
+"ja": "とおりに",
+"meaning_en": "in the same way as; in the way; as ~",
+"id": "N3-149"
+},
+{
+"level": "N3",
+"n": 150,
+"romaji": "toosu",
+"ja": "通す（とおす）",
+"meaning_en": "to do until the end; to continually do; through ~",
+"id": "N3-150"
+},
+{
+"level": "N3",
+"n": 151,
+"romaji": "toshite",
+"ja": "として",
+"meaning_en": "as; in the role of ~",
+"id": "N3-151"
+},
+{
+"level": "N3",
+"n": 152,
+"romaji": "totemo~nai",
+"ja": "とても～ない",
+"meaning_en": "cannot possibly be; hardly ~",
+"id": "N3-152"
+},
+{
+"level": "N3",
+"n": 153,
+"romaji": "towa kagiranai",
+"ja": "とは限らない（とはかぎらない）",
+"meaning_en": "not necessarily so; is not always true",
+"id": "N3-153"
+},
+{
+"level": "N3",
+"n": 154,
+"romaji": "tsui",
+"ja": "つい",
+"meaning_en": "accidentally; unintentionally; by mistake",
+"id": "N3-154"
+},
+{
+"level": "N3",
+"n": 155,
+"romaji": "tsui ni",
+"ja": "ついに",
+"meaning_en": "finally; at last; in the end ~",
+"id": "N3-155"
+},
+{
+"level": "N3",
+"n": 156,
+"romaji": "tsuide ni",
+"ja": "ついでに",
+"meaning_en": "while, incidentally, at the same time, on the way ~",
+"id": "N3-156"
+},
+{
+"level": "N3",
+"n": 157,
+"romaji": "tsumari",
+"ja": "つまり",
+"meaning_en": "in other words; in summary; in short ~",
+"id": "N3-157"
+},
+{
+"level": "N3",
+"n": 158,
+"romaji": "tsumori datta",
+"ja": "つもりだった",
+"meaning_en": "I thought I~; I believe I~; was planning to~; was intending to ~",
+"id": "N3-158"
+},
+{
+"level": "N3",
+"n": 159,
+"romaji": "tsumori de",
+"ja": "つもりで",
+"meaning_en": "with the intention of doing ~",
+"id": "N3-159"
+},
+{
+"level": "N3",
+"n": 160,
+"romaji": "uchi ni",
+"ja": "うちに",
+"meaning_en": "while; before ~",
+"id": "N3-160"
+},
+{
+"level": "N3",
+"n": 161,
+"romaji": "ue de",
+"ja": "上で（うえで）",
+"meaning_en": "upon; after; when; for; in order to",
+"id": "N3-161"
+},
+{
+"level": "N3",
+"n": 162,
+"romaji": "ue ni",
+"ja": "上に（うえに）",
+"meaning_en": "as well; besides; in addition to; not only… but also ~",
+"id": "N3-162"
+},
+{
+"level": "N3",
+"n": 163,
+"romaji": "wa betsu toshite",
+"ja": "は別として（はべつとして）",
+"meaning_en": "aside from; apart from; except for; whether or not ~",
+"id": "N3-163"
+},
+{
+"level": "N3",
+"n": 164,
+"romaji": "wa mochiron",
+"ja": "はもちろん",
+"meaning_en": "not to mention; not only ... but also ~",
+"id": "N3-164"
+},
+{
+"level": "N3",
+"n": 165,
+"romaji": "wa~de yuumei",
+"ja": "は～で有名（は～でゆうめい）",
+"meaning_en": "famous for ~",
+"id": "N3-165"
+},
+{
+"level": "N3",
+"n": 166,
+"romaji": "wake da",
+"ja": "わけだ",
+"meaning_en": "for that reason; no wonder; as you’d expect; the fact is; so you mean ~",
+"id": "N3-166"
+},
+{
+"level": "N3",
+"n": 167,
+"romaji": "wake dewa nai",
+"ja": "わけではない",
+"meaning_en": "it doesn’t mean that; it is not the case that; I don’t mean that; it is not true that ~",
+"id": "N3-167"
+},
+{
+"level": "N3",
+"n": 168,
+"romaji": "wake ga nai",
+"ja": "わけがない",
+"meaning_en": "there is no way that; it is impossible to ~",
+"id": "N3-168"
+},
+{
+"level": "N3",
+"n": 169,
+"romaji": "wake niwa ikanai",
+"ja": "わけにはいかない",
+"meaning_en": "must not; cannot afford to; must, have no choice but to ~",
+"id": "N3-169"
+},
+{
+"level": "N3",
+"n": 170,
+"romaji": "wari ni",
+"ja": "割に（わりに）",
+"meaning_en": "considering ~; for ~; despite ~",
+"id": "N3-170"
+},
+{
+"level": "N3",
+"n": 171,
+"romaji": "wazato",
+"ja": "わざと",
+"meaning_en": "on purpose; intentionally ~",
+"id": "N3-171"
+},
+{
+"level": "N3",
+"n": 172,
+"romaji": "wazawaza",
+"ja": "わざわざ",
+"meaning_en": "to go to the trouble of; to go out of one's way to ~",
+"id": "N3-172"
+},
+{
+"level": "N3",
+"n": 173,
+"romaji": "yorimo",
+"ja": "よりも",
+"meaning_en": "in comparison to; rather than; more than ~",
+"id": "N3-173"
+},
+{
+"level": "N3",
+"n": 174,
+"romaji": "you ga nai",
+"ja": "ようがない",
+"meaning_en": "there is no way to; it’s impossible to ~",
+"id": "N3-174"
+},
+{
+"level": "N3",
+"n": 175,
+"romaji": "you na ki ga suru",
+"ja": "ような気がする（ようなきがする）",
+"meaning_en": "have a feeling that; feels like; seems like; think that ~",
+"id": "N3-175"
+},
+{
+"level": "N3",
+"n": 176,
+"romaji": "you ni",
+"ja": "ように",
+"meaning_en": "in order to, so that ~",
+"id": "N3-176"
+},
+{
+"level": "N3",
+"n": 177,
+"romaji": "you ni mieru",
+"ja": "ように見える（ようにみえる）",
+"meaning_en": "to look; to seem; to appear ~",
+"id": "N3-177"
+},
+{
+"level": "N3",
+"n": 178,
+"romaji": "you to shinai",
+"ja": "ようとしない",
+"meaning_en": "not try to; not make an effort to ~",
+"id": "N3-178"
+},
+{
+"level": "N3",
+"n": 179,
+"romaji": "you to suru",
+"ja": "ようとする",
+"meaning_en": "try to; attempt to; be about to ~",
+"id": "N3-179"
+},
+{
+"level": "N3",
+"n": 180,
+"romaji": "zuni",
+"ja": "ずに",
+"meaning_en": "without doing ~",
+"id": "N3-180"
+},
+{
+"level": "N3",
+"n": 181,
+"romaji": "zuni wa irarenai",
+"ja": "ずにはいられない",
+"meaning_en": "can’t help but feel; can’t help but do; must do ~",
+"id": "N3-181"
+},
+{
+"level": "N3",
+"n": 182,
+"romaji": "zutsu",
+"ja": "ずつ",
+"meaning_en": "apiece; each; at a time",
+"id": "N3-182"
+},
+{
+"level": "N2",
+"n": 1,
+"romaji": "ageku",
+"ja": "あげく",
+"meaning_en": "to end up; in the end; finally; after all ~",
+"id": "N2-001"
+},
+{
+"level": "N2",
+"n": 2,
+"romaji": "aruiwa",
+"ja": "あるいは",
+"meaning_en": "or; either; maybe; perhaps; possibly ~",
+"id": "N2-002"
+},
+{
+"level": "N2",
+"n": 3,
+"romaji": "bakari",
+"ja": "ばかり",
+"meaning_en": "about, approximately ~",
+"id": "N2-003"
+},
+{
+"level": "N2",
+"n": 4,
+"romaji": "bakari da",
+"ja": "ばかりだ",
+"meaning_en": "continue to (go in negative direction)",
+"id": "N2-004"
+},
+{
+"level": "N2",
+"n": 5,
+"romaji": "bakari ka",
+"ja": "ばかりか",
+"meaning_en": "not only... but also; as well as ~",
+"id": "N2-005"
+},
+{
+"level": "N2",
+"n": 6,
+"romaji": "bakari ni",
+"ja": "ばかりに",
+"meaning_en": "simply because; on account of~ (negative result)",
+"id": "N2-006"
+},
+{
+"level": "N2",
+"n": 7,
+"romaji": "chinamini",
+"ja": "ちなみに",
+"meaning_en": "by the way; in this connection; incidentally; (conjunction)",
+"id": "N2-007"
+},
+{
+"level": "N2",
+"n": 8,
+"romaji": "chitto mo~nai",
+"ja": "ちっとも～ない",
+"meaning_en": "(not) at all; (not) in the least ~",
+"id": "N2-008"
+},
+{
+"level": "N2",
+"n": 9,
+"romaji": "dake atte",
+"ja": "だけあって",
+"meaning_en": "being the case; precisely because; as expected from ~",
+"id": "N2-009"
+},
+{
+"level": "N2",
+"n": 10,
+"romaji": "dake mashi da",
+"ja": "だけましだ",
+"meaning_en": "it’s better than; one should feel grateful for ~",
+"id": "N2-010"
+},
+{
+"level": "N2",
+"n": 11,
+"romaji": "dake ni",
+"ja": "だけに",
+"meaning_en": "being the case; precisely because; as one would expect",
+"id": "N2-011"
+},
+{
+"level": "N2",
+"n": 12,
+"romaji": "dake no koto wa aru",
+"ja": "だけのことはある",
+"meaning_en": "no wonder; as expected of; not ... for nothing; not ... with nothing to show for it",
+"id": "N2-012"
+},
+{
+"level": "N2",
+"n": 13,
+"romaji": "dake wa",
+"ja": "だけは",
+"meaning_en": "to do all that one can",
+"id": "N2-013"
+},
+{
+"level": "N2",
+"n": 14,
+"romaji": "datte",
+"ja": "だって",
+"meaning_en": "because; but; after all; even; too",
+"id": "N2-014"
+},
+{
+"level": "N2",
+"n": 15,
+"romaji": "de shika nai",
+"ja": "でしかない",
+"meaning_en": "merely; nothing but; no more than; there is only ~",
+"id": "N2-015"
+},
+{
+"level": "N2",
+"n": 16,
+"romaji": "dokoro dewa nai",
+"ja": "どころではない",
+"meaning_en": "not the time for; not the place for; far from; anything but ~",
+"id": "N2-016"
+},
+{
+"level": "N2",
+"n": 17,
+"romaji": "dokoro ka",
+"ja": "どころか",
+"meaning_en": "far from; anything but; let alone; not to mention; much less ~",
+"id": "N2-017"
+},
+{
+"level": "N2",
+"n": 18,
+"romaji": "dou yara",
+"ja": "どうやら",
+"meaning_en": "possibly; apparently; seems like; somehow; barely ~",
+"id": "N2-018"
+},
+{
+"level": "N2",
+"n": 19,
+"romaji": "douse",
+"ja": "どうせ",
+"meaning_en": "anyhow; in any case; at any rate; after all; no matter what",
+"id": "N2-019"
+},
+{
+"level": "N2",
+"n": 20,
+"romaji": "enai",
+"ja": "得ない（えない）",
+"meaning_en": "unable to; cannot; it is not possible to ~",
+"id": "N2-020"
+},
+{
+"level": "N2",
+"n": 21,
+"romaji": "eru / uru",
+"ja": "得る（える / うる）",
+"meaning_en": "can; to be able to; is possible to ~",
+"id": "N2-021"
+},
+{
+"level": "N2",
+"n": 22,
+"romaji": "futatabi",
+"ja": "再び（ふたたび）",
+"meaning_en": "again; once more",
+"id": "N2-022"
+},
+{
+"level": "N2",
+"n": 23,
+"romaji": "fuu ni",
+"ja": "ふうに",
+"meaning_en": "this way; that way; in such a way; how",
+"id": "N2-023"
+},
+{
+"level": "N2",
+"n": 24,
+"romaji": "ga kikkake de / o kikkake ni",
+"ja": "がきっかけで / をきっかけに",
+"meaning_en": "with… as a start; as a result of; taking advantage of ~",
+"id": "N2-024"
+},
+{
+"level": "N2",
+"n": 25,
+"romaji": "ge",
+"ja": "げ",
+"meaning_en": "looks like; seems like; appears to ~",
+"id": "N2-025"
+},
+{
+"level": "N2",
+"n": 26,
+"romaji": "gyaku ni",
+"ja": "逆に（ぎゃくに）",
+"meaning_en": "conversely; on the contrary ~",
+"id": "N2-026"
+},
+{
+"level": "N2",
+"n": 27,
+"romaji": "hanmen",
+"ja": "反面（はんめん）",
+"meaning_en": "while, although; on the other hand~",
+"id": "N2-027"
+},
+{
+"level": "N2",
+"n": 28,
+"romaji": "hatashite",
+"ja": "果たして（はたして）",
+"meaning_en": "as was expected; sure enough; really; actually ~",
+"id": "N2-028"
+},
+{
+"level": "N2",
+"n": 29,
+"romaji": "ichiou",
+"ja": "一応（いちおう）",
+"meaning_en": "more or less; pretty much; roughly; tentatively ~",
+"id": "N2-029"
+},
+{
+"level": "N2",
+"n": 30,
+"romaji": "igai",
+"ja": "以外（いがい）",
+"meaning_en": "with the exception of; excepting ~",
+"id": "N2-030"
+},
+{
+"level": "N2",
+"n": 31,
+"romaji": "ijou ni",
+"ja": "以上に（いじょうに）",
+"meaning_en": "more than; not less than; beyond ~",
+"id": "N2-031"
+},
+{
+"level": "N2",
+"n": 32,
+"romaji": "ijou wa",
+"ja": "以上は（いじょうは）",
+"meaning_en": "because; since; seeing that ~",
+"id": "N2-032"
+},
+{
+"level": "N2",
+"n": 33,
+"romaji": "ikinari",
+"ja": "いきなり",
+"meaning_en": "abruptly; suddenly; all of a sudden; without warning",
+"id": "N2-033"
+},
+{
+"level": "N2",
+"n": 34,
+"romaji": "ikki ni",
+"ja": "一気に（いっきに）",
+"meaning_en": "in one go; without stopping; all at once; immediately; instantly; right away ~",
+"id": "N2-034"
+},
+{
+"level": "N2",
+"n": 35,
+"romaji": "ippou de",
+"ja": "一方で（いっぽうで）",
+"meaning_en": "on one hand, on the other hand; although ~",
+"id": "N2-035"
+},
+{
+"level": "N2",
+"n": 36,
+"romaji": "iwayuru",
+"ja": "いわゆる",
+"meaning_en": "what is called; as it is called; the so-called; so to speak",
+"id": "N2-036"
+},
+{
+"level": "N2",
+"n": 37,
+"romaji": "iyoiyo",
+"ja": "いよいよ",
+"meaning_en": "at last; finally; beyond doubt",
+"id": "N2-037"
+},
+{
+"level": "N2",
+"n": 38,
+"romaji": "jou",
+"ja": "上（じょう）",
+"meaning_en": "for the sake of; from the standpoint of; as a matter of; in terms of ~",
+"id": "N2-038"
+},
+{
+"level": "N2",
+"n": 39,
+"romaji": "ka no you ni",
+"ja": "かのように",
+"meaning_en": "as if; just like ~",
+"id": "N2-039"
+},
+{
+"level": "N2",
+"n": 40,
+"romaji": "ka to omottara",
+"ja": "かと思ったら（かとおもったら）",
+"meaning_en": "just when; no sooner than ~",
+"id": "N2-040"
+},
+{
+"level": "N2",
+"n": 41,
+"romaji": "ka~nai ka no uchi ni",
+"ja": "か～ないかのうちに",
+"meaning_en": "just as; right after; as soon as ~",
+"id": "N2-041"
+},
+{
+"level": "N2",
+"n": 42,
+"romaji": "kaette",
+"ja": "かえって",
+"meaning_en": "on the contrary; rather; all the more; surprisingly ~",
+"id": "N2-042"
+},
+{
+"level": "N2",
+"n": 43,
+"romaji": "kagiri",
+"ja": "限り（かぎり）",
+"meaning_en": "as long as; while… is the case; as far as; while ~",
+"id": "N2-043"
+},
+{
+"level": "N2",
+"n": 44,
+"romaji": "kai ga aru",
+"ja": "甲斐がある（かいがある）",
+"meaning_en": "it’s worth one’s efforts to do something",
+"id": "N2-044"
+},
+{
+"level": "N2",
+"n": 45,
+"romaji": "kanenai",
+"ja": "かねない",
+"meaning_en": "(someone) might do something; something might happen",
+"id": "N2-045"
+},
+{
+"level": "N2",
+"n": 46,
+"romaji": "kaneru",
+"ja": "かねる",
+"meaning_en": "unable to do something; can’t do something",
+"id": "N2-046"
+},
+{
+"level": "N2",
+"n": 47,
+"romaji": "kara iu to",
+"ja": "から言うと（からいうと）",
+"meaning_en": "in terms of; from the point of view of ~",
+"id": "N2-047"
+},
+{
+"level": "N2",
+"n": 48,
+"romaji": "kara koso",
+"ja": "からこそ",
+"meaning_en": "precisely because ~",
+"id": "N2-048"
+},
+{
+"level": "N2",
+"n": 49,
+"romaji": "kara miru to",
+"ja": "から見ると（からみると）",
+"meaning_en": "from the point of view of; by the look of; judging from ~",
+"id": "N2-049"
+},
+{
+"level": "N2",
+"n": 50,
+"romaji": "kara niwa",
+"ja": "からには",
+"meaning_en": "now that; since; so long as; because ~",
+"id": "N2-050"
+},
+{
+"level": "N2",
+"n": 51,
+"romaji": "kara shite",
+"ja": "からして",
+"meaning_en": "judging from; based on; since; from; even ~",
+"id": "N2-051"
+},
+{
+"level": "N2",
+"n": 52,
+"romaji": "kara suru to / kara sureba",
+"ja": "からすると / からすれば",
+"meaning_en": "judging from; considering; by the look of ~",
+"id": "N2-052"
+},
+{
+"level": "N2",
+"n": 53,
+"romaji": "kara to itte",
+"ja": "からと言って（からといって）",
+"meaning_en": "just because; even if; even though ~",
+"id": "N2-053"
+},
+{
+"level": "N2",
+"n": 54,
+"romaji": "kkonai",
+"ja": "っこない",
+"meaning_en": "no chance of; … is definitely not possible",
+"id": "N2-054"
+},
+{
+"level": "N2",
+"n": 55,
+"romaji": "koto da",
+"ja": "ことだ",
+"meaning_en": "should do~ (used for suggestions or giving advice)",
+"id": "N2-055"
+},
+{
+"level": "N2",
+"n": 56,
+"romaji": "koto dakara",
+"ja": "ことだから",
+"meaning_en": "because; since ~",
+"id": "N2-056"
+},
+{
+"level": "N2",
+"n": 57,
+"romaji": "koto ka",
+"ja": "ことか",
+"meaning_en": "how…!; what…!",
+"id": "N2-057"
+},
+{
+"level": "N2",
+"n": 58,
+"romaji": "koto naku",
+"ja": "ことなく",
+"meaning_en": "without doing something even once",
+"id": "N2-058"
+},
+{
+"level": "N2",
+"n": 59,
+"romaji": "koto ni",
+"ja": "ことに",
+"meaning_en": "emphasize speaker's feelings; to my (surprise/etc)",
+"id": "N2-059"
+},
+{
+"level": "N2",
+"n": 60,
+"romaji": "koto niwa naranai",
+"ja": "ことにはならない",
+"meaning_en": "just because… doesn’t mean ~",
+"id": "N2-060"
+},
+{
+"level": "N2",
+"n": 61,
+"romaji": "kuse shite",
+"ja": "くせして",
+"meaning_en": "although; despite the fact that; even though ~",
+"id": "N2-061"
+},
+{
+"level": "N2",
+"n": 62,
+"romaji": "madashimo",
+"ja": "まだしも",
+"meaning_en": "rather; better ~",
+"id": "N2-062"
+},
+{
+"level": "N2",
+"n": 63,
+"romaji": "mai",
+"ja": "まい",
+"meaning_en": "will not; will probably not; intend not to; must not ~",
+"id": "N2-063"
+},
+{
+"level": "N2",
+"n": 64,
+"romaji": "mama ni",
+"ja": "ままに",
+"meaning_en": "as, to do as ~",
+"id": "N2-064"
+},
+{
+"level": "N2",
+"n": 65,
+"romaji": "mattaku~nai",
+"ja": "全く～ない（まったく～ない）",
+"meaning_en": "not at all ~",
+"id": "N2-065"
+},
+{
+"level": "N2",
+"n": 66,
+"romaji": "mo kamawazu",
+"ja": "もかまわず",
+"meaning_en": "without caring; without worrying about ~",
+"id": "N2-066"
+},
+{
+"level": "N2",
+"n": 67,
+"romaji": "mo touzen da",
+"ja": "も当然だ（もとうぜんだ）",
+"meaning_en": "it’s only natural; no wonder; might as well ~",
+"id": "N2-067"
+},
+{
+"level": "N2",
+"n": 68,
+"romaji": "mono / mon",
+"ja": "もの / もん",
+"meaning_en": "because; indicates reason/ excuse/ dissatisfaction",
+"id": "N2-068"
+},
+{
+"level": "N2",
+"n": 69,
+"romaji": "mono da",
+"ja": "ものだ",
+"meaning_en": "describe feeling; express memories; state fact",
+"id": "N2-069"
+},
+{
+"level": "N2",
+"n": 70,
+"romaji": "mono dakara",
+"ja": "ものだから",
+"meaning_en": "so; therefore; the reason for something",
+"id": "N2-070"
+},
+{
+"level": "N2",
+"n": 71,
+"romaji": "mono dewa nai",
+"ja": "ものではない",
+"meaning_en": "shouldn’t do something; it’s impossible to ~",
+"id": "N2-071"
+},
+{
+"level": "N2",
+"n": 72,
+"romaji": "mono ga aru",
+"ja": "ものがある",
+"meaning_en": "there is such a thing; to be the case that; feels like ~",
+"id": "N2-072"
+},
+{
+"level": "N2",
+"n": 73,
+"romaji": "mono ka / mon ka",
+"ja": "ものか / もんか",
+"meaning_en": "as if (something untrue were actually true); there's no way ~",
+"id": "N2-073"
+},
+{
+"level": "N2",
+"n": 74,
+"romaji": "mono nara",
+"ja": "ものなら",
+"meaning_en": "if I/we could; if [A] is possible, then [B]; if one can do something, then ~",
+"id": "N2-074"
+},
+{
+"level": "N2",
+"n": 75,
+"romaji": "monono",
+"ja": "ものの",
+"meaning_en": "but; although; even though ~",
+"id": "N2-075"
+},
+{
+"level": "N2",
+"n": 76,
+"romaji": "motto mo",
+"ja": "もっとも",
+"meaning_en": "but then; although; though ~",
+"id": "N2-076"
+},
+{
+"level": "N2",
+"n": 77,
+"romaji": "mou sukoshi de",
+"ja": "もう少しで（もうすこしで）",
+"meaning_en": "almost; nearly, close to ~",
+"id": "N2-077"
+},
+{
+"level": "N2",
+"n": 78,
+"romaji": "nai dewa irarenai",
+"ja": "ないではいられない",
+"meaning_en": "can’t help but feel; can’t help but do ~",
+"id": "N2-078"
+},
+{
+"level": "N2",
+"n": 79,
+"romaji": "nai koto niwa~nai",
+"ja": "ないことには～ない",
+"meaning_en": "unless you ~",
+"id": "N2-079"
+},
+{
+"level": "N2",
+"n": 80,
+"romaji": "naka o / naka dewa",
+"ja": "中を / 中では（なかを / なかでは）",
+"meaning_en": "in; on; in the midst of; when; while ~",
+"id": "N2-080"
+},
+{
+"level": "N2",
+"n": 81,
+"romaji": "naku wa nai / naku mo nai",
+"ja": "なくはない / なくもない",
+"meaning_en": "it’s not that; I may (double negative)",
+"id": "N2-081"
+},
+{
+"level": "N2",
+"n": 82,
+"romaji": "nakute sumu",
+"ja": "なくて済む（なくてすむ）",
+"meaning_en": "get by without doing ~",
+"id": "N2-082"
+},
+{
+"level": "N2",
+"n": 83,
+"romaji": "nani mo~nai",
+"ja": "何も～ない（なにも～ない）",
+"meaning_en": "nothing; (not) ~ at all; there’s no need to ~",
+"id": "N2-083"
+},
+{
+"level": "N2",
+"n": 84,
+"romaji": "nao",
+"ja": "なお",
+"meaning_en": "still; yet; furthermore; in addition ~",
+"id": "N2-084"
+},
+{
+"level": "N2",
+"n": 85,
+"romaji": "neba naranai",
+"ja": "ねばならない",
+"meaning_en": "have to do; must; should ~",
+"id": "N2-085"
+},
+{
+"level": "N2",
+"n": 86,
+"romaji": "ni atatte",
+"ja": "にあたって",
+"meaning_en": "at the time; on the occasion of ~",
+"id": "N2-086"
+},
+{
+"level": "N2",
+"n": 87,
+"romaji": "ni hoka naranai",
+"ja": "にほかならない",
+"meaning_en": "nothing but; none other than ~",
+"id": "N2-087"
+},
+{
+"level": "N2",
+"n": 88,
+"romaji": "ni kagirazu",
+"ja": "に限らず（にかぎらず）",
+"meaning_en": "not just; not only... but also ~",
+"id": "N2-088"
+},
+{
+"level": "N2",
+"n": 89,
+"romaji": "ni kagiru",
+"ja": "に限る（にかぎる）",
+"meaning_en": "is best; nothing is better than ~",
+"id": "N2-089"
+},
+{
+"level": "N2",
+"n": 90,
+"romaji": "ni kagitte",
+"ja": "に限って（にかぎって）",
+"meaning_en": "only; in particular ~",
+"id": "N2-090"
+},
+{
+"level": "N2",
+"n": 91,
+"romaji": "ni kakawarazu",
+"ja": "に関わらず（にかかわらず）",
+"meaning_en": "in spite of; regardless of ~",
+"id": "N2-091"
+},
+{
+"level": "N2",
+"n": 92,
+"romaji": "ni kakawaru",
+"ja": "に関わる（にかかわる）",
+"meaning_en": "to relate to; to have to do with; relating to ~",
+"id": "N2-092"
+},
+{
+"level": "N2",
+"n": 93,
+"romaji": "ni kimatte iru",
+"ja": "に決まっている（にきまっている）",
+"meaning_en": "certainly; I’m sure/certain that; it must be the case that ~",
+"id": "N2-093"
+},
+{
+"level": "N2",
+"n": 94,
+"romaji": "ni koshita koto wa nai",
+"ja": "に越したことはない（にこしたことはない）",
+"meaning_en": "it’s best that, there’s nothing better than ~",
+"id": "N2-094"
+},
+{
+"level": "N2",
+"n": 95,
+"romaji": "ni kotaete",
+"ja": "に応えて（にこたえて）",
+"meaning_en": "in response to ~",
+"id": "N2-095"
+},
+{
+"level": "N2",
+"n": 96,
+"romaji": "ni kuwaete",
+"ja": "に加えて（にくわえて）",
+"meaning_en": "in addition ~",
+"id": "N2-096"
+},
+{
+"level": "N2",
+"n": 97,
+"romaji": "ni motozuite",
+"ja": "に基づいて（にもとづいて）",
+"meaning_en": "based on; on the basis of ~",
+"id": "N2-097"
+},
+{
+"level": "N2",
+"n": 98,
+"romaji": "ni mukatte",
+"ja": "に向かって（にむかって）",
+"meaning_en": "to face; to go towards; to head to ~",
+"id": "N2-098"
+},
+{
+"level": "N2",
+"n": 99,
+"romaji": "ni oujite",
+"ja": "に応じて（におうじて）",
+"meaning_en": "depending on; in accordance with ~",
+"id": "N2-099"
+},
+{
+"level": "N2",
+"n": 100,
+"romaji": "ni saishite",
+"ja": "に際して（にさいして）",
+"meaning_en": "on the occasion of; at the time of ~",
+"id": "N2-100"
+},
+{
+"level": "N2",
+"n": 101,
+"romaji": "ni sakidachi",
+"ja": "に先立ち（にさきだち）",
+"meaning_en": "before; prior to ~",
+"id": "N2-101"
+},
+{
+"level": "N2",
+"n": 102,
+"romaji": "ni seyo/ ni shiro",
+"ja": "にせよ/ にしろ",
+"meaning_en": "even if; regardless; whether... or ~",
+"id": "N2-102"
+},
+{
+"level": "N2",
+"n": 103,
+"romaji": "ni shiro~ni shiro",
+"ja": "にしろ～にしろ",
+"meaning_en": "whether… or ~",
+"id": "N2-103"
+},
+{
+"level": "N2",
+"n": 104,
+"romaji": "ni shitara / ni sureba",
+"ja": "にしたら / にすれば",
+"meaning_en": "from one’s perspective; from the point of view of ~",
+"id": "N2-104"
+},
+{
+"level": "N2",
+"n": 105,
+"romaji": "ni shitemo~ni shitemo",
+"ja": "にしても～にしても",
+"meaning_en": "regardless of whether ~",
+"id": "N2-105"
+},
+{
+"level": "N2",
+"n": 106,
+"romaji": "ni sotte",
+"ja": "に沿って（にそって）",
+"meaning_en": "along with; in accordance with ~",
+"id": "N2-106"
+},
+{
+"level": "N2",
+"n": 107,
+"romaji": "ni soui nai",
+"ja": "に相違ない（にそういない）",
+"meaning_en": "without a doubt; certain; sure",
+"id": "N2-107"
+},
+{
+"level": "N2",
+"n": 108,
+"romaji": "ni suginai",
+"ja": "に過ぎない（にすぎない）",
+"meaning_en": "no more than; just; merely; only ~",
+"id": "N2-108"
+},
+{
+"level": "N2",
+"n": 109,
+"romaji": "ni tomonatte",
+"ja": "に伴って（にともなって）",
+"meaning_en": "as; due to; with; along with; following; accordingly ~",
+"id": "N2-109"
+},
+{
+"level": "N2",
+"n": 110,
+"romaji": "ni tsuke",
+"ja": "につけ",
+"meaning_en": "every time; whenever; as; whether; in (either case)",
+"id": "N2-110"
+},
+{
+"level": "N2",
+"n": 111,
+"romaji": "ni tsuki",
+"ja": "につき",
+"meaning_en": "due to; because of; per; each",
+"id": "N2-111"
+},
+{
+"level": "N2",
+"n": 112,
+"romaji": "ni watatte",
+"ja": "にわたって",
+"meaning_en": "throughout; over a period of ~",
+"id": "N2-112"
+},
+{
+"level": "N2",
+"n": 113,
+"romaji": "nimo kakawarazu",
+"ja": "にも関わらず（にもかかわらず）",
+"meaning_en": "despite; in spite of; nevertheless; although ~",
+"id": "N2-113"
+},
+{
+"level": "N2",
+"n": 114,
+"romaji": "nite",
+"ja": "にて",
+"meaning_en": "in, at, with, by (formal particle)",
+"id": "N2-114"
+},
+{
+"level": "N2",
+"n": 115,
+"romaji": "no mo motto mo da",
+"ja": "のももっともだ",
+"meaning_en": "no wonder; …is only natural",
+"id": "N2-115"
+},
+{
+"level": "N2",
+"n": 116,
+"romaji": "no moto de",
+"ja": "の下で（のもとで）",
+"meaning_en": "under; with ~",
+"id": "N2-116"
+},
+{
+"level": "N2",
+"n": 117,
+"romaji": "no ue de wa",
+"ja": "の上では（のうえでは）",
+"meaning_en": "according to; from the viewpoint of ~",
+"id": "N2-117"
+},
+{
+"level": "N2",
+"n": 118,
+"romaji": "nomi",
+"ja": "のみ",
+"meaning_en": "only; nothing but",
+"id": "N2-118"
+},
+{
+"level": "N2",
+"n": 119,
+"romaji": "nominarazu",
+"ja": "のみならず",
+"meaning_en": "not only; besides; as well as ~",
+"id": "N2-119"
+},
+{
+"level": "N2",
+"n": 120,
+"romaji": "nu",
+"ja": "ぬ",
+"meaning_en": "negative verb conjugation; traditional version of ない",
+"id": "N2-120"
+},
+{
+"level": "N2",
+"n": 121,
+"romaji": "nuki ni shite / nuki de",
+"ja": "抜きにして / 抜きで（ぬきにして/ ぬきで）",
+"meaning_en": "without; leaving out; cutting out ~",
+"id": "N2-121"
+},
+{
+"level": "N2",
+"n": 122,
+"romaji": "nuku",
+"ja": "抜く（ぬく）",
+"meaning_en": "to do something from beginning to end; completely, extremely ~",
+"id": "N2-122"
+},
+{
+"level": "N2",
+"n": 123,
+"romaji": "o keiki ni",
+"ja": "を契機に（をけいきに）",
+"meaning_en": "as a good opportunity/chance to; as a result of; make the best of ~",
+"id": "N2-123"
+},
+{
+"level": "N2",
+"n": 124,
+"romaji": "o megutte",
+"ja": "をめぐって",
+"meaning_en": "concerning; in regard to ~",
+"id": "N2-124"
+},
+{
+"level": "N2",
+"n": 125,
+"romaji": "o moto ni",
+"ja": "をもとに",
+"meaning_en": "based on; derived from; building on; beginning with ~",
+"id": "N2-125"
+},
+{
+"level": "N2",
+"n": 126,
+"romaji": "o nozoite",
+"ja": "を除いて（をのぞいて）",
+"meaning_en": "except; with the exception of; excluding ~",
+"id": "N2-126"
+},
+{
+"level": "N2",
+"n": 127,
+"romaji": "o towazu",
+"ja": "を問わず（をとわず）",
+"meaning_en": "regardless of; irrespective of; no matter",
+"id": "N2-127"
+},
+{
+"level": "N2",
+"n": 128,
+"romaji": "o~negau",
+"ja": "お～願う（お～ねがう）",
+"meaning_en": "please do; could you please…; I ask of you to ~",
+"id": "N2-128"
+},
+{
+"level": "N2",
+"n": 129,
+"romaji": "omake ni",
+"ja": "おまけに",
+"meaning_en": "to make matters worse; besides; what's more; in addition; on top of that",
+"id": "N2-129"
+},
+{
+"level": "N2",
+"n": 130,
+"romaji": "osoraku",
+"ja": "恐らく（おそらく）",
+"meaning_en": "perhaps; likely; probably; I dare say ~",
+"id": "N2-130"
+},
+{
+"level": "N2",
+"n": 131,
+"romaji": "osore ga aru",
+"ja": "恐れがある（おそれがある）",
+"meaning_en": "it is feared that; to be in danger of; to be liable to ~",
+"id": "N2-131"
+},
+{
+"level": "N2",
+"n": 132,
+"romaji": "oyobi",
+"ja": "及び（および）",
+"meaning_en": "and; as well as ~",
+"id": "N2-132"
+},
+{
+"level": "N2",
+"n": 133,
+"romaji": "roku ni~nai",
+"ja": "ろくに～ない",
+"meaning_en": "not well; not enough; improperly; insufficiently; unsatisfactorily ~",
+"id": "N2-133"
+},
+{
+"level": "N2",
+"n": 134,
+"romaji": "saiwai na koto ni",
+"ja": "幸いなことに（さいわいなことに）",
+"meaning_en": "fortunately; luckily; thankfully ~",
+"id": "N2-134"
+},
+{
+"level": "N2",
+"n": 135,
+"romaji": "sei ka",
+"ja": "せいか",
+"meaning_en": "perhaps because ~",
+"id": "N2-135"
+},
+{
+"level": "N2",
+"n": 136,
+"romaji": "sekkaku",
+"ja": "せっかく",
+"meaning_en": "especially; (thank you for) troubling to, going to great pains for ~",
+"id": "N2-136"
+},
+{
+"level": "N2",
+"n": 137,
+"romaji": "semete",
+"ja": "せめて",
+"meaning_en": "at least; at most ~",
+"id": "N2-137"
+},
+{
+"level": "N2",
+"n": 138,
+"romaji": "shidai",
+"ja": "次第（しだい）",
+"meaning_en": "as soon as, dependent upon",
+"id": "N2-138"
+},
+{
+"level": "N2",
+"n": 139,
+"romaji": "shidai de",
+"ja": "次第で（しだいで）",
+"meaning_en": "depending on; so ~",
+"id": "N2-139"
+},
+{
+"level": "N2",
+"n": 140,
+"romaji": "shidai ni",
+"ja": "次第に（しだいに）",
+"meaning_en": "gradually (progress into a state); in sequence; in order",
+"id": "N2-140"
+},
+{
+"level": "N2",
+"n": 141,
+"romaji": "shikamo",
+"ja": "しかも",
+"meaning_en": "moreover; furthermore; and yet; what’s more ~",
+"id": "N2-141"
+},
+{
+"level": "N2",
+"n": 142,
+"romaji": "sono ue",
+"ja": "その上（そのうえ）",
+"meaning_en": "besides; in addition; furthermore ~",
+"id": "N2-142"
+},
+{
+"level": "N2",
+"n": 143,
+"romaji": "sore na noni",
+"ja": "それなのに",
+"meaning_en": "and yet; despite this; but even so ~",
+"id": "N2-143"
+},
+{
+"level": "N2",
+"n": 144,
+"romaji": "sore nara",
+"ja": "それなら",
+"meaning_en": "if that’s the case; if so ~",
+"id": "N2-144"
+},
+{
+"level": "N2",
+"n": 145,
+"romaji": "sore ni shitemo",
+"ja": "それにしても",
+"meaning_en": "nevertheless; at any rate; even so; be that as it may ~",
+"id": "N2-145"
+},
+{
+"level": "N2",
+"n": 146,
+"romaji": "sou ieba",
+"ja": "そう言えば（そういえば）",
+"meaning_en": "come to think of it; now that you mention it ~",
+"id": "N2-146"
+},
+{
+"level": "N2",
+"n": 147,
+"romaji": "sou suru to",
+"ja": "そうすると",
+"meaning_en": "having done that; if that is done; if it is done in that way",
+"id": "N2-147"
+},
+{
+"level": "N2",
+"n": 148,
+"romaji": "sue ni",
+"ja": "末に（すえに）",
+"meaning_en": "finally; after; following; at the end/ conclusion of ~",
+"id": "N2-148"
+},
+{
+"level": "N2",
+"n": 149,
+"romaji": "sukoshi mo~nai",
+"ja": "少しも～ない（すこしも～ない）",
+"meaning_en": "not one bit; not even a little ~",
+"id": "N2-149"
+},
+{
+"level": "N2",
+"n": 150,
+"romaji": "sukunaku tomo",
+"ja": "少なくとも（すくなくとも）",
+"meaning_en": "at least ~",
+"id": "N2-150"
+},
+{
+"level": "N2",
+"n": 151,
+"romaji": "tadachi ni",
+"ja": "直ちに（ただちに）",
+"meaning_en": "at once; immediately; directly; in person; automatically ~",
+"id": "N2-151"
+},
+{
+"level": "N2",
+"n": 152,
+"romaji": "tamae",
+"ja": "たまえ",
+"meaning_en": "do~; order somebody to do something",
+"id": "N2-152"
+},
+{
+"level": "N2",
+"n": 153,
+"romaji": "te bakari wa irarenai",
+"ja": "てばかりはいられない",
+"meaning_en": "can’t keep doing ~",
+"id": "N2-153"
+},
+{
+"level": "N2",
+"n": 154,
+"romaji": "te demo",
+"ja": "てでも",
+"meaning_en": "even if I have to; by all means ~",
+"id": "N2-154"
+},
+{
+"level": "N2",
+"n": 155,
+"romaji": "te irai",
+"ja": "て以来（ていらい）",
+"meaning_en": "since; henceforth ~",
+"id": "N2-155"
+},
+{
+"level": "N2",
+"n": 156,
+"romaji": "te ite wa",
+"ja": "ていては",
+"meaning_en": "if one keeps doing ~",
+"id": "N2-156"
+},
+{
+"level": "N2",
+"n": 157,
+"romaji": "te koso",
+"ja": "てこそ",
+"meaning_en": "now that; since (something happened)",
+"id": "N2-157"
+},
+{
+"level": "N2",
+"n": 158,
+"romaji": "te made",
+"ja": "てまで",
+"meaning_en": "even; will go far so as to ~",
+"id": "N2-158"
+},
+{
+"level": "N2",
+"n": 159,
+"romaji": "te naranai",
+"ja": "てならない",
+"meaning_en": "can't help but; dying to; extremely ~",
+"id": "N2-159"
+},
+{
+"level": "N2",
+"n": 160,
+"romaji": "te tamaranai",
+"ja": "てたまらない",
+"meaning_en": "can't help but; dying to; extremely ~",
+"id": "N2-160"
+},
+{
+"level": "N2",
+"n": 161,
+"romaji": "te touzen da",
+"ja": "て当然だ（てとうぜんだ）",
+"meaning_en": "natural; as a matter of course",
+"id": "N2-161"
+},
+{
+"level": "N2",
+"n": 162,
+"romaji": "tewa / dewa",
+"ja": "ては / では",
+"meaning_en": "whenever; if; when~; repetitive action",
+"id": "N2-162"
+},
+{
+"level": "N2",
+"n": 163,
+"romaji": "tewa irarenai",
+"ja": "てはいられない",
+"meaning_en": "can’t afford to; unable to ~",
+"id": "N2-163"
+},
+{
+"level": "N2",
+"n": 164,
+"romaji": "tewa naranai",
+"ja": "てはならない",
+"meaning_en": "must not; cannot; should not ~",
+"id": "N2-164"
+},
+{
+"level": "N2",
+"n": 165,
+"romaji": "tewa~tewa",
+"ja": "ては～ては",
+"meaning_en": "repetitive situations/actions",
+"id": "N2-165"
+},
+{
+"level": "N2",
+"n": 166,
+"romaji": "to douji ni",
+"ja": "と同時に（とどうじに）",
+"meaning_en": "at the same time as; while; simultaneously ~",
+"id": "N2-166"
+},
+{
+"level": "N2",
+"n": 167,
+"romaji": "to itta",
+"ja": "といった",
+"meaning_en": "like; such as ~",
+"id": "N2-167"
+},
+{
+"level": "N2",
+"n": 168,
+"romaji": "to iu fuu ni",
+"ja": "というふうに",
+"meaning_en": "in such a way that ~",
+"id": "N2-168"
+},
+{
+"level": "N2",
+"n": 169,
+"romaji": "to iu koto wa",
+"ja": "ということは",
+"meaning_en": "that is to say; so that means; in other words ~",
+"id": "N2-169"
+},
+{
+"level": "N2",
+"n": 170,
+"romaji": "to iu mono da",
+"ja": "というものだ",
+"meaning_en": "something like; something called ~",
+"id": "N2-170"
+},
+{
+"level": "N2",
+"n": 171,
+"romaji": "to iu mono dewa nai",
+"ja": "というものではない",
+"meaning_en": "there is no guarantee that…; not necessarily ~",
+"id": "N2-171"
+},
+{
+"level": "N2",
+"n": 172,
+"romaji": "to kangaerareru",
+"ja": "と考えられる（とかんがえられる）",
+"meaning_en": "one can think that; it is conceivable that; considered ~",
+"id": "N2-172"
+},
+{
+"level": "N2",
+"n": 173,
+"romaji": "toka (de)",
+"ja": "とか（で）",
+"meaning_en": "I heard that ~",
+"id": "N2-173"
+},
+{
+"level": "N2",
+"n": 174,
+"romaji": "tokku ni",
+"ja": "とっくに",
+"meaning_en": "long ago; already; a long time ago",
+"id": "N2-174"
+},
+{
+"level": "N2",
+"n": 175,
+"romaji": "tokoro datta",
+"ja": "ところだった",
+"meaning_en": "was just about to do something; something almost happened",
+"id": "N2-175"
+},
+{
+"level": "N2",
+"n": 176,
+"romaji": "tokoro ni",
+"ja": "ところに",
+"meaning_en": "at the time; just as I was ~",
+"id": "N2-176"
+},
+{
+"level": "N2",
+"n": 177,
+"romaji": "tokoro o miru to",
+"ja": "ところを見ると（ところをみると）",
+"meaning_en": "judging from; seeing that ~",
+"id": "N2-177"
+},
+{
+"level": "N2",
+"n": 178,
+"romaji": "tomo",
+"ja": "とも",
+"meaning_en": "even if; no matter (who, what, when, where, why, how); though ~",
+"id": "N2-178"
+},
+{
+"level": "N2",
+"n": 179,
+"romaji": "toshite~nai",
+"ja": "として～ない",
+"meaning_en": "not at all; there is not even one",
+"id": "N2-179"
+},
+{
+"level": "N2",
+"n": 180,
+"romaji": "toshitemo",
+"ja": "としても",
+"meaning_en": "assuming; even if ~",
+"id": "N2-180"
+},
+{
+"level": "N2",
+"n": 181,
+"romaji": "tsutsu",
+"ja": "つつ",
+"meaning_en": "while; even though; despite ~",
+"id": "N2-181"
+},
+{
+"level": "N2",
+"n": 182,
+"romaji": "tsutsu aru",
+"ja": "つつある",
+"meaning_en": "to be doing; to be in the process of doing ~",
+"id": "N2-182"
+},
+{
+"level": "N2",
+"n": 183,
+"romaji": "ue wa",
+"ja": "上は（うえは）",
+"meaning_en": "now that; since; as long as ~",
+"id": "N2-183"
+},
+{
+"level": "N2",
+"n": 184,
+"romaji": "wa moto yori",
+"ja": "はもとより",
+"meaning_en": "also; let alone; from the beginning",
+"id": "N2-184"
+},
+{
+"level": "N2",
+"n": 185,
+"romaji": "wa tomokaku",
+"ja": "はともかく",
+"meaning_en": "anyhow; anyway; regardless; in any case; whether or not ~",
+"id": "N2-185"
+},
+{
+"level": "N2",
+"n": 186,
+"romaji": "wazuka ni",
+"ja": "わずかに",
+"meaning_en": "slightly; only; barely; narrowly ~",
+"id": "N2-186"
+},
+{
+"level": "N2",
+"n": 187,
+"romaji": "yagate",
+"ja": "やがて",
+"meaning_en": "before long; soon; almost; eventually ~",
+"id": "N2-187"
+},
+{
+"level": "N2",
+"n": 188,
+"romaji": "yara~yara",
+"ja": "やら～やら",
+"meaning_en": "such things as A and B; A and B and so on ~",
+"id": "N2-188"
+},
+{
+"level": "N2",
+"n": 189,
+"romaji": "yohodo / yoppodo",
+"ja": "よほど / よっぽど",
+"meaning_en": "very; greatly; much; to a large extent",
+"id": "N2-189"
+},
+{
+"level": "N2",
+"n": 190,
+"romaji": "yori",
+"ja": "より [2]",
+"meaning_en": "from~ (a time, place, or person)",
+"id": "N2-190"
+},
+{
+"level": "N2",
+"n": 191,
+"romaji": "yori hoka nai",
+"ja": "よりほかない",
+"meaning_en": "to have no choice but ~",
+"id": "N2-191"
+},
+{
+"level": "N2",
+"n": 192,
+"romaji": "you dewa",
+"ja": "ようでは",
+"meaning_en": "if ~ (bad result)",
+"id": "N2-192"
+},
+{
+"level": "N2",
+"n": 193,
+"romaji": "you dewa nai ka",
+"ja": "ようではないか",
+"meaning_en": "let’s do (something); why don’t we ~",
+"id": "N2-193"
+},
+{
+"level": "N2",
+"n": 194,
+"romaji": "you ka~mai ka",
+"ja": "ようか～まいか",
+"meaning_en": "whether or not; considering options",
+"id": "N2-194"
+},
+{
+"level": "N2",
+"n": 195,
+"romaji": "you suru ni",
+"ja": "要するに（ようするに）",
+"meaning_en": "in short; in a word; to sum up; to put it simply ~",
+"id": "N2-195"
+},
+{
+"level": "N2",
+"n": 196,
+"romaji": "zaru o enai",
+"ja": "ざるを得ない（ざるをえない）",
+"meaning_en": "cannot help (doing); have no choice but to ~",
+"id": "N2-196"
+},
+{
+"level": "N2",
+"n": 197,
+"romaji": "zu ni sumu",
+"ja": "ずに済む （ずにすむ）",
+"meaning_en": "get by without doing ~",
+"id": "N2-197"
+},
+{
+"level": "N1",
+"n": 1,
+"romaji": "aete",
+"ja": "敢えて（あえて）",
+"meaning_en": "dare to; daringly; deliberately; purposely ~",
+"id": "N1-001"
+},
+{
+"level": "N1",
+"n": 2,
+"romaji": "akumade mo",
+"ja": "あくまでも",
+"meaning_en": "to the end; persistently; absolutely; is still very ~",
+"id": "N1-002"
+},
+{
+"level": "N1",
+"n": 3,
+"romaji": "an no jou",
+"ja": "案の定（あんのじょう）",
+"meaning_en": "just as one thought; as usual; sure enough",
+"id": "N1-003"
+},
+{
+"level": "N1",
+"n": 4,
+"romaji": "arakajime",
+"ja": "あらかじめ",
+"meaning_en": "beforehand; in advance; previously",
+"id": "N1-004"
+},
+{
+"level": "N1",
+"n": 5,
+"romaji": "atte no",
+"ja": "あっての",
+"meaning_en": "which can exist solely due to the presence of; which owes everything to",
+"id": "N1-005"
+},
+{
+"level": "N1",
+"n": 6,
+"romaji": "ba koso",
+"ja": "ばこそ",
+"meaning_en": "only because ~",
+"id": "N1-006"
+},
+{
+"level": "N1",
+"n": 7,
+"romaji": "ba sore made da / tara sore made da",
+"ja": "ばそれまでだ / たらそれまでだ",
+"meaning_en": "if… then it’s over",
+"id": "N1-007"
+},
+{
+"level": "N1",
+"n": 8,
+"romaji": "bekarazu / bekarazaru",
+"ja": "べからず / べからざる",
+"meaning_en": "must not; should not; do not ~",
+"id": "N1-008"
+},
+{
+"level": "N1",
+"n": 9,
+"romaji": "beku",
+"ja": "べく",
+"meaning_en": "in order to; for the purpose of ~",
+"id": "N1-009"
+},
+{
+"level": "N1",
+"n": 10,
+"romaji": "beku mo nai",
+"ja": "べくもない",
+"meaning_en": "cannot possibly be ~",
+"id": "N1-010"
+},
+{
+"level": "N1",
+"n": 11,
+"romaji": "beku shite",
+"ja": "べくして",
+"meaning_en": "as it is bound to (happen); following the natural course",
+"id": "N1-011"
+},
+{
+"level": "N1",
+"n": 12,
+"romaji": "biru / bite / bita",
+"ja": "びる / びて / びた",
+"meaning_en": "to seem to be; to appear; to behave as ~",
+"id": "N1-012"
+},
+{
+"level": "N1",
+"n": 13,
+"romaji": "buri / ppuri",
+"ja": "ぶり / っぷり",
+"meaning_en": "style; manner; way",
+"id": "N1-013"
+},
+{
+"level": "N1",
+"n": 14,
+"romaji": "buru / butte / butta",
+"ja": "ぶる / ぶって / ぶった",
+"meaning_en": "assuming the air of; behaving like; to pretend / act like ~",
+"id": "N1-014"
+},
+{
+"level": "N1",
+"n": 15,
+"romaji": "dani / dani shinai",
+"ja": "だに / だにしない",
+"meaning_en": "even; not even ~",
+"id": "N1-015"
+},
+{
+"level": "N1",
+"n": 16,
+"romaji": "dano~dano",
+"ja": "だの～だの",
+"meaning_en": "and; and the like; and so forth ~",
+"id": "N1-016"
+},
+{
+"level": "N1",
+"n": 17,
+"romaji": "darou ni",
+"ja": "だろうに",
+"meaning_en": "(1) surely..., but ~; although... is likely, ~ (2) should have (regret); might / must have been ~",
+"id": "N1-017"
+},
+{
+"level": "N1",
+"n": 18,
+"romaji": "de are / de arou to",
+"ja": "であれ / であろうと",
+"meaning_en": "whoever; whatever; however; even ~",
+"id": "N1-018"
+},
+{
+"level": "N1",
+"n": 19,
+"romaji": "de are~de are",
+"ja": "であれ～であれ",
+"meaning_en": "whether [A] or [B]",
+"id": "N1-019"
+},
+{
+"level": "N1",
+"n": 20,
+"romaji": "demo ari~demo aru",
+"ja": "でもあり～でもある",
+"meaning_en": "to also be; both… and ~",
+"id": "N1-020"
+},
+{
+"level": "N1",
+"n": 21,
+"romaji": "demo nan demo nai / kumo nan tomo nai",
+"ja": "でも何でもない / くも何ともない（でもなんでもない / くもなんともない）",
+"meaning_en": "not in the least; nothing like that",
+"id": "N1-021"
+},
+{
+"level": "N1",
+"n": 22,
+"romaji": "denakute nan darou",
+"ja": "でなくてなんだろう",
+"meaning_en": "must be; is definitely ~",
+"id": "N1-022"
+},
+{
+"level": "N1",
+"n": 23,
+"romaji": "dewa arumai ka",
+"ja": "ではあるまいか",
+"meaning_en": "isn't it; I wonder if it’s not ~",
+"id": "N1-023"
+},
+{
+"level": "N1",
+"n": 24,
+"romaji": "dewa arumai shi",
+"ja": "ではあるまいし",
+"meaning_en": "it’s not like; it isn’t as if ~",
+"id": "N1-024"
+},
+{
+"level": "N1",
+"n": 25,
+"romaji": "dewa sumanai",
+"ja": "では済まない（ではすまない）",
+"meaning_en": "it doesn’t end with just ~; it will take more than ~",
+"id": "N1-025"
+},
+{
+"level": "N1",
+"n": 26,
+"romaji": "dou nimo~nai",
+"ja": "どうにも～ない",
+"meaning_en": "not … by any means; no matter how hard one tries, cannot ~",
+"id": "N1-026"
+},
+{
+"level": "N1",
+"n": 27,
+"romaji": "ga hayai ka",
+"ja": "が早いか（がはやいか）",
+"meaning_en": "no sooner than; as soon as ~",
+"id": "N1-027"
+},
+{
+"level": "N1",
+"n": 28,
+"romaji": "ga/mo~nara, ~mo~da",
+"ja": "が/も～なら、～も～だ",
+"meaning_en": "negative connection/comparison (like father like son)",
+"id": "N1-028"
+},
+{
+"level": "N1",
+"n": 29,
+"romaji": "gamashii",
+"ja": "がましい",
+"meaning_en": "look like; sound like; approximate; similar to; somewhat like ~",
+"id": "N1-029"
+},
+{
+"level": "N1",
+"n": 30,
+"romaji": "gatera",
+"ja": "がてら",
+"meaning_en": "while; on the same occasion; at the same time; coincidentally ~",
+"id": "N1-030"
+},
+{
+"level": "N1",
+"n": 31,
+"romaji": "gotoki / gotoku / gotoshi",
+"ja": "ごとき / ごとく / ごとし",
+"meaning_en": "like; as if; the same as ~",
+"id": "N1-031"
+},
+{
+"level": "N1",
+"n": 32,
+"romaji": "gurumi",
+"ja": "ぐるみ",
+"meaning_en": "together (with); -wide",
+"id": "N1-032"
+},
+{
+"level": "N1",
+"n": 33,
+"romaji": "hame ni naru",
+"ja": "羽目になる（はめになる）",
+"meaning_en": "to get stuck with; to end up with (something unpleasant)",
+"id": "N1-033"
+},
+{
+"level": "N1",
+"n": 34,
+"romaji": "hodo no koto dewa nai",
+"ja": "ほどのことではない",
+"meaning_en": "it's not worth; no need to ~",
+"id": "N1-034"
+},
+{
+"level": "N1",
+"n": 35,
+"romaji": "hou ga mashi da",
+"ja": "ほうがましだ",
+"meaning_en": "better than; would rather ~",
+"id": "N1-035"
+},
+{
+"level": "N1",
+"n": 36,
+"romaji": "houdai",
+"ja": "放題（ほうだい）",
+"meaning_en": "doing as one pleases; to one's heart's content; leaving uncontrolled",
+"id": "N1-036"
+},
+{
+"level": "N1",
+"n": 37,
+"romaji": "ikan da / ikan dewa / ikan ni yotte wa",
+"ja": "いかんだ / いかんでは / いかんによっては",
+"meaning_en": "in accordance with; depending on; whether or not ~",
+"id": "N1-037"
+},
+{
+"level": "N1",
+"n": 38,
+"romaji": "ikan ni kakawarazu / ikan ni yorazu / ikan o towazu",
+"ja": "いかんにかかわらず / いかんによらず / いかんをとわず",
+"meaning_en": "regardless of; whether or not; doesn't matter whether ~",
+"id": "N1-038"
+},
+{
+"level": "N1",
+"n": 39,
+"romaji": "ikanaru",
+"ja": "いかなる",
+"meaning_en": "any kind of; every; whatsoever; whatever",
+"id": "N1-039"
+},
+{
+"level": "N1",
+"n": 40,
+"romaji": "ikani",
+"ja": "いかに",
+"meaning_en": "how; in what way; how much; to what extent",
+"id": "N1-040"
+},
+{
+"level": "N1",
+"n": 41,
+"romaji": "ikani mo",
+"ja": "いかにも",
+"meaning_en": "indeed; really; truly; just (like); very; extremely ~",
+"id": "N1-041"
+},
+{
+"level": "N1",
+"n": 42,
+"romaji": "izure ni shitemo / izure ni shiro / izure ni seyo",
+"ja": "いずれにしても / いずれにしろ / いずれにせよ",
+"meaning_en": "anyhow; anyway; either way; in any case ~",
+"id": "N1-042"
+},
+{
+"level": "N1",
+"n": 43,
+"romaji": "jimita",
+"ja": "じみた",
+"meaning_en": "to become; to appear like; to look like; tainted with ~",
+"id": "N1-043"
+},
+{
+"level": "N1",
+"n": 44,
+"romaji": "ka ina ka",
+"ja": "か否か（かいなか）",
+"meaning_en": "whether or not ~",
+"id": "N1-044"
+},
+{
+"level": "N1",
+"n": 45,
+"romaji": "ka to omoikiya",
+"ja": "かと思いきや（かとおもいきや）",
+"meaning_en": "contrary to expectations; or so we thought, but ~",
+"id": "N1-045"
+},
+{
+"level": "N1",
+"n": 46,
+"romaji": "kagiri da",
+"ja": "限りだ（かぎりだ）",
+"meaning_en": "to feel strongly",
+"id": "N1-046"
+},
+{
+"level": "N1",
+"n": 47,
+"romaji": "kai mo naku",
+"ja": "甲斐もなく（かいもなく）",
+"meaning_en": "despite; even though ~",
+"id": "N1-047"
+},
+{
+"level": "N1",
+"n": 48,
+"romaji": "kanousei ga aru",
+"ja": "可能性がある（かのうせいがある）",
+"meaning_en": "may/might; there’s a possibility that ~",
+"id": "N1-048"
+},
+{
+"level": "N1",
+"n": 49,
+"romaji": "kara aru / kara suru / kara no",
+"ja": "からある / からする / からの",
+"meaning_en": "at least; as much as; as many as ~",
+"id": "N1-049"
+},
+{
+"level": "N1",
+"n": 50,
+"romaji": "kare~kare",
+"ja": "かれ～かれ",
+"meaning_en": "sooner or later; more or less",
+"id": "N1-050"
+},
+{
+"level": "N1",
+"n": 51,
+"romaji": "katagata",
+"ja": "かたがた",
+"meaning_en": "while; at the same time; incidentally; for the purpose of ~",
+"id": "N1-051"
+},
+{
+"level": "N1",
+"n": 52,
+"romaji": "katawara",
+"ja": "かたわら",
+"meaning_en": "while; besides; at the same time; in addition",
+"id": "N1-052"
+},
+{
+"level": "N1",
+"n": 53,
+"romaji": "katsute",
+"ja": "かつて",
+"meaning_en": "once; before; formerly; ever; former; ex-",
+"id": "N1-053"
+},
+{
+"level": "N1",
+"n": 54,
+"romaji": "kirai ga aru",
+"ja": "嫌いがある（きらいがある）",
+"meaning_en": "bad habit; to have a tendency to ~",
+"id": "N1-054"
+},
+{
+"level": "N1",
+"n": 55,
+"romaji": "kiri ga nai",
+"ja": "切りがない（きりがない）",
+"meaning_en": "endless; boundless; going on forever; there’s no end to ~",
+"id": "N1-055"
+},
+{
+"level": "N1",
+"n": 56,
+"romaji": "kitte no",
+"ja": "きっての",
+"meaning_en": "the most / greatest … of all",
+"id": "N1-056"
+},
+{
+"level": "N1",
+"n": 57,
+"romaji": "kiwamaru / kiwamarinai",
+"ja": "極まる / 極まりない（きわまる / きわまりない）",
+"meaning_en": "extremely; very ~",
+"id": "N1-057"
+},
+{
+"level": "N1",
+"n": 58,
+"romaji": "koso are",
+"ja": "こそあれ",
+"meaning_en": "although; even though ~",
+"id": "N1-058"
+},
+{
+"level": "N1",
+"n": 59,
+"romaji": "koso sure",
+"ja": "こそすれ",
+"meaning_en": "and; although; but ~",
+"id": "N1-059"
+},
+{
+"level": "N1",
+"n": 60,
+"romaji": "koso~ga/keredo",
+"ja": "こそ「～が・けれど」",
+"meaning_en": "but; although (emphasis)",
+"id": "N1-060"
+},
+{
+"level": "N1",
+"n": 61,
+"romaji": "koto gotoku",
+"ja": "ことごとく",
+"meaning_en": "altogether; entirely; completely ~",
+"id": "N1-061"
+},
+{
+"level": "N1",
+"n": 62,
+"romaji": "koto kono ue nai / kono ue nai / kono ue naku",
+"ja": "ことこの上ない / この上ない / この上なく（ことこのうえない / このうえない / このうえなく）",
+"meaning_en": "the most of all; the best; nothing is more ... than ~",
+"id": "N1-062"
+},
+{
+"level": "N1",
+"n": 63,
+"romaji": "koto mo atte",
+"ja": "こともあって",
+"meaning_en": "partly because; also because of; plus the reason for ~",
+"id": "N1-063"
+},
+{
+"level": "N1",
+"n": 64,
+"romaji": "koto nashi ni",
+"ja": "ことなしに",
+"meaning_en": "without doing something",
+"id": "N1-064"
+},
+{
+"level": "N1",
+"n": 65,
+"romaji": "koto no nai you ni",
+"ja": "ことのないように",
+"meaning_en": "so as not to; to not ~",
+"id": "N1-065"
+},
+{
+"level": "N1",
+"n": 66,
+"romaji": "koto tote",
+"ja": "こととて",
+"meaning_en": "because; since ~",
+"id": "N1-066"
+},
+{
+"level": "N1",
+"n": 67,
+"romaji": "kurai nara",
+"ja": "くらいなら",
+"meaning_en": "rather than (do ...)",
+"id": "N1-067"
+},
+{
+"level": "N1",
+"n": 68,
+"romaji": "kurai no mono da",
+"ja": "くらいのものだ",
+"meaning_en": "only (emphasis)",
+"id": "N1-068"
+},
+{
+"level": "N1",
+"n": 69,
+"romaji": "made da / made no koto da",
+"ja": "までだ / までのことだ",
+"meaning_en": "only; just; nothing else",
+"id": "N1-069"
+},
+{
+"level": "N1",
+"n": 70,
+"romaji": "made mo nai / made mo naku",
+"ja": "までもない / までもなく",
+"meaning_en": "there's no need to; it’s not necessary to ~",
+"id": "N1-070"
+},
+{
+"level": "N1",
+"n": 71,
+"romaji": "majiki",
+"ja": "まじき",
+"meaning_en": "should not; must not ~",
+"id": "N1-071"
+},
+{
+"level": "N1",
+"n": 72,
+"romaji": "makuru",
+"ja": "まくる",
+"meaning_en": "to do over and over again; to do relentlessly",
+"id": "N1-072"
+},
+{
+"level": "N1",
+"n": 73,
+"romaji": "mamire",
+"ja": "まみれ",
+"meaning_en": "covered with; stained; smeared with ~",
+"id": "N1-073"
+},
+{
+"level": "N1",
+"n": 74,
+"romaji": "marukkiri",
+"ja": "まるっきり",
+"meaning_en": "completely; absolutely; totally; (not) at all ~",
+"id": "N1-074"
+},
+{
+"level": "N1",
+"n": 75,
+"romaji": "meku",
+"ja": "めく",
+"meaning_en": "seems; show signs of; to have the appearance of ~",
+"id": "N1-075"
+},
+{
+"level": "N1",
+"n": 76,
+"romaji": "mo douzen da",
+"ja": "も同然だ（もどうぜんだ）",
+"meaning_en": "just like; same as ~",
+"id": "N1-076"
+},
+{
+"level": "N1",
+"n": 77,
+"romaji": "mo saru koto nagara",
+"ja": "もさることながら",
+"meaning_en": "one may well say so, but~; not only... but also ~",
+"id": "N1-077"
+},
+{
+"level": "N1",
+"n": 78,
+"romaji": "mo shinai de",
+"ja": "もしないで",
+"meaning_en": "without even doing ~",
+"id": "N1-078"
+},
+{
+"level": "N1",
+"n": 79,
+"romaji": "mohaya",
+"ja": "もはや",
+"meaning_en": "already; now; no longer; not anymore",
+"id": "N1-079"
+},
+{
+"level": "N1",
+"n": 80,
+"romaji": "mono de",
+"ja": "もので",
+"meaning_en": "because; for that reason",
+"id": "N1-080"
+},
+{
+"level": "N1",
+"n": 81,
+"romaji": "mono o",
+"ja": "ものを",
+"meaning_en": "if only; I wish; I'm sorry it's not actually (regret)",
+"id": "N1-081"
+},
+{
+"level": "N1",
+"n": 82,
+"romaji": "mono to omowareru / mono to mirareru",
+"ja": "ものと思われる / ものと見られる（ものとおもわれる / ものとみられる）",
+"meaning_en": "to think; to suppose; it is believed/expected that ~",
+"id": "N1-082"
+},
+{
+"level": "N1",
+"n": 83,
+"romaji": "mono to suru",
+"ja": "ものとする",
+"meaning_en": "shall; to assume; understood as ~",
+"id": "N1-083"
+},
+{
+"level": "N1",
+"n": 84,
+"romaji": "mono toshite",
+"ja": "ものとして",
+"meaning_en": "to assume; to suppose; on the presumption that ~",
+"id": "N1-084"
+},
+{
+"level": "N1",
+"n": 85,
+"romaji": "moshikuwa",
+"ja": "もしくは",
+"meaning_en": "or; otherwise",
+"id": "N1-085"
+},
+{
+"level": "N1",
+"n": 86,
+"romaji": "n bakari ni",
+"ja": "んばかりに",
+"meaning_en": "as if; as though ~",
+"id": "N1-086"
+},
+{
+"level": "N1",
+"n": 87,
+"romaji": "n ga tame ni",
+"ja": "んがために",
+"meaning_en": "in order to ~",
+"id": "N1-087"
+},
+{
+"level": "N1",
+"n": 88,
+"romaji": "nagara ni / nagara no",
+"ja": "ながらに / ながらの",
+"meaning_en": "while; during; without change; performed in this condition",
+"id": "N1-088"
+},
+{
+"level": "N1",
+"n": 89,
+"romaji": "nai made mo",
+"ja": "ないまでも",
+"meaning_en": "not to say; although it does not reach the level of ~",
+"id": "N1-089"
+},
+{
+"level": "N1",
+"n": 90,
+"romaji": "nai mono demo nai",
+"ja": "ないものでもない",
+"meaning_en": "is not entirely impossible",
+"id": "N1-090"
+},
+{
+"level": "N1",
+"n": 91,
+"romaji": "nai mono ka / nai mono darou ka",
+"ja": "ないものか / ないものだろうか",
+"meaning_en": "isn't there; can’t we…?; can’t I…?",
+"id": "N1-091"
+},
+{
+"level": "N1",
+"n": 92,
+"romaji": "nai tomo kagiranai",
+"ja": "ないとも限らない（ないともかぎらない）",
+"meaning_en": "not necessarily; I can't say that; maybe; might ~",
+"id": "N1-092"
+},
+{
+"level": "N1",
+"n": 93,
+"romaji": "nakushite wa",
+"ja": "なくしては",
+"meaning_en": "cannot do without ~",
+"id": "N1-093"
+},
+{
+"level": "N1",
+"n": 94,
+"romaji": "nami",
+"ja": "並み（なみ）",
+"meaning_en": "average; ordinary; same level as; equal to; on par with ~",
+"id": "N1-094"
+},
+{
+"level": "N1",
+"n": 95,
+"romaji": "nan to iu / nanto / nante",
+"ja": "なんという / なんと / なんて",
+"meaning_en": "how (beautiful, etc.); what a ~",
+"id": "N1-095"
+},
+{
+"level": "N1",
+"n": 96,
+"romaji": "nani shiro",
+"ja": "何しろ（なにしろ）",
+"meaning_en": "at any rate; after all; anyhow; anyway; in any case; because; as you know ~",
+"id": "N1-096"
+},
+{
+"level": "N1",
+"n": 97,
+"romaji": "nara dewa",
+"ja": "ならでは",
+"meaning_en": "distinctive of; uniquely applying to; special to ~",
+"id": "N1-097"
+},
+{
+"level": "N1",
+"n": 98,
+"romaji": "nara iza shirazu / wa iza shirazu",
+"ja": "ならいざしらず / はいざしらず",
+"meaning_en": "I don't know about ... but; it may be possible for ... but ~",
+"id": "N1-098"
+},
+{
+"level": "N1",
+"n": 99,
+"romaji": "nari",
+"ja": "なり",
+"meaning_en": "as soon as; right after ~",
+"id": "N1-099"
+},
+{
+"level": "N1",
+"n": 100,
+"romaji": "nari ni / nari no",
+"ja": "なりに / なりの",
+"meaning_en": "suitable; in one's own way/style",
+"id": "N1-100"
+},
+{
+"level": "N1",
+"n": 101,
+"romaji": "nari tomo",
+"ja": "なりとも",
+"meaning_en": "at least; even just a little (adverbial particle)",
+"id": "N1-101"
+},
+{
+"level": "N1",
+"n": 102,
+"romaji": "nari~nari",
+"ja": "なり～なり",
+"meaning_en": "[A] or [B] or something; for instance ~",
+"id": "N1-102"
+},
+{
+"level": "N1",
+"n": 103,
+"romaji": "nashi ni / nashi de",
+"ja": "なしに / なしで",
+"meaning_en": "without; without doing ~",
+"id": "N1-103"
+},
+{
+"level": "N1",
+"n": 104,
+"romaji": "ni",
+"ja": "に",
+"meaning_en": "and; in addition to; the combination of ~",
+"id": "N1-104"
+},
+{
+"level": "N1",
+"n": 105,
+"romaji": "ni atai suru",
+"ja": "に値する（にあたいする）",
+"meaning_en": "to be worth; to be worthy of; to deserve; to merit ~",
+"id": "N1-105"
+},
+{
+"level": "N1",
+"n": 106,
+"romaji": "ni atte",
+"ja": "にあって",
+"meaning_en": "at; on; during; in the condition of ~",
+"id": "N1-106"
+},
+{
+"level": "N1",
+"n": 107,
+"romaji": "ni hikikae",
+"ja": "に引き換え（にひきかえ）",
+"meaning_en": "compared to; in contrast to; unlike; while; whereas ~",
+"id": "N1-107"
+},
+{
+"level": "N1",
+"n": 108,
+"romaji": "ni itaru / ni itatta",
+"ja": "に至る / に至った（にいたる / にいたった）",
+"meaning_en": "leads to; come to a conclusion",
+"id": "N1-108"
+},
+{
+"level": "N1",
+"n": 109,
+"romaji": "ni itaru made",
+"ja": "に至るまで（にいたるまで）",
+"meaning_en": "as far as; up until; everything from ... to ~",
+"id": "N1-109"
+},
+{
+"level": "N1",
+"n": 110,
+"romaji": "ni itattemo",
+"ja": "に至っても（にいたっても）",
+"meaning_en": "even if; even though; although something reached the point ~",
+"id": "N1-110"
+},
+{
+"level": "N1",
+"n": 111,
+"romaji": "ni ittate wa",
+"ja": "に至っては（にいたっては）",
+"meaning_en": "when it comes to; as for ~",
+"id": "N1-111"
+},
+{
+"level": "N1",
+"n": 112,
+"romaji": "ni iwasereba",
+"ja": "に言わせれば（にいわせれば）",
+"meaning_en": "if you ask; if one may say ~",
+"id": "N1-112"
+},
+{
+"level": "N1",
+"n": 113,
+"romaji": "ni kagitta koto dewa nai",
+"ja": "に限ったことではない（にかぎったことではない）",
+"meaning_en": "not limited to only ~",
+"id": "N1-113"
+},
+{
+"level": "N1",
+"n": 114,
+"romaji": "ni kakatte wa / ni kakattara / ni kakaru to / kakareba",
+"ja": "にかかっては / にかかったら / にかかると / かかれば",
+"meaning_en": "when handled by (N), becomes a completely different result",
+"id": "N1-114"
+},
+{
+"level": "N1",
+"n": 115,
+"romaji": "ni kakatteiru",
+"ja": "にかかっている",
+"meaning_en": "depending on; to depend on; whether or not",
+"id": "N1-115"
+},
+{
+"level": "N1",
+"n": 116,
+"romaji": "ni kako tsukete",
+"ja": "にかこつけて",
+"meaning_en": "to use as a pretext; to use as an excuse",
+"id": "N1-116"
+},
+{
+"level": "N1",
+"n": 117,
+"romaji": "ni kamakete",
+"ja": "にかまけて",
+"meaning_en": "to be too busy; to focus / concentrate only on ~",
+"id": "N1-117"
+},
+{
+"level": "N1",
+"n": 118,
+"romaji": "ni katakunai",
+"ja": "に難くない（にかたくない）",
+"meaning_en": "easy to do; it’s not hard to (imagine, understand, guess)",
+"id": "N1-118"
+},
+{
+"level": "N1",
+"n": 119,
+"romaji": "ni matsuwaru",
+"ja": "にまつわる",
+"meaning_en": "to be related to; to concern; associated with ~",
+"id": "N1-119"
+},
+{
+"level": "N1",
+"n": 120,
+"romaji": "ni nottotte",
+"ja": "に則って（にのっとって）",
+"meaning_en": "based on; according to; in accordance with ~",
+"id": "N1-120"
+},
+{
+"level": "N1",
+"n": 121,
+"romaji": "ni sakigakete",
+"ja": "に先駆けて（にさきがけて）",
+"meaning_en": "prior to; to be the first (pioneer); being ahead of ~",
+"id": "N1-121"
+},
+{
+"level": "N1",
+"n": 122,
+"romaji": "ni shinobinai",
+"ja": "に忍びない（にしのびない）",
+"meaning_en": "cannot bring oneself (to do); unable to bear ~",
+"id": "N1-122"
+},
+{
+"level": "N1",
+"n": 123,
+"romaji": "ni shita tokoro de / to shita tokoro de",
+"ja": "にしたところで / としたところで",
+"meaning_en": "even if; even supposing that ~",
+"id": "N1-123"
+},
+{
+"level": "N1",
+"n": 124,
+"romaji": "ni shite",
+"ja": "にして",
+"meaning_en": "at / on / under certain conditions (time, position, age, number of times)",
+"id": "N1-124"
+},
+{
+"level": "N1",
+"n": 125,
+"romaji": "ni sokushite",
+"ja": "に即して（にそくして）",
+"meaning_en": "according to; in keeping with; to be based on ~",
+"id": "N1-125"
+},
+{
+"level": "N1",
+"n": 126,
+"romaji": "ni taeru / ni taenai",
+"ja": "に耐える / に耐えない（にたえる / にたえない）",
+"meaning_en": "worth doing; can do; cannot bear doing ~",
+"id": "N1-126"
+},
+{
+"level": "N1",
+"n": 127,
+"romaji": "ni taranai / ni tarinai",
+"ja": "に足らない / に足りない（にたらない / にたりない）",
+"meaning_en": "cannot; not worthy; not worth doing ~",
+"id": "N1-127"
+},
+{
+"level": "N1",
+"n": 128,
+"romaji": "ni taru / ni tariru",
+"ja": "に足る / に足りる（にたる / にたりる）",
+"meaning_en": "can do; worthy; worth doing",
+"id": "N1-128"
+},
+{
+"level": "N1",
+"n": 129,
+"romaji": "ni terashite",
+"ja": "に照らして（にてらして）",
+"meaning_en": "according to; in view of; in light of ~",
+"id": "N1-129"
+},
+{
+"level": "N1",
+"n": 130,
+"romaji": "ni todomarazu",
+"ja": "にとどまらず",
+"meaning_en": "not limited to; not only… but also ~",
+"id": "N1-130"
+},
+{
+"level": "N1",
+"n": 131,
+"romaji": "ni wa muri ga aru",
+"ja": "には無理がある（にはむりがある）",
+"meaning_en": "difficult to do; is unreasonable / unrealistic / impossible",
+"id": "N1-131"
+},
+{
+"level": "N1",
+"n": 132,
+"romaji": "ni yorazu",
+"ja": "によらず",
+"meaning_en": "regardless of ~",
+"id": "N1-132"
+},
+{
+"level": "N1",
+"n": 133,
+"romaji": "ni~o kasanete",
+"ja": "に～を重ねて（に～をかさねて）",
+"meaning_en": "success after continuous (effort, work, adjustments, etc.)",
+"id": "N1-133"
+},
+{
+"level": "N1",
+"n": 134,
+"romaji": "nimo hodo ga aru",
+"ja": "にもほどがある",
+"meaning_en": "there is a limit to what is acceptable; to go too far",
+"id": "N1-134"
+},
+{
+"level": "N1",
+"n": 135,
+"romaji": "nimo mashite",
+"ja": "にも増して（にもまして）",
+"meaning_en": "more than…; above ~",
+"id": "N1-135"
+},
+{
+"level": "N1",
+"n": 136,
+"romaji": "niwa ataranai",
+"ja": "には当たらない（にはあたらない）",
+"meaning_en": "it’s not worth; there’s no need to; does not correspond to ~",
+"id": "N1-136"
+},
+{
+"level": "N1",
+"n": 137,
+"romaji": "niwa oyobanai",
+"ja": "には及ばない（にはおよばない）",
+"meaning_en": "there is no need to; unnecessary; no match for ~",
+"id": "N1-137"
+},
+{
+"level": "N1",
+"n": 138,
+"romaji": "no itari",
+"ja": "の至り（のいたり）",
+"meaning_en": "utmost; extremely ~",
+"id": "N1-138"
+},
+{
+"level": "N1",
+"n": 139,
+"romaji": "no kiwami",
+"ja": "の極み（のきわみ）",
+"meaning_en": "utmost; extremely ~",
+"id": "N1-139"
+},
+{
+"level": "N1",
+"n": 140,
+"romaji": "no nan notte",
+"ja": "のなんのって",
+"meaning_en": "extremely ~ (cannot be expressed in words)",
+"id": "N1-140"
+},
+{
+"level": "N1",
+"n": 141,
+"romaji": "no yara / mono yara / koto yara",
+"ja": "のやら / ものやら / ことやら",
+"meaning_en": "I wonder...; unsure; I don’t know ~",
+"id": "N1-141"
+},
+{
+"level": "N1",
+"n": 142,
+"romaji": "no yara~no yara",
+"ja": "のやら～のやら",
+"meaning_en": "or ~ (I don't know)",
+"id": "N1-142"
+},
+{
+"level": "N1",
+"n": 143,
+"romaji": "o fumaete",
+"ja": "を踏まえて（をふまえて）",
+"meaning_en": "to be based on; to take into account ~",
+"id": "N1-143"
+},
+{
+"level": "N1",
+"n": 144,
+"romaji": "o hete",
+"ja": "を経て（をへて）",
+"meaning_en": "through; by way of; after; via ~",
+"id": "N1-144"
+},
+{
+"level": "N1",
+"n": 145,
+"romaji": "o hikaete",
+"ja": "を控えて（をひかえて）",
+"meaning_en": "to be soon; the time has come to; nearby; ahead of ~",
+"id": "N1-145"
+},
+{
+"level": "N1",
+"n": 146,
+"romaji": "o ii koto ni",
+"ja": "をいいことに",
+"meaning_en": "to take advantage of ~",
+"id": "N1-146"
+},
+{
+"level": "N1",
+"n": 147,
+"romaji": "o kaerimizu / mo kaerimizu",
+"ja": "を顧みず / も顧みず（をかえりみず / もかえりみず）",
+"meaning_en": "despite; without considering; not worrying about; regardless of ~",
+"id": "N1-147"
+},
+{
+"level": "N1",
+"n": 148,
+"romaji": "o kagiri ni",
+"ja": "を限りに（をかぎりに）",
+"meaning_en": "starting from; the last time (ending a continued action)",
+"id": "N1-148"
+},
+{
+"level": "N1",
+"n": 149,
+"romaji": "o kanete",
+"ja": "を兼ねて（をかねて）",
+"meaning_en": "also for the purpose of ~",
+"id": "N1-149"
+},
+{
+"level": "N1",
+"n": 150,
+"romaji": "o kawakiri ni",
+"ja": "を皮切りに（をかわきりに）",
+"meaning_en": "one after another; starting with ~",
+"id": "N1-150"
+},
+{
+"level": "N1",
+"n": 151,
+"romaji": "o ki ni",
+"ja": "を機に（をきに）",
+"meaning_en": "as an opportunity/chance to ~",
+"id": "N1-151"
+},
+{
+"level": "N1",
+"n": 152,
+"romaji": "o kinji enai",
+"ja": "を禁じ得ない（をきんじえない）",
+"meaning_en": "can’t help but; can’t refrain from ~",
+"id": "N1-152"
+},
+{
+"level": "N1",
+"n": 153,
+"romaji": "o mono tomo sezuni",
+"ja": "をものともせずに",
+"meaning_en": "in defiance of; not losing to / afraid / worrying about ~",
+"id": "N1-153"
+},
+{
+"level": "N1",
+"n": 154,
+"romaji": "o motte / o mochimashite",
+"ja": "をもって / をもちまして",
+"meaning_en": "by means of; with; on / at / as of (time)",
+"id": "N1-154"
+},
+{
+"level": "N1",
+"n": 155,
+"romaji": "o oite~nai",
+"ja": "をおいて～ない",
+"meaning_en": "only; can only be; there is no alternative, only ~",
+"id": "N1-155"
+},
+{
+"level": "N1",
+"n": 156,
+"romaji": "o oshite / o oshikitte",
+"ja": "を押して / を押し切って（をおして / をおしきって）",
+"meaning_en": "to overcome (opposition); to push past ~",
+"id": "N1-156"
+},
+{
+"level": "N1",
+"n": 157,
+"romaji": "o sakai ni",
+"ja": "を境に（をさかいに）",
+"meaning_en": "since ~ (indicates a large change before & after)",
+"id": "N1-157"
+},
+{
+"level": "N1",
+"n": 158,
+"romaji": "o yogi naku sareru",
+"ja": "を余儀なくされる（をよぎなくされる）",
+"meaning_en": "to be forced to do something because one has no other choice",
+"id": "N1-158"
+},
+{
+"level": "N1",
+"n": 159,
+"romaji": "o yoso ni",
+"ja": "をよそに",
+"meaning_en": "despite; without regards to ~",
+"id": "N1-159"
+},
+{
+"level": "N1",
+"n": 160,
+"romaji": "o zentei toshite",
+"ja": "を前提として（をぜんていとして）",
+"meaning_en": "with the intention to; on the condition / assumption ~",
+"id": "N1-160"
+},
+{
+"level": "N1",
+"n": 161,
+"romaji": "omoi o suru",
+"ja": "思いをする（おもいをする）",
+"meaning_en": "to think; to feel ~",
+"id": "N1-161"
+},
+{
+"level": "N1",
+"n": 162,
+"romaji": "ori ni",
+"ja": "折に（おりに）",
+"meaning_en": "when; at the time; on the occasion ~",
+"id": "N1-162"
+},
+{
+"level": "N1",
+"n": 163,
+"romaji": "oyoso",
+"ja": "およそ",
+"meaning_en": "about; roughly; generally; approximately; completely ~",
+"id": "N1-163"
+},
+{
+"level": "N1",
+"n": 164,
+"romaji": "sa",
+"ja": "さ",
+"meaning_en": "ending particle; indicates assertion",
+"id": "N1-164"
+},
+{
+"level": "N1",
+"n": 165,
+"romaji": "samo",
+"ja": "さも",
+"meaning_en": "really (seem, appear, etc.); truly; as if ~",
+"id": "N1-165"
+},
+{
+"level": "N1",
+"n": 166,
+"romaji": "samonaito",
+"ja": "さもないと",
+"meaning_en": "otherwise; or else; if not ~",
+"id": "N1-166"
+},
+{
+"level": "N1",
+"n": 167,
+"romaji": "sazo",
+"ja": "さぞ",
+"meaning_en": "surely; certainly; no doubt; indeed ~",
+"id": "N1-167"
+},
+{
+"level": "N1",
+"n": 168,
+"romaji": "shimatsu da",
+"ja": "始末だ（しまつだ）",
+"meaning_en": "end up; in the end; as a result (negative)",
+"id": "N1-168"
+},
+{
+"level": "N1",
+"n": 169,
+"romaji": "soba kara",
+"ja": "そばから",
+"meaning_en": "as soon as; right after ~",
+"id": "N1-169"
+},
+{
+"level": "N1",
+"n": 170,
+"romaji": "sobireru",
+"ja": "そびれる",
+"meaning_en": "to miss a chance; to fail to do ~",
+"id": "N1-170"
+},
+{
+"level": "N1",
+"n": 171,
+"romaji": "sokonau / sokoneru / sonjiru",
+"ja": "損なう / 損ねる / 損じる（そこなう / そこねる / そんじる）",
+"meaning_en": "to do something wrong; by mistake; to miss a chance; to fail to ~",
+"id": "N1-171"
+},
+{
+"level": "N1",
+"n": 172,
+"romaji": "sube ga nai",
+"ja": "術がない（すべがない）",
+"meaning_en": "there is no way / means; cannot do ~",
+"id": "N1-172"
+},
+{
+"level": "N1",
+"n": 173,
+"romaji": "sura / de sura",
+"ja": "すら / ですら",
+"meaning_en": "even ~ (with emphasis)",
+"id": "N1-173"
+},
+{
+"level": "N1",
+"n": 174,
+"romaji": "ta hazumi ni / ta hyoushi ni",
+"ja": "た弾みに / た拍子に（たはずみに / たひょうしに）",
+"meaning_en": "the moment [A], unintentionally / inadvertently caused something to happen",
+"id": "N1-174"
+},
+{
+"level": "N1",
+"n": 175,
+"romaji": "ta koto ni suru / ta koto ni naru",
+"ja": "たことにする / たことになる",
+"meaning_en": "pretend to; see things as untrue; contrary to the truth ~",
+"id": "N1-175"
+},
+{
+"level": "N1",
+"n": 176,
+"romaji": "ta tokoro de",
+"ja": "たところで",
+"meaning_en": "even if; no matter (who, what, when, where, why, how)",
+"id": "N1-176"
+},
+{
+"level": "N1",
+"n": 177,
+"romaji": "ta tsumori wa nai",
+"ja": "たつもりはない",
+"meaning_en": "have no intention to / didn't mean to ~",
+"id": "N1-177"
+},
+{
+"level": "N1",
+"n": 178,
+"romaji": "tada~nomi da",
+"ja": "ただ～のみだ",
+"meaning_en": "all we can do is; can do nothing but; only ~",
+"id": "N1-178"
+},
+{
+"level": "N1",
+"n": 179,
+"romaji": "tameshi ga nai",
+"ja": "ためしがない",
+"meaning_en": "is never the case; has never happened; I have never seen or heard of ~",
+"id": "N1-179"
+},
+{
+"level": "N1",
+"n": 180,
+"romaji": "tara saigo / taga saigo",
+"ja": "たら最後 / たが最後（たらさいご / たがさいご）",
+"meaning_en": "if you do... negative result",
+"id": "N1-180"
+},
+{
+"level": "N1",
+"n": 181,
+"romaji": "tara~tade",
+"ja": "たら～たで",
+"meaning_en": "if / in the case... of course / should ~",
+"id": "N1-181"
+},
+{
+"level": "N1",
+"n": 182,
+"romaji": "tara~tokoro da",
+"ja": "たら～ところだ",
+"meaning_en": "if... (counterfactual condition), then would be ~",
+"id": "N1-182"
+},
+{
+"level": "N1",
+"n": 183,
+"romaji": "tari tomo",
+"ja": "たりとも",
+"meaning_en": "not even; not any ~",
+"id": "N1-183"
+},
+{
+"level": "N1",
+"n": 184,
+"romaji": "taru mono / taru",
+"ja": "たるもの / たる",
+"meaning_en": "(those) who are; (that) which is; in the capacity of ... should ~",
+"id": "N1-184"
+},
+{
+"level": "N1",
+"n": 185,
+"romaji": "te kanawanai",
+"ja": "て敵わない（てかなわない）",
+"meaning_en": "can't bear to; unable to; troublesome to; can’t stand to ~",
+"id": "N1-185"
+},
+{
+"level": "N1",
+"n": 186,
+"romaji": "te kara to iu mono",
+"ja": "てからというもの",
+"meaning_en": "ever since ~",
+"id": "N1-186"
+},
+{
+"level": "N1",
+"n": 187,
+"romaji": "te miseru",
+"ja": "てみせる",
+"meaning_en": "I’ll do my best; I'll definitely do; I'll show you ~",
+"id": "N1-187"
+},
+{
+"level": "N1",
+"n": 188,
+"romaji": "te shikaru beki da",
+"ja": "てしかるべきだ",
+"meaning_en": "should; appropriate; it is natural to do ~",
+"id": "N1-188"
+},
+{
+"level": "N1",
+"n": 189,
+"romaji": "te sumu koto dewa nai",
+"ja": "て済むことではない（てすむことではない）",
+"meaning_en": "~ is not enough to solve the problem; cannot be resolved by ~",
+"id": "N1-189"
+},
+{
+"level": "N1",
+"n": 190,
+"romaji": "te yamanai",
+"ja": "てやまない",
+"meaning_en": "always; never stop; can’t help but ~",
+"id": "N1-190"
+},
+{
+"level": "N1",
+"n": 191,
+"romaji": "temae",
+"ja": "手前（てまえ）",
+"meaning_en": "considering; before; in front of; one’s standpoint",
+"id": "N1-191"
+},
+{
+"level": "N1",
+"n": 192,
+"romaji": "temo dou ni mo naranai",
+"ja": "てもどうにもならない",
+"meaning_en": "it's no use; can't do anything",
+"id": "N1-192"
+},
+{
+"level": "N1",
+"n": 193,
+"romaji": "temo sashitsukaenai",
+"ja": "ても差し支えない（てもさしつかえない）",
+"meaning_en": "can ~; it’s okay if ~ (indicates permission or compromise)",
+"id": "N1-193"
+},
+{
+"level": "N1",
+"n": 194,
+"romaji": "temo shiranai",
+"ja": "ても知らない（てもしらない）",
+"meaning_en": "if (you) continue... you'll end up / I don't care about it",
+"id": "N1-194"
+},
+{
+"level": "N1",
+"n": 195,
+"romaji": "to aimatte",
+"ja": "と相まって（とあいまって）",
+"meaning_en": "together with..., more; because of the influence of..., more ~",
+"id": "N1-195"
+},
+{
+"level": "N1",
+"n": 196,
+"romaji": "to areba",
+"ja": "とあれば",
+"meaning_en": "if it is the case that; if ~",
+"id": "N1-196"
+},
+{
+"level": "N1",
+"n": 197,
+"romaji": "to atte",
+"ja": "とあって",
+"meaning_en": "due to the fact that; because of ~",
+"id": "N1-197"
+},
+{
+"level": "N1",
+"n": 198,
+"romaji": "to bakari ni",
+"ja": "とばかりに",
+"meaning_en": "as if to say; as though~",
+"id": "N1-198"
+},
+{
+"level": "N1",
+"n": 199,
+"romaji": "to ie domo",
+"ja": "といえども",
+"meaning_en": "even if; even though; despite ~",
+"id": "N1-199"
+},
+{
+"level": "N1",
+"n": 200,
+"romaji": "to ienaku mo nai",
+"ja": "と言えなくもない（といえなくもない）",
+"meaning_en": "one can even say that; it can also be said that ~",
+"id": "N1-200"
+},
+{
+"level": "N1",
+"n": 201,
+"romaji": "to ii~to ii",
+"ja": "といい～といい",
+"meaning_en": "both ... and; not only ... also; whether it be ... or ~",
+"id": "N1-201"
+},
+{
+"level": "N1",
+"n": 202,
+"romaji": "to ittara nai",
+"ja": "といったらない",
+"meaning_en": "extremely; very; nothing more ... than this; as ... as it could possibly be",
+"id": "N1-202"
+},
+{
+"level": "N1",
+"n": 203,
+"romaji": "to iu",
+"ja": "という",
+"meaning_en": "all; every single ~ (no exceptions)",
+"id": "N1-203"
+},
+{
+"level": "N1",
+"n": 204,
+"romaji": "to iu ka~to iu ka",
+"ja": "というか～というか",
+"meaning_en": "or rather; or perhaps I should say; I mean ~",
+"id": "N1-204"
+},
+{
+"level": "N1",
+"n": 205,
+"romaji": "to iu mono",
+"ja": "というもの",
+"meaning_en": "during; for; since; over a period of time",
+"id": "N1-205"
+},
+{
+"level": "N1",
+"n": 206,
+"romaji": "to iu tokoro da / to itta tokoro da",
+"ja": "というところだ / といったところだ",
+"meaning_en": "at the most; no more than; at best; roughly; about ~",
+"id": "N1-206"
+},
+{
+"level": "N1",
+"n": 207,
+"romaji": "to iu wake da",
+"ja": "というわけだ",
+"meaning_en": "that's why; no wonder; this means; it is the case that ~",
+"id": "N1-207"
+},
+{
+"level": "N1",
+"n": 208,
+"romaji": "to iu wake dewa nai",
+"ja": "というわけではない",
+"meaning_en": "it’s not that; it doesn’t mean that ~",
+"id": "N1-208"
+},
+{
+"level": "N1",
+"n": 209,
+"romaji": "to iwazu~to iwazu",
+"ja": "といわず～といわず",
+"meaning_en": "both; not only A or B, but (overall) ~",
+"id": "N1-209"
+},
+{
+"level": "N1",
+"n": 210,
+"romaji": "to kiteiru",
+"ja": "ときている",
+"meaning_en": "because of ~",
+"id": "N1-210"
+},
+{
+"level": "N1",
+"n": 211,
+"romaji": "to miru to",
+"ja": "とみると",
+"meaning_en": "as soon as one realizes ..., then ~",
+"id": "N1-211"
+},
+{
+"level": "N1",
+"n": 212,
+"romaji": "to miru ya",
+"ja": "と見るや（とみるや）",
+"meaning_en": "at the sight of; upon seeing; after confirming ~",
+"id": "N1-212"
+},
+{
+"level": "N1",
+"n": 213,
+"romaji": "to naru to / to nareba",
+"ja": "となると / となれば",
+"meaning_en": "when it comes to; in such a case; if that happens",
+"id": "N1-213"
+},
+{
+"level": "N1",
+"n": 214,
+"romaji": "to sareru",
+"ja": "とされる",
+"meaning_en": "is considered to; it is said that ~",
+"id": "N1-214"
+},
+{
+"level": "N1",
+"n": 215,
+"romaji": "tokitara",
+"ja": "ときたら",
+"meaning_en": "when it comes to; concerning ~",
+"id": "N1-215"
+},
+{
+"level": "N1",
+"n": 216,
+"romaji": "tokoro o",
+"ja": "ところを",
+"meaning_en": "although (it is a certain time/condition); even though normally",
+"id": "N1-216"
+},
+{
+"level": "N1",
+"n": 217,
+"romaji": "tomo arou mono ga",
+"ja": "ともあろうものが",
+"meaning_en": "of all people (expression showing surprise at a high standing person's misbehavior)",
+"id": "N1-217"
+},
+{
+"level": "N1",
+"n": 218,
+"romaji": "tomo naku / tomo nashi ni",
+"ja": "ともなく / ともなしに",
+"meaning_en": "somehow; without knowing; without thinking; unconsciously ~",
+"id": "N1-218"
+},
+{
+"level": "N1",
+"n": 219,
+"romaji": "tomo sureba",
+"ja": "ともすれば",
+"meaning_en": "apt to (do); tend to; liable to; prone to ~",
+"id": "N1-219"
+},
+{
+"level": "N1",
+"n": 220,
+"romaji": "tomo~tomo",
+"ja": "とも～とも",
+"meaning_en": "unable to draw a conclusion; unable to judge",
+"id": "N1-220"
+},
+{
+"level": "N1",
+"n": 221,
+"romaji": "toriwake",
+"ja": "とりわけ",
+"meaning_en": "especially; above all ~",
+"id": "N1-221"
+},
+{
+"level": "N1",
+"n": 222,
+"romaji": "toshita koto ga",
+"ja": "としたことが",
+"meaning_en": "of all people, who would have thought?",
+"id": "N1-222"
+},
+{
+"level": "N1",
+"n": 223,
+"romaji": "tossa ni",
+"ja": "とっさに",
+"meaning_en": "at once; right away; promptly",
+"id": "N1-223"
+},
+{
+"level": "N1",
+"n": 224,
+"romaji": "tote",
+"ja": "とて",
+"meaning_en": "even; even if/though ~",
+"id": "N1-224"
+},
+{
+"level": "N1",
+"n": 225,
+"romaji": "towa",
+"ja": "とは",
+"meaning_en": "I didn't know; I was surprised that; the fact that ~",
+"id": "N1-225"
+},
+{
+"level": "N1",
+"n": 226,
+"romaji": "towa ie",
+"ja": "とはいえ",
+"meaning_en": "though; although; be that as it may; nonetheless",
+"id": "N1-226"
+},
+{
+"level": "N1",
+"n": 227,
+"romaji": "towa kurabemono ni naranai",
+"ja": "とは比べものにならない（とはくらべものにならない）",
+"meaning_en": "can't compare with ~",
+"id": "N1-227"
+},
+{
+"level": "N1",
+"n": 228,
+"romaji": "towa utte kawatte / to wa utte kawari",
+"ja": "とは打って変わって / とは打って変わり（とはうってかわって / とはうってかわり）",
+"meaning_en": "unlike; totally different; very different from ~",
+"id": "N1-228"
+},
+{
+"level": "N1",
+"n": 229,
+"romaji": "tsu~tsu",
+"ja": "つ～つ",
+"meaning_en": "and ~ (indicates two contrasting actions)",
+"id": "N1-229"
+},
+{
+"level": "N1",
+"n": 230,
+"romaji": "tsukusu",
+"ja": "尽くす（つくす）",
+"meaning_en": "to use up (completely without anything remaining); to exhaust; to run out of ~",
+"id": "N1-230"
+},
+{
+"level": "N1",
+"n": 231,
+"romaji": "tteba / ttara",
+"ja": "ってば / ったら",
+"meaning_en": "speaking of; I told you already; come on (annoyance / dissatisfaction)",
+"id": "N1-231"
+},
+{
+"level": "N1",
+"n": 232,
+"romaji": "uchi ni hairanai",
+"ja": "うちに入らない（うちにはいらない）",
+"meaning_en": "not really; can't be regarded as ~",
+"id": "N1-232"
+},
+{
+"level": "N1",
+"n": 233,
+"romaji": "wa",
+"ja": "わ",
+"meaning_en": "feminine sentence ending particle",
+"id": "N1-233"
+},
+{
+"level": "N1",
+"n": 234,
+"romaji": "wa dou de are",
+"ja": "はどうであれ",
+"meaning_en": "however; whatever ~",
+"id": "N1-234"
+},
+{
+"level": "N1",
+"n": 235,
+"romaji": "wa oroka",
+"ja": "はおろか",
+"meaning_en": "let alone; not to mention; needless to say ~",
+"id": "N1-235"
+},
+{
+"level": "N1",
+"n": 236,
+"romaji": "wa sateoki",
+"ja": "はさておき",
+"meaning_en": "setting aside ~",
+"id": "N1-236"
+},
+{
+"level": "N1",
+"n": 237,
+"romaji": "wa socchinoke de / o socchinoke de",
+"ja": "はそっちのけで / をそっちのけで",
+"meaning_en": "ignoring (one thing) for (another); instead of ~",
+"id": "N1-237"
+},
+{
+"level": "N1",
+"n": 238,
+"romaji": "wa~wade",
+"ja": "わ〜わで",
+"meaning_en": "and (listing negative things happening at the same time)",
+"id": "N1-238"
+},
+{
+"level": "N1",
+"n": 239,
+"romaji": "ya ina ya",
+"ja": "や否や（やいなや）",
+"meaning_en": "as soon as; the moment ~",
+"id": "N1-239"
+},
+{
+"level": "N1",
+"n": 240,
+"romaji": "ya shinai",
+"ja": "やしない",
+"meaning_en": "should do, but don't; absolutely not; there's no way ~",
+"id": "N1-240"
+},
+{
+"level": "N1",
+"n": 241,
+"romaji": "yare~yare",
+"ja": "やれ～やれ",
+"meaning_en": "pattern to give two representative examples (usually negative)",
+"id": "N1-241"
+},
+{
+"level": "N1",
+"n": 242,
+"romaji": "you ga / you to",
+"ja": "ようが / ようと",
+"meaning_en": "even if; no matter how/what ~",
+"id": "N1-242"
+},
+{
+"level": "N1",
+"n": 243,
+"romaji": "you ga~you ga / you to~you to",
+"ja": "ようが～ようが / ようと～ようと",
+"meaning_en": "no matter; whether; even if [A] or [B]",
+"id": "N1-243"
+},
+{
+"level": "N1",
+"n": 244,
+"romaji": "you ni yotte wa / you dewa",
+"ja": "ようによっては / ようでは",
+"meaning_en": "depending on the way; depending on how; according to how ~",
+"id": "N1-244"
+},
+{
+"level": "N1",
+"n": 245,
+"romaji": "you nimo~nai",
+"ja": "ようにも～ない",
+"meaning_en": "even if I wanted to… I couldn’t ~",
+"id": "N1-245"
+},
+{
+"level": "N1",
+"n": 246,
+"romaji": "you to~mai to / you ga~mai ga",
+"ja": "ようと～まいと / ようが～まいが",
+"meaning_en": "whether or not; regardless",
+"id": "N1-246"
+},
+{
+"level": "N1",
+"n": 247,
+"romaji": "yue ni",
+"ja": "ゆえに",
+"meaning_en": "therefore; consequently; because of; due to ~",
+"id": "N1-247"
+},
+{
+"level": "N1",
+"n": 248,
+"romaji": "zo / ze",
+"ja": "ぞ・ぜ",
+"meaning_en": "ending particle; adds force or indicates command",
+"id": "N1-248"
+},
+{
+"level": "N1",
+"n": 249,
+"romaji": "zu jimai",
+"ja": "ずじまい",
+"meaning_en": "ended up not doing ~",
+"id": "N1-249"
+},
+{
+"level": "N1",
+"n": 250,
+"romaji": "zu niwa okanai / nai dewa okanai",
+"ja": "ずにはおかない / ないではおかない",
+"meaning_en": "will definitely/certainly do something; cannot not ~",
+"id": "N1-250"
+},
+{
+"level": "N1",
+"n": 251,
+"romaji": "zu niwa sumanai / nai dewa sumanai",
+"ja": "ずには済まない / ないでは済まない（ずにはすまない / ないではすまない）",
+"meaning_en": "must; will definitely; can’t help but to ~",
+"id": "N1-251"
+},
+{
+"level": "N1",
+"n": 252,
+"romaji": "zu tomo",
+"ja": "ずとも",
+"meaning_en": "even without doing; even without being ~",
+"id": "N1-252"
+},
+{
+"level": "N1",
+"n": 253,
+"romaji": "zukume",
+"ja": "ずくめ",
+"meaning_en": "completely; entirely; nothing but ~",
+"id": "N1-253"
+}
+]

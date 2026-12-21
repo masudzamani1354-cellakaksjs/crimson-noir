@@ -48,11 +48,11 @@ void main() {
     line(const Offset(26, 82), const Offset(84, 82)),
   ];
 
-  group('wobbly but correct strokes pass', () {
+  group('easy level: wobbly but correct strokes pass', () {
     for (final (name, t) in [('十', ten), ('三', san), ('口', kuchi)]) {
       for (final seed in [1, 2, 3]) {
         test('$name (seed $seed)', () {
-          final r = compareStrokes(t, handwrite(t, seed: seed));
+          final r = compareStrokes(t, handwrite(t, seed: seed), level: WritingLevel.easy);
           expect(r.countOk, isTrue);
           expect(r.directionOk, isTrue, reason: r.explainFa().join('\n'));
           expect(r.orderOk, isTrue, reason: r.explainFa().join('\n'));
@@ -62,13 +62,13 @@ void main() {
       }
     }
     test('strong wobble (5 units) still has no false direction/order errors', () {
-      final r = compareStrokes(san, handwrite(san, wobble: 5, seed: 7));
+      final r = compareStrokes(san, handwrite(san, wobble: 5, seed: 7), level: WritingLevel.easy);
       expect(r.directionOk, isTrue);
       expect(r.orderOk, isTrue);
       expect(r.score, greaterThanOrEqualTo(70));
     });
     test('written small in a corner is fine', () {
-      final r = compareStrokes(ten, handwrite(ten, scale: 1.1));
+      final r = compareStrokes(ten, handwrite(ten, scale: 1.1), level: WritingLevel.easy);
       expect(r.weak, isEmpty);
     });
   });
@@ -121,7 +121,7 @@ void main() {
       test('wobbly $ch passes', () {
         final t = [for (final d in db.strokes(ch)!.paths) ParsedStroke.parse(d).points];
         for (final seed in [1, 2]) {
-          final r = compareStrokes(t, handwrite(t, wobble: 2.5, seed: seed));
+          final r = compareStrokes(t, handwrite(t, wobble: 2.5, seed: seed), level: WritingLevel.easy);
           expect(r.directionOk, isTrue, reason: '$ch: ${r.explainFa().join(' | ')}');
           expect(r.orderOk, isTrue, reason: '$ch: ${r.explainFa().join(' | ')}');
           expect(r.score, greaterThanOrEqualTo(75), reason: '$ch: ${r.explainFa().join(' | ')}');
@@ -129,4 +129,54 @@ void main() {
       });
     }
   }, skip: skip);
+
+  group('معمولی (default) and سخت are strict', () {
+    test('default level is normal', () {
+      final w = handwrite(san, wobble: 5, seed: 7);
+      expect(compareStrokes(san, w).score, compareStrokes(san, w, level: WritingLevel.normal).score);
+    });
+    test('neat writing still scores well on normal', () {
+      for (final (t, seed) in [(ten, 1), (san, 2)]) {
+        final r = compareStrokes(t, handwrite(t, wobble: 1.5, seed: seed));
+        expect(r.score, greaterThanOrEqualTo(85), reason: r.explainFa().join(' | '));
+      }
+    });
+    test('sloppy (very wobbly) strokes score low', () {
+      for (final seed in [1, 2, 3]) {
+        expect(compareStrokes(san, handwrite(san, wobble: 8, seed: seed)).score, lessThan(60));
+        expect(compareStrokes(san, handwrite(san, wobble: 8, seed: seed), level: WritingLevel.hard).score, lessThan(30));
+      }
+    });
+    test('crooked strokes are not 100 and are reported', () {
+      final crooked = [for (final s in san) [s.first, s.last + const Offset(0, 18)]];
+      final r = compareStrokes(san, crooked);
+      expect(r.score, lessThan(75));
+      expect(r.shapeOk, isFalse);
+      expect(compareStrokes(san, crooked, level: WritingLevel.hard).score, lessThan(r.score));
+    });
+    test('a half-length stroke is reported (relative length)', () {
+      final short = [...san]..[0] = san[0].sublist(0, san[0].length ~/ 2 + 1);
+      final r = compareStrokes(san, short);
+      expect(r.perStroke[0].issues, anyOf(contains(StrokeIssue.length), contains(StrokeIssue.start)));
+      expect(r.score, lessThan(85));
+    });
+    test('wrong start/end position is reported on normal', () {
+      final shifted = [san[0], [for (final p in san[1]) p + const Offset(26, 0)], san[2]];
+      final r = compareStrokes(san, shifted);
+      expect(r.weak, isNotEmpty);
+      expect(r.score, lessThan(100));
+    });
+    test('100 needs a clean character', () {
+      expect(compareStrokes(ten, [for (final s in ten) s.map((p) => p * 3).toList()]).score, 100);
+      expect(compareStrokes(ten, handwrite(ten, wobble: 3, seed: 3)).score, lessThan(100));
+    });
+    test('hard is stricter than normal, normal stricter than easy', () {
+      final w = handwrite(san, wobble: 3.5, seed: 4);
+      final e = compareStrokes(san, w, level: WritingLevel.easy).score;
+      final n = compareStrokes(san, w).score;
+      final h = compareStrokes(san, w, level: WritingLevel.hard).score;
+      expect(e, greaterThanOrEqualTo(n));
+      expect(n, greaterThan(h));
+    });
+  });
 }

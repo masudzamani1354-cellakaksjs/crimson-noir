@@ -1,0 +1,170 @@
+// Settings → صدا: the voice picker, phone-voice fallback (ON by default), the experimental on-device VOICEVOX
+// engine with its downloadable voice models, and the credits screen.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../../app/theme.dart';
+import '../../audio/engines/voicevox_device.dart';
+import '../../audio/engines/voicevox_ffi.dart';
+import '../../audio/voice_service.dart';
+import '../../audio/widgets/speak.dart';
+import '../../audio/widgets/voice_picker.dart';
+import '../../core/widgets/cn_widgets.dart';
+
+class VoiceSettingsScreen extends StatefulWidget {
+  const VoiceSettingsScreen({super.key});
+  @override
+  State<VoiceSettingsScreen> createState() => _VoiceSettingsScreenState();
+}
+
+class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
+  bool? _shipped;
+  Set<String> _installed = {};
+  final Map<String, double> _dl = {};
+  String? _testResult;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_refresh());
+  }
+
+  Future<void> _refresh() async {
+    final s = await VoicevoxDevice.instance.shipped();
+    Set<String> inst = {};
+    if (s) {
+      try {
+        inst = await VoicevoxDevice.instance.installedModels();
+      } catch (_) {}
+    }
+    if (mounted) {
+      setState(() {
+        _shipped = s;
+        _installed = inst;
+      });
+    }
+  }
+
+  Future<void> _test() async {
+    setState(() => _testResult = 'در حال آزمایش…');
+    try {
+      final sw = Stopwatch()..start();
+      await VoicevoxDevice.instance.start();
+      final r = await VoicevoxDevice.instance.tts('テストです。', 2, '0.vvm', const VvProsody());
+      setState(() => _testResult = 'کار می‌کند ✓ (${r.wav.length ~/ 1024} KB در ${sw.elapsedMilliseconds} ms)');
+    } catch (e) {
+      setState(() => _testResult = 'کار نکرد: $e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final vs = VoiceService.maybe;
+    if (vs == null) return Scaffold(appBar: AppBar(title: const Text('صدا')), body: const Center(child: Text('سرویس صدا در دسترس نیست.')));
+    final cat = vs.catalog;
+    final vvms = {for (final s in cat.slots) for (final e in s.emotions.values) e.vvm}.toList()..sort((a, b) => (int.tryParse(a.split('.').first) ?? 999).compareTo(int.tryParse(b.split('.').first) ?? 999));
+    return Scaffold(
+      appBar: AppBar(title: const Text('صدا')),
+      body: ListenableBuilder(
+        listenable: vs.prefs,
+        builder: (context, _) => ListView(
+          padding: cnPagePadding(context, top: 8),
+          children: [
+            SwitchListTile(
+              value: vs.prefs.phoneFallback,
+              onChanged: vs.prefs.setPhoneFallback,
+              title: const Text('صدای جایگزین (صدای گوشی)'),
+              subtitle: const Text('وقتی سهمیه تمام شود یا موتوری خطا بدهد، با صدای خود گوشی خوانده شود (با نشان «صدای جایگزین»).'),
+            ),
+            SwitchListTile(
+              value: vs.prefs.onDevice,
+              onChanged: _shipped == true ? vs.prefs.setOnDevice : null,
+              title: const Text('موتور VOICEVOX روی گوشی (آزمایشی)'),
+              subtitle: Text(_shipped == null
+                  ? '…'
+                  : _shipped!
+                      ? 'هر جمله‌ای، بدون اینترنت و بی‌محدودیت. ${_installed.length} مدل صدا روی گوشی.'
+                      : 'این نسخه‌ی برنامه موتور روی گوشی را ندارد.'),
+            ),
+            if (_shipped == true) ...[
+              Align(alignment: AlignmentDirectional.centerStart, child: OutlinedButton.icon(onPressed: _test, icon: const Icon(Icons.science_rounded), label: const Text('آزمایش موتور'))),
+              if (_testResult != null) Padding(padding: const EdgeInsets.all(6), child: Text(_testResult!)),
+              CollapsibleSection(
+                title: 'مدل‌های صدا (دانلود رایگان از VOICEVOX)',
+                initiallyExpanded: false,
+                child: Column(children: [
+                  for (final v in vvms)
+                    ListTile(
+                      dense: true,
+                      title: Text(v),
+                      subtitle: Text([
+                        for (final s in cat.slots)
+                          if (s.emotions.values.any((e) => e.vvm == v)) s.speaker,
+                      ].toSet().join('، ')),
+                      trailing: _installed.contains(v)
+                          ? const Icon(Icons.check_circle_rounded, color: VoiceColors.turquoise)
+                          : _dl.containsKey(v)
+                              ? SizedBox(width: 60, child: LinearProgressIndicator(value: _dl[v]))
+                              : TextButton(
+                                  onPressed: () async {
+                                    setState(() => _dl[v] = 0);
+                                    try {
+                                      await VoicevoxDevice.instance.download(v, cat.vvmUrl, (x) => setState(() => _dl[v] = x));
+                                    } catch (e) {
+                                      if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('دانلود نشد: $e')));
+                                    }
+                                    _dl.remove(v);
+                                    await _refresh();
+                                  },
+                                  child: Text('${cat.vvmSizesMb[v] ?? 60} MB'),
+                                ),
+                    ),
+                ]),
+              ),
+            ],
+            const SizedBox(height: 8),
+            ListTile(
+              leading: const Icon(Icons.record_voice_over_rounded, color: VoiceColors.turquoise),
+              title: const Text('انتخاب صدا: جنسیت / سن / حالت / افکت / موتور'),
+              subtitle: Text('${cat.slotLabelFa(cat.slot(vs.prefs.selection.slot))} / ${cat.emotionsFa[vs.prefs.selection.emotion]}'),
+              onTap: () => showVoicePicker(context),
+            ),
+            const Padding(padding: EdgeInsets.symmetric(horizontal: 12), child: AudioControls()),
+            ListTile(
+              leading: const Icon(Icons.favorite_rounded, color: CN.crimson),
+              title: const Text('اعتبار صداها (Credits)'),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CreditsScreen())),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CreditsScreen extends StatelessWidget {
+  const CreditsScreen({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final cat = VoiceService.maybe?.catalog;
+    return Scaffold(
+      appBar: AppBar(title: const Text('اعتبار صداها')),
+      body: ListView(
+        padding: cnPagePadding(context, top: 8),
+        children: [
+          const GoldNote(text: 'صداهای ژاپنی این برنامه با VOICEVOX ساخته شده‌اند (رایگان، با ذکر نام). از قوانین هر شخصیت پیروی می‌شود.'),
+          const SizedBox(height: 8),
+          for (final (credit, role) in cat?.credits ?? const <(String, String)>[])
+            ListTile(dense: true, leading: const Icon(Icons.record_voice_over_rounded, color: VoiceColors.turquoise), title: Text(credit, textDirection: TextDirection.ltr), subtitle: Text(role)),
+          const Divider(),
+          const ListTile(dense: true, title: Text('VOICEVOX CORE 0.17.1 · ONNX Runtime (VOICEVOX build) · Open JTalk dictionary'), subtitle: Text('https://voicevox.hiroshiba.jp — MIT / modified BSD; voice models under each character\'s terms')),
+          const ListTile(dense: true, title: Text('Gemini TTS (اختیاری، آنلاین)'), subtitle: Text('gemini-3.8-flash-tts · gemini-3.8-flash-lite-tts')),
+          const ListTile(dense: true, title: Text('فهرست گرامر JLPT'), subtitle: Text('JLPTsensei.com (فهرست نکات N5–N1)')),
+          const ListTile(dense: true, title: Text('افکت‌ها'), subtitle: Text('پردازش صدای خود برنامه (Dart DSP)، روی گوشی و رایگان')),
+          const ListTile(dense: true, title: Text('آیدل مجازی'), subtitle: Text('صدای VOICEVOX:春歌ナナ با افکت دیجیتال؛ هیچ صدای هاتسونه میکو یا شبیه‌سازی آن استفاده نشده است.')),
+        ],
+      ),
+    );
+  }
+}

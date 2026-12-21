@@ -178,6 +178,10 @@ export class Router {
     const cooledOnly: ModelSpec[] = [];
 
     for (const model of models) {
+      if (prompt.inline?.length && model.model.startsWith("gemma")) {
+        errors.push(makeError("bad_request", `${model.id} skipped (no audio input)`, null, "skipped"));
+        continue;
+      }
       if ((state.exhausted[model.id] ?? 0) > Date.now()) {
         skipped++;
         errors.push(makeError("quota_exhausted", `${model.id} skipped (daily quota exhausted)`, null, "skipped"));

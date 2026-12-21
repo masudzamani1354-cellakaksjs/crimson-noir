@@ -1,0 +1,116 @@
+// The user's voice choices and the local voice counters shown in Reports → صدا.
+import 'dart:convert';
+
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+/// Engine a character speaks with. `auto` = bundled clip → on-device VOICEVOX → Gemini (if chosen) → phone.
+enum VoiceEngine { auto, voicevox, gemini, geminiLite, phone }
+
+extension VoiceEngineX on VoiceEngine {
+  String get fa => switch (this) {
+    VoiceEngine.auto => 'خودکار (بهترین در دسترس)',
+    VoiceEngine.voicevox => 'VOICEVOX روی گوشی',
+    VoiceEngine.gemini => 'Gemini 3.8 Flash TTS (آنلاین)',
+    VoiceEngine.geminiLite => 'Gemini 3.8 Flash-Lite TTS (آنلاین)',
+    VoiceEngine.phone => 'صدای گوشی',
+  };
+  String? get geminiModel => switch (this) {
+    VoiceEngine.gemini => 'gemini-3.8-flash-tts',
+    VoiceEngine.geminiLite => 'gemini-3.8-flash-lite-tts',
+    _ => null,
+  };
+}
+
+class VoiceSelection {
+  const VoiceSelection({this.slot = 'f_young', this.emotion = 'neutral', this.effect = 'none'});
+  final String slot;
+  final String emotion;
+  final String effect;
+  VoiceSelection copyWith({String? slot, String? emotion, String? effect}) =>
+      VoiceSelection(slot: slot ?? this.slot, emotion: emotion ?? this.emotion, effect: effect ?? this.effect);
+  Map<String, String> toJson() => {'slot': slot, 'emotion': emotion, 'effect': effect};
+  factory VoiceSelection.fromJson(Map<String, dynamic> j) =>
+      VoiceSelection(slot: j['slot'] as String? ?? 'f_young', emotion: j['emotion'] as String? ?? 'neutral', effect: j['effect'] as String? ?? 'none');
+  @override
+  bool operator ==(Object o) => o is VoiceSelection && o.slot == slot && o.emotion == emotion && o.effect == effect;
+  @override
+  int get hashCode => Object.hash(slot, emotion, effect);
+}
+
+class VoicePrefs extends ChangeNotifier {
+  VoicePrefs(this._p);
+  final SharedPreferences _p;
+
+  static Future<VoicePrefs> load() async => VoicePrefs(await SharedPreferences.getInstance());
+
+  VoiceSelection get selection {
+    final raw = _p.getString('voice.sel');
+    if (raw == null) return const VoiceSelection();
+    try {
+      return VoiceSelection.fromJson(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return const VoiceSelection();
+    }
+  }
+
+  Future<void> setSelection(VoiceSelection s) async {
+    await _p.setString('voice.sel', jsonEncode(s.toJson()));
+    notifyListeners();
+  }
+
+  /// Fall back to the phone's TTS when quota runs out or an engine fails (default ON).
+  bool get phoneFallback => _p.getBool('voice.fallback') ?? true;
+  Future<void> setPhoneFallback(bool v) async {
+    await _p.setBool('voice.fallback', v);
+    notifyListeners();
+  }
+
+  /// On-device VOICEVOX (experimental flag; native code untested on a real phone at build time).
+  bool get onDevice => _p.getBool('voice.ondevice') ?? false;
+  Future<void> setOnDevice(bool v) async {
+    await _p.setBool('voice.ondevice', v);
+    notifyListeners();
+  }
+
+  /// Slow playback for learners (0.7×) — affects synthesis speed and clip playback rate.
+  bool get slow => _p.getBool('voice.slow') ?? false;
+  Future<void> setSlow(bool v) async {
+    await _p.setBool('voice.slow', v);
+    notifyListeners();
+  }
+
+  bool get loop => _p.getBool('voice.loop') ?? false;
+  Future<void> setLoop(bool v) async {
+    await _p.setBool('voice.loop', v);
+    notifyListeners();
+  }
+
+  VoiceEngine engineFor(String slot) {
+    final i = _p.getInt('voice.engine.$slot');
+    return i == null || i < 0 || i >= VoiceEngine.values.length ? VoiceEngine.auto : VoiceEngine.values[i];
+  }
+
+  Future<void> setEngineFor(String slot, VoiceEngine e) async {
+    await _p.setInt('voice.engine.$slot', e.index);
+    notifyListeners();
+  }
+
+  // ───── local counters (Reports → صدا)
+  String get _day => DateTime.now().toIso8601String().substring(0, 10);
+  Map<String, int> get countsToday {
+    final raw = _p.getString('voice.counts');
+    if (raw == null) return {};
+    final j = jsonDecode(raw) as Map<String, dynamic>;
+    if (j['day'] != _day) return {};
+    return {for (final e in (j['c'] as Map).entries) e.key as String: (e.value as num).toInt()};
+  }
+
+  Future<void> count(String key) async {
+    final c = countsToday;
+    c[key] = (c[key] ?? 0) + 1;
+    await _p.setString('voice.counts', jsonEncode({'day': _day, 'c': c}));
+  }
+
+  int get fallbacksToday => countsToday['fallback'] ?? 0;
+}

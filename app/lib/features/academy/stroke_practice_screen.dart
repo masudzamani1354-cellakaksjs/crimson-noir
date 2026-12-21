@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
@@ -47,6 +49,8 @@ class _PracticeState extends State<_Practice> {
   StrokeReport? _report;
   bool _ghost = true;
   bool _showDemo = false;
+  WritingLevel _level = WritingLevel.normal;
+  final _canvasKey = GlobalKey();
   final _pick = TextEditingController();
   Size _canvas = Size.zero;
 
@@ -56,6 +60,10 @@ class _PracticeState extends State<_Practice> {
   void initState() {
     super.initState();
     _setTarget(widget.initial);
+    SharedPreferences.getInstance().then((p) {
+      final i = p.getInt('writing_level');
+      if (i != null && i >= 0 && i < WritingLevel.values.length && mounted) setState(() => _level = WritingLevel.values[i]);
+    });
   }
 
   @override
@@ -76,12 +84,34 @@ class _PracticeState extends State<_Practice> {
     _report = null;
   }
 
+  /// Android 10+: the canvas is excluded from the system back/home gestures (MainActivity.kt).
+  static const _gestures = MethodChannel('crimson_noir/gestures');
+  Rect? _lastExcl;
+  void _excludeGestures() {
+    final box = _canvasKey.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize || !mounted) return;
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final o = box.localToGlobal(Offset.zero) * dpr;
+    final r = Rect.fromLTWH(o.dx, o.dy, box.size.width * dpr, box.size.height * dpr);
+    if (r == _lastExcl) return;
+    _lastExcl = r;
+    _gestures.invokeMethod<void>('setExclusion', [
+      [r.left.round(), r.top.round(), r.right.round(), r.bottom.round()],
+    ]).catchError((_) {});
+  }
+
+  @override
+  void deactivate() {
+    _gestures.invokeMethod<void>('setExclusion', const []).catchError((_) {});
+    super.deactivate();
+  }
+
   void _check(StrokeTemplate t) {
     if (_strokes.isEmpty) return;
     final k = _canvas.width / kvgSize;
     // user strokes in KanjiVG space (canvas scaled); compareStrokes also aligns bounds
     final user = [for (final s in _strokes) s.map((p) => p / k).toList()];
-    final r = compareStrokes(t.polylines, user);
+    final r = compareStrokes(t.polylines, user, level: _level);
     setState(() => _report = r);
     widget.user.logPractice(_queue.join(), r.score);
     if (r.score >= 80) {
@@ -114,16 +144,31 @@ class _PracticeState extends State<_Practice> {
       builder: (context, box) {
         // The canvas must leave room for the header, the controls right under it and the bottom
         // insets (system bar + floating nav bar), so the buttons are always on screen.
-        final bottom = cnBottomInset(context);
+        final gest = MediaQuery.systemGestureInsetsOf(context);
+        final bottom = cnBottomInset(context) + math.max(gest.bottom, 0) + 12;
+        WidgetsBinding.instance.addPostFrameCallback((_) => _excludeGestures());
         final byHeight = box.maxHeight.isFinite ? box.maxHeight - bottom - 270 - (_queue.length > 1 ? 48 : 0) : 420.0;
-        final side = math.max(200.0, math.min(math.min(box.maxWidth - 32, 420.0), byHeight));
+        final side = math.max(200.0, math.min(math.min(box.maxWidth - 32 - gest.left - gest.right, 420.0), byHeight - 20));
         _canvas = Size(side, side);
         return ListView(
           padding: EdgeInsets.fromLTRB(16, 4, 16, bottom),
           children: [
             Row(
               children: [
-                Text(_queue.join(), style: JaText.style(size: 30, weight: FontWeight.w700)),
+                // the character being written glows in the karaoke yellow (same as audio highlighting)
+                Text.rich(
+                  key: const Key('practice-current'),
+                  TextSpan(children: [
+                    for (var j = 0; j < _queue.length; j++)
+                      TextSpan(
+                        text: _queue[j],
+                        style: j == _idx
+                            ? JaText.style(size: 30, weight: FontWeight.w700, color: CN.obsidian).copyWith(background: Paint()..color = const Color(0xFFFFF01F))
+                            : JaText.style(size: 30, weight: FontWeight.w700),
+                      ),
+                  ]),
+                  textDirection: TextDirection.ltr,
+                ),
                 const SizedBox(width: 10),
                 if (isKana(_queue.join()))
                   Flexible(
@@ -169,6 +214,20 @@ class _PracticeState extends State<_Practice> {
                   selectedColor: CN.crimson.withValues(alpha: 0.35),
                   onSelected: (v) => setState(() => _ghost = v),
                 ),
+                for (final l in WritingLevel.values)
+                  ChoiceChip(
+                    key: Key('level-${l.name}'),
+                    label: Text(LevelParams.of(l).fa),
+                    selected: _level == l,
+                    selectedColor: CN.crimson,
+                    onSelected: (_) {
+                      setState(() {
+                        _level = l;
+                        _report = null;
+                      });
+                      SharedPreferences.getInstance().then((p) => p.setInt('writing_level', l.index));
+                    },
+                  ),
                 FilterChip(
                   label: const Text('نمایش ترتیب'),
                   selected: _showDemo,
@@ -207,6 +266,7 @@ class _PracticeState extends State<_Practice> {
             const SizedBox(height: 6),
             Center(
               child: SizedBox.square(
+                key: _canvasKey,
                 dimension: side,
                 child: PracticeCanvas(
                   key: ValueKey('canvas-$ch'),
@@ -229,7 +289,7 @@ class _PracticeState extends State<_Practice> {
                 Expanded(
                   child: OutlinedButton.icon(
                     key: const Key('practice-undo'),
-                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 60)),
                     onPressed: _strokes.isEmpty || r != null
                         ? null
                         : () {
@@ -244,7 +304,7 @@ class _PracticeState extends State<_Practice> {
                 Expanded(
                   child: OutlinedButton.icon(
                     key: const Key('practice-clear'),
-                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
+                    style: OutlinedButton.styleFrom(minimumSize: const Size(0, 60)),
                     onPressed: _strokes.isEmpty && r == null ? null : () => setState(_reset),
                     icon: const Icon(Icons.restart_alt_rounded),
                     label: FittedBox(fit: BoxFit.scaleDown, child: Text(r == null ? 'پاک کردن' : 'دوباره')),
@@ -266,7 +326,7 @@ class _PracticeState extends State<_Practice> {
               if (_queue.length > 1 && _idx < _queue.length - 1) ...[
                 const SizedBox(height: 10),
                 FilledButton(
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 60)),
                   onPressed: () => setState(() {
                     _idx++;
                     _reset();
@@ -358,7 +418,7 @@ class _CheckButton extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget b = FilledButton.icon(
       key: const Key('practice-check'),
-      style: FilledButton.styleFrom(minimumSize: const Size(0, 52)),
+      style: FilledButton.styleFrom(minimumSize: const Size(0, 60)),
       onPressed: onPressed,
       icon: const Icon(Icons.fact_check_rounded),
       label: const FittedBox(fit: BoxFit.scaleDown, child: Text('بررسی')),

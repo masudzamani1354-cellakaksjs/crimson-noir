@@ -9,6 +9,7 @@ import { buildHealthPrompt } from "./prompts";
 import type { Provider } from "./providers/types";
 import { isCooling, loadRouterState } from "./router";
 import { readStats, recordCall, recordKvWrite } from "./stats";
+import { TTS_MODELS, ttsModelFallbacks } from "./tts";
 import { loadUsage, usedToday } from "./usage";
 
 export interface ProviderHealth {
@@ -99,6 +100,7 @@ export async function handleHealth(kv: KVLike, provider: Provider | null, models
     providers: results,
     last_errors: stats.last_errors.slice().reverse(),
     stats_today: { date_pacific: stats.date, requests: stats.requests, cache_hits: stats.cache_hits, kv_writes_est: stats.kv_writes },
+    voice: voiceSection(stats),
     cached: false,
   };
   memo = { at: now, body };
@@ -109,4 +111,19 @@ export async function handleHealth(kv: KVLike, provider: Provider | null, models
     /* ignore */
   }
   return body;
+}
+
+/** Reports → voice: online TTS engines with today's calls, errors by kind, quota state and model fallbacks. */
+export function voiceSection(stats: Awaited<ReturnType<typeof readStats>>) {
+  const engines = TTS_MODELS.map((m) => {
+    const s = stats.models[m];
+    return { model: m, ok_today: s?.ok ?? 0, errors_today: s?.errors ?? 0, by_kind: s?.by_kind ?? {}, quota_exhausted: (s?.by_kind?.quota_exhausted ?? 0) > 0 };
+  });
+  return {
+    engines,
+    tts_requests_today: stats.requests?.tts ?? 0,
+    converse_requests_today: stats.requests?.converse ?? 0,
+    model_fallbacks_isolate: ttsModelFallbacks(),
+    note_fa: "صداهای آفلاین (VOICEVOX داخل برنامه و صدای گوشی) سهمیه ندارند؛ این بخش فقط صداهای آنلاین Gemini است.",
+  };
 }

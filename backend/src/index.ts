@@ -4,6 +4,8 @@ import { KV_KEYS, LIMITS, VERSION } from "./config";
 import type { Env, ExecCtx } from "./env";
 import { errorBody, makeError } from "./errors";
 import { handleAnalyze } from "./analyze";
+import { handleConverse } from "./converse";
+import { handleTts } from "./tts";
 import { checkToken, handleSetup } from "./auth";
 import { handleDictionaryExplain } from "./dictionary";
 import { handleHealth } from "./health";
@@ -76,7 +78,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return finish(json(r.body, r.status));
     }
 
-    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router", "/v1/readings"];
+    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse"];
     if (!known.includes(path)) {
       const e = makeError("bad_request", "not found");
       e.message_fa = "چنین مسیری وجود ندارد.";
@@ -120,6 +122,10 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
 
     const endpoint = path.split("/").pop()!;
     recordRequest(endpoint);
+    if (path === "/v1/tts") {
+      const r = await handleTts(body, apiKey!, requestId, o.fetchFn);
+      return finish(json(r.body, r.status));
+    }
     const router = new Router({
       kv,
       provider,
@@ -133,6 +139,8 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
     let r;
     if (path === "/v1/translate") {
       r = await handleTranslate(body, { kv, router, requestId, kvWriteBudget: num(env.KV_WRITE_BUDGET, LIMITS.kvWriteBudget) });
+    } else if (path === "/v1/converse") {
+      r = await handleConverse(body, router, requestId);
     } else if (path === "/v1/readings") {
       r = await handleReadings(body, router, requestId);
     } else if (path === "/v1/analyze") {

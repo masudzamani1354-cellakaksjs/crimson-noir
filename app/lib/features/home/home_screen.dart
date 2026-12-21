@@ -21,6 +21,11 @@ class _Feature {
 }
 
 const _features = [
+  _Feature('مکالمه', 'حرف زدن با ژاپنی‌ها، تایپ یا صدا', '/conversation', icon: Icons.record_voice_over_rounded, push: true),
+  _Feature('کتابچه‌ی سفر', '۲۵۶ جمله‌ی آماده، آفلاین', '/phrasebook', icon: Icons.luggage_rounded, push: true),
+  _Feature('دیالوگ و داستان', 'چند شخصیت، تخیلی با افکت', '/dialogues', icon: Icons.theater_comedy_rounded, push: true),
+  _Feature('گرامر ژاپنی', 'JLPT N5 تا N1', '/grammar', glyph: '文', push: true),
+  _Feature('جمله‌ی خودم', 'ترجمه و آموزش تکه‌به‌تکه', '/my-sentence', icon: Icons.school_rounded, push: true),
   _Feature('مانگا و داستان', 'دیالوگ، لحن، القاب', '/manga', icon: Icons.auto_stories_rounded, push: true, hero: 'feature-manga'),
   _Feature('واژه‌نامه', 'کانجی، کانا، روماجی', '/dictionary', icon: Icons.menu_book_rounded),
   _Feature('هیراگانا', 'ترتیب خطوط و تمرین', '/academy/hiragana', glyph: 'あ'),
@@ -30,6 +35,7 @@ const _features = [
   _Feature('واژگان من', 'واژه‌های ذخیره‌شده', '/vocabulary', icon: Icons.bookmarks_rounded, push: true),
   _Feature('علاقه‌مندی‌ها', 'ترجمه‌های نشان‌شده', '/favorites', icon: Icons.favorite_rounded, push: true),
   _Feature('گزارش‌ها', 'وضعیت هوش مصنوعی', '/reports', icon: Icons.monitor_heart_rounded, push: true),
+  _Feature('صدا', 'صداها، حالت‌ها، افکت‌ها', '/voice', icon: Icons.graphic_eq_rounded, push: true),
   _Feature('تنظیمات', 'سرور، توکن، حافظه', '/settings', icon: Icons.tune_rounded, push: true),
 ];
 

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
 import '../../features/readings/reading_widgets.dart';
+import '../../audio/voice_service.dart';
+import '../../audio/widgets/speak.dart';
 import '../../romaji/romaji_engine.dart';
 
 /// Japanese text: always LTR, Noto Sans JP, selectable.
@@ -178,15 +180,33 @@ class RomajiText extends StatelessWidget {
 bool needsRomajiSpace(String a, String b) {
   if (a.isEmpty || b.isEmpty) return false;
   if (a.endsWith('\n')) return false;
+  // Latin words with a hyphen stay joined (Wi-Fi, T-shirt), as they are written.
+  if (b == '-' || a.endsWith('-')) return false;
   const noSpaceBefore = '.,!?;:)]」』、。！？…~·»>';
   if (noSpaceBefore.contains(b[0])) return false;
   if ('([「『«<'.contains(a[a.length - 1])) return false;
   return true;
 }
 
-/// Japanese with its romaji directly underneath.
+/// Japanese with its romaji directly underneath, and (when the voice service runs) the turquoise speaker with
+/// karaoke highlighting while it plays. [speak]: false for the plain two lines.
 class JaWithRomaji extends StatelessWidget {
-  const JaWithRomaji(this.japanese, {super.key, this.jaSize = 19, this.romajiSize = 15});
+  const JaWithRomaji(this.japanese, {super.key, this.jaSize = 19, this.romajiSize = 15, this.speak = true});
+  final String japanese;
+  final double jaSize;
+  final double romajiSize;
+  final bool speak;
+  @override
+  Widget build(BuildContext context) {
+    if (speak && VoiceService.maybe != null && japanese.trim().isNotEmpty && japanese.length <= 400) {
+      return KaraokeBlock(japanese: japanese, jaSize: jaSize, romajiSize: romajiSize);
+    }
+    return JaWithRomajiPlain(japanese, jaSize: jaSize, romajiSize: romajiSize);
+  }
+}
+
+class JaWithRomajiPlain extends StatelessWidget {
+  const JaWithRomajiPlain(this.japanese, {super.key, this.jaSize = 19, this.romajiSize = 15});
   final String japanese;
   final double jaSize;
   final double romajiSize;

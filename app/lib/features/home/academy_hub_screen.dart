@@ -14,6 +14,9 @@ class AcademyHubScreen extends StatelessWidget {
     ('katakana', 'ア', 'آکادمی کاتاکانا', 'برای واژه‌های خارجی و صداها'),
     ('kanji', '漢', 'آکادمی کانجی', 'معنی فارسی، خوانش‌ها، اجزا و سطح آزمون JLPT'),
     ('practice', '筆', 'تمرین نگارش', 'با انگشت بنویسید و خطاهای ترتیب و جهت را ببینید'),
+    ('/grammar', '文', 'گرامر ژاپنی', 'JLPT N5 تا N1: توضیح، مثال صوتی، سه لحن، تمرین و آزمونک'),
+    ('/my-sentence', '私', 'جمله‌ی خودم', 'جمله‌ات را بنویس؛ تکه‌به‌تکه بشنو، بخوان، بنویس'),
+    ('/dialogues', '話', 'دیالوگ‌ها', 'گفتگوهای صوتی با همه‌ی سن‌ها و یک بخش تخیلی'),
   ];
 
   @override
@@ -27,7 +30,7 @@ class AcademyHubScreen extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: PressableCard(
-                onTap: () => context.go('/academy/${_items[i].$1}'),
+                onTap: () => _items[i].$1.startsWith('/') ? context.push(_items[i].$1) : context.go('/academy/${_items[i].$1}'),
                 padding: const EdgeInsets.all(18),
                 child: Row(
                   children: [

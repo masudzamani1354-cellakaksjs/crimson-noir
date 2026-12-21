@@ -1,0 +1,2568 @@
+{
+ "version": 1,
+ "emotions": [
+  {
+   "id": "neutral",
+   "fa": "عادی",
+   "dsp": null
+  },
+  {
+   "id": "happy",
+   "fa": "شاد",
+   "dsp": null
+  },
+  {
+   "id": "playful",
+   "fa": "شیطون / عشوه‌گر",
+   "dsp": null
+  },
+  {
+   "id": "shy",
+   "fa": "خجالتی",
+   "dsp": null
+  },
+  {
+   "id": "angry",
+   "fa": "عصبانی",
+   "dsp": null
+  },
+  {
+   "id": "scared",
+   "fa": "ترسیده",
+   "dsp": "tremble"
+  },
+  {
+   "id": "whisper",
+   "fa": "پچ‌پچ",
+   "dsp": "breath"
+  },
+  {
+   "id": "sultry",
+   "fa": "اغواگر",
+   "dsp": null
+  },
+  {
+   "id": "sad",
+   "fa": "غمگین / گریان",
+   "dsp": "tremble"
+  },
+  {
+   "id": "excited",
+   "fa": "هیجان‌زده",
+   "dsp": null
+  },
+  {
+   "id": "surprised",
+   "fa": "شگفت‌زده",
+   "dsp": null
+  },
+  {
+   "id": "sarcastic",
+   "fa": "طعنه‌آمیز",
+   "dsp": null
+  },
+  {
+   "id": "tired",
+   "fa": "خسته",
+   "dsp": null
+  },
+  {
+   "id": "cold",
+   "fa": "سرد / جدی",
+   "dsp": null
+  },
+  {
+   "id": "tsundere",
+   "fa": "سوندره",
+   "dsp": null
+  },
+  {
+   "id": "tipsy",
+   "fa": "مست",
+   "dsp": "wobble"
+  },
+  {
+   "id": "nervous",
+   "fa": "مضطرب",
+   "dsp": "tremble"
+  },
+  {
+   "id": "smug",
+   "fa": "از خود راضی",
+   "dsp": null
+  }
+ ],
+ "ages": [
+  {
+   "id": "child",
+   "fa": "خردسال"
+  },
+  {
+   "id": "elem",
+   "fa": "دبستانی"
+  },
+  {
+   "id": "teen",
+   "fa": "دبیرستانی"
+  },
+  {
+   "id": "young",
+   "fa": "جوان"
+  },
+  {
+   "id": "adult",
+   "fa": "میانسال"
+  },
+  {
+   "id": "elder",
+   "fa": "سالمند"
+  }
+ ],
+ "genders": [
+  {
+   "id": "f",
+   "fa": "مؤنث"
+  },
+  {
+   "id": "m",
+   "fa": "مذکر"
+  }
+ ],
+ "slots": [
+  {
+   "id": "f_child",
+   "gender": "f",
+   "age": "child",
+   "speaker": "ずんだもん",
+   "credit": "VOICEVOX:ずんだもん",
+   "vvm": "0.vvm",
+   "base_style": 3,
+   "gemini_voice": null,
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 3,
+     "vvm": "0.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 1,
+     "vvm": "0.vvm",
+     "speed": 1.023,
+     "pitch": 0.012,
+     "intonation": 1.1,
+     "volume": 1.017,
+     "native": true
+    },
+    "playful": {
+     "style": 1,
+     "vvm": "0.vvm",
+     "speed": 1.0,
+     "pitch": 0.018,
+     "intonation": 1.15,
+     "volume": 1.0,
+     "native": true
+    },
+    "shy": {
+     "style": 38,
+     "vvm": "5.vvm",
+     "speed": 0.973,
+     "pitch": 0.007,
+     "intonation": 0.933,
+     "volume": 0.917,
+     "native": true
+    },
+    "angry": {
+     "style": 7,
+     "vvm": "0.vvm",
+     "speed": 1.04,
+     "pitch": -0.007,
+     "intonation": 1.167,
+     "volume": 1.067,
+     "native": true
+    },
+    "scared": {
+     "style": 76,
+     "vvm": "15.vvm",
+     "speed": 1.05,
+     "pitch": 0.017,
+     "intonation": 0.967,
+     "volume": 0.95,
+     "native": true
+    },
+    "whisper": {
+     "style": 22,
+     "vvm": "5.vvm",
+     "speed": 0.983,
+     "pitch": 0.0,
+     "intonation": 0.967,
+     "volume": 0.933,
+     "native": true
+    },
+    "sad": {
+     "style": 76,
+     "vvm": "15.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 0.9,
+     "volume": 0.95,
+     "native": true
+    },
+    "excited": {
+     "style": 3,
+     "vvm": "0.vvm",
+     "speed": 1.2,
+     "pitch": 0.065,
+     "intonation": 1.6,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 3,
+     "vvm": "0.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 3,
+     "vvm": "0.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 75,
+     "vvm": "15.vvm",
+     "speed": 0.933,
+     "pitch": -0.013,
+     "intonation": 0.867,
+     "volume": 0.933,
+     "native": true
+    },
+    "cold": {
+     "style": 3,
+     "vvm": "0.vvm",
+     "speed": 0.95,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 7,
+     "vvm": "0.vvm",
+     "speed": 1.017,
+     "pitch": 0.007,
+     "intonation": 1.133,
+     "volume": 1.033,
+     "native": true
+    },
+    "tipsy": {
+     "style": 75,
+     "vvm": "15.vvm",
+     "speed": 0.95,
+     "pitch": 0.01,
+     "intonation": 1.267,
+     "volume": 1.0,
+     "native": true
+    },
+    "nervous": {
+     "style": 3,
+     "vvm": "0.vvm",
+     "speed": 1.12,
+     "pitch": 0.03,
+     "intonation": 0.8,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 3,
+     "vvm": "0.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "f_elem",
+   "gender": "f",
+   "age": "elem",
+   "speaker": "東北きりたん",
+   "credit": "VOICEVOX:東北きりたん",
+   "vvm": "21.vvm",
+   "base_style": 108,
+   "gemini_voice": null,
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.07,
+     "pitch": 0.035,
+     "intonation": 1.3,
+     "volume": 1.05,
+     "native": false
+    },
+    "playful": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.0,
+     "pitch": 0.055,
+     "intonation": 1.45,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 0.92,
+     "pitch": 0.02,
+     "intonation": 0.8,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.12,
+     "pitch": -0.02,
+     "intonation": 1.5,
+     "volume": 1.2,
+     "native": false
+    },
+    "scared": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.15,
+     "pitch": 0.05,
+     "intonation": 0.9,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 0.95,
+     "pitch": 0.0,
+     "intonation": 0.9,
+     "volume": 0.8,
+     "native": false
+    },
+    "sad": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 0.85,
+     "pitch": -0.03,
+     "intonation": 0.7,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.2,
+     "pitch": 0.065,
+     "intonation": 1.6,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 0.8,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 0.95,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.05,
+     "pitch": 0.02,
+     "intonation": 1.4,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 1.12,
+     "pitch": 0.03,
+     "intonation": 0.8,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 108,
+     "vvm": "21.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "f_teen",
+   "gender": "f",
+   "age": "teen",
+   "speaker": "四国めたん",
+   "credit": "VOICEVOX:四国めたん",
+   "vvm": "0.vvm",
+   "base_style": 2,
+   "gemini_voice": "ja-jp-csagent-8",
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 0,
+     "vvm": "0.vvm",
+     "speed": 1.023,
+     "pitch": 0.012,
+     "intonation": 1.1,
+     "volume": 1.017,
+     "native": true
+    },
+    "playful": {
+     "style": 0,
+     "vvm": "0.vvm",
+     "speed": 1.0,
+     "pitch": 0.018,
+     "intonation": 1.15,
+     "volume": 1.0,
+     "native": true
+    },
+    "shy": {
+     "style": 37,
+     "vvm": "5.vvm",
+     "speed": 0.973,
+     "pitch": 0.007,
+     "intonation": 0.933,
+     "volume": 0.917,
+     "native": true
+    },
+    "angry": {
+     "style": 6,
+     "vvm": "0.vvm",
+     "speed": 1.04,
+     "pitch": -0.007,
+     "intonation": 1.167,
+     "volume": 1.067,
+     "native": true
+    },
+    "scared": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 1.15,
+     "pitch": 0.05,
+     "intonation": 0.9,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 36,
+     "vvm": "5.vvm",
+     "speed": 0.983,
+     "pitch": 0.0,
+     "intonation": 0.967,
+     "volume": 0.933,
+     "native": true
+    },
+    "sultry": {
+     "style": 4,
+     "vvm": "0.vvm",
+     "speed": 0.953,
+     "pitch": -0.01,
+     "intonation": 0.967,
+     "volume": 0.967,
+     "native": true
+    },
+    "sad": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 0.85,
+     "pitch": -0.03,
+     "intonation": 0.7,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 1.2,
+     "pitch": 0.065,
+     "intonation": 1.6,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 0.8,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 6,
+     "vvm": "0.vvm",
+     "speed": 0.983,
+     "pitch": -0.01,
+     "intonation": 0.85,
+     "volume": 0.983,
+     "native": true
+    },
+    "tsundere": {
+     "style": 6,
+     "vvm": "0.vvm",
+     "speed": 1.017,
+     "pitch": 0.007,
+     "intonation": 1.133,
+     "volume": 1.033,
+     "native": true
+    },
+    "tipsy": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 37,
+     "vvm": "5.vvm",
+     "speed": 1.04,
+     "pitch": 0.01,
+     "intonation": 0.933,
+     "volume": 0.95,
+     "native": true
+    },
+    "smug": {
+     "style": 2,
+     "vvm": "0.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "f_young",
+   "gender": "f",
+   "age": "young",
+   "speaker": "九州そら",
+   "credit": "VOICEVOX:九州そら",
+   "vvm": "2.vvm",
+   "base_style": 16,
+   "gemini_voice": "ja-jp-assistant-4",
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 15,
+     "vvm": "2.vvm",
+     "speed": 1.023,
+     "pitch": 0.012,
+     "intonation": 1.1,
+     "volume": 1.017,
+     "native": true
+    },
+    "playful": {
+     "style": 15,
+     "vvm": "2.vvm",
+     "speed": 1.0,
+     "pitch": 0.018,
+     "intonation": 1.15,
+     "volume": 1.0,
+     "native": true
+    },
+    "shy": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 0.92,
+     "pitch": 0.02,
+     "intonation": 0.8,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 18,
+     "vvm": "2.vvm",
+     "speed": 1.04,
+     "pitch": -0.007,
+     "intonation": 1.167,
+     "volume": 1.067,
+     "native": true
+    },
+    "scared": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 1.15,
+     "pitch": 0.05,
+     "intonation": 0.9,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 19,
+     "vvm": "5.vvm",
+     "speed": 0.983,
+     "pitch": 0.0,
+     "intonation": 0.967,
+     "volume": 0.933,
+     "native": true
+    },
+    "sultry": {
+     "style": 17,
+     "vvm": "2.vvm",
+     "speed": 0.953,
+     "pitch": -0.01,
+     "intonation": 0.967,
+     "volume": 0.967,
+     "native": true
+    },
+    "sad": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 0.85,
+     "pitch": -0.03,
+     "intonation": 0.7,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 1.2,
+     "pitch": 0.065,
+     "intonation": 1.6,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 0.8,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 0.95,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 18,
+     "vvm": "2.vvm",
+     "speed": 1.017,
+     "pitch": 0.007,
+     "intonation": 1.133,
+     "volume": 1.033,
+     "native": true
+    },
+    "tipsy": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 16,
+     "vvm": "2.vvm",
+     "speed": 1.12,
+     "pitch": 0.03,
+     "intonation": 0.8,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 18,
+     "vvm": "2.vvm",
+     "speed": 0.983,
+     "pitch": -0.003,
+     "intonation": 1.117,
+     "volume": 1.017,
+     "native": true
+    }
+   }
+  },
+  {
+   "id": "f_adult",
+   "gender": "f",
+   "age": "adult",
+   "speaker": "中部つるぎ",
+   "credit": "VOICEVOX:中部つるぎ",
+   "vvm": "18.vvm",
+   "base_style": 94,
+   "gemini_voice": "ja-jp-assistant-1",
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 1.07,
+     "pitch": 0.035,
+     "intonation": 1.3,
+     "volume": 1.05,
+     "native": false
+    },
+    "playful": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 1.0,
+     "pitch": 0.055,
+     "intonation": 1.45,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 97,
+     "vvm": "18.vvm",
+     "speed": 0.973,
+     "pitch": 0.007,
+     "intonation": 0.933,
+     "volume": 0.917,
+     "native": true
+    },
+    "angry": {
+     "style": 95,
+     "vvm": "18.vvm",
+     "speed": 1.04,
+     "pitch": -0.007,
+     "intonation": 1.167,
+     "volume": 1.067,
+     "native": true
+    },
+    "scared": {
+     "style": 97,
+     "vvm": "18.vvm",
+     "speed": 1.05,
+     "pitch": 0.017,
+     "intonation": 0.967,
+     "volume": 0.95,
+     "native": true
+    },
+    "whisper": {
+     "style": 96,
+     "vvm": "18.vvm",
+     "speed": 0.983,
+     "pitch": 0.0,
+     "intonation": 0.967,
+     "volume": 0.933,
+     "native": true
+    },
+    "sultry": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 0.86,
+     "pitch": -0.03,
+     "intonation": 0.9,
+     "volume": 0.9,
+     "native": false
+    },
+    "sad": {
+     "style": 98,
+     "vvm": "18.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 0.9,
+     "volume": 0.95,
+     "native": true
+    },
+    "excited": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 1.2,
+     "pitch": 0.065,
+     "intonation": 1.6,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 98,
+     "vvm": "18.vvm",
+     "speed": 0.933,
+     "pitch": -0.013,
+     "intonation": 0.867,
+     "volume": 0.933,
+     "native": true
+    },
+    "cold": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 0.95,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 1.05,
+     "pitch": 0.02,
+     "intonation": 1.4,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 97,
+     "vvm": "18.vvm",
+     "speed": 1.04,
+     "pitch": 0.01,
+     "intonation": 0.933,
+     "volume": 0.95,
+     "native": true
+    },
+    "smug": {
+     "style": 94,
+     "vvm": "18.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "f_elder",
+   "gender": "f",
+   "age": "elder",
+   "speaker": "VOICEVOX Nemo 女声6",
+   "credit": "VOICEVOX Nemo",
+   "vvm": "n0.vvm",
+   "base_style": 10006,
+   "gemini_voice": "ja-jp-assistant-6",
+   "dsp": "aged",
+   "emotions": {
+    "neutral": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.86,
+     "pitch": -0.1,
+     "intonation": 0.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.92,
+     "pitch": -0.065,
+     "intonation": 1.04,
+     "volume": 1.05,
+     "native": false
+    },
+    "playful": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.86,
+     "pitch": -0.045,
+     "intonation": 1.16,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.791,
+     "pitch": -0.08,
+     "intonation": 0.64,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.963,
+     "pitch": -0.12,
+     "intonation": 1.2,
+     "volume": 1.2,
+     "native": false
+    },
+    "scared": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.989,
+     "pitch": -0.05,
+     "intonation": 0.72,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.817,
+     "pitch": -0.1,
+     "intonation": 0.72,
+     "volume": 0.8,
+     "native": false
+    },
+    "sultry": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.74,
+     "pitch": -0.13,
+     "intonation": 0.72,
+     "volume": 0.9,
+     "native": false
+    },
+    "sad": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.731,
+     "pitch": -0.13,
+     "intonation": 0.56,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 1.032,
+     "pitch": -0.035,
+     "intonation": 1.28,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.946,
+     "pitch": -0.025,
+     "intonation": 1.36,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.817,
+     "pitch": -0.12,
+     "intonation": 1.28,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.688,
+     "pitch": -0.14,
+     "intonation": 0.48,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.817,
+     "pitch": -0.13,
+     "intonation": 0.44,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.903,
+     "pitch": -0.08,
+     "intonation": 1.12,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.731,
+     "pitch": -0.07,
+     "intonation": 1.44,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.963,
+     "pitch": -0.07,
+     "intonation": 0.64,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 10006,
+     "vvm": "n0.vvm",
+     "speed": 0.817,
+     "pitch": -0.11,
+     "intonation": 1.08,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "m_child",
+   "gender": "m",
+   "age": "child",
+   "speaker": "満別花丸",
+   "credit": "VOICEVOX:満別花丸",
+   "vvm": "14.vvm",
+   "base_style": 73,
+   "gemini_voice": null,
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.0,
+     "pitch": 0.02,
+     "intonation": 1.1,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.07,
+     "pitch": 0.055,
+     "intonation": 1.43,
+     "volume": 1.05,
+     "native": false
+    },
+    "playful": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.0,
+     "pitch": 0.075,
+     "intonation": 1.595,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 0.92,
+     "pitch": 0.04,
+     "intonation": 0.88,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.12,
+     "pitch": 0.0,
+     "intonation": 1.65,
+     "volume": 1.2,
+     "native": false
+    },
+    "scared": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.15,
+     "pitch": 0.07,
+     "intonation": 0.99,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 0.95,
+     "pitch": 0.02,
+     "intonation": 0.99,
+     "volume": 0.8,
+     "native": false
+    },
+    "sad": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 0.85,
+     "pitch": -0.01,
+     "intonation": 0.77,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.2,
+     "pitch": 0.085,
+     "intonation": 1.76,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.1,
+     "pitch": 0.095,
+     "intonation": 1.87,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 0.95,
+     "pitch": 0.0,
+     "intonation": 1.76,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 0.8,
+     "pitch": -0.02,
+     "intonation": 0.66,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 0.605,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.05,
+     "pitch": 0.04,
+     "intonation": 1.54,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 0.85,
+     "pitch": 0.05,
+     "intonation": 1.98,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 1.12,
+     "pitch": 0.05,
+     "intonation": 0.88,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 73,
+     "vvm": "14.vvm",
+     "speed": 0.95,
+     "pitch": 0.01,
+     "intonation": 1.485,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "m_elem",
+   "gender": "m",
+   "age": "elem",
+   "speaker": "白上虎太郎",
+   "credit": "VOICEVOX:白上虎太郎",
+   "vvm": "9.vvm",
+   "base_style": 12,
+   "gemini_voice": null,
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 32,
+     "vvm": "9.vvm",
+     "speed": 1.023,
+     "pitch": 0.012,
+     "intonation": 1.1,
+     "volume": 1.017,
+     "native": true
+    },
+    "playful": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 1.0,
+     "pitch": 0.055,
+     "intonation": 1.45,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 33,
+     "vvm": "9.vvm",
+     "speed": 0.973,
+     "pitch": 0.007,
+     "intonation": 0.933,
+     "volume": 0.917,
+     "native": true
+    },
+    "angry": {
+     "style": 34,
+     "vvm": "9.vvm",
+     "speed": 1.04,
+     "pitch": -0.007,
+     "intonation": 1.167,
+     "volume": 1.067,
+     "native": true
+    },
+    "scared": {
+     "style": 33,
+     "vvm": "9.vvm",
+     "speed": 1.05,
+     "pitch": 0.017,
+     "intonation": 0.967,
+     "volume": 0.95,
+     "native": true
+    },
+    "whisper": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 0.95,
+     "pitch": 0.0,
+     "intonation": 0.9,
+     "volume": 0.8,
+     "native": false
+    },
+    "sad": {
+     "style": 35,
+     "vvm": "9.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 0.9,
+     "volume": 0.95,
+     "native": true
+    },
+    "excited": {
+     "style": 32,
+     "vvm": "9.vvm",
+     "speed": 1.067,
+     "pitch": 0.022,
+     "intonation": 1.2,
+     "volume": 1.05,
+     "native": true
+    },
+    "surprised": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 0.8,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 0.95,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 34,
+     "vvm": "9.vvm",
+     "speed": 1.017,
+     "pitch": 0.007,
+     "intonation": 1.133,
+     "volume": 1.033,
+     "native": true
+    },
+    "tipsy": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 33,
+     "vvm": "9.vvm",
+     "speed": 1.04,
+     "pitch": 0.01,
+     "intonation": 0.933,
+     "volume": 0.95,
+     "native": true
+    },
+    "smug": {
+     "style": 12,
+     "vvm": "9.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "m_teen",
+   "gender": "m",
+   "age": "teen",
+   "speaker": "玄野武宏",
+   "credit": "VOICEVOX:玄野武宏",
+   "vvm": "4.vvm",
+   "base_style": 11,
+   "gemini_voice": "ja-jp-commercial-4",
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 39,
+     "vvm": "10.vvm",
+     "speed": 1.023,
+     "pitch": 0.012,
+     "intonation": 1.1,
+     "volume": 1.017,
+     "native": true
+    },
+    "playful": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 1.0,
+     "pitch": 0.055,
+     "intonation": 1.45,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 0.92,
+     "pitch": 0.02,
+     "intonation": 0.8,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 40,
+     "vvm": "10.vvm",
+     "speed": 1.04,
+     "pitch": -0.007,
+     "intonation": 1.167,
+     "volume": 1.067,
+     "native": true
+    },
+    "scared": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 1.15,
+     "pitch": 0.05,
+     "intonation": 0.9,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 0.95,
+     "pitch": 0.0,
+     "intonation": 0.9,
+     "volume": 0.8,
+     "native": false
+    },
+    "sultry": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 0.86,
+     "pitch": -0.03,
+     "intonation": 0.9,
+     "volume": 0.9,
+     "native": false
+    },
+    "sad": {
+     "style": 41,
+     "vvm": "10.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 0.9,
+     "volume": 0.95,
+     "native": true
+    },
+    "excited": {
+     "style": 39,
+     "vvm": "10.vvm",
+     "speed": 1.067,
+     "pitch": 0.022,
+     "intonation": 1.2,
+     "volume": 1.05,
+     "native": true
+    },
+    "surprised": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 0.8,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 0.95,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 40,
+     "vvm": "10.vvm",
+     "speed": 1.017,
+     "pitch": 0.007,
+     "intonation": 1.133,
+     "volume": 1.033,
+     "native": true
+    },
+    "tipsy": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 1.12,
+     "pitch": 0.03,
+     "intonation": 0.8,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 11,
+     "vvm": "4.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "m_young",
+   "gender": "m",
+   "age": "young",
+   "speaker": "剣崎雌雄",
+   "credit": "VOICEVOX:剣崎雌雄",
+   "vvm": "4.vvm",
+   "base_style": 21,
+   "gemini_voice": "ja-jp-tutor-4",
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.07,
+     "pitch": 0.035,
+     "intonation": 1.3,
+     "volume": 1.05,
+     "native": false
+    },
+    "playful": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.0,
+     "pitch": 0.055,
+     "intonation": 1.45,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.92,
+     "pitch": 0.02,
+     "intonation": 0.8,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.12,
+     "pitch": -0.02,
+     "intonation": 1.5,
+     "volume": 1.2,
+     "native": false
+    },
+    "scared": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.15,
+     "pitch": 0.05,
+     "intonation": 0.9,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.95,
+     "pitch": 0.0,
+     "intonation": 0.9,
+     "volume": 0.8,
+     "native": false
+    },
+    "sultry": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.86,
+     "pitch": -0.03,
+     "intonation": 0.9,
+     "volume": 0.9,
+     "native": false
+    },
+    "sad": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.85,
+     "pitch": -0.03,
+     "intonation": 0.7,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.2,
+     "pitch": 0.065,
+     "intonation": 1.6,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.8,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.95,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.05,
+     "pitch": 0.02,
+     "intonation": 1.4,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 1.12,
+     "pitch": 0.03,
+     "intonation": 0.8,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 21,
+     "vvm": "4.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "m_adult",
+   "gender": "m",
+   "age": "adult",
+   "speaker": "青山龍星",
+   "credit": "VOICEVOX:青山龍星",
+   "vvm": "15.vvm",
+   "base_style": 13,
+   "gemini_voice": "ja-jp-techagent-4",
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 83,
+     "vvm": "15.vvm",
+     "speed": 1.023,
+     "pitch": 0.012,
+     "intonation": 1.1,
+     "volume": 1.017,
+     "native": true
+    },
+    "playful": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 1.0,
+     "pitch": 0.055,
+     "intonation": 1.45,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 0.92,
+     "pitch": 0.02,
+     "intonation": 0.8,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 82,
+     "vvm": "15.vvm",
+     "speed": 1.04,
+     "pitch": -0.007,
+     "intonation": 1.167,
+     "volume": 1.067,
+     "native": true
+    },
+    "scared": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 1.15,
+     "pitch": 0.05,
+     "intonation": 0.9,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 86,
+     "vvm": "15.vvm",
+     "speed": 0.983,
+     "pitch": 0.0,
+     "intonation": 0.967,
+     "volume": 0.933,
+     "native": true
+    },
+    "sultry": {
+     "style": 84,
+     "vvm": "15.vvm",
+     "speed": 0.953,
+     "pitch": -0.01,
+     "intonation": 0.967,
+     "volume": 0.967,
+     "native": true
+    },
+    "sad": {
+     "style": 85,
+     "vvm": "15.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 0.9,
+     "volume": 0.95,
+     "native": true
+    },
+    "excited": {
+     "style": 81,
+     "vvm": "15.vvm",
+     "speed": 1.067,
+     "pitch": 0.022,
+     "intonation": 1.2,
+     "volume": 1.05,
+     "native": true
+    },
+    "surprised": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 0.8,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 82,
+     "vvm": "15.vvm",
+     "speed": 0.983,
+     "pitch": -0.01,
+     "intonation": 0.85,
+     "volume": 0.983,
+     "native": true
+    },
+    "tsundere": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 1.05,
+     "pitch": 0.02,
+     "intonation": 1.4,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 1.12,
+     "pitch": 0.03,
+     "intonation": 0.8,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 13,
+     "vvm": "15.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "m_elder",
+   "gender": "m",
+   "age": "elder",
+   "speaker": "ちび式じい",
+   "credit": "VOICEVOX:ちび式じい",
+   "vvm": "10.vvm",
+   "base_style": 42,
+   "gemini_voice": "ja-jp-podcaster-7",
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.95,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 1.016,
+     "pitch": 0.035,
+     "intonation": 1.3,
+     "volume": 1.05,
+     "native": false
+    },
+    "playful": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.95,
+     "pitch": 0.055,
+     "intonation": 1.45,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.874,
+     "pitch": 0.02,
+     "intonation": 0.8,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 1.064,
+     "pitch": -0.02,
+     "intonation": 1.5,
+     "volume": 1.2,
+     "native": false
+    },
+    "scared": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 1.092,
+     "pitch": 0.05,
+     "intonation": 0.9,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.902,
+     "pitch": 0.0,
+     "intonation": 0.9,
+     "volume": 0.8,
+     "native": false
+    },
+    "sultry": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.817,
+     "pitch": -0.03,
+     "intonation": 0.9,
+     "volume": 0.9,
+     "native": false
+    },
+    "sad": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.807,
+     "pitch": -0.03,
+     "intonation": 0.7,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 1.14,
+     "pitch": 0.065,
+     "intonation": 1.6,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 1.045,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.902,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.76,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.902,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.997,
+     "pitch": 0.02,
+     "intonation": 1.4,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.807,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 1.064,
+     "pitch": 0.03,
+     "intonation": 0.8,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 42,
+     "vvm": "10.vvm",
+     "speed": 0.902,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "narrator",
+   "gender": "m",
+   "age": "special",
+   "label_fa": "راوی",
+   "speaker": "雀松朱司",
+   "credit": "VOICEVOX:雀松朱司",
+   "vvm": "12.vvm",
+   "base_style": 52,
+   "gemini_voice": "ja-jp-storyteller-5",
+   "dsp": null,
+   "emotions": {
+    "neutral": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.0,
+     "pitch": 0.0,
+     "intonation": 1.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.07,
+     "pitch": 0.035,
+     "intonation": 1.3,
+     "volume": 1.05,
+     "native": false
+    },
+    "playful": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.0,
+     "pitch": 0.055,
+     "intonation": 1.45,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.92,
+     "pitch": 0.02,
+     "intonation": 0.8,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.12,
+     "pitch": -0.02,
+     "intonation": 1.5,
+     "volume": 1.2,
+     "native": false
+    },
+    "scared": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.15,
+     "pitch": 0.05,
+     "intonation": 0.9,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.95,
+     "pitch": 0.0,
+     "intonation": 0.9,
+     "volume": 0.8,
+     "native": false
+    },
+    "sultry": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.86,
+     "pitch": -0.03,
+     "intonation": 0.9,
+     "volume": 0.9,
+     "native": false
+    },
+    "sad": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.85,
+     "pitch": -0.03,
+     "intonation": 0.7,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.2,
+     "pitch": 0.065,
+     "intonation": 1.6,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.1,
+     "pitch": 0.075,
+     "intonation": 1.7,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.95,
+     "pitch": -0.02,
+     "intonation": 1.6,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.8,
+     "pitch": -0.04,
+     "intonation": 0.6,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.95,
+     "pitch": -0.03,
+     "intonation": 0.55,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.05,
+     "pitch": 0.02,
+     "intonation": 1.4,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.85,
+     "pitch": 0.03,
+     "intonation": 1.8,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 1.12,
+     "pitch": 0.03,
+     "intonation": 0.8,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 52,
+     "vvm": "12.vvm",
+     "speed": 0.95,
+     "pitch": -0.01,
+     "intonation": 1.35,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  },
+  {
+   "id": "idol",
+   "gender": "f",
+   "age": "special",
+   "label_fa": "آیدل مجازی",
+   "speaker": "春歌ナナ",
+   "credit": "VOICEVOX:春歌ナナ",
+   "vvm": "13.vvm",
+   "base_style": 54,
+   "gemini_voice": "ja-jp-commercial-3",
+   "dsp": "idol",
+   "emotions": {
+    "neutral": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.03,
+     "pitch": 0.02,
+     "intonation": 1.25,
+     "volume": 1.0,
+     "native": false
+    },
+    "happy": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.102,
+     "pitch": 0.055,
+     "intonation": 1.625,
+     "volume": 1.05,
+     "native": false
+    },
+    "playful": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.03,
+     "pitch": 0.075,
+     "intonation": 1.812,
+     "volume": 1.0,
+     "native": false
+    },
+    "shy": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.948,
+     "pitch": 0.04,
+     "intonation": 1.0,
+     "volume": 0.75,
+     "native": false
+    },
+    "angry": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.154,
+     "pitch": 0.0,
+     "intonation": 1.875,
+     "volume": 1.2,
+     "native": false
+    },
+    "scared": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.184,
+     "pitch": 0.07,
+     "intonation": 1.125,
+     "volume": 0.85,
+     "native": false
+    },
+    "whisper": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.978,
+     "pitch": 0.02,
+     "intonation": 1.125,
+     "volume": 0.8,
+     "native": false
+    },
+    "sultry": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.886,
+     "pitch": -0.01,
+     "intonation": 1.125,
+     "volume": 0.9,
+     "native": false
+    },
+    "sad": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.875,
+     "pitch": -0.01,
+     "intonation": 0.875,
+     "volume": 0.85,
+     "native": false
+    },
+    "excited": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.236,
+     "pitch": 0.085,
+     "intonation": 2.0,
+     "volume": 1.15,
+     "native": false
+    },
+    "surprised": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.133,
+     "pitch": 0.095,
+     "intonation": 2.125,
+     "volume": 1.1,
+     "native": false
+    },
+    "sarcastic": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.978,
+     "pitch": 0.0,
+     "intonation": 2.0,
+     "volume": 1.0,
+     "native": false
+    },
+    "tired": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.824,
+     "pitch": -0.02,
+     "intonation": 0.75,
+     "volume": 0.8,
+     "native": false
+    },
+    "cold": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.978,
+     "pitch": -0.01,
+     "intonation": 0.688,
+     "volume": 0.95,
+     "native": false
+    },
+    "tsundere": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.082,
+     "pitch": 0.04,
+     "intonation": 1.75,
+     "volume": 1.1,
+     "native": false
+    },
+    "tipsy": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.875,
+     "pitch": 0.05,
+     "intonation": 2.25,
+     "volume": 1.0,
+     "native": false
+    },
+    "nervous": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 1.154,
+     "pitch": 0.05,
+     "intonation": 1.0,
+     "volume": 0.85,
+     "native": false
+    },
+    "smug": {
+     "style": 54,
+     "vvm": "13.vvm",
+     "speed": 0.978,
+     "pitch": 0.01,
+     "intonation": 1.688,
+     "volume": 1.05,
+     "native": false
+    }
+   }
+  }
+ ],
+ "on_device_bundled": [
+  "0.vvm",
+  "15.vvm"
+ ],
+ "vvm_url": "https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/{vvm}",
+ "vvm_sizes_mb": {
+  "0.vvm": 59,
+  "21.vvm": 63,
+  "2.vvm": 59,
+  "18.vvm": 63,
+  "n0.vvm": 75,
+  "14.vvm": 66,
+  "9.vvm": 58,
+  "4.vvm": 59,
+  "15.vvm": 67,
+  "10.vvm": 58,
+  "12.vvm": 59,
+  "13.vvm": 62
+ }
+}

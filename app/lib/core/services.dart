@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 
+import '../audio/voice_service.dart';
 import '../features/readings/reading_resolver.dart';
 import 'api/api_client.dart';
 import 'connectivity/connectivity_service.dart';
@@ -62,6 +63,12 @@ class AppServices {
         ..onTranslated = readings.absorbTranslation;
     } catch (_) {
       /* without the cache the romaji shows every reading unresolved */
+    }
+    // Voices (bundled clips, on-device VOICEVOX, Gemini TTS, phone TTS). Never blocks start-up on failure.
+    try {
+      await VoiceService.init(api: api);
+    } catch (_) {
+      /* without voices the speaker buttons hide themselves */
     }
     final queue = TranslationQueue(db: db, api: api, connectivity: connectivity);
     final s = AppServices(settings: settings, db: db, connectivity: connectivity, api: api, queue: queue);

@@ -177,7 +177,7 @@ Rect boundsOf(Iterable<Offset> pts) {
   return Rect.fromLTRB(minX, minY, maxX, maxY);
 }
 
-enum StrokeIssue { missing, extra, order, direction, shape, start }
+enum StrokeIssue { missing, extra, order, direction, shape, start, length }
 
 class StrokeFeedback {
   StrokeFeedback({required this.templateIndex, this.userIndex, required this.issues, required this.distance});
@@ -240,6 +240,9 @@ class StrokeReport {
       } else if (f.issues.contains(StrokeIssue.start)) {
         out.add('شروع خط ${n(i)} از جای درستی نیست؛ از نقطهٔ شروع الگو آغاز کنید.');
       }
+      if (f.issues.contains(StrokeIssue.length)) {
+        out.add('طول خط ${n(i)} نسبت به بقیه درست نیست (خیلی کوتاه یا خیلی بلند).');
+      }
       if (f.issues.contains(StrokeIssue.shape)) {
         out.add('شکل: خط ${n(i)} با الگو فاصله دارد (طول، انحنا یا جای آن را با الگو مقایسه کنید).');
       }
@@ -288,6 +291,47 @@ double dtwDistance(List<Offset> a, List<Offset> b, {int window = 8}) {
 }
 
 /// Tolerance used by [compareStrokes] (KanjiVG units; the box is 109 wide).
+/// Writing levels (آسان / معمولی / سخت). معمولی is the default and is strict: wobbly, crooked, too short or
+/// misplaced strokes lose points and a sloppy character cannot reach 100.
+enum WritingLevel { easy, normal, hard }
+
+class LevelParams {
+  const LevelParams({required this.fa, required this.shapeLimit, required this.freeZone, required this.slope, required this.maxShapeLoss, required this.startLimit, required this.lengthRange, required this.perfectZone, this.angleFree = 0, this.angleSlope = 0, this.angleLimit = 0, this.lengthFree = 0, this.lengthSlope = 0});
+  final String fa;
+
+  /// Mean DTW distance (KanjiVG units, box = 109) above which the shape is reported wrong.
+  final double shapeLimit;
+
+  /// Distance with full shape credit.
+  final double freeZone;
+
+  /// Credit lost per unit of distance beyond [freeZone] (1 / slope).
+  final double slope;
+  final double maxShapeLoss;
+
+  /// Start / end point farther than this from the template's (after alignment) → "start" issue. 0 = off.
+  final double startLimit;
+
+  /// Allowed ratio user length / template length (relative stroke length).
+  final (double, double) lengthRange;
+
+  /// 100 is only possible when every stroke is within this distance.
+  final double perfectZone;
+
+  /// Direction of a straight stroke (degrees): free up to [angleFree], then 1/[angleSlope] per degree;
+  /// beyond [angleLimit] the stroke is "crooked" (shape issue). 0 = off.
+  final double angleFree, angleSlope, angleLimit;
+
+  /// Path length vs template (wobble makes a path longer): free up to [lengthFree], then [lengthSlope] per unit.
+  final double lengthFree, lengthSlope;
+
+  static const easy = LevelParams(fa: 'آسان', shapeLimit: 22, freeZone: 9, slope: 40, maxShapeLoss: 0.6, startLimit: 0, lengthRange: (0.45, 2.2), perfectZone: 9);
+  static const normal = LevelParams(fa: 'معمولی', shapeLimit: 13, freeZone: 3.0, slope: 16, maxShapeLoss: 0.85, startLimit: 16, lengthRange: (0.7, 1.45), perfectZone: 3.0, angleFree: 5, angleSlope: 22, angleLimit: 12, lengthFree: 0.08, lengthSlope: 1.6);
+  static const hard = LevelParams(fa: 'سخت', shapeLimit: 9, freeZone: 2.0, slope: 10, maxShapeLoss: 1.0, startLimit: 11, lengthRange: (0.8, 1.25), perfectZone: 2.0, angleFree: 3, angleSlope: 12, angleLimit: 8, lengthFree: 0.05, lengthSlope: 2.5);
+
+  static LevelParams of(WritingLevel l) => switch (l) { WritingLevel.easy => easy, WritingLevel.normal => normal, WritingLevel.hard => hard };
+}
+
 class StrokeTolerance {
   /// Mean DTW distance up to which a stroke's shape is accepted (≈20% of the box).
   static const double shapeLimit = 22;
@@ -304,7 +348,8 @@ class StrokeTolerance {
 /// writing small or off-centre is not punished. Each stroke is compared with DTW over resampled
 /// points, with generous thresholds: only a clearly reversed direction, a clearly wrong order, a
 /// wrong count or a clearly different shape are reported.
-StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user, {int samples = 32}) {
+StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user, {int samples = 32, WritingLevel level = WritingLevel.normal}) {
+  final lp = LevelParams.of(level);
   final tRes = [for (final t in template) resample(t, samples)];
   final userClean = user.where((s) => s.isNotEmpty).toList();
   if (userClean.isEmpty) {
@@ -361,6 +406,7 @@ StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user
 
   final feedback = <StrokeFeedback>[];
   var good = 0.0;
+  var imperfect = false;
   for (var t = 0; t < nT; t++) {
     final u = tToU[t];
     if (u == null) {
@@ -380,13 +426,40 @@ StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user
     if (reversed) issues.add(StrokeIssue.direction);
     if (!inOrder.contains(t)) issues.add(StrokeIssue.order);
     final d = reversed ? r : f;
-    if (d > StrokeTolerance.shapeLimit) issues.add(StrokeIssue.shape);
+    if (d > lp.shapeLimit) issues.add(StrokeIssue.shape);
+    // start and end position (only for strokes long enough to have a direction)
+    final ue = uRes[u].last;
+    final startOff = reversed ? 0.0 : math.max((us - ts).distance, (ue - te).distance);
+    if (lp.startLimit > 0 && !reversed && tLen[t] >= StrokeTolerance.dotLength && startOff > lp.startLimit) issues.add(StrokeIssue.start);
+    // relative length
+    final ratio = polylineLength(uRes[u]) / math.max(tLen[t], 1.0);
+    if (tLen[t] >= StrokeTolerance.dotLength && (ratio < lp.lengthRange.$1 || ratio > lp.lengthRange.$2)) issues.add(StrokeIssue.length);
+    // crooked: the direction of a straight stroke is off
+    var angLoss = 0.0;
+    final tChord = (te - ts).distance;
+    if (lp.angleSlope > 0 && !reversed && tLen[t] >= 20 && tChord / tLen[t] > 0.85) {
+      final uv = ue - us, tv = te - ts;
+      if (uv.distance > 1) {
+        var ang = (math.atan2(uv.dy, uv.dx) - math.atan2(tv.dy, tv.dx)).abs() * 180 / math.pi;
+        if (ang > 180) ang = 360 - ang;
+        angLoss = ((ang - lp.angleFree) / lp.angleSlope).clamp(0.0, 0.6);
+        if (ang > lp.angleLimit) issues.add(StrokeIssue.shape);
+        if (ang > lp.angleFree) imperfect = true;
+      }
+    }
+    // wobble / sloppiness: a shaky stroke is longer than the template
+    final lenLoss = lp.lengthSlope > 0 ? (((ratio - 1).abs() - lp.lengthFree) * lp.lengthSlope).clamp(0.0, 0.6) : 0.0;
+    if (lenLoss > 0) imperfect = true;
+    if (d > lp.perfectZone) imperfect = true;
     feedback.add(StrokeFeedback(templateIndex: t, userIndex: u, issues: issues, distance: d));
     // per-stroke credit
     var c = 1.0;
     if (issues.contains(StrokeIssue.direction)) c -= 0.35;
     if (issues.contains(StrokeIssue.order)) c -= 0.25;
-    c -= ((d - StrokeTolerance.freeZone) / 40).clamp(0.0, 0.6);
+    if (issues.contains(StrokeIssue.start)) c -= 0.15;
+    if (issues.contains(StrokeIssue.length)) c -= 0.2;
+    c -= ((d - lp.freeZone) / lp.slope).clamp(0.0, lp.maxShapeLoss);
+    c -= angLoss + lenLoss;
     good += c.clamp(0.0, 1.0);
   }
   for (var u = 0; u < nU; u++) {
@@ -395,7 +468,9 @@ StrokeReport compareStrokes(List<List<Offset>> template, List<List<Offset>> user
     }
   }
   final extra = math.max(0, nU - nT);
-  final score = (100 * good / math.max(nT, 1) - extra * 8).round().clamp(0, 100);
+  var score = (100 * good / math.max(nT, 1) - extra * 8).round().clamp(0, 100);
+  // a full 100 needs every stroke clean, in count and order
+  if (score == 100 && (imperfect || nU != nT || feedback.any((f) => !f.ok))) score = 99;
   return StrokeReport(expectedCount: nT, userCount: nU, perStroke: feedback, score: score, alignedUser: aligned);
 }
 

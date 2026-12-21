@@ -28,6 +28,11 @@ dependencies:
   kuromoji: 1.0.5          # pure-Dart Japanese morphological analyzer (IPADIC), on-device romaji
   sqlite3: ^3.9.0          # bundled SQLite with FTS5 for the offline dictionary (dict.sqlite)
   archive: ^4.0.7
+  # --- voice (conversation, TTS engines, on-device VOICEVOX via dart:ffi) ---
+  audioplayers: ^6.8.1
+  flutter_tts: ^4.2.5
+  record: ^7.2.0
+  ffi: ^2.1.0
 
 dev_dependencies:
   flutter_test:
@@ -43,6 +48,16 @@ flutter:
     - assets/
     - assets/fonts/
     - assets/db/          # dict.sqlite.gz + dict.version, built by data/build_assets.sh (academy-data-dev)
+    - assets/brand/       # launcher logo (CN option 1) for splash / credits
+    - assets/voice/       # voices.json (data/voice/voices_src.py)
+    - assets/content/     # phrasebook / dialogues / grammar (data/voice/build_content.py)
+    - assets/audio/       # clip indexes (data/voice/gen_audio.py)
+    - assets/audio/pb/
+    - assets/audio/dl/
+    - assets/audio/gr/
+    - assets/audio/kana/
+    - assets/voicevox/    # on-device engine: Open JTalk dictionary (added by CI)
+    - assets/voicevox/models/  # bundled VOICEVOX models 0.vvm, 15.vvm (added by CI)
   fonts:
     - family: Vazirmatn
       fonts:
@@ -56,3 +71,13 @@ flutter:
         - asset: assets/fonts/NotoSansJP-Regular.ttf
         - asset: assets/fonts/NotoSansJP-Bold.ttf
           weight: 700
+
+# Launcher icon hook (the generated res/mipmap-* files are committed; rerun with
+# `dart run flutter_launcher_icons` after adding the dev dependency if the logo changes).
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/brand/logo.png"
+  adaptive_icon_background: "#000000"
+  adaptive_icon_foreground: "assets/brand/logo_fg.png"
+  min_sdk_android: 23

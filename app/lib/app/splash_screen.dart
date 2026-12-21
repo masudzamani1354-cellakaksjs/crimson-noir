@@ -1,203 +1,364 @@
+// Opening animation (≈2.8 s, 60 fps, CustomPainter only — no shaders). Storyboard:
+//  1) black + faint film grain / scanline flicker
+//  2) burgundy speed streaks rush in from the left (race car passing) with a light screen shake
+//  3) C and N slam in (italic, motion-blur ghosts, overshoot); a white neon outline traces itself around them
+//  4) the swoosh slashes under the letters like a katana cut: white blade flash, spark burst, crimson embers
+//  5) a crimson glow pulse + shockwave ring
+//  6) title glitch-decodes 紅黒 → «Crimson Noir» (Pearl) with the gold tagline «ژاپنی ⇄ فارسی» fading in RTL
+//  7) zoom-through into Home.
+// Tap to skip. Settings → «انیمیشن شروع»: کامل / کوتاه / خاموش, and an optional whoosh sound (off by default).
+import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/services.dart';
 import 'theme.dart';
 
-/// Animated splash: a crimson ink brush stroke sweeps across and reveals the logo text.
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key});
+  const SplashScreen({super.key, this.onDone});
+
+  /// Test hook; defaults to navigating to Home.
+  final VoidCallback? onDone;
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
+/// Logo geometry (assets/brand/logo_parts.json, normalised 0..1 from the chosen CN1 logo).
+class LogoParts {
+  LogoParts(this.c, this.n, this.swoosh);
+  final Path c, n, swoosh;
+
+  static Future<LogoParts?> load() async {
+    try {
+      final j = jsonDecode(await rootBundle.loadString('assets/brand/logo_parts.json')) as Map<String, dynamic>;
+      Path p(String k) {
+        final path = Path()..fillType = PathFillType.evenOdd;
+        for (final ring in j[k] as List) {
+          final pts = [for (final q in ring as List) Offset(((q as List)[0] as num).toDouble(), (q[1] as num).toDouble())];
+          if (pts.length < 3) continue;
+          path.addPolygon(pts, true);
+        }
+        return path;
+      }
+
+      return LogoParts(p('C'), p('N'), p('swoosh'));
+    } catch (_) {
+      return null;
+    }
+  }
+}
+
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 2600));
+  late final AnimationController _c;
+  LogoParts? _parts;
+  bool _done = false;
+  AudioPlayer? _sfx;
+
+  String get _mode => AppServices.isReady ? AppServices.I.settings.introMode : 'full';
 
   @override
   void initState() {
     super.initState();
-    _c.forward();
-    Future<void>.delayed(const Duration(milliseconds: 700), Haptics.light);
+    final ms = _mode == 'short' ? 1500 : 2800;
+    _c = AnimationController(vsync: this, duration: Duration(milliseconds: ms));
     _c.addStatusListener((s) {
-      if (s == AnimationStatus.completed && mounted) {
-        Future<void>.delayed(const Duration(milliseconds: 250), () {
-          if (mounted) context.go('/');
-        });
-      }
+      if (s == AnimationStatus.completed) _finish();
     });
+    if (_mode == 'off') {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _finish());
+      return;
+    }
+    LogoParts.load().then((p) {
+      if (!mounted) return;
+      setState(() => _parts = p);
+      _c.forward();
+      _haptics();
+      _sound();
+    });
+  }
+
+  void _haptics() {
+    final total = _c.duration!.inMilliseconds;
+    Future<void>.delayed(Duration(milliseconds: (total * 0.24).round()), Haptics.light);
+    Future<void>.delayed(Duration(milliseconds: (total * 0.6).round()), Haptics.medium);
+  }
+
+  void _sound() {
+    if (!AppServices.isReady || !AppServices.I.settings.introSound) return;
+    try {
+      _sfx = AudioPlayer();
+      _sfx!.play(AssetSource('brand/intro_whoosh.webm'), volume: 0.8);
+    } catch (_) {}
+  }
+
+  void _finish() {
+    if (_done || !mounted) return;
+    _done = true;
+    if (widget.onDone != null) {
+      widget.onDone!();
+    } else {
+      context.go('/');
+    }
   }
 
   @override
   void dispose() {
     _c.dispose();
+    _sfx?.dispose();
     super.dispose();
-  }
-
-  void _skip() {
-    if (mounted) context.go('/');
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: CN.obsidian,
+      backgroundColor: Colors.black,
       body: GestureDetector(
+        key: const Key('intro-skip'),
         behavior: HitTestBehavior.opaque,
-        onTap: _skip,
-        child: Center(
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (context, _) {
-              final t = _c.value;
-              final brush = Curves.easeInOutCubic.transform((t / 0.55).clamp(0, 1));
-              final reveal = Curves.easeOutCubic.transform(((t - 0.12) / 0.5).clamp(0, 1));
-              final sub = ((t - 0.6) / 0.25).clamp(0.0, 1.0);
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  SizedBox(
-                    width: 320,
-                    height: 120,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Positioned.fill(child: CustomPaint(painter: _BrushPainter(brush, ((t - 0.45) / 0.3).clamp(0, 1)))),
-                        Directionality(
-                          textDirection: TextDirection.ltr,
-                          child: ShaderMask(
-                            blendMode: BlendMode.dstIn,
-                            shaderCallback: (r) => LinearGradient(
-                              colors: const [Colors.white, Colors.white, Colors.transparent],
-                              stops: [0, reveal, (reveal + 0.12).clamp(0, 1)],
-                            ).createShader(r),
-                            child: const Text(
-                              'Crimson Noir',
-                              style: TextStyle(
-                                fontFamily: CN.faFont,
-                                fontSize: 42,
-                                fontWeight: FontWeight.w800,
-                                color: CN.pearl,
-                                letterSpacing: 1.2,
-                                shadows: [Shadow(color: CN.obsidian, blurRadius: 12)],
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Opacity(
-                    opacity: sub,
-                    child: Transform.translate(
-                      offset: Offset(0, 10 * (1 - sub)),
-                      child: Column(
-                        children: [
-                          const Text(
-                            '紅 · 夜',
-                            textDirection: TextDirection.ltr,
-                            style: TextStyle(fontFamily: CN.jaFont, fontSize: 18, color: CN.gold, letterSpacing: 8),
-                          ),
-                          const SizedBox(height: 6),
-                          Text('مترجم ژاپنی ⇄ فارسی', style: TextStyle(fontSize: 14, color: CN.pearlDim)),
-                        ],
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
-          ),
+        onTap: _finish,
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (context, _) {
+            final t = _c.value;
+            final zoom = _seg(t, 0.9, 1.0);
+            return Opacity(
+              opacity: 1 - Curves.easeIn.transform(zoom) * 0.95,
+              child: Transform.scale(
+                scale: 1 + Curves.easeInCubic.transform(zoom) * 5,
+                child: Stack(fit: StackFit.expand, children: [
+                  RepaintBoundary(child: CustomPaint(painter: _IntroPainter(t, _parts))),
+                  _Title(t: t),
+                ]),
+              ),
+            );
+          },
         ),
       ),
-    ).animate().fadeIn(duration: 200.ms);
+    );
   }
 }
 
-class _BrushPainter extends CustomPainter {
-  _BrushPainter(this.progress, this.splash);
-  final double progress;
-  final double splash;
+double _seg(double t, double a, double b) => ((t - a) / (b - a)).clamp(0.0, 1.0);
+
+class _IntroPainter extends CustomPainter {
+  _IntroPainter(this.t, this.parts);
+  final double t;
+  final LogoParts? parts;
+
+  static const burgundy = Color(0xFF8E1B2E);
+  static const burgundyDeep = Color(0xFF7A1424);
 
   @override
   void paint(Canvas canvas, Size size) {
-    if (progress <= 0) return;
-    final r = math.Random(42);
-    final w = size.width;
-    final h = size.height;
-    final cy = h * 0.52;
-    final thick = h * 0.42;
-    const steps = 60;
-    final top = <Offset>[];
-    final bottom = <Offset>[];
-    for (var i = 0; i <= steps; i++) {
-      final f = i / steps;
-      final x = -10 + (w + 20) * f;
-      // taper at both ends, slight upward arc like a real stroke
-      final taper = math.sin(math.pi * math.min(1, f * 1.15 + 0.05)).clamp(0.15, 1.0);
-      final arc = -h * 0.06 * math.sin(math.pi * f);
-      final half = thick / 2 * taper;
-      top.add(Offset(x, cy + arc - half + (r.nextDouble() - 0.5) * 6));
-      bottom.add(Offset(x, cy + arc + half + (r.nextDouble() - 0.5) * 8));
+    final rnd = math.Random((t * 60).floor()); // per-frame noise, deterministic
+    // 1) grain + scanlines (cheap: a few hundred points and thin lines)
+    final grain = Paint()..strokeWidth = 1;
+    final gAlpha = 0.05 + 0.05 * rnd.nextDouble();
+    for (var i = 0; i < 260; i++) {
+      grain.color = Colors.white.withValues(alpha: gAlpha * rnd.nextDouble());
+      canvas.drawCircle(Offset(rnd.nextDouble() * size.width, rnd.nextDouble() * size.height), 0.8, grain);
     }
-    final path = Path()..moveTo(top.first.dx, top.first.dy);
-    for (final p in top.skip(1)) {
-      path.lineTo(p.dx, p.dy);
+    final scan = Paint()..color = Colors.white.withValues(alpha: 0.025 + (rnd.nextDouble() < 0.12 ? 0.04 : 0));
+    for (var y = 0.0; y < size.height; y += 4) {
+      canvas.drawRect(Rect.fromLTWH(0, y, size.width, 1), scan);
     }
-    for (final p in bottom.reversed) {
-      path.lineTo(p.dx, p.dy);
-    }
-    path.close();
 
+    final logoSize = math.min(size.width, size.height) * 1.08;
+    final origin = Offset((size.width - logoSize) / 2, size.height * 0.40 - logoSize / 2);
+    // 2) shake
+    final shakeK = _seg(t, 0.10, 0.34);
+    final shake = shakeK > 0 && shakeK < 1 ? Offset(math.sin(t * 190) * 6 * (1 - shakeK), math.cos(t * 160) * 3 * (1 - shakeK)) : Offset.zero;
     canvas.save();
-    canvas.clipRect(Rect.fromLTWH(-10, 0, (w + 20) * progress, h));
-    canvas.drawPath(
-      path,
-      Paint()
-        ..shader = const LinearGradient(
-          colors: [Color(0xCCE65B66), CN.crimson, Color(0xE6E65B66)],
-        ).createShader(Offset.zero & size),
-    );
-    // dry-brush streaks
-    final streak = Paint()
-      ..color = CN.obsidian.withValues(alpha: 0.35)
-      ..strokeWidth = 1.2
-      ..style = PaintingStyle.stroke;
-    for (var k = 0; k < 7; k++) {
-      final y = cy - thick * 0.35 + k * thick * 0.11 + (r.nextDouble() - 0.5) * 3;
-      final start = w * (0.25 + r.nextDouble() * 0.4);
-      canvas.drawLine(Offset(start, y), Offset(w + 10, y + (r.nextDouble() - 0.5) * 4), streak);
-    }
-    canvas.restore();
+    canvas.translate(shake.dx, shake.dy);
 
-    // the leading bristle edge glows
-    if (progress < 1) {
-      final x = -10 + (w + 20) * progress;
-      canvas.drawCircle(
-        Offset(x, cy),
-        thick * 0.45,
-        Paint()
-          ..color = CN.crimson.withValues(alpha: 0.5)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
-      );
-    }
-
-    // ink splatter at the end of the stroke
-    if (splash > 0) {
-      final sr = math.Random(9);
-      for (var i = 0; i < 9; i++) {
-        final dx = w * (0.82 + sr.nextDouble() * 0.2);
-        final dy = cy + (sr.nextDouble() - 0.5) * h * 0.9;
-        final rad = (1.5 + sr.nextDouble() * 4) * Curves.easeOutBack.transform(splash);
-        canvas.drawCircle(Offset(dx, dy), math.max(0, rad), Paint()..color = CN.crimson.withValues(alpha: 0.85));
+    // 2) speed streaks
+    final st = _seg(t, 0.05, 0.34);
+    if (st > 0 && st < 1) {
+      final r = math.Random(42);
+      for (var i = 0; i < 26; i++) {
+        final y = size.height * (0.22 + 0.4 * r.nextDouble());
+        final speed = 1.3 + r.nextDouble();
+        final delay = r.nextDouble() * 0.45;
+        final p = ((st - delay) * speed).clamp(0.0, 1.6);
+        if (p <= 0) continue;
+        final head = -size.width * 0.3 + p * size.width * 1.5;
+        final len = size.width * (0.25 + 0.5 * r.nextDouble());
+        final th = 1.5 + 5 * r.nextDouble();
+        final paint = Paint()
+          ..shader = ui.Gradient.linear(Offset(head - len, y), Offset(head, y), [burgundy.withValues(alpha: 0), (i % 5 == 0 ? CN.crimson : burgundy).withValues(alpha: 0.9)])
+          ..strokeWidth = th
+          ..strokeCap = StrokeCap.round;
+        canvas.drawLine(Offset(head - len, y), Offset(head, y), paint);
       }
     }
+
+    final lp = parts;
+    if (lp != null) {
+      canvas.save();
+      canvas.translate(origin.dx, origin.dy);
+      canvas.scale(logoSize);
+      final center = const Offset(0.5, 0.48);
+      final fill = Paint()
+        ..shader = ui.Gradient.linear(const Offset(0, 0.32), const Offset(0, 0.68), [burgundy, burgundyDeep]);
+
+      // 3) C and N slam in with ghosts and overshoot
+      void slam(Path path, double a, double b, Offset from) {
+        final k = _seg(t, a, b);
+        if (k <= 0) return;
+        final e = Curves.easeOutBack.transform(k);
+        final off = Offset.lerp(from, Offset.zero, e)!;
+        if (k < 1) {
+          for (var g = 3; g >= 1; g--) {
+            final ge = Curves.easeOutBack.transform((k - g * 0.07).clamp(0.0, 1.0));
+            final goff = Offset.lerp(from, Offset.zero, ge)!;
+            canvas.drawPath(path.shift(goff), Paint()..color = burgundy.withValues(alpha: 0.18 * (4 - g) / 3));
+          }
+        }
+        canvas.drawPath(path.shift(off), fill);
+      }
+
+      slam(lp.c, 0.22, 0.40, const Offset(-0.9, 0));
+      slam(lp.n, 0.28, 0.46, const Offset(0.9, -0.05));
+
+      // neon outline tracing
+      final trace = _seg(t, 0.40, 0.62);
+      if (trace > 0) {
+        for (final (path, w) in [(lp.c, 0.013), (lp.n, 0.013)]) {
+          final glow = Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = w * 2.4
+            ..color = Colors.white.withValues(alpha: 0.35 * (1 - _seg(t, 0.62, 0.8) * 0.6))
+            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.008);
+          final line = Paint()
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = w
+            ..strokeJoin = StrokeJoin.miter
+            ..color = Colors.white;
+          final part = _partial(path, trace);
+          canvas.drawPath(part, glow);
+          canvas.drawPath(part, line);
+        }
+      }
+
+      // 4) katana swoosh
+      final cut = _seg(t, 0.58, 0.68);
+      if (cut > 0) {
+        final b = lp.swoosh.getBounds();
+        final x = b.left + b.width * Curves.easeOutExpo.transform(cut);
+        canvas.save();
+        canvas.clipRect(Rect.fromLTRB(b.left - 0.01, b.top - 0.02, x, b.bottom + 0.02));
+        canvas.drawPath(lp.swoosh, fill);
+        canvas.drawPath(lp.swoosh, Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.009
+          ..color = Colors.white);
+        canvas.restore();
+        // blade flash
+        final flash = 1 - _seg(t, 0.62, 0.72);
+        if (flash > 0) {
+          final blade = Paint()
+            ..shader = ui.Gradient.linear(Offset(b.left, b.bottom), Offset(x, b.top), [Colors.white.withValues(alpha: 0), Colors.white.withValues(alpha: flash)])
+            ..strokeWidth = 0.006 + 0.01 * flash
+            ..strokeCap = StrokeCap.round;
+          canvas.drawLine(Offset(b.left - 0.05, b.bottom + 0.01), Offset(x + 0.03, b.top - 0.005), blade);
+        }
+        // sparks + embers from the blade tip
+        final burst = _seg(t, 0.64, 0.86);
+        if (burst > 0 && burst < 1) {
+          final tip = Offset(b.right, b.top);
+          final r = math.Random(7);
+          for (var i = 0; i < 34; i++) {
+            final ang = -math.pi * 0.95 + r.nextDouble() * math.pi * 1.2;
+            final sp = 0.12 + r.nextDouble() * 0.35;
+            final ember = i % 3 == 0;
+            final pos = tip + Offset(math.cos(ang), math.sin(ang)) * sp * burst + Offset(0, ember ? 0.25 * burst * burst : 0);
+            final alpha = (1 - burst) * (ember ? 0.95 : 0.85);
+            canvas.drawCircle(pos, ember ? 0.006 + 0.004 * r.nextDouble() : 0.003, Paint()..color = (ember ? CN.crimson : (i.isEven ? Colors.white : CN.gold)).withValues(alpha: alpha));
+          }
+        }
+      }
+
+      // 5) shockwave ring + glow pulse
+      final wave = _seg(t, 0.66, 0.9);
+      if (wave > 0 && wave < 1) {
+        final e = Curves.easeOutCubic.transform(wave);
+        canvas.drawCircle(center, 0.08 + 0.6 * e, Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 0.02 * (1 - e) + 0.002
+          ..color = CN.crimson.withValues(alpha: 0.75 * (1 - e)));
+        canvas.drawCircle(center, 0.3 + 0.1 * e, Paint()
+          ..color = CN.crimson.withValues(alpha: 0.10 * (1 - e))
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.06));
+      }
+      canvas.restore();
+    }
+    canvas.restore();
+  }
+
+  /// The first [k] (0..1) of every contour's length.
+  static Path _partial(Path p, double k) {
+    final out = Path();
+    for (final m in p.computeMetrics()) {
+      out.addPath(m.extractPath(0, m.length * k), Offset.zero);
+    }
+    return out;
   }
 
   @override
-  bool shouldRepaint(covariant _BrushPainter old) => old.progress != progress || old.splash != splash;
+  bool shouldRepaint(_IntroPainter old) => old.t != t || old.parts != parts;
+}
+
+/// 6) glitch decode 紅黒 → Crimson Noir, then the gold tagline sliding in from the right (RTL).
+class _Title extends StatelessWidget {
+  const _Title({required this.t});
+  final double t;
+  static const _target = 'Crimson Noir';
+  static const _glyphs = '紅黒夜刃#%&@\$*01ア漢ノワール';
+
+  @override
+  Widget build(BuildContext context) {
+    final k = _seg(t, 0.70, 0.88);
+    if (k <= 0) return const SizedBox.shrink();
+    final rnd = math.Random((t * 40).floor());
+    String text;
+    if (k < 0.18) {
+      text = '紅黒';
+    } else {
+      final revealed = (((k - 0.18) / 0.82) * _target.length).floor();
+      text = String.fromCharCodes([
+        for (var i = 0; i < _target.length; i++)
+          i < revealed || _target[i] == ' ' ? _target.codeUnitAt(i) : _glyphs.codeUnitAt(rnd.nextInt(_glyphs.length)),
+      ]);
+    }
+    final glitch = k < 0.9 ? (rnd.nextDouble() - 0.5) * 6 : 0.0;
+    final tag = _seg(t, 0.80, 0.94);
+    return Align(
+      alignment: const Alignment(0, 0.42),
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
+        Stack(children: [
+          if (glitch != 0)
+            Transform.translate(
+              offset: Offset(glitch, 0),
+              child: Text(text, textDirection: TextDirection.ltr, style: _style.copyWith(color: CN.crimson.withValues(alpha: 0.6))),
+            ),
+          Text(text, textDirection: TextDirection.ltr, style: _style.copyWith(color: CN.pearl.withValues(alpha: (k * 3).clamp(0.0, 1.0)))),
+        ]),
+        const SizedBox(height: 8),
+        Opacity(
+          opacity: tag,
+          child: Transform.translate(
+            offset: Offset(40 * (1 - Curves.easeOutCubic.transform(tag)), 0),
+            child: const Text('ژاپنی ⇄ فارسی', textDirection: TextDirection.rtl, style: TextStyle(fontFamily: CN.faFont, fontSize: 18, color: CN.gold, fontWeight: FontWeight.w700, letterSpacing: 1)),
+          ),
+        ),
+      ]),
+    );
+  }
+
+  static const _style = TextStyle(fontFamily: CN.faFont, fontFamilyFallback: [CN.jaFont], fontSize: 38, fontWeight: FontWeight.w800, letterSpacing: 1.5);
 }

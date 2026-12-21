@@ -48,7 +48,7 @@ export class GeminiProvider implements Provider {
     }
     const cats = learned.get(spec.model)?.civic === false ? SAFETY_CATEGORIES.slice(0, 4) : SAFETY_CATEGORIES;
     const body: Record<string, unknown> = {
-      contents: [{ role: "user", parts: [{ text: userText }] }],
+      contents: [{ role: "user", parts: [{ text: userText }, ...(prompt.inline ?? []).map((i) => ({ inlineData: { mimeType: i.mimeType, data: i.data } }))] }],
       generationConfig,
       safetySettings: cats.map((category) => ({ category, threshold: "BLOCK_NONE" })),
     };

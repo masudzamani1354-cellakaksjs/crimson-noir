@@ -117,6 +117,20 @@ class SettingsStore extends ChangeNotifier implements ApiConfig {
   }
 
   /// Rich background animations (can be turned off to save battery).
+  /// Opening animation: 'full' (≈2.8 s), 'short' (≈1.5 s) or 'off'.
+  String get introMode => _prefs.getString('intro_mode') ?? 'full';
+  Future<void> setIntroMode(String v) async {
+    await _prefs.setString('intro_mode', v);
+    notifyListeners();
+  }
+
+  /// Whoosh/slash sound during the opening (off by default).
+  bool get introSound => _prefs.getBool('intro_sound') ?? false;
+  Future<void> setIntroSound(bool v) async {
+    await _prefs.setBool('intro_sound', v);
+    notifyListeners();
+  }
+
   bool get richMotion => _prefs.getBool(_kRichMotion) ?? true;
   Future<void> setRichMotion(bool v) async {
     await _prefs.setBool(_kRichMotion, v);

@@ -1,7 +1,7 @@
 // Central configuration and defaults. Everything here can be overridden at runtime
 // (router via KV `cfg:router`, limits via wrangler [vars]).
 
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
 export const PROMPT_VERSION = "p6";
 

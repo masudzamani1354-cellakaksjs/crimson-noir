@@ -14,6 +14,12 @@ import '../features/settings/settings_screen.dart';
 import '../features/translation_details/translation_details_screen.dart';
 import '../features/translator/translator_screen.dart';
 import '../features/vocabulary/vocabulary_screen.dart';
+import '../features/voice/conversation_screen.dart';
+import '../features/voice/custom_practice_screen.dart';
+import '../features/voice/dialogues_screen.dart';
+import '../features/voice/grammar_screen.dart';
+import '../features/voice/phrasebook_screen.dart';
+import '../features/voice/voice_settings_screen.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
 
@@ -132,5 +138,12 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     ),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/reports', pageBuilder: (c, s) => _fadePage(s, const ReportsScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/settings', pageBuilder: (c, s) => _fadePage(s, const SettingsScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/conversation', pageBuilder: (c, s) => _fadePage(s, const ConversationScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/phrasebook', pageBuilder: (c, s) => _fadePage(s, const PhrasebookScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/dialogues', pageBuilder: (c, s) => _fadePage(s, const DialoguesScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/grammar', pageBuilder: (c, s) => _fadePage(s, const GrammarScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/voice', pageBuilder: (c, s) => _fadePage(s, const VoiceSettingsScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/credits', pageBuilder: (c, s) => _fadePage(s, const CreditsScreen())),
   ],
 );

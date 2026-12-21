@@ -8,6 +8,8 @@ export interface Prompt {
   user: string;
   /** Gemini responseSchema (OpenAPI subset). Omitted for models without JSON mode. */
   schema?: Record<string, unknown>;
+  /** Inline media sent with the user turn (spoken input for /v1/converse). Gemma models are skipped. */
+  inline?: { mimeType: string; data: string }[];
 }
 
 export interface CallOpts {

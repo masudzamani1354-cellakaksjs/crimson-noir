@@ -45,9 +45,16 @@ abstract class ReadingsApi {
   Future<Map<String, dynamic>> readings(Map<String, dynamic> body);
 }
 
+/// POST /v1/tts (Gemini voices) and /v1/converse (conversation: transcript, translation, segments, ≥12 variants).
+/// Separate from [CrimsonApi] so existing fakes need not grow.
+abstract class VoiceApi {
+  Future<Map<String, dynamic>> tts(Map<String, dynamic> body);
+  Future<Map<String, dynamic>> converse(Map<String, dynamic> body);
+}
+
 typedef ErrorSink = void Function(ApiException e);
 
-class ApiClient implements CrimsonApi, ReadingsApi {
+class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi {
   ApiClient({
     required this.config,
     Dio? dio,
@@ -269,6 +276,14 @@ class ApiClient implements CrimsonApi, ReadingsApi {
     receiveTimeout: const Duration(seconds: 60),
     retries: 1,
   );
+
+  @override
+  Future<Map<String, dynamic>> tts(Map<String, dynamic> body) =>
+      _request('POST', '/v1/tts', body: body, receiveTimeout: const Duration(seconds: 70), retries: 0);
+
+  @override
+  Future<Map<String, dynamic>> converse(Map<String, dynamic> body) =>
+      _request('POST', '/v1/converse', body: body, receiveTimeout: const Duration(seconds: 90), retries: 1);
 
   @override
   Future<String> setup({required String setupCode, required String geminiKey}) async {
