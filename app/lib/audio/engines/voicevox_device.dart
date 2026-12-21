@@ -1,14 +1,16 @@
 // Runs the on-device VOICEVOX engine in a long-lived background isolate and manages its files:
-//   assets/voicevox/open_jtalk_dic.tar.gz  → <app support>/voicevox/dict/open_jtalk_dic_utf_8-1.11
-//   assets/voicevox/models/*.vvm           → <app support>/voicevox/models/   (bundled: 0.vvm, 15.vvm)
-//   downloaded models (VOICEVOX's public voicevox_vvm release) go to the same folder.
-// The .so files come from the APK (jniLibs/arm64-v8a). All of it is added by CI (build-apk.yml); a build
-// without them simply reports the engine as unavailable.
+//   Open JTalk dictionary  — DOWNLOADED on demand (23.6 MB, SHA256-checked) → <app support>/voicevox/dict/
+//   voice models (*.vvm)   — DOWNLOADED on demand from VOICEVOX's public voicevox_vvm release (SHA256-checked,
+//                            digests in voices.json) → <app support>/voicevox/models/
+// Nothing big is bundled (keeps the APK small). Only the .so files come from the APK (jniLibs/arm64-v8a),
+// added by CI (build-apk.yml), which also writes assets/voicevox/engine.txt; a build without it simply
+// reports the engine as unavailable.
 import 'dart:async';
 import 'dart:io';
 import 'dart:isolate';
 
 import 'package:archive/archive.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
@@ -26,14 +28,18 @@ class VoicevoxDevice {
   int _next = 0;
   final Map<int, Completer<Object?>> _pending = {};
 
-  static const dictAsset = 'assets/voicevox/open_jtalk_dic.tar.gz';
+  /// Written by CI next to the bundled .so files.
+  static const engineAsset = 'assets/voicevox/engine.txt';
+  static const dictUrl = 'https://github.com/r9y9/open_jtalk/releases/download/v1.11.1/open_jtalk_dic_utf_8-1.11.tar.gz';
+  static const dictSha256 = 'fe6ba0e43542cef98339abdffd903e062008ea170b04e7e2a35da805902f382a';
+  static const dictSizeMb = 24;
 
   /// True when this build carries the engine files and the phone is arm64 Android.
   Future<bool> shipped() async {
     if (!Platform.isAndroid) return false;
     try {
       final m = await AssetManifest.loadFromAssetBundle(rootBundle);
-      return m.listAssets().contains(dictAsset);
+      return m.listAssets().contains(engineAsset);
     } catch (_) {
       return false;
     }
@@ -53,31 +59,31 @@ class VoicevoxDevice {
     return {for (final f in d.listSync().whereType<File>()) if (f.path.endsWith('.vvm')) p.basename(f.path)};
   }
 
-  Future<void> _unpack() async {
+  /// True once the Open JTalk dictionary has been downloaded, verified and unpacked.
+  Future<bool> dictInstalled() async => File(p.join(await _rootDir(), 'dict', '.ok')).existsSync();
+
+  /// Downloads (SHA256-checked) and unpacks the Open JTalk dictionary. [progress] gets 0..1.
+  Future<void> downloadDict(void Function(double) progress) async {
     final root = await _rootDir();
     final dictDir = Directory(p.join(root, 'dict'));
-    final marker = File(p.join(dictDir.path, '.ok'));
-    if (!marker.existsSync()) {
-      final data = await rootBundle.load(dictAsset);
-      final tar = TarDecoder().decodeBytes(GZipDecoder().decodeBytes(data.buffer.asUint8List()));
-      for (final f in tar.files) {
-        if (!f.isFile) continue;
-        final out = File(p.join(dictDir.path, f.name));
-        out.parent.createSync(recursive: true);
-        out.writeAsBytesSync(f.content as List<int>);
-      }
-      marker.writeAsStringSync('1');
+    final tmp = File(p.join(root, 'open_jtalk_dic.tar.gz.part'));
+    tmp.parent.createSync(recursive: true);
+    await _fetch(dictUrl, tmp, dictSha256, (x) => progress(x * 0.9));
+    final tar = TarDecoder().decodeBytes(GZipDecoder().decodeBytes(tmp.readAsBytesSync()));
+    if (dictDir.existsSync()) dictDir.deleteSync(recursive: true);
+    for (final f in tar.files) {
+      if (!f.isFile) continue;
+      final out = File(p.join(dictDir.path, f.name));
+      out.parent.createSync(recursive: true);
+      out.writeAsBytesSync(f.content as List<int>);
     }
-    final models = await modelsDir();
-    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    for (final a in manifest.listAssets().where((a) => a.startsWith('assets/voicevox/models/') && a.endsWith('.vvm'))) {
-      final out = File(p.join(models, p.basename(a)));
-      if (out.existsSync()) continue;
-      final data = await rootBundle.load(a);
-      final tmp = File('${out.path}.part');
-      tmp.writeAsBytesSync(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
-      tmp.renameSync(out.path);
-    }
+    tmp.deleteSync();
+    File(p.join(dictDir.path, '.ok')).writeAsStringSync(dictSha256);
+    progress(1);
+  }
+
+  Future<void> _unpack() async {
+    if (!await dictInstalled()) throw StateError('واژه‌نامه‌ی تلفظ (Open JTalk) هنوز دانلود نشده است');
   }
 
   String _dictDir(String root) {
@@ -124,29 +130,50 @@ class VoicevoxDevice {
     return VvResult(l[0] as Uint8List, [for (final m in l[1] as List) ((m as List)[0] as String, m[1] as int, m[2] as int)]);
   }
 
-  /// Downloads a voice model from VOICEVOX's public release (progress 0..1).
-  Future<void> download(String vvm, String urlTemplate, void Function(double) progress) async {
+  /// Downloads a voice model from VOICEVOX's public release (progress 0..1), checked against [sha256].
+  Future<void> download(String vvm, String urlTemplate, void Function(double) progress, {String? sha256}) async {
     final out = File(p.join(await modelsDir(), vvm));
     final tmp = File('${out.path}.part');
+    await _fetch(urlTemplate.replaceAll('{vvm}', vvm), tmp, sha256, progress);
+    tmp.renameSync(out.path);
+  }
+
+  /// Streams [url] into [out]; deletes it and throws when the SHA256 does not match [expectSha].
+  static Future<void> _fetch(String url, File out, String? expectSha, void Function(double) progress) async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 20);
     try {
-      final req = await client.getUrl(Uri.parse(urlTemplate.replaceAll('{vvm}', vvm)));
+      final req = await client.getUrl(Uri.parse(url));
       final res = await req.close();
       if (res.statusCode != 200) throw HttpException('HTTP ${res.statusCode}');
       final total = res.contentLength;
       var got = 0;
-      final sink = tmp.openWrite();
+      final digestOut = _DigestSink();
+      final hasher = sha256.startChunkedConversion(digestOut);
+      final sink = out.openWrite();
       await for (final chunk in res) {
         sink.add(chunk);
+        hasher.add(chunk);
         got += chunk.length;
         if (total > 0) progress(got / total);
       }
       await sink.close();
-      tmp.renameSync(out.path);
+      hasher.close();
+      if (expectSha != null && expectSha.isNotEmpty && digestOut.value.toString() != expectSha.toLowerCase()) {
+        out.deleteSync();
+        throw const FileSystemException('SHA256 فایل دانلودشده درست نیست (فایل خراب یا ناقص است)');
+      }
     } finally {
       client.close(force: true);
     }
   }
+}
+
+class _DigestSink implements Sink<Digest> {
+  late Digest value;
+  @override
+  void add(Digest data) => value = data;
+  @override
+  void close() {}
 }
 
 void _worker(List<Object?> args) {

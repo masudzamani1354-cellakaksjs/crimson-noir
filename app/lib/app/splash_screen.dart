@@ -92,7 +92,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     if (!AppServices.isReady || !AppServices.I.settings.introSound) return;
     try {
       _sfx = AudioPlayer();
-      _sfx!.play(AssetSource('brand/intro_whoosh.webm'), volume: 0.8);
+      _sfx!.play(AssetSource('brand/intro_whoosh.ogg'), volume: 0.8);
     } catch (_) {}
   }
 
