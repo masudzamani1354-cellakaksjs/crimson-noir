@@ -218,6 +218,7 @@ class VoiceService extends ChangeNotifier {
       if (c != null && sameVoice && (sel.effect == 'none' || c.effect != null)) clip = c;
     }
     if (clip != null && engine == VoiceEngine.auto) {
+      unawaited(prefs.count('clip'));
       await _playAsset(gen, r, clip, rate, 'clip');
       return;
     }
@@ -251,6 +252,7 @@ class VoiceService extends ChangeNotifier {
     if (r.clipId != null) {
       final c = clip ?? clips[r.clipSlotSuffix ? '${r.clipId}.f_young' : r.clipId!] ?? clips['${r.clipId}.m_adult'];
       if (c != null) {
+        unawaited(prefs.count('clip'));
         await _playAsset(gen, r, c, rate, 'clip', fallback: engine != VoiceEngine.auto || sel.effect != 'none');
         return;
       }

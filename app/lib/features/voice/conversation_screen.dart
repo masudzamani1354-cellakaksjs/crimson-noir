@@ -12,6 +12,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../../app/theme.dart';
+import '../../audio/speech_input.dart';
 import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
@@ -33,8 +34,14 @@ class Turn {
 }
 
 class ConversationScreen extends StatefulWidget {
-  const ConversationScreen({super.key, this.api});
+  const ConversationScreen({super.key, this.api, this.speech, this.geminiFallback});
   final VoiceApi? api;
+
+  /// The phone's speech recognizer (tests pass a fake).
+  final SpeechInput? speech;
+
+  /// Overrides VoicePrefs.sttGeminiFallback (tests).
+  final bool? geminiFallback;
   @override
   State<ConversationScreen> createState() => _ConversationScreenState();
 }
@@ -49,7 +56,11 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   VoiceApi? get _api => widget.api ?? (AppServices.isReady && AppServices.I.api is VoiceApi ? AppServices.I.api as VoiceApi : null);
 
-  Future<void> _send({required bool mine, String? text, String? audioB64}) async {
+  SpeechInput get _speech => widget.speech ?? DeviceSpeechInput.I;
+  bool get _geminiFallback => widget.geminiFallback ?? VoiceService.maybe?.prefs.sttGeminiFallback ?? false;
+
+  /// [stt]: typed | device (the phone recognized the speech; text only) | gemini (audio fallback).
+  Future<void> _send({required bool mine, String? text, String? audioB64, String stt = 'typed'}) async {
     final api = _api;
     if (api == null || _busy) return;
     setState(() {
@@ -63,8 +74,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
         'want_variants': true,
         'context': [for (final t in _turns.reversed.take(4).toList().reversed) {'who': t.mine ? 'me' : 'them', 'text': t.mine ? t.transcript : t.ja}],
         if (text != null) 'text': text,
-        if (audioB64 != null) 'audio': {'mime': 'audio/wav', 'data': audioB64},
+        if (audioB64 != null && text == null) 'audio': {'mime': 'audio/wav', 'data': audioB64},
+        'stt': audioB64 != null && text == null ? 'gemini' : stt,
       };
+      if (stt != 'typed') unawaited(VoiceService.maybe?.prefs.count(audioB64 != null ? 'stt_gemini' : 'stt_device'));
       final j = await api.converse(body);
       final turn = Turn(mine: mine, data: j);
       setState(() => _turns.add(turn));
@@ -131,7 +144,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   if (last != null && last.mine) _bigJa(last) else const _Hint(ja: '日本語で話してください。', fa: 'طرف ژاپنی: اینجا بنویسید یا میکروفون را بزنید'),
                 ]),
               ),
-              _InputBar(lang: 'ja', busy: _busy, onText: (t) => _send(mine: false, text: t), onAudio: (b) => _send(mine: false, audioB64: b)),
+              _InputBar(lang: 'ja', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: false, text: t, stt: stt), onAudio: (b) => _send(mine: false, audioB64: b)),
             ]),
           ),
         ),
@@ -144,7 +157,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
               if (last != null && !last.mine) _turnCard(last) else if (last != null) _turnCard(last) else const _Hint(ja: '', fa: 'به فارسی بنویسید یا بگویید؛ ترجمه‌ی ژاپنی برای طرف مقابل نشان داده و خوانده می‌شود.'),
             ]),
           ),
-          _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, onText: (t) => _send(mine: true, text: t), onAudio: (b) => _send(mine: true, audioB64: b)),
+          _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: true, text: t, stt: stt), onAudio: (b) => _send(mine: true, audioB64: b)),
         ]),
       ),
     ]);
@@ -168,8 +181,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
         ],
       ),
     ),
-    _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, onText: (t) => _send(mine: true, text: t), onAudio: (b) => _send(mine: true, audioB64: b)),
-    _InputBar(lang: 'ja', busy: _busy, compact: true, onText: (t) => _send(mine: false, text: t), onAudio: (b) => _send(mine: false, audioB64: b)),
+    _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: true, text: t, stt: stt), onAudio: (b) => _send(mine: true, audioB64: b)),
+    _InputBar(lang: 'ja', busy: _busy, compact: true, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: false, text: t, stt: stt), onAudio: (b) => _send(mine: false, audioB64: b)),
   ]);
 
   Widget _turnCard(Turn t) {
@@ -257,13 +270,25 @@ class _Hint extends StatelessWidget {
   );
 }
 
-/// Text field + hold-free mic (tap to start, tap to stop) for one side of the conversation.
+/// Text field + mic for one side of the conversation. The mic uses the phone's own speech recognition
+/// (text only goes to the server); recording audio for Gemini happens only with the optional fallback ON and
+/// no recognizer for the language. Without both, a short Persian hint explains how to add the offline pack.
 class _InputBar extends StatefulWidget {
-  const _InputBar({required this.lang, required this.onText, required this.onAudio, required this.busy, this.compact = false});
+  const _InputBar({
+    required this.lang,
+    required this.onText,
+    required this.onAudio,
+    required this.busy,
+    required this.speech,
+    required this.geminiFallback,
+    this.compact = false,
+  });
   final String lang; // fa | en | ja
-  final void Function(String) onText;
+  final void Function(String text, String stt) onText;
   final void Function(String b64) onAudio;
   final bool busy;
+  final SpeechInput speech;
+  final bool geminiFallback;
   final bool compact;
   @override
   State<_InputBar> createState() => _InputBarState();
@@ -272,7 +297,8 @@ class _InputBar extends StatefulWidget {
 class _InputBarState extends State<_InputBar> {
   final _c = TextEditingController();
   AudioRecorder? _rec;
-  bool _recording = false;
+  bool _recording = false; // Gemini fallback recording
+  bool _listening = false; // phone speech recognition
   DateTime? _started;
 
   @override
@@ -283,6 +309,53 @@ class _InputBarState extends State<_InputBar> {
   }
 
   Future<void> _mic() async {
+    if (_recording) return _recordForGemini();
+    if (_listening) {
+      await widget.speech.stop();
+      return;
+    }
+    final supported = await widget.speech.supports(widget.lang);
+    if (!supported) {
+      if (widget.geminiFallback) return _recordForGemini();
+      return _showHint();
+    }
+    setState(() => _listening = true);
+    final r = await widget.speech.listen(widget.lang, onPartial: (t) {
+      if (mounted) _c.text = t;
+    });
+    if (!mounted) return;
+    setState(() => _listening = false);
+    switch (r.outcome) {
+      case SttOutcome.text:
+        final t = r.text.trim();
+        if (t.isEmpty) return;
+        _c.clear();
+        widget.onText(t, 'device');
+      case SttOutcome.unavailable:
+        if (widget.geminiFallback) return _recordForGemini();
+        _showHint();
+      case SttOutcome.noPermission:
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('اجازه‌ی میکروفون داده نشده است.')));
+      case SttOutcome.error:
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('تشخیص گفتار گوشی خطا داد (${r.error ?? ''}). دوباره بگویید یا بنویسید.')));
+      case SttOutcome.cancelled:
+        break;
+    }
+  }
+
+  void _showHint() {
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('تشخیص گفتار در دسترس نیست'),
+        content: Text(sttInstallHintFa(widget.lang), key: const Key('stt-hint')),
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('باشه'))],
+      ),
+    );
+  }
+
+  /// Optional fallback (setting OFF by default): record and let Gemini transcribe.
+  Future<void> _recordForGemini() async {
     final rec = _rec ??= AudioRecorder();
     if (_recording) {
       final path = await rec.stop();
@@ -303,7 +376,7 @@ class _InputBarState extends State<_InputBar> {
     setState(() => _recording = true);
     // hard cap: 45 s (the server accepts about a minute of 16 kHz WAV)
     Future.delayed(const Duration(seconds: 45), () {
-      if (_recording && _started != null && DateTime.now().difference(_started!).inSeconds >= 44) _mic();
+      if (_recording && _started != null && DateTime.now().difference(_started!).inSeconds >= 44) _recordForGemini();
     });
   }
 
@@ -330,7 +403,7 @@ class _InputBarState extends State<_InputBar> {
               ),
               onSubmitted: (v) {
                 if (v.trim().isEmpty) return;
-                widget.onText(v.trim());
+                widget.onText(v.trim(), 'typed');
                 _c.clear();
               },
             ),
@@ -338,10 +411,11 @@ class _InputBarState extends State<_InputBar> {
         ),
         const SizedBox(width: 6),
         IconButton.filled(
-          style: IconButton.styleFrom(backgroundColor: _recording ? CN.crimson : VoiceColors.turquoise, foregroundColor: CN.obsidian, minimumSize: const Size(48, 48)),
-          tooltip: _recording ? 'پایان ضبط' : 'گفتن',
+          key: Key('mic-${widget.lang}'),
+          style: IconButton.styleFrom(backgroundColor: _recording || _listening ? CN.crimson : VoiceColors.turquoise, foregroundColor: CN.obsidian, minimumSize: const Size(48, 48)),
+          tooltip: _recording || _listening ? 'پایان' : 'گفتن',
           onPressed: widget.busy ? null : _mic,
-          icon: Icon(_recording ? Icons.stop_rounded : Icons.mic_rounded),
+          icon: Icon(_recording || _listening ? Icons.stop_rounded : Icons.mic_rounded),
         ),
         const SizedBox(width: 4),
         IconButton.filled(
@@ -352,7 +426,7 @@ class _InputBarState extends State<_InputBar> {
               : () {
                   final v = _c.text.trim();
                   if (v.isEmpty) return;
-                  widget.onText(v);
+                  widget.onText(v, 'typed');
                   _c.clear();
                 },
           icon: const Icon(Icons.send_rounded),

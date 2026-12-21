@@ -80,6 +80,14 @@ class VoicePrefs extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Speech input: send the RECORDING to Gemini for transcription when the phone has no recognizer for the
+  /// language. OFF by default: normally the phone's own speech recognition makes text and only text is sent.
+  bool get sttGeminiFallback => _p.getBool('voice.stt.gemini') ?? false;
+  Future<void> setSttGeminiFallback(bool v) async {
+    await _p.setBool('voice.stt.gemini', v);
+    notifyListeners();
+  }
+
   bool get loop => _p.getBool('voice.loop') ?? false;
   Future<void> setLoop(bool v) async {
     await _p.setBool('voice.loop', v);

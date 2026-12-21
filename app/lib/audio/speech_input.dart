@@ -1,0 +1,154 @@
+// Speech input for «مکالمه»: the phone's OWN speech recognizer (Android SpeechRecognizer via speech_to_text)
+// turns voice into text on the phone; only that TEXT goes to /v1/converse. Gemini never hears the voice
+// unless the user turns on the optional fallback (VoicePrefs.sttGeminiFallback, OFF by default) and the phone
+// has no recognizer for that language.
+//
+// preferOffline: the first attempt asks for on-device recognition; when the phone has no offline pack for the
+// language, the same recognizer is used in its normal (online) mode.
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:speech_to_text/speech_recognition_error.dart';
+import 'package:speech_to_text/speech_recognition_result.dart';
+import 'package:speech_to_text/speech_to_text.dart';
+
+/// Locale ids the app asks the recognizer for.
+const Map<String, String> sttLocales = {'ja': 'ja_JP', 'fa': 'fa_IR', 'en': 'en_US'};
+
+/// Short Persian help shown when the phone cannot recognize a language (most often Japanese).
+String sttInstallHintFa(String lang) {
+  final name = switch (lang) {
+    'ja' => 'ژاپنی (日本語)',
+    'en' => 'انگلیسی',
+    _ => 'فارسی',
+  };
+  return 'گوشی شما برای $name تشخیص گفتار ندارد. برای نصب بسته‌ی آفلاین:\n'
+      '۱) برنامه‌ی Google یا Gboard را به‌روز کنید.\n'
+      '۲) تنظیمات گوشی ← سیستم ← زبان‌ها و ورودی ← صفحه‌کلید روی صفحه ← Gboard ← تایپ صوتی.\n'
+      '۳) «تشخیص گفتار آفلاین» (Offline speech recognition) ← «همه» ← $name را دانلود کنید.\n'
+      'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)';
+}
+
+enum SttOutcome { text, cancelled, unavailable, noPermission, error }
+
+class SttResult {
+  const SttResult(this.outcome, {this.text = '', this.onDevice = false, this.error});
+  final SttOutcome outcome;
+  final String text;
+  final bool onDevice;
+  final String? error;
+}
+
+/// What the conversation screen needs from a recognizer (a fake implements it in tests).
+abstract class SpeechInput {
+  /// True when the phone has a recognizer that lists [lang] (fa | ja | en).
+  Future<bool> supports(String lang);
+
+  /// Listens once until the speaker pauses (or [stop]); [onPartial] gets the words as they come.
+  Future<SttResult> listen(String lang, {void Function(String)? onPartial});
+  Future<void> stop();
+  bool get listening;
+}
+
+class DeviceSpeechInput implements SpeechInput {
+  DeviceSpeechInput([SpeechToText? stt]) : _stt = stt ?? SpeechToText();
+  final SpeechToText _stt;
+  bool _ready = false;
+  bool _permissionDenied = false;
+  List<String>? _locales;
+  Completer<SttResult>? _pending;
+  String _last = '';
+  bool _onDevice = false;
+  String? _lastError;
+
+  static DeviceSpeechInput? _instance;
+  static DeviceSpeechInput get I => _instance ??= DeviceSpeechInput();
+
+  Future<bool> _init() async {
+    if (_ready) return true;
+    try {
+      _ready = await _stt.initialize(onError: _onError, onStatus: _onStatus, finalTimeout: const Duration(milliseconds: 1500));
+    } catch (e) {
+      debugPrint('stt init: $e');
+      _ready = false;
+    }
+    if (!_ready) _permissionDenied = !(await _stt.hasPermission);
+    return _ready;
+  }
+
+  @override
+  Future<bool> supports(String lang) async {
+    if (!await _init()) return false;
+    _locales ??= (await _stt.locales()).map((l) => l.localeId.replaceAll('-', '_').toLowerCase()).toList();
+    final want = sttLocales[lang]!.toLowerCase();
+    final prefix = want.split('_').first;
+    // Some recognizers do not list locales at all; then try and let the listen attempt decide.
+    return _locales!.isEmpty || _locales!.any((l) => l == want || l.startsWith('${prefix}_') || l == prefix);
+  }
+
+  @override
+  bool get listening => _stt.isListening;
+
+  void _onError(SpeechRecognitionError e) {
+    _lastError = e.errorMsg;
+    final p = _pending;
+    if (p == null || p.isCompleted) return;
+    if (_last.isNotEmpty) {
+      p.complete(SttResult(SttOutcome.text, text: _last, onDevice: _onDevice));
+    } else if (e.errorMsg == 'error_no_match' || e.errorMsg == 'error_speech_timeout') {
+      p.complete(const SttResult(SttOutcome.cancelled));
+    } else {
+      p.complete(SttResult(SttOutcome.error, error: e.errorMsg));
+    }
+  }
+
+  void _onStatus(String s) {
+    final p = _pending;
+    if (p == null || p.isCompleted) return;
+    if (s == SpeechToText.doneStatus && _last.isNotEmpty) p.complete(SttResult(SttOutcome.text, text: _last, onDevice: _onDevice));
+  }
+
+  Future<SttResult> _once(String lang, bool onDevice, void Function(String)? onPartial) async {
+    _pending = Completer<SttResult>();
+    _last = '';
+    _onDevice = onDevice;
+    final done = _pending!;
+    await _stt.listen(
+      onResult: (SpeechRecognitionResult r) {
+        _last = r.recognizedWords;
+        onPartial?.call(_last);
+        if (r.finalResult && !done.isCompleted) done.complete(SttResult(SttOutcome.text, text: _last, onDevice: onDevice));
+      },
+      listenOptions: SpeechListenOptions(
+        localeId: sttLocales[lang],
+        onDevice: onDevice,
+        partialResults: true,
+        cancelOnError: true,
+        listenMode: ListenMode.dictation,
+        listenFor: const Duration(seconds: 45),
+        pauseFor: const Duration(seconds: 3),
+      ),
+    );
+    return done.future.timeout(const Duration(seconds: 50), onTimeout: () => _last.isNotEmpty ? SttResult(SttOutcome.text, text: _last, onDevice: onDevice) : const SttResult(SttOutcome.cancelled));
+  }
+
+  @override
+  Future<SttResult> listen(String lang, {void Function(String)? onPartial}) async {
+    if (!await _init()) return SttResult(_permissionDenied ? SttOutcome.noPermission : SttOutcome.unavailable);
+    if (!await supports(lang)) return const SttResult(SttOutcome.unavailable);
+    // preferOffline: on-device first; no offline pack (or no on-device support) → the recognizer's normal mode.
+    var r = await _once(lang, true, onPartial);
+    if (r.outcome == SttOutcome.error) {
+      r = await _once(lang, false, onPartial);
+    }
+    if (r.outcome == SttOutcome.error && const {'error_language_not_supported', 'error_language_unavailable'}.contains(r.error ?? _lastError)) {
+      return const SttResult(SttOutcome.unavailable);
+    }
+    return r;
+  }
+
+  @override
+  Future<void> stop() async {
+    await _stt.stop();
+  }
+}

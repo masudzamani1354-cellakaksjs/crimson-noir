@@ -470,8 +470,11 @@ class ErrorEvent {
 }
 
 class HealthReport {
-  HealthReport({required this.overall, this.checkedAt, this.providers = const [], this.lastErrors = const []});
+  HealthReport({required this.overall, this.checkedAt, this.providers = const [], this.lastErrors = const [], this.voice = const {}});
   final String overall; // ok | degraded | down
+
+  /// Server side of Reports → صدا: online TTS engines, tts/converse requests, speech-input sources today.
+  final Map<String, dynamic> voice;
   final DateTime? checkedAt;
   final List<ProviderStatus> providers;
   final List<ErrorEvent> lastErrors;
@@ -480,5 +483,6 @@ class HealthReport {
     checkedAt: DateTime.tryParse(_str(j['checked_at']) ?? '')?.toLocal(),
     providers: _maps(j['providers']).map(ProviderStatus.fromJson).toList(),
     lastErrors: _maps(j['last_errors']).map(ErrorEvent.fromServer).toList(),
+    voice: j['voice'] is Map ? (j['voice'] as Map).cast<String, dynamic>() : const {},
   );
 }

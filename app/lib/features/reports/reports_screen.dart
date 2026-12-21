@@ -5,6 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../audio/voice_service.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/models/models.dart';
 import '../../core/services.dart';
@@ -172,6 +173,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     ),
                   const SizedBox(height: 6),
                 ],
+                _sectionTitle('صدا'),
+                VoiceReportCard(server: _c.health?.voice ?? const {}, local: VoiceService.maybe?.prefs.countsToday ?? const {}).stagger(i++),
+                const SizedBox(height: 14),
                 Row(
                   children: [
                     Expanded(child: _sectionTitle('آخرین خطاها')),
@@ -564,6 +568,80 @@ class _ErrorTile extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+
+/// Reports → صدا: what spoke today on this phone (bundled clips, VOICEVOX, Gemini, phone voice, fallbacks),
+/// how speech input reached the server (phone recognizer vs the optional Gemini audio fallback), and the
+/// online TTS engines' state from /v1/health.
+class VoiceReportCard extends StatelessWidget {
+  const VoiceReportCard({super.key, required this.server, required this.local});
+  final Map<String, dynamic> server;
+  final Map<String, int> local;
+
+  @override
+  Widget build(BuildContext context) {
+    int n(Object? v) => v is num ? v.toInt() : 0;
+    final stt = (server['stt_today'] as Map?)?.cast<String, dynamic>() ?? const {};
+    final engines = ((server['engines'] as List?) ?? const []).whereType<Map>().map((m) => m.cast<String, dynamic>()).toList();
+    final played = <(String, int)>[
+      ('کلیپ آماده', local['clip'] ?? 0),
+      ('VOICEVOX روی گوشی', local['voicevox'] ?? 0),
+      ('Gemini آنلاین', local['gemini'] ?? 0),
+      ('صدای گوشی', local['phone'] ?? 0),
+      ('صدای جایگزین', local['fallback'] ?? 0),
+    ];
+    return Container(
+      key: const Key('voice-report'),
+      padding: const EdgeInsets.all(16),
+      decoration: CN.card(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const Row(children: [
+            Icon(Icons.graphic_eq_rounded, color: CN.gold, size: 20),
+            SizedBox(width: 8),
+            Expanded(child: Text('صدا و گفتار امروز', style: TextStyle(fontWeight: FontWeight.w800))),
+          ]),
+          const SizedBox(height: 10),
+          Wrap(spacing: 6, runSpacing: 6, children: [for (final (l, c) in played) TagChip('$l  ${faDigits(c)}')]),
+          const SizedBox(height: 12),
+          const Text('ورودی صوتی در «مکالمه»', style: TextStyle(fontWeight: FontWeight.w700)),
+          const SizedBox(height: 6),
+          Wrap(spacing: 6, runSpacing: 6, children: [
+            TagChip('تشخیص گفتار گوشی  ${faDigits(n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0))}', color: CN.gold),
+            TagChip('Gemini (پشتیبان)  ${faDigits(n(stt['gemini']) > 0 ? n(stt['gemini']) : (local['stt_gemini'] ?? 0))}'),
+            TagChip('نوشتاری  ${faDigits(n(stt['typed']))}'),
+          ]),
+          const SizedBox(height: 6),
+          Text('صدا روی خود گوشی به متن تبدیل می‌شود و فقط متن برای ترجمه می‌رود؛ هر پیام یک درخواست ترجمه حساب می‌شود.',
+              style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+          if (engines.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            const Text('صداهای آنلاین Gemini', style: TextStyle(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            for (final e in engines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 4),
+                child: Row(children: [
+                  Icon(e['quota_exhausted'] == true ? Icons.block_rounded : Icons.check_circle_outline_rounded,
+                      size: 16, color: e['quota_exhausted'] == true ? CN.crimson : CN.gold),
+                  const SizedBox(width: 6),
+                  Expanded(child: Text('${e['model']}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 12.5))),
+                  Text('${faDigits(n(e['ok_today']))} موفق · ${faDigits(n(e['errors_today']))} خطا', style: const TextStyle(fontSize: 12)),
+                ]),
+              ),
+            Text('درخواست صدا: ${faDigits(n(server['tts_requests_today']))} · مکالمه: ${faDigits(n(server['converse_requests_today']))}',
+                style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+          ],
+          if (server['note_fa'] is String) ...[
+            const SizedBox(height: 6),
+            Text(server['note_fa'] as String, style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+          ],
+        ],
       ),
     );
   }

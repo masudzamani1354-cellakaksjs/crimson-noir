@@ -78,6 +78,14 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
               subtitle: const Text('وقتی سهمیه تمام شود یا موتوری خطا بدهد، با صدای خود گوشی خوانده شود (با نشان «صدای جایگزین»).'),
             ),
             SwitchListTile(
+              key: const Key('stt-gemini-fallback'),
+              value: vs.prefs.sttGeminiFallback,
+              onChanged: vs.prefs.setSttGeminiFallback,
+              title: const Text('تبدیل صدا به متن با Gemini (پشتیبان)'),
+              subtitle: const Text('در «مکالمه» صدا با تشخیص گفتار خود گوشی به متن تبدیل می‌شود و فقط متن فرستاده می‌شود. '
+                  'این گزینه فقط وقتی گوشی برای آن زبان تشخیص گفتار ندارد، صدای ضبط‌شده را برای Gemini می‌فرستد (پیش‌فرض: خاموش).'),
+            ),
+            SwitchListTile(
               value: vs.prefs.onDevice,
               onChanged: _shipped == true ? vs.prefs.setOnDevice : null,
               title: const Text('موتور VOICEVOX روی گوشی (آزمایشی)'),
