@@ -277,7 +277,7 @@ class VoiceService extends ChangeNotifier {
     var e = slot.emotion(emotion);
     var style = e.style;
     var vvm = e.vvm;
-    var prosody = VvProsody(speed: e.speed * rate, pitch: e.pitch, intonation: e.intonation, volume: e.volume);
+    var prosody = VvProsody(speed: e.speed * rate, pitch: e.pitch, intonation: e.intonation, volume: e.volume, pause: e.pause);
     if (!installed.contains(vvm)) {
       final base = slot.emotion('neutral');
       if (installed.contains(base.vvm)) {
@@ -291,7 +291,7 @@ class VoiceService extends ChangeNotifier {
         final ae = alt.emotion(emotion);
         style = installed.contains(ae.vvm) ? ae.style : alt.baseStyle;
         vvm = installed.contains(ae.vvm) ? ae.vvm : alt.emotion('neutral').vvm;
-        prosody = VvProsody(speed: e.speed * rate * (slot.age == 'elder' ? 0.9 : 1), pitch: e.pitch + _agePitch(slot.age), intonation: e.intonation, volume: e.volume);
+        prosody = VvProsody(speed: e.speed * rate * (slot.age == 'elder' ? 0.9 : 1), pitch: e.pitch + _agePitch(slot.age), intonation: e.intonation, volume: e.volume, pause: e.pause);
       }
     }
     return VoicevoxDevice.instance.tts(text, style, vvm, prosody);

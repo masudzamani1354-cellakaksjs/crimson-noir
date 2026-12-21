@@ -20,43 +20,46 @@ import json, os
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "..", "app", "assets", "voice", "voices.json")
 
-# id, Persian label, prosody preset (speed, pitch, intonation, volume), DSP hint for the app (optional)
+# id, Persian label, prosody preset (speed, pitch, intonation, volume, pause scale), DSP hint for the app (optional).
+# EMOTION v2 (2026-12-21): presets are deliberately subtle (natural, not robotic): pitch within ±0.06, speed 0.86–1.15,
+# intonation never below 0.75 (no flat monotone). "pause" scales the pauses at punctuation (、。！？): sad, sultry,
+# tired and shy linger; angry and excited clip them. Neutral is exactly the v1 neutral, so neutral clips do not change.
 EMOTIONS = [
-    ("neutral", "عادی", (1.00, 0.00, 1.00, 1.00), None),
-    ("happy", "شاد", (1.07, 0.035, 1.30, 1.05), None),
-    ("playful", "شیطون / عشوه‌گر", (1.00, 0.055, 1.45, 1.00), None),
-    ("shy", "خجالتی", (0.92, 0.02, 0.80, 0.75), None),
-    ("angry", "عصبانی", (1.12, -0.02, 1.50, 1.20), None),
-    ("scared", "ترسیده", (1.15, 0.05, 0.90, 0.85), "tremble"),
-    ("whisper", "پچ‌پچ", (0.95, 0.00, 0.90, 0.80), "breath"),
-    ("sultry", "اغواگر", (0.86, -0.03, 0.90, 0.90), None),
-    ("sad", "غمگین / گریان", (0.85, -0.03, 0.70, 0.85), "tremble"),
-    ("excited", "هیجان‌زده", (1.20, 0.065, 1.60, 1.15), None),
-    ("surprised", "شگفت‌زده", (1.10, 0.075, 1.70, 1.10), None),
-    ("sarcastic", "طعنه‌آمیز", (0.95, -0.02, 1.60, 1.00), None),
-    ("tired", "خسته", (0.80, -0.04, 0.60, 0.80), None),
-    ("cold", "سرد / جدی", (0.95, -0.03, 0.55, 0.95), None),
-    ("tsundere", "سوندره", (1.05, 0.02, 1.40, 1.10), None),
-    ("tipsy", "مست", (0.85, 0.03, 1.80, 1.00), "wobble"),
-    ("nervous", "مضطرب", (1.12, 0.03, 0.80, 0.85), "tremble"),
-    ("smug", "از خود راضی", (0.95, -0.01, 1.35, 1.05), None),
+    ("neutral", "عادی", (1.00, 0.00, 1.00, 1.00, 1.00), None),
+    ("happy", "شاد", (1.06, 0.030, 1.25, 1.05, 0.90), None),
+    ("playful", "شیطون / عشوه‌گر", (1.00, 0.040, 1.35, 1.00, 1.00), None),
+    ("shy", "خجالتی", (0.93, 0.010, 0.85, 0.80, 1.30), None),
+    ("angry", "عصبانی", (1.08, -0.010, 1.35, 1.15, 0.80), None),
+    ("scared", "ترسیده", (1.10, 0.040, 0.90, 0.85, 1.20), "tremble"),
+    ("whisper", "پچ‌پچ", (0.95, 0.00, 0.90, 0.85, 1.20), "breath"),
+    ("sultry", "اغواگر", (0.88, -0.030, 1.10, 0.90, 1.40), None),
+    ("sad", "غمگین / گریان", (0.88, -0.030, 0.80, 0.85, 1.50), "tremble"),
+    ("excited", "هیجان‌زده", (1.15, 0.050, 1.45, 1.12, 0.80), None),
+    ("surprised", "شگفت‌زده", (1.08, 0.060, 1.50, 1.10, 1.00), None),
+    ("sarcastic", "طعنه‌آمیز", (0.95, -0.020, 1.45, 1.00, 1.20), None),
+    ("tired", "خسته", (0.86, -0.040, 0.80, 0.80, 1.50), None),
+    ("cold", "سرد / جدی", (0.96, -0.030, 0.75, 0.95, 1.10), None),
+    ("tsundere", "سوندره", (1.05, 0.020, 1.35, 1.10, 0.90), None),
+    ("tipsy", "مست", (0.88, 0.020, 1.50, 1.00, 1.40), "wobble"),
+    ("nervous", "مضطرب", (1.10, 0.020, 0.85, 0.85, 1.20), "tremble"),
+    ("smug", "از خود راضی", (0.95, -0.010, 1.30, 1.05, 1.10), None),
 ]
 
 AGES = [("child", "خردسال"), ("elem", "دبستانی"), ("teen", "دبیرستانی"), ("young", "جوان"), ("adult", "میانسال"), ("elder", "سالمند")]
 
 # slot -> (speaker, vvm, base style, native styles {emotion: style id}, slot adjust (pitch, speed, intonation), gemini voice, dsp)
 SLOTS = {
-    "f_child": ("ずんだもん", "0.vvm", 3, {"playful": 1, "happy": 1, "tsundere": 7, "angry": 7, "whisper": 22, "shy": 38, "tired": 75, "tipsy": 75, "sad": 76, "scared": 76}, (0, 1.0, 1.0), None, None),
+    "f_child": ("ずんだもん", "0.vvm", 3, {"playful": 1, "tsundere": 7, "angry": 7, "smug": 7, "whisper": 22, "shy": 38, "tired": 75, "tipsy": 75, "sad": 76}, (0, 1.0, 1.0), None, None),
     "f_elem": ("東北きりたん", "21.vvm", 108, {}, (0, 1.0, 1.0), None, None),
-    "f_teen": ("四国めたん", "0.vvm", 2, {"playful": 0, "happy": 0, "tsundere": 6, "angry": 6, "cold": 6, "sultry": 4, "whisper": 36, "shy": 37, "nervous": 37}, (0, 1.0, 1.0), "ja-jp-csagent-8", None),
-    "f_young": ("九州そら", "2.vvm", 16, {"playful": 15, "happy": 15, "tsundere": 18, "angry": 18, "smug": 18, "sultry": 17, "whisper": 19}, (0, 1.0, 1.0), "ja-jp-assistant-4", None),
-    "f_adult": ("中部つるぎ", "18.vvm", 94, {"angry": 95, "whisper": 96, "nervous": 97, "shy": 97, "scared": 97, "sad": 98, "tired": 98}, (0, 1.0, 1.0), "ja-jp-assistant-1", None),
+    "f_teen": ("四国めたん", "0.vvm", 2, {"playful": 0, "sultry": 4, "tsundere": 6, "angry": 6, "cold": 6, "whisper": 36, "shy": 37, "nervous": 37, "scared": 37}, (0, 1.0, 1.0), "ja-jp-csagent-8", None),
+    "f_young": ("九州そら", "2.vvm", 16, {"happy": 15, "playful": 15, "sultry": 17, "tsundere": 18, "angry": 18, "cold": 18, "smug": 18, "whisper": 19}, (0, 1.0, 1.0), "ja-jp-assistant-4", None),
+    "f_adult": ("中部つるぎ", "18.vvm", 94, {"angry": 95, "whisper": 96, "shy": 97, "nervous": 97, "scared": 97, "sad": 98, "tired": 98}, (0, 1.0, 1.0), "ja-jp-assistant-1", None),
     "f_elder": ("VOICEVOX Nemo 女声6", "n0.vvm", 10006, {}, (-0.10, 0.86, 0.80), "ja-jp-assistant-6", "aged"),
-    "m_child": ("満別花丸", "14.vvm", 73, {}, (0.02, 1.0, 1.1), None, None),
-    "m_elem": ("白上虎太郎", "9.vvm", 12, {"happy": 32, "excited": 32, "scared": 33, "nervous": 33, "shy": 33, "angry": 34, "tsundere": 34, "sad": 35}, (0, 1.0, 1.0), None, None),
-    "m_teen": ("玄野武宏", "4.vvm", 11, {"happy": 39, "excited": 39, "angry": 40, "tsundere": 40, "sad": 41}, (0, 1.0, 1.0), "ja-jp-commercial-4", None),
+    "m_child": ("満別花丸", "14.vvm", 73, {"whisper": 71}, (0.02, 1.0, 1.1), None, None),
+    "m_elem": ("白上虎太郎", "9.vvm", 12, {"happy": 32, "excited": 32, "playful": 32, "scared": 33, "nervous": 33, "shy": 33, "angry": 34, "tsundere": 34, "sad": 35}, (0, 1.0, 1.0), None, None),
+    "m_teen": ("玄野武宏", "4.vvm", 11, {"happy": 39, "excited": 39, "angry": 40, "tsundere": 40, "sarcastic": 40, "sad": 41}, (0, 1.0, 1.0), "ja-jp-commercial-4", None),
     "m_young": ("剣崎雌雄", "4.vvm", 21, {}, (0, 1.0, 1.0), "ja-jp-tutor-4", None),
-    "m_adult": ("青山龍星", "15.vvm", 13, {"excited": 81, "angry": 82, "cold": 82, "happy": 83, "sultry": 84, "sad": 85, "whisper": 86}, (0, 1.0, 1.0), "ja-jp-techagent-4", None),
+    "m_adult": ("青山龍星", "15.vvm", 13, {"excited": 81, "angry": 82, "cold": 82, "happy": 83, "sultry": 84, "sad": 85, "tired": 85, "whisper": 86}, (0, 1.0, 1.0), "ja-jp-techagent-4", None),
     "m_elder": ("ちび式じい", "10.vvm", 42, {}, (0, 0.95, 1.0), "ja-jp-podcaster-7", None),
 }
 SPECIAL = {
@@ -77,20 +80,127 @@ for _c in _SP:
         for _n, _i in _c["styles"]: STYLE_VVM.setdefault(_i, _c["vvm"])
 
 
+# Intelligibility retune (CER matrix, voice_qa.py): cells whose clips measured > 5 % CER get their prosody push scaled
+# down by this factor (0.5 = half way back to neutral prosody; the style itself is kept, so the emotion stays).
+RETUNE = {
+    ("f_adult", "excited"): 0.5,
+    ("f_adult", "playful"): 0.25,
+    ("f_adult", "sad"): 0.25,
+    ("f_adult", "smug"): 0.25,
+    ("f_adult", "tired"): 0.5,
+    ("f_adult", "whisper"): 0.5,
+    ("f_child", "happy"): 0.25,
+    ("f_child", "nervous"): 0.25,
+    ("f_child", "sad"): 0.25,
+    ("f_child", "scared"): 0.25,
+    ("f_child", "shy"): 0.25,
+    ("f_child", "tipsy"): 0.5,
+    ("f_child", "whisper"): 0.25,
+    ("f_elder", "cold"): 0.25,
+    ("f_elder", "scared"): 0.5,
+    ("f_elder", "smug"): 0.5,
+    ("f_elder", "whisper"): 0.25,
+    ("f_elem", "sarcastic"): 0.5,
+    ("f_elem", "surprised"): 0.25,
+    ("f_elem", "tired"): 0.5,
+    ("f_teen", "happy"): 0.25,
+    ("f_teen", "playful"): 0.25,
+    ("f_teen", "shy"): 0.25,
+    ("f_teen", "tsundere"): 0.25,
+    ("f_young", "angry"): 0.25,
+    ("f_young", "cold"): 0.1,
+    ("f_young", "playful"): 0.25,
+    ("f_young", "sarcastic"): 0.25,
+    ("f_young", "smug"): 0.5,
+    ("f_young", "sultry"): 0.25,
+    ("f_young", "tired"): 0.25,
+    ("f_young", "tsundere"): 0.25,
+    ("idol", "excited"): 0.5,
+    ("idol", "happy"): 0.25,
+    ("idol", "nervous"): 0.25,
+    ("idol", "playful"): 0.25,
+    ("idol", "sad"): 0.5,
+    ("idol", "scared"): 0.5,
+    ("idol", "smug"): 0.25,
+    ("idol", "surprised"): 0.25,
+    ("idol", "tipsy"): 0.5,
+    ("idol", "tsundere"): 0.25,
+    ("m_adult", "scared"): 0.5,
+    ("m_adult", "smug"): 0.25,
+    ("m_adult", "surprised"): 0.1,
+    ("m_adult", "whisper"): 0.25,
+    ("m_child", "excited"): 0.25,
+    ("m_child", "happy"): 0.25,
+    ("m_child", "nervous"): 0.5,
+    ("m_child", "playful"): 0.25,
+    ("m_child", "scared"): 0.5,
+    ("m_child", "smug"): 0.25,
+    ("m_child", "surprised"): 0.25,
+    ("m_child", "tsundere"): 0.5,
+    ("m_elder", "cold"): 0.5,
+    ("m_elder", "excited"): 0.5,
+    ("m_elder", "happy"): 0.25,
+    ("m_elder", "nervous"): 0.25,
+    ("m_elder", "neutral"): 0.25,
+    ("m_elder", "playful"): 0.25,
+    ("m_elder", "sad"): 0.25,
+    ("m_elder", "sarcastic"): 0.25,
+    ("m_elder", "scared"): 0.25,
+    ("m_elder", "shy"): 0.25,
+    ("m_elder", "sultry"): 0.25,
+    ("m_elder", "surprised"): 0.25,
+    ("m_elder", "tired"): 0.25,
+    ("m_elder", "tsundere"): 0.25,
+    ("m_elder", "whisper"): 0.1,
+    ("m_elem", "angry"): 0.25,
+    ("m_elem", "happy"): 0.25,
+    ("m_elem", "nervous"): 0.5,
+    ("m_elem", "sad"): 0.5,
+    ("m_elem", "smug"): 0.5,
+    ("m_teen", "excited"): 0.5,
+    ("m_teen", "happy"): 0.25,
+    ("m_teen", "nervous"): 0.5,
+    ("m_teen", "tsundere"): 0.25,
+    ("m_young", "nervous"): 0.5,
+    ("m_young", "smug"): 0.25,
+    ("m_young", "sultry"): 0.5,
+    ("narrator", "sarcastic"): 0.5,
+    ("narrator", "scared"): 0.5,
+    ("narrator", "shy"): 0.5,
+    ("narrator", "surprised"): 0.1,
+}
+
+# Crying / despair styles and the excited 喜び delivery lost words at their natural tempo (CER matrix): slow them a little.
+SPEED_FIX = {("f_child", "sad"): 0.92, ("f_adult", "sad"): 0.92, ("m_teen", "happy"): 0.92, ("m_elem", "happy"): 0.94,
+             # round 6: interjections (ねえ, へえ, え) were clipped short at the emotion tempo
+             ("f_teen", "playful"): 0.92, ("m_child", "playful"): 0.92, ("f_young", "sarcastic"): 0.92, ("m_adult", "surprised"): 0.94,
+             ("f_child", "happy"): 0.92, ("f_elder", "whisper"): 1.05}
+
+# Listening-proxy limits (natural voice, no chipmunk / slur): final pitch within ±0.12, speed within 0.85–1.20.
+PITCH_LIM, SPEED_LIM = 0.12, (0.85, 1.20)
+INTON_FLOOR = 0.70  # below this the contour goes flat and robotic (elderly slot flattening × sad/tired)
+
+
 def resolve(slot, emotion):
     speaker, vvm, base, native, adj, _g, _d = SLOTS.get(slot) or SPECIAL[slot][:7]
-    sp, pi, it, vo = next(e[2] for e in EMOTIONS if e[0] == emotion)
+    sp, pi, it, vo, pa = next(e[2] for e in EMOTIONS if e[0] == emotion)
+    k = RETUNE.get((slot, emotion), 1.0)
+    sp, pi, it, vo, pa = 1 + (sp - 1) * k, pi * k, 1 + (it - 1) * k, 1 + (vo - 1) * k, 1 + (pa - 1) * k
     if emotion in native:
         style = native[emotion]
-        # native style already carries the emotion: keep only a third of the prosody push
-        sp, pi, it, vo = 1 + (sp - 1) / 3, pi / 3, 1 + (it - 1) / 3, 1 + (vo - 1) / 3
+        # the native style already carries the emotion (recorded by the voice actor): keep only a third of the
+        # prosody push and half of the pause change, so it never sounds pushed or robotic
+        sp, pi, it, vo, pa = 1 + (sp - 1) / 3, pi / 3, 1 + (it - 1) / 3, 1 + (vo - 1) / 3, 1 + (pa - 1) / 2
     else:
         style = base
-        # QA (faster-whisper): a strong pitch-contour push on a voice without that native style (ちび式じい angry:
-        # intonation 1.5) became unintelligible (73 % CER); cap it so emotion never costs the words.
-        it = min(it, 1.3)
-        sp = min(sp, 1.1)
-    return {"style": style, "vvm": STYLE_VVM.get(style, vvm), "speed": round(sp * adj[1], 3), "pitch": round(pi + adj[0], 3), "intonation": round(it * adj[2], 3), "volume": round(vo, 3), "native": emotion in native}
+        # QA (faster-whisper): a strong pitch-contour push on a voice without that native style became
+        # unintelligible (ちび式じい angry at intonation 1.5: 73 % CER); cap it so emotion never costs the words.
+        it = min(it, 1.35)
+        sp = min(sp, 1.12)
+    fsp = min(max(sp * adj[1] * SPEED_FIX.get((slot, emotion), 1.0), SPEED_LIM[0]), SPEED_LIM[1])
+    fpi = min(max(pi + adj[0], -PITCH_LIM), PITCH_LIM)
+    return {"style": style, "vvm": STYLE_VVM.get(style, vvm), "speed": round(fsp, 3), "pitch": round(fpi, 3), "intonation": round(max(it * adj[2], INTON_FLOOR), 3),
+            "volume": round(vo, 3), "pause": round(pa, 2), "native": emotion in native}
 
 
 def main():
@@ -105,7 +215,7 @@ def main():
                       "vvm": vvm, "base_style": base, "gemini_voice": gem, "dsp": dsp,
                       "emotions": {e[0]: resolve(sid, e[0]) for e in EMOTIONS}})
     out = {
-        "version": 1,
+        "version": 2,
         "emotions": [{"id": e[0], "fa": e[1], "dsp": e[3]} for e in EMOTIONS],
         "ages": [{"id": a, "fa": f} for a, f in AGES],
         "genders": [{"id": "f", "fa": "مؤنث"}, {"id": "m", "fa": "مذکر"}],

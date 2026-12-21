@@ -106,8 +106,17 @@ def to_kana(s):
     return norm_kana(h)
 
 
+_VOWEL_OF = {}
+for _row in ("あかさたなはまやらわがざだばぱ", "いきしちにひみりぎじぢびぴ", "うくすつぬふむゆるぐずづぶぷ", "えけせてねへめれげぜでべぺ", "おこそとのほもよろをごぞどぼぽ"):
+    for _c in _row:
+        _VOWEL_OF[_c] = _row[0]
+
+
 def norm_kana(s):
     s = unicodedata.normalize("NFKC", s)
+    # an interjection glottal stop (えっ！, あっ) is often left unwritten by transcripts: not a pronunciation error
+    s = re.sub(r"っ(?=[、。！？!?…\s]|$)", "", s)
+    s = re.sub(r"(?<=[あいうえおアイウエオ])っ", "", s)
     s = "".join(chr(ord(c) - 0x60) if "ァ" <= c <= "ヶ" else c for c in s)
     s = re.sub(r"[^\u3041-\u3096ー]", "", s)
     # spelling-level equivalences that are not pronunciation errors
@@ -115,6 +124,14 @@ def norm_kana(s):
     s = re.sub(r"(?<=[おこそとのほもよろごぞどぼぽょ])う", "ー", s)  # おう → oo
     s = re.sub(r"(?<=[えけせてねへめれげぜでべぺ])い", "ー", s)  # えい → ee
     s = s.replace("を", "お")
+    # a vowel kana repeating the previous mora's vowel is a long vowel (へえ = へー, おかあさん = おかーさん)
+    out = []
+    for ch in s:
+        if ch in _VOWEL_OF and out and _VOWEL_OF.get(out[-1]) == _VOWEL_OF[ch] and ch in "あいうえお":
+            out.append("ー")
+        else:
+            out.append(ch)
+    s = "".join(out)
     s = re.sub("[ぁぃぅぇぉ]", "ー", s)  # いやぁ = いやー
     s = re.sub("ー+", "ー", s)
     return s
@@ -141,11 +158,11 @@ def cmd_asr(listp, outp, start=0, count=10**9):
     from faster_whisper import WhisperModel
     items = json.load(open(listp))[start : start + count]
     res = json.load(open(outp)) if os.path.exists(outp) else {}
-    m = WhisperModel("small", device="cpu", compute_type="int8", download_root="/tmp/whisper", cpu_threads=2)
+    m = WhisperModel(os.environ.get("CN_ASR_MODEL", "small"), device="cpu", compute_type="int8", download_root="/tmp/whisper", cpu_threads=2)
     for it in items:
         if it["id"] in res:
             continue
-        segs, _ = m.transcribe(pcm16k(it["path"]), language="ja", beam_size=1, vad_filter=False, condition_on_previous_text=False)
+        segs, _ = m.transcribe(pcm16k(it["path"]), language="ja", beam_size=int(os.environ.get("CN_ASR_BEAM", "1")), vad_filter=False, condition_on_previous_text=False)
         text = "".join(s.text for s in segs).strip()
         c, e, h = cer(it["kana"], text)
         res[it["id"]] = {**it, "heard": text, "heard_kana": h, "expected_kana": e, "cer": round(c, 4)}

@@ -22,6 +22,10 @@ VOICES = json.load(open(os.path.join(HERE, "..", "..", "app", "assets", "voice",
 SLOTS = {s["id"]: s for s in VOICES["slots"]}
 EMO_DSP = {e["id"]: e["dsp"] for e in VOICES["emotions"]}
 FX = os.environ.get("CN_RENDER_FX", "/tmp/render_fx")
+# Per-clip intelligibility fixes found by voice_qa.py (EMOTION v2): {clip id: {"speed": multiplier}}. Only the tempo of
+# that one line changes; the slot's voice and emotion mapping stay as in voices.json.
+_OVR_P = os.path.join(HERE, "clip_overrides.json")
+OVERRIDES = json.load(open(_OVR_P)) if os.path.exists(_OVR_P) else {}
 
 KATA = {chr(c): chr(c - 0x60) for c in range(0x30A1, 0x30F7)}
 
@@ -84,6 +88,20 @@ def timings(q):
     return out
 
 
+def scale_pauses(q, k):
+    """EMOTION v2: lengthen/shorten the pauses at punctuation (pause_mora) per emotion; 1 = unchanged."""
+    if k == 1:
+        return
+    for ap in q.accent_phrases:
+        pm = ap.pause_mora
+        if pm is None:
+            continue
+        if isinstance(pm, dict):
+            pm["vowel_length"] *= k
+        else:
+            pm.vowel_length *= k
+
+
 def synth(job):
     slot = SLOTS[job["slot"]]
     e = slot["emotions"].get(job["emotion"]) or slot["emotions"]["neutral"]
@@ -109,10 +127,11 @@ def synth(job):
                 used = "ja?"
         else:
             used = "ja?"  # all three differ: keep OpenJTalk's reading, flagged in the index
-    q.speed_scale = e["speed"] * job.get("speed", 1.0)
+    q.speed_scale = e["speed"] * job.get("speed", 1.0) * OVERRIDES.get(job.get("id"), {}).get("speed", 1.0)
     q.pitch_scale = e["pitch"]
     q.intonation_scale = e["intonation"]
     q.volume_scale = e["volume"]
+    scale_pauses(q, e.get("pause", 1.0))
     q.pre_phoneme_length = 0.05
     q.post_phoneme_length = 0.12
     q.output_sampling_rate = 24000

@@ -123,7 +123,7 @@ class VoicevoxDevice {
     final id = _next++;
     final c = Completer<Object?>();
     _pending[id] = c;
-    _port!.send([id, p.join(await modelsDir(), vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume]);
+    _port!.send([id, p.join(await modelsDir(), vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause]);
     final r = await c.future.timeout(const Duration(seconds: 60));
     if (r is String) throw VoicevoxException('tts', -1, r);
     final l = r as List;
@@ -228,7 +228,7 @@ void _worker(List<Object?> args) {
     try {
       core.loadModel(m[1] as String);
       final r = core.tts(m[2] as String, m[3] as int,
-          VvProsody(speed: m[4] as double, pitch: m[5] as double, intonation: m[6] as double, volume: m[7] as double));
+          VvProsody(speed: m[4] as double, pitch: m[5] as double, intonation: m[6] as double, volume: m[7] as double, pause: m.length > 8 ? m[8] as double : 1));
       replies.send([id, [r.wav, [for (final x in r.moras) [x.$1, x.$2, x.$3]]]]);
     } catch (e) {
       replies.send([id, '$e']);

@@ -73,8 +73,11 @@ class VoicevoxException implements Exception {
 
 /// Prosody applied on top of a style.
 class VvProsody {
-  const VvProsody({this.speed = 1, this.pitch = 0, this.intonation = 1, this.volume = 1, this.pre = 0.05, this.post = 0.12});
+  const VvProsody({this.speed = 1, this.pitch = 0, this.intonation = 1, this.volume = 1, this.pre = 0.05, this.post = 0.12, this.pause = 1});
   final double speed, pitch, intonation, volume, pre, post;
+
+  /// Scales the pauses at punctuation (pause_mora), per emotion (voices.json "pause"); 1 = engine default.
+  final double pause;
 }
 
 /// One synthesis: WAV bytes plus per-mora timings for karaoke ([text, startMs, endMs]).
@@ -185,7 +188,20 @@ class VoicevoxCore {
     q['prePhonemeLength'] = p.pre;
     q['postPhonemeLength'] = p.post;
     q['outputSamplingRate'] = 24000;
+    if (p.pause != 1) scalePauses(q, p.pause);
     return VvResult(synthesisQuery(q, style), moraTimings(q));
+  }
+
+  /// Multiplies every punctuation pause (pause_mora vowel length) by [k] (same as data/voice/gen_audio.py).
+  static void scalePauses(Map<String, dynamic> q, double k) {
+    for (final ap in (q['accent_phrases'] ?? q['accentPhrases']) as List) {
+      final pm = (ap as Map)['pause_mora'] ?? ap['pauseMora'];
+      if (pm is Map) {
+        final key = pm.containsKey('vowel_length') ? 'vowel_length' : 'vowelLength';
+        final v = (pm[key] as num?)?.toDouble();
+        if (v != null) pm[key] = v * k;
+      }
+    }
   }
 
   /// Per-mora [text, startMs, endMs] in the final audio (same formula as data/voice/gen_audio.py).

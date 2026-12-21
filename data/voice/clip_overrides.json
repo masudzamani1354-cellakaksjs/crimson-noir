@@ -1,0 +1,74 @@
+{
+ "dl.doctor_visit.01": {
+  "speed": 0.9
+ },
+ "dl.first_date.02": {
+  "speed": 0.9
+ },
+ "dl.fx_dragon_cave.01": {
+  "speed": 0.9
+ },
+ "dl.fx_dragon_cave.03": {
+  "speed": 0.9
+ },
+ "dl.fx_haunted_house.02": {
+  "speed": 0.9
+ },
+ "dl.fx_idol_concert.01": {
+  "speed": 0.9
+ },
+ "dl.fx_space_station.00": {
+  "speed": 0.9
+ },
+ "dl.fx_space_station.03": {
+  "speed": 0.9
+ },
+ "dl.fx_villain_demon.02": {
+  "speed": 0.9
+ },
+ "dl.fx_villain_demon.03": {
+  "speed": 0.9
+ },
+ "dl.grandma_cooking.02": {
+  "speed": 0.9
+ },
+ "dl.grandpa_kid.01": {
+  "speed": 0.9
+ },
+ "dl.grandpa_kid.03": {
+  "speed": 0.9
+ },
+ "dl.grandpa_kid.04": {
+  "speed": 0.9
+ },
+ "dl.izakaya.04": {
+  "speed": 0.9
+ },
+ "dl.lost_child.00": {
+  "speed": 0.9
+ },
+ "dl.office_boss.02": {
+  "speed": 0.9
+ },
+ "dl.ramen_shop.00": {
+  "speed": 0.9
+ },
+ "dl.ramen_shop.03": {
+  "speed": 0.9
+ },
+ "dl.school_confession.02": {
+  "speed": 0.9
+ },
+ "dl.siblings_fight.00": {
+  "speed": 0.9
+ },
+ "dl.siblings_fight.01": {
+  "speed": 0.9
+ },
+ "dl.siblings_fight.04": {
+  "speed": 0.9
+ },
+ "dl.wedding_speech.01": {
+  "speed": 0.9
+ }
+}

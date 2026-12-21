@@ -5,10 +5,13 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 class EmotionParams {
-  EmotionParams({required this.style, required this.vvm, required this.speed, required this.pitch, required this.intonation, required this.volume, required this.native});
+  EmotionParams({required this.style, required this.vvm, required this.speed, required this.pitch, required this.intonation, required this.volume, this.pause = 1, required this.native});
   final int style;
   final String vvm;
   final double speed, pitch, intonation, volume;
+
+  /// Pause scale at punctuation (EMOTION v2): sad/sultry/tired linger, angry/excited clip.
+  final double pause;
   final bool native;
 
   factory EmotionParams.fromJson(Map<String, dynamic> j) => EmotionParams(
@@ -18,6 +21,7 @@ class EmotionParams {
     pitch: (j['pitch'] as num).toDouble(),
     intonation: (j['intonation'] as num).toDouble(),
     volume: (j['volume'] as num).toDouble(),
+    pause: (j['pause'] as num?)?.toDouble() ?? 1,
     native: j['native'] == true,
   );
 }
