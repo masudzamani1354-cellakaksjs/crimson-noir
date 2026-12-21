@@ -1,4 +1,4 @@
-// Golden romaji test: data/golden/romaji_golden.json (71 sentences, checked against JMdict and
+// Golden romaji test: data/golden/romaji_golden.json (98 sentences, checked against JMdict and
 // data/hepburn.py by data/check_golden.py). Measures the engine OFFLINE:
 //  * reachable  — the correct line is one of the lines the engine offers (every word certain and
 //                 right, or the right reading is among an ambiguous word's candidates);
@@ -84,8 +84,10 @@ void main() {
     print('GOLDEN n=$n reachable=${pct(reachable, n)} exact-offline=${pct(exact, n)} '
         'first-candidate=${pct(firstCandidate, n)} ambiguity-precision=${pct(flagsRight, flagsMade)} '
         'ambiguity-recall=${pct(flagsRight, flagsExpected)}\n${misses.join('\n')}');
-    expect(n, greaterThanOrEqualTo(60));
-    expect(reachable, greaterThanOrEqualTo(68));
+    expect(n, greaterThanOrEqualTo(98));
+    expect(reachable, n, reason: 'every golden line must stay reachable (98/98 on 2026-12-21)');
+    expect(exact, greaterThanOrEqualTo(62), reason: 'exact offline line regressed');
+    expect(firstCandidate, greaterThanOrEqualTo(80), reason: 'first-candidate line regressed');
     expect(flagsRight, flagsMade, reason: 'every flagged word matches the golden candidates');
     expect(flagsRight, flagsExpected, reason: 'every golden ambiguity is flagged');
   });

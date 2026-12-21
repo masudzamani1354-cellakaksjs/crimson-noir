@@ -480,14 +480,16 @@ List<CoreToken> _groupToTokens(_Group g) {
     final rd = _suffixAsNoun[g.surface]!;
     return [CoreToken(g.surface, rd, readingToHepburn(rd) ?? g.surface, false, rule: 'noun-not-suffix')];
   }
-  // 三回薬を飲む: 薬 right after a counter is the word くすり, not the suffix やく of 風邪薬.
-  final ki = g.morphs.indexWhere((m) => m.surface == '薬');
-  if (ki > 0 && g.morphs[ki - 1].pos2 == '助数詞' && ki == g.morphs.length - 1) {
+  // 三回薬を飲む, 三日間雨が降った: a noun right after a number + counter is a word of its own (くすり,
+  // あめ), not the suffix IPADIC makes of it (風邪薬 やく, 雷雨 う).
+  final ki = g.morphs.length - 1;
+  final own = _nounAfterCounter[g.last.surface];
+  if (own != null && ki > 1 && g.morphs.take(ki).any(_isNumber) && (g.morphs[ki - 1].pos2 == '助数詞' || _isCounter(g.morphs[ki - 1]))) {
     final sub = _Group(g.morphs.first);
     for (final m in g.morphs.sublist(1, ki)) {
       sub.morphs.add(m);
     }
-    return [..._groupToTokens(sub), CoreToken('薬', 'クスリ', 'kusuri', false, rule: 'counter+薬')];
+    return [..._groupToTokens(sub), CoreToken(g.last.surface, own, readingToHepburn(own) ?? g.last.surface, false, rule: 'counter+noun')];
   }
   final counter = _counterReading(g);
   if (counter != null) {
@@ -733,6 +735,10 @@ bool _isCounter(Morph m) => m.pos == '名詞' && (m.pos1 == '接尾' || m.surfac
   }
   return null;
 }
+
+/// Nouns IPADIC glues to a preceding number + counter as a suffix (三回薬 → さんかいやく, 三日間雨 →
+/// みっかかんう); there they are words of their own.
+const Map<String, String> _nounAfterCounter = {'薬': 'クスリ', '雨': 'アメ', '水': 'ミズ', '酒': 'サケ'};
 
 /// Words with a second common reading the generated table leaves out (JMdict lists it without a
 /// priority tag): context decides, so both stay candidates (人気のない ひとけ, 人気歌手 にんき).
