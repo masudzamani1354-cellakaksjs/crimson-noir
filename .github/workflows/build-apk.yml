@@ -143,6 +143,56 @@ jobs:
           retention-days: 90
           if-no-files-found: ignore
 
+      # ---------------------------------------------------------------- on-device VOICEVOX
+      # Android arm64 engine (C API + VOICEVOX's ONNX Runtime build) into jniLibs, and the Open JTalk
+      # dictionary + two bundled voice models into assets/voicevox (other models download in the app).
+      - name: Cache VOICEVOX files
+        uses: actions/cache@v4
+        with:
+          path: .vv-cache
+          key: vv-core0.17.1-ort1.17.3-vvm0.17.1-dic1.11-v1
+
+      - name: VOICEVOX engine, dictionary and models
+        env:
+          VV_CORE: "0.17.1"
+          VV_ORT: "1.17.3"
+          VV_VVM: "0.17.1"
+        run: |
+          set -euo pipefail
+          C=.vv-cache; mkdir -p $C
+          get() {
+            if [[ ! -s "$C/$2" ]]; then
+              curl -fL --retry 4 --retry-delay 5 -o "$C/$2.part" "$1"
+              mv -f "$C/$2.part" "$C/$2"
+            fi
+          }
+          get "https://github.com/VOICEVOX/voicevox_core/releases/download/$VV_CORE/voicevox_core-android-arm64-$VV_CORE.zip" core.zip
+          get "https://github.com/VOICEVOX/onnxruntime-builder/releases/download/voicevox_onnxruntime-$VV_ORT/voicevox_onnxruntime-android-arm64-$VV_ORT.tgz" ort.tgz
+          get "https://github.com/r9y9/open_jtalk/releases/download/v1.11.1/open_jtalk_dic_utf_8-1.11.tar.gz" open_jtalk_dic.tar.gz
+          get "https://github.com/VOICEVOX/voicevox_vvm/releases/download/$VV_VVM/0.vvm" 0.vvm
+          get "https://github.com/VOICEVOX/voicevox_vvm/releases/download/$VV_VVM/15.vvm" 15.vvm
+          J=app/android/app/src/main/jniLibs/arm64-v8a; mkdir -p $J x
+          unzip -o -q $C/core.zip -d x/core
+          find x/core -name '*.so' -exec cp {} $J/ \;
+          tar -xzf $C/ort.tgz -C x
+          ort=$(find x -name 'libvoicevox_onnxruntime*.so*' -type f | head -1)
+          cp "$ort" $J/libvoicevox_onnxruntime.so
+          # libvoicevox_core.so links libc++_shared.so (NEEDED); Flutter APKs do not carry it: take the NDK's.
+          if [[ ! -f $J/libc++_shared.so ]]; then
+            cxx=$(find "${ANDROID_NDK_LATEST_HOME:-/nonexistent}" "${ANDROID_NDK_HOME:-/nonexistent}" "${ANDROID_HOME:-/usr/local/lib/android/sdk}/ndk" \
+                  -path '*aarch64-linux-android*' -name 'libc++_shared.so' 2>/dev/null | head -1 || true)
+            [[ -n "$cxx" ]] || { echo "::error::libc++_shared.so (arm64) not found in the Android NDK"; exit 1; }
+            cp "$cxx" $J/
+          fi
+          mkdir -p app/assets/voicevox/models
+          cp $C/open_jtalk_dic.tar.gz app/assets/voicevox/open_jtalk_dic.tar.gz
+          cp $C/0.vvm $C/15.vvm app/assets/voicevox/models/
+          ls -la $J app/assets/voicevox app/assets/voicevox/models
+          {
+            echo "## VOICEVOX on-device"
+            echo '```'; ls -la $J app/assets/voicevox/models; echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       # ---------------------------------------------------------------- build
       - name: Build universal APK
         working-directory: app
