@@ -86,6 +86,10 @@ def resolve(slot, emotion):
         sp, pi, it, vo = 1 + (sp - 1) / 3, pi / 3, 1 + (it - 1) / 3, 1 + (vo - 1) / 3
     else:
         style = base
+        # QA (faster-whisper): a strong pitch-contour push on a voice without that native style (ちび式じい angry:
+        # intonation 1.5) became unintelligible (73 % CER); cap it so emotion never costs the words.
+        it = min(it, 1.3)
+        sp = min(sp, 1.1)
     return {"style": style, "vvm": STYLE_VVM.get(style, vvm), "speed": round(sp * adj[1], 3), "pitch": round(pi + adj[0], 3), "intonation": round(it * adj[2], 3), "volume": round(vo, 3), "native": emotion in native}
 
 

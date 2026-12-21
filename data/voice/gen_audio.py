@@ -5,7 +5,7 @@ Input: a jobs JSON list, each {id, ja, kana, slot, emotion, effect?, out} where
   ja/kana  — the sentence and its VERIFIED reading (hiragana; checked by app/test/tool_readings_test.dart)
   slot     — voice slot from app/assets/voice/voices.json; emotion — one of its emotions
   effect   — optional effect id from app/lib/audio/dsp/effects.dart (rendered by the same Dart code)
-  out      — output path without extension; writes <out>.webm (Opus 18 kbps mono) and adds timing to the index
+  out      — output path without extension; writes <out>.ogg (Opus 18 kbps mono in Ogg: Android's documented Opus extractor container) and adds timing to the index
 
 Reading safety: OpenJTalk's own reading (from the AudioQuery moras) is compared with the verified kana. When
 they differ (e.g. 何時 read いつ where なんじ is meant), the clip is synthesised from the kana text instead, so
@@ -134,8 +134,8 @@ def main():
     t0 = time.time()
     done = 0
     for j in jobs:
-        out = j["out"] + ".webm"
-        if os.path.exists(out) and j["id"] in index:
+        out = j["out"] + ".ogg"
+        if (os.path.exists(out) or os.path.exists(j["out"] + ".webm")) and j["id"] in index:
             continue
         os.makedirs(os.path.dirname(out), exist_ok=True)
         try:

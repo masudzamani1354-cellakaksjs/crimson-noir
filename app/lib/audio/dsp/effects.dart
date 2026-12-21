@@ -153,10 +153,12 @@ final List<VoiceEffect> kVoiceEffects = [
   }),
   VoiceEffect('tiny', 'کوچولو / سنجابی', 'creature', (x, sr) => _finish(pitchShift(timeStretch(_clean(x, sr), sr, 0.92), sr, 8), sr)),
   VoiceEffect('demon', 'شیطان', 'creature', (x, sr) {
+    // QA (faster-whisper): the old mix (-12 st layer in front, wet 0.3) took male lines to 65 % CER. The -5 st
+    // voice now leads and the saturated octave sits underneath, so the words stay clear.
     final base = _clean(x, sr);
-    final low = saturate(pitchShift(base, sr, -12), 3);
-    var y = mix(low, pitchShift(base, sr, -5), 0.6);
-    y = reverb(y, sr, size: 0.8, damp: 0.6, wet: 0.3, tail: 1.8);
+    final low = saturate(pitchShift(base, sr, -12), 2.2);
+    var y = mix(pitchShift(base, sr, -5), low, 0.35);
+    y = reverb(y, sr, size: 0.75, damp: 0.6, wet: 0.2, tail: 1.5);
     return _finish(y, sr);
   }),
   VoiceEffect('alien', 'بیگانه', 'creature', (x, sr) {

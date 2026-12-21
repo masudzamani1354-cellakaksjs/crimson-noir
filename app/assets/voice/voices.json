@@ -215,9 +215,9 @@
     "excited": {
      "style": 3,
      "vvm": "0.vvm",
-     "speed": 1.2,
+     "speed": 1.1,
      "pitch": 0.065,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.15,
      "native": false
     },
@@ -226,7 +226,7 @@
      "vvm": "0.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -235,7 +235,7 @@
      "vvm": "0.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -278,7 +278,7 @@
     "nervous": {
      "style": 3,
      "vvm": "0.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.03,
      "intonation": 0.8,
      "volume": 0.85,
@@ -289,7 +289,7 @@
      "vvm": "0.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -329,7 +329,7 @@
      "vvm": "21.vvm",
      "speed": 1.0,
      "pitch": 0.055,
-     "intonation": 1.45,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -345,16 +345,16 @@
     "angry": {
      "style": 108,
      "vvm": "21.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": -0.02,
-     "intonation": 1.5,
+     "intonation": 1.3,
      "volume": 1.2,
      "native": false
     },
     "scared": {
      "style": 108,
      "vvm": "21.vvm",
-     "speed": 1.15,
+     "speed": 1.1,
      "pitch": 0.05,
      "intonation": 0.9,
      "volume": 0.85,
@@ -381,9 +381,9 @@
     "excited": {
      "style": 108,
      "vvm": "21.vvm",
-     "speed": 1.2,
+     "speed": 1.1,
      "pitch": 0.065,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.15,
      "native": false
     },
@@ -392,7 +392,7 @@
      "vvm": "21.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -401,7 +401,7 @@
      "vvm": "21.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -428,7 +428,7 @@
      "vvm": "21.vvm",
      "speed": 1.05,
      "pitch": 0.02,
-     "intonation": 1.4,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -437,14 +437,14 @@
      "vvm": "21.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 108,
      "vvm": "21.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.03,
      "intonation": 0.8,
      "volume": 0.85,
@@ -455,7 +455,7 @@
      "vvm": "21.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -520,7 +520,7 @@
     "scared": {
      "style": 2,
      "vvm": "0.vvm",
-     "speed": 1.15,
+     "speed": 1.1,
      "pitch": 0.05,
      "intonation": 0.9,
      "volume": 0.85,
@@ -556,9 +556,9 @@
     "excited": {
      "style": 2,
      "vvm": "0.vvm",
-     "speed": 1.2,
+     "speed": 1.1,
      "pitch": 0.065,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.15,
      "native": false
     },
@@ -567,7 +567,7 @@
      "vvm": "0.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -576,7 +576,7 @@
      "vvm": "0.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -612,7 +612,7 @@
      "vvm": "0.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -630,7 +630,7 @@
      "vvm": "0.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -695,7 +695,7 @@
     "scared": {
      "style": 16,
      "vvm": "2.vvm",
-     "speed": 1.15,
+     "speed": 1.1,
      "pitch": 0.05,
      "intonation": 0.9,
      "volume": 0.85,
@@ -731,9 +731,9 @@
     "excited": {
      "style": 16,
      "vvm": "2.vvm",
-     "speed": 1.2,
+     "speed": 1.1,
      "pitch": 0.065,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.15,
      "native": false
     },
@@ -742,7 +742,7 @@
      "vvm": "2.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -751,7 +751,7 @@
      "vvm": "2.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -787,14 +787,14 @@
      "vvm": "2.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 16,
      "vvm": "2.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.03,
      "intonation": 0.8,
      "volume": 0.85,
@@ -845,7 +845,7 @@
      "vvm": "18.vvm",
      "speed": 1.0,
      "pitch": 0.055,
-     "intonation": 1.45,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -906,9 +906,9 @@
     "excited": {
      "style": 94,
      "vvm": "18.vvm",
-     "speed": 1.2,
+     "speed": 1.1,
      "pitch": 0.065,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.15,
      "native": false
     },
@@ -917,7 +917,7 @@
      "vvm": "18.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -926,7 +926,7 @@
      "vvm": "18.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -953,7 +953,7 @@
      "vvm": "18.vvm",
      "speed": 1.05,
      "pitch": 0.02,
-     "intonation": 1.4,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -962,7 +962,7 @@
      "vvm": "18.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -980,7 +980,7 @@
      "vvm": "18.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -1020,7 +1020,7 @@
      "vvm": "n0.vvm",
      "speed": 0.86,
      "pitch": -0.045,
-     "intonation": 1.16,
+     "intonation": 1.04,
      "volume": 1.0,
      "native": false
     },
@@ -1036,16 +1036,16 @@
     "angry": {
      "style": 10006,
      "vvm": "n0.vvm",
-     "speed": 0.963,
+     "speed": 0.946,
      "pitch": -0.12,
-     "intonation": 1.2,
+     "intonation": 1.04,
      "volume": 1.2,
      "native": false
     },
     "scared": {
      "style": 10006,
      "vvm": "n0.vvm",
-     "speed": 0.989,
+     "speed": 0.946,
      "pitch": -0.05,
      "intonation": 0.72,
      "volume": 0.85,
@@ -1081,9 +1081,9 @@
     "excited": {
      "style": 10006,
      "vvm": "n0.vvm",
-     "speed": 1.032,
+     "speed": 0.946,
      "pitch": -0.035,
-     "intonation": 1.28,
+     "intonation": 1.04,
      "volume": 1.15,
      "native": false
     },
@@ -1092,7 +1092,7 @@
      "vvm": "n0.vvm",
      "speed": 0.946,
      "pitch": -0.025,
-     "intonation": 1.36,
+     "intonation": 1.04,
      "volume": 1.1,
      "native": false
     },
@@ -1101,7 +1101,7 @@
      "vvm": "n0.vvm",
      "speed": 0.817,
      "pitch": -0.12,
-     "intonation": 1.28,
+     "intonation": 1.04,
      "volume": 1.0,
      "native": false
     },
@@ -1128,7 +1128,7 @@
      "vvm": "n0.vvm",
      "speed": 0.903,
      "pitch": -0.08,
-     "intonation": 1.12,
+     "intonation": 1.04,
      "volume": 1.1,
      "native": false
     },
@@ -1137,14 +1137,14 @@
      "vvm": "n0.vvm",
      "speed": 0.731,
      "pitch": -0.07,
-     "intonation": 1.44,
+     "intonation": 1.04,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 10006,
      "vvm": "n0.vvm",
-     "speed": 0.963,
+     "speed": 0.946,
      "pitch": -0.07,
      "intonation": 0.64,
      "volume": 0.85,
@@ -1155,7 +1155,7 @@
      "vvm": "n0.vvm",
      "speed": 0.817,
      "pitch": -0.11,
-     "intonation": 1.08,
+     "intonation": 1.04,
      "volume": 1.05,
      "native": false
     }
@@ -1195,7 +1195,7 @@
      "vvm": "14.vvm",
      "speed": 1.0,
      "pitch": 0.075,
-     "intonation": 1.595,
+     "intonation": 1.43,
      "volume": 1.0,
      "native": false
     },
@@ -1211,16 +1211,16 @@
     "angry": {
      "style": 73,
      "vvm": "14.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.0,
-     "intonation": 1.65,
+     "intonation": 1.43,
      "volume": 1.2,
      "native": false
     },
     "scared": {
      "style": 73,
      "vvm": "14.vvm",
-     "speed": 1.15,
+     "speed": 1.1,
      "pitch": 0.07,
      "intonation": 0.99,
      "volume": 0.85,
@@ -1247,9 +1247,9 @@
     "excited": {
      "style": 73,
      "vvm": "14.vvm",
-     "speed": 1.2,
+     "speed": 1.1,
      "pitch": 0.085,
-     "intonation": 1.76,
+     "intonation": 1.43,
      "volume": 1.15,
      "native": false
     },
@@ -1258,7 +1258,7 @@
      "vvm": "14.vvm",
      "speed": 1.1,
      "pitch": 0.095,
-     "intonation": 1.87,
+     "intonation": 1.43,
      "volume": 1.1,
      "native": false
     },
@@ -1267,7 +1267,7 @@
      "vvm": "14.vvm",
      "speed": 0.95,
      "pitch": 0.0,
-     "intonation": 1.76,
+     "intonation": 1.43,
      "volume": 1.0,
      "native": false
     },
@@ -1294,7 +1294,7 @@
      "vvm": "14.vvm",
      "speed": 1.05,
      "pitch": 0.04,
-     "intonation": 1.54,
+     "intonation": 1.43,
      "volume": 1.1,
      "native": false
     },
@@ -1303,14 +1303,14 @@
      "vvm": "14.vvm",
      "speed": 0.85,
      "pitch": 0.05,
-     "intonation": 1.98,
+     "intonation": 1.43,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 73,
      "vvm": "14.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.05,
      "intonation": 0.88,
      "volume": 0.85,
@@ -1321,7 +1321,7 @@
      "vvm": "14.vvm",
      "speed": 0.95,
      "pitch": 0.01,
-     "intonation": 1.485,
+     "intonation": 1.43,
      "volume": 1.05,
      "native": false
     }
@@ -1361,7 +1361,7 @@
      "vvm": "9.vvm",
      "speed": 1.0,
      "pitch": 0.055,
-     "intonation": 1.45,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1424,7 +1424,7 @@
      "vvm": "9.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -1433,7 +1433,7 @@
      "vvm": "9.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1469,7 +1469,7 @@
      "vvm": "9.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1487,7 +1487,7 @@
      "vvm": "9.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -1527,7 +1527,7 @@
      "vvm": "4.vvm",
      "speed": 1.0,
      "pitch": 0.055,
-     "intonation": 1.45,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1552,7 +1552,7 @@
     "scared": {
      "style": 11,
      "vvm": "4.vvm",
-     "speed": 1.15,
+     "speed": 1.1,
      "pitch": 0.05,
      "intonation": 0.9,
      "volume": 0.85,
@@ -1599,7 +1599,7 @@
      "vvm": "4.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -1608,7 +1608,7 @@
      "vvm": "4.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1644,14 +1644,14 @@
      "vvm": "4.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 11,
      "vvm": "4.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.03,
      "intonation": 0.8,
      "volume": 0.85,
@@ -1662,7 +1662,7 @@
      "vvm": "4.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -1702,7 +1702,7 @@
      "vvm": "4.vvm",
      "speed": 1.0,
      "pitch": 0.055,
-     "intonation": 1.45,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1718,16 +1718,16 @@
     "angry": {
      "style": 21,
      "vvm": "4.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": -0.02,
-     "intonation": 1.5,
+     "intonation": 1.3,
      "volume": 1.2,
      "native": false
     },
     "scared": {
      "style": 21,
      "vvm": "4.vvm",
-     "speed": 1.15,
+     "speed": 1.1,
      "pitch": 0.05,
      "intonation": 0.9,
      "volume": 0.85,
@@ -1763,9 +1763,9 @@
     "excited": {
      "style": 21,
      "vvm": "4.vvm",
-     "speed": 1.2,
+     "speed": 1.1,
      "pitch": 0.065,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.15,
      "native": false
     },
@@ -1774,7 +1774,7 @@
      "vvm": "4.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -1783,7 +1783,7 @@
      "vvm": "4.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1810,7 +1810,7 @@
      "vvm": "4.vvm",
      "speed": 1.05,
      "pitch": 0.02,
-     "intonation": 1.4,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -1819,14 +1819,14 @@
      "vvm": "4.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 21,
      "vvm": "4.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.03,
      "intonation": 0.8,
      "volume": 0.85,
@@ -1837,7 +1837,7 @@
      "vvm": "4.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -1877,7 +1877,7 @@
      "vvm": "15.vvm",
      "speed": 1.0,
      "pitch": 0.055,
-     "intonation": 1.45,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1902,7 +1902,7 @@
     "scared": {
      "style": 13,
      "vvm": "15.vvm",
-     "speed": 1.15,
+     "speed": 1.1,
      "pitch": 0.05,
      "intonation": 0.9,
      "volume": 0.85,
@@ -1949,7 +1949,7 @@
      "vvm": "15.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -1958,7 +1958,7 @@
      "vvm": "15.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -1985,7 +1985,7 @@
      "vvm": "15.vvm",
      "speed": 1.05,
      "pitch": 0.02,
-     "intonation": 1.4,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -1994,14 +1994,14 @@
      "vvm": "15.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 13,
      "vvm": "15.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.03,
      "intonation": 0.8,
      "volume": 0.85,
@@ -2012,7 +2012,7 @@
      "vvm": "15.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -2052,7 +2052,7 @@
      "vvm": "10.vvm",
      "speed": 0.95,
      "pitch": 0.055,
-     "intonation": 1.45,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -2068,16 +2068,16 @@
     "angry": {
      "style": 42,
      "vvm": "10.vvm",
-     "speed": 1.064,
+     "speed": 1.045,
      "pitch": -0.02,
-     "intonation": 1.5,
+     "intonation": 1.3,
      "volume": 1.2,
      "native": false
     },
     "scared": {
      "style": 42,
      "vvm": "10.vvm",
-     "speed": 1.092,
+     "speed": 1.045,
      "pitch": 0.05,
      "intonation": 0.9,
      "volume": 0.85,
@@ -2113,9 +2113,9 @@
     "excited": {
      "style": 42,
      "vvm": "10.vvm",
-     "speed": 1.14,
+     "speed": 1.045,
      "pitch": 0.065,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.15,
      "native": false
     },
@@ -2124,7 +2124,7 @@
      "vvm": "10.vvm",
      "speed": 1.045,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -2133,7 +2133,7 @@
      "vvm": "10.vvm",
      "speed": 0.902,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -2160,7 +2160,7 @@
      "vvm": "10.vvm",
      "speed": 0.997,
      "pitch": 0.02,
-     "intonation": 1.4,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -2169,14 +2169,14 @@
      "vvm": "10.vvm",
      "speed": 0.807,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 42,
      "vvm": "10.vvm",
-     "speed": 1.064,
+     "speed": 1.045,
      "pitch": 0.03,
      "intonation": 0.8,
      "volume": 0.85,
@@ -2187,7 +2187,7 @@
      "vvm": "10.vvm",
      "speed": 0.902,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -2228,7 +2228,7 @@
      "vvm": "12.vvm",
      "speed": 1.0,
      "pitch": 0.055,
-     "intonation": 1.45,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -2244,16 +2244,16 @@
     "angry": {
      "style": 52,
      "vvm": "12.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": -0.02,
-     "intonation": 1.5,
+     "intonation": 1.3,
      "volume": 1.2,
      "native": false
     },
     "scared": {
      "style": 52,
      "vvm": "12.vvm",
-     "speed": 1.15,
+     "speed": 1.1,
      "pitch": 0.05,
      "intonation": 0.9,
      "volume": 0.85,
@@ -2289,9 +2289,9 @@
     "excited": {
      "style": 52,
      "vvm": "12.vvm",
-     "speed": 1.2,
+     "speed": 1.1,
      "pitch": 0.065,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.15,
      "native": false
     },
@@ -2300,7 +2300,7 @@
      "vvm": "12.vvm",
      "speed": 1.1,
      "pitch": 0.075,
-     "intonation": 1.7,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -2309,7 +2309,7 @@
      "vvm": "12.vvm",
      "speed": 0.95,
      "pitch": -0.02,
-     "intonation": 1.6,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
@@ -2336,7 +2336,7 @@
      "vvm": "12.vvm",
      "speed": 1.05,
      "pitch": 0.02,
-     "intonation": 1.4,
+     "intonation": 1.3,
      "volume": 1.1,
      "native": false
     },
@@ -2345,14 +2345,14 @@
      "vvm": "12.vvm",
      "speed": 0.85,
      "pitch": 0.03,
-     "intonation": 1.8,
+     "intonation": 1.3,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 52,
      "vvm": "12.vvm",
-     "speed": 1.12,
+     "speed": 1.1,
      "pitch": 0.03,
      "intonation": 0.8,
      "volume": 0.85,
@@ -2363,7 +2363,7 @@
      "vvm": "12.vvm",
      "speed": 0.95,
      "pitch": -0.01,
-     "intonation": 1.35,
+     "intonation": 1.3,
      "volume": 1.05,
      "native": false
     }
@@ -2404,7 +2404,7 @@
      "vvm": "13.vvm",
      "speed": 1.03,
      "pitch": 0.075,
-     "intonation": 1.812,
+     "intonation": 1.625,
      "volume": 1.0,
      "native": false
     },
@@ -2420,16 +2420,16 @@
     "angry": {
      "style": 54,
      "vvm": "13.vvm",
-     "speed": 1.154,
+     "speed": 1.133,
      "pitch": 0.0,
-     "intonation": 1.875,
+     "intonation": 1.625,
      "volume": 1.2,
      "native": false
     },
     "scared": {
      "style": 54,
      "vvm": "13.vvm",
-     "speed": 1.184,
+     "speed": 1.133,
      "pitch": 0.07,
      "intonation": 1.125,
      "volume": 0.85,
@@ -2465,9 +2465,9 @@
     "excited": {
      "style": 54,
      "vvm": "13.vvm",
-     "speed": 1.236,
+     "speed": 1.133,
      "pitch": 0.085,
-     "intonation": 2.0,
+     "intonation": 1.625,
      "volume": 1.15,
      "native": false
     },
@@ -2476,7 +2476,7 @@
      "vvm": "13.vvm",
      "speed": 1.133,
      "pitch": 0.095,
-     "intonation": 2.125,
+     "intonation": 1.625,
      "volume": 1.1,
      "native": false
     },
@@ -2485,7 +2485,7 @@
      "vvm": "13.vvm",
      "speed": 0.978,
      "pitch": 0.0,
-     "intonation": 2.0,
+     "intonation": 1.625,
      "volume": 1.0,
      "native": false
     },
@@ -2512,7 +2512,7 @@
      "vvm": "13.vvm",
      "speed": 1.082,
      "pitch": 0.04,
-     "intonation": 1.75,
+     "intonation": 1.625,
      "volume": 1.1,
      "native": false
     },
@@ -2521,14 +2521,14 @@
      "vvm": "13.vvm",
      "speed": 0.875,
      "pitch": 0.05,
-     "intonation": 2.25,
+     "intonation": 1.625,
      "volume": 1.0,
      "native": false
     },
     "nervous": {
      "style": 54,
      "vvm": "13.vvm",
-     "speed": 1.154,
+     "speed": 1.133,
      "pitch": 0.05,
      "intonation": 1.0,
      "volume": 0.85,
@@ -2539,7 +2539,7 @@
      "vvm": "13.vvm",
      "speed": 0.978,
      "pitch": 0.01,
-     "intonation": 1.688,
+     "intonation": 1.625,
      "volume": 1.05,
      "native": false
     }
