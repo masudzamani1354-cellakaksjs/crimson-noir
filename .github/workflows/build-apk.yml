@@ -23,6 +23,11 @@ jobs:
     env:
       CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
     steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell /usr/local/lib/node_modules || true
+          sudo docker image prune -af || true
+          df -h /
       - uses: actions/checkout@v4
 
       - name: Java 17
