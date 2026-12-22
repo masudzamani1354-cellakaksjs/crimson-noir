@@ -224,6 +224,9 @@ void main() {
     });
 
     test('nothing else available → phone TTS (fallback badge); switched off → a clear error', () async {
+      // an earlier test cached a Gemini clip of the same text on disk: start without it
+      final cache = Directory('${tmp.path}/tts');
+      if (cache.existsSync()) cache.deleteSync(recursive: true);
       final vs = await service(api: FakeVoiceApi(tone(), fail: true));
       await vs.speak(SpeakRequest(req, voice: const VoiceSelection(slot: 'f_young')));
       expect(vs.state.value.engine, 'phone');
@@ -280,13 +283,18 @@ void main() {
   });
 
   testWidgets('voice picker: every emotion row selectable for the chosen voice; preview plays that clip', (tester) async {
+    // a tall surface builds every row of the lazy list (a .first finder cannot be scrolled to before it is built)
+    tester.view.physicalSize = const Size(1080, 24000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
     final vs = await tester.runAsync(() => service(prefs: {'voice.sel': jsonEncode(const VoiceSelection(slot: 'm_elder').toJson())}));
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: VoicePicker(service: vs!, embedded: true))));
     await tester.pumpAndSettle();
     final slot = cat.slot('m_elder');
     for (final e in slot.emotions.keys) {
       final label = find.text(cat.emotionsFa[e]!).first;
-      await tester.scrollUntilVisible(label, 200, scrollable: find.byType(Scrollable).first);
+      await tester.ensureVisible(label);
+      await tester.pumpAndSettle();
       await tester.tap(label);
       await tester.pumpAndSettle();
       expect(vs.prefs.selection.emotion, e);
