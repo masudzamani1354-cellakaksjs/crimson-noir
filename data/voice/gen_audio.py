@@ -22,8 +22,10 @@ VOICES = json.load(open(os.path.join(HERE, "..", "..", "app", "assets", "voice",
 SLOTS = {s["id"]: s for s in VOICES["slots"]}
 EMO_DSP = {e["id"]: e["dsp"] for e in VOICES["emotions"]}
 FX = os.environ.get("CN_RENDER_FX", "/tmp/render_fx")
-# Per-clip intelligibility fixes found by voice_qa.py (EMOTION v2): {clip id: {"speed": multiplier}}. Only the tempo of
-# that one line changes; the slot's voice and emotion mapping stay as in voices.json.
+# Per-clip intelligibility fixes found by voice_qa.py (EMOTION v2): {clip id: {"speed": multiplier, "set": {param: value}}}.
+# "speed" scales that one line's tempo; "say" is the phrasing synthesised (same words and reading); "set" replaces final prosody values (speed/pitch/intonation/volume/pause) for
+# that line only, always on the slot's own style and kept inside the listening limits (pitch ±0.12, speed 0.85–1.20).
+# The slot's voice and emotion mapping stay as in voices.json.
 _OVR_P = os.path.join(HERE, "clip_overrides.json")
 OVERRIDES = json.load(open(_OVR_P)) if os.path.exists(_OVR_P) else {}
 
@@ -108,7 +110,8 @@ def synth(job):
     style = e["style"]
     s = vv.syn()
     vv.ensure(style)
-    text = job["ja"]
+    # an override may phrase the line for synthesis ("say": same words and reading, e.g. an extra comma for a breath)
+    text = OVERRIDES.get(job.get("id"), {}).get("say") or job["ja"]
     q = s.create_audio_query(text, style)
     # Three readings: the intended kana (hand-written or AI), the romaji engine's, OpenJTalk's (what VOICEVOX
     # would say). Majority wins; the app's romaji always comes from the engine.
@@ -127,16 +130,24 @@ def synth(job):
                 used = "ja?"
         else:
             used = "ja?"  # all three differ: keep OpenJTalk's reading, flagged in the index
-    q.speed_scale = e["speed"] * job.get("speed", 1.0) * OVERRIDES.get(job.get("id"), {}).get("speed", 1.0)
-    q.pitch_scale = e["pitch"]
-    q.intonation_scale = e["intonation"]
-    q.volume_scale = e["volume"]
-    scale_pauses(q, e.get("pause", 1.0))
+    ov = OVERRIDES.get(job.get("id"), {})
+    st = ov.get("set", {})
+    sp = st.get("speed", e["speed"] * job.get("speed", 1.0) * ov.get("speed", 1.0))
+    q.speed_scale = min(max(sp, 0.85), 1.20) if (ov or st) else sp
+    q.pitch_scale = min(max(st.get("pitch", e["pitch"]), -0.12), 0.12)
+    q.intonation_scale = st.get("intonation", e["intonation"])
+    q.volume_scale = st.get("volume", e["volume"])
+    scale_pauses(q, st.get("pause", e.get("pause", 1.0)))
     q.pre_phoneme_length = 0.05
     q.post_phoneme_length = 0.12
     q.output_sampling_rate = 24000
     wav = s.synthesis(q, style)
     return wav, timings(q), used
+
+
+# Effects that change the speech length (mirrors VoiceEffect.timeScale in app/lib/audio/dsp/effects.dart): the
+# karaoke mora timings are scaled the same way so the highlight follows the stretched audio.
+FX_TIME = {"giant": 1.12, "tiny": 0.92, "glitch": 1.2}
 
 
 def run_fx(wav_path, chain):
@@ -179,6 +190,9 @@ def main():
         # effects may add a reverb tail: total length from the rendered file
         dur = int(os.path.getsize(w) - 44) // 2 / 24000
         os.unlink(w)
+        k = FX_TIME.get(j.get("effect") or "", 1.0)
+        if k != 1.0:
+            tm = [[m, round(a * k), round(b * k)] for m, a, b in tm]
         index[j["id"]] = {"file": os.path.relpath(out, os.path.dirname(index_path)), "moras": tm, "ms": round(dur * 1000), "read": used,
                           "slot": j["slot"], "emotion": j["emotion"], "effect": j.get("effect") or None}
         done += 1

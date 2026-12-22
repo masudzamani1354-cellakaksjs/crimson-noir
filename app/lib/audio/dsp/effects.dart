@@ -6,8 +6,12 @@ import 'dart:typed_data';
 import 'dsp.dart';
 
 class VoiceEffect {
-  const VoiceEffect(this.id, this.fa, this.group, this.run);
+  const VoiceEffect(this.id, this.fa, this.group, this.run, {this.timeScale = 1.0});
   final String id;
+
+  /// How much longer the speech part becomes (time stretch, stutter repeats); karaoke mora timings are
+  /// multiplied by it so the highlight stays on the word being heard. Reverb tails do not count.
+  final double timeScale;
   final String fa;
 
   /// 'tech' | 'space' | 'creature' | 'magic' | 'mood'
@@ -59,17 +63,19 @@ final List<VoiceEffect> kVoiceEffects = [
     return _finish(y, sr);
   }),
   VoiceEffect('old_phone', 'تلفن قدیمی', 'tech', (x, sr) {
-    var y = bandpass(_clean(x, sr), sr, 450, 2600, order: 3);
-    y = bitcrush(y, sr, bits: 7, targetRate: 6000);
-    y = hum(y, sr, 50, 0.01);
-    y = addNoise(y, 0.006, crackle: 0.0008, seed: 2);
-    return _finish(bandpass(y, sr, 300, 3000, order: 1), sr);
+    // QA v2 (faster-whisper): 450–2600 Hz at 7 bit / 6 kHz took the low elderly voice to 50 % CER; a slightly wider
+    // band and 8 bit / 7 kHz keep the old-receiver colour and the consonants.
+    var y = bandpass(_clean(x, sr), sr, 380, 3000, order: 2);
+    y = bitcrush(y, sr, bits: 8, targetRate: 7000);
+    y = hum(y, sr, 50, 0.008);
+    y = addNoise(y, 0.005, crackle: 0.0006, seed: 2);
+    return _finish(bandpass(y, sr, 300, 3200, order: 1), sr);
   }),
   VoiceEffect('old_radio', 'رادیوی قدیمی', 'tech', (x, sr) {
-    var y = bandpass(_clean(x, sr), sr, 500, 2600, order: 3);
-    y = saturate(y, 2.5);
-    y = addNoise(y, 0.01, crackle: 0.003, seed: 9);
-    y = tremolo(y, sr, 0.7, 0.12);
+    var y = bandpass(_clean(x, sr), sr, 420, 3000, order: 2);
+    y = saturate(y, 2.0);
+    y = addNoise(y, 0.007, crackle: 0.002, seed: 9);
+    y = tremolo(y, sr, 0.7, 0.08);
     return _finish(y, sr);
   }),
   VoiceEffect('megaphone', 'مگافون', 'tech', (x, sr) {
@@ -98,11 +104,12 @@ final List<VoiceEffect> kVoiceEffects = [
     return _finish(mix(base, metal, 0.6, dryA: 0.7), sr);
   }),
   VoiceEffect('glitch', 'گلیچ', 'tech', (x, sr) {
-    var y = stutter(_clean(x, sr), sr, sliceMs: 60, every: 6, repeats: 2);
-    y = bitcrush(y, sr, bits: 9, targetRate: 11025);
-    y = ringMod(y, sr, 400, mixAmt: 0.15);
+    var y = stutter(_clean(x, sr), sr, sliceMs: 50, every: 9, repeats: 2);
+    y = bitcrush(y, sr, bits: 10, targetRate: 11025);
+    y = ringMod(y, sr, 400, mixAmt: 0.1);
     return _finish(y, sr);
-  }),
+    // timeScale: the stutter repeats ~90 % of every 9th 50 ms slice twice more (1 + 0.9 × 2 / 9 ≈ 1.2)
+  }, timeScale: 1.2),
   VoiceEffect('hologram', 'هولوگرام', 'tech', (x, sr) {
     var y = filter(_clean(x, sr), [Biquad.highpass(sr.toDouble(), 250)]);
     y = modDelay(y, sr, baseMs: 2, depthMs: 1.5, rate: 0.5, feedback: 0.5, wet: 0.6);
@@ -121,8 +128,8 @@ final List<VoiceEffect> kVoiceEffects = [
   VoiceEffect('hall', 'سالن', 'space', (x, sr) => _finish(reverb(_clean(x, sr), sr, size: 0.8, damp: 0.35, wet: 0.3, tail: 2.2, preDelay: 0.03), sr)),
   VoiceEffect('stadium', 'استادیوم', 'space', (x, sr) {
     var y = bandpass(_clean(x, sr), sr, 200, 6000, order: 1);
-    y = echo(y, sr, 0.14, 0.3, 0.4, tail: 1.2, damp: 3000);
-    y = reverb(y, sr, size: 0.97, damp: 0.6, wet: 0.35, tail: 3.0, preDelay: 0.05);
+    y = echo(y, sr, 0.14, 0.22, 0.4, tail: 1.2, damp: 3000);
+    y = reverb(y, sr, size: 0.97, damp: 0.6, wet: 0.27, tail: 3.0, preDelay: 0.05);
     return _finish(y, sr);
   }),
   VoiceEffect('underwater', 'زیر آب', 'space', (x, sr) {
@@ -140,18 +147,19 @@ final List<VoiceEffect> kVoiceEffects = [
   }),
   // ───────── creatures
   VoiceEffect('monster', 'هیولا', 'creature', (x, sr) {
-    var y = pitchShift(_clean(x, sr), sr, -7);
-    y = saturate(filter(y, [Biquad.lowShelf(sr.toDouble(), 250, 6)]), 2.5);
+    // QA v2: −7 st with heavy saturation buried the low elderly voice (55 % CER); −6 st, lighter drive.
+    var y = pitchShift(_clean(x, sr), sr, -6);
+    y = saturate(filter(y, [Biquad.lowShelf(sr.toDouble(), 250, 5), Biquad.peak(sr.toDouble(), 2200, 3)]), 2.0);
     y = reverb(y, sr, size: 0.5, wet: 0.15, tail: 0.8);
     return _finish(y, sr);
   }),
   VoiceEffect('giant', 'غول', 'creature', (x, sr) {
-    var y = pitchShift(timeStretch(_clean(x, sr), sr, 1.12), sr, -9);
-    y = filter(y, [Biquad.lowShelf(sr.toDouble(), 200, 5), Biquad.peak(sr.toDouble(), 2500, 3)]);
-    y = reverb(y, sr, size: 0.85, wet: 0.25, tail: 2.0);
+    var y = pitchShift(timeStretch(_clean(x, sr), sr, 1.12), sr, -8);
+    y = filter(y, [Biquad.lowShelf(sr.toDouble(), 200, 5), Biquad.peak(sr.toDouble(), 2500, 4)]);
+    y = reverb(y, sr, size: 0.85, wet: 0.2, tail: 2.0);
     return _finish(y, sr);
-  }),
-  VoiceEffect('tiny', 'کوچولو / سنجابی', 'creature', (x, sr) => _finish(pitchShift(timeStretch(_clean(x, sr), sr, 0.92), sr, 8), sr)),
+  }, timeScale: 1.12),
+  VoiceEffect('tiny', 'کوچولو / سنجابی', 'creature', (x, sr) => _finish(pitchShift(timeStretch(_clean(x, sr), sr, 0.92), sr, 8), sr), timeScale: 0.92),
   VoiceEffect('demon', 'شیطان', 'creature', (x, sr) {
     // QA (faster-whisper): the old mix (-12 st layer in front, wet 0.3) took male lines to 65 % CER. The -5 st
     // voice now leads and the saturated octave sits underneath, so the words stay clear.
@@ -169,9 +177,9 @@ final List<VoiceEffect> kVoiceEffects = [
   }),
   VoiceEffect('ghost', 'روح', 'creature', (x, sr) {
     var y = pitchShift(_clean(x, sr), sr, -2);
-    y = filter(y, [Biquad.highpass(sr.toDouble(), 300)]);
-    y = tremolo(vibrato(y, sr, 4.5, 0.8), sr, 3, 0.3);
-    y = reverb(y, sr, size: 0.95, damp: 0.3, wet: 0.5, dry: 0.7, tail: 3.0, preDelay: 0.06);
+    y = filter(y, [Biquad.highpass(sr.toDouble(), 220)]);
+    y = tremolo(vibrato(y, sr, 4.5, 0.5), sr, 3, 0.2);
+    y = reverb(y, sr, size: 0.95, damp: 0.3, wet: 0.38, dry: 0.75, tail: 3.0, preDelay: 0.06);
     return _finish(y, sr);
   }),
   VoiceEffect('villain', 'شرور', 'creature', (x, sr) {
@@ -242,6 +250,19 @@ Float32List emotionFx(String id, Float32List x, int sr) {
       return x;
   }
 }
+
+/// Product of the time scales of an effect chain ('emotion:*' colourings keep the timing).
+double effectTimeScale(Iterable<String> chain) {
+  var k = 1.0;
+  for (final id in chain) {
+    if (!id.startsWith('emotion:')) k *= effectById(id)?.timeScale ?? 1.0;
+  }
+  return k;
+}
+
+/// Mora timings [text, startMs, endMs] after an effect chain that changes the speech length.
+List<(String, int, int)> scaleMoras(List<(String, int, int)> moras, double k) =>
+    k == 1.0 ? moras : [for (final m in moras) (m.$1, (m.$2 * k).round(), (m.$3 * k).round())];
 
 VoiceEffect? effectById(String id) {
   for (final e in kVoiceEffects) {

@@ -58,9 +58,12 @@ class VoiceSlot {
 }
 
 class VoiceCatalog {
-  VoiceCatalog({required this.slots, required this.emotionsFa, required this.emotionDsp, required this.agesFa, required this.bundledVvms, required this.vvmUrl, required this.vvmSizesMb});
+  VoiceCatalog({required this.slots, required this.emotionsFa, required this.emotionDsp, required this.agesFa, required this.bundledVvms, required this.vvmUrl, required this.vvmSizesMb, this.previewJa = const {}});
   final List<VoiceSlot> slots;
   final Map<String, String> emotionsFa;
+
+  /// Preview sentence per emotion (voice picker); each slot × emotion has a bundled clip 'pv.<slot>.<emotion>'.
+  final Map<String, String> previewJa;
   final Map<String, String?> emotionDsp;
   final Map<String, String> agesFa;
   final List<String> bundledVvms;
@@ -75,6 +78,14 @@ class VoiceCatalog {
       if (s.gender == gender && s.age == age) return s;
     }
     return null;
+  }
+
+  /// Preview request parts for a voice: (sentence, bundled clip id, emotion actually used). A slot without the
+  /// emotion (children have no «sultry») previews its neutral voice.
+  (String, String, String) preview(String slotId, String emotion) {
+    final s = slot(slotId);
+    final e = s.emotions.containsKey(emotion) ? emotion : 'neutral';
+    return (previewJa[e] ?? previewJa['neutral'] ?? 'こんにちは。私の声、どうですか？', 'pv.${s.id}.$e', e);
   }
 
   String slotLabelFa(VoiceSlot s) => s.labelFa ?? '${gendersFa[s.gender]} · ${agesFa[s.age] ?? s.age}';
@@ -107,6 +118,7 @@ class VoiceCatalog {
       bundledVvms: [for (final v in (j['on_device_bundled'] as List? ?? const [])) v as String],
       vvmUrl: j['vvm_url'] as String? ?? '',
       vvmSizesMb: {for (final e in ((j['vvm_sizes_mb'] as Map?) ?? const {}).entries) e.key as String: (e.value as num).toInt()},
+      previewJa: {for (final e in j['emotions'] as List) if ((e as Map)['preview'] != null) e['id'] as String: e['preview'] as String},
     );
   }
 }

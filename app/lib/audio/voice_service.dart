@@ -89,7 +89,7 @@ class ClipLibrary {
   Future<void> load([AssetBundle? bundle]) async {
     if (_loaded) return;
     final b = bundle ?? rootBundle;
-    for (final name in const ['kana', 'phrasebook', 'dialogues', 'grammar']) {
+    for (final name in const ['kana', 'phrasebook', 'dialogues', 'grammar', 'preview']) {
       try {
         final j = jsonDecode(await b.loadString('assets/audio/index_$name.json')) as Map<String, dynamic>;
         for (final e in j.entries) {
@@ -156,6 +156,10 @@ class VoiceService extends ChangeNotifier {
   static set instance(VoiceService? v) => _instance = v;
 
   final ValueNotifier<Playback> state = ValueNotifier(const Playback());
+
+  /// Test seam: replaces the on-device VOICEVOX call (the native engine only exists on a phone).
+  @visibleForTesting
+  Future<VvResult> Function(String text, VoiceSlot slot, String emotion, double rate)? deviceSynthOverride;
   SpeakRequest? _last;
   int _gen = 0;
   bool? _deviceShipped;
@@ -226,7 +230,7 @@ class VoiceService extends ChangeNotifier {
     // 2) synthesis: on-device VOICEVOX / Gemini, by the slot's engine choice
     if (r.lang == 'ja' && (engine == VoiceEngine.auto || engine == VoiceEngine.voicevox) && prefs.onDevice) {
       try {
-        final res = await _vvDevice(r.text, slot, sel.emotion, rate);
+        final res = await (deviceSynthOverride ?? _vvDevice)(r.text, slot, sel.emotion, rate);
         if (gen != _gen) return;
         await _playWav(gen, r, res.wav, res.moras, sel, slot, 'voicevox', fallback: false, applyFx: true);
         unawaited(prefs.count('voicevox'));
@@ -326,14 +330,19 @@ class VoiceService extends ChangeNotifier {
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
 
-  Future<void> _playWav(int gen, SpeakRequest r, Uint8List wav, List<(String, int, int)> moras, VoiceSelection sel, VoiceSlot slot, String engine, {required bool fallback, bool applyFx = false, double rate = 1.0}) async {
+  Future<void> _playWav(int gen, SpeakRequest r, Uint8List wav, List<(String, int, int)> moras0, VoiceSelection sel, VoiceSlot slot, String engine, {required bool fallback, bool applyFx = false, double rate = 1.0}) async {
     var bytes = wav;
+    var moras = moras0;
     final chain = <String>[
       if (slot.dsp != null) 'emotion:${slot.dsp}',
       if (catalog.emotionDsp[sel.emotion] != null && sel.effect == 'none') 'emotion:${catalog.emotionDsp[sel.emotion]}',
       if (sel.effect != 'none') sel.effect,
     ];
-    if (applyFx && chain.isNotEmpty) bytes = await compute(_applyChain, (bytes, chain));
+    if (applyFx && chain.isNotEmpty) {
+      bytes = await compute(_applyChain, (bytes, chain));
+      // giant / tiny / glitch change the speech length: keep the karaoke highlight on the word being heard
+      moras = scaleMoras(moras, effectTimeScale(chain));
+    }
     final f = File(p.join((await getTemporaryDirectory()).path, 'cn_play_${gen % 4}.wav'));
     await f.writeAsBytes(bytes, flush: true);
     final dur = (decodeWavDurationMs(bytes));

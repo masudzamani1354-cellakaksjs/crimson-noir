@@ -4,92 +4,110 @@
   {
    "id": "neutral",
    "fa": "عادی",
-   "dsp": null
+   "dsp": null,
+   "preview": "これは日本語の練習です。"
   },
   {
    "id": "happy",
    "fa": "شاد",
-   "dsp": null
+   "dsp": null,
+   "preview": "やった、テストに合格したよ！"
   },
   {
    "id": "playful",
    "fa": "شیطون / عشوه‌گر",
-   "dsp": null
+   "dsp": null,
+   "preview": "ねえ、ちょっとだけ遊ぼうよ。"
   },
   {
    "id": "shy",
    "fa": "خجالتی",
-   "dsp": null
+   "dsp": null,
+   "preview": "あの、手をつないでもいい？"
   },
   {
    "id": "angry",
    "fa": "عصبانی",
-   "dsp": null
+   "dsp": null,
+   "preview": "ふざけるな、もう二度と来るな！"
   },
   {
    "id": "scared",
    "fa": "ترسیده",
-   "dsp": "tremble"
+   "dsp": "tremble",
+   "preview": "誰かいるの？怖いよ。"
   },
   {
    "id": "whisper",
    "fa": "پچ‌پچ",
-   "dsp": "breath"
+   "dsp": "breath",
+   "preview": "静かに、先生が来るよ。"
   },
   {
    "id": "sultry",
    "fa": "اغواگر",
-   "dsp": null
+   "dsp": null,
+   "preview": "今夜は、ずっとそばにいて。"
   },
   {
    "id": "sad",
    "fa": "غمگین / گریان",
-   "dsp": "tremble"
+   "dsp": "tremble",
+   "preview": "ごめんね、もう会えないんだ。"
   },
   {
    "id": "excited",
    "fa": "هیجان‌زده",
-   "dsp": null
+   "dsp": null,
+   "preview": "すごい、本当に始まるんだ！"
   },
   {
    "id": "surprised",
    "fa": "شگفت‌زده",
-   "dsp": null
+   "dsp": null,
+   "preview": "えっ、本当に？信じられない！"
   },
   {
    "id": "sarcastic",
    "fa": "طعنه‌آمیز",
-   "dsp": null
+   "dsp": null,
+   "preview": "へえ、それはすごいですね。"
   },
   {
    "id": "tired",
    "fa": "خسته",
-   "dsp": null
+   "dsp": null,
+   "preview": "もう疲れた、少し休みたい。"
   },
   {
    "id": "cold",
    "fa": "سرد / جدی",
-   "dsp": null
+   "dsp": null,
+   "preview": "用がないなら、帰ってください。"
   },
   {
    "id": "tsundere",
    "fa": "سوندره",
-   "dsp": null
+   "dsp": null,
+   "preview": "別に、あんたのためじゃないから。"
   },
   {
    "id": "tipsy",
    "fa": "مست",
-   "dsp": "wobble"
+   "dsp": "wobble",
+   "preview": "もう一杯だけ、飲もうよ。"
   },
   {
    "id": "nervous",
    "fa": "مضطرب",
-   "dsp": "tremble"
+   "dsp": "tremble",
+   "preview": "大丈夫かな、うまく話せるかな。"
   },
   {
    "id": "smug",
    "fa": "از خود راضی",
-   "dsp": null
+   "dsp": null,
+   "preview": "ふふ、私の勝ちだね。"
   }
  ],
  "ages": [
@@ -153,9 +171,9 @@
     "happy": {
      "style": 3,
      "vvm": "0.vvm",
-     "speed": 0.934,
-     "pitch": 0.007,
-     "intonation": 1.062,
+     "speed": 1.03,
+     "pitch": 0.015,
+     "intonation": 1.18,
      "volume": 1.012,
      "pause": 0.97,
      "native": false
@@ -782,11 +800,11 @@
     "sad": {
      "style": 16,
      "vvm": "2.vvm",
-     "speed": 0.88,
-     "pitch": -0.03,
-     "intonation": 0.8,
+     "speed": 0.86,
+     "pitch": -0.05,
+     "intonation": 0.85,
      "volume": 0.85,
-     "pause": 1.5,
+     "pause": 1.7,
      "native": false
     },
     "excited": {

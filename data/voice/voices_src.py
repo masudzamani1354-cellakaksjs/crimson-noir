@@ -45,6 +45,29 @@ EMOTIONS = [
     ("smug", "از خود راضی", (0.95, -0.010, 1.30, 1.05, 1.10), None),
 ]
 
+# Preview sentence per emotion (voice picker): the same sentences as the CER matrix, so every slot × emotion has a
+# bundled, intelligibility-checked preview clip (app/assets/audio/pv/pv.<slot>.<emotion>.ogg, index_preview.json).
+PREVIEW = {
+    "neutral": ("これは日本語の練習です。", "これはにほんごのれんしゅうです"),
+    "happy": ("やった、テストに合格したよ！", "やった、てすとにごうかくしたよ"),
+    "playful": ("ねえ、ちょっとだけ遊ぼうよ。", "ねえ、ちょっとだけあそぼうよ"),
+    "shy": ("あの、手をつないでもいい？", "あの、てをつないでもいい"),
+    "angry": ("ふざけるな、もう二度と来るな！", "ふざけるな、もうにどとくるな"),
+    "scared": ("誰かいるの？怖いよ。", "だれかいるの、こわいよ"),
+    "whisper": ("静かに、先生が来るよ。", "しずかに、せんせいがくるよ"),
+    "sultry": ("今夜は、ずっとそばにいて。", "こんやは、ずっとそばにいて"),
+    "sad": ("ごめんね、もう会えないんだ。", "ごめんね、もうあえないんだ"),
+    "excited": ("すごい、本当に始まるんだ！", "すごい、ほんとうにはじまるんだ"),
+    "surprised": ("えっ、本当に？信じられない！", "えっ、ほんとうに、しんじられない"),
+    "sarcastic": ("へえ、それはすごいですね。", "へえ、それはすごいですね"),
+    "tired": ("もう疲れた、少し休みたい。", "もうつかれた、すこしやすみたい"),
+    "cold": ("用がないなら、帰ってください。", "ようがないなら、かえってください"),
+    "tsundere": ("別に、あんたのためじゃないから。", "べつに、あんたのためじゃないから"),
+    "tipsy": ("もう一杯だけ、飲もうよ。", "もういっぱいだけ、のもうよ"),
+    "nervous": ("大丈夫かな、うまく話せるかな。", "だいじょうぶかな、うまくはなせるかな"),
+    "smug": ("ふふ、私の勝ちだね。", "ふふ、わたしのかちだね"),
+}
+
 AGES = [("child", "خردسال"), ("elem", "دبستانی"), ("teen", "دبیرستانی"), ("young", "جوان"), ("adult", "میانسال"), ("elder", "سالمند")]
 
 # slot -> (speaker, vvm, base style, native styles {emotion: style id}, slot adjust (pitch, speed, intonation), gemini voice, dsp)
@@ -174,7 +197,18 @@ RETUNE = {
 SPEED_FIX = {("f_child", "sad"): 0.92, ("f_adult", "sad"): 0.92, ("m_teen", "happy"): 0.92, ("m_elem", "happy"): 0.94,
              # round 6: interjections (ねえ, へえ, え) were clipped short at the emotion tempo
              ("f_teen", "playful"): 0.92, ("m_child", "playful"): 0.92, ("f_young", "sarcastic"): 0.92, ("m_adult", "surprised"): 0.94,
-             ("f_child", "happy"): 0.92, ("f_elder", "whisper"): 1.05}
+             ("f_elder", "whisper"): 1.05}
+
+# Round 7 (final): cells tuned by hand where no single prosody factor gave a clip both judges hear at ≤ 5 %.
+# Final values (after the slot's age adjustment), still on the slot's own style and inside the limits below.
+CELL_SET = {
+    # ずんだもん happy: round 3–6 settings heard 合格 as 冒険/ゲスト (small 21–29 %); a little more lift and contour
+    # at an unhurried tempo is heard right by both judges (0 %)
+    ("f_child", "happy"): {"speed": 1.03, "pitch": 0.015, "intonation": 1.18},
+    # 九州そら has no crying style: a slower, lower, lingering delivery (with the tremble DSP) reads as tearful and is
+    # still heard word for word (0 % small); pitch −0.05 and speed 0.86 stay inside the limits
+    ("f_young", "sad"): {"speed": 0.86, "pitch": -0.05, "intonation": 0.85, "pause": 1.7},
+}
 
 # Listening-proxy limits (natural voice, no chipmunk / slur): final pitch within ±0.12, speed within 0.85–1.20.
 PITCH_LIM, SPEED_LIM = 0.12, (0.85, 1.20)
@@ -197,8 +231,13 @@ def resolve(slot, emotion):
         # unintelligible (ちび式じい angry at intonation 1.5: 73 % CER); cap it so emotion never costs the words.
         it = min(it, 1.35)
         sp = min(sp, 1.12)
-    fsp = min(max(sp * adj[1] * SPEED_FIX.get((slot, emotion), 1.0), SPEED_LIM[0]), SPEED_LIM[1])
-    fpi = min(max(pi + adj[0], -PITCH_LIM), PITCH_LIM)
+    fsp = sp * adj[1] * SPEED_FIX.get((slot, emotion), 1.0)
+    fpi = pi + adj[0]
+    cs = CELL_SET.get((slot, emotion), {})
+    fsp, fpi, it = cs.get("speed", fsp), cs.get("pitch", fpi), cs.get("intonation", it * adj[2]) / adj[2]
+    vo, pa = cs.get("volume", vo), cs.get("pause", pa)
+    fsp = min(max(fsp, SPEED_LIM[0]), SPEED_LIM[1])
+    fpi = min(max(fpi, -PITCH_LIM), PITCH_LIM)
     return {"style": style, "vvm": STYLE_VVM.get(style, vvm), "speed": round(fsp, 3), "pitch": round(fpi, 3), "intonation": round(max(it * adj[2], INTON_FLOOR), 3),
             "volume": round(vo, 3), "pause": round(pa, 2), "native": emotion in native}
 
@@ -216,7 +255,7 @@ def main():
                       "emotions": {e[0]: resolve(sid, e[0]) for e in EMOTIONS}})
     out = {
         "version": 2,
-        "emotions": [{"id": e[0], "fa": e[1], "dsp": e[3]} for e in EMOTIONS],
+        "emotions": [{"id": e[0], "fa": e[1], "dsp": e[3], "preview": PREVIEW[e[0]][0]} for e in EMOTIONS],
         "ages": [{"id": a, "fa": f} for a, f in AGES],
         "genders": [{"id": "f", "fa": "مؤنث"}, {"id": "m", "fa": "مذکر"}],
         "slots": slots,

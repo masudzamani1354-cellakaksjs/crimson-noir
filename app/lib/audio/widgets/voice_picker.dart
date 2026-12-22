@@ -10,7 +10,12 @@ import '../voice_prefs.dart';
 import '../voice_service.dart';
 import 'speak.dart';
 
-const _previewJa = 'こんにちは。私の声、どうですか？';
+/// Preview of a voice: its emotion's sentence, played from the bundled clip of exactly that slot × emotion when
+/// there is no effect (offline, the real voice), otherwise synthesised through the normal engine chain.
+SpeakRequest previewRequest(VoiceCatalog cat, VoiceSelection v, String key) {
+  final (ja, clip, emo) = cat.preview(v.slot, v.emotion);
+  return SpeakRequest(ja, key: key, clipId: clip, voice: v.copyWith(emotion: emo));
+}
 
 Future<void> showVoicePicker(BuildContext context) {
   final vs = VoiceService.maybe;
@@ -65,7 +70,7 @@ class VoicePicker extends StatelessWidget {
                 decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(14)),
                 child: Row(children: [
                   Expanded(child: Text(summary, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
-                  SpeakButton(request: () => SpeakRequest(_previewJa, key: 'preview:current')),
+                  SpeakButton(request: () => previewRequest(cat, sel, 'preview:current')),
                 ]),
               ),
               Padding(
@@ -78,14 +83,14 @@ class VoicePicker extends StatelessWidget {
                     label: VoiceCatalog.gendersFa[g]!,
                     selected: slot.gender == g && slot.age != 'special',
                     onTap: () => set(sel.copyWith(slot: (cat.find(g, slot.age == 'special' ? 'young' : slot.age) ?? cat.find(g, 'young')!).id)),
-                    preview: () => SpeakRequest(_previewJa, key: 'preview:g$g', voice: sel.copyWith(slot: (cat.find(g, slot.age == 'special' ? 'young' : slot.age) ?? cat.find(g, 'young')!).id)),
+                    preview: () => previewRequest(cat, sel.copyWith(slot: (cat.find(g, slot.age == 'special' ? 'young' : slot.age) ?? cat.find(g, 'young')!).id), 'preview:g$g'),
                   ),
                 for (final s in cat.slots.where((s) => s.age == 'special'))
                   _Row(
                     label: s.labelFa ?? s.id,
                     selected: slot.id == s.id,
                     onTap: () => set(sel.copyWith(slot: s.id)),
-                    preview: () => SpeakRequest(_previewJa, key: 'preview:${s.id}', voice: sel.copyWith(slot: s.id)),
+                    preview: () => previewRequest(cat, sel.copyWith(slot: s.id), 'preview:${s.id}'),
                   ),
               ]),
               _Section(title: 'سن', rows: [
@@ -96,7 +101,7 @@ class VoicePicker extends StatelessWidget {
                       subtitle: cat.find(slot.gender, a.key)!.speaker,
                       selected: slot.age == a.key,
                       onTap: () => set(sel.copyWith(slot: cat.find(slot.gender, a.key)!.id)),
-                      preview: () => SpeakRequest(_previewJa, key: 'preview:a${a.key}', voice: sel.copyWith(slot: cat.find(slot.gender, a.key)!.id)),
+                      preview: () => previewRequest(cat, sel.copyWith(slot: cat.find(slot.gender, a.key)!.id), 'preview:a${a.key}'),
                     ),
               ]),
               _Section(title: 'حالت / سبک گفتار', rows: [
@@ -107,7 +112,7 @@ class VoicePicker extends StatelessWidget {
                       subtitle: slot.emotions[e.key]!.native ? 'سبک اصلی شخصیت' : 'ساخته‌شده با سرعت، زیر و بمی و آهنگ',
                       selected: sel.emotion == e.key,
                       onTap: () => set(sel.copyWith(emotion: e.key)),
-                      preview: () => SpeakRequest(_previewJa, key: 'preview:e${e.key}', voice: sel.copyWith(emotion: e.key)),
+                      preview: () => previewRequest(cat, sel.copyWith(emotion: e.key), 'preview:e${e.key}'),
                     ),
               ]),
               for (final g in kEffectGroupsFa.entries)
@@ -117,7 +122,7 @@ class VoicePicker extends StatelessWidget {
                       label: fx.fa,
                       selected: sel.effect == fx.id,
                       onTap: () => set(sel.copyWith(effect: fx.id)),
-                      preview: () => SpeakRequest(_previewJa, key: 'preview:x${fx.id}', voice: sel.copyWith(effect: fx.id)),
+                      preview: () => previewRequest(cat, sel.copyWith(effect: fx.id), 'preview:x${fx.id}'),
                     ),
                 ]),
               _Section(title: 'موتور صدای این شخصیت', rows: [

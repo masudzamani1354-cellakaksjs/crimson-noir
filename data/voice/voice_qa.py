@@ -126,11 +126,14 @@ def norm_kana(s):
     s = s.replace("を", "お")
     # a vowel kana repeating the previous mora's vowel is a long vowel (へえ = へー, おかあさん = おかーさん)
     out = []
+    last_v = None  # vowel of the last real mora (a run of ー keeps it: うわあああ = うわー)
     for ch in s:
-        if ch in _VOWEL_OF and out and _VOWEL_OF.get(out[-1]) == _VOWEL_OF[ch] and ch in "あいうえお":
+        if ch in "あいうえお" and out and last_v == _VOWEL_OF[ch]:
             out.append("ー")
-        else:
-            out.append(ch)
+            continue
+        out.append(ch)
+        if ch != "ー":
+            last_v = _VOWEL_OF.get(ch)
     s = "".join(out)
     s = re.sub("[ぁぃぅぇぉ]", "ー", s)  # いやぁ = いやー
     s = re.sub("ー+", "ー", s)

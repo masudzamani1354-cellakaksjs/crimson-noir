@@ -1,72 +1,147 @@
 {
  "dl.doctor_visit.01": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.871
+  }
  },
  "dl.first_date.02": {
-  "speed": 0.9
+  "set": {
+   "speed": 1.0
+  }
+ },
+ "dl.fx_alien_contact.02": {
+  "set": {
+   "speed": 0.85,
+   "intonation": 1.01,
+   "pitch": 0.002
+  }
+ },
+ "dl.fx_alien_contact.03": {
+  "set": {
+   "speed": 0.95
+  }
  },
  "dl.fx_dragon_cave.01": {
   "speed": 0.9
  },
  "dl.fx_dragon_cave.03": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.88,
+   "pitch": 0.04,
+   "intonation": 1.1
+  }
+ },
+ "dl.fx_fairy_forest.00": {
+  "set": {
+   "speed": 0.85
+  }
  },
  "dl.fx_haunted_house.02": {
-  "speed": 0.9
+  "set": {
+   "speed": 1.1
+  }
  },
  "dl.fx_idol_concert.01": {
-  "speed": 0.9
+  "set": {
+   "speed": 1.107
+  }
  },
  "dl.fx_space_station.00": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.93,
+   "intonation": 0.975,
+   "pitch": 0.004
+  }
  },
  "dl.fx_space_station.03": {
-  "speed": 0.9
+  "set": {
+   "speed": 1.045
+  }
+ },
+ "dl.fx_underwater_mermaid.01": {
+  "set": {
+   "speed": 0.86,
+   "intonation": 1.0,
+   "volume": 1.0
+  }
  },
  "dl.fx_villain_demon.02": {
-  "speed": 0.9
+  "set": {
+   "speed": 1.027
+  }
  },
  "dl.fx_villain_demon.03": {
-  "speed": 0.9
+  "set": {
+   "speed": 1.12
+  }
  },
  "dl.grandma_cooking.02": {
   "speed": 0.9
  },
  "dl.grandpa_kid.01": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.85
+  }
  },
  "dl.grandpa_kid.03": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.985
+  }
  },
  "dl.grandpa_kid.04": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.916
+  }
  },
  "dl.izakaya.04": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.88
+  }
  },
  "dl.lost_child.00": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.85,
+   "intonation": 0.94,
+   "pitch": -0.005
+  }
  },
  "dl.office_boss.02": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.908,
+   "intonation": 1.0,
+   "pitch": 0.0,
+   "pause": 1.0
+  }
  },
  "dl.ramen_shop.00": {
-  "speed": 0.9
+  "set": {
+   "speed": 1.021
+  }
  },
  "dl.ramen_shop.03": {
   "speed": 0.9
  },
  "dl.school_confession.02": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.93
+  }
  },
  "dl.siblings_fight.00": {
-  "speed": 0.9
+  "set": {
+   "speed": 1.027
+  }
  },
  "dl.siblings_fight.01": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.915,
+   "intonation": 0.988,
+   "pitch": 0.002
+  }
  },
  "dl.siblings_fight.04": {
-  "speed": 0.9
+  "set": {
+   "speed": 0.95
+  }
  },
  "dl.wedding_speech.01": {
   "speed": 0.9
