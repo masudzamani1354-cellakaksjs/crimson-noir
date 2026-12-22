@@ -554,7 +554,7 @@ class _PracticePainter extends CustomPainter {
             final tp = TextPainter(
               text: TextSpan(
                 text: '${i + 1}',
-                style: const TextStyle(fontSize: 8, fontWeight: FontWeight.w900, color: CN.crimson),
+                style: TextStyle(fontSize: 8, fontWeight: FontWeight.w900, color: CN.crimsonText),
               ),
               textDirection: TextDirection.ltr,
             )..layout();

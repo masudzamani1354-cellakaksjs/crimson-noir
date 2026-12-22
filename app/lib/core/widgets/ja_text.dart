@@ -101,7 +101,7 @@ class RomajiText extends StatelessWidget {
       future: RomajiMemo.of(japanese),
       builder: (context, snap) {
         if (snap.hasError) {
-          return Text('روماجی محاسبه نشد', style: TextStyle(color: CN.crimson.withValues(alpha: 0.9), fontSize: 12));
+          return Text('روماجی محاسبه نشد', style: TextStyle(color: CN.crimsonText.withValues(alpha: 0.9), fontSize: 12));
         }
         final r = snap.data;
         if (r == null) {
@@ -165,7 +165,7 @@ class RomajiText extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 2),
                 child: Text(
                   'بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.',
-                  style: TextStyle(fontSize: 11, color: CN.crimson.withValues(alpha: 0.85)),
+                  style: TextStyle(fontSize: 11, color: CN.crimsonText.withValues(alpha: 0.85)),
                 ),
               ),
           ],

@@ -118,7 +118,7 @@ class _KanaGridState extends State<_KanaGrid> {
           const SizedBox(height: 18),
           Text(
             title,
-            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: CN.crimson),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: CN.crimsonText),
           ),
           const SizedBox(height: 2),
           Text(sub, style: TextStyle(fontSize: 12, color: CN.pearlDim)),

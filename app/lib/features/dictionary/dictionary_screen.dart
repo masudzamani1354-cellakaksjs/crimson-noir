@@ -275,7 +275,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('کانجی با این معنی · ${faDigits(_kanji.length)}', style: const TextStyle(fontWeight: FontWeight.w800, color: CN.crimson)),
+                  Text('کانجی با این معنی · ${faDigits(_kanji.length)}', style: TextStyle(fontWeight: FontWeight.w800, color: CN.crimsonText)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -337,7 +337,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
                         s.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontWeight: FontWeight.w800, color: CN.crimson),
+                        style: TextStyle(fontWeight: FontWeight.w800, color: CN.crimsonText),
                       ),
                     ),
                     const SizedBox(width: 8),

@@ -238,7 +238,7 @@ class _EntryBodyState extends State<_EntryBody> {
                       children: [
                         Text(
                           '${faDigits((s['sense_index'] as int? ?? 0) + 1)}. ',
-                          style: const TextStyle(color: CN.crimson, fontWeight: FontWeight.w800),
+                          style: TextStyle(color: CN.crimsonText, fontWeight: FontWeight.w800),
                         ),
                         Expanded(
                           child: Text(
@@ -462,7 +462,7 @@ class _SenseView extends StatelessWidget {
             decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.15), shape: BoxShape.circle),
             child: Text(
               faDigits(s.ord + 1),
-              style: const TextStyle(color: CN.crimson, fontWeight: FontWeight.w800, fontSize: 13),
+              style: TextStyle(color: CN.crimsonText, fontWeight: FontWeight.w800, fontSize: 13),
             ),
           ),
           const SizedBox(width: 10),
@@ -591,7 +591,7 @@ class _KanjiChip extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 2),
-            const Text('تمرین نوشتن ←', style: TextStyle(fontSize: 11, color: CN.crimson)),
+            Text('تمرین نوشتن ←', style: TextStyle(fontSize: 11, color: CN.crimsonText)),
           ],
         ),
       ),

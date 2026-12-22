@@ -186,7 +186,7 @@ class _PackCard extends StatelessWidget {
                 label: const Text('حذف'),
               ),
           ]),
-          if (m.errors[pack.id] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('خطا: ${m.errors[pack.id]}', style: const TextStyle(color: CN.crimson, fontSize: 12))),
+          if (m.errors[pack.id] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('خطا: ${m.errors[pack.id]}', style: TextStyle(color: CN.crimsonText, fontSize: 12))),
         ]),
       ),
     );

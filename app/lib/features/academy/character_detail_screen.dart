@@ -225,7 +225,7 @@ class _Body extends StatelessWidget {
                       ],
                       if (c.radical != null) ...[
                         const SizedBox(width: 6),
-                        const Text('ریشه', style: TextStyle(fontSize: 11.5, color: CN.crimson)),
+                        Text('ریشه', style: TextStyle(fontSize: 11.5, color: CN.crimsonText)),
                       ],
                     ],
                   ),
