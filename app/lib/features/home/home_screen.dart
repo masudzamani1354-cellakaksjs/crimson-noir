@@ -195,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       mainAxisExtent: 98 + MediaQuery.textScalerOf(context).scale(15) * 1.9 + MediaQuery.textScalerOf(context).scale(11.5) * 1.9,
                     ),
                     itemCount: _features.length,
-                    itemBuilder: (context, k) => _FeatureTile(f: _features[k], onTap: () => _open(_features[k])).stagger(k + 2, stepMs: 55),
+                    itemBuilder: (context, k) => _FeatureTile(f: _features[k], tone: k % 3, onTap: () => _open(_features[k])).stagger(k + 2, stepMs: 55),
                   ),
                 ),
                 SliverPadding(
@@ -281,12 +281,12 @@ class _QuickTranslate extends StatelessWidget {
             height: 56,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: CN.primary,
+              gradient: LinearGradient(colors: CN.gradient, begin: Alignment.topLeft, end: Alignment.bottomRight),
               boxShadow: [BoxShadow(color: CN.primary.withValues(alpha: 0.5), blurRadius: 18)],
             ),
             child: Hero(
               tag: 'feature-translator',
-              child: Icon(Icons.translate_rounded, color: CN.text, size: 28),
+              child: Icon(Icons.translate_rounded, color: CN.onPrimary, size: 28),
             ),
           ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.07, duration: 1400.ms, curve: Curves.easeInOut),
           const SizedBox(width: 16),
@@ -316,17 +316,21 @@ class _QuickTranslate extends StatelessWidget {
 }
 
 class _FeatureTile extends StatelessWidget {
-  const _FeatureTile({required this.f, required this.onTap});
+  const _FeatureTile({required this.f, required this.onTap, this.tone = 0});
   final _Feature f;
   final VoidCallback onTap;
+  /// 0 primary, 1 secondary, 2 accent: tiles rotate through the theme's three colours (readable *Text variants).
+  final int tone;
   @override
   Widget build(BuildContext context) {
+    final fg = [CN.primaryText, CN.secondaryText, CN.accentText][tone % 3];
+    final tint = [CN.primary, CN.secondary, CN.accent][tone % 3];
     Widget visual = f.glyph != null
         ? Text(
             f.glyph!,
-            style: JaText.style(size: 30, weight: FontWeight.w700, color: CN.primary),
+            style: JaText.style(size: 30, weight: FontWeight.w700, color: fg),
           )
-        : Icon(f.icon, color: CN.primary, size: 28);
+        : Icon(f.icon, color: fg, size: 28);
     if (f.hero != null) visual = Hero(tag: f.hero!, child: visual);
     return PressableCard(
       onTap: onTap,
@@ -338,7 +342,7 @@ class _FeatureTile extends StatelessWidget {
             width: 48,
             height: 48,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: tint.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
             child: visual,
           ),
           const Spacer(),
