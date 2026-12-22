@@ -1,4 +1,7 @@
 {
+ "dl.cafe_order.03": {
+  "speed": 0.9
+ },
  "dl.doctor_visit.01": {
   "set": {
    "speed": 0.871
@@ -59,15 +62,16 @@
   }
  },
  "dl.fx_underwater_mermaid.01": {
+  "say": "た、たすけてくれ！わしはまだ、しにとうない！",
   "set": {
-   "speed": 0.86,
+   "speed": 0.88,
    "intonation": 1.0,
    "volume": 1.0
   }
  },
  "dl.fx_villain_demon.02": {
   "set": {
-   "speed": 1.027
+   "speed": 0.95
   }
  },
  "dl.fx_villain_demon.03": {
@@ -85,7 +89,7 @@
  },
  "dl.grandpa_kid.03": {
   "set": {
-   "speed": 0.985
+   "speed": 0.9
   }
  },
  "dl.grandpa_kid.04": {
@@ -115,7 +119,7 @@
  },
  "dl.ramen_shop.00": {
   "set": {
-   "speed": 1.021
+   "speed": 0.92
   }
  },
  "dl.ramen_shop.03": {
@@ -139,11 +143,117 @@
   }
  },
  "dl.siblings_fight.04": {
+  "say": "にこね。りしつきで。",
   "set": {
    "speed": 0.95
   }
  },
  "dl.wedding_speech.01": {
   "speed": 0.9
+ },
+ "gr.N1-099.ex2": {
+  "speed": 0.9
+ },
+ "gr.N1-111.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-114.ex3": {
+  "speed": 0.9
+ },
+ "gr.N1-118.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-151.ex0": {
+  "speed": 0.9
+ },
+ "gr.N1-151.ex3": {
+  "speed": 0.9
+ },
+ "gr.N1-153.ex2": {
+  "speed": 0.9
+ },
+ "gr.N1-154.ex0": {
+  "speed": 0.9
+ },
+ "gr.N1-154.ex2": {
+  "speed": 0.9
+ },
+ "gr.N1-155.ex2": {
+  "speed": 0.9
+ },
+ "gr.N1-156.ex3": {
+  "speed": 0.9
+ },
+ "gr.N1-158.ex0": {
+  "speed": 0.9
+ },
+ "gr.N1-158.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-159.ex2": {
+  "speed": 0.9
+ },
+ "gr.N1-160.ex0": {
+  "speed": 0.9
+ },
+ "gr.N1-161.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-179.ex3": {
+  "speed": 0.9
+ },
+ "gr.N1-181.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-195.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-202.ex3": {
+  "speed": 0.9
+ },
+ "gr.N1-217.ex0": {
+  "speed": 0.9
+ },
+ "gr.N1-217.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-219.ex3": {
+  "speed": 0.9
+ },
+ "gr.N1-224.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-229.ex2": {
+  "speed": 0.9
+ },
+ "gr.N1-231.ex1": {
+  "speed": 0.9
+ },
+ "gr.N1-234.ex0": {
+  "speed": 0.9
+ },
+ "gr.N1-244.ex0": {
+  "speed": 0.9
+ },
+ "gr.N1-246.ex3": {
+  "speed": 0.9
+ },
+ "gr.N1-247.ex2": {
+  "speed": 0.9
+ },
+ "gr.N1-253.ex2": {
+  "speed": 0.9
+ },
+ "gr.N2-023.ex2": {
+  "speed": 0.9
+ },
+ "gr.N2-054.ex1": {
+  "speed": 0.9
+ },
+ "pv.f_elder.whisper": {
+  "say": "静かに、先生が来るよ"
+ },
+ "pv.m_adult.surprised": {
+  "speed": 1.05
  }
 }
