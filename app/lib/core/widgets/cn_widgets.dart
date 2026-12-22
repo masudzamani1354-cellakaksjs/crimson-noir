@@ -11,14 +11,14 @@ import '../connectivity/connectivity_service.dart';
 import '../services.dart';
 
 extension Stagger on Widget {
-  /// Staggered entrance: fade + rise + slight scale, delayed by [index]. Plain when the OS asks
+  /// Staggered entrance: fade + rise (no scale, so tap targets keep their size), delayed by [index] (capped at 420 ms so long
+  /// lists never wait). Plain when the OS asks
   /// for reduced motion.
   Widget stagger(int index, {int stepMs = 70, int baseMs = 0}) => MotionGate(
     animate: (w) => w
-        .animate(delay: (baseMs + index * stepMs).ms)
+        .animate(delay: (baseMs + math.min(index * stepMs, 420)).ms)
         .fadeIn(duration: 420.ms, curve: Curves.easeOutCubic)
-        .slideY(begin: 0.18, end: 0, duration: 520.ms, curve: Curves.easeOutCubic)
-        .scaleXY(begin: 0.97, end: 1, duration: 520.ms, curve: Curves.easeOutCubic),
+        .slideY(begin: 0.18, end: 0, duration: 520.ms, curve: Curves.easeOutCubic),
     child: this,
   );
 
@@ -79,7 +79,7 @@ class _CNLoaderState extends State<CNLoader> with SingleTickerProviderStateMixin
   @override
   Widget build(BuildContext context) {
     final s = widget.size;
-    final colors = widget.color != null ? [widget.color!, widget.color!, widget.color!] : const [CN.crimson, CN.gold, CN.pearl];
+    final colors = widget.color != null ? [widget.color!, widget.color!, widget.color!] : (CN.spectrum != null ? [CN.spectrum![0], CN.spectrum![2], CN.spectrum![4]] : [CN.primary, CN.accent, CN.text]);
     return Semantics(
       label: 'در حال بارگذاری',
       child: RepaintBoundary(
@@ -128,7 +128,7 @@ void showCnSnack(BuildContext context, String text, {IconData icon = Icons.check
       duration: const Duration(seconds: 3),
       content: Row(
         children: [
-          Icon(icon, color: color ?? CN.gold, size: 20),
+          Icon(icon, color: color ?? CN.accent, size: 20),
           const SizedBox(width: 10),
           Expanded(child: Text(text)),
         ],
@@ -176,7 +176,7 @@ class _CopyButtonState extends State<CopyButton> {
         _done ? Icons.check_rounded : Icons.copy_rounded,
         key: ValueKey(_done),
         size: 16,
-        color: _done ? CN.gold : CN.pearlDim,
+        color: _done ? CN.accent : CN.textDim,
       ),
     );
     return Tooltip(
@@ -186,7 +186,7 @@ class _CopyButtonState extends State<CopyButton> {
         onTap: _copy,
         // the chip stays small; its tap area is the 48 dp the Android guideline asks for
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+          constraints: BoxConstraints(minWidth: 48, minHeight: 48),
           child: Center(
             widthFactor: 1,
             heightFactor: 1,
@@ -194,19 +194,19 @@ class _CopyButtonState extends State<CopyButton> {
           duration: CN.fast,
           padding: EdgeInsets.symmetric(horizontal: widget.compact ? 8 : 10, vertical: 6),
           decoration: BoxDecoration(
-            color: _done ? CN.gold.withValues(alpha: 0.12) : CN.obsidian.withValues(alpha: 0.35),
+            color: _done ? CN.accent.withValues(alpha: 0.12) : CN.bg.withValues(alpha: 0.35),
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: _done ? CN.gold.withValues(alpha: 0.5) : CN.line),
+            border: Border.all(color: _done ? CN.accent.withValues(alpha: 0.5) : CN.line),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               icon,
               if (!widget.compact) ...[
-                const SizedBox(width: 6),
+                SizedBox(width: 6),
                 Text(
                   widget.label,
-                  style: TextStyle(fontSize: 12, color: CN.pearlDim, fontWeight: FontWeight.w600),
+                  style: TextStyle(fontSize: 12, color: CN.textDim, fontWeight: FontWeight.w600),
                 ),
               ],
             ],
@@ -221,14 +221,14 @@ class _CopyButtonState extends State<CopyButton> {
 
 /// Collapsible card with a lettered badge, smooth size animation and rotating chevron.
 class CollapsibleSection extends StatefulWidget {
-  const CollapsibleSection({
+  CollapsibleSection({
     super.key,
     required this.title,
     required this.child,
     this.letter,
     this.subtitle,
     this.initiallyExpanded = true,
-    this.accent = CN.crimson,
+    this.accent,
     this.actions = const [],
     this.expanded,
     this.onToggle,
@@ -238,7 +238,7 @@ class CollapsibleSection extends StatefulWidget {
   final String? subtitle;
   final Widget child;
   final bool initiallyExpanded;
-  final Color accent;
+  final Color? accent;
   final List<Widget> actions;
 
   /// Optional external control.
@@ -250,6 +250,7 @@ class CollapsibleSection extends StatefulWidget {
 }
 
 class _CollapsibleSectionState extends State<CollapsibleSection> {
+  Color get _accent => widget.accent ?? CN.primary;
   late bool _open = widget.expanded ?? widget.initiallyExpanded;
 
   @override
@@ -269,7 +270,7 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
     return AnimatedContainer(
       duration: CN.medium,
       curve: Curves.easeOutCubic,
-      decoration: CN.card(border: _open ? widget.accent.withValues(alpha: 0.35) : CN.line, glow: _open ? widget.accent : null),
+      decoration: CN.card(border: _open ? _accent.withValues(alpha: 0.35) : CN.line, glow: _open ? _accent : null),
       child: ClipRRect(
         borderRadius: BorderRadius.circular(20),
         child: Column(
@@ -289,11 +290,11 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
                         alignment: Alignment.center,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: _open ? widget.accent : widget.accent.withValues(alpha: 0.14),
+                          color: _open ? _accent : _accent.withValues(alpha: 0.14),
                         ),
                         child: Text(
                           widget.letter!,
-                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: _open ? CN.obsidian : widget.accent),
+                          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: _open ? CN.on(_accent) : _accent),
                         ),
                       ),
                     if (widget.letter != null) const SizedBox(width: 10),
@@ -303,7 +304,7 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
                         children: [
                           Text(widget.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                           if (widget.subtitle != null)
-                            Text(widget.subtitle!, style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                            Text(widget.subtitle!, style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
                         ],
                       ),
                     ),
@@ -312,7 +313,7 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
                       turns: _open ? 0.5 : 0,
                       duration: CN.medium,
                       curve: Curves.easeOutBack,
-                      child: Icon(Icons.keyboard_arrow_down_rounded, color: CN.pearlDim),
+                      child: Icon(Icons.keyboard_arrow_down_rounded, color: CN.textDim),
                     ),
                   ],
                 ),
@@ -408,7 +409,7 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                         height: 58,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(22),
-                          border: Border.all(color: CN.crimson, width: 2),
+                          border: Border.all(color: CN.primary, width: 2),
                         ),
                       ),
                     ),
@@ -421,13 +422,13 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                       begin: Alignment(-1 + t * 2, -1),
                       end: Alignment(1 + t * 2, 1),
                       colors: enabled || widget.loading
-                          ? [CN.crimson, Color.lerp(CN.crimson, CN.pearl, 0.18)!, CN.crimson]
-                          : [CN.graphite, CN.graphite, CN.graphite],
+                          ? [CN.primary, Color.lerp(CN.primary, CN.onPrimary, 0.12)!, CN.primary]
+                          : [CN.surface, CN.surface, CN.surface],
                     ),
                     boxShadow: [
                       if (enabled || widget.loading)
                         BoxShadow(
-                          color: CN.crimson.withValues(alpha: 0.25 + 0.3 * pulse),
+                          color: CN.primary.withValues(alpha: 0.25 + 0.3 * pulse),
                           blurRadius: 18 + 14 * pulse,
                           spreadRadius: 1 + 2 * pulse,
                         ),
@@ -444,15 +445,15 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
               child: AnimatedSwitcher(
               duration: CN.fast,
               child: widget.loading
-                  ? const Row(
+                  ? Row(
                       key: ValueKey('l'),
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        CNLoader(size: 14, color: CN.pearl),
+                        CNLoader(size: 14, color: CN.onPrimary),
                         SizedBox(width: 12),
                         Text(
                           'در حال ترجمه…',
-                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: CN.pearl),
+                          style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: CN.onPrimary),
                         ),
                       ],
                     )
@@ -460,14 +461,14 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                       key: const ValueKey('i'),
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(widget.icon, color: enabled ? CN.pearl : CN.pearlDisabled),
+                        Icon(widget.icon, color: enabled ? CN.onPrimary : CN.textDisabled),
                         const SizedBox(width: 10),
                         Text(
                           widget.label,
                           style: TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 16.5,
-                            color: enabled ? CN.pearl : CN.pearlDim,
+                            color: enabled ? CN.onPrimary : CN.textDim,
                           ),
                         ),
                       ],
@@ -494,9 +495,9 @@ class Skeleton extends StatelessWidget {
     child: Container(
       height: height,
       margin: const EdgeInsets.symmetric(vertical: 5),
-      decoration: BoxDecoration(color: CN.pearl.withValues(alpha: 0.07), borderRadius: BorderRadius.circular(radius)),
+      decoration: BoxDecoration(color: CN.text.withValues(alpha: 0.07), borderRadius: BorderRadius.circular(radius)),
     ),
-  ).loop((w) => w.animate(onPlay: (c) => c.repeat()).shimmer(duration: 1300.ms, colors: [Colors.transparent, CN.crimson.withValues(alpha: 0.30), CN.gold.withValues(alpha: 0.22), Colors.transparent], angle: math.pi / 8));
+  ).loop((w) => w.animate(onPlay: (c) => c.repeat()).shimmer(duration: 1300.ms, colors: [Colors.transparent, CN.primary.withValues(alpha: 0.30), CN.accent.withValues(alpha: 0.22), Colors.transparent], angle: math.pi / 8));
 }
 
 class SkeletonCard extends StatelessWidget {
@@ -532,10 +533,10 @@ class NetIndicator extends StatelessWidget {
       builder: (context, _) {
         final level = c.level;
         final color = switch (level) {
-          NetLevel.online => CN.gold,
-          NetLevel.checking => CN.pearlDim,
-          NetLevel.unreachable => CN.crimson,
-          NetLevel.offline => CN.crimson,
+          NetLevel.online => CN.accent,
+          NetLevel.checking => CN.textDim,
+          NetLevel.unreachable => CN.primary,
+          NetLevel.offline => CN.primary,
         };
         final icon = switch (level) {
           NetLevel.online => Icons.cloud_done_rounded,
@@ -618,25 +619,25 @@ class ErrorPanel extends StatelessWidget {
     final k = error.kind;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: CN.card(border: CN.crimson.withValues(alpha: 0.5), glow: CN.crimson),
+      decoration: CN.card(border: CN.primary.withValues(alpha: 0.5), glow: CN.primary),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.error_outline_rounded,
-                color: CN.crimson,
+                color: CN.primary,
               ).loop((w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.12, duration: 900.ms)),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   k.titleFa,
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.crimsonText),
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.primaryText),
                 ),
               ),
               if (error.httpStatus != null)
-                Text('HTTP ${error.httpStatus}', style: TextStyle(fontSize: 11, color: CN.pearlFaint)),
+                Text('HTTP ${error.httpStatus}', style: TextStyle(fontSize: 11, color: CN.textFaint)),
             ],
           ),
           const SizedBox(height: 8),
@@ -689,14 +690,14 @@ class GoldNote extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(
-      color: CN.gold.withValues(alpha: 0.08),
+      color: CN.accent.withValues(alpha: 0.08),
       borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: CN.gold.withValues(alpha: 0.3)),
+      border: Border.all(color: CN.accent.withValues(alpha: 0.3)),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, color: CN.gold, size: 18),
+        Icon(icon, color: CN.accent, size: 18),
         const SizedBox(width: 8),
         Expanded(
           child: Column(
@@ -705,9 +706,9 @@ class GoldNote extends StatelessWidget {
               if (title != null)
                 Text(
                   title!,
-                  style: const TextStyle(color: CN.gold, fontWeight: FontWeight.w700, fontSize: 13),
+                  style: TextStyle(color: CN.accent, fontWeight: FontWeight.w700, fontSize: 13),
                 ),
-              Text(text, style: TextStyle(color: CN.pearl.withValues(alpha: 0.9), fontSize: 13, height: 1.7)),
+              Text(text, style: TextStyle(color: CN.text.withValues(alpha: 0.9), fontSize: 13, height: 1.7)),
             ],
           ),
         ),
@@ -725,14 +726,14 @@ class WarnNote extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
     decoration: BoxDecoration(
-      color: CN.crimson.withValues(alpha: 0.08),
+      color: CN.primary.withValues(alpha: 0.08),
       borderRadius: BorderRadius.circular(14),
-      border: Border.all(color: CN.crimson.withValues(alpha: 0.35)),
+      border: Border.all(color: CN.primary.withValues(alpha: 0.35)),
     ),
     child: Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, color: CN.crimson, size: 18),
+        Icon(icon, color: CN.primary, size: 18),
         const SizedBox(width: 8),
         Expanded(child: Text(text, style: const TextStyle(fontSize: 13, height: 1.7))),
       ],
@@ -756,7 +757,7 @@ class EmptyState extends StatelessWidget {
           Icon(
             icon,
             size: 64,
-            color: CN.crimson.withValues(alpha: 0.7),
+            color: CN.primary.withValues(alpha: 0.7),
           ).loop((w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).moveY(begin: -4, end: 4, duration: 1600.ms, curve: Curves.easeInOut)),
           const SizedBox(height: 16),
           Text(
@@ -769,7 +770,7 @@ class EmptyState extends StatelessWidget {
             Text(
               subtitle!,
               textAlign: TextAlign.center,
-              style: TextStyle(color: CN.pearlDim),
+              style: TextStyle(color: CN.textDim),
             ),
           ],
           if (action != null) ...[const SizedBox(height: 18), action!],
@@ -835,7 +836,7 @@ class TagChip extends StatelessWidget {
   final IconData? icon;
   @override
   Widget build(BuildContext context) {
-    final c = color ?? CN.pearlDim;
+    final c = color ?? CN.textDim;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
@@ -947,7 +948,7 @@ class InkReveal extends StatelessWidget {
                 // the edge travels from -0.15 to 1.15 of the width so the start and end are clean
                 final e = -0.15 + v * 1.3;
                 final stops = [0.0, (e - 0.12).clamp(0.0, 1.0), e.clamp(0.0, 1.0), (e + 0.02).clamp(0.0, 1.0), 1.0];
-                final colors = [CN.pearl, CN.pearl, CN.crimson, Colors.transparent, Colors.transparent];
+                final colors = [CN.text, CN.text, CN.primary, Colors.transparent, Colors.transparent];
                 return LinearGradient(
                   begin: rtl ? Alignment.centerRight : Alignment.centerLeft,
                   end: rtl ? Alignment.centerLeft : Alignment.centerRight,

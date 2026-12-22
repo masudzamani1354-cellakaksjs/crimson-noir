@@ -50,7 +50,7 @@ class DialoguesScreen extends StatelessWidget {
               for (final c in cats.entries) ...[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(4, 14, 4, 8),
-                  child: Text(_catFa[c.key] ?? c.key, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: c.key == 'fantasy' ? CN.gold : CN.pearl)),
+                  child: Text(_catFa[c.key] ?? c.key, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: c.key == 'fantasy' ? CN.accent : CN.text)),
                 ),
                 for (final d in c.value)
                   Padding(
@@ -64,10 +64,10 @@ class DialoguesScreen extends StatelessWidget {
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(d['title_fa'] as String, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
-                            Text(d['cast_fa'] as String, style: TextStyle(fontSize: 12, color: CN.pearl.withValues(alpha: 0.6))),
+                            Text(d['cast_fa'] as String, style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.6))),
                           ]),
                         ),
-                        const Icon(Icons.play_circle_fill_rounded, color: VoiceColors.turquoise, size: 30),
+                        Icon(Icons.play_circle_fill_rounded, color: CN.audio, size: 30),
                       ]),
                     ).stagger(i++ % 14),
                   ),
@@ -142,9 +142,9 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
         padding: cnPagePadding(context, top: 8),
         children: [
           Row(children: [
-            Expanded(child: Text(widget.dialogue['cast_fa'] as String, style: TextStyle(color: CN.pearl.withValues(alpha: 0.7)))),
+            Expanded(child: Text(widget.dialogue['cast_fa'] as String, style: TextStyle(color: CN.text.withValues(alpha: 0.7)))),
             FilledButton.icon(
-              style: FilledButton.styleFrom(backgroundColor: VoiceColors.turquoise, foregroundColor: CN.obsidian),
+              style: FilledButton.styleFrom(backgroundColor: CN.audio, foregroundColor: CN.onAudio),
               onPressed: _playingAll ? _stop : _playAll,
               icon: Icon(_playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded),
               label: Text(_playingAll ? 'توقف' : 'پخش کامل'),
@@ -159,13 +159,13 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
               margin: const EdgeInsets.only(bottom: 10),
               padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
               decoration: BoxDecoration(
-                color: CN.graphite,
+                color: CN.surface,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: i == _current ? VoiceColors.turquoise : Colors.transparent, width: 1.4),
+                border: Border.all(color: i == _current ? CN.audio : Colors.transparent, width: 1.4),
               ),
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 Row(children: [
-                  Icon(Icons.person_rounded, size: 16, color: CN.gold.withValues(alpha: 0.9)),
+                  Icon(Icons.person_rounded, size: 16, color: CN.accent.withValues(alpha: 0.9)),
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
@@ -174,7 +174,7 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
                         if (cat != null) cat.emotionsFa[l['emotion']] ?? '',
                         if (l['effect'] != null) '✦ افکت',
                       ].where((x) => x.isNotEmpty).join(' · '),
-                      style: TextStyle(fontSize: 11.5, color: CN.gold.withValues(alpha: 0.9)),
+                      style: TextStyle(fontSize: 11.5, color: CN.accent.withValues(alpha: 0.9)),
                     ),
                   ),
                 ]),

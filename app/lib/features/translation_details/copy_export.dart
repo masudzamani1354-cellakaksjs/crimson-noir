@@ -273,8 +273,6 @@ Future<String> buildCopySection(TranslationResult r, Set<int> selected, CopyPart
 
 // ───────────────────────────── UI ─────────────────────────────
 
-/// Salmon for «کپی بخش» (asked for by the user), with Obsidian text (9.6:1).
-const Color kSalmon = CN.salmon;
 
 /// The two copy buttons shown on every translation result.
 class CopyActionsBar extends StatelessWidget {
@@ -289,7 +287,8 @@ class CopyActionsBar extends StatelessWidget {
           key: const Key('copy-all'),
           label: 'کپی کل',
           icon: Icons.copy_all_rounded,
-          background: CN.pearl,
+          background: CN.copyAll,
+          foreground: CN.onCopyAll,
           onTap: () => showCopyAllSheet(context, result),
         ),
       ),
@@ -299,7 +298,8 @@ class CopyActionsBar extends StatelessWidget {
           key: const Key('copy-section'),
           label: 'کپی بخش',
           icon: Icons.content_cut_rounded,
-          background: kSalmon,
+          background: CN.copySection,
+          foreground: CN.onCopySection,
           onTap: () => showCopySectionSheet(context, result),
         ),
       ),
@@ -308,10 +308,11 @@ class CopyActionsBar extends StatelessWidget {
 }
 
 class _CopyPill extends StatefulWidget {
-  const _CopyPill({super.key, required this.label, required this.icon, required this.background, required this.onTap});
+  const _CopyPill({super.key, required this.label, required this.icon, required this.background, required this.foreground, required this.onTap});
   final String label;
   final IconData icon;
   final Color background;
+  final Color foreground;
   final VoidCallback onTap;
   @override
   State<_CopyPill> createState() => _CopyPillState();
@@ -335,8 +336,8 @@ class _CopyPillState extends State<_CopyPill> {
         shadowColor: Colors.transparent,
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          splashColor: CN.crimson.withValues(alpha: 0.22),
-          highlightColor: CN.obsidian.withValues(alpha: 0.06),
+          splashColor: CN.primary.withValues(alpha: 0.22),
+          highlightColor: widget.foreground.withValues(alpha: 0.06),
           onHighlightChanged: (v) => setState(() => _down = v),
           onTap: () {
             Haptics.tap();
@@ -349,14 +350,14 @@ class _CopyPillState extends State<_CopyPill> {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(widget.icon, size: 19, color: CN.obsidian),
+                  Icon(widget.icon, size: 19, color: widget.foreground),
                   const SizedBox(width: 6),
                   Flexible(
                     child: Text(
                       widget.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w800, fontSize: 14.5, color: CN.obsidian),
+                      style: TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w800, fontSize: 14.5, color: widget.foreground),
                     ),
                   ),
                 ],
@@ -372,7 +373,7 @@ class _CopyPillState extends State<_CopyPill> {
 Future<void> _copyAndTell(BuildContext context, String text, String what) async {
   await Clipboard.setData(ClipboardData(text: text));
   Haptics.medium();
-  if (context.mounted) showCnSnack(context, what, icon: Icons.check_circle_rounded, color: CN.gold);
+  if (context.mounted) showCnSnack(context, what, icon: Icons.check_circle_rounded, color: CN.accent);
 }
 
 Future<void> showCopyAllSheet(BuildContext context, TranslationResult r) async {
@@ -432,7 +433,7 @@ class _CopySheetState extends State<_CopySheet> {
     if (!mounted) return;
     Navigator.of(context).pop();
     if (text.trim().isEmpty) {
-      if (widget.outer.mounted) showCnSnack(widget.outer, 'چیزی برای کپی پیدا نشد', icon: Icons.info_outline_rounded, color: CN.crimson);
+      if (widget.outer.mounted) showCnSnack(widget.outer, 'چیزی برای کپی پیدا نشد', icon: Icons.info_outline_rounded, color: CN.primary);
       return;
     }
     if (widget.outer.mounted) await _copyAndTell(widget.outer, text, what);
@@ -446,12 +447,13 @@ class _CopySheetState extends State<_CopySheet> {
     contentPadding: const EdgeInsets.symmetric(horizontal: 4),
     controlAffinity: ListTileControlAffinity.leading,
     title: Text(label, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
-    subtitle: sub == null ? null : Text(sub, style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+    subtitle: sub == null ? null : Text(sub, style: TextStyle(fontSize: 12, color: CN.textDim)),
   );
 
   @override
   Widget build(BuildContext context) {
-    final accent = widget.section ? kSalmon : CN.pearl;
+    final accent = widget.section ? CN.copySection : CN.copyAll;
+    final onAccent = widget.section ? CN.onCopySection : CN.onCopyAll;
     final r = widget.result;
     return Padding(
       padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
@@ -462,7 +464,7 @@ class _CopySheetState extends State<_CopySheet> {
           padding: EdgeInsets.fromLTRB(18, 12, 18, sheetBottomInset(context)),
           children: [
             Center(
-              child: Container(width: 40, height: 4, decoration: BoxDecoration(color: CN.pearlDisabled, borderRadius: BorderRadius.circular(4))),
+              child: Container(width: 40, height: 4, decoration: BoxDecoration(color: CN.textDisabled, borderRadius: BorderRadius.circular(4))),
             ),
             const SizedBox(height: 14),
             Row(
@@ -473,7 +475,7 @@ class _CopySheetState extends State<_CopySheet> {
               ],
             ),
             const SizedBox(height: 6),
-            Text('چه چیزهایی کپی شود؟', style: TextStyle(color: CN.pearlDim, fontSize: 13)),
+            Text('چه چیزهایی کپی شود؟', style: TextStyle(color: CN.textDim, fontSize: 13)),
             _check('japanese', 'متن ژاپنی', _parts.japanese, (v) => _parts = _parts.copyWith(japanese: v)),
             _check('persian', r.isFaToJa ? 'متن فارسی' : 'ترجمهٔ فارسی', _parts.persian, (v) => _parts = _parts.copyWith(persian: v)),
             _check('romaji', 'روماجی', _parts.romaji, (v) => _parts = _parts.copyWith(romaji: v)),
@@ -485,7 +487,7 @@ class _CopySheetState extends State<_CopySheet> {
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Expanded(child: Text('کدام جمله‌ها؟', style: TextStyle(color: CN.pearlDim, fontSize: 13))),
+                  Expanded(child: Text('کدام جمله‌ها؟', style: TextStyle(color: CN.textDim, fontSize: 13))),
                   TextButton(
                     key: const Key('copy-select-all'),
                     onPressed: () => _range(0, _segs.length - 1),
@@ -524,9 +526,9 @@ class _CopySheetState extends State<_CopySheet> {
               height: 52,
               child: FilledButton.icon(
                 key: const Key('copy-confirm'),
-                style: FilledButton.styleFrom(backgroundColor: accent, foregroundColor: CN.obsidian),
+                style: FilledButton.styleFrom(backgroundColor: accent, foregroundColor: onAccent),
                 onPressed: _busy || _parts.isEmpty || (widget.section && _sel.isEmpty) ? null : _copy,
-                icon: _busy ? const CNLoader(size: 12, color: CN.obsidian) : const Icon(Icons.copy_rounded),
+                icon: _busy ? CNLoader(size: 12, color: onAccent) : const Icon(Icons.copy_rounded),
                 label: Text(widget.section ? 'کپی ${faDigits(_sel.length)} جمله' : 'کپی'),
               ),
             ),
@@ -541,7 +543,7 @@ class _CopySheetState extends State<_CopySheet> {
     value: value,
     underline: const SizedBox.shrink(),
     borderRadius: BorderRadius.circular(12),
-    dropdownColor: CN.graphiteHigh,
+    dropdownColor: CN.surfaceHigh,
     items: [for (final s in _segs) DropdownMenuItem(value: s.index, child: Text(faDigits(s.index + 1)))],
     onChanged: (v) {
       if (v != null) on(v);
@@ -560,9 +562,9 @@ class _SegTile extends StatelessWidget {
     child: AnimatedContainer(
       duration: CN.fast,
       decoration: BoxDecoration(
-        color: selected ? kSalmon.withValues(alpha: 0.12) : CN.obsidian.withValues(alpha: 0.35),
+        color: selected ? CN.copySection.withValues(alpha: 0.12) : CN.bg.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: selected ? kSalmon.withValues(alpha: 0.7) : CN.line),
+        border: Border.all(color: selected ? CN.copySection.withValues(alpha: 0.7) : CN.line),
       ),
       child: InkWell(
         borderRadius: BorderRadius.circular(14),
@@ -580,11 +582,11 @@ class _SegTile extends StatelessWidget {
                     selected ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded,
                     key: ValueKey(selected),
                     size: 20,
-                    color: selected ? kSalmon : CN.pearlDim,
+                    color: selected ? CN.copySection : CN.textDim,
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text(faDigits(seg.index + 1), style: TextStyle(fontSize: 12, color: CN.pearlFaint, fontWeight: FontWeight.w700)),
+                Text(faDigits(seg.index + 1), style: TextStyle(fontSize: 12, color: CN.textFaint, fontWeight: FontWeight.w700)),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(
@@ -597,7 +599,7 @@ class _SegTile extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           textDirection: TextDirection.rtl,
-                          style: TextStyle(fontSize: 12.5, color: CN.pearlDim),
+                          style: TextStyle(fontSize: 12.5, color: CN.textDim),
                         ),
                     ],
                   ),

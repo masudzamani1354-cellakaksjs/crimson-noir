@@ -18,7 +18,7 @@ class HistoryScreen extends StatelessWidget {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: Text('انصراف', style: TextStyle(color: CN.pearlDim)),
+            child: Text('انصراف', style: TextStyle(color: CN.textDim)),
           ),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('پاک کن')),
         ],

@@ -28,7 +28,7 @@ class TranslatorScreen extends StatelessWidget {
           children: [
             Hero(
               tag: 'feature-translator',
-              child: Icon(Icons.translate_rounded, color: CN.crimson, size: 22),
+              child: Icon(Icons.translate_rounded, color: CN.primary, size: 22),
             ),
             const SizedBox(width: 8),
             const Text('مترجم'),
@@ -158,8 +158,8 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                 AnimatedContainer(
                   duration: CN.medium,
                   decoration: CN.card(
-                    border: _focus.hasFocus ? CN.crimson.withValues(alpha: 0.6) : CN.line,
-                    glow: _focus.hasFocus ? CN.crimson : null,
+                    border: _focus.hasFocus ? CN.primary.withValues(alpha: 0.6) : CN.line,
+                    glow: _focus.hasFocus ? CN.primary : null,
                     radius: 24,
                   ),
                   child: Column(
@@ -179,7 +179,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                             fontFamilyFallback: [isJa ? CN.faFont : CN.jaFont],
                             fontSize: 17,
                             height: 1.7,
-                            color: CN.pearl,
+                            color: CN.text,
                           ),
                           decoration: InputDecoration(
                             hintText: widget.hint ?? 'متن ژاپنی یا فارسی را اینجا بنویسید یا بچسبانید…',
@@ -198,7 +198,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                             IconButton(
                               tooltip: 'چسباندن',
                               onPressed: _paste,
-                              icon: Icon(Icons.content_paste_rounded, color: CN.pearlDim, size: 20),
+                              icon: Icon(Icons.content_paste_rounded, color: CN.textDim, size: 20),
                             ),
                             IconButton(
                               tooltip: 'پاک کردن',
@@ -208,7 +208,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                                       Haptics.tap();
                                       c.clearInput();
                                     },
-                              icon: Icon(Icons.backspace_outlined, color: text.isEmpty ? CN.pearlFaint : CN.pearlDim, size: 20),
+                              icon: Icon(Icons.backspace_outlined, color: text.isEmpty ? CN.textFaint : CN.textDim, size: 20),
                             ),
                             if (c.result != null)
                               IconButton(
@@ -217,7 +217,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                                   Haptics.light();
                                   c.swap();
                                 },
-                                icon: Icon(Icons.swap_vert_rounded, color: CN.pearlDim, size: 22),
+                                icon: Icon(Icons.swap_vert_rounded, color: CN.textDim, size: 22),
                               ),
                             Expanded(
                               child: Text(
@@ -225,7 +225,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                                 textAlign: TextAlign.end,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: TextStyle(fontSize: 11.5, color: CN.pearlFaint),
+                                style: TextStyle(fontSize: 11.5, color: CN.textFaint),
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -255,7 +255,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                               ? ''
                               : '${faDigits(DateTime.now().difference(c.startedAt!).inSeconds)} ثانیه'
                                     '${text.length > 1500 ? ' · متن بلند بخش‌به‌بخش ترجمه می‌شود' : ''}',
-                          style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                          style: TextStyle(fontSize: 12, color: CN.textFaint),
                         ),
                         TextButton(onPressed: c.cancel, child: const Text('لغو')),
                       ],
@@ -317,7 +317,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Row(
                   children: [
-                    Icon(Icons.record_voice_over_outlined, size: 18, color: CN.pearlDim),
+                    Icon(Icons.record_voice_over_outlined, size: 18, color: CN.textDim),
                     const SizedBox(width: 8),
                     const Expanded(child: Text('لحن ژاپنی', style: TextStyle(fontSize: 14))),
                     SegmentedButton<String>(
@@ -340,7 +340,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
               key: const Key('literal-switch'),
               contentPadding: EdgeInsets.zero,
               dense: true,
-              secondary: Icon(Icons.format_list_numbered_rtl_rounded, size: 18, color: CN.pearlDim),
+              secondary: Icon(Icons.format_list_numbered_rtl_rounded, size: 18, color: CN.textDim),
               title: const Text('ترجمه‌ی تحت‌اللفظی هم بده', style: TextStyle(fontSize: 14)),
               value: c.wantLiteral,
               onChanged: (v) {
@@ -401,22 +401,22 @@ class _QueuedCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: CN.card(border: CN.gold.withValues(alpha: 0.5), glow: CN.gold),
+      decoration: CN.card(border: CN.accent.withValues(alpha: 0.5), glow: CN.accent),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              const Icon(Icons.schedule_send_rounded, color: CN.gold)
+              Icon(Icons.schedule_send_rounded, color: CN.accent)
                   .animate(onPlay: (c) => c.repeat())
                   .rotate(begin: -0.03, end: 0.03, duration: 600.ms, curve: Curves.easeInOut)
                   .then()
                   .rotate(begin: 0.03, end: -0.03, duration: 600.ms),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Text(
                   'در صف ترجمه',
-                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.gold),
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.accent),
                 ),
               ),
             ],
@@ -439,7 +439,7 @@ class _QueuedCard extends StatelessWidget {
                   if (ok) {
                     await svc.queue.processAll();
                   } else if (context.mounted) {
-                    showCnSnack(context, 'هنوز به سرور دسترسی نیست', icon: Icons.cloud_off_rounded, color: CN.crimson);
+                    showCnSnack(context, 'هنوز به سرور دسترسی نیست', icon: Icons.cloud_off_rounded, color: CN.primary);
                   }
                 },
                 icon: const Icon(Icons.refresh_rounded, size: 18),
@@ -468,7 +468,7 @@ class _QueueBanner extends StatelessWidget {
           padding: const EdgeInsets.only(top: 12),
           child: PressableCard(
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-            border: CN.gold.withValues(alpha: 0.35),
+            border: CN.accent.withValues(alpha: 0.35),
             onTap: () => showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
@@ -476,8 +476,8 @@ class _QueueBanner extends StatelessWidget {
             child: Row(
               children: [
                 q.isRunning
-                    ? const CNLoader(size: 14, color: CN.gold)
-                    : const Icon(Icons.pending_actions_rounded, color: CN.gold, size: 20),
+                    ? CNLoader(size: 14, color: CN.accent)
+                    : Icon(Icons.pending_actions_rounded, color: CN.accent, size: 20),
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
@@ -488,7 +488,7 @@ class _QueueBanner extends StatelessWidget {
                     style: const TextStyle(fontSize: 13),
                   ),
                 ),
-                Icon(Icons.chevron_left_rounded, color: CN.pearlDim),
+                Icon(Icons.chevron_left_rounded, color: CN.textDim),
               ],
             ),
           ),
@@ -527,7 +527,7 @@ class QueueSheet extends StatelessWidget {
                             if (ok) {
                               await q.processAll();
                             } else if (context.mounted) {
-                              showCnSnack(context, 'هنوز به سرور دسترسی نیست', icon: Icons.cloud_off_rounded, color: CN.crimson);
+                              showCnSnack(context, 'هنوز به سرور دسترسی نیست', icon: Icons.cloud_off_rounded, color: CN.primary);
                             }
                           },
                     icon: const Icon(Icons.send_rounded, size: 18),
@@ -541,7 +541,7 @@ class QueueSheet extends StatelessWidget {
                   child: Text(
                     'صف خالی است.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(color: CN.pearlDim),
+                    style: TextStyle(color: CN.textDim),
                   ),
                 ),
               Flexible(
@@ -553,12 +553,12 @@ class QueueSheet extends StatelessWidget {
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(
                           it.status == PendingStatus.failed ? Icons.error_outline : Icons.schedule_rounded,
-                          color: it.status == PendingStatus.failed ? CN.crimson : CN.gold,
+                          color: it.status == PendingStatus.failed ? CN.primary : CN.accent,
                         ),
                         title: Text(it.request.text, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 14)),
                         subtitle: Text(
                           '${faTime(it.createdAt)}${it.lastErrorKind != null ? ' · ${ApiErrorKind.fromCode(it.lastErrorKind).titleFa}' : ''}',
-                          style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                          style: TextStyle(fontSize: 12, color: CN.textFaint),
                         ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -574,7 +574,7 @@ class QueueSheet extends StatelessWidget {
                                 Haptics.tap();
                                 q.remove(it.id);
                               },
-                              icon: Icon(Icons.delete_outline_rounded, size: 20, color: CN.pearlDim),
+                              icon: Icon(Icons.delete_outline_rounded, size: 20, color: CN.textDim),
                             ),
                           ],
                         ),

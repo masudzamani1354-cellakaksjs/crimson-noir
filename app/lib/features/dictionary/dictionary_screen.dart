@@ -261,9 +261,9 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
               child: Row(
                 key: const Key('dict-net-note'),
                 children: [
-                  Icon(Icons.cloud_off_rounded, size: 16, color: CN.pearlDim),
+                  Icon(Icons.cloud_off_rounded, size: 16, color: CN.textDim),
                   const SizedBox(width: 6),
-                  Expanded(child: Text(_netNote!, style: TextStyle(fontSize: 12, color: CN.pearlDim))),
+                  Expanded(child: Text(_netNote!, style: TextStyle(fontSize: 12, color: CN.textDim))),
                 ],
               ),
             ).animate().fadeIn(duration: 250.ms),
@@ -275,7 +275,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('کانجی با این معنی · ${faDigits(_kanji.length)}', style: TextStyle(fontWeight: FontWeight.w800, color: CN.crimsonText)),
+                  Text('کانجی با این معنی · ${faDigits(_kanji.length)}', style: TextStyle(fontWeight: FontWeight.w800, color: CN.primaryText)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -298,11 +298,11 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
               child: Container(
                 padding: const EdgeInsets.all(14),
-                decoration: CN.card(border: CN.gold.withValues(alpha: 0.35)),
+                decoration: CN.card(border: CN.accent.withValues(alpha: 0.35)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('معادل پیشنهادی هوش مصنوعی', style: TextStyle(fontSize: 12, color: CN.gold.withValues(alpha: 0.9))),
+                    Text('معادل پیشنهادی هوش مصنوعی', style: TextStyle(fontSize: 12, color: CN.accent.withValues(alpha: 0.9))),
                     const SizedBox(height: 6),
                     JaWithRomaji(_aiJapanese!, jaSize: 20, romajiSize: 14),
                   ],
@@ -337,16 +337,16 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
                         s.title,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(fontWeight: FontWeight.w800, color: CN.crimsonText),
+                        style: TextStyle(fontWeight: FontWeight.w800, color: CN.primaryText),
                       ),
                     ),
                     const SizedBox(width: 8),
-                    Text(faDigits(s.items.length), style: TextStyle(color: CN.pearlDim, fontSize: 12)),
+                    Text(faDigits(s.items.length), style: TextStyle(color: CN.textDim, fontSize: 12)),
                     if (s.note != null) ...[
                       const SizedBox(width: 12),
                       const Spacer(),
                       Flexible(
-                        child: Text(s.note!, maxLines: 1, overflow: TextOverflow.ellipsis, style: JaText.style(size: 13, color: CN.pearlDim)),
+                        child: Text(s.note!, maxLines: 1, overflow: TextOverflow.ellipsis, style: JaText.style(size: 13, color: CN.textDim)),
                       ),
                     ],
                   ],
@@ -401,7 +401,7 @@ class _KanjiChip extends StatelessWidget {
           const SizedBox(width: 8),
           ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 120),
-            child: Text(m, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: CN.pearlDim)),
+            child: Text(m, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
           ),
         ],
       ),
@@ -427,13 +427,13 @@ class _Home extends StatelessWidget {
         children: [
           Container(
             padding: const EdgeInsets.all(18),
-            decoration: CN.card(glow: CN.crimson),
+            decoration: CN.card(glow: CN.primary),
             child: Row(
               children: [
                 Text(
                   '辞書',
-                  style: JaText.style(size: 40, weight: FontWeight.w700, color: CN.crimson),
-                ).animate(onPlay: (c) => c.repeat(reverse: true)).shimmer(duration: 2400.ms, color: CN.pearl.withValues(alpha: 0.5)),
+                  style: JaText.style(size: 40, weight: FontWeight.w700, color: CN.primary),
+                ).animate(onPlay: (c) => c.repeat(reverse: true)).shimmer(duration: 2400.ms, color: CN.text.withValues(alpha: 0.5)),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -444,7 +444,7 @@ class _Home extends StatelessWidget {
                         style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                       ),
                       const SizedBox(height: 4),
-                      Text('JMdict و KANJIDIC2؛ معنی فارسی با هوش مصنوعی و برچسب‌دار.', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+                      Text('JMdict و KANJIDIC2؛ معنی فارسی با هوش مصنوعی و برچسب‌دار.', style: TextStyle(fontSize: 12, color: CN.textDim)),
                     ],
                   ),
                 ),
@@ -459,7 +459,7 @@ class _Home extends StatelessWidget {
                   onTap: () => context.push('/vocabulary'),
                   child: Row(
                     children: [
-                      const Icon(Icons.favorite_rounded, color: CN.crimson),
+                      Icon(Icons.favorite_rounded, color: CN.primary),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
@@ -475,10 +475,10 @@ class _Home extends StatelessWidget {
               Expanded(
                 child: PressableCard(
                   onTap: () => context.push('/vocabulary'),
-                  glow: due > 0 ? CN.gold : null,
+                  glow: due > 0 ? CN.accent : null,
                   child: Row(
                     children: [
-                      Icon(Icons.style_rounded, color: due > 0 ? CN.gold : CN.pearlDim),
+                      Icon(Icons.style_rounded, color: due > 0 ? CN.accent : CN.textDim),
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text('مرور امروز: ${faDigits(due)}', style: const TextStyle(fontWeight: FontWeight.w700)),

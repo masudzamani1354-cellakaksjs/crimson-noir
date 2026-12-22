@@ -53,6 +53,55 @@ class LogoParts {
   }
 }
 
+/// Logo fill from the active theme: the mark colour, or the full spectrum (Rainbow).
+ui.Shader cnLogoShader(Offset a, Offset b, Color mark, Color deep) {
+  final sp = CN.spectrum;
+  if (sp == null) return ui.Gradient.linear(a, b, [mark, deep]);
+  return ui.Gradient.linear(Offset(0, a.dy), Offset(1, b.dy), sp, [for (var i = 0; i < sp.length; i++) i / (sp.length - 1)]);
+}
+
+/// The CN1 logo (final frame of the intro), recoloured from the active theme.
+class CNLogo extends StatelessWidget {
+  const CNLogo({super.key, this.size = 72});
+  final double size;
+  static Future<LogoParts?>? _parts;
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: size,
+    child: FutureBuilder<LogoParts?>(
+      future: _parts ??= LogoParts.load(),
+      builder: (context, snap) => snap.data == null
+          ? const SizedBox.shrink()
+          : RepaintBoundary(child: CustomPaint(painter: _LogoPainter(snap.data!, CN.logoMark, CN.logoOutline, CN.bg))),
+    ),
+  );
+}
+
+class _LogoPainter extends CustomPainter {
+  _LogoPainter(this.p, this.mark, this.outline, this.bg);
+  final LogoParts p;
+  final Color mark, outline, bg;
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width, size.height);
+    final fill = Paint()..shader = cnLogoShader(const Offset(0, 0.32), const Offset(0, 0.68), mark, Color.lerp(mark, bg, 0.18)!);
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.013
+      ..strokeJoin = StrokeJoin.miter
+      ..color = outline;
+    for (final path in [p.c, p.n]) {
+      canvas.drawPath(path, fill);
+      canvas.drawPath(path, line);
+    }
+    canvas.drawPath(p.swoosh, fill);
+    canvas.drawPath(p.swoosh, line..strokeWidth = 0.009);
+  }
+
+  @override
+  bool shouldRepaint(_LogoPainter o) => o.mark != mark || o.outline != outline || o.bg != bg || o.p != p;
+}
+
 class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
   late final AnimationController _c;
   LogoParts? _parts;
@@ -102,7 +151,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     if (widget.onDone != null) {
       widget.onDone!();
     } else {
-      context.go('/');
+      context.go(ThemeController.I.hasSelectedTheme ? '/' : '/theme-setup');
     }
   }
 
@@ -116,7 +165,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: CN.bg,
       body: AnimatedBuilder(
           animation: _c,
           builder: (context, _) {
@@ -145,8 +194,11 @@ class _IntroPainter extends CustomPainter {
   final double t;
   final LogoParts? parts;
 
-  static const burgundy = Color(0xFF8E1B2E);
-  static const burgundyDeep = Color(0xFF7A1424);
+  // The CN1 logo recoloured from the active theme: mark = logoMark (Crimson Noir: burgundy),
+  // outline / sparks = logoOutline, embers = primary, motes = accent.
+  final Color burgundy = CN.logoMark;
+  final Color burgundyDeep = Color.lerp(CN.logoMark, CN.bg, 0.18)!;
+  final Color white = CN.logoOutline;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -155,10 +207,10 @@ class _IntroPainter extends CustomPainter {
     final grain = Paint()..strokeWidth = 1;
     final gAlpha = 0.05 + 0.05 * rnd.nextDouble();
     for (var i = 0; i < 260; i++) {
-      grain.color = Colors.white.withValues(alpha: gAlpha * rnd.nextDouble());
+      grain.color = white.withValues(alpha: gAlpha * rnd.nextDouble());
       canvas.drawCircle(Offset(rnd.nextDouble() * size.width, rnd.nextDouble() * size.height), 0.8, grain);
     }
-    final scan = Paint()..color = Colors.white.withValues(alpha: 0.025 + (rnd.nextDouble() < 0.12 ? 0.04 : 0));
+    final scan = Paint()..color = white.withValues(alpha: 0.025 + (rnd.nextDouble() < 0.12 ? 0.04 : 0));
     for (var y = 0.0; y < size.height; y += 4) {
       canvas.drawRect(Rect.fromLTWH(0, y, size.width, 1), scan);
     }
@@ -185,7 +237,7 @@ class _IntroPainter extends CustomPainter {
         final len = size.width * (0.25 + 0.5 * r.nextDouble());
         final th = 1.5 + 5 * r.nextDouble();
         final paint = Paint()
-          ..shader = ui.Gradient.linear(Offset(head - len, y), Offset(head, y), [burgundy.withValues(alpha: 0), (i % 5 == 0 ? CN.crimson : burgundy).withValues(alpha: 0.9)])
+          ..shader = ui.Gradient.linear(Offset(head - len, y), Offset(head, y), [burgundy.withValues(alpha: 0), (i % 5 == 0 ? CN.primary : burgundy).withValues(alpha: 0.9)])
           ..strokeWidth = th
           ..strokeCap = StrokeCap.round;
         canvas.drawLine(Offset(head - len, y), Offset(head, y), paint);
@@ -199,7 +251,7 @@ class _IntroPainter extends CustomPainter {
       canvas.scale(logoSize);
       final center = const Offset(0.5, 0.48);
       final fill = Paint()
-        ..shader = ui.Gradient.linear(const Offset(0, 0.32), const Offset(0, 0.68), [burgundy, burgundyDeep]);
+        ..shader = cnLogoShader(const Offset(0, 0.32), const Offset(0, 0.68), burgundy, burgundyDeep);
 
       // 3) C and N slam in with ghosts and overshoot
       void slam(Path path, double a, double b, Offset from) {
@@ -227,13 +279,13 @@ class _IntroPainter extends CustomPainter {
           final glow = Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = w * 2.4
-            ..color = Colors.white.withValues(alpha: 0.35 * (1 - _seg(t, 0.62, 0.8) * 0.6))
+            ..color = white.withValues(alpha: 0.35 * (1 - _seg(t, 0.62, 0.8) * 0.6))
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.008);
           final line = Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = w
             ..strokeJoin = StrokeJoin.miter
-            ..color = Colors.white;
+            ..color = white;
           final part = _partial(path, trace);
           canvas.drawPath(part, glow);
           canvas.drawPath(part, line);
@@ -251,13 +303,13 @@ class _IntroPainter extends CustomPainter {
         canvas.drawPath(lp.swoosh, Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.009
-          ..color = Colors.white);
+          ..color = white);
         canvas.restore();
         // blade flash
         final flash = 1 - _seg(t, 0.62, 0.72);
         if (flash > 0) {
           final blade = Paint()
-            ..shader = ui.Gradient.linear(Offset(b.left, b.bottom), Offset(x, b.top), [Colors.white.withValues(alpha: 0), Colors.white.withValues(alpha: flash)])
+            ..shader = ui.Gradient.linear(Offset(b.left, b.bottom), Offset(x, b.top), [white.withValues(alpha: 0), white.withValues(alpha: flash)])
             ..strokeWidth = 0.006 + 0.01 * flash
             ..strokeCap = StrokeCap.round;
           canvas.drawLine(Offset(b.left - 0.05, b.bottom + 0.01), Offset(x + 0.03, b.top - 0.005), blade);
@@ -273,7 +325,7 @@ class _IntroPainter extends CustomPainter {
             final ember = i % 3 == 0;
             final pos = tip + Offset(math.cos(ang), math.sin(ang)) * sp * burst + Offset(0, ember ? 0.25 * burst * burst : 0);
             final alpha = (1 - burst) * (ember ? 0.95 : 0.85);
-            canvas.drawCircle(pos, ember ? 0.006 + 0.004 * r.nextDouble() : 0.003, Paint()..color = (ember ? CN.crimson : (i.isEven ? Colors.white : CN.gold)).withValues(alpha: alpha));
+            canvas.drawCircle(pos, ember ? 0.006 + 0.004 * r.nextDouble() : 0.003, Paint()..color = (ember ? CN.primary : (i.isEven ? white : CN.accent)).withValues(alpha: alpha));
           }
         }
       }
@@ -285,9 +337,9 @@ class _IntroPainter extends CustomPainter {
         canvas.drawCircle(center, 0.08 + 0.6 * e, Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = 0.02 * (1 - e) + 0.002
-          ..color = CN.crimson.withValues(alpha: 0.75 * (1 - e)));
+          ..color = CN.primary.withValues(alpha: 0.75 * (1 - e)));
         canvas.drawCircle(center, 0.3 + 0.1 * e, Paint()
-          ..color = CN.crimson.withValues(alpha: 0.10 * (1 - e))
+          ..color = CN.primary.withValues(alpha: 0.10 * (1 - e))
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 0.06));
       }
       canvas.restore();
@@ -339,16 +391,16 @@ class _Title extends StatelessWidget {
           if (glitch != 0)
             Transform.translate(
               offset: Offset(glitch, 0),
-              child: Text(text, textDirection: TextDirection.ltr, style: _style.copyWith(color: CN.crimson.withValues(alpha: 0.6))),
+              child: Text(text, textDirection: TextDirection.ltr, style: _style.copyWith(color: CN.primary.withValues(alpha: 0.6))),
             ),
-          Text(text, textDirection: TextDirection.ltr, style: _style.copyWith(color: CN.pearl.withValues(alpha: (k * 3).clamp(0.0, 1.0)))),
+          Text(text, textDirection: TextDirection.ltr, style: _style.copyWith(color: CN.text.withValues(alpha: (k * 3).clamp(0.0, 1.0)))),
         ]),
         const SizedBox(height: 8),
         Opacity(
           opacity: tag,
           child: Transform.translate(
             offset: Offset(40 * (1 - Curves.easeOutCubic.transform(tag)), 0),
-            child: const Text('ژاپنی ⇄ فارسی', textDirection: TextDirection.rtl, style: TextStyle(fontFamily: CN.faFont, fontSize: 18, color: CN.gold, fontWeight: FontWeight.w700, letterSpacing: 1)),
+            child: Text('ژاپنی ⇄ فارسی', textDirection: TextDirection.rtl, style: TextStyle(fontFamily: CN.faFont, fontSize: 18, color: CN.accent, fontWeight: FontWeight.w700, letterSpacing: 1)),
           ),
         ),
       ]),

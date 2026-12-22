@@ -27,16 +27,16 @@ class StrokeTemplate {
 /// Square writing-paper background: border, dashed centre cross.
 void paintGuide(Canvas canvas, Size size, {double opacity = 1}) {
   final r = RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(22));
-  canvas.drawRRect(r, Paint()..color = CN.graphite.withValues(alpha: opacity));
+  canvas.drawRRect(r, Paint()..color = CN.surface.withValues(alpha: opacity));
   canvas.drawRRect(
     r,
     Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1
-      ..color = CN.pearl.withValues(alpha: 0.08 * opacity),
+      ..color = CN.text.withValues(alpha: 0.08 * opacity),
   );
   final dash = Paint()
-    ..color = CN.pearl.withValues(alpha: 0.09 * opacity)
+    ..color = CN.text.withValues(alpha: 0.09 * opacity)
     ..strokeWidth = 1;
   const seg = 7.0, gap = 6.0;
   for (var x = 0.0; x < size.width; x += seg + gap) {
@@ -228,7 +228,7 @@ class _StrokeOrderPlayerState extends State<StrokeOrderPlayer> with SingleTicker
             ),
           ),
           const SizedBox(height: 6),
-          Text('خط ${faDigits(math.min(_current + 1, n))} از ${faDigits(n)}', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+          Text('خط ${faDigits(math.min(_current + 1, n))} از ${faDigits(n)}', style: TextStyle(fontSize: 12, color: CN.textDim)),
         ],
       ],
     );
@@ -249,7 +249,7 @@ class _CtlButton extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: Material(
-        color: big ? CN.crimson : CN.graphiteHigh,
+        color: big ? CN.primary : CN.surfaceHigh,
         shape: const CircleBorder(),
         child: InkWell(
           customBorder: const CircleBorder(),
@@ -258,7 +258,7 @@ class _CtlButton extends StatelessWidget {
             dimension: s,
             child: Center(
               child: icon != null
-                  ? Icon(icon, color: CN.pearl, size: big ? 30 : 22)
+                  ? Icon(icon, color: CN.text, size: big ? 30 : 22)
                   : Text(label!, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13)),
             ),
           ),
@@ -286,7 +286,7 @@ class _PlayerPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..strokeWidth = 5.2
-      ..color = CN.pearl.withValues(alpha: 0.10);
+      ..color = CN.text.withValues(alpha: 0.10);
     for (final s in t.strokes) {
       canvas.drawPath(s.path, ghost);
     }
@@ -302,7 +302,7 @@ class _PlayerPainter extends CustomPainter {
       final m = metrics[i];
       final part = m.extractPath(0, m.length * p);
       final active = i == current;
-      ink.color = active ? CN.crimson : CN.pearl;
+      ink.color = active ? CN.primary : CN.text;
       if (active) {
         canvas.drawPath(
           part,
@@ -310,7 +310,7 @@ class _PlayerPainter extends CustomPainter {
             ..style = PaintingStyle.stroke
             ..strokeCap = StrokeCap.round
             ..strokeWidth = 9
-            ..color = CN.crimson.withValues(alpha: 0.18)
+            ..color = CN.primary.withValues(alpha: 0.18)
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 3),
         );
       }
@@ -319,8 +319,8 @@ class _PlayerPainter extends CustomPainter {
       if (active) {
         final tan = m.getTangentForOffset(m.length * p);
         if (tan != null) {
-          canvas.drawCircle(tan.position, 3.4, Paint()..color = CN.pearl);
-          canvas.drawCircle(tan.position, 2.0, Paint()..color = CN.crimson);
+          canvas.drawCircle(tan.position, 3.4, Paint()..color = CN.text);
+          canvas.drawCircle(tan.position, 2.0, Paint()..color = CN.primary);
         }
       }
     }
@@ -332,7 +332,7 @@ class _PlayerPainter extends CustomPainter {
       final m = metrics[i];
       final start = m.getTangentForOffset(0)?.position;
       if (start != null) {
-        canvas.drawCircle(start, 2.6, Paint()..color = (i == next || i == current) ? CN.crimson : CN.gold.withValues(alpha: 0.85));
+        canvas.drawCircle(start, 2.6, Paint()..color = (i == next || i == current) ? CN.primary : CN.accent.withValues(alpha: 0.85));
       }
       if (i == current || (i == next && progress[i] == 0)) {
         paintDirectionArrow(
@@ -340,7 +340,7 @@ class _PlayerPainter extends CustomPainter {
           m,
           Paint()
             ..strokeWidth = 1.1
-            ..color = CN.gold.withValues(alpha: 0.95),
+            ..color = CN.accent.withValues(alpha: 0.95),
         );
       }
       if (i < numbers.length) {
@@ -348,7 +348,7 @@ class _PlayerPainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
             text: '${i + 1}',
-            style: TextStyle(fontSize: 7.2, fontWeight: FontWeight.w800, color: i == current ? CN.crimson : CN.gold, fontFamily: CN.faFont),
+            style: TextStyle(fontSize: 7.2, fontWeight: FontWeight.w800, color: i == current ? CN.primary : CN.accent, fontFamily: CN.faFont),
           ),
           textDirection: TextDirection.ltr,
         )..layout();
@@ -533,28 +533,28 @@ class _PracticePainter extends CustomPainter {
           ..strokeJoin = StrokeJoin.round
           ..strokeWidth = r == null ? 6 : 6.5
           ..color = r == null
-              ? CN.pearl.withValues(alpha: 0.09)
+              ? CN.text.withValues(alpha: 0.09)
               : isWeak
-              ? CN.crimson.withValues(alpha: 0.28 + 0.22 * math.sin(pulse * math.pi * 2).abs())
-              : CN.gold.withValues(alpha: 0.22);
+              ? CN.primary.withValues(alpha: 0.28 + 0.22 * math.sin(pulse * math.pi * 2).abs())
+              : CN.accent.withValues(alpha: 0.22);
         canvas.drawPath(template.strokes[i].path, p);
         if (r != null && isWeak) {
           final m = template.strokes[i].path.computeMetrics().first;
           final s = m.getTangentForOffset(0)?.position;
-          if (s != null) canvas.drawCircle(s, 2.8, Paint()..color = CN.crimson);
+          if (s != null) canvas.drawCircle(s, 2.8, Paint()..color = CN.primary);
           paintDirectionArrow(
             canvas,
             m,
             Paint()
               ..strokeWidth = 1.2
-              ..color = CN.crimson,
+              ..color = CN.primary,
           );
           if (i < template.set.numberPositions.length) {
             final (x, y) = template.set.numberPositions[i];
             final tp = TextPainter(
               text: TextSpan(
                 text: '${i + 1}',
-                style: TextStyle(fontSize: 8, fontWeight: FontWeight.w900, color: CN.crimsonText),
+                style: TextStyle(fontSize: 8, fontWeight: FontWeight.w900, color: CN.primaryText),
               ),
               textDirection: TextDirection.ltr,
             )..layout();
@@ -592,7 +592,7 @@ class _PracticePainter extends CustomPainter {
     }
 
     for (var i = 0; i < strokes.length; i++) {
-      final color = r == null ? CN.pearl : (badUser.contains(i) ? CN.crimson.withValues(alpha: 0.9) : CN.pearl.withValues(alpha: 0.92));
+      final color = r == null ? CN.text : (badUser.contains(i) ? CN.primary.withValues(alpha: 0.9) : CN.text.withValues(alpha: 0.92));
       drawStroke(strokes[i], color);
     }
     final a = active;
@@ -603,7 +603,7 @@ class _PracticePainter extends CustomPainter {
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
         ..strokeWidth = ink.strokeWidth * 2.2
-        ..color = CN.crimson.withValues(alpha: 0.35)
+        ..color = CN.primary.withValues(alpha: 0.35)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
       if (a.length > 1) {
         final gp = Path()..moveTo(a.first.dx, a.first.dy);
@@ -612,7 +612,7 @@ class _PracticePainter extends CustomPainter {
         }
         canvas.drawPath(gp, glow);
       }
-      drawStroke(a, CN.pearl);
+      drawStroke(a, CN.text);
     }
   }
 
@@ -632,7 +632,7 @@ class StrokeGlyph extends StatelessWidget {
   @override
   Widget build(BuildContext context) => SizedBox.square(
     dimension: size,
-    child: CustomPaint(painter: _GlyphPainter(template, color ?? CN.pearl, numbers, paper)),
+    child: CustomPaint(painter: _GlyphPainter(template, color ?? CN.text, numbers, paper)),
   );
 }
 
@@ -663,7 +663,7 @@ class _GlyphPainter extends CustomPainter {
         final tp = TextPainter(
           text: TextSpan(
             text: '${i + 1}',
-            style: const TextStyle(fontSize: 7, fontWeight: FontWeight.w800, color: CN.gold),
+            style: TextStyle(fontSize: 7, fontWeight: FontWeight.w800, color: CN.accent),
           ),
           textDirection: TextDirection.ltr,
         )..layout();

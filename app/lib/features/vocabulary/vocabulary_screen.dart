@@ -22,9 +22,9 @@ class VocabularyScreen extends StatelessWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('واژگان من'),
-          bottom: const TabBar(
-            indicatorColor: CN.crimson,
-            labelColor: CN.pearl,
+          bottom: TabBar(
+            indicatorColor: CN.primary,
+            labelColor: CN.text,
             labelStyle: TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w800),
             tabs: [
               Tab(text: 'واژه‌های ذخیره‌شده'),
@@ -60,13 +60,13 @@ class _ReviewBanner extends StatelessWidget {
     final stats = user.reviewStats();
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: CN.card(glow: due > 0 ? CN.gold : null, border: due > 0 ? CN.gold.withValues(alpha: 0.4) : null),
+      decoration: CN.card(glow: due > 0 ? CN.accent : null, border: due > 0 ? CN.accent.withValues(alpha: 0.4) : null),
       child: Row(
         children: [
           Icon(
             Icons.style_rounded,
             size: 36,
-            color: due > 0 ? CN.gold : CN.pearlDim,
+            color: due > 0 ? CN.accent : CN.textDim,
           ).animate(onPlay: (c) => due > 0 ? c.repeat(reverse: true) : null).rotate(begin: -0.03, end: 0.03, duration: 900.ms),
           const SizedBox(width: 14),
           Expanded(
@@ -80,7 +80,7 @@ class _ReviewBanner extends StatelessWidget {
                 if (collectionId == null)
                   Text(
                     'تسلط: ${faDigits(stats.mastered)} از ${faDigits(stats.total)} واژه',
-                    style: TextStyle(fontSize: 12, color: CN.pearlDim),
+                    style: TextStyle(fontSize: 12, color: CN.textDim),
                   ),
               ],
             ),
@@ -127,8 +127,8 @@ class _WordList extends StatelessWidget {
               alignment: AlignmentDirectional.centerEnd,
               padding: const EdgeInsets.symmetric(horizontal: 20),
               margin: const EdgeInsets.only(bottom: 10),
-              decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(20)),
-              child: const Icon(Icons.delete_outline_rounded, color: CN.crimson),
+              decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(20)),
+              child: Icon(Icons.delete_outline_rounded, color: CN.primary),
             ),
             onDismissed: (_) {
               Haptics.light();
@@ -145,7 +145,7 @@ class _WordList extends StatelessWidget {
               onTap: () => Navigator.of(context).push(cnRoute(EntryDetailScreen(entryId: items[i].id))),
               trailing: IconButton(
                 tooltip: 'مجموعه‌ها',
-                icon: Icon(Icons.playlist_add_rounded, color: CN.pearlDim),
+                icon: Icon(Icons.playlist_add_rounded, color: CN.textDim),
                 onPressed: () => showCollectionsSheet(context, user, items[i].id),
               ),
             ),
@@ -165,7 +165,7 @@ class _Collections extends StatelessWidget {
     return showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: CN.graphite,
+        backgroundColor: CN.surface,
         title: const Text('نام مجموعه'),
         content: TextField(
           controller: c,
@@ -212,10 +212,10 @@ class _Collections extends StatelessWidget {
                     width: 46,
                     height: 46,
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
+                    decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
                     child: Text(
                       '集',
-                      style: JaText.style(size: 22, weight: FontWeight.w700, color: CN.crimson),
+                      style: JaText.style(size: 22, weight: FontWeight.w700, color: CN.primary),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -226,13 +226,13 @@ class _Collections extends StatelessWidget {
                         Text(cols[i].name, style: const TextStyle(fontWeight: FontWeight.w800)),
                         Text(
                           '${faDigits(cols[i].count)} واژه · ${faDigits(user.dueCount(collectionId: cols[i].id))} برای مرور',
-                          style: TextStyle(fontSize: 12, color: CN.pearlDim),
+                          style: TextStyle(fontSize: 12, color: CN.textDim),
                         ),
                       ],
                     ),
                   ),
                   PopupMenuButton<String>(
-                    color: CN.graphite,
+                    color: CN.surface,
                     onSelected: (v) async {
                       if (v == 'rename') {
                         final n = await _askName(context, initial: cols[i].name);

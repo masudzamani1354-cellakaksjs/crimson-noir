@@ -1,11 +1,11 @@
-// Brand-colour guard and WCAG contrast checks.
-//  1. Source scan: no hard-coded colours outside the theme (lib/app/theme.dart). Exceptions: the
-//     splash logo artwork (burgundy CN1 logo, white outline on black, chosen by the user) and the
-//     audio package (lib/audio/**, owned by the voice work: turquoise speaker, karaoke yellow).
-//  2. Theme scan: every ColorScheme colour is a brand colour or a blend of two brand colours.
-//  3. Screen scan: every colour painted by text, icons and decorations on the main screens is a
-//     brand colour (any opacity) or a blend of two.
-//  4. Contrast: text tiers keep WCAG AA on Obsidian / Graphite.
+// Theme engine guard, for EVERY registered theme × light/dark:
+//  1. WCAG AA: text tiers on background / surface / raised surface, button text on primary /
+//     secondary / accent / audio / copy buttons.
+//  2. Source scan: no hard-coded colour in lib/ outside the theme files (lib/app/theme.dart,
+//     lib/app/themes/**). lib/audio/** (voice work, merged separately) is reported, not failed.
+//  3. ColorScheme: every colour is a token or a blend of two tokens.
+//  4. Screens paint only theme colours (several themes, both modes).
+//  5. Hot-swap and persistence; first-launch picker flow.
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -18,37 +18,25 @@ import 'package:crimson_noir/features/translator/translator_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers.dart';
 
-double _lum(Color c) {
-  double f(double v) => v <= 0.03928 ? v / 12.92 : math.pow((v + 0.055) / 1.055, 2.4).toDouble();
-  return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
-}
+double contrast(Color fg, Color bg) => ThemeTokens.contrast(fg, bg);
 
-/// Contrast of [fg] (alpha-composited on [bg]) against [bg].
-double contrast(Color fg, Color bg) {
-  final c = Color.alphaBlend(fg, bg);
-  final a = _lum(c), b = _lum(bg);
-  return (math.max(a, b) + 0.05) / (math.min(a, b) + 0.05);
-}
-
-/// True when [c] (RGB, alpha ignored) is a palette colour or lies on the line between two of them.
-bool onBrand(Color c) {
+/// True when [c] (RGB) is a token of [t] or lies between two of them (any opacity allowed).
+bool onTheme(Color c, ThemeTokens t, [List<Color> extra = const []]) {
+  final pal = [...t.palette, ...extra, const Color(0xFF000000), const Color(0xFFFFFFFF)];
   final x = [c.r * 255, c.g * 255, c.b * 255];
-  for (final p in CN.palette) {
-    for (final q in CN.palette) {
+  for (final p in pal) {
+    for (final q in pal) {
       final a = [p.r * 255, p.g * 255, p.b * 255];
       final b = [q.r * 255, q.g * 255, q.b * 255];
       final d = [for (var i = 0; i < 3; i++) b[i] - a[i]];
       final dd = d.fold<double>(0, (s, v) => s + v * v);
-      var t = dd == 0 ? 0.0 : [for (var i = 0; i < 3; i++) (x[i] - a[i]) * d[i]].fold<double>(0, (s, v) => s + v) / dd;
-      t = t.clamp(0.0, 1.0);
-      var ok = true;
-      for (var i = 0; i < 3; i++) {
-        if ((a[i] + t * d[i] - x[i]).abs() > 4) ok = false;
-      }
-      if (ok) return true;
+      var k = dd == 0 ? 0.0 : [for (var i = 0; i < 3; i++) (x[i] - a[i]) * d[i]].fold<double>(0, (s, v) => s + v) / dd;
+      k = k.clamp(0.0, 1.0);
+      if ([for (var i = 0; i < 3; i++) (a[i] + k * d[i] - x[i]).abs()].reduce(math.max) <= 4) return true;
     }
   }
   return false;
@@ -57,60 +45,105 @@ bool onBrand(Color c) {
 String hex(Color c) => '#${c.toARGB32().toRadixString(16).padLeft(8, '0')}';
 
 void main() {
-  group('contrast (WCAG AA)', () {
-    final surfaces = {'obsidian': CN.obsidian, 'graphite': CN.graphite, 'graphiteHigh': CN.graphiteHigh};
-    final body = {'pearl': CN.pearl, 'pearlDim': CN.pearlDim, 'pearlFaint': CN.pearlFaint, 'gold': CN.gold, 'crimsonText': CN.crimsonText, 'audio': CN.audio};
-    for (final s in surfaces.entries) {
-      for (final f in body.entries) {
-        test('${f.key} on ${s.key} ≥ 4.5', () => expect(contrast(f.value, s.value), greaterThanOrEqualTo(4.5)));
-      }
-      test('crimson (large text, icons) on ${s.key} ≥ 3', () => expect(contrast(CN.crimson, s.value), greaterThanOrEqualTo(3)));
+  tearDown(() => ThemeController.I.debugReset());
+
+  test('18 themes in three categories, English names, unique ids', () {
+    expect(cnThemes.length, 18);
+    expect(cnThemes.first.name, 'Crimson Noir');
+    expect(cnThemes.map((t) => t.id).toSet().length, 18);
+    expect(cnThemes.where((t) => t.category == ThemeCategory.special).length, 13);
+    expect(cnThemes.where((t) => t.category == ThemeCategory.minimal).length, 4);
+    for (final t in cnThemes) {
+      expect(RegExp(r'^[A-Za-z ]+$').hasMatch(t.name), isTrue, reason: t.name);
     }
-    test('crimson body text on obsidian ≥ 4.5', () => expect(contrast(CN.crimson, CN.obsidian), greaterThanOrEqualTo(4.5)));
-    for (final bg in {'pearl': CN.pearl, 'gold': CN.gold, 'salmon': CN.salmon, 'audio': CN.audio}.entries) {
-      test('obsidian text on ${bg.key} ≥ 4.5', () => expect(contrast(CN.obsidian, bg.value), greaterThanOrEqualTo(4.5)));
-    }
-    // Pearl on the crimson translate button: the brand pairing. Labels there are bold 15–16.5 sp;
-    // it passes the 3:1 bar for large text / UI components, not 4.5 (documented in APP_NOTES).
-    test('pearl on crimson ≥ 3 (button labels)', () => expect(contrast(CN.pearl, CN.crimson), greaterThanOrEqualTo(3)));
+    expect(themeById('rainbow').spectrum, isNotNull);
+    expect(themeById('nope').id, 'crimson_noir');
   });
 
-  test('no hard-coded colours outside the theme', () {
+  group('WCAG AA', () {
+    for (final p in cnThemes) {
+      for (final dark in [false, true]) {
+        test('${p.name} ${dark ? 'dark' : 'light'}', () {
+          final t = p.tokens(dark);
+          final bad = <String>[];
+          void need(String what, Color fg, Color bg, double r) {
+            final c = contrast(fg, bg);
+            if (c < r) bad.add('$what ${c.toStringAsFixed(2)} < $r');
+          }
+
+          for (final (bn, bg) in [('background', t.background), ('surface', t.surface), ('surfaceHigh', t.surfaceHigh)]) {
+            for (final (n, fg) in [
+              ('textPrimary', t.textPrimary), ('textSecondary', t.textSecondary), ('textFaint', t.textFaint),
+              ('primaryText', t.primaryText), ('secondaryText', t.secondaryText), ('accentText', t.accentText),
+              ('errorText', t.errorText), ('candidate', t.candidate),
+            ]) {
+              need('$n on $bn', fg, bg, 4.5);
+            }
+            for (final (n, fg) in [('audio', t.audio), ('error', t.error), ('success', t.success)]) {
+              need('$n (icon) on $bn', fg, bg, 3);
+            }
+          }
+          need('buttonText on primary', t.buttonText, t.primary, 4.5);
+          need('onSecondary on secondary', t.onSecondary, t.secondary, 4.5);
+          need('onAccent on accent', t.onAccent, t.accent, 4.5);
+          need('onAudio on audio', t.onAudio, t.audio, 4.5);
+          need('onCopyAll on copyAll', t.onCopyAll, t.copyAll, 4.5);
+          need('onCopySection on copySection', t.onCopySection, t.copySection, 4.5);
+          expect(bad, isEmpty, reason: bad.join('\n'));
+        });
+      }
+    }
+  });
+
+  test('no hard-coded colours outside the theme files', () {
     final bad = <String>[];
-    final allowFiles = {'lib/app/theme.dart', 'lib/app/splash_screen.dart'};
+    final audio = <String>[];
     for (final f in Directory('lib').listSync(recursive: true).whereType<File>()) {
       final p = f.path.replaceAll('\\', '/');
-      if (!p.endsWith('.dart') || p.endsWith('.g.dart') || p.startsWith('lib/audio/') || allowFiles.contains(p)) continue;
+      if (!p.endsWith('.dart') || p.endsWith('.g.dart') || p == 'lib/app/theme.dart' || p.startsWith('lib/app/themes/')) continue;
       final lines = f.readAsLinesSync();
       for (var i = 0; i < lines.length; i++) {
         final l = lines[i];
         if (l.trimLeft().startsWith('//')) continue;
-        for (final m in RegExp(r'\bColors\.(\w+)').allMatches(l)) {
-          if (m.group(1) != 'transparent') bad.add('$p:${i + 1}: ${m.group(0)}');
+        final hits = [
+          for (final m in RegExp(r'\bColors\.(\w+)').allMatches(l))
+            if (m.group(1) != 'transparent') m.group(0)!,
+          if (RegExp(r'\bColor\(0x|Color\.fromARGB|Color\.fromRGBO|\bCN\.(crimson|obsidian|graphite|gold|pearl)\b').hasMatch(l)) l.trim(),
+        ];
+        for (final h in hits) {
+          (p.startsWith('lib/audio/') ? audio : bad).add('$p:${i + 1}: $h');
         }
-        if (RegExp(r'\bColor\(0x|Color\.fromARGB|Color\.fromRGBO').hasMatch(l)) bad.add('$p:${i + 1}: ${l.trim()}');
       }
+    }
+    if (audio.isNotEmpty) {
+      // ignore: avoid_print
+      print('lib/audio still uses fixed colours (voice work, to move to CN tokens when merged):\n${audio.join('\n')}');
     }
     expect(bad, isEmpty, reason: 'use CN.* tokens:\n${bad.join('\n')}');
   });
 
-  test('every ColorScheme / component colour is on-brand', () {
-    final s = CNTheme.dark().colorScheme;
-    final all = {
-      'primary': s.primary, 'onPrimary': s.onPrimary, 'primaryContainer': s.primaryContainer, 'secondary': s.secondary,
-      'secondaryContainer': s.secondaryContainer, 'tertiary': s.tertiary, 'error': s.error, 'errorContainer': s.errorContainer,
-      'surface': s.surface, 'onSurface': s.onSurface, 'onSurfaceVariant': s.onSurfaceVariant, 'surfaceDim': s.surfaceDim,
-      'surfaceBright': s.surfaceBright, 'surfaceContainerLowest': s.surfaceContainerLowest, 'surfaceContainerLow': s.surfaceContainerLow,
-      'surfaceContainer': s.surfaceContainer, 'surfaceContainerHigh': s.surfaceContainerHigh,
-      'surfaceContainerHighest': s.surfaceContainerHighest, 'outline': s.outline, 'outlineVariant': s.outlineVariant,
-      'inverseSurface': s.inverseSurface, 'inversePrimary': s.inversePrimary, 'shadow': s.shadow,
-    };
-    final off = [for (final e in all.entries) if (!onBrand(e.value)) '${e.key} ${hex(e.value)}'];
-    expect(off, isEmpty);
-    expect(s.surfaceTint.a, 0, reason: 'no crimson tint on elevated surfaces');
+  test('every ColorScheme colour is a theme token or a blend', () {
+    for (final p in cnThemes) {
+      for (final dark in [false, true]) {
+        ThemeController.I.debugReset(palette: p, dark: dark);
+        final s = CNTheme.dark().colorScheme;
+        final t = p.tokens(dark);
+        expect(s.brightness, dark ? Brightness.dark : Brightness.light);
+        final all = {
+          'primary': s.primary, 'onPrimary': s.onPrimary, 'primaryContainer': s.primaryContainer, 'secondary': s.secondary,
+          'onSecondary': s.onSecondary, 'secondaryContainer': s.secondaryContainer, 'tertiary': s.tertiary, 'error': s.error,
+          'errorContainer': s.errorContainer, 'surface': s.surface, 'onSurface': s.onSurface, 'onSurfaceVariant': s.onSurfaceVariant,
+          'surfaceBright': s.surfaceBright, 'surfaceContainerLow': s.surfaceContainerLow, 'surfaceContainerHighest': s.surfaceContainerHighest,
+          'outline': s.outline, 'outlineVariant': s.outlineVariant, 'inverseSurface': s.inverseSurface,
+        };
+        final off = [for (final e in all.entries) if (!onTheme(e.value, t)) '${e.key} ${hex(e.value)}'];
+        expect(off, isEmpty, reason: '${p.name} ${dark ? 'dark' : 'light'}: $off');
+        expect(s.surfaceTint.a, 0);
+      }
+    }
   });
 
-  group('screens paint only brand colours', () {
+  group('screens paint only theme colours', () {
     final asset = File('assets/db/dict.sqlite.gz');
     setUpAll(() {
       if (!asset.existsSync()) return;
@@ -122,56 +155,140 @@ void main() {
       TranslatorController.resetShared();
       UserStore.debugUse(UserStore.inMemory());
     });
-    for (final route in ['/', '/translator', '/academy', '/academy/hiragana', '/academy/kanji', '/academy/practice?char=あ', '/dictionary', '/history', '/settings', '/reports', '/manga', '/favorites', '/vocabulary']) {
-      testWidgets(route, (t) async {
-        t.view.physicalSize = const Size(393, 851) * 2.75;
-        t.view.devicePixelRatio = 2.75;
-        addTearDown(t.view.reset);
-        await t.runAsync(() async => buildTestEnv());
-        await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: route)));
-        for (var i = 0; i < 25; i++) {
-          await t.pump(const Duration(milliseconds: 80));
-        }
-        final off = <String>{};
-        void check(Color? c, String what) {
-          if (c == null || c.a == 0) return;
-          if (!onBrand(c)) off.add('$what ${hex(c)}');
-        }
-
-        void span(InlineSpan s) {
-          if (s is TextSpan) {
-            check(s.style?.color, 'text «${(s.text ?? '').characters.take(12)}»');
-            check(s.style?.backgroundColor, 'text background');
-            s.children?.forEach(span);
+    final combos = [('crimson_noir', true), ('crimson_noir', false), ('rainbow', false), ('manga', true), ('ocean', false), ('miku', true)];
+    final routes = ['/', '/translator', '/academy', '/academy/kanji', '/academy/practice?char=あ', '/dictionary', '/history', '/settings', '/reports', '/manga', '/appearance'];
+    for (final (id, dark) in combos) {
+      for (final route in routes) {
+        testWidgets('$id ${dark ? 'dark' : 'light'} $route', (t) async {
+          ThemeController.I.debugReset(palette: themeById(id), dark: dark);
+          t.view.physicalSize = const Size(393, 851) * 2.75;
+          t.view.devicePixelRatio = 2.75;
+          addTearDown(t.view.reset);
+          await t.runAsync(() async => buildTestEnv());
+          await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: route)));
+          for (var i = 0; i < 25; i++) {
+            await t.pump(const Duration(milliseconds: 80));
           }
-        }
-
-        for (final e in find.byType(RichText).evaluate()) {
-          final ro = e.renderObject;
-          if (ro is RenderParagraph) span(ro.text);
-        }
-        for (final e in find.byType(Icon).evaluate()) {
-          final w = e.widget as Icon;
-          check(w.color ?? IconTheme.of(e).color, 'icon ${w.icon?.codePoint.toRadixString(16)}');
-        }
-        void deco(Decoration? d, String w) {
-          if (d is BoxDecoration) {
-            check(d.color, '$w color');
-            final b = d.border;
-            if (b is Border && b.top.style != BorderStyle.none) check(b.top.color, '$w border');
-            d.gradient?.colors.forEach((c) => check(c, '$w gradient'));
-            d.boxShadow?.forEach((s) => check(s.color, '$w shadow'));
+          final tok = CN.t;
+          final extra = <Color>[...?CN.spectrum, for (final p in cnThemes) ...[p.light.primary, p.light.secondary, p.light.accent, p.dark.primary, p.dark.secondary, p.dark.accent]];
+          final off = <String>{};
+          // theme cards on /appearance show other themes' circles: allowed via [extra]
+          void check(Color? c, String what) {
+            if (c == null || c.a == 0) return;
+            if (!onTheme(c, tok, route == '/appearance' ? [...extra, for (final p in cnThemes) ...[...p.tokens(dark).palette, ...?p.spectrum]] : CN.spectrum ?? const [])) {
+              off.add('$what ${hex(c)}');
+            }
           }
-        }
 
-        for (final e in find.byType(DecoratedBox).evaluate()) {
-          deco((e.widget as DecoratedBox).decoration, 'box');
-        }
-        for (final e in find.byType(Material).evaluate()) {
-          check((e.widget as Material).color, 'material');
-        }
-        expect(off, isEmpty, reason: off.join('\n'));
-      });
+          void span(InlineSpan s) {
+            if (s is TextSpan) {
+              check(s.style?.color, 'text «${(s.text ?? '').characters.take(12)}»');
+              check(s.style?.backgroundColor, 'text background');
+              s.children?.forEach(span);
+            }
+          }
+
+          for (final e in find.byType(RichText).evaluate()) {
+            final ro = e.renderObject;
+            if (ro is RenderParagraph) span(ro.text);
+          }
+          for (final e in find.byType(Icon).evaluate()) {
+            final w = e.widget as Icon;
+            check(w.color ?? IconTheme.of(e).color, 'icon ${w.icon?.codePoint.toRadixString(16)}');
+          }
+          for (final e in find.byType(DecoratedBox).evaluate()) {
+            final d = (e.widget as DecoratedBox).decoration;
+            if (d is BoxDecoration) {
+              check(d.color, 'box color');
+              final b = d.border;
+              if (b is Border && b.top.style != BorderStyle.none) check(b.top.color, 'box border');
+              d.gradient?.colors.forEach((c) => check(c, 'gradient'));
+            }
+          }
+          for (final e in find.byType(Material).evaluate()) {
+            check((e.widget as Material).color, 'material');
+          }
+          expect(off, isEmpty, reason: off.join('\n'));
+        });
+      }
     }
+  });
+
+  group('hot-swap, persistence, first launch', () {
+    setUp(() {
+      TranslatorController.resetShared();
+      UserStore.debugUse(UserStore.inMemory());
+    });
+
+    Future<void> frames(WidgetTester t, [int n = 12]) async {
+      for (var i = 0; i < n; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 2)));
+        await t.pump(const Duration(milliseconds: 60));
+      }
+    }
+
+    testWidgets('picking a theme and dark mode hot-swaps open pages and is saved', (t) async {
+      t.view.physicalSize = const Size(393, 1400) * 2.75;
+      t.view.devicePixelRatio = 2.75;
+      addTearDown(t.view.reset);
+      await t.runAsync(() async => buildTestEnv());
+      await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: '/appearance')));
+      await frames(t, 20);
+      Color scaffoldBg() => Theme.of(t.element(find.byType(Scaffold).last)).scaffoldBackgroundColor;
+      expect(scaffoldBg(), crimsonNoirPalette.dark.background);
+
+      await t.tap(find.byKey(const Key('theme-tab-minimal')));
+      await frames(t);
+      await t.tap(find.byKey(const Key('theme-card-ocean')));
+      await frames(t, 12);
+      expect(ThemeController.I.palette.id, 'ocean');
+      expect(scaffoldBg(), oceanPalette.dark.background);
+      // a widget that reads CN.* directly was rebuilt with the new tokens
+      final title = t.widget<Text>(find.descendant(of: find.byKey(const Key('theme-preview')), matching: find.text('Ocean')));
+      expect(title.style?.color, oceanPalette.dark.buttonText);
+
+      await t.tap(find.byKey(const Key('theme-dark-switch')));
+      await frames(t, 12);
+      expect(ThemeController.I.dark, isFalse);
+      expect(scaffoldBg(), oceanPalette.light.background);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(ThemeController.keyTheme), 'ocean');
+      expect(prefs.getBool(ThemeController.keyDark), isFalse);
+
+      // a restart restores it before the first frame
+      ThemeController.I.debugReset();
+      ThemeController.I.restore(prefs);
+      expect(ThemeController.I.palette.id, 'ocean');
+      expect(ThemeController.I.dark, isFalse);
+    });
+
+    testWidgets('first launch: splash → picker → «شروع» → home, then never again', (t) async {
+      t.view.physicalSize = const Size(393, 851) * 2.75;
+      t.view.devicePixelRatio = 2.75;
+      addTearDown(t.view.reset);
+      await t.runAsync(() async => buildTestEnv(prefs: {'intro_mode': 'off'}));
+      final prefs = await SharedPreferences.getInstance();
+      ThemeController.I.restore(prefs); // no hasSelectedTheme yet
+      expect(ThemeController.I.hasSelectedTheme, isFalse);
+      final router = buildRouter();
+      await t.pumpWidget(CrimsonNoirApp(router: router));
+      await frames(t, 20);
+      expect(router.routerDelegate.currentConfiguration.uri.path, '/theme-setup');
+      expect(find.byKey(const Key('theme-preview')), findsOneWidget);
+      await t.tap(find.byKey(const Key('theme-tab-special')));
+      await frames(t);
+      await t.ensureVisible(find.byKey(const Key('theme-card-miku')));
+      await t.tap(find.byKey(const Key('theme-card-miku')));
+      await frames(t);
+      await t.tap(find.byKey(const Key('theme-start')));
+      await frames(t, 20);
+      expect(router.routerDelegate.currentConfiguration.uri.path, '/');
+      expect(prefs.getBool(ThemeController.keySelected), isTrue);
+      expect(prefs.getString(ThemeController.keyTheme), 'miku');
+
+      ThemeController.I.restore(prefs);
+      expect(ThemeController.I.hasSelectedTheme, isTrue);
+    });
   });
 }

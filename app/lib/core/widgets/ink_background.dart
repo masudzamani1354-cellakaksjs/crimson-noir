@@ -84,7 +84,7 @@ class _InkPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.drawRect(Offset.zero & size, Paint()..color = CN.obsidian);
+    canvas.drawRect(Offset.zero & size, Paint()..color = CN.bg);
     final a = t * 2 * math.pi;
 
     void blob(double cx, double cy, double rad, double alpha) {
@@ -93,9 +93,9 @@ class _InkPainter extends CustomPainter {
       final p = Paint()
         ..shader = RadialGradient(
           colors: [
-            CN.crimson.withValues(alpha: alpha),
-            CN.crimson.withValues(alpha: alpha * 0.35),
-            CN.crimson.withValues(alpha: 0),
+            CN.primary.withValues(alpha: alpha),
+            CN.primary.withValues(alpha: alpha * 0.35),
+            CN.primary.withValues(alpha: 0),
           ],
           stops: const [0, 0.45, 1],
         ).createShader(Rect.fromCircle(center: center, radius: r));
@@ -115,7 +115,7 @@ class _InkPainter extends CustomPainter {
         Offset(x * size.width, y * size.height),
         m.r,
         Paint()
-          ..color = CN.gold.withValues(alpha: 0.35 * twinkle)
+          ..color = CN.accent.withValues(alpha: 0.35 * twinkle)
           ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2),
       );
     }
@@ -132,7 +132,7 @@ class _InkPainter extends CustomPainter {
           style: TextStyle(
             fontFamily: CN.jaFont,
             fontSize: 34 + (i % 3) * 14.0,
-            color: CN.pearl.withValues(alpha: opacity.clamp(0, 1)),
+            color: CN.text.withValues(alpha: opacity.clamp(0, 1)),
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -150,7 +150,7 @@ class _InkPainter extends CustomPainter {
       Paint()
         ..shader = RadialGradient(
           radius: 1.1,
-          colors: [CN.obsidian.withValues(alpha: 0), CN.obsidian.withValues(alpha: 0.75)],
+          colors: [CN.bg.withValues(alpha: 0), CN.bg.withValues(alpha: 0.75)],
         ).createShader(Offset.zero & size),
     );
   }

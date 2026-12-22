@@ -7,18 +7,17 @@ import 'package:flutter/services.dart';
 import 'app/app.dart';
 import 'app/theme.dart';
 import 'core/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'romaji/romaji_engine.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setSystemUIOverlayStyle(
-    const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: CN.obsidian,
-      systemNavigationBarIconBrightness: Brightness.light,
-    ),
-  );
+  // restore the saved theme before the first frame, so even the splash is themed
+  try {
+    ThemeController.I.restore(await SharedPreferences.getInstance());
+  } catch (_) {}
+  applySystemBars();
+
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Vazirmatn'], await rootBundle.loadString('assets/fonts/OFL-Vazirmatn.txt'));
     yield LicenseEntryWithLineBreaks(['Noto Sans JP'], await rootBundle.loadString('assets/fonts/OFL-NotoSansJP.txt'));

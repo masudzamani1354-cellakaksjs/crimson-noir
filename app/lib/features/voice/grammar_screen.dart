@@ -27,7 +27,7 @@ class GrammarScreen extends StatelessWidget {
           child: Scaffold(
             appBar: AppBar(
               title: const Text('گرامر ژاپنی (JLPT)'),
-              bottom: TabBar(indicatorColor: CN.crimson, tabs: [
+              bottom: TabBar(indicatorColor: CN.primary, tabs: [
                 for (final l in levels)
                   Tab(text: '$l  ${pts.where((p) => p['level'] == l && p['ready'] == true).length}/${pts.where((p) => p['level'] == l).length}'),
               ]),
@@ -69,17 +69,17 @@ class _PointTile extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Directionality(textDirection: TextDirection.ltr, child: Text(pt['pattern'] as String, style: JaText.style(size: 17, weight: FontWeight.w700))),
-              Text(ready ? pt['meaning_fa'] as String : pt['meaning_en'] as String? ?? '', style: TextStyle(fontSize: 12.5, color: CN.pearl.withValues(alpha: 0.7))),
+              Text(ready ? pt['meaning_fa'] as String : pt['meaning_en'] as String? ?? '', style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.7))),
             ]),
           ),
           if (!ready)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: CN.gold.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
-              child: const Text('به‌زودی', style: TextStyle(color: CN.gold, fontSize: 12, fontWeight: FontWeight.w700)),
+              decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(8)),
+              child: Text('به‌زودی', style: TextStyle(color: CN.accent, fontSize: 12, fontWeight: FontWeight.w700)),
             )
           else
-            Icon(Icons.chevron_left_rounded, color: CN.pearl.withValues(alpha: 0.5)),
+            Icon(Icons.chevron_left_rounded, color: CN.text.withValues(alpha: 0.5)),
         ]),
       ),
     );
@@ -132,7 +132,7 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
-          Text(pt['meaning_fa'] as String, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.gold)),
+          Text(pt['meaning_fa'] as String, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.accent)),
           const SizedBox(height: 6),
           FaText(pt['explanation_fa'] as String, size: 15),
           CollapsibleSection(
@@ -166,7 +166,7 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
               ),
               const SizedBox(height: 8),
               _line(reg, clip: false),
-              Text('با هر صدای دلخواه پخش می‌شود (نگه‌داشتن دکمه‌ی بلندگو = انتخاب صدا). «آهسته» برای مبتدی‌ها.', style: TextStyle(fontSize: 11.5, color: CN.pearl.withValues(alpha: 0.55))),
+              Text('با هر صدای دلخواه پخش می‌شود (نگه‌داشتن دکمه‌ی بلندگو = انتخاب صدا). «آهسته» برای مبتدی‌ها.', style: TextStyle(fontSize: 11.5, color: CN.text.withValues(alpha: 0.55))),
             ]),
           ),
           CollapsibleSection(
@@ -182,7 +182,7 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
                 FilledButton(onPressed: _check, child: const Text('بررسی')),
                 const SizedBox(width: 10),
                 if (_answerOk != null)
-                  Text(_answerOk! ? 'درست است! 🎉' : 'نه هنوز؛ جواب نمونه را ببینید.', style: TextStyle(color: _answerOk! ? VoiceColors.turquoise : CN.crimson, fontWeight: FontWeight.w700)),
+                  Text(_answerOk! ? 'درست است! 🎉' : 'نه هنوز؛ جواب نمونه را ببینید.', style: TextStyle(color: _answerOk! ? CN.audio : CN.primary, fontWeight: FontWeight.w700)),
               ]),
               if (_answerOk == false) ...[const SizedBox(height: 6), _line({'ja': exr['answer_ja'], 'tok': exr['tok']}, clip: false)],
               const SizedBox(height: 8),
@@ -212,10 +212,10 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
                         alignment: AlignmentDirectional.centerStart,
                         side: BorderSide(
                           color: _picked[qi] == null
-                              ? CN.pearl.withValues(alpha: 0.2)
+                              ? CN.text.withValues(alpha: 0.2)
                               : oi == q['answer']
-                                  ? VoiceColors.turquoise
-                                  : (_picked[qi] == oi ? CN.crimson : CN.pearl.withValues(alpha: 0.2)),
+                                  ? CN.audio
+                                  : (_picked[qi] == oi ? CN.primary : CN.text.withValues(alpha: 0.2)),
                           width: 1.4,
                         ),
                       ),
@@ -229,7 +229,7 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
           ),
           for (final n in ((pt['notes_fa'] as List?) ?? const []).cast<String>()) GoldNote(text: n),
           const SizedBox(height: 10),
-          Text('محتوای این درس با هوش مصنوعی (gemini-3.1-flash-lite) تولید شده؛ روماجی از موتور خود برنامه است.', style: TextStyle(fontSize: 11, color: CN.pearl.withValues(alpha: 0.45))),
+          Text('محتوای این درس با هوش مصنوعی (gemini-3.1-flash-lite) تولید شده؛ روماجی از موتور خود برنامه است.', style: TextStyle(fontSize: 11, color: CN.text.withValues(alpha: 0.45))),
         ],
       ),
     );
@@ -239,10 +239,10 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
     final reviewed = (e['rv'] ?? 'ok') == 'ok';
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
-      decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         KaraokeBlock(japanese: e['ja'] as String, persian: e['fa'] as String?, tokens: e['tok'] == null ? null : tokensFromJson(e['tok'] as List), clipId: clip ? e['id'] as String? : null, jaSize: 18),
-        if (!reviewed) Text('خوانش بعضی واژه‌ها هنوز تأیید نشده است.', style: TextStyle(fontSize: 11, color: CN.gold.withValues(alpha: 0.8))),
+        if (!reviewed) Text('خوانش بعضی واژه‌ها هنوز تأیید نشده است.', style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.8))),
       ]),
     );
   }

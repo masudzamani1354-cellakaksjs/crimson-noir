@@ -90,12 +90,12 @@ class _KanaGridState extends State<_KanaGrid> {
       children: [
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: CN.card(glow: CN.crimson),
+          decoration: CN.card(glow: CN.primary),
           child: Row(
             children: [
               Text(
                 widget.script == 'katakana' ? 'カ' : 'か',
-                style: JaText.style(size: 46, weight: FontWeight.w700, color: CN.crimson),
+                style: JaText.style(size: 46, weight: FontWeight.w700, color: CN.primary),
               ).animate(onPlay: (c) => c.repeat(reverse: true)).rotate(begin: -0.02, end: 0.02, duration: 1800.ms, curve: Curves.easeInOut),
               const SizedBox(width: 14),
               Expanded(
@@ -106,7 +106,7 @@ class _KanaGridState extends State<_KanaGrid> {
                     const SizedBox(height: 4),
                     Text(
                       'حرف‌هایی که با امتیاز ۸۰ یا بیشتر بنویسید طلایی می‌شوند. تا حالا: ${faDigits(learned)} حرف',
-                      style: TextStyle(fontSize: 12, color: CN.pearlDim),
+                      style: TextStyle(fontSize: 12, color: CN.textDim),
                     ),
                   ],
                 ),
@@ -118,10 +118,10 @@ class _KanaGridState extends State<_KanaGrid> {
           const SizedBox(height: 18),
           Text(
             title,
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: CN.crimsonText),
+            style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: CN.primaryText),
           ),
           const SizedBox(height: 2),
-          Text(sub, style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+          Text(sub, style: TextStyle(fontSize: 12, color: CN.textDim)),
           const SizedBox(height: 10),
           Directionality(
             textDirection: TextDirection.ltr, // gojūon columns read a-i-u-e-o left to right
@@ -167,8 +167,8 @@ class _KanaCell extends StatelessWidget {
     final mastered = (score ?? 0) >= 80;
     return PressableCard(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          border: mastered ? CN.gold.withValues(alpha: 0.55) : null,
-          glow: mastered ? CN.gold : null,
+          border: mastered ? CN.accent.withValues(alpha: 0.55) : null,
+          glow: mastered ? CN.accent : null,
           onTap: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: kana))),
           child: SizedBox(
             height: 58,
@@ -186,14 +186,14 @@ class _KanaCell extends StatelessWidget {
                         style: JaText.style(
                           size: kana.length > 1 ? 22 : 28,
                           weight: FontWeight.w600,
-                          color: mastered ? CN.gold : CN.pearl,
+                          color: mastered ? CN.accent : CN.text,
                         ).copyWith(height: 1.25),
                       ),
                     ),
                   ),
                   Text(
                     kanaRomaji(kana),
-                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.pearlDim, height: 1.1),
+                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.textDim, height: 1.1),
                   ),
                 ],
               ),
@@ -286,8 +286,8 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                       child: ChoiceChip(
                         label: Text(label, style: const TextStyle(fontWeight: FontWeight.w700)),
                         selected: _level == lv,
-                        selectedColor: CN.crimson,
-                        backgroundColor: CN.graphite,
+                        selectedColor: CN.primary,
+                        backgroundColor: CN.surface,
                         onSelected: (_) {
                           _level = lv;
                           _load();
@@ -313,7 +313,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                   ),
                   if (!searching) ...[
                     const SizedBox(height: 2),
-                    Text(kanjiLevelSubtitle(_level, _items.length), style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+                    Text(kanjiLevelSubtitle(_level, _items.length), style: TextStyle(fontSize: 12, color: CN.textDim)),
                   ],
                 ],
               ),
@@ -335,7 +335,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
               final mastered = (_scores[k.literal] ?? 0) >= 80;
               return PressableCard(
                 padding: const EdgeInsets.all(4),
-                border: mastered ? CN.gold.withValues(alpha: 0.55) : null,
+                border: mastered ? CN.accent.withValues(alpha: 0.55) : null,
                 onTap: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: k.literal))),
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
@@ -348,7 +348,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                           type: MaterialType.transparency,
                           child: Text(
                             k.literal,
-                            style: JaText.style(size: 32, weight: FontWeight.w600, color: mastered ? CN.gold : CN.pearl),
+                            style: JaText.style(size: 32, weight: FontWeight.w600, color: mastered ? CN.accent : CN.text),
                           ),
                         ),
                       ),
@@ -362,7 +362,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                           },
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: TextStyle(fontSize: 10.5, color: CN.pearlDim),
+                          style: TextStyle(fontSize: 10.5, color: CN.textDim),
                         ),
                       ),
                     ],

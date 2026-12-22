@@ -23,7 +23,7 @@ class MangaScreen extends StatelessWidget {
           children: [
             Hero(
               tag: 'feature-manga',
-              child: Icon(Icons.auto_stories_rounded, color: CN.crimson, size: 22),
+              child: Icon(Icons.auto_stories_rounded, color: CN.primary, size: 22),
             ),
             const SizedBox(width: 8),
             const Flexible(child: Text('مانگا و داستان', maxLines: 1, overflow: TextOverflow.ellipsis)),
@@ -34,7 +34,7 @@ class MangaScreen extends StatelessWidget {
       body: TranslatorBody(
         controller: TranslatorController.manga,
         hint: 'دیالوگ‌ها را خط به خط بنویسید. مثال:\nナルト：俺は火影になる！\nサクラ「バカじゃないの？」',
-        intro: const GoldNote(
+        intro: GoldNote(
           title: 'حالت مانگا و داستان',
           text:
               'لحن هر شخصیت، ضمیرها (俺/僕/私/あたし…)، پسوندهای نام (さん، くん، ちゃん، 先輩…)، '
@@ -45,7 +45,7 @@ class MangaScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             MangaDialogueView(result: r),
-            const SizedBox(height: 12),
+            SizedBox(height: 12),
             TranslationResultView(result: r, historyId: id, showOpenDetails: false),
           ],
         ),
@@ -86,10 +86,10 @@ List<String> _lines(String t) => t.split(RegExp(r'\r?\n')).map((l) => l.trim()).
 
 /// Speaker-aware rendering of a manga-mode result.
 class MangaDialogueView extends StatelessWidget {
-  const MangaDialogueView({super.key, required this.result});
+  MangaDialogueView({super.key, required this.result});
   final TranslationResult result;
 
-  static const _palette = [CN.crimson, CN.gold, CN.pearl];
+  static List<Color> get _palette => CN.spectrum ?? [CN.primary, CN.accent, CN.text];
 
   @override
   Widget build(BuildContext context) {
@@ -116,9 +116,9 @@ class MangaDialogueView extends StatelessWidget {
               children: [
                 for (final g in glossary)
                   ActionChip(
-                    avatar: const Icon(Icons.workspace_premium_outlined, size: 16, color: CN.gold),
+                    avatar: Icon(Icons.workspace_premium_outlined, size: 16, color: CN.accent),
                     label: Text('${g.term} · ${g.romaji}', style: const TextStyle(fontSize: 12.5)),
-                    side: BorderSide(color: CN.gold.withValues(alpha: 0.4)),
+                    side: BorderSide(color: CN.accent.withValues(alpha: 0.4)),
                     onPressed: () {
                       Haptics.tap();
                       showModalBottomSheet<void>(
@@ -154,7 +154,7 @@ class MangaDialogueView extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 10),
               child: Text(
                 'تعداد خط‌های ترجمه با متن یکی نیست؛ ترجمه‌ی کامل در بخش C آمده است.',
-                style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                style: TextStyle(fontSize: 12, color: CN.textFaint),
               ),
             ),
           for (var i = 0; i < parsed.length; i++)
@@ -177,7 +177,7 @@ class MangaDialogueView extends StatelessWidget {
             margin: const EdgeInsets.symmetric(vertical: 6),
             padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
             decoration: BoxDecoration(
-              border: Border.all(color: CN.gold.withValues(alpha: 0.6), width: 1.5),
+              border: Border.all(color: CN.accent.withValues(alpha: 0.6), width: 1.5),
               borderRadius: BorderRadius.circular(30),
             ),
             child: Column(
@@ -185,10 +185,10 @@ class MangaDialogueView extends StatelessWidget {
                 Text(
                   l.text,
                   textDirection: TextDirection.ltr,
-                  style: JaText.style(size: 20, weight: FontWeight.w700, color: CN.gold),
+                  style: JaText.style(size: 20, weight: FontWeight.w700, color: CN.accent),
                 ),
                 SizedBox(width: 160, child: RomajiText(l.text, size: 12, showLegend: false)),
-                if (faText != null) Text('صدا: $faText', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+                if (faText != null) Text('صدا: $faText', style: TextStyle(fontSize: 12, color: CN.textDim)),
               ],
             ),
           ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 900.ms),
@@ -199,23 +199,23 @@ class MangaDialogueView extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 6),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: CN.obsidian.withValues(alpha: 0.5),
+            color: CN.bg.withValues(alpha: 0.5),
             borderRadius: BorderRadius.circular(12),
             border: Border(
-              right: BorderSide(color: CN.pearl.withValues(alpha: l.kind == LineKind.monologue ? 0.5 : 0.15), width: 3),
+              right: BorderSide(color: CN.text.withValues(alpha: l.kind == LineKind.monologue ? 0.5 : 0.15), width: 3),
             ),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(l.kind == LineKind.monologue ? 'تک‌گویی درونی' : 'روایت', style: TextStyle(fontSize: 11, color: CN.pearlFaint)),
+              Text(l.kind == LineKind.monologue ? 'تک‌گویی درونی' : 'روایت', style: TextStyle(fontSize: 11, color: CN.textFaint)),
               JaWithRomaji(l.text, jaSize: 16, romajiSize: 13),
-              if (faText != null) FaText(faText, size: 14.5, color: CN.pearlDim),
+              if (faText != null) FaText(faText, size: 14.5, color: CN.textDim),
             ],
           ),
         );
       case LineKind.dialogue:
-        final color = speakerIdx < 0 ? CN.pearlDim : _palette[speakerIdx % _palette.length];
+        final color = speakerIdx < 0 ? CN.textDim : _palette[speakerIdx % _palette.length];
         final start = speakerIdx <= 0 || speakerIdx.isEven;
         return Align(
           alignment: start ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,

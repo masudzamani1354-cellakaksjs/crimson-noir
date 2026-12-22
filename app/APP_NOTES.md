@@ -63,3 +63,29 @@ In this sandbox, run them with `NO_PROXY=127.0.0.1,localhost` set, or the test h
   Sentence segments: Japanese sentences per chunk; Persian split 1:1 when the counts match, else the chunk's
   Persian is copied once, labelled «ترجمهٔ کل بند». Tests: test/copy_export_test.dart.
 - Screenshots: `CN_SCREENSHOTS=1 CN_SHOTS_DIR=… CN_SHOTS_PREFIX=after_ flutter test test/ui_shots_test.dart`.
+
+## Themes (2026-12-22, THEMES_SPEC.md at the repo root)
+- Engine: `lib/app/themes/` — `theme_tokens.dart` (`ThemePalette` = id, English `name` (shown, LTR), `nameFa`,
+  `category` عادی/ویژه/مینیمال, `light` + `dark` `ThemeTokens`, optional `spectrum`; `ThemeTokens.from(...)` derives
+  textSecondary (~70%, raised for 4.5:1), textFaint, border (textPrimary 14% into background), surfaceHigh, AA
+  buttonText / onSecondary / onAccent / onAudio / onCopyAll / onCopySection, primaryText / secondaryText / accentText
+  (lifted toward textPrimary for small text), error / success / warning, audio, copyAll, copySection, gradient,
+  logoMark / logoOutline), `crimson_noir.dart` (default «Crimson Noir», dark = original brand, light = paper variant),
+  `palettes_spec.dart` (the 17 spec themes, generated from THEMES_SPEC.md), `registry.dart` (`cnThemes`, `themeById`),
+  `theme_controller.dart` (`ThemeController.I`: palette, dark, hasSelectedTheme; prefs `theme_id`, `theme_dark`,
+  `hasSelectedTheme`; restored in main() before runApp).
+- ADD A THEME: write a `ThemePalette` (copy crimson_noir.dart, or add a line to THEMES_SPEC.md §2 and regenerate),
+  give it a unique id, English name, category and six base colours per mode (optional overrides: audio, copyAll,
+  copySection, error, logoMark), add it to `cnThemes`. The AA tests (test/theme_colors_test.dart) run over every
+  registered theme × mode automatically.
+- Widgets read ONLY `CN.*` getters (theme.dart): bg, surface, surfaceHigh, line, border, primary, secondary, accent,
+  onPrimary, onSecondary, onAccent, primaryText, secondaryText, accentText, text, textDim, textFaint, textDisabled,
+  success, warning, error, errorText, candidate, audio, onAudio, copyAll, onCopyAll, copySection, onCopySection,
+  logoMark, logoOutline, gradient, spectrum, `CN.on(color)`. The const `CN.crimson/obsidian/graphite/gold/pearl` remain
+  ONLY for lib/audio/** (voice work) and must not be used elsewhere (the source-scan test fails on them).
+- Hot-swap: CrimsonNoirApp listens to ThemeController, rebuilds ThemeData (themeAnimationDuration 300 ms) and marks
+  every element dirty (all open pages update, state kept); `ThemeSwapFade` cross-fades a snapshot of the last frame
+  (300 ms; off under reduced motion). System bars follow the theme.
+- First launch: splash → `/theme-setup` (ThemeSetupScreen) until «شروع»; Settings → «ظاهر و تم» → `/appearance`.
+  Both use `ThemePickerPanel` (live preview, dark switch, category tabs, cards). Splash and `CNLogo` paint the CN1
+  logo from logoMark / logoOutline / bg (Rainbow: spectrum fill).

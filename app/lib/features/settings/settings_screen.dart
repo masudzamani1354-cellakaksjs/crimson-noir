@@ -47,7 +47,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _saveUrl() async {
     final err = _validateUrl(_url.text);
     if (err != null) {
-      showCnSnack(context, err, icon: Icons.error_outline, color: CN.crimson);
+      showCnSnack(context, err, icon: Icons.error_outline, color: CN.primary);
       return;
     }
     Haptics.light();
@@ -132,7 +132,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: Text('انصراف', style: TextStyle(color: CN.pearlDim)),
+            child: Text('انصراف', style: TextStyle(color: CN.textDim)),
           ),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('تأیید')),
         ],
@@ -156,6 +156,28 @@ class _SettingsScreenState extends State<SettingsScreen> {
           padding: cnPagePadding(context, top: 8),
           children: [
             _Section(
+              title: 'ظاهر و تم',
+              icon: Icons.palette_rounded,
+              children: [
+                ListTile(
+                  key: const Key('open-appearance'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    textDirection: TextDirection.ltr,
+                    children: [
+                      for (final c in [CN.primary, CN.secondary, CN.accent])
+                        Container(width: 14, height: 14, margin: const EdgeInsets.only(right: 3), decoration: BoxDecoration(color: c, shape: BoxShape.circle, border: Border.all(color: CN.line))),
+                    ],
+                  ),
+                  title: Text(CN.palette.name, textDirection: TextDirection.ltr, textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w700)),
+                  subtitle: Text(CN.isDark ? 'حالت تاریک' : 'حالت روشن', style: TextStyle(fontSize: 12, color: CN.textDim)),
+                  trailing: Icon(Icons.chevron_left_rounded, color: CN.textDim),
+                  onTap: () => context.push('/appearance'),
+                ),
+              ],
+            ).stagger(i++),
+            _Section(
               title: 'اتصال به سرور',
               icon: Icons.dns_rounded,
               children: [
@@ -171,7 +193,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     suffixIcon: IconButton(
                       tooltip: 'ذخیره',
                       onPressed: _saveUrl,
-                      icon: const Icon(Icons.save_outlined, color: CN.crimson),
+                      icon: Icon(Icons.save_outlined, color: CN.primary),
                     ),
                   ),
                   onSubmitted: (_) => _saveUrl(),
@@ -192,12 +214,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         IconButton(
                           tooltip: _showToken ? 'پنهان' : 'نمایش',
                           onPressed: () => setState(() => _showToken = !_showToken),
-                          icon: Icon(_showToken ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: CN.pearlDim),
+                          icon: Icon(_showToken ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: CN.textDim),
                         ),
                         IconButton(
                           tooltip: 'ذخیره',
                           onPressed: _saveToken,
-                          icon: const Icon(Icons.save_outlined, color: CN.crimson),
+                          icon: Icon(Icons.save_outlined, color: CN.primary),
                         ),
                       ],
                     ),
@@ -205,7 +227,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onSubmitted: (_) => _saveToken(),
                 ),
                 const SizedBox(height: 6),
-                Text('توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                Text('توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -249,7 +271,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     key: const Key('advanced-models'),
                     tilePadding: EdgeInsets.zero,
                     childrenPadding: const EdgeInsets.only(bottom: 4),
-                    leading: const Icon(Icons.alt_route_rounded, color: CN.gold),
+                    leading: Icon(Icons.alt_route_rounded, color: CN.accent),
                     title: const Text('ترتیب مدل‌های ترجمه (روی سرور)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
                     children: const [ModelOrderEditor()],
                   ),
@@ -272,7 +294,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
                   title: const Text('پس‌زمینه‌ی متحرک صفحه‌ی خانه'),
-                  subtitle: Text('خاموش کردن، باتری کمتری مصرف می‌کند', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+                  subtitle: Text('خاموش کردن، باتری کمتری مصرف می‌کند', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   value: s.richMotion,
                   onChanged: s.setRichMotion,
                 ),
@@ -290,7 +312,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: const Text('پاک کردن حافظه‌ی موقت'),
                     subtitle: Text(
                       '${faDigits(snap.data ?? 0)} تحلیل جمله‌ی ذخیره‌شده + روماجی محاسبه‌شده',
-                      style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                      style: TextStyle(fontSize: 12, color: CN.textFaint),
                     ),
                     onTap: () =>
                         _confirm('پاک کردن حافظه‌ی موقت؟', 'تحلیل‌های ذخیره‌شده پاک می‌شوند؛ تاریخچه و علاقه‌مندی‌ها می‌مانند.', () async {
@@ -330,24 +352,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.graphic_eq_rounded, color: CN.audio),
+                  leading: Icon(Icons.graphic_eq_rounded, color: CN.audio),
                   title: const Text('صدا و مکالمه'),
-                  subtitle: Text('صداها، صدای جایگزین، موتور روی گوشی، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+                  subtitle: Text('صداها، صدای جایگزین، موتور روی گوشی، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/voice'),
                 ),
                 ListTile(
                   key: const Key('settings-packs'),
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.download_for_offline_rounded, color: CN.gold),
+                  leading: Icon(Icons.download_for_offline_rounded, color: CN.accent),
                   title: const Text('بسته‌های دانلودی'),
-                  subtitle: Text('محتوای اختیاری (مثل صدای آفلاین ژاپنی) فقط با انتخاب شما دانلود می‌شود', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+                  subtitle: Text('محتوای اختیاری (مثل صدای آفلاین ژاپنی) فقط با انتخاب شما دانلود می‌شود', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/packs'),
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.delete_sweep_outlined),
                   title: const Text('پاک کردن تاریخچه'),
-                  subtitle: Text('علاقه‌مندی‌ها حفظ می‌شوند', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+                  subtitle: Text('علاقه‌مندی‌ها حفظ می‌شوند', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => _confirm('پاک کردن تاریخچه؟', 'همه‌ی ترجمه‌ها به‌جز علاقه‌مندی‌ها پاک می‌شوند.', () async {
                     final n = await AppServices.I.db.clearHistory();
                     if (context.mounted) showCnSnack(context, '${faDigits(n)} مورد پاک شد');
@@ -361,7 +383,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     title: const Text('صف ترجمه‌های آفلاین'),
                     subtitle: Text(
                       '${faDigits(AppServices.I.queue.items.length)} مورد',
-                      style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                      style: TextStyle(fontSize: 12, color: CN.textFaint),
                     ),
                     onTap: () => showModalBottomSheet<void>(
       context: context,
@@ -405,7 +427,7 @@ class _Section extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(icon, color: CN.crimson, size: 20),
+              Icon(icon, color: CN.primary, size: 20),
               const SizedBox(width: 8),
               Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
             ],
@@ -484,7 +506,7 @@ class _SetupSheetState extends State<_SetupSheet> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   const SizedBox(height: 20),
-                  const Icon(Icons.verified_rounded, color: CN.gold, size: 84).animate().scale(curve: Curves.elasticOut, duration: 900.ms),
+                  Icon(Icons.verified_rounded, color: CN.accent, size: 84).animate().scale(curve: Curves.elasticOut, duration: 900.ms),
                   const SizedBox(height: 12),
                   const Text('راه‌اندازی انجام شد', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 30),
@@ -499,7 +521,7 @@ class _SetupSheetState extends State<_SetupSheet> {
                   const SizedBox(height: 6),
                   Text(
                     'کد راه‌اندازی (که هنگام نصب سرور تعیین شد) و کلید Gemini را وارد کنید. کلید فقط یک بار به سرور خودتان فرستاده می‌شود و روی گوشی ذخیره نمی‌شود؛ سرور یک توکن دسترسی برمی‌گرداند.',
-                    style: TextStyle(fontSize: 13, color: CN.pearlDim, height: 1.8),
+                    style: TextStyle(fontSize: 13, color: CN.textDim, height: 1.8),
                   ),
                   const SizedBox(height: 14),
                   TextField(
@@ -541,9 +563,9 @@ class _About extends StatelessWidget {
         children: [
           Text(
             title,
-            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: CN.gold),
+            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: CN.accent),
           ),
-          Text(body, style: TextStyle(fontSize: 12.5, color: CN.pearlDim, height: 1.7)),
+          Text(body, style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.7)),
         ],
       ),
     );
@@ -557,14 +579,14 @@ class _About extends StatelessWidget {
             Text(
               'Crimson Noir',
               textDirection: TextDirection.ltr,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.crimsonText),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.primaryText),
             ),
             const SizedBox(width: 8),
-            Text('نسخه‌ی ${faDigits(appVersion)}', style: TextStyle(color: CN.pearlDim)),
+            Text('نسخه‌ی ${faDigits(appVersion)}', style: TextStyle(color: CN.textDim)),
           ],
         ),
         const SizedBox(height: 4),
-        Text('مترجم و آموزش ژاپنی ⇄ فارسی', style: TextStyle(color: CN.pearlDim)),
+        Text('مترجم و آموزش ژاپنی ⇄ فارسی', style: TextStyle(color: CN.textDim)),
         const SizedBox(height: 14),
         item(
           'KanjiVG',

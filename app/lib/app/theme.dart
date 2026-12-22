@@ -1,49 +1,86 @@
 import 'package:flutter/material.dart';
 
-/// Brand palette. These five colors are the ONLY colors used in the app
-/// (opacity variations of them are allowed).
+import 'themes/registry.dart';
+import 'themes/theme_controller.dart';
+
+export 'themes/registry.dart';
+export 'themes/theme_controller.dart';
+
+/// Colour tokens of the ACTIVE theme (ThemeController) — the only way components get a colour.
+/// Themes live in lib/app/themes/ (see APP_NOTES.md, "Themes").
 class CN {
   CN._();
+
+  // Legacy brand constants (Crimson Noir dark), kept ONLY for lib/audio/** until the voice work
+  // moves to the tokens below. Do not use them in new code.
   static const Color crimson = Color(0xFFE65B66);
   static const Color obsidian = Color(0xFF0B0B0F);
   static const Color graphite = Color(0xFF24242B);
   static const Color gold = Color(0xFFD6B87A);
   static const Color pearl = Color(0xFFF4F1EA);
+  static Color get pearlDim => t.textSecondary;
+  static Color get pearlFaint => t.textFaint;
+
+  static ThemeTokens get t => ThemeController.I.tokens;
+  static ThemePalette get palette => ThemeController.I.palette;
+  static bool get isDark => t.isDark;
+
+  // surfaces
+  static Color get bg => t.background;
+  static Color get surface => t.surface;
+  static Color get surfaceHigh => t.surfaceHigh;
+  static Color get line => t.border.withValues(alpha: 0.55);
+  static Color get border => t.border;
+
+  // brand colours
+  static Color get primary => t.primary;
+  static Color get secondary => t.secondary;
+  static Color get accent => t.accent;
+  static Color get onPrimary => t.buttonText;
+  static Color get onSecondary => t.onSecondary;
+  static Color get onAccent => t.onAccent;
+
+  /// AA-safe small-text versions.
+  static Color get primaryText => t.primaryText;
+  static Color get secondaryText => t.secondaryText;
+  static Color get accentText => t.accentText;
+
+  // text
+  static Color get text => t.textPrimary;
+  static Color get textDim => t.textSecondary;
+  static Color get textFaint => t.textFaint;
+  static Color get textDisabled => t.textDisabled;
+
+  // states
+  static Color get success => t.success;
+  static Color get warning => t.warning;
+  static Color get error => t.error;
+  static Color get errorText => t.errorText;
+  static Color get candidate => t.candidate;
+
+  // features
+  static Color get audio => t.audio;
+  static Color get onAudio => t.onAudio;
+  static Color get copyAll => t.copyAll;
+  static Color get onCopyAll => t.onCopyAll;
+  static Color get copySection => t.copySection;
+  static Color get onCopySection => t.onCopySection;
+  static Color get logoMark => t.logoMark;
+  static Color get logoOutline => t.logoOutline;
+
+  /// Main gradient: primary → secondary, or the full spectrum (Rainbow).
+  static List<Color> get gradient => palette.spectrum ?? [t.gradientStart, t.gradientEnd];
+  static List<Color>? get spectrum => palette.spectrum;
+
+  /// Text / icon colour that reads best (AA) on [c].
+  static Color on(Color c) => ThemeTokens.onColor(c, [bg, text]);
+
+  /// Ink / pressed / focus overlays.
+  static Color get pressed => t.primary.withValues(alpha: 0.16);
+  static Color get hover => t.primary.withValues(alpha: 0.08);
 
   static const String faFont = 'Vazirmatn';
   static const String jaFont = 'NotoSansJP';
-
-  // Text tiers. Every tier keeps WCAG AA (4.5:1) on Obsidian, Graphite and graphiteHigh
-  // (see test/theme_contrast_test.dart). pearlDisabled is only for disabled controls (exempt).
-  static final Color pearlDim = pearl.withValues(alpha: 0.62);
-  static final Color pearlFaint = pearl.withValues(alpha: 0.55);
-  static final Color pearlDisabled = pearl.withValues(alpha: 0.38);
-  static final Color line = pearl.withValues(alpha: 0.08);
-  static final Color graphiteHigh = Color.alphaBlend(pearl.withValues(alpha: 0.04), graphite);
-
-  /// Crimson for small TEXT on Graphite surfaces: crimson lifted 12% toward Pearl so it keeps
-  /// 4.5:1 on Graphite (plain crimson is 4.44:1). Icons, borders and fills keep [crimson].
-  static final Color crimsonText = Color.alphaBlend(pearl.withValues(alpha: 0.12), crimson);
-
-  /// Semantic state tokens, all from the palette.
-  static const Color success = gold;
-  static const Color error = crimson;
-  static const Color selected = crimson;
-
-  /// The one colour outside the five: the turquoise of the animated speaker (audio only).
-  /// Mirrors VoiceColors.turquoise in lib/audio/widgets/speak.dart.
-  static const Color audio = Color(0xFF2ED3C6);
-
-  /// Salmon (کالباسی) of the «کپی بخش» button, asked for by the user; Obsidian text on it is 9.6:1.
-  static const Color salmon = Color(0xFFF4A08C);
-
-  /// Ink / pressed / focus overlays in crimson.
-  static final Color pressed = crimson.withValues(alpha: 0.16);
-  static final Color hover = crimson.withValues(alpha: 0.08);
-
-  /// The colours the app may paint with (opaque RGB; any opacity or blend between two of them is
-  /// allowed). Used by test/theme_colors_test.dart.
-  static const List<Color> palette = [crimson, obsidian, graphite, gold, pearl, audio, salmon];
 
   /// True when the user asked the OS to reduce / remove motion.
   static bool reduceMotion(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
@@ -53,12 +90,12 @@ class CN {
   static const Duration slow = Duration(milliseconds: 700);
 
   static List<BoxShadow> softShadow([Color? glow]) => [
-    BoxShadow(color: obsidian.withValues(alpha: 0.55), blurRadius: 18, offset: const Offset(0, 8)),
+    BoxShadow(color: (isDark ? bg : text).withValues(alpha: isDark ? 0.55 : 0.10), blurRadius: 18, offset: const Offset(0, 8)),
     if (glow != null) BoxShadow(color: glow.withValues(alpha: 0.18), blurRadius: 24, spreadRadius: -4),
   ];
 
   static BoxDecoration card({Color? border, Color? glow, double radius = 20}) => BoxDecoration(
-    color: graphite,
+    color: surface,
     borderRadius: BorderRadius.circular(radius),
     border: Border.all(color: border ?? line),
     boxShadow: softShadow(glow),
@@ -69,61 +106,63 @@ class CNTheme {
   CNTheme._();
 
   static ThemeData dark() {
-    const scheme = ColorScheme(
-      brightness: Brightness.dark,
-      primary: CN.crimson,
-      onPrimary: CN.pearl,
-      secondary: CN.gold,
-      onSecondary: CN.obsidian,
-      error: CN.crimson,
-      onError: CN.pearl,
-      surface: CN.graphite,
-      onSurface: CN.pearl,
-      primaryContainer: Color(0xFF3A1D22), // crimson 22% over obsidian
-      onPrimaryContainer: CN.pearl,
-      secondaryContainer: Color(0xFF2C2820), // gold 15% over obsidian
-      onSecondaryContainer: CN.gold,
-      tertiary: CN.gold,
-      onTertiary: CN.obsidian,
-      errorContainer: Color(0xFF3A1D22),
-      onErrorContainer: CN.pearl,
-      surfaceDim: CN.obsidian,
-      surfaceBright: Color(0xFF2E2E35),
-      surfaceContainerLowest: CN.obsidian,
-      surfaceContainerLow: Color(0xFF17171C),
-      surfaceContainer: CN.graphite,
-      surfaceContainerHigh: CN.graphite,
-      surfaceContainerHighest: Color(0xFF2E2E35),
-      onSurfaceVariant: Color(0xB3F4F1EA),
-      outline: Color(0x33F4F1EA),
-      outlineVariant: Color(0x14F4F1EA),
-      shadow: CN.obsidian,
-      scrim: CN.obsidian,
-      inverseSurface: CN.pearl,
-      onInverseSurface: CN.obsidian,
-      inversePrimary: CN.crimson,
+    final b = CN.isDark ? Brightness.dark : Brightness.light;
+    Color mix(Color c, double a, Color on) => Color.alphaBlend(c.withValues(alpha: a), on);
+    final scheme = ColorScheme(
+      brightness: b,
+      primary: CN.primary,
+      onPrimary: CN.onPrimary,
+      secondary: CN.secondary,
+      onSecondary: CN.onSecondary,
+      error: CN.error,
+      onError: CN.on(CN.error),
+      surface: CN.surface,
+      onSurface: CN.text,
+      primaryContainer: mix(CN.primary, 0.22, CN.bg),
+      onPrimaryContainer: CN.text,
+      secondaryContainer: mix(CN.accent, 0.15, CN.bg),
+      onSecondaryContainer: CN.accentText,
+      tertiary: CN.accent,
+      onTertiary: CN.onAccent,
+      errorContainer: mix(CN.error, 0.22, CN.bg),
+      onErrorContainer: CN.text,
+      surfaceDim: CN.bg,
+      surfaceBright: mix(CN.text, 0.08, CN.surface),
+      surfaceContainerLowest: CN.bg,
+      surfaceContainerLow: Color.lerp(CN.bg, CN.surface, 0.5)!,
+      surfaceContainer: CN.surface,
+      surfaceContainerHigh: CN.surface,
+      surfaceContainerHighest: mix(CN.text, 0.08, CN.surface),
+      onSurfaceVariant: CN.textDim,
+      outline: CN.border,
+      outlineVariant: CN.line,
+      shadow: CN.bg,
+      scrim: CN.bg,
+      inverseSurface: CN.text,
+      onInverseSurface: CN.bg,
+      inversePrimary: CN.primary,
       surfaceTint: Colors.transparent,
     );
     final base = ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
-      brightness: Brightness.dark,
+      brightness: b,
       fontFamily: CN.faFont,
       fontFamilyFallback: const [CN.jaFont],
-      scaffoldBackgroundColor: CN.obsidian,
-      canvasColor: CN.obsidian,
+      scaffoldBackgroundColor: CN.bg,
+      canvasColor: CN.bg,
       splashFactory: InkSparkle.splashFactory,
       splashColor: CN.pressed,
       highlightColor: CN.hover,
       hoverColor: CN.hover,
-      focusColor: CN.crimson.withValues(alpha: 0.2),
-      disabledColor: CN.pearlDisabled,
+      focusColor: CN.primary.withValues(alpha: 0.2),
+      disabledColor: CN.textDisabled,
       dividerColor: CN.line,
-      iconTheme: const IconThemeData(color: CN.pearl),
+      iconTheme: IconThemeData(color: CN.text),
     );
     final text = base.textTheme.apply(
-      bodyColor: CN.pearl,
-      displayColor: CN.pearl,
+      bodyColor: CN.text,
+      displayColor: CN.text,
       fontFamily: CN.faFont,
       fontFamilyFallback: const [CN.jaFont],
     );
@@ -135,16 +174,16 @@ class CNTheme {
         bodyMedium: text.bodyMedium?.copyWith(height: 1.7),
         bodyLarge: text.bodyLarge?.copyWith(height: 1.7),
       ),
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
-        foregroundColor: CN.pearl,
-        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 18, fontWeight: FontWeight.w700, color: CN.pearl),
+        foregroundColor: CN.text,
+        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
       ),
       cardTheme: CardThemeData(
-        color: CN.graphite,
+        color: CN.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
@@ -154,10 +193,10 @@ class CNTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: CN.graphite,
-        hintStyle: TextStyle(color: CN.pearlFaint),
-        labelStyle: TextStyle(color: CN.pearlDim),
-        floatingLabelStyle: TextStyle(color: CN.crimsonText),
+        fillColor: CN.surface,
+        hintStyle: TextStyle(color: CN.textFaint),
+        labelStyle: TextStyle(color: CN.textDim),
+        floatingLabelStyle: TextStyle(color: CN.primaryText),
         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
@@ -169,129 +208,129 @@ class CNTheme {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: CN.crimson, width: 1.4),
+          borderSide: BorderSide(color: CN.primary, width: 1.4),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: BorderSide(color: CN.crimson.withValues(alpha: 0.7)),
+          borderSide: BorderSide(color: CN.primary.withValues(alpha: 0.7)),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(16),
-          borderSide: const BorderSide(color: CN.crimson, width: 1.6),
+          borderSide: BorderSide(color: CN.primary, width: 1.6),
         ),
-        errorStyle: TextStyle(color: CN.crimsonText),
-        prefixIconColor: CN.pearlDim,
-        suffixIconColor: CN.pearlDim,
-        counterStyle: TextStyle(color: CN.pearlFaint),
+        errorStyle: TextStyle(color: CN.primaryText),
+        prefixIconColor: CN.textDim,
+        suffixIconColor: CN.textDim,
+        counterStyle: TextStyle(color: CN.textFaint),
       ),
       textSelectionTheme: TextSelectionThemeData(
-        cursorColor: CN.crimson,
-        selectionColor: CN.crimson.withValues(alpha: 0.35),
-        selectionHandleColor: CN.crimson,
+        cursorColor: CN.primary,
+        selectionColor: CN.primary.withValues(alpha: 0.35),
+        selectionHandleColor: CN.primary,
       ),
       iconButtonTheme: IconButtonThemeData(
         style: IconButton.styleFrom(
-          foregroundColor: CN.pearl,
-          disabledForegroundColor: CN.pearlDisabled,
+          foregroundColor: CN.text,
+          disabledForegroundColor: CN.textDisabled,
           highlightColor: CN.pressed,
         ),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        backgroundColor: CN.crimson,
-        foregroundColor: CN.pearl,
-        splashColor: Color(0x33F4F1EA),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: CN.primary,
+        foregroundColor: CN.onPrimary,
+        splashColor: CN.onPrimary.withValues(alpha: 0.2),
       ),
       listTileTheme: ListTileThemeData(
-        iconColor: CN.pearlDim,
-        textColor: CN.pearl,
-        selectedColor: CN.crimsonText,
-        subtitleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 12.5, color: CN.pearlDim, height: 1.5),
+        iconColor: CN.textDim,
+        textColor: CN.text,
+        selectedColor: CN.primaryText,
+        subtitleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 12.5, color: CN.textDim, height: 1.5),
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith(
           (s) => s.contains(WidgetState.disabled)
-              ? CN.pearlDisabled.withValues(alpha: 0.2)
-              : (s.contains(WidgetState.selected) ? CN.crimson : Colors.transparent),
+              ? CN.textDisabled.withValues(alpha: 0.2)
+              : (s.contains(WidgetState.selected) ? CN.primary : Colors.transparent),
         ),
-        checkColor: const WidgetStatePropertyAll(CN.pearl),
-        side: BorderSide(color: CN.pearlDim, width: 1.6),
+        checkColor: WidgetStatePropertyAll(CN.onPrimary),
+        side: BorderSide(color: CN.textDim, width: 1.6),
         overlayColor: WidgetStatePropertyAll(CN.pressed),
       ),
       radioTheme: RadioThemeData(
-        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? CN.crimson : CN.pearlDim),
+        fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? CN.primary : CN.textDim),
         overlayColor: WidgetStatePropertyAll(CN.pressed),
       ),
       sliderTheme: SliderThemeData(
-        activeTrackColor: CN.crimson,
-        inactiveTrackColor: CN.pearl.withValues(alpha: 0.14),
-        thumbColor: CN.crimson,
+        activeTrackColor: CN.primary,
+        inactiveTrackColor: CN.text.withValues(alpha: 0.14),
+        thumbColor: CN.primary,
         overlayColor: CN.pressed,
-        valueIndicatorColor: CN.graphite,
-        valueIndicatorTextStyle: const TextStyle(fontFamily: CN.faFont, color: CN.pearl),
-        activeTickMarkColor: CN.pearl.withValues(alpha: 0.6),
-        inactiveTickMarkColor: CN.pearl.withValues(alpha: 0.25),
-        disabledActiveTrackColor: CN.pearlDisabled,
-        disabledThumbColor: CN.pearlDisabled,
+        valueIndicatorColor: CN.surface,
+        valueIndicatorTextStyle: TextStyle(fontFamily: CN.faFont, color: CN.text),
+        activeTickMarkColor: CN.text.withValues(alpha: 0.6),
+        inactiveTickMarkColor: CN.text.withValues(alpha: 0.25),
+        disabledActiveTrackColor: CN.textDisabled,
+        disabledThumbColor: CN.textDisabled,
       ),
       popupMenuTheme: PopupMenuThemeData(
-        color: CN.graphite,
+        color: CN.surface,
         surfaceTintColor: Colors.transparent,
-        textStyle: const TextStyle(fontFamily: CN.faFont, color: CN.pearl, fontSize: 14),
+        textStyle: TextStyle(fontFamily: CN.faFont, color: CN.text, fontSize: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: CN.line)),
       ),
-      menuTheme: const MenuThemeData(
+      menuTheme: MenuThemeData(
         style: MenuStyle(
-          backgroundColor: WidgetStatePropertyAll(CN.graphite),
+          backgroundColor: WidgetStatePropertyAll(CN.surface),
           surfaceTintColor: WidgetStatePropertyAll(Colors.transparent),
         ),
       ),
-      dropdownMenuTheme: const DropdownMenuThemeData(
-        textStyle: TextStyle(fontFamily: CN.faFont, color: CN.pearl),
+      dropdownMenuTheme: DropdownMenuThemeData(
+        textStyle: TextStyle(fontFamily: CN.faFont, color: CN.text),
         menuStyle: MenuStyle(
-          backgroundColor: WidgetStatePropertyAll(CN.graphite),
+          backgroundColor: WidgetStatePropertyAll(CN.surface),
           surfaceTintColor: WidgetStatePropertyAll(Colors.transparent),
         ),
       ),
-      badgeTheme: const BadgeThemeData(backgroundColor: CN.gold, textColor: CN.obsidian),
+      badgeTheme: BadgeThemeData(backgroundColor: CN.accent, textColor: CN.onAccent),
       tabBarTheme: TabBarThemeData(
-        labelColor: CN.pearl,
-        unselectedLabelColor: CN.pearlDim,
-        indicatorColor: CN.crimson,
+        labelColor: CN.text,
+        unselectedLabelColor: CN.textDim,
+        indicatorColor: CN.primary,
         dividerColor: CN.line,
         overlayColor: WidgetStatePropertyAll(CN.pressed),
         labelStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w700),
         unselectedLabelStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w500),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        backgroundColor: CN.graphite,
-        indicatorColor: CN.crimson.withValues(alpha: 0.18),
+        backgroundColor: CN.surface,
+        indicatorColor: CN.primary.withValues(alpha: 0.18),
         surfaceTintColor: Colors.transparent,
         iconTheme: WidgetStateProperty.resolveWith(
-          (s) => IconThemeData(color: s.contains(WidgetState.selected) ? CN.crimson : CN.pearlDim),
+          (s) => IconThemeData(color: s.contains(WidgetState.selected) ? CN.primary : CN.textDim),
         ),
       ),
       bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: CN.graphite,
-        selectedItemColor: CN.crimson,
-        unselectedItemColor: CN.pearlDim,
+        backgroundColor: CN.surface,
+        selectedItemColor: CN.primary,
+        unselectedItemColor: CN.textDim,
       ),
       expansionTileTheme: ExpansionTileThemeData(
-        iconColor: CN.crimson,
-        collapsedIconColor: CN.pearlDim,
-        textColor: CN.pearl,
-        collapsedTextColor: CN.pearl,
+        iconColor: CN.primary,
+        collapsedIconColor: CN.textDim,
+        textColor: CN.text,
+        collapsedTextColor: CN.text,
       ),
       scrollbarTheme: ScrollbarThemeData(
-        thumbColor: WidgetStatePropertyAll(CN.crimson.withValues(alpha: 0.45)),
+        thumbColor: WidgetStatePropertyAll(CN.primary.withValues(alpha: 0.45)),
         radius: const Radius.circular(8),
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: CN.crimson,
-          foregroundColor: CN.pearl,
-          disabledBackgroundColor: CN.graphiteHigh,
-          disabledForegroundColor: CN.pearlDisabled,
-          overlayColor: CN.pearl,
+          backgroundColor: CN.primary,
+          foregroundColor: CN.onPrimary,
+          disabledBackgroundColor: CN.surfaceHigh,
+          disabledForegroundColor: CN.textDisabled,
+          overlayColor: CN.onPrimary,
           textStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w700, fontSize: 15),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
@@ -299,91 +338,91 @@ class CNTheme {
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          foregroundColor: CN.pearl,
-          disabledForegroundColor: CN.pearlDisabled,
-          overlayColor: CN.crimson,
-          side: BorderSide(color: CN.pearl.withValues(alpha: 0.2)),
+          foregroundColor: CN.text,
+          disabledForegroundColor: CN.textDisabled,
+          overlayColor: CN.primary,
+          side: BorderSide(color: CN.text.withValues(alpha: 0.2)),
           textStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: CN.crimsonText,
-          disabledForegroundColor: CN.pearlDisabled,
-          overlayColor: CN.crimson,
+          foregroundColor: CN.primaryText,
+          disabledForegroundColor: CN.textDisabled,
+          overlayColor: CN.primary,
           textStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w600),
         ),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.disabled) ? CN.pearlDisabled : (s.contains(WidgetState.selected) ? CN.pearl : CN.pearlDim),
+          (s) => s.contains(WidgetState.disabled) ? CN.textDisabled : (s.contains(WidgetState.selected) ? CN.text : CN.textDim),
         ),
         overlayColor: WidgetStatePropertyAll(CN.pressed),
         trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? CN.crimson : CN.obsidian.withValues(alpha: 0.6),
+          (s) => s.contains(WidgetState.selected) ? CN.primary : CN.bg.withValues(alpha: 0.6),
         ),
         trackOutlineColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? CN.crimson : CN.pearl.withValues(alpha: 0.2),
+          (s) => s.contains(WidgetState.selected) ? CN.primary : CN.text.withValues(alpha: 0.2),
         ),
       ),
       snackBarTheme: SnackBarThemeData(
-        backgroundColor: CN.graphite,
-        actionTextColor: CN.gold,
-        closeIconColor: CN.pearlDim,
-        contentTextStyle: const TextStyle(fontFamily: CN.faFont, color: CN.pearl, fontSize: 14),
+        backgroundColor: CN.surface,
+        actionTextColor: CN.accent,
+        closeIconColor: CN.textDim,
+        contentTextStyle: TextStyle(fontFamily: CN.faFont, color: CN.text, fontSize: 14),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
-          side: BorderSide(color: CN.crimson.withValues(alpha: 0.4)),
+          side: BorderSide(color: CN.primary.withValues(alpha: 0.4)),
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: CN.graphite,
+        backgroundColor: CN.surface,
         surfaceTintColor: Colors.transparent,
-        barrierColor: CN.obsidian.withValues(alpha: 0.72),
+        barrierColor: CN.bg.withValues(alpha: 0.72),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        titleTextStyle: const TextStyle(fontFamily: CN.faFont, fontSize: 18, fontWeight: FontWeight.w700, color: CN.pearl),
-        contentTextStyle: const TextStyle(fontFamily: CN.faFont, fontSize: 14, color: CN.pearl, height: 1.7),
+        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
+        contentTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 14, color: CN.text, height: 1.7),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        backgroundColor: CN.graphite,
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: CN.surface,
         surfaceTintColor: Colors.transparent,
-        modalBarrierColor: Color(0xB80B0B0F),
-        dragHandleColor: Color(0x52F4F1EA),
+        modalBarrierColor: CN.bg.withValues(alpha: 0.72),
+        dragHandleColor: CN.textDisabled,
         showDragHandle: false,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
       ),
       dividerTheme: DividerThemeData(color: CN.line, thickness: 1),
       progressIndicatorTheme: ProgressIndicatorThemeData(
-        color: CN.crimson,
-        linearTrackColor: CN.pearl.withValues(alpha: 0.1),
+        color: CN.primary,
+        linearTrackColor: CN.text.withValues(alpha: 0.1),
         circularTrackColor: Colors.transparent,
-        refreshBackgroundColor: CN.graphite,
+        refreshBackgroundColor: CN.surface,
       ),
       tooltipTheme: TooltipThemeData(
-        decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(8)),
-        textStyle: const TextStyle(fontFamily: CN.faFont, color: CN.pearl, fontSize: 12),
+        decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(8)),
+        textStyle: TextStyle(fontFamily: CN.faFont, color: CN.text, fontSize: 12),
       ),
       chipTheme: ChipThemeData(
-        backgroundColor: CN.graphite,
-        selectedColor: CN.crimson.withValues(alpha: 0.22),
-        disabledColor: CN.graphite,
-        checkmarkColor: CN.pearl,
-        deleteIconColor: CN.pearlDim,
-        secondarySelectedColor: CN.crimson.withValues(alpha: 0.22),
+        backgroundColor: CN.surface,
+        selectedColor: CN.primary.withValues(alpha: 0.22),
+        disabledColor: CN.surface,
+        checkmarkColor: CN.text,
+        deleteIconColor: CN.textDim,
+        secondarySelectedColor: CN.primary.withValues(alpha: 0.22),
         side: BorderSide(color: CN.line),
-        labelStyle: const TextStyle(fontFamily: CN.faFont, color: CN.pearl, fontSize: 13),
+        labelStyle: TextStyle(fontFamily: CN.faFont, color: CN.text, fontSize: 13),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
           backgroundColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? CN.crimson.withValues(alpha: 0.2) : CN.graphite,
+            (s) => s.contains(WidgetState.selected) ? CN.primary.withValues(alpha: 0.2) : CN.surface,
           ),
-          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? CN.pearl : CN.pearlDim),
+          foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? CN.text : CN.textDim),
           side: WidgetStateProperty.resolveWith(
-            (s) => BorderSide(color: s.contains(WidgetState.selected) ? CN.crimson : CN.pearl.withValues(alpha: 0.12)),
+            (s) => BorderSide(color: s.contains(WidgetState.selected) ? CN.primary : CN.text.withValues(alpha: 0.12)),
           ),
           textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: CN.faFont, fontSize: 13, fontWeight: FontWeight.w600)),
         ),

@@ -129,7 +129,7 @@ class _EntryBodyState extends State<_EntryBody> {
         // ---------------------------------------------------------------- header
         Container(
           padding: const EdgeInsets.fromLTRB(18, 16, 10, 16),
-          decoration: CN.card(glow: CN.crimson, radius: 24),
+          decoration: CN.card(glow: CN.primary, radius: 24),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -146,11 +146,11 @@ class _EntryBodyState extends State<_EntryBody> {
                             e.headword,
                             style: JaText.style(size: 40, weight: FontWeight.w700),
                           ).animate().fadeIn(duration: 400.ms).scaleXY(begin: 0.9, end: 1, curve: Curves.easeOutBack, duration: 520.ms),
-                          if (e.kanjiForms.isNotEmpty) SelectableText(e.reading, style: JaText.style(size: 18, color: CN.pearlDim)),
+                          if (e.kanjiForms.isNotEmpty) SelectableText(e.reading, style: JaText.style(size: 18, color: CN.textDim)),
                           if (e.romaji != null)
                             SelectableText(
                               e.romaji!,
-                              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: CN.pearl, letterSpacing: 0.6),
+                              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: CN.text, letterSpacing: 0.6),
                             ),
                         ],
                       ),
@@ -168,7 +168,7 @@ class _EntryBodyState extends State<_EntryBody> {
                       ),
                       IconButton(
                         tooltip: 'افزودن به مجموعه',
-                        icon: Icon(Icons.playlist_add_rounded, color: CN.pearlDim),
+                        icon: Icon(Icons.playlist_add_rounded, color: CN.textDim),
                         onPressed: () => showCollectionsSheet(context, widget.user, e.id),
                       ),
                     ],
@@ -180,8 +180,8 @@ class _EntryBodyState extends State<_EntryBody> {
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  if (e.common) const TagChip('رایج', color: CN.gold, icon: Icons.star_rounded),
-                  if (e.jlpt != null) TagChip(jlptLabel(e.jlpt!), color: CN.crimson),
+                  if (e.common) TagChip('رایج', color: CN.accent, icon: Icons.star_rounded),
+                  if (e.jlpt != null) TagChip(jlptLabel(e.jlpt!), color: CN.primary),
                   for (final m in allMisc) MiscChip(m, en: tags[m]),
                 ],
               ),
@@ -202,13 +202,13 @@ class _EntryBodyState extends State<_EntryBody> {
         // ---------------------------------------------------------------- Persian (AI)
         Container(
           padding: const EdgeInsets.all(16),
-          decoration: CN.card(border: CN.gold.withValues(alpha: 0.3)),
+          decoration: CN.card(border: CN.accent.withValues(alpha: 0.3)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
                 children: [
-                  const Icon(Icons.auto_awesome_rounded, color: CN.gold, size: 18),
+                  Icon(Icons.auto_awesome_rounded, color: CN.accent, size: 18),
                   const SizedBox(width: 8),
                   const Expanded(
                     child: Text('معنی فارسی', style: TextStyle(fontWeight: FontWeight.w800)),
@@ -216,12 +216,12 @@ class _EntryBodyState extends State<_EntryBody> {
                   if (_fa != null)
                     IconButton(
                       tooltip: 'دریافت دوباره',
-                      icon: Icon(Icons.refresh_rounded, size: 20, color: CN.pearlDim),
+                      icon: Icon(Icons.refresh_rounded, size: 20, color: CN.textDim),
                       onPressed: _loadingFa ? null : _fetchPersian,
                     ),
                 ],
               ),
-              Text('ترجمه هوش مصنوعی از JMdict', style: TextStyle(fontSize: 11.5, color: CN.gold.withValues(alpha: 0.85))),
+              Text('ترجمه هوش مصنوعی از JMdict', style: TextStyle(fontSize: 11.5, color: CN.accent.withValues(alpha: 0.85))),
               const SizedBox(height: 10),
               if (_loadingFa) const SkeletonCard(lines: 3, title: false),
               if (!_loadingFa && _fa != null) ...[
@@ -238,7 +238,7 @@ class _EntryBodyState extends State<_EntryBody> {
                       children: [
                         Text(
                           '${faDigits((s['sense_index'] as int? ?? 0) + 1)}. ',
-                          style: TextStyle(color: CN.crimsonText, fontWeight: FontWeight.w800),
+                          style: TextStyle(color: CN.primaryText, fontWeight: FontWeight.w800),
                         ),
                         Expanded(
                           child: Text(
@@ -259,9 +259,9 @@ class _EntryBodyState extends State<_EntryBody> {
                 Row(
                   key: const Key('entry-net-note'),
                   children: [
-                    Icon(Icons.cloud_off_rounded, size: 16, color: CN.pearlDim),
+                    Icon(Icons.cloud_off_rounded, size: 16, color: CN.textDim),
                     const SizedBox(width: 6),
-                    Expanded(child: Text(_faError!, style: TextStyle(fontSize: 12, color: CN.pearlDim))),
+                    Expanded(child: Text(_faError!, style: TextStyle(fontSize: 12, color: CN.textDim))),
                     TextButton(
                       style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                       onPressed: _fetchPersian,
@@ -308,7 +308,7 @@ class _EntryBodyState extends State<_EntryBody> {
                   for (final f in [...e.kanjiForms, ...e.kanaForms])
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(color: CN.obsidian.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(12)),
+                      decoration: BoxDecoration(color: CN.bg.withValues(alpha: 0.5), borderRadius: BorderRadius.circular(12)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
@@ -318,9 +318,9 @@ class _EntryBodyState extends State<_EntryBody> {
                           for (final inf in f.info)
                             Text(
                               formInfoFa[inf] ?? tags[inf] ?? inf,
-                              style: TextStyle(fontSize: 11, color: CN.gold.withValues(alpha: 0.9)),
+                              style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.9)),
                             ),
-                          if (f.common) Text('رایج', style: TextStyle(fontSize: 11, color: CN.gold.withValues(alpha: 0.9))),
+                          if (f.common) Text('رایج', style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.9))),
                         ],
                       ),
                     ),
@@ -339,15 +339,15 @@ class _EntryBodyState extends State<_EntryBody> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (xrefs.isNotEmpty) ...[
-                    Text('مرتبط یا هم‌معنی (ارجاع JMdict)', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+                    Text('مرتبط یا هم‌معنی (ارجاع JMdict)', style: TextStyle(fontSize: 12, color: CN.textDim)),
                     const SizedBox(height: 6),
-                    _RefChips(refs: xrefs, db: widget.db, color: CN.pearl),
+                    _RefChips(refs: xrefs, db: widget.db, color: CN.text),
                   ],
                   if (ants.isNotEmpty) ...[
                     const SizedBox(height: 10),
-                    Text('متضاد', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+                    Text('متضاد', style: TextStyle(fontSize: 12, color: CN.textDim)),
                     const SizedBox(height: 6),
-                    _RefChips(refs: ants, db: widget.db, color: CN.crimson),
+                    _RefChips(refs: ants, db: widget.db, color: CN.primary),
                   ],
                 ],
               ),
@@ -367,7 +367,7 @@ class _EntryBodyState extends State<_EntryBody> {
                     Container(
                       margin: const EdgeInsets.only(bottom: 10),
                       padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(color: CN.obsidian.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(14)),
+                      decoration: BoxDecoration(color: CN.bg.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(14)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -380,7 +380,7 @@ class _EntryBodyState extends State<_EntryBody> {
                           if (x.en != null)
                             Directionality(
                               textDirection: TextDirection.ltr,
-                              child: Text(x.en!, style: TextStyle(fontSize: 12.5, color: CN.pearlDim)),
+                              child: Text(x.en!, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
                             ),
                         ],
                       ),
@@ -396,7 +396,7 @@ class _EntryBodyState extends State<_EntryBody> {
             padding: const EdgeInsets.only(bottom: 12),
             child: CollapsibleSection(
               title: 'کانجی‌های این واژه',
-              accent: CN.gold,
+              accent: CN.accent,
               child: Wrap(
                 spacing: 10,
                 runSpacing: 10,
@@ -433,7 +433,7 @@ class _EntryBodyState extends State<_EntryBody> {
         Text(
           'منبع: JMdict (EDRDG, CC BY-SA 4.0) · شناسه ${e.id}',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 11, color: CN.pearlFaint),
+          style: TextStyle(fontSize: 11, color: CN.textFaint),
         ),
       ],
     );
@@ -459,10 +459,10 @@ class _SenseView extends StatelessWidget {
             width: 26,
             height: 26,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.15), shape: BoxShape.circle),
+            decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.15), shape: BoxShape.circle),
             child: Text(
               faDigits(s.ord + 1),
-              style: TextStyle(color: CN.crimsonText, fontWeight: FontWeight.w800, fontSize: 13),
+              style: TextStyle(color: CN.primaryText, fontWeight: FontWeight.w800, fontSize: 13),
             ),
           ),
           const SizedBox(width: 10),
@@ -474,24 +474,24 @@ class _SenseView extends StatelessWidget {
                   spacing: 6,
                   runSpacing: 4,
                   children: [
-                    for (final p in s.pos) TagChip(posLabel(p, tags), color: CN.pearlDim),
+                    for (final p in s.pos) TagChip(posLabel(p, tags), color: CN.textDim),
                     for (final m in s.misc) MiscChip(m, en: tags[m]),
-                    for (final f in s.field) TagChip(tags[f] ?? f, color: CN.pearlDim),
-                    for (final d in s.dial) TagChip('گویش: ${tags[d] ?? d}', color: CN.gold),
+                    for (final f in s.field) TagChip(tags[f] ?? f, color: CN.textDim),
+                    for (final d in s.dial) TagChip('گویش: ${tags[d] ?? d}', color: CN.accent),
                   ],
                 ),
                 const SizedBox(height: 4),
                 if (fa != null && (fa!['meanings_fa'] as List?)?.isNotEmpty == true)
                   Text((fa!['meanings_fa'] as List).join('، '), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 if (fa?['usage_note_fa'] is String && (fa!['usage_note_fa'] as String).isNotEmpty)
-                  Text(fa!['usage_note_fa'] as String, style: TextStyle(fontSize: 12.5, color: CN.gold.withValues(alpha: 0.9))),
+                  Text(fa!['usage_note_fa'] as String, style: TextStyle(fontSize: 12.5, color: CN.accent.withValues(alpha: 0.9))),
                 Directionality(
                   textDirection: TextDirection.ltr,
                   child: SizedBox(
                     width: double.infinity,
                     child: SelectableText(
                       s.glosses.join('; '),
-                      style: TextStyle(fontSize: 14, color: CN.pearl.withValues(alpha: 0.85), height: 1.5),
+                      style: TextStyle(fontSize: 14, color: CN.text.withValues(alpha: 0.85), height: 1.5),
                     ),
                   ),
                 ),
@@ -502,14 +502,14 @@ class _SenseView extends StatelessWidget {
                       width: double.infinity,
                       child: Text(
                         s.info!,
-                        style: TextStyle(fontSize: 12, color: CN.pearlDim, fontStyle: FontStyle.italic),
+                        style: TextStyle(fontSize: 12, color: CN.textDim, fontStyle: FontStyle.italic),
                       ),
                     ),
                   ),
                 if (s.lsource.isNotEmpty)
                   Text(
                     'ریشهٔ وام‌واژه: ${s.lsource.map((l) => l.replaceFirst(':', ' · ')).join('، ')}',
-                    style: TextStyle(fontSize: 12, color: CN.pearlDim),
+                    style: TextStyle(fontSize: 12, color: CN.textDim),
                   ),
               ],
             ),
@@ -537,7 +537,7 @@ class _RefChips extends StatelessWidget {
               final id = db.resolveXref(r);
               final label = r.split('・').where((p) => int.tryParse(p) == null).join('・');
               return ActionChip(
-                backgroundColor: CN.obsidian.withValues(alpha: 0.5),
+                backgroundColor: CN.bg.withValues(alpha: 0.5),
                 side: BorderSide(color: color.withValues(alpha: 0.35)),
                 label: Text(label, style: JaText.style(size: 15, color: color)),
                 onPressed: id == null ? null : () => Navigator.of(context).push(cnRoute(EntryDetailScreen(entryId: id))),
@@ -566,7 +566,7 @@ class _KanjiChip extends StatelessWidget {
           children: [
             Text(
               ch,
-              style: JaText.style(size: 34, weight: FontWeight.w700, color: CN.gold),
+              style: JaText.style(size: 34, weight: FontWeight.w700, color: CN.accent),
             ),
             if (info != null && info!.meaningsFa.isNotEmpty)
               Directionality(
@@ -576,7 +576,7 @@ class _KanjiChip extends StatelessWidget {
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: CN.pearl),
+                  style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: CN.text),
                 ),
               ),
             if (info != null)
@@ -587,11 +587,11 @@ class _KanjiChip extends StatelessWidget {
                   textAlign: TextAlign.center,
                   maxLines: info!.meaningsFa.isEmpty ? 2 : 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: info!.meaningsFa.isEmpty ? 11.5 : 10.5, color: CN.pearlDim),
+                  style: TextStyle(fontSize: info!.meaningsFa.isEmpty ? 11.5 : 10.5, color: CN.textDim),
                 ),
               ),
             const SizedBox(height: 2),
-            Text('تمرین نوشتن ←', style: TextStyle(fontSize: 11, color: CN.crimsonText)),
+            Text('تمرین نوشتن ←', style: TextStyle(fontSize: 11, color: CN.primaryText)),
           ],
         ),
       ),

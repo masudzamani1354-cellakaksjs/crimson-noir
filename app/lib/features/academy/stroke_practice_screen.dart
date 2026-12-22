@@ -184,7 +184,7 @@ class _PracticeState extends State<_Practice> {
     await showDialog<void>(
       context: context,
       builder: (ctx) => Dialog(
-        backgroundColor: CN.graphite,
+        backgroundColor: CN.surface,
         insetPadding: const EdgeInsets.all(20),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
@@ -248,7 +248,7 @@ class _PracticeState extends State<_Practice> {
                       TextSpan(
                         text: _queue[j],
                         style: j == _idx
-                            ? JaText.style(size: 30, weight: FontWeight.w700, color: CN.obsidian).copyWith(background: Paint()..color = CN.gold)
+                            ? JaText.style(size: 30, weight: FontWeight.w700, color: CN.onAccent).copyWith(background: Paint()..color = CN.accent)
                             : JaText.style(size: 30, weight: FontWeight.w700),
                       ),
                   ]),
@@ -269,7 +269,7 @@ class _PracticeState extends State<_Practice> {
                   ),
                 ),
               const Spacer(),
-              Text('${faDigits(t.strokes.length)} خط', style: TextStyle(color: CN.pearlDim)),
+              Text('${faDigits(t.strokes.length)} خط', style: TextStyle(color: CN.textDim)),
               IconButton(
                 key: const Key('practice-swap'),
                 tooltip: 'نویسهٔ دیگر',
@@ -290,7 +290,7 @@ class _PracticeState extends State<_Practice> {
                         key: Key('practice-item-$j'),
                         label: Text(_queue[j], style: JaText.style(size: 16)),
                         selected: j == _idx,
-                        selectedColor: CN.crimson,
+                        selectedColor: CN.primary,
                         onSelected: (_) => setState(() {
                           _idx = j;
                           _reset();
@@ -309,7 +309,7 @@ class _PracticeState extends State<_Practice> {
                   key: const Key('practice-ghost'),
                   label: const Text('الگوی کم‌رنگ'),
                   selected: _ghost,
-                  selectedColor: CN.crimson.withValues(alpha: 0.35),
+                  selectedColor: CN.primary.withValues(alpha: 0.35),
                   onSelected: (v) => setState(() => _ghost = v),
                 ),
                 for (final l in WritingLevel.values)
@@ -319,7 +319,7 @@ class _PracticeState extends State<_Practice> {
                       key: Key('level-${l.name}'),
                       label: Text(LevelParams.of(l).fa),
                       selected: _level == l,
-                      selectedColor: CN.crimson,
+                      selectedColor: CN.primary,
                       onSelected: (_) {
                         setState(() {
                           _level = l;
@@ -333,7 +333,7 @@ class _PracticeState extends State<_Practice> {
                   padding: const EdgeInsetsDirectional.only(start: 8),
                   child: ActionChip(
                     key: const Key('practice-demo'),
-                    avatar: const Icon(Icons.play_circle_outline_rounded, size: 18, color: CN.gold),
+                    avatar: Icon(Icons.play_circle_outline_rounded, size: 18, color: CN.accent),
                     label: const Text('نمایش ترتیب'),
                     onPressed: () => _showOrder(t, ch),
                   ),
@@ -352,7 +352,7 @@ class _PracticeState extends State<_Practice> {
                   key: ValueKey('hint-$hint'),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 12.5, color: _notice != null || (complete && r == null) ? CN.gold : CN.pearlDim),
+                  style: TextStyle(fontSize: 12.5, color: _notice != null || (complete && r == null) ? CN.accent : CN.textDim),
                 ),
               ),
             ),
@@ -491,7 +491,7 @@ class _PracticeState extends State<_Practice> {
         for (final (title, chars) in groups) ...[
           Text(
             title,
-            style: TextStyle(fontWeight: FontWeight.w800, color: CN.crimsonText),
+            style: TextStyle(fontWeight: FontWeight.w800, color: CN.primaryText),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -507,7 +507,7 @@ class _PracticeState extends State<_Practice> {
                     height: 46,
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: CN.graphite,
+                      color: CN.surface,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(color: CN.line),
                     ),
@@ -542,7 +542,7 @@ class _CheckButton extends StatelessWidget {
       b = DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          boxShadow: [BoxShadow(color: CN.crimson.withValues(alpha: 0.45), blurRadius: 18)],
+          boxShadow: [BoxShadow(color: CN.primary.withValues(alpha: 0.45), blurRadius: 18)],
         ),
         child: b,
       ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 700.ms, curve: Curves.easeInOut);
@@ -558,11 +558,11 @@ class _ReportCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final r = report;
-    final color = r.score >= 80 ? CN.gold : (r.score >= 50 ? CN.pearl : CN.crimson);
+    final color = r.score >= 80 ? CN.accent : (r.score >= 50 ? CN.text : CN.primary);
     Widget check(String label, bool ok) => Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(ok ? Icons.check_circle_rounded : Icons.cancel_rounded, size: 18, color: ok ? CN.gold : CN.crimson),
+        Icon(ok ? Icons.check_circle_rounded : Icons.cancel_rounded, size: 18, color: ok ? CN.accent : CN.primary),
         const SizedBox(width: 4),
         Flexible(child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700))),
       ],
@@ -584,7 +584,7 @@ class _ReportCard extends StatelessWidget {
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
-                      CircularProgressIndicator(value: v, strokeWidth: 7, color: color, backgroundColor: CN.obsidian),
+                      CircularProgressIndicator(value: v, strokeWidth: 7, color: color, backgroundColor: CN.bg),
                       Text(
                         faDigits((v * 100).round()),
                         style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: color),
@@ -606,7 +606,7 @@ class _ReportCard extends StatelessWidget {
                     Text(
                       r.passed ? 'در سطح «${LevelParams.of(r.level).fa}» قبول شد' : 'در سطح «${LevelParams.of(r.level).fa}» قبول نشد',
                       key: const Key('practice-verdict'),
-                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: r.passed ? CN.gold : CN.crimson),
+                      style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: r.passed ? CN.accent : CN.primary),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
@@ -651,7 +651,7 @@ class _ReportCard extends StatelessWidget {
                     .animate()
                     .scaleXY(begin: 0.92, end: 1, duration: 650.ms, curve: Curves.elasticOut)
                     .then(delay: 80.ms)
-                    .shimmer(duration: 900.ms, colors: [Colors.transparent, CN.gold.withValues(alpha: 0.35), Colors.transparent]),
+                    .shimmer(duration: 900.ms, colors: [Colors.transparent, CN.accent.withValues(alpha: 0.35), Colors.transparent]),
                 const Positioned(top: -10, left: 0, right: 0, height: 120, child: IgnorePointer(child: _SparkBurst())),
               ],
             )
@@ -694,7 +694,7 @@ class _SparkPainter extends CustomPainter {
       final a = i / 14 * 2 * math.pi + (i.isEven ? 0.2 : 0);
       final dist = (28 + (i % 3) * 14) * e;
       final p = c + Offset(math.cos(a), math.sin(a)) * dist;
-      final paint = Paint()..color = (i % 3 == 0 ? CN.crimson : CN.gold).withValues(alpha: (1 - t) * 0.9);
+      final paint = Paint()..color = (i % 3 == 0 ? CN.primary : CN.accent).withValues(alpha: (1 - t) * 0.9);
       canvas.drawCircle(p, (i % 3 == 0 ? 2.6 : 2.0) * (1 - t * 0.5), paint);
     }
   }

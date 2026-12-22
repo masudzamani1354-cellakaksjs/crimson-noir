@@ -75,15 +75,15 @@ class _ReviewState extends State<_Review> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
+            Icon(
               Icons.emoji_events_rounded,
               size: 72,
-              color: CN.gold,
-            ).animate().scale(duration: 600.ms, curve: Curves.elasticOut).then().shimmer(duration: 1200.ms, color: CN.pearl),
+              color: CN.accent,
+            ).animate().scale(duration: 600.ms, curve: Curves.elasticOut).then().shimmer(duration: 1200.ms, color: CN.text),
             const SizedBox(height: 14),
             const Text('مرور تمام شد!', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
-            Text('بلد بودید: ${faDigits(_knew)} · دوباره: ${faDigits(_missed)}', style: TextStyle(color: CN.pearlDim)),
+            Text('بلد بودید: ${faDigits(_knew)} · دوباره: ${faDigits(_missed)}', style: TextStyle(color: CN.textDim)),
             const SizedBox(height: 18),
             FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('بازگشت')),
           ],
@@ -106,13 +106,13 @@ class _ReviewState extends State<_Review> {
             child: TweenAnimationBuilder<double>(
               tween: Tween(end: _i / _cards.length),
               duration: const Duration(milliseconds: 400),
-              builder: (c, v, _) => LinearProgressIndicator(value: v, minHeight: 6, color: CN.crimson, backgroundColor: CN.graphite),
+              builder: (c, v, _) => LinearProgressIndicator(value: v, minHeight: 6, color: CN.primary, backgroundColor: CN.surface),
             ),
           ),
           const SizedBox(height: 6),
           Text(
             '${faDigits(_i + 1)} / ${faDigits(_cards.length)} · جعبهٔ ${faDigits(card.box)}',
-            style: TextStyle(fontSize: 12, color: CN.pearlDim),
+            style: TextStyle(fontSize: 12, color: CN.textDim),
           ),
           const SizedBox(height: 14),
           Expanded(
@@ -136,7 +136,7 @@ class _ReviewState extends State<_Review> {
                       child: Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(22),
-                        decoration: CN.card(glow: back ? CN.gold : CN.crimson, radius: 28),
+                        decoration: CN.card(glow: back ? CN.accent : CN.primary, radius: 28),
                         child: back ? _backFace(e, fa) : _frontFace(e),
                       ),
                     ),
@@ -164,8 +164,8 @@ class _ReviewState extends State<_Review> {
                       Expanded(
                         child: OutlinedButton.icon(
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: CN.crimson,
-                            side: const BorderSide(color: CN.crimson),
+                            foregroundColor: CN.primary,
+                            side: BorderSide(color: CN.primary),
                           ),
                           onPressed: () => _answer(false),
                           icon: const Icon(Icons.replay_rounded),
@@ -200,7 +200,7 @@ class _ReviewState extends State<_Review> {
       Text(
         'معنی و خوانش را به یاد بیاورید، بعد کارت را برگردانید',
         textAlign: TextAlign.center,
-        style: TextStyle(color: CN.pearlDim, fontSize: 13),
+        style: TextStyle(color: CN.textDim, fontSize: 13),
       ),
     ],
   );
@@ -218,7 +218,7 @@ class _ReviewState extends State<_Review> {
           Text(
             e.reading,
             textAlign: TextAlign.center,
-            style: JaText.style(size: 20, color: CN.pearlDim),
+            style: JaText.style(size: 20, color: CN.textDim),
           ),
         if (e.romaji != null)
           Text(
@@ -236,7 +236,7 @@ class _ReviewState extends State<_Review> {
           Text(
             'ترجمه هوش مصنوعی از JMdict',
             textAlign: TextAlign.center,
-            style: TextStyle(fontSize: 11, color: CN.gold.withValues(alpha: 0.85)),
+            style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.85)),
           ),
           const SizedBox(height: 10),
         ],
@@ -245,7 +245,7 @@ class _ReviewState extends State<_Review> {
             textDirection: TextDirection.ltr,
             child: Padding(
               padding: const EdgeInsets.only(bottom: 4),
-              child: Text('${s.ord + 1}. ${s.glosses.join('; ')}', style: TextStyle(fontSize: 14, color: CN.pearl.withValues(alpha: 0.85))),
+              child: Text('${s.ord + 1}. ${s.glosses.join('; ')}', style: TextStyle(fontSize: 14, color: CN.text.withValues(alpha: 0.85))),
             ),
           ),
         const SizedBox(height: 8),
