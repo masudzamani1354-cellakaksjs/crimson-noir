@@ -25,7 +25,7 @@ Future<void> showVoicePicker(BuildContext context) {
     useRootNavigator: true,
     useSafeArea: true,
     isScrollControlled: true,
-    backgroundColor: CN.obsidian,
+    backgroundColor: CN.bg,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => FractionallySizedBox(heightFactor: 0.92, child: VoicePicker(service: vs)),
   );
@@ -62,12 +62,12 @@ class VoicePicker extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(16, embedded ? 8 : 12, 16, sheetBottomInset(context)),
             children: [
               if (!embedded)
-                Center(child: Container(width: 44, height: 5, margin: const EdgeInsets.only(bottom: 12), decoration: BoxDecoration(color: CN.pearl.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(3)))),
+                Center(child: Container(width: 44, height: 5, margin: const EdgeInsets.only(bottom: 12), decoration: BoxDecoration(color: CN.text.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(3)))),
               Text('انتخاب صدا', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
               const SizedBox(height: 6),
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(14)),
+                decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
                 child: Row(children: [
                   Expanded(child: Text(summary, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
                   SpeakButton(request: () => previewRequest(cat, sel, 'preview:current')),
@@ -75,7 +75,7 @@ class VoicePicker extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text('شخصیت: ${slot.speaker} — ${slot.credit}', style: TextStyle(fontSize: 11.5, color: CN.pearl.withValues(alpha: 0.6))),
+                child: Text('شخصیت: ${slot.speaker} — ${slot.credit}', style: TextStyle(fontSize: 11.5, color: CN.text.withValues(alpha: 0.6))),
               ),
               _Section(title: 'جنسیت', rows: [
                 for (final g in const ['f', 'm'])
@@ -136,7 +136,7 @@ class VoicePicker extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 'افکت‌ها روی خودِ گوشی و رایگان ساخته می‌شوند (روی صدای VOICEVOX روی گوشی یا Gemini). صدای آماده‌ی جمله‌های ثابت با صدای خودش پخش می‌شود.',
-                style: TextStyle(fontSize: 11.5, color: CN.pearl.withValues(alpha: 0.6), height: 1.7),
+                style: TextStyle(fontSize: 11.5, color: CN.text.withValues(alpha: 0.6), height: 1.7),
               ),
             ],
           ),
@@ -156,15 +156,15 @@ class _Section extends StatelessWidget {
     children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
-        child: Text(title, style: TextStyle(fontSize: 12.5, color: CN.pearl.withValues(alpha: 0.55), fontWeight: FontWeight.w700, letterSpacing: 0.3)),
+        child: Text(title, style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.55), fontWeight: FontWeight.w700, letterSpacing: 0.3)),
       ),
       Container(
         padding: const EdgeInsets.symmetric(vertical: 4),
-        decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(14)),
+        decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
         child: Column(children: [
           for (var i = 0; i < rows.length; i++) ...[
             rows[i],
-            if (i < rows.length - 1) Divider(height: 1, indent: 14, endIndent: 14, color: CN.pearl.withValues(alpha: 0.06)),
+            if (i < rows.length - 1) Divider(height: 1, indent: 14, endIndent: 14, color: CN.text.withValues(alpha: 0.06)),
           ],
         ]),
       ),
@@ -198,10 +198,10 @@ class _Row extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
               Text(label, style: TextStyle(fontSize: 15, fontWeight: selected ? FontWeight.w800 : FontWeight.w500)),
-              if (subtitle != null) Text(subtitle!, style: TextStyle(fontSize: 11, color: CN.pearl.withValues(alpha: 0.5))),
+              if (subtitle != null) Text(subtitle!, style: TextStyle(fontSize: 11, color: CN.text.withValues(alpha: 0.5))),
             ]),
           ),
-          if (selected) const Padding(padding: EdgeInsetsDirectional.only(end: 6), child: Icon(Icons.check_rounded, color: VoiceColors.pickerOutline, size: 20)),
+          if (selected) Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Icon(Icons.check_rounded, color: VoiceColors.pickerOutline, size: 20)),
           if (preview != null) SpeakButton(request: preview!, size: 34, tooltip: 'پیش‌نمایش'),
         ]),
       ),

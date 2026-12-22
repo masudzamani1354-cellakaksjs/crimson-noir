@@ -12,12 +12,18 @@ import '../voice_prefs.dart';
 import '../voice_service.dart';
 import 'voice_picker.dart';
 
-/// Voice-button turquoise (only voice/call buttons use it) and the karaoke yellow.
+/// Voice colours, all from the ACTIVE theme (CN tokens): the speaker uses the theme's audio colour (turquoise in
+/// Crimson Noir), the karaoke highlight the theme accent, the picker outline the readable accent text colour.
 class VoiceColors {
-  static const Color turquoise = Color(0xFF2ED3C6);
-  static const Color turquoiseDeep = Color(0xFF0E8C84);
-  static const Color karaoke = Color(0xFFFFF01F);
-  static const Color pickerOutline = Color(0xFFC9B6FF);
+  static Color get turquoise => CN.audio;
+  static Color get onTurquoise => CN.onAudio;
+  static Color get turquoiseDeep {
+    final h = HSLColor.fromColor(CN.audio);
+    return h.withLightness((h.lightness * 0.62).clamp(0.0, 1.0)).toColor();
+  }
+  static Color get karaoke => CN.accent;
+  static Color get onKaraoke => CN.onAccent;
+  static Color get pickerOutline => CN.accentText;
 }
 
 /// The animated turquoise speaker. Tap = play / stop; long-press = choose voice, emotion and effect.
@@ -87,14 +93,14 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
                           height: widget.size * 0.82,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
-                            gradient: const LinearGradient(colors: [VoiceColors.turquoise, VoiceColors.turquoiseDeep], begin: Alignment.topLeft, end: Alignment.bottomRight),
+                            gradient: LinearGradient(colors: [VoiceColors.turquoise, VoiceColors.turquoiseDeep], begin: Alignment.topLeft, end: Alignment.bottomRight),
                             boxShadow: [BoxShadow(color: VoiceColors.turquoise.withValues(alpha: active ? 0.55 : 0.25), blurRadius: active ? 14 : 6)],
                           ),
                           child: pb.loading && pb.key == key
-                              ? Padding(padding: EdgeInsets.all(widget.size * 0.22), child: const CircularProgressIndicator(strokeWidth: 2.2, color: CN.obsidian))
+                              ? Padding(padding: EdgeInsets.all(widget.size * 0.22), child: CircularProgressIndicator(strokeWidth: 2.2, color: VoiceColors.onTurquoise))
                               : Transform.scale(
                                   scale: active ? 1 + 0.08 * math.sin(t * math.pi * 2) : 1,
-                                  child: Icon(active ? Icons.graphic_eq_rounded : Icons.volume_up_rounded, color: CN.obsidian, size: widget.size * 0.46),
+                                  child: Icon(active ? Icons.graphic_eq_rounded : Icons.volume_up_rounded, color: VoiceColors.onTurquoise, size: widget.size * 0.46),
                                 ),
                         ),
                       ],
@@ -131,12 +137,12 @@ class AudioControls extends StatelessWidget {
               duration: CN.fast,
               padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 10, vertical: 6),
               decoration: BoxDecoration(
-                color: on ? VoiceColors.turquoise.withValues(alpha: 0.18) : CN.graphite,
+                color: on ? VoiceColors.turquoise.withValues(alpha: 0.18) : CN.surface,
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: on ? VoiceColors.turquoise : CN.pearl.withValues(alpha: 0.12)),
+                border: Border.all(color: on ? VoiceColors.turquoise : CN.text.withValues(alpha: 0.12)),
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                Icon(icon, size: 16, color: on ? VoiceColors.turquoise : CN.pearl.withValues(alpha: 0.8)),
+                Icon(icon, size: 16, color: on ? VoiceColors.turquoise : CN.text.withValues(alpha: 0.8)),
                 if (!compact) ...[const SizedBox(width: 4), Text(label, style: const TextStyle(fontSize: 12))],
               ]),
             ),
@@ -154,7 +160,7 @@ class AudioControls extends StatelessWidget {
             if (pb.error != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text(pb.error!, style: TextStyle(fontSize: 11.5, color: CN.crimson.withValues(alpha: 0.9))),
+                child: Text(pb.error!, style: TextStyle(fontSize: 11.5, color: CN.errorText)),
               ),
           ],
         );
@@ -168,8 +174,8 @@ class FallbackBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-    decoration: BoxDecoration(color: CN.gold.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10), border: Border.all(color: CN.gold.withValues(alpha: 0.6))),
-    child: const Text('صدای جایگزین', style: TextStyle(fontSize: 11.5, color: CN.gold, fontWeight: FontWeight.w700)),
+    decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10), border: Border.all(color: CN.accent.withValues(alpha: 0.6))),
+    child: Text('صدای جایگزین', style: TextStyle(fontSize: 11.5, color: CN.accentText, fontWeight: FontWeight.w700)),
   );
 }
 
@@ -237,7 +243,7 @@ class KaraokeBlock extends StatelessWidget {
 
   Widget _plain(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
     JaWithRomajiPlain(japanese, jaSize: jaSize, romajiSize: romajiSize),
-    if (persian != null) FaText(persian!, size: faSize, color: CN.pearl.withValues(alpha: 0.85)),
+    if (persian != null) FaText(persian!, size: faSize, color: CN.text.withValues(alpha: 0.85)),
   ]);
 
   Widget _body(BuildContext context, List<KToken> toks, {RomajiResult? engine}) {
@@ -255,7 +261,7 @@ class KaraokeBlock extends StatelessWidget {
               _romajiLine(toks, -1),
             ] else
               JaWithRomajiPlain(japanese, jaSize: jaSize, romajiSize: romajiSize),
-            if (persian != null) FaText(persian!, size: faSize, color: CN.pearl.withValues(alpha: 0.85)),
+            if (persian != null) FaText(persian!, size: faSize, color: CN.text.withValues(alpha: 0.85)),
           ]);
         }
         int idx;
@@ -275,7 +281,7 @@ class KaraokeBlock extends StatelessWidget {
     );
   }
 
-  static TextStyle _hl(TextStyle s) => s.copyWith(color: CN.obsidian, background: Paint()..color = VoiceColors.karaoke);
+  static TextStyle _hl(TextStyle s) => s.copyWith(color: VoiceColors.onKaraoke, background: Paint()..color = VoiceColors.karaoke);
 
   Widget _jaLine(List<KToken> toks, int idx) {
     final st = JaText.style(size: jaSize);
@@ -295,14 +301,14 @@ class KaraokeBlock extends StatelessWidget {
       final piece = toks[i].romaji;
       if (piece.trim().isEmpty) continue;
       if (prev.isNotEmpty && needsRomajiSpace(prev, piece)) spans.add(TextSpan(text: ' ', style: st));
-      spans.add(TextSpan(text: piece, style: i == idx ? _hl(st) : (piece.endsWith('?') ? st.copyWith(color: CN.crimson) : st)));
+      spans.add(TextSpan(text: piece, style: i == idx ? _hl(st) : (piece.endsWith('?') ? st.copyWith(color: CN.primaryText) : st)));
       prev = piece;
     }
     return Directionality(textDirection: TextDirection.ltr, child: Text.rich(TextSpan(children: spans)));
   }
 
   Widget _faLine(int seg, bool playing) {
-    final st = TextStyle(fontFamily: CN.faFont, fontSize: faSize, height: 1.9, color: CN.pearl.withValues(alpha: 0.9));
+    final st = TextStyle(fontFamily: CN.faFont, fontSize: faSize, height: 1.9, color: CN.text.withValues(alpha: 0.9));
     if (segmentsFa.isEmpty || seg < 0) {
       return Directionality(textDirection: TextDirection.rtl, child: Text(persian!, style: playing ? _hl(st) : st));
     }

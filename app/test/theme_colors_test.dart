@@ -2,7 +2,7 @@
 //  1. WCAG AA: text tiers on background / surface / raised surface, button text on primary /
 //     secondary / accent / audio / copy buttons.
 //  2. Source scan: no hard-coded colour in lib/ outside the theme files (lib/app/theme.dart,
-//     lib/app/themes/**). lib/audio/** (voice work, merged separately) is reported, not failed.
+//     lib/app/themes/**). lib/audio/** included (voice colours come from CN.audio / accent tokens).
 //  3. ColorScheme: every colour is a token or a blend of two tokens.
 //  4. Screens paint only theme colours (several themes, both modes).
 //  5. Hot-swap and persistence; first-launch picker flow.
@@ -111,7 +111,7 @@ void main() {
           if (RegExp(r'\bColor\(0x|Color\.fromARGB|Color\.fromRGBO|\bCN\.(crimson|obsidian|graphite|gold|pearl)\b').hasMatch(l)) l.trim(),
         ];
         for (final h in hits) {
-          (p.startsWith('lib/audio/') ? audio : bad).add('$p:${i + 1}: $h');
+          bad.add('$p:${i + 1}: $h');
         }
       }
     }
