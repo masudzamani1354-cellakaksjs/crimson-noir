@@ -40,3 +40,26 @@ In this sandbox, run them with `NO_PROXY=127.0.0.1,localhost` set, or the test h
   (EagerGestureRecognizer), so the ListView cannot steal vertical strokes; live ink repaints on every move.
   Scoring uses DTW with generous thresholds (`StrokeTolerance`). Controls sit right under the canvas (52 dp).
   Tests: test/practice_canvas_test.dart, test/stroke_tolerance_test.dart.
+
+## 2026-12-22 UI polish (branch fix/ui-polish)
+- Colours: only `CN.*` tokens (theme.dart). Text tiers `pearl` / `pearlDim` (0.62) / `pearlFaint` (0.55, was 0.38) all
+  ≥ 4.5:1 on Obsidian, Graphite and graphiteHigh; `pearlDisabled` (0.38) only for disabled controls. Small crimson
+  TEXT on Graphite uses `CN.crimsonText` (crimson lifted 12% toward pearl, 5.0:1); icons/fills keep `CN.crimson`.
+  Extra sanctioned colours: `CN.audio` (turquoise speaker) and `CN.salmon` (the «کپی بخش» button). Pearl on the
+  crimson button is 3.1:1 — passes for bold labels / UI components (3:1), not 4.5. The full ColorScheme is filled
+  (no Material purple fallbacks, surfaceTint transparent) and every component theme is set (checkbox, radio,
+  slider, switch, chips, menus, tabs, nav bars, dialogs, sheets, snackbars, progress, selection, scrollbar).
+  Guard: test/theme_colors_test.dart (source scan, ColorScheme scan, per-screen paint scan, WCAG pairs).
+- Motion: `MotionGate` / `.stagger()` / `.loop()` (cn_widgets.dart) switch animation off under
+  `MediaQuery.disableAnimations`; loops sit in a RepaintBoundary. `CNLoader` (three ink drops crimson→gold→pearl)
+  replaces plain spinners. `cnPageTransition` (theme.dart) is the one page motion for go_router pages, cnRoute and
+  MaterialPageRoute. Floating nav: a gliding crimson pill + dot (`_NavIndicator`). Translation text reveals with
+  `InkReveal` (mask sweeping in reading direction). Stroke check: spring + gold sheen + spark burst on pass, shake on
+  fail. Tests must pump frames (never pumpAndSettle) on screens with loops (ink background, pulse button, loader).
+- Copy: `features/translation_details/copy_export.dart` — «کپی کل» (pearl) and «کپی بخش» (salmon) on every
+  TranslationResultView (translator, details, history/favorites, manga). Parts: Japanese, Persian, romaji,
+  grammar (chunk notes + cached word analysis), variants (literal + cached alternatives); last choice kept in
+  prefs `copy_parts_all` / `copy_parts_section`. Lines start with RLM (Persian) or LRM (Japanese/romaji).
+  Sentence segments: Japanese sentences per chunk; Persian split 1:1 when the counts match, else the chunk's
+  Persian is copied once, labelled «ترجمهٔ کل بند». Tests: test/copy_export_test.dart.
+- Screenshots: `CN_SCREENSHOTS=1 CN_SHOTS_DIR=… CN_SHOTS_PREFIX=after_ flutter test test/ui_shots_test.dart`.
