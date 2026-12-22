@@ -1547,12 +1547,14 @@
    "ja": "本日本人が来た。",
    "romaji": "hon nihonjin ga kita.",
    "accept": [
-    "hon nipponjin ga kita."
+    "hon nipponjin ga kita.",
+    "honjitsu honnin ga kita."
    ],
    "ambiguous": {
-    "日本人": [
-     "nihonjin",
-     "nipponjin"
+    "本日本人": [
+     "hon nihonjin",
+     "hon nipponjin",
+     "honjitsu honnin"
     ]
    },
    "readings": [

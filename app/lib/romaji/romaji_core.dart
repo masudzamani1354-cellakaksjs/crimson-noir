@@ -294,8 +294,67 @@ List<CoreToken> wordsFromMorphs(List<Morph> morphs) {
             : t,
   ];
   _fixAnalyzerSplits(out);
+  _applyMultiWordReadings(out);
   applyContextRules(out);
   return out;
+}
+
+/// Spans the analyzer cannot read as one word, with every reading offered as a candidate (first
+/// = the usual one). Korean leaders' names: Japanese media read them the Korean way (キム・ジョンウン),
+/// the Japanese on'yomi (きん しょうおん) is the other candidate. 本日本人: hon nihonjin (this Japanese
+/// person) or the other parse 本日 本人 honjitsu honnin (today, the person himself).
+const Map<String, List<(String, String)>> multiWordReadings = {
+  '金正恩': [('キムジョンウン', "Kimu Jon'un"), ('キンショウオン', 'Kin Shōon')],
+  '金正日': [('キムジョンイル', "Kimu Jon'iru"), ('キンショウニチ', 'Kin Shōnichi')],
+  '金日成': [('キムイルソン', 'Kimu Iruson'), ('キンニッセイ', 'Kin Nissei')],
+  '金与正': [('キムヨジョン', 'Kimu Yojon'), ('キンヨショウ', 'Kin Yoshō')],
+  '本日本人': [('ホンニホンジン', 'hon nihonjin'), ('ホンニッポンジン', 'hon nipponjin'), ('ホンジツホンニン', 'honjitsu honnin')],
+};
+
+/// Title / honorific the analyzer glues onto the last part of a name (恩氏) -> its romaji.
+const Map<String, (String, String)> _nameSuffixes = {
+  '氏': ('シ', 'shi'),
+  'さん': ('サン', 'san'),
+  '委員長': ('イインチョウ', 'iinchō'),
+  '総書記': ('ソウショキ', 'sōshoki'),
+  '主席': ('シュセキ', 'shuseki'),
+};
+
+void _applyMultiWordReadings(List<CoreToken> t) {
+  for (var i = 0; i < t.length; i++) {
+    if (t[i].kind != TokenKind.word) continue;
+    for (final e in multiWordReadings.entries) {
+      final name = e.key;
+      if (!name.startsWith(t[i].surface) && !t[i].surface.startsWith(name)) continue;
+      var j = i;
+      var joined = '';
+      while (j < t.length && t[j].kind == TokenKind.word && joined.length < name.length) {
+        joined += t[j].surface;
+        j++;
+      }
+      if (!joined.startsWith(name)) continue;
+      final rest = joined.substring(name.length);
+      final suffix = rest.isEmpty ? null : _nameSuffixes[rest];
+      if (rest.isNotEmpty && suffix == null) continue;
+      final isName = name != '本日本人';
+      final cands = [
+        for (final (kana, rom) in e.value)
+          ReadingCand(kana + (suffix?.$1 ?? ''), suffix == null ? rom : '$rom-${suffix.$2}', name, toHiragana(kana)),
+      ];
+      final tok = CoreToken(
+        joined,
+        cands.first.reading,
+        cands.map((c) => c.romaji).join('/'),
+        false,
+        lemma: name,
+        pos: '名詞',
+        cands: cands,
+        rule: isName ? 'korean-name' : 'two-parses',
+      );
+      t.replaceRange(i, j, [tok]);
+      break;
+    }
+  }
 }
 
 /// Certain context rules (each one unit-tested). Anything they do not cover stays ambiguous.
