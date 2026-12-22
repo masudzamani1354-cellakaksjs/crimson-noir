@@ -154,7 +154,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
                   key: const Key('router-save'),
                   onPressed: (_saving || !_dirty) ? null : () => _save(),
                   icon: _saving
-                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      ? const CNLoader(size: 12)
                       : const Icon(Icons.save_rounded, size: 18),
                   label: const Text('ذخیره روی سرور'),
                 ),
@@ -207,7 +207,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
                     CircleAvatar(
                       radius: 12,
                       backgroundColor: CN.crimson.withValues(alpha: 0.15),
-                      child: Text(faDigits(i + 1), style: const TextStyle(color: CN.crimson, fontSize: 11, fontWeight: FontWeight.w800)),
+                      child: Text(faDigits(i + 1), style: TextStyle(color: CN.crimsonText, fontSize: 11, fontWeight: FontWeight.w800)),
                     ),
                   ],
                 ),

@@ -126,7 +126,7 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
                       alignment: AlignmentDirectional.centerStart,
                       child: OutlinedButton.icon(
                         onPressed: _analyzing ? null : () => _analyze(ja),
-                        icon: _analyzing ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.account_tree_rounded),
+                        icon: _analyzing ? const CNLoader(size: 12) : const Icon(Icons.account_tree_rounded),
                         label: const Text('تحلیل دستوری'),
                       ),
                     )

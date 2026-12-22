@@ -157,7 +157,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   key: const Key('test-now'),
                   onPressed: _c.running ? null : _test,
                   icon: _c.running
-                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: CN.pearl))
+                      ? const CNLoader(size: 14, color: CN.pearl)
                       : const Icon(Icons.bolt_rounded),
                   label: Text(_c.running ? 'در حال آزمایش…' : 'آزمایش اکنون'),
                 ).stagger(i++),
@@ -356,7 +356,7 @@ class _ReasonCard extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             k.titleFa,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.crimson),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.crimsonText),
           ),
           const SizedBox(height: 6),
           Text(error.displayFa, style: const TextStyle(height: 1.8)),

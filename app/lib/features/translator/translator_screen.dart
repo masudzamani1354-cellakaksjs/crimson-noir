@@ -476,7 +476,7 @@ class _QueueBanner extends StatelessWidget {
             child: Row(
               children: [
                 q.isRunning
-                    ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: CN.gold))
+                    ? const CNLoader(size: 14, color: CN.gold)
                     : const Icon(Icons.pending_actions_rounded, color: CN.gold, size: 20),
                 const SizedBox(width: 10),
                 Expanded(

@@ -103,7 +103,11 @@ class _NavBar extends StatelessWidget {
           border: Border.all(color: CN.line),
           boxShadow: [BoxShadow(color: CN.obsidian.withValues(alpha: 0.8), blurRadius: 24, offset: const Offset(0, 8))],
         ),
-        child: Row(
+        child: Stack(
+          children: [
+            // the selected-tab pill glides between tabs (with a soft crimson glow and a dot below)
+            _NavIndicator(index: index, count: _items.length),
+            Row(
           children: [
             for (var i = 0; i < _items.length; i++)
               Expanded(
@@ -128,6 +132,81 @@ class _NavBar extends StatelessWidget {
                       : null,
                 ),
               ),
+          ],
+        ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NavIndicator extends StatelessWidget {
+  const _NavIndicator({required this.index, required this.count});
+  final int index;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = CN.reduceMotion(context);
+    final d = reduce ? Duration.zero : const Duration(milliseconds: 460);
+    final x = count <= 1 ? 0.0 : -1 + 2 * index / (count - 1);
+    return Positioned.fill(
+      child: RepaintBoundary(
+        child: Stack(
+          children: [
+            AnimatedAlign(
+              alignment: AlignmentDirectional(x, -1),
+              duration: d,
+              curve: Curves.easeOutBack,
+              child: FractionallySizedBox(
+                widthFactor: 1 / count,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 6.5),
+                  child: Center(
+                    heightFactor: 1,
+                    child: Container(
+                      key: const Key('nav-indicator'),
+                      width: 54,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [CN.crimson.withValues(alpha: 0.28), CN.crimson.withValues(alpha: 0.12)],
+                        ),
+                        border: Border.all(color: CN.crimson.withValues(alpha: 0.35)),
+                        boxShadow: [BoxShadow(color: CN.crimson.withValues(alpha: 0.25), blurRadius: 14, spreadRadius: -2)],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            AnimatedAlign(
+              alignment: AlignmentDirectional(x, 1),
+              duration: reduce ? Duration.zero : const Duration(milliseconds: 560),
+              curve: Curves.easeOutCubic,
+              child: FractionallySizedBox(
+                widthFactor: 1 / count,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 3),
+                  child: Center(
+                    heightFactor: 1,
+                    child: Container(
+                      width: 4,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: CN.crimson,
+                        boxShadow: [BoxShadow(color: CN.crimson.withValues(alpha: 0.8), blurRadius: 6)],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -161,13 +240,12 @@ class _NavButton extends StatelessWidget {
                   duration: CN.medium,
                   curve: Curves.easeOutBack,
                   padding: EdgeInsets.symmetric(horizontal: selected ? 16 : 8, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: selected ? CN.crimson.withValues(alpha: 0.18) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
                   child: AnimatedSwitcher(
                     duration: CN.fast,
-                    transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+                    transitionBuilder: (c, a) => ScaleTransition(
+                      scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
+                      child: RotationTransition(turns: Tween<double>(begin: -0.08, end: 0).animate(a), child: c),
+                    ),
                     child: Icon(
                       selected ? item.activeIcon : item.icon,
                       key: ValueKey(selected),

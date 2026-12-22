@@ -40,7 +40,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                     ),
             ),
             body: scen.isEmpty
-                ? const Center(child: CircularProgressIndicator())
+                ? const Center(child: CNLoader(size: 22))
                 : Column(children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),

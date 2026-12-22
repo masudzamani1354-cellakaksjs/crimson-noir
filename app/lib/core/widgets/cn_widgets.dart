@@ -11,11 +11,112 @@ import '../connectivity/connectivity_service.dart';
 import '../services.dart';
 
 extension Stagger on Widget {
-  /// Staggered entrance: fade + rise + slight scale, delayed by [index].
-  Widget stagger(int index, {int stepMs = 70, int baseMs = 0}) => animate(delay: (baseMs + index * stepMs).ms)
-      .fadeIn(duration: 420.ms, curve: Curves.easeOutCubic)
-      .slideY(begin: 0.18, end: 0, duration: 520.ms, curve: Curves.easeOutCubic)
-      .scaleXY(begin: 0.97, end: 1, duration: 520.ms, curve: Curves.easeOutCubic);
+  /// Staggered entrance: fade + rise + slight scale, delayed by [index]. Plain when the OS asks
+  /// for reduced motion.
+  Widget stagger(int index, {int stepMs = 70, int baseMs = 0}) => MotionGate(
+    animate: (w) => w
+        .animate(delay: (baseMs + index * stepMs).ms)
+        .fadeIn(duration: 420.ms, curve: Curves.easeOutCubic)
+        .slideY(begin: 0.18, end: 0, duration: 520.ms, curve: Curves.easeOutCubic)
+        .scaleXY(begin: 0.97, end: 1, duration: 520.ms, curve: Curves.easeOutCubic),
+    child: this,
+  );
+
+  /// A looping (repeating) decoration, isolated in its own layer so it does not repaint its
+  /// neighbours, and switched off entirely under reduced motion.
+  Widget loop(Widget Function(Widget child) animate) => MotionGate(animate: animate, isolate: true, child: this);
+}
+
+/// Runs [animate] on [child] unless the OS asks for reduced motion
+/// (MediaQuery.disableAnimations), in which case the child is shown as-is.
+class MotionGate extends StatelessWidget {
+  const MotionGate({super.key, required this.animate, required this.child, this.isolate = false});
+  final Widget Function(Widget child) animate;
+  final Widget child;
+  final bool isolate;
+  @override
+  Widget build(BuildContext context) {
+    if (CN.reduceMotion(context)) return child;
+    final a = animate(child);
+    return isolate ? RepaintBoundary(child: a) : a;
+  }
+}
+
+/// Brand loading indicator: three ink drops that rise and glow in turn (crimson → gold → pearl).
+/// Use instead of a plain CircularProgressIndicator.
+class CNLoader extends StatefulWidget {
+  const CNLoader({super.key, this.size = 18, this.color});
+  /// Height of the indicator; the width is about 2.6×.
+  final double size;
+  /// Single colour override (e.g. pearl inside a crimson button).
+  final Color? color;
+  @override
+  State<CNLoader> createState() => _CNLoaderState();
+}
+
+class _CNLoaderState extends State<CNLoader> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1100));
+  bool _reduce = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _reduce = CN.reduceMotion(context);
+    if (_reduce) {
+      _c.stop();
+      _c.value = 0.5;
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.size;
+    final colors = widget.color != null ? [widget.color!, widget.color!, widget.color!] : const [CN.crimson, CN.gold, CN.pearl];
+    return Semantics(
+      label: 'در حال بارگذاری',
+      child: RepaintBoundary(
+        child: SizedBox(
+          width: s * 2.6,
+          height: s,
+          child: AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) => Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              textDirection: TextDirection.ltr,
+              children: [
+                for (var i = 0; i < 3; i++)
+                  () {
+                    final ph = ((_c.value - i * 0.18) % 1.0);
+                    final k = _reduce ? 0.5 : math.max(0.0, math.sin(ph * math.pi * 2));
+                    final d = s * (0.42 + 0.2 * k);
+                    return Transform.translate(
+                      offset: Offset(0, -s * 0.22 * k),
+                      child: Container(
+                        width: d,
+                        height: d,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: colors[i].withValues(alpha: 0.55 + 0.45 * k),
+                          boxShadow: [BoxShadow(color: colors[i].withValues(alpha: 0.45 * k), blurRadius: 8 * k)],
+                        ),
+                      ),
+                    );
+                  }(),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 void showCnSnack(BuildContext context, String text, {IconData icon = Icons.check_circle_outline, Color? color}) {
@@ -253,8 +354,19 @@ class PulseButton extends StatefulWidget {
 }
 
 class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800))..repeat();
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1800));
   bool _down = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (CN.reduceMotion(context)) {
+      _c.stop();
+      _c.value = 0.25;
+    } else if (!_c.isAnimating) {
+      _c.repeat();
+    }
+  }
 
   @override
   void dispose() {
@@ -336,7 +448,7 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                       key: ValueKey('l'),
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2.4, color: CN.pearl)),
+                        CNLoader(size: 14, color: CN.pearl),
                         SizedBox(width: 12),
                         Text(
                           'در حال ترجمه…',
@@ -348,14 +460,14 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                       key: const ValueKey('i'),
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(widget.icon, color: enabled ? CN.pearl : CN.pearlFaint),
+                        Icon(widget.icon, color: enabled ? CN.pearl : CN.pearlDisabled),
                         const SizedBox(width: 10),
                         Text(
                           widget.label,
                           style: TextStyle(
                             fontWeight: FontWeight.w800,
                             fontSize: 16.5,
-                            color: enabled ? CN.pearl : CN.pearlFaint,
+                            color: enabled ? CN.pearl : CN.pearlDim,
                           ),
                         ),
                       ],
@@ -384,7 +496,7 @@ class Skeleton extends StatelessWidget {
       margin: const EdgeInsets.symmetric(vertical: 5),
       decoration: BoxDecoration(color: CN.pearl.withValues(alpha: 0.07), borderRadius: BorderRadius.circular(radius)),
     ),
-  ).animate(onPlay: (c) => c.repeat()).shimmer(duration: 1300.ms, color: CN.crimson.withValues(alpha: 0.28), angle: math.pi / 8);
+  ).loop((w) => w.animate(onPlay: (c) => c.repeat()).shimmer(duration: 1300.ms, colors: [Colors.transparent, CN.crimson.withValues(alpha: 0.30), CN.gold.withValues(alpha: 0.22), Colors.transparent], angle: math.pi / 8));
 }
 
 class SkeletonCard extends StatelessWidget {
@@ -441,7 +553,7 @@ class NetIndicator extends StatelessWidget {
           ),
         );
         if (level != NetLevel.online) {
-          dot = dot.animate(onPlay: (a) => a.repeat(reverse: true)).fade(begin: 1, end: 0.25, duration: 700.ms);
+          dot = dot.loop((w) => w.animate(onPlay: (a) => a.repeat(reverse: true)).fade(begin: 1, end: 0.25, duration: 700.ms));
         }
         return Semantics(
           button: true,
@@ -515,12 +627,12 @@ class ErrorPanel extends StatelessWidget {
               const Icon(
                 Icons.error_outline_rounded,
                 color: CN.crimson,
-              ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.12, duration: 900.ms),
+              ).loop((w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.12, duration: 900.ms)),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   k.titleFa,
-                  style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.crimson),
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.crimsonText),
                 ),
               ),
               if (error.httpStatus != null)
@@ -645,7 +757,7 @@ class EmptyState extends StatelessWidget {
             icon,
             size: 64,
             color: CN.crimson.withValues(alpha: 0.7),
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).moveY(begin: -4, end: 4, duration: 1600.ms, curve: Curves.easeInOut),
+          ).loop((w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).moveY(begin: -4, end: 4, duration: 1600.ms, curve: Curves.easeInOut)),
           const SizedBox(height: 16),
           Text(
             title,
@@ -806,3 +918,46 @@ EdgeInsets cnPagePadding(BuildContext context, {double start = 16, double top = 
 /// Bottom padding for a modal bottom sheet (it is not under the floating nav bar).
 double sheetBottomInset(BuildContext context, {double extra = 16}) =>
     systemBottomInset(context) + MediaQuery.viewInsetsOf(context).bottom + extra;
+
+/// Reveals its child like ink running across the page: a soft mask sweeps in the reading
+/// direction (right→left for Persian, left→right for Japanese) with a crimson leading edge.
+/// Plays once; plain under reduced motion.
+class InkReveal extends StatelessWidget {
+  const InkReveal({super.key, required this.child, this.delay = Duration.zero, this.duration = const Duration(milliseconds: 950), this.direction});
+  final Widget child;
+  final Duration delay;
+  final Duration duration;
+  /// Reading direction; defaults to the ambient Directionality.
+  final TextDirection? direction;
+
+  @override
+  Widget build(BuildContext context) {
+    if (CN.reduceMotion(context)) return child;
+    final rtl = (direction ?? Directionality.of(context)) == TextDirection.rtl;
+    return child
+        .animate(delay: delay)
+        .custom(
+          duration: duration,
+          curve: Curves.easeOutCubic,
+          builder: (context, v, w) {
+            if (v >= 1) return w;
+            return ShaderMask(
+              blendMode: BlendMode.modulate,
+              shaderCallback: (rect) {
+                // the edge travels from -0.15 to 1.15 of the width so the start and end are clean
+                final e = -0.15 + v * 1.3;
+                final stops = [0.0, (e - 0.12).clamp(0.0, 1.0), e.clamp(0.0, 1.0), (e + 0.02).clamp(0.0, 1.0), 1.0];
+                final colors = [CN.pearl, CN.pearl, CN.crimson, Colors.transparent, Colors.transparent];
+                return LinearGradient(
+                  begin: rtl ? Alignment.centerRight : Alignment.centerLeft,
+                  end: rtl ? Alignment.centerLeft : Alignment.centerRight,
+                  colors: colors,
+                  stops: stops,
+                ).createShader(rect);
+              },
+              child: w,
+            );
+          },
+        );
+  }
+}

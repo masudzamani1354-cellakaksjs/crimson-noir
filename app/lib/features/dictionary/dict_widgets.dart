@@ -473,16 +473,7 @@ Route<T> cnRoute<T>(Widget page) => PageRouteBuilder<T>(
   transitionDuration: const Duration(milliseconds: 380),
   reverseTransitionDuration: const Duration(milliseconds: 260),
   pageBuilder: (c, a, s) => page,
-  transitionsBuilder: (c, a, s, child) {
-    final curved = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-    return FadeTransition(
-      opacity: curved,
-      child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved),
-        child: child,
-      ),
-    );
-  },
+  transitionsBuilder: cnPageTransition,
 );
 
 /// Bottom sheet: add/remove an entry to/from personal collections (and create a new one).

@@ -213,7 +213,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: OutlinedButton.icon(
                         onPressed: _testing ? null : _test,
                         icon: _testing
-                            ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                            ? const CNLoader(size: 12)
                             : const Icon(Icons.network_check_rounded, size: 18),
                         label: const Text('آزمایش اتصال'),
                       ),
@@ -330,7 +330,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.graphic_eq_rounded, color: Color(0xFF2ED3C6)),
+                  leading: const Icon(Icons.graphic_eq_rounded, color: CN.audio),
                   title: const Text('صدا و مکالمه'),
                   subtitle: Text('صداها، صدای جایگزین، موتور روی گوشی، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
                   onTap: () => context.push('/voice'),
@@ -554,10 +554,10 @@ class _About extends StatelessWidget {
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            const Text(
+            Text(
               'Crimson Noir',
               textDirection: TextDirection.ltr,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.crimson),
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.crimsonText),
             ),
             const SizedBox(width: 8),
             Text('نسخه‌ی ${faDigits(appVersion)}', style: TextStyle(color: CN.pearlDim)),

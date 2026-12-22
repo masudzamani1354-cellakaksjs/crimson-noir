@@ -248,7 +248,7 @@ class _PracticeState extends State<_Practice> {
                       TextSpan(
                         text: _queue[j],
                         style: j == _idx
-                            ? JaText.style(size: 30, weight: FontWeight.w700, color: CN.obsidian).copyWith(background: Paint()..color = const Color(0xFFFFF01F))
+                            ? JaText.style(size: 30, weight: FontWeight.w700, color: CN.obsidian).copyWith(background: Paint()..color = CN.gold)
                             : JaText.style(size: 30, weight: FontWeight.w700),
                       ),
                   ]),
@@ -491,7 +491,7 @@ class _PracticeState extends State<_Practice> {
         for (final (title, chars) in groups) ...[
           Text(
             title,
-            style: const TextStyle(fontWeight: FontWeight.w800, color: CN.crimson),
+            style: TextStyle(fontWeight: FontWeight.w800, color: CN.crimsonText),
           ),
           const SizedBox(height: 8),
           Wrap(
@@ -567,7 +567,7 @@ class _ReportCard extends StatelessWidget {
         Flexible(child: Text(label, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700))),
       ],
     );
-    return Container(
+    final card = Container(
       padding: const EdgeInsets.all(16),
       decoration: CN.card(glow: color, border: color.withValues(alpha: 0.35)),
       child: Column(
@@ -641,5 +641,64 @@ class _ReportCard extends StatelessWidget {
         ],
       ),
     ).animate().fadeIn(duration: 350.ms).slideY(begin: 0.1, end: 0, curve: Curves.easeOutCubic);
+    // success: the card springs with a gold sheen and a burst of sparks; failure: a short shake
+    return MotionGate(
+      animate: (w) => r.passed
+          ? Stack(
+              clipBehavior: Clip.none,
+              children: [
+                w
+                    .animate()
+                    .scaleXY(begin: 0.92, end: 1, duration: 650.ms, curve: Curves.elasticOut)
+                    .then(delay: 80.ms)
+                    .shimmer(duration: 900.ms, colors: [Colors.transparent, CN.gold.withValues(alpha: 0.35), Colors.transparent]),
+                const Positioned(top: -10, left: 0, right: 0, height: 120, child: IgnorePointer(child: _SparkBurst())),
+              ],
+            )
+          : w.animate(delay: 150.ms).shakeX(duration: 480.ms, hz: 5, amount: 7),
+      child: card,
+    );
   }
+}
+
+/// One-shot burst of gold and crimson sparks (shown once when a stroke check passes).
+class _SparkBurst extends StatefulWidget {
+  const _SparkBurst();
+  @override
+  State<_SparkBurst> createState() => _SparkBurstState();
+}
+
+class _SparkBurstState extends State<_SparkBurst> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))..forward();
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => RepaintBoundary(
+    child: AnimatedBuilder(animation: _c, builder: (_, _) => CustomPaint(painter: _SparkPainter(_c.value))),
+  );
+}
+
+class _SparkPainter extends CustomPainter {
+  _SparkPainter(this.t);
+  final double t;
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (t <= 0 || t >= 1) return;
+    final c = Offset(size.width * 0.82, size.height * 0.45);
+    final e = Curves.easeOutCubic.transform(t);
+    for (var i = 0; i < 14; i++) {
+      final a = i / 14 * 2 * math.pi + (i.isEven ? 0.2 : 0);
+      final dist = (28 + (i % 3) * 14) * e;
+      final p = c + Offset(math.cos(a), math.sin(a)) * dist;
+      final paint = Paint()..color = (i % 3 == 0 ? CN.crimson : CN.gold).withValues(alpha: (1 - t) * 0.9);
+      canvas.drawCircle(p, (i % 3 == 0 ? 2.6 : 2.0) * (1 - t * 0.5), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SparkPainter old) => old.t != t;
 }

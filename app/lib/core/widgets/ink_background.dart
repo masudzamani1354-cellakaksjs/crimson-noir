@@ -26,14 +26,25 @@ class _InkBackgroundState extends State<InkBackground> with SingleTickerProvider
       26,
       (i) => _Mote(r.nextDouble(), r.nextDouble(), 0.6 + r.nextDouble() * 1.8, 0.3 + r.nextDouble() * 0.7, r.nextDouble()),
     );
-    if (widget.enabled) _c.repeat();
+  }
+
+  bool get _run => widget.enabled && !CN.reduceMotion(context);
+
+  void _sync() {
+    if (_run && !_c.isAnimating) _c.repeat();
+    if (!_run && _c.isAnimating) _c.stop();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _sync();
   }
 
   @override
   void didUpdateWidget(covariant InkBackground old) {
     super.didUpdateWidget(old);
-    if (widget.enabled && !_c.isAnimating) _c.repeat();
-    if (!widget.enabled && _c.isAnimating) _c.stop();
+    _sync();
   }
 
   @override

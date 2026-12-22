@@ -263,7 +263,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
             ),
           ),
         if (senses == null)
-          const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator(strokeWidth: 2)))
+          const Padding(padding: EdgeInsets.all(12), child: Center(child: CNLoader()))
         else if (list == null || list.isEmpty)
           Text(
             gloss == null ? 'معنی این خوانش در فرهنگ آفلاین پیدا نشد (فرهنگ هنوز آماده نیست یا این خوانش در آن نیست).' : 'معنی‌های انگلیسی این خوانش در فرهنگ آفلاین پیدا نشد.',
@@ -296,7 +296,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
               children: [
                 if (fa != null && fa.isNotEmpty) ...[
                   Text(fa.join('، '), style: const TextStyle(fontSize: 14.5, height: 1.6)),
-                  Text('ترجمهٔ هوش مصنوعی', style: TextStyle(fontSize: 10.5, color: CN.crimson.withValues(alpha: 0.85))),
+                  Text('ترجمهٔ هوش مصنوعی', style: TextStyle(fontSize: 10.5, color: CN.crimsonText.withValues(alpha: 0.85))),
                 ] else
                   Directionality(
                     textDirection: TextDirection.ltr,
@@ -439,7 +439,7 @@ class _AmbiguousRomajiLineState extends State<AmbiguousRomajiLine> {
             ),
           ),
         if (widget.showLegend && widget.result.hasUncertain)
-          Text('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', style: TextStyle(fontSize: 11, color: CN.crimson.withValues(alpha: 0.85))),
+          Text('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', style: TextStyle(fontSize: 11, color: CN.crimsonText.withValues(alpha: 0.85))),
       ],
     );
   }

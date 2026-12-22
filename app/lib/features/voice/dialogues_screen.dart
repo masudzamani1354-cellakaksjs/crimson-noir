@@ -38,7 +38,7 @@ class DialoguesScreen extends StatelessWidget {
         future: ContentStore.load('dialogues'),
         builder: (context, snap) {
           final ds = (snap.data?['dialogues'] as List?)?.cast<Map>() ?? const [];
-          if (ds.isEmpty) return const Center(child: CircularProgressIndicator());
+          if (ds.isEmpty) return const Center(child: CNLoader(size: 22));
           final cats = <String, List<Map>>{};
           for (final d in ds) {
             cats.putIfAbsent(d['cat'] as String, () => []).add(d);

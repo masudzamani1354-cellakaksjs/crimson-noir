@@ -33,7 +33,7 @@ class GrammarScreen extends StatelessWidget {
               ]),
             ),
             body: pts.isEmpty
-                ? const Center(child: CircularProgressIndicator())
+                ? const Center(child: CNLoader(size: 22))
                 : TabBarView(children: [
                     for (final l in levels)
                       ListView(
