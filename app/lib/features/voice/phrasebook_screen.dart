@@ -35,12 +35,12 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                   : TabBar(
                       isScrollable: true,
                       tabAlignment: TabAlignment.start,
-                      indicatorColor: CN.crimson,
+                      indicatorColor: CN.primary,
                       tabs: [for (final s in scen) Tab(text: '${s['icon']} ${s['fa']}')],
                     ),
             ),
             body: scen.isEmpty
-                ? const Center(child: CircularProgressIndicator())
+                ? const Center(child: CNLoader(size: 22))
                 : Column(children: [
                     Padding(
                       padding: const EdgeInsets.fromLTRB(16, 10, 16, 4),
@@ -93,12 +93,12 @@ class _PhraseCard extends StatelessWidget {
     final sel = (VoiceService.maybe?.prefs.selection ?? const VoiceSelection()).copyWith(slot: voice, emotion: 'neutral', effect: 'none');
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
-      decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(line.fa, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700), textDirection: TextDirection.rtl),
         const SizedBox(height: 6),
         KaraokeBlock(japanese: line.ja, tokens: line.tokens, clipId: line.id, clipSlotSuffix: true, voice: sel, jaSize: 18),
-        if (line.en != null) Text(line.en!, style: TextStyle(fontSize: 12, color: CN.pearl.withValues(alpha: 0.5)), textDirection: TextDirection.ltr),
+        if (line.en != null) Text(line.en!, style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.5)), textDirection: TextDirection.ltr),
       ]),
     );
   }

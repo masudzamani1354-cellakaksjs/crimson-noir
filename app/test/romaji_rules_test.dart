@@ -179,4 +179,34 @@ void main() {
     });
     test('入れる is a different verb and stays ireru', () async => expect((await conv('箱に入れる')).romaji, 'hako ni ireru'));
   });
+
+  group('candidate order (everyday reading first)', () {
+    test('金 at the start of a sentence is the noun: kane/kin first, the surname Kimu last', () async {
+      final t = await tok('金がない。', '金');
+      expect(roms(t), ['kane', 'kin', 'Kimu']);
+      expect((await conv('金がない。')).romaji, startsWith('kane/kin/Kimu ga nai'));
+      expect(roms(await tok('金はどこ？', '金')), ['kane', 'kin']);
+    });
+    test('金さん: with a name suffix the surname comes first', () async {
+      final r = await conv('金さんが来た。');
+      expect(r.tokens.first.candidates.first.romaji, 'Kimu-san');
+    });
+    test('本日本人 = hon nihonjin first; the other parse 本日 本人 honjitsu honnin is a candidate', () async {
+      expect((await conv('本日本人が来た。')).romaji, 'hon nihonjin/hon nipponjin/honjitsu honnin ga kita.');
+      expect(roms(await tok('本日本人が来た。', '本日本人')), ['hon nihonjin', 'hon nipponjin', 'honjitsu honnin']);
+      expect((await conv('本研究')).romaji, 'hon kenkyū');
+    });
+    test("金正恩 is a Korean name: Kimu Jon'un first, the on'yomi Kin Shōon as a candidate", () async {
+      expect(roms(await tok('金正恩が来た。', '金正恩')), ["Kimu Jon'un", 'Kin Shōon']);
+      expect((await conv('北朝鮮の金正恩')).romaji, "Kitachōsen no Kimu Jon'un/Kin Shōon");
+      expect((await conv('金正恩氏')).romaji, "Kimu Jon'un-shi/Kin Shōon-shi");
+      expect(roms(await tok('金正日', '金正日')), ["Kimu Jon'iru", 'Kin Shōnichi']);
+      // 金 alone keeps its noun readings
+      expect(roms(await tok('金がない。', '金')), ['kane', 'kin', 'Kimu']);
+    });
+    test('字 = ji first, the rare aza after it', () async {
+      expect(roms(await tok('この字は読めない。', '字')), ['ji', 'aza']);
+      expect(roms(await tok('字を書く。', '字')), ['ji', 'aza']);
+    });
+  });
 }

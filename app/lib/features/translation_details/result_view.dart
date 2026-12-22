@@ -9,6 +9,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../romaji/romaji_engine.dart';
 import 'analysis_controller.dart';
+import 'copy_export.dart';
 
 /// One aligned pair of Japanese / Persian text (a chunk or a paragraph).
 class AlignedPair {
@@ -103,7 +104,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       context,
       v ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد',
       icon: v ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-      color: CN.crimson,
+      color: CN.primary,
     );
   }
 
@@ -136,6 +137,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
 
     final cards = <Widget>[
       _header(r),
+      CopyActionsBar(result: r),
       if (_hasNotices(r)) _notices(r),
       // A — original
       CollapsibleSection(
@@ -156,11 +158,19 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           _RomajiCopy(japanese: japanese),
         ],
         child: japanese.trim().isEmpty
-            ? Text('متن ژاپنی در پاسخ نیامد.', style: TextStyle(color: CN.pearlDim))
+            ? Text('متن ژاپنی در پاسخ نیامد.', style: TextStyle(color: CN.textDim))
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final p in splitParagraphs(japanese)) Padding(padding: const EdgeInsets.only(bottom: 14), child: JaWithRomaji(p)),
+                  for (final (k, p) in splitParagraphs(japanese).indexed)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: InkReveal(
+                        delay: Duration(milliseconds: 150 + 120 * k.clamp(0, 6)),
+                        direction: TextDirection.ltr,
+                        child: JaWithRomaji(p),
+                      ),
+                    ),
                 ],
               ),
       ),
@@ -172,17 +182,22 @@ class _TranslationResultViewState extends State<TranslationResultView> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _label('ترجمه‌ی روان', CN.crimson),
-            FaText(r.isFaToJa ? r.sourceText : (r.translationNatural ?? '—'), size: 17),
+            _label('ترجمه‌ی روان', CN.primary),
+            InkReveal(
+              key: const Key('translation-reveal'),
+              delay: const Duration(milliseconds: 250),
+              direction: TextDirection.rtl,
+              child: FaText(r.isFaToJa ? r.sourceText : (r.translationNatural ?? '—'), size: 17),
+            ),
             if (r.translationLiteral != null && r.translationLiteral!.trim().isNotEmpty) ...[
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(child: _label('ترجمه‌ی تحت‌اللفظی', CN.gold)),
+                  Expanded(child: _label('ترجمه‌ی تحت‌اللفظی', CN.accent)),
                   CopyButton(text: r.translationLiteral!, label: 'تحت‌اللفظی', compact: true),
                 ],
               ),
-              FaText(r.translationLiteral!, size: 15, color: CN.pearl.withValues(alpha: 0.85)),
+              FaText(r.translationLiteral!, size: 15, color: CN.text.withValues(alpha: 0.85)),
             ],
           ],
         ),
@@ -212,7 +227,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
         letter: 'F',
         title: 'جایگزین‌ها و سبک‌ها',
         subtitle: 'رسمی، خودمانی، ادبی، عامیانه و …',
-        accent: CN.gold,
+        accent: CN.accent,
         expanded: _fOpen,
         onToggle: (v) => setState(() => _fOpen = v),
         child: ListenableBuilder(listenable: _analysis, builder: (context, _) => _altSection()),
@@ -242,11 +257,11 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             spacing: 6,
             runSpacing: 6,
             children: [
-              TagChip(dirLabel, color: CN.crimson, icon: Icons.swap_horiz_rounded),
+              TagChip(dirLabel, color: CN.primary, icon: Icons.swap_horiz_rounded),
               if (r.direction == 'auto' || r.detected != null) TagChip('تشخیص: ${r.detected == 'fa' ? 'فارسی' : 'ژاپنی'}'),
               if (r.chunks.length > 1) TagChip('${faDigits(r.chunks.length)} بخش'),
-              if (r.cached) const TagChip('از حافظه‌ی سرور', icon: Icons.bolt_rounded, color: CN.gold),
-              if (r.modelsLabelFa != null) TagChip('مدل: ${r.modelsLabelFa}', icon: Icons.memory_rounded, color: CN.gold),
+              if (r.cached) TagChip('از حافظه‌ی سرور', icon: Icons.bolt_rounded, color: CN.accent),
+              if (r.modelsLabelFa != null) TagChip('مدل: ${r.modelsLabelFa}', icon: Icons.memory_rounded, color: CN.accent),
               ?widget.headerExtra,
             ],
           ),
@@ -264,7 +279,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
               child: Icon(
                 (_favorite ?? false) ? Icons.favorite_rounded : Icons.favorite_border_rounded,
                 key: ValueKey(_favorite),
-                color: CN.crimson,
+                color: CN.primary,
               ),
             ),
           ),
@@ -272,7 +287,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           IconButton(
             tooltip: 'نمای کامل',
             onPressed: () => context.push('/translator/details/${widget.historyId}'),
-            icon: const Icon(Icons.open_in_full_rounded, color: CN.pearl),
+            icon: Icon(Icons.open_in_full_rounded, color: CN.text),
           ),
       ],
     );
@@ -286,13 +301,13 @@ class _TranslationResultViewState extends State<TranslationResultView> {
     return CollapsibleSection(
       title: 'نکات دقت و کنترل کیفیت',
       subtitle: 'عدم‌قطعیت‌ها و هشدارها، صادقانه',
-      accent: CN.gold,
+      accent: CN.accent,
       initiallyExpanded: r.qa.warningsFa.isNotEmpty || r.failedChunks > 0 || r.uncertainty.isNotEmpty,
       actions: [
         if (r.failedChunks > 0 || r.qa.warningsFa.isNotEmpty)
-          const Icon(
+          Icon(
             Icons.warning_amber_rounded,
-            color: CN.crimson,
+            color: CN.primary,
             size: 20,
           ).animate(onPlay: (c) => c.repeat(reverse: true)).fade(begin: 1, end: 0.4, duration: 800.ms),
       ],
@@ -321,7 +336,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
                 'نسبت طول ترجمه به متن: ${faDigits(ratio.toStringAsFixed(2))}',
-                style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                style: TextStyle(fontSize: 12, color: CN.textFaint),
               ),
             ),
           for (final u in r.uncertainty)
@@ -330,20 +345,20 @@ class _TranslationResultViewState extends State<TranslationResultView> {
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: CN.gold.withValues(alpha: 0.06),
+                  color: CN.accent.withValues(alpha: 0.06),
                   borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: CN.gold.withValues(alpha: 0.28)),
+                  border: Border.all(color: CN.accent.withValues(alpha: 0.28)),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.help_outline_rounded, color: CN.gold, size: 18),
+                        Icon(Icons.help_outline_rounded, color: CN.accent, size: 18),
                         const SizedBox(width: 6),
-                        const Text(
+                        Text(
                           'عبارت مبهم: ',
-                          style: TextStyle(color: CN.gold, fontWeight: FontWeight.w700, fontSize: 13),
+                          style: TextStyle(color: CN.accent, fontWeight: FontWeight.w700, fontSize: 13),
                         ),
                         Expanded(
                           child: Text(
@@ -363,11 +378,11 @@ class _TranslationResultViewState extends State<TranslationResultView> {
                           Icon(
                             m == u.chosen ? Icons.check_circle_rounded : Icons.circle_outlined,
                             size: 15,
-                            color: m == u.chosen ? CN.gold : CN.pearlFaint,
+                            color: m == u.chosen ? CN.accent : CN.textFaint,
                           ),
                           const SizedBox(width: 6),
                           Expanded(
-                            child: Text(m, style: TextStyle(fontSize: 13.5, color: m == u.chosen ? CN.pearl : CN.pearlDim)),
+                            child: Text(m, style: TextStyle(fontSize: 13.5, color: m == u.chosen ? CN.text : CN.textDim)),
                           ),
                         ],
                       ),
@@ -375,7 +390,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
                       Text('انتخاب‌شده: ${u.chosen}', style: const TextStyle(fontSize: 13.5)),
                     if (u.reasonFa != null) ...[
                       const SizedBox(height: 4),
-                      Text('چرا: ${u.reasonFa}', style: TextStyle(fontSize: 12.5, color: CN.pearlDim)),
+                      Text('چرا: ${u.reasonFa}', style: TextStyle(fontSize: 12.5, color: CN.textDim)),
                     ],
                   ],
                 ),
@@ -396,9 +411,9 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: CN.obsidian.withValues(alpha: 0.35),
+        color: CN.bg.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: p.failed ? CN.crimson.withValues(alpha: 0.6) : CN.line),
+        border: Border.all(color: p.failed ? CN.primary.withValues(alpha: 0.6) : CN.line),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -407,7 +422,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             children: [
               Text(
                 'بند ${faDigits(p.index + 1)}',
-                style: TextStyle(fontSize: 11.5, color: CN.pearlFaint, fontWeight: FontWeight.w700),
+                style: TextStyle(fontSize: 11.5, color: CN.textFaint, fontWeight: FontWeight.w700),
               ),
               const Spacer(),
               if (p.japanese.isNotEmpty) _RomajiCopy(japanese: p.japanese, compact: true),
@@ -426,8 +441,8 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           ],
           if (p.literal != null && p.literal!.trim().isNotEmpty) ...[
             const SizedBox(height: 4),
-            Text('تحت‌اللفظی:', style: TextStyle(fontSize: 11.5, color: CN.gold.withValues(alpha: 0.9))),
-            FaText(p.literal!, size: 14, color: CN.pearlDim),
+            Text('تحت‌اللفظی:', style: TextStyle(fontSize: 11.5, color: CN.accent.withValues(alpha: 0.9))),
+            FaText(p.literal!, size: 14, color: CN.textDim),
           ],
           if (p.notes.isNotEmpty) ...[const SizedBox(height: 6), GoldNote(text: p.notes.join('\n'))],
         ],
@@ -442,7 +457,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('یک جمله را برای تحلیل انتخاب کنید:', style: TextStyle(color: CN.pearlDim, fontSize: 13)),
+          Text('یک جمله را برای تحلیل انتخاب کنید:', style: TextStyle(color: CN.textDim, fontSize: 13)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -463,7 +478,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       children: [
         Container(
           padding: const EdgeInsets.all(10),
-          decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
           child: JaWithRomaji(a.sentence!, jaSize: 17, romajiSize: 14),
         ),
         const SizedBox(height: 10),
@@ -482,15 +497,15 @@ class _TranslationResultViewState extends State<TranslationResultView> {
   Widget _altSection() {
     final a = _analysis;
     if (a.sentence == null) {
-      return Text('جایگزین‌ها پس از انتخاب یک جمله (بخش D یا E) نمایش داده می‌شوند.', style: TextStyle(color: CN.pearlDim, fontSize: 13));
+      return Text('جایگزین‌ها پس از انتخاب یک جمله (بخش D یا E) نمایش داده می‌شوند.', style: TextStyle(color: CN.textDim, fontSize: 13));
     }
     if (a.loading) return const Column(children: [SkeletonCard(lines: 3), SizedBox(height: 8), SkeletonCard(lines: 3)]);
     if (a.error != null) {
-      return Text('به‌دلیل خطا، جایگزین‌ها دریافت نشد (بخش E را ببینید).', style: TextStyle(color: CN.pearlDim));
+      return Text('به‌دلیل خطا، جایگزین‌ها دریافت نشد (بخش E را ببینید).', style: TextStyle(color: CN.textDim));
     }
     final r = a.result;
     if (r == null) return const SizedBox.shrink();
-    if (r.alternatives.isEmpty) return Text('جایگزینی برگردانده نشد.', style: TextStyle(color: CN.pearlDim));
+    if (r.alternatives.isEmpty) return Text('جایگزینی برگردانده نشد.', style: TextStyle(color: CN.textDim));
     var i = 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -520,9 +535,9 @@ class _SentenceTile extends StatelessWidget {
     duration: CN.medium,
     margin: const EdgeInsets.symmetric(vertical: 3),
     decoration: BoxDecoration(
-      color: selected ? CN.crimson.withValues(alpha: 0.12) : Colors.transparent,
+      color: selected ? CN.primary.withValues(alpha: 0.12) : Colors.transparent,
       borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: selected ? CN.crimson.withValues(alpha: 0.6) : Colors.transparent),
+      border: Border.all(color: selected ? CN.primary.withValues(alpha: 0.6) : Colors.transparent),
     ),
     child: InkWell(
       borderRadius: BorderRadius.circular(12),
@@ -632,7 +647,7 @@ class _WordTableState extends State<_WordTable> {
           children: [
             Row(
               children: [
-                if (widget.fromCache) const TagChip('از حافظه‌ی دستگاه', icon: Icons.offline_bolt_outlined, color: CN.gold),
+                if (widget.fromCache) TagChip('از حافظه‌ی دستگاه', icon: Icons.offline_bolt_outlined, color: CN.accent),
                 const Spacer(),
                 SegmentedButton<bool>(
                   showSelectedIcon: false,
@@ -649,12 +664,12 @@ class _WordTableState extends State<_WordTable> {
                 IconButton(
                   tooltip: 'تحلیل دوباره',
                   onPressed: widget.onRefresh,
-                  icon: Icon(Icons.refresh_rounded, color: CN.pearlDim),
+                  icon: Icon(Icons.refresh_rounded, color: CN.textDim),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            if (words.isEmpty) Text('واژه‌ای برنگشت.', style: TextStyle(color: CN.pearlDim)),
+            if (words.isEmpty) Text('واژه‌ای برنگشت.', style: TextStyle(color: CN.textDim)),
             AnimatedSwitcher(
               duration: CN.medium,
               child: _table
@@ -674,7 +689,7 @@ class _WordTableState extends State<_WordTable> {
             const SizedBox(height: 6),
             Text(
               'روماجی با تحلیلگر روی دستگاه محاسبه می‌شود؛ پیشنهاد مدل فقط وقتی با آن یکی نیست، جداگانه نشان داده می‌شود.',
-              style: TextStyle(fontSize: 11, color: CN.pearlFaint),
+              style: TextStyle(fontSize: 11, color: CN.textFaint),
             ),
           ],
         );
@@ -683,7 +698,7 @@ class _WordTableState extends State<_WordTable> {
   }
 
   Widget _tableView(List<WordAnalysis> words, List<_WordRomaji>? rom) {
-    TextStyle h = const TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: CN.crimson);
+    TextStyle h = TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: CN.primaryText);
     return SingleChildScrollView(
       key: const ValueKey('table'),
       scrollDirection: Axis.horizontal,
@@ -746,16 +761,16 @@ class _RomajiCell extends StatelessWidget {
           w.uncertain ? (w.model ?? '?') : w.engine,
           textDirection: TextDirection.ltr,
           style: w.uncertain
-              ? base.copyWith(color: CN.crimson, decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted)
+              ? base.copyWith(color: CN.primary, decoration: TextDecoration.underline, decorationStyle: TextDecorationStyle.dotted)
               : base,
         ),
         if (w.uncertain)
-          Text(w.model != null ? 'پیشنهاد مدل، تأییدنشده' : 'خوانش نامشخص', style: const TextStyle(fontSize: 10, color: CN.crimson))
+          Text(w.model != null ? 'پیشنهاد مدل، تأییدنشده' : 'خوانش نامشخص', style: TextStyle(fontSize: 10, color: CN.primaryText))
         else if (w.agree == false)
           Text(
             'مدل: ${w.model}',
             textDirection: TextDirection.ltr,
-            style: const TextStyle(fontSize: 10.5, color: CN.gold),
+            style: TextStyle(fontSize: 10.5, color: CN.accent),
           ),
       ],
     );
@@ -775,11 +790,11 @@ class _WordCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 3),
             child: RichText(
               text: TextSpan(
-                style: const TextStyle(fontFamily: CN.faFont, fontSize: 13.5, color: CN.pearl, height: 1.7),
+                style: TextStyle(fontFamily: CN.faFont, fontSize: 13.5, color: CN.text, height: 1.7),
                 children: [
                   TextSpan(
                     text: '$k: ',
-                    style: TextStyle(color: CN.pearlFaint, fontWeight: FontWeight.w600),
+                    style: TextStyle(color: CN.textFaint, fontWeight: FontWeight.w600),
                   ),
                   TextSpan(text: v),
                 ],
@@ -790,7 +805,7 @@ class _WordCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 8),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: CN.obsidian.withValues(alpha: 0.4),
+        color: CN.bg.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: CN.line),
       ),
@@ -808,12 +823,12 @@ class _WordCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      if (w.readingKana != null) Text(w.readingKana!, style: JaText.style(size: 13, color: CN.pearlDim)),
+                      if (w.readingKana != null) Text(w.readingKana!, style: JaText.style(size: 13, color: CN.textDim)),
                       _RomajiCell(r: r),
                     ],
                   ),
                 ),
-                if (w.formality != null) TagChip(w.formality!, color: CN.gold),
+                if (w.formality != null) TagChip(w.formality!, color: CN.accent),
               ],
             ),
           ),
@@ -822,7 +837,7 @@ class _WordCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Row(
                 children: [
-                  Text('ریشه: ', style: TextStyle(fontSize: 12.5, color: CN.pearlFaint)),
+                  Text('ریشه: ', style: TextStyle(fontSize: 12.5, color: CN.textFaint)),
                   Text(w.lemma!, style: JaText.style(size: 13)),
                 ],
               ),
@@ -847,20 +862,20 @@ class _AltCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: CN.obsidian.withValues(alpha: 0.4),
+        color: CN.bg.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(color: best ? CN.gold.withValues(alpha: 0.7) : CN.line, width: best ? 1.4 : 1),
-        boxShadow: best ? [BoxShadow(color: CN.gold.withValues(alpha: 0.12), blurRadius: 16)] : null,
+        border: Border.all(color: best ? CN.accent.withValues(alpha: 0.7) : CN.line, width: best ? 1.4 : 1),
+        boxShadow: best ? [BoxShadow(color: CN.accent.withValues(alpha: 0.12), blurRadius: 16)] : null,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              TagChip(alt.styleLabel, color: best ? CN.gold : CN.crimson),
-              if (best) ...[const SizedBox(width: 6), const TagChip('طبیعی‌ترین', icon: Icons.star_rounded, color: CN.gold)],
+              TagChip(alt.styleLabel, color: best ? CN.accent : CN.primary),
+              if (best) ...[const SizedBox(width: 6), TagChip('طبیعی‌ترین', icon: Icons.star_rounded, color: CN.accent)],
               const Spacer(),
-              if (alt.frequency != null) Text(alt.frequencyLabel, style: TextStyle(fontSize: 11.5, color: CN.pearlDim)),
+              if (alt.frequency != null) Text(alt.frequencyLabel, style: TextStyle(fontSize: 11.5, color: CN.textDim)),
               const SizedBox(width: 6),
               CopyButton(text: alt.japanese, label: 'ژاپنی', compact: true),
             ],
@@ -868,7 +883,7 @@ class _AltCard extends StatelessWidget {
           const SizedBox(height: 8),
           JaWithRomaji(alt.japanese, jaSize: 17, romajiSize: 14),
           if (alt.persian != null) ...[const SizedBox(height: 4), FaText(alt.persian!, size: 14.5)],
-          if (alt.differenceFa != null) Text(alt.differenceFa!, style: TextStyle(fontSize: 12.5, color: CN.pearlDim, height: 1.7)),
+          if (alt.differenceFa != null) Text(alt.differenceFa!, style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.7)),
         ],
       ),
     );

@@ -123,7 +123,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         _ => 'مشکل پیدا شد؛ علت در بالا آمده است',
       },
       icon: _c.overall == Overall.ok ? Icons.check_circle_outline : Icons.error_outline,
-      color: _c.overall == Overall.ok ? CN.gold : CN.crimson,
+      color: _c.overall == Overall.ok ? CN.accent : CN.primary,
     );
   }
 
@@ -136,7 +136,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
         builder: (context, _) {
           var i = 0;
           return RefreshIndicator(
-            color: CN.crimson,
+            color: CN.primary,
             onRefresh: _c.run,
             child: ListView(
               padding: cnPagePadding(context, top: 8),
@@ -146,7 +146,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 Center(
                   child: Text(
                     _c.checkedAt == null ? 'در حال بررسی…' : 'آخرین بررسی: ${faTime(_c.checkedAt!)}',
-                    style: TextStyle(fontSize: 12, color: CN.pearlFaint),
+                    style: TextStyle(fontSize: 12, color: CN.textFaint),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -157,7 +157,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   key: const Key('test-now'),
                   onPressed: _c.running ? null : _test,
                   icon: _c.running
-                      ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: CN.pearl))
+                      ? CNLoader(size: 14, color: CN.text)
                       : const Icon(Icons.bolt_rounded),
                   label: Text(_c.running ? 'در حال آزمایش…' : 'آزمایش اکنون'),
                 ).stagger(i++),
@@ -179,12 +179,15 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 Row(
                   children: [
                     Expanded(child: _sectionTitle('آخرین خطاها')),
-                    TextButton(
-                      onPressed: () async {
-                        await AppServices.I.db.clearErrors();
-                        await _c.run();
-                      },
-                      child: const Text('پاک کردن خطاهای برنامه'),
+                    Flexible(
+                      child: TextButton(
+                        key: const Key('clear-errors'),
+                        onPressed: () async {
+                          await AppServices.I.db.clearErrors();
+                          await _c.run();
+                        },
+                        child: const Text('پاک کردن خطاهای برنامه', maxLines: 1, overflow: TextOverflow.ellipsis),
+                      ),
                     ),
                   ],
                 ),
@@ -194,7 +197,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     child: Text(
                       'خطایی ثبت نشده است.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: CN.pearlDim),
+                      style: TextStyle(color: CN.textDim),
                     ),
                   ),
                 for (final e in _c.errors) _ErrorTile(e: e),
@@ -220,12 +223,12 @@ class _StatusOrb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (color, icon, title, sub) = running && overall == Overall.unknown
-        ? (CN.pearlDim, Icons.sync_rounded, 'در حال بررسی', 'اتصال، سرور و مدل‌ها')
+        ? (CN.textDim, Icons.sync_rounded, 'در حال بررسی', 'اتصال، سرور و مدل‌ها')
         : switch (overall) {
-            Overall.ok => (CN.gold, Icons.check_rounded, 'هوش مصنوعی کار می‌کند', 'همه‌ی مسیرها سالم‌اند'),
-            Overall.degraded => (CN.gold, Icons.priority_high_rounded, 'کار می‌کند، با اختلال', 'برخی مدل‌ها در دسترس نیستند'),
-            Overall.down => (CN.crimson, Icons.close_rounded, 'از کار افتاده', 'علت اصلی در زیر آمده است'),
-            Overall.unknown => (CN.pearlDim, Icons.help_outline_rounded, 'نامشخص', ''),
+            Overall.ok => (CN.accent, Icons.check_rounded, 'هوش مصنوعی کار می‌کند', 'همه‌ی مسیرها سالم‌اند'),
+            Overall.degraded => (CN.accent, Icons.priority_high_rounded, 'کار می‌کند، با اختلال', 'برخی مدل‌ها در دسترس نیستند'),
+            Overall.down => (CN.primary, Icons.close_rounded, 'از کار افتاده', 'علت اصلی در زیر آمده است'),
+            Overall.unknown => (CN.textDim, Icons.help_outline_rounded, 'نامشخص', ''),
           };
     return Column(
       children: [
@@ -258,11 +261,11 @@ class _StatusOrb extends StatelessWidget {
                   boxShadow: [BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 40, spreadRadius: 2)],
                 ),
                 child: running
-                    ? Icon(Icons.sync_rounded, size: 52, color: CN.pearl).animate(onPlay: (c) => c.repeat()).rotate(duration: 1200.ms)
+                    ? Icon(Icons.sync_rounded, size: 52, color: CN.text).animate(onPlay: (c) => c.repeat()).rotate(duration: 1200.ms)
                     : Icon(
                         icon,
                         size: 58,
-                        color: CN.pearl,
+                        color: CN.text,
                       ).animate(key: ValueKey(overall)).scale(curve: Curves.elasticOut, duration: 700.ms),
               ),
             ],
@@ -277,7 +280,7 @@ class _StatusOrb extends StatelessWidget {
             style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: color),
           ),
         ),
-        if (sub.isNotEmpty) Text(sub, style: TextStyle(color: CN.pearlDim)),
+        if (sub.isNotEmpty) Text(sub, style: TextStyle(color: CN.textDim)),
       ],
     );
   }
@@ -290,9 +293,9 @@ class _Chain extends StatelessWidget {
   Widget build(BuildContext context) {
     Widget step(String label, IconData icon, StepState s, String? detail) {
       final color = switch (s) {
-        StepState.ok => CN.gold,
-        StepState.fail => CN.crimson,
-        StepState.unknown => CN.pearlFaint,
+        StepState.ok => CN.accent,
+        StepState.fail => CN.primary,
+        StepState.unknown => CN.textFaint,
       };
       return Expanded(
         child: Column(
@@ -310,7 +313,7 @@ class _Chain extends StatelessWidget {
             ),
             const SizedBox(height: 6),
             Text(label, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
-            if (detail != null) Text(detail, style: TextStyle(fontSize: 11, color: CN.pearlFaint)),
+            if (detail != null) Text(detail, style: TextStyle(fontSize: 11, color: CN.textFaint)),
           ],
         ),
       );
@@ -318,7 +321,7 @@ class _Chain extends StatelessWidget {
 
     Widget link(StepState a) => Padding(
       padding: const EdgeInsets.only(bottom: 30),
-      child: SizedBox(width: 24, child: Divider(color: a == StepState.ok ? CN.gold : CN.pearlFaint, thickness: 2)),
+      child: SizedBox(width: 24, child: Divider(color: a == StepState.ok ? CN.accent : CN.textFaint, thickness: 2)),
     );
 
     return Container(
@@ -345,15 +348,15 @@ class _ReasonCard extends StatelessWidget {
     final k = error.kind;
     return Container(
       padding: const EdgeInsets.all(16),
-      decoration: CN.card(border: CN.crimson.withValues(alpha: 0.5), glow: CN.crimson),
+      decoration: CN.card(border: CN.primary.withValues(alpha: 0.5), glow: CN.primary),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('علت اصلی', style: TextStyle(fontSize: 12, color: CN.pearlFaint)),
+          Text('علت اصلی', style: TextStyle(fontSize: 12, color: CN.textFaint)),
           const SizedBox(height: 2),
           Text(
             k.titleFa,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.crimson),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.primaryText),
           ),
           const SizedBox(height: 6),
           Text(error.displayFa, style: const TextStyle(height: 1.8)),
@@ -391,7 +394,7 @@ class _QuotaCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Icon(Icons.data_usage_rounded, color: CN.gold, size: 20),
+              Icon(Icons.data_usage_rounded, color: CN.accent, size: 20),
               const SizedBox(width: 8),
               const Expanded(
                 child: Text('مصرف امروز', style: TextStyle(fontWeight: FontWeight.w800)),
@@ -402,7 +405,7 @@ class _QuotaCard extends StatelessWidget {
               ),
             ],
           ),
-          if (frac != null) ...[const SizedBox(height: 10), _AnimatedBar(value: frac, color: frac > 0.85 ? CN.crimson : CN.gold)],
+          if (frac != null) ...[const SizedBox(height: 10), _AnimatedBar(value: frac, color: frac > 0.85 ? CN.primary : CN.accent)],
           if (h.providers.isNotEmpty) ...[
             const SizedBox(height: 10),
             Wrap(
@@ -413,7 +416,7 @@ class _QuotaCard extends StatelessWidget {
                 for (final p in h.providers)
                   TagChip(
                     '${p.labelFa}  ${p.quota.usageFa}',
-                    color: (p.quota.estLimit != null && p.quota.usedToday >= p.quota.estLimit!) ? CN.crimson : (p.scarce ? CN.gold : null),
+                    color: (p.quota.estLimit != null && p.quota.usedToday >= p.quota.estLimit!) ? CN.primary : (p.scarce ? CN.accent : null),
                   ),
               ],
             ),
@@ -421,7 +424,7 @@ class _QuotaCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             'روز سهمیه با نیمه‌شب آمریکا (حدود ۱۱:۳۰ صبح تهران) عوض می‌شود. «حد» تخمینی است.',
-            style: TextStyle(fontSize: 11.5, color: CN.pearlFaint),
+            style: TextStyle(fontSize: 11.5, color: CN.textFaint),
           ),
         ],
       ),
@@ -440,7 +443,7 @@ class _AnimatedBar extends StatelessWidget {
     curve: Curves.easeOutCubic,
     builder: (_, v, _) => ClipRRect(
       borderRadius: BorderRadius.circular(6),
-      child: LinearProgressIndicator(value: v, minHeight: 8, color: color, backgroundColor: CN.obsidian),
+      child: LinearProgressIndicator(value: v, minHeight: 8, color: color, backgroundColor: CN.bg),
     ),
   );
 }
@@ -450,7 +453,7 @@ class _ProviderCard extends StatelessWidget {
   final ProviderStatus p;
   @override
   Widget build(BuildContext context) {
-    final color = p.ok ? CN.gold : CN.crimson;
+    final color = p.ok ? CN.accent : CN.primary;
     final err = p.error;
     final kind = err == null ? null : ApiErrorKind.fromCode(err.kind);
     final limit = p.quota.estLimit;
@@ -478,7 +481,7 @@ class _ProviderCard extends StatelessWidget {
                   children: [
                     Text(p.labelFa, style: const TextStyle(fontWeight: FontWeight.w700)),
                     if (p.labelFa != p.model)
-                      Text(p.model, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 10.5, color: CN.pearlFaint)),
+                      Text(p.model, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 10.5, color: CN.textFaint)),
                   ],
                 ),
               ),
@@ -489,11 +492,11 @@ class _ProviderCard extends StatelessWidget {
           const SizedBox(height: 6),
           Row(
             children: [
-              if (p.latencyMs != null) Text('تأخیر: ${faDigits(p.latencyMs!)} ms', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+              if (p.latencyMs != null) Text('تأخیر: ${faDigits(p.latencyMs!)} ms', style: TextStyle(fontSize: 12, color: CN.textDim)),
               const Spacer(),
               Text(
                 'امروز: ${p.quota.usageFa}',
-                style: TextStyle(fontSize: 12, color: CN.pearlDim),
+                style: TextStyle(fontSize: 12, color: CN.textDim),
               ),
             ],
           ),
@@ -502,7 +505,7 @@ class _ProviderCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Text(
                 'سهمیه‌ی این مدل کم است (حدود ${faDigits(limit ?? 20)} در روز)؛ برای هدر نرفتن، زنده آزمایش نمی‌شود.',
-                style: TextStyle(fontSize: 11.5, color: CN.pearlFaint),
+                style: TextStyle(fontSize: 11.5, color: CN.textFaint),
               ),
             ),
           if (limit != null && limit > 0) ...[
@@ -513,7 +516,7 @@ class _ProviderCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text(err.messageFa ?? kind!.reasonFa, style: const TextStyle(fontSize: 13)),
             if (kind != null && kind.fixFa.isNotEmpty)
-              Text(kind.fixFa, style: TextStyle(fontSize: 12, color: CN.gold.withValues(alpha: 0.9))),
+              Text(kind.fixFa, style: TextStyle(fontSize: 12, color: CN.accent.withValues(alpha: 0.9))),
           ],
         ],
       ),
@@ -538,9 +541,9 @@ class _ErrorTile extends StatelessWidget {
           child: ExpansionTile(
             shape: const RoundedRectangleBorder(),
             collapsedShape: const RoundedRectangleBorder(),
-            iconColor: CN.crimson,
-            collapsedIconColor: CN.pearlDim,
-            leading: Icon(e.source == 'server' ? Icons.dns_outlined : Icons.smartphone_outlined, color: CN.crimson, size: 20),
+            iconColor: CN.primary,
+            collapsedIconColor: CN.textDim,
+            leading: Icon(e.source == 'server' ? Icons.dns_outlined : Icons.smartphone_outlined, color: CN.primary, size: 20),
             title: Text(k.titleFa, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
             subtitle: Text(
               [
@@ -549,20 +552,20 @@ class _ErrorTile extends StatelessWidget {
                 ?e.model,
                 if (e.httpStatus != null) 'HTTP ${e.httpStatus}',
               ].join(' · '),
-              style: TextStyle(fontSize: 11.5, color: CN.pearlFaint),
+              style: TextStyle(fontSize: 11.5, color: CN.textFaint),
             ),
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(k.reasonFa, style: const TextStyle(fontSize: 13)),
               const SizedBox(height: 4),
-              if (k.fixFa.isNotEmpty) Text('راه‌حل: ${k.fixFa}', style: TextStyle(fontSize: 12.5, color: CN.gold.withValues(alpha: 0.9))),
+              if (k.fixFa.isNotEmpty) Text('راه‌حل: ${k.fixFa}', style: TextStyle(fontSize: 12.5, color: CN.accent.withValues(alpha: 0.9))),
               if (e.message != null && e.message!.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Text(
                   e.message!,
                   textDirection: TextDirection.ltr,
-                  style: TextStyle(fontSize: 11, color: CN.pearlFaint),
+                  style: TextStyle(fontSize: 11, color: CN.textFaint),
                 ),
               ],
             ],
@@ -601,8 +604,8 @@ class VoiceReportCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Row(children: [
-            Icon(Icons.graphic_eq_rounded, color: CN.gold, size: 20),
+          Row(children: [
+            Icon(Icons.graphic_eq_rounded, color: CN.accent, size: 20),
             SizedBox(width: 8),
             Expanded(child: Text('صدا و گفتار امروز', style: TextStyle(fontWeight: FontWeight.w800))),
           ]),
@@ -612,13 +615,13 @@ class VoiceReportCard extends StatelessWidget {
           const Text('ورودی صوتی در «مکالمه»', style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           Wrap(spacing: 6, runSpacing: 6, children: [
-            TagChip('تشخیص گفتار گوشی  ${faDigits(n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0))}', color: CN.gold),
+            TagChip('تشخیص گفتار گوشی  ${faDigits(n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0))}', color: CN.accent),
             TagChip('Gemini (پشتیبان)  ${faDigits(n(stt['gemini']) > 0 ? n(stt['gemini']) : (local['stt_gemini'] ?? 0))}'),
             TagChip('نوشتاری  ${faDigits(n(stt['typed']))}'),
           ]),
           const SizedBox(height: 6),
           Text('صدا روی خود گوشی به متن تبدیل می‌شود و فقط متن برای ترجمه می‌رود؛ هر پیام یک درخواست ترجمه حساب می‌شود.',
-              style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+              style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
           if (engines.isNotEmpty) ...[
             const SizedBox(height: 12),
             const Text('صداهای آنلاین Gemini', style: TextStyle(fontWeight: FontWeight.w700)),
@@ -628,18 +631,18 @@ class VoiceReportCard extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 4),
                 child: Row(children: [
                   Icon(e['quota_exhausted'] == true ? Icons.block_rounded : Icons.check_circle_outline_rounded,
-                      size: 16, color: e['quota_exhausted'] == true ? CN.crimson : CN.gold),
+                      size: 16, color: e['quota_exhausted'] == true ? CN.primary : CN.accent),
                   const SizedBox(width: 6),
                   Expanded(child: Text('${e['model']}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 12.5))),
                   Text('${faDigits(n(e['ok_today']))} موفق · ${faDigits(n(e['errors_today']))} خطا', style: const TextStyle(fontSize: 12)),
                 ]),
               ),
             Text('درخواست صدا: ${faDigits(n(server['tts_requests_today']))} · مکالمه: ${faDigits(n(server['converse_requests_today']))}',
-                style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
           ],
           if (server['note_fa'] is String) ...[
             const SizedBox(height: 6),
-            Text(server['note_fa'] as String, style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+            Text(server['note_fa'] as String, style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
           ],
         ],
       ),

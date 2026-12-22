@@ -116,7 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(_greeting, style: TextStyle(color: CN.pearlDim, fontSize: 14)),
+                              Text(_greeting, style: TextStyle(color: CN.textDim, fontSize: 14)),
                               const Text(
                                     'Crimson Noir',
                                     textDirection: TextDirection.ltr,
@@ -124,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   )
                                   .animate()
                                   .fadeIn(duration: 600.ms)
-                                  .shimmer(delay: 600.ms, duration: 1600.ms, color: CN.crimson.withValues(alpha: 0.7)),
+                                  .shimmer(delay: 600.ms, duration: 1600.ms, color: CN.primary.withValues(alpha: 0.7)),
                             ],
                           ),
                         ),
@@ -146,12 +146,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: PressableCard(
-                            border: CN.gold.withValues(alpha: 0.5),
-                            glow: CN.gold,
+                            border: CN.accent.withValues(alpha: 0.5),
+                            glow: CN.accent,
                             onTap: () => context.push('/settings'),
-                            child: const Row(
+                            child: Row(
                               children: [
-                                Icon(Icons.key_rounded, color: CN.gold),
+                                Icon(Icons.key_rounded, color: CN.accent),
                                 SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
@@ -159,7 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     style: TextStyle(fontSize: 13.5),
                                   ),
                                 ),
-                                Icon(Icons.chevron_left_rounded, color: CN.gold),
+                                Icon(Icons.chevron_left_rounded, color: CN.accent),
                               ],
                             ),
                           ).stagger(i++),
@@ -186,11 +186,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 SliverPadding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   sliver: SliverGrid.builder(
-                    gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    // fixed tile height that grows with the text size (an aspect ratio overflowed on
+                    // narrow phones and with large text)
+                    gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
                       maxCrossAxisExtent: 220,
                       mainAxisSpacing: 12,
                       crossAxisSpacing: 12,
-                      childAspectRatio: 1.25,
+                      mainAxisExtent: 98 + MediaQuery.textScalerOf(context).scale(15) * 1.9 + MediaQuery.textScalerOf(context).scale(11.5) * 1.9,
                     ),
                     itemCount: _features.length,
                     itemBuilder: (context, k) => _FeatureTile(f: _features[k], onTap: () => _open(_features[k])).stagger(k + 2, stepMs: 55),
@@ -221,7 +223,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 children: [
                                   Icon(
                                     _recent[k].mode == 'manga' ? Icons.auto_stories_rounded : Icons.translate_rounded,
-                                    color: CN.crimson,
+                                    color: CN.primary,
                                     size: 18,
                                   ),
                                   const SizedBox(width: 10),
@@ -238,12 +240,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                           ),
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: TextStyle(fontSize: 13, color: CN.pearlDim),
+                                          style: TextStyle(fontSize: 13, color: CN.textDim),
                                         ),
                                       ],
                                     ),
                                   ),
-                                  Text(faTime(_recent[k].createdAt), style: TextStyle(fontSize: 11, color: CN.pearlFaint)),
+                                  Text(faTime(_recent[k].createdAt), style: TextStyle(fontSize: 11, color: CN.textFaint)),
                                 ],
                               ),
                             ),
@@ -269,8 +271,8 @@ class _QuickTranslate extends StatelessWidget {
     final draft = AppServices.I.settings.draft('translator');
     return PressableCard(
       onTap: onTap,
-      border: CN.crimson.withValues(alpha: 0.4),
-      glow: CN.crimson,
+      border: CN.primary.withValues(alpha: 0.4),
+      glow: CN.primary,
       padding: const EdgeInsets.all(18),
       child: Row(
         children: [
@@ -279,12 +281,12 @@ class _QuickTranslate extends StatelessWidget {
             height: 56,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: CN.crimson,
-              boxShadow: [BoxShadow(color: CN.crimson.withValues(alpha: 0.5), blurRadius: 18)],
+              color: CN.primary,
+              boxShadow: [BoxShadow(color: CN.primary.withValues(alpha: 0.5), blurRadius: 18)],
             ),
-            child: const Hero(
+            child: Hero(
               tag: 'feature-translator',
-              child: Icon(Icons.translate_rounded, color: CN.pearl, size: 28),
+              child: Icon(Icons.translate_rounded, color: CN.text, size: 28),
             ),
           ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.07, duration: 1400.ms, curve: Curves.easeInOut),
           const SizedBox(width: 16),
@@ -298,14 +300,14 @@ class _QuickTranslate extends StatelessWidget {
                   draft.trim().isEmpty ? 'ژاپنی ⇄ فارسی، با روماجی و تحلیل جمله' : 'پیش‌نویس: ${draft.replaceAll('\n', ' ')}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 13, color: CN.pearlDim),
+                  style: TextStyle(fontSize: 13, color: CN.textDim),
                 ),
               ],
             ),
           ),
-          const Icon(
+          Icon(
             Icons.arrow_back_rounded,
-            color: CN.crimson,
+            color: CN.primary,
           ).animate(onPlay: (c) => c.repeat(reverse: true)).moveX(begin: 0, end: -5, duration: 900.ms, curve: Curves.easeInOut),
         ],
       ),
@@ -322,9 +324,9 @@ class _FeatureTile extends StatelessWidget {
     Widget visual = f.glyph != null
         ? Text(
             f.glyph!,
-            style: JaText.style(size: 30, weight: FontWeight.w700, color: CN.crimson),
+            style: JaText.style(size: 30, weight: FontWeight.w700, color: CN.primary),
           )
-        : Icon(f.icon, color: CN.crimson, size: 28);
+        : Icon(f.icon, color: CN.primary, size: 28);
     if (f.hero != null) visual = Hero(tag: f.hero!, child: visual);
     return PressableCard(
       onTap: onTap,
@@ -336,16 +338,16 @@ class _FeatureTile extends StatelessWidget {
             width: 48,
             height: 48,
             alignment: Alignment.center,
-            decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(14)),
             child: visual,
           ),
           const Spacer(),
-          Text(f.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          Text(f.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
           Text(
             f.subtitle,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: TextStyle(fontSize: 11.5, color: CN.pearlFaint),
+            style: TextStyle(fontSize: 11.5, color: CN.textFaint),
           ),
         ],
       ),

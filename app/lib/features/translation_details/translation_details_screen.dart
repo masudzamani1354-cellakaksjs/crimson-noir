@@ -35,7 +35,7 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: Text('انصراف', style: TextStyle(color: CN.pearlDim)),
+            child: Text('انصراف', style: TextStyle(color: CN.textDim)),
           ),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
         ],
@@ -109,21 +109,23 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
                   child: Container(
                     padding: const EdgeInsets.all(14),
                     margin: const EdgeInsets.only(bottom: 12),
-                    decoration: CN.card(border: CN.crimson.withValues(alpha: 0.3)),
+                    decoration: CN.card(border: CN.primary.withValues(alpha: 0.3)),
                     child: Row(
                       children: [
-                        Icon(e.mode == 'manga' ? Icons.auto_stories_rounded : Icons.translate_rounded, color: CN.crimson),
+                        Icon(e.mode == 'manga' ? Icons.auto_stories_rounded : Icons.translate_rounded, color: CN.primary),
                         const SizedBox(width: 10),
                         Expanded(
                           child: Text(
                             e.sourceText.replaceAll('\n', ' '),
+                            // a Japanese source reads left to right (its 。 and Latin stay in place)
+                            textDirection: TranslatorController.looksPersian(e.sourceText) ? TextDirection.rtl : TextDirection.ltr,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(fontWeight: FontWeight.w600),
                           ),
                         ),
                         const SizedBox(width: 8),
-                        Text(faTime(e.createdAt), style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                        Text(faTime(e.createdAt), style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
                       ],
                     ),
                   ),

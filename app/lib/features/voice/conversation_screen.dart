@@ -122,7 +122,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
         top: false,
         child: Column(children: [
           if (_error != null) Padding(padding: const EdgeInsets.all(8), child: WarnNote(text: _error!)),
-          if (_busy) const LinearProgressIndicator(minHeight: 2, color: VoiceColors.turquoise),
+          if (_busy) LinearProgressIndicator(minHeight: 2, color: CN.audio),
           Expanded(child: _split ? _splitView() : _chatView()),
         ]),
       ),
@@ -137,7 +137,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
         child: RotatedBox(
           quarterTurns: 2,
           child: Container(
-            color: CN.graphite.withValues(alpha: 0.6),
+            color: CN.surface.withValues(alpha: 0.6),
             child: Column(children: [
               Expanded(
                 child: ListView(padding: const EdgeInsets.all(14), children: [
@@ -149,7 +149,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
           ),
         ),
       ),
-      Container(height: 2, color: CN.crimson.withValues(alpha: 0.6)),
+      Container(height: 2, color: CN.primary.withValues(alpha: 0.6)),
       Expanded(
         child: Column(children: [
           Expanded(
@@ -192,21 +192,21 @@ class _ConversationScreenState extends State<ConversationScreen> {
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
       decoration: BoxDecoration(
-        color: t.mine ? CN.crimson.withValues(alpha: 0.12) : CN.graphite,
+        color: t.mine ? CN.primary.withValues(alpha: 0.12) : CN.surface,
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: (t.mine ? CN.crimson : VoiceColors.turquoise).withValues(alpha: 0.35)),
+        border: Border.all(color: (t.mine ? CN.primary : CN.audio).withValues(alpha: 0.35)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.mine ? 'شما گفتید: ${t.transcript}' : '相手: ${t.transcript}', style: TextStyle(fontSize: 12, color: CN.pearl.withValues(alpha: 0.6))),
+        Text(t.mine ? 'شما گفتید: ${t.transcript}' : '相手: ${t.transcript}', style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.6))),
         const SizedBox(height: 6),
         KaraokeBlock(japanese: t.ja, persian: t.fa, segmentsJa: segJa, segmentsFa: segFa),
-        if (_english && t.en.isNotEmpty) Text(t.en, style: TextStyle(fontSize: 12.5, color: CN.pearl.withValues(alpha: 0.6)), textDirection: TextDirection.ltr),
+        if (_english && t.en.isNotEmpty) Text(t.en, style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.6)), textDirection: TextDirection.ltr),
         for (final n in ((t.data['notes_fa'] as List?) ?? const [])) GoldNote(text: n as String),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             onPressed: t.variants.isEmpty ? null : () => _showVariants(t),
-            icon: const Icon(Icons.theater_comedy_rounded, color: VoiceColors.turquoise),
+            icon: Icon(Icons.theater_comedy_rounded, color: CN.audio),
             label: Text('حالت‌های دیگه (${t.variants.length})'),
           ),
         ),
@@ -220,7 +220,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       useRootNavigator: true,
       useSafeArea: true,
       isScrollControlled: true,
-      backgroundColor: CN.obsidian,
+      backgroundColor: CN.bg,
       builder: (ctx) => FractionallySizedBox(
         heightFactor: 0.9,
         child: ListView(
@@ -234,9 +234,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
               Container(
                 margin: const EdgeInsets.only(bottom: 10),
                 padding: const EdgeInsets.fromLTRB(12, 8, 8, 10),
-                decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(14)),
+                decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(v['label_fa'] as String? ?? v['style'] as String, style: const TextStyle(color: CN.gold, fontWeight: FontWeight.w800)),
+                  Text(v['label_fa'] as String? ?? v['style'] as String, style: TextStyle(color: CN.accent, fontWeight: FontWeight.w800)),
                   KaraokeBlock(
                     japanese: v['ja'] as String,
                     persian: v['fa'] as String?,
@@ -265,7 +265,7 @@ class _Hint extends StatelessWidget {
     padding: const EdgeInsets.all(12),
     child: Column(children: [
       if (ja.isNotEmpty) Text(ja, style: const TextStyle(fontFamily: CN.jaFont, fontSize: 20), textDirection: TextDirection.ltr),
-      Text(fa, textAlign: TextAlign.center, style: TextStyle(color: CN.pearl.withValues(alpha: 0.6))),
+      Text(fa, textAlign: TextAlign.center, style: TextStyle(color: CN.text.withValues(alpha: 0.6))),
     ]),
   );
 }
@@ -412,14 +412,14 @@ class _InputBarState extends State<_InputBar> {
         const SizedBox(width: 6),
         IconButton.filled(
           key: Key('mic-${widget.lang}'),
-          style: IconButton.styleFrom(backgroundColor: _recording || _listening ? CN.crimson : VoiceColors.turquoise, foregroundColor: CN.obsidian, minimumSize: const Size(48, 48)),
+          style: IconButton.styleFrom(backgroundColor: _recording || _listening ? CN.primary : CN.audio, foregroundColor: _recording || _listening ? CN.onPrimary : CN.onAudio, minimumSize: const Size(48, 48)),
           tooltip: _recording || _listening ? 'پایان' : 'گفتن',
           onPressed: widget.busy ? null : _mic,
           icon: Icon(_recording || _listening ? Icons.stop_rounded : Icons.mic_rounded),
         ),
         const SizedBox(width: 4),
         IconButton.filled(
-          style: IconButton.styleFrom(backgroundColor: CN.crimson, minimumSize: const Size(48, 48)),
+          style: IconButton.styleFrom(backgroundColor: CN.primary, minimumSize: const Size(48, 48)),
           tooltip: 'ترجمه',
           onPressed: widget.busy
               ? null

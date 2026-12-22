@@ -52,6 +52,29 @@ void main() {
 
   group('known errors', () {
     test('三回薬 = sankai kusuri', () async => expect(await r('一日に三回薬を飲む。'), 'ichinichi/tsuitachi ni sankai kusuri o nomu.'));
+    test('a noun after number + counter is its own word (IPADIC made it a suffix)', () async {
+      expect(await r('三日間雨が降った。'), 'mikkakan ame ga futta.');
+      expect(await r('二時間雨が降り続いた。'), 'nijikan ame ga furitsuzuita.');
+      expect(await r('三日間水を飲まなかった。'), 'mikkakan mizu o nomanakatta.');
+      expect(await r('二回酒を飲んだ。'), 'nikai sake o non da.');
+      expect(await r('三年間薬を飲んだ。'), 'sannenkan kusuri o non da.');
+      // the real suffix stays a suffix
+      expect(await r('風邪薬を飲んだ。'), 'kazegusuri o non da.');
+      expect(await r('雷雨になった。'), 'raiu ni natta.');
+      expect(await r('炭酸水を飲む。'), 'tansansui o nomu.');
+    });
+    test('人気 (hitoke, deserted) is offered in every context', () async {
+      for (final s in ['この道は人気のない場所だ。', '人気のない夜道を歩いた。', 'あの歌手は人気がある。']) {
+        final res = await engine.convert(s);
+        final t = res.tokens.firstWhere((t) => t.surface == '人気');
+        expect(t.candidates.map((c) => c.romaji).toList(), ['ninki', 'hitoke'], reason: s);
+        expect(res.romajiWith({res.tokens.indexOf(t): t.candidates[1].reading}), contains('hitoke'));
+      }
+    });
+    test('two ambiguous words next to each other both get candidates', () async {
+      final res = await engine.convert('今日明日やる。');
+      expect(res.ambiguousIndexes.map((i) => res.tokens[i].surface).toList(), ['今日', '明日']);
+    });
     test('人気: both candidates', () async {
       final t = (await engine.convert('人気のない道。')).tokens.first;
       expect(t.candidates.map((c) => c.romaji).toList(), ['ninki', 'hitoke']);

@@ -76,11 +76,21 @@ class FakeApi implements CrimsonApi {
 
   HealthReport? healthReport;
 
-  @override
-  Future<HealthReport> health() async => healthReport ?? HealthReport(overall: 'ok');
+  /// When set, ping() / health() throw this kind (server unreachable, 429 quota, 503, timeout…).
+  ApiErrorKind? pingFail;
+  ApiErrorKind? healthFail;
 
   @override
-  Future<PingResult> ping() async => PingResult(ok: true, latencyMs: 5);
+  Future<HealthReport> health() async {
+    if (healthFail != null) throw ApiException(healthFail!);
+    return healthReport ?? HealthReport(overall: 'ok');
+  }
+
+  @override
+  Future<PingResult> ping() async {
+    if (pingFail != null) throw ApiException(pingFail!);
+    return PingResult(ok: true, latencyMs: 5);
+  }
 
   @override
   Future<String> setup({required String setupCode, required String geminiKey}) async => 'tok';

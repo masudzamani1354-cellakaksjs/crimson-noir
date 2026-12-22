@@ -1374,6 +1374,237 @@
    "accept": [],
    "ambiguous": {},
    "readings": []
+  },
+  {
+   "id": 87,
+   "ja": "三回薬を飲んだ。",
+   "romaji": "sankai kusuri o non da.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 88,
+   "ja": "三日間雨が降った。",
+   "romaji": "mikkakan ame ga futta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 89,
+   "ja": "十日間旅行した。",
+   "romaji": "tōkakan ryokō shita.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 90,
+   "ja": "この道は人気のない場所だ。",
+   "romaji": "kono michi wa hitoke no nai basho da.",
+   "accept": [],
+   "ambiguous": {
+    "人気": [
+     "ninki",
+     "hitoke"
+    ]
+   },
+   "readings": []
+  },
+  {
+   "id": 91,
+   "ja": "人気のない公園は怖い。",
+   "romaji": "hitoke no nai kōen wa kowai.",
+   "accept": [],
+   "ambiguous": {
+    "人気": [
+     "ninki",
+     "hitoke"
+    ]
+   },
+   "readings": []
+  },
+  {
+   "id": 92,
+   "ja": "人気のない夜道を歩いた。",
+   "romaji": "hitoke no nai yomichi o aruita.",
+   "accept": [],
+   "ambiguous": {
+    "人気": [
+     "ninki",
+     "hitoke"
+    ]
+   },
+   "readings": []
+  },
+  {
+   "id": 93,
+   "ja": "あの歌手は人気がある。",
+   "romaji": "ano kashu wa ninki ga aru.",
+   "accept": [],
+   "ambiguous": {
+    "人気": [
+     "ninki",
+     "hitoke"
+    ]
+   },
+   "readings": []
+  },
+  {
+   "id": 94,
+   "ja": "四月一日に始まる。",
+   "romaji": "shigatsu tsuitachi ni hajimaru.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 95,
+   "ja": "二時間雨が降り続いた。",
+   "romaji": "nijikan ame ga furitsuzuita.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 96,
+   "ja": "三日間水を飲まなかった。",
+   "romaji": "mikkakan mizu o nomanakatta.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 97,
+   "ja": "二回酒を飲んだ。",
+   "romaji": "nikai sake o non da.",
+   "accept": [],
+   "ambiguous": {},
+   "readings": []
+  },
+  {
+   "id": 98,
+   "ja": "今日明日やる。",
+   "romaji": "kyō ashita yaru.",
+   "accept": [],
+   "ambiguous": {
+    "今日": [
+     "konnichi",
+     "kyō"
+    ],
+    "明日": [
+     "myōnichi",
+     "ashita",
+     "asu"
+    ]
+   },
+   "readings": []
+  },
+  {
+   "id": 99,
+   "ja": "金がない。",
+   "romaji": "kane ga nai.",
+   "accept": [],
+   "ambiguous": {
+    "金": [
+     "kane",
+     "kin",
+     "Kimu"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "金",
+     "lemma": "金",
+     "reading": "かね",
+     "surface_reading": "かね"
+    }
+   ]
+  },
+  {
+   "id": 100,
+   "ja": "金はどこにある？",
+   "romaji": "kane wa doko ni aru?",
+   "accept": [],
+   "ambiguous": {
+    "金": [
+     "kane",
+     "kin"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "金",
+     "lemma": "金",
+     "reading": "かね",
+     "surface_reading": "かね"
+    }
+   ]
+  },
+  {
+   "id": 101,
+   "ja": "本日本人が来た。",
+   "romaji": "hon nihonjin ga kita.",
+   "accept": [
+    "hon nipponjin ga kita.",
+    "honjitsu honnin ga kita."
+   ],
+   "ambiguous": {
+    "本日本人": [
+     "hon nihonjin",
+     "hon nipponjin",
+     "honjitsu honnin"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "日本人",
+     "lemma": "日本人",
+     "reading": "にほんじん",
+     "surface_reading": "にほんじん"
+    }
+   ]
+  },
+  {
+   "id": 102,
+   "ja": "この字は読めない。",
+   "romaji": "kono ji wa yomenai.",
+   "accept": [],
+   "ambiguous": {
+    "字": [
+     "ji",
+     "aza"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "字",
+     "lemma": "字",
+     "reading": "じ",
+     "surface_reading": "じ"
+    }
+   ]
+  },
+  {
+   "id": 103,
+   "ja": "字を書く。",
+   "romaji": "ji o kaku.",
+   "accept": [],
+   "ambiguous": {
+    "字": [
+     "ji",
+     "aza"
+    ]
+   },
+   "readings": [
+    {
+     "surface": "字",
+     "lemma": "字",
+     "reading": "じ",
+     "surface_reading": "じ"
+    }
+   ]
   }
  ]
 }

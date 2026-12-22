@@ -45,16 +45,16 @@ class _AppShellState extends State<AppShell> {
         m.showSnackBar(
           SnackBar(
             duration: const Duration(seconds: 6),
-            content: const Row(
+            content: Row(
               children: [
-                Icon(Icons.cloud_done_rounded, color: CN.gold, size: 20),
+                Icon(Icons.cloud_done_rounded, color: CN.accent, size: 20),
                 SizedBox(width: 10),
                 Expanded(child: Text('اتصال برقرار شد؛ ترجمه‌ی در صف آماده است.')),
               ],
             ),
             action: SnackBarAction(
               label: 'نمایش',
-              textColor: CN.crimson,
+              textColor: CN.primary,
               onPressed: () => context.go('/history/item/${c.historyId}'),
             ),
           ),
@@ -98,12 +98,16 @@ class _NavBar extends StatelessWidget {
         margin: const EdgeInsets.fromLTRB(12, 0, 12, 10),
         height: 66,
         decoration: BoxDecoration(
-          color: CN.graphite.withValues(alpha: 0.96),
+          color: CN.surface.withValues(alpha: 0.96),
           borderRadius: BorderRadius.circular(24),
           border: Border.all(color: CN.line),
-          boxShadow: [BoxShadow(color: CN.obsidian.withValues(alpha: 0.8), blurRadius: 24, offset: const Offset(0, 8))],
+          boxShadow: [BoxShadow(color: CN.bg.withValues(alpha: 0.8), blurRadius: 24, offset: const Offset(0, 8))],
         ),
-        child: Row(
+        child: Stack(
+          children: [
+            // the selected-tab pill glides between tabs (with a soft crimson glow and a dot below)
+            _NavIndicator(index: index, count: _items.length),
+            Row(
           children: [
             for (var i = 0; i < _items.length; i++)
               Expanded(
@@ -118,16 +122,91 @@ class _NavBar extends StatelessWidget {
                               ? const SizedBox.shrink()
                               : Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
-                                  decoration: BoxDecoration(color: CN.gold, borderRadius: BorderRadius.circular(8)),
+                                  decoration: BoxDecoration(color: CN.accent, borderRadius: BorderRadius.circular(8)),
                                   child: Text(
                                     faDigits(queue.pendingCount),
-                                    style: const TextStyle(fontSize: 10, color: CN.obsidian, fontWeight: FontWeight.w800),
+                                    style: TextStyle(fontSize: 10, color: CN.onAccent, fontWeight: FontWeight.w800),
                                   ),
                                 ).animate().scale(curve: Curves.easeOutBack),
                         )
                       : null,
                 ),
               ),
+          ],
+        ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _NavIndicator extends StatelessWidget {
+  const _NavIndicator({required this.index, required this.count});
+  final int index;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduce = CN.reduceMotion(context);
+    final d = reduce ? Duration.zero : const Duration(milliseconds: 460);
+    final x = count <= 1 ? 0.0 : -1 + 2 * index / (count - 1);
+    return Positioned.fill(
+      child: RepaintBoundary(
+        child: Stack(
+          children: [
+            AnimatedAlign(
+              alignment: AlignmentDirectional(x, -1),
+              duration: d,
+              curve: Curves.easeOutBack,
+              child: FractionallySizedBox(
+                widthFactor: 1 / count,
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 6.5),
+                  child: Center(
+                    heightFactor: 1,
+                    child: Container(
+                      key: const Key('nav-indicator'),
+                      width: 54,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [CN.primary.withValues(alpha: 0.28), CN.primary.withValues(alpha: 0.12)],
+                        ),
+                        border: Border.all(color: CN.primary.withValues(alpha: 0.35)),
+                        boxShadow: [BoxShadow(color: CN.primary.withValues(alpha: 0.25), blurRadius: 14, spreadRadius: -2)],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            AnimatedAlign(
+              alignment: AlignmentDirectional(x, 1),
+              duration: reduce ? Duration.zero : const Duration(milliseconds: 560),
+              curve: Curves.easeOutCubic,
+              child: FractionallySizedBox(
+                widthFactor: 1 / count,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 3),
+                  child: Center(
+                    heightFactor: 1,
+                    child: Container(
+                      width: 4,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: CN.primary,
+                        boxShadow: [BoxShadow(color: CN.primary.withValues(alpha: 0.8), blurRadius: 6)],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -161,17 +240,16 @@ class _NavButton extends StatelessWidget {
                   duration: CN.medium,
                   curve: Curves.easeOutBack,
                   padding: EdgeInsets.symmetric(horizontal: selected ? 16 : 8, vertical: 5),
-                  decoration: BoxDecoration(
-                    color: selected ? CN.crimson.withValues(alpha: 0.18) : Colors.transparent,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
                   child: AnimatedSwitcher(
                     duration: CN.fast,
-                    transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
+                    transitionBuilder: (c, a) => ScaleTransition(
+                      scale: CurvedAnimation(parent: a, curve: Curves.easeOutBack),
+                      child: RotationTransition(turns: Tween<double>(begin: -0.08, end: 0).animate(a), child: c),
+                    ),
                     child: Icon(
                       selected ? item.activeIcon : item.icon,
                       key: ValueKey(selected),
-                      color: selected ? CN.crimson : CN.pearlDim,
+                      color: selected ? CN.primary : CN.textDim,
                       size: 23,
                     ),
                   ),
@@ -186,7 +264,7 @@ class _NavButton extends StatelessWidget {
                 fontFamily: CN.faFont,
                 fontSize: 11,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                color: selected ? CN.pearl : CN.pearlFaint,
+                color: selected ? CN.text : CN.textFaint,
               ),
               child: Text(item.label),
             ),

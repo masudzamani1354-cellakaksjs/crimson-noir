@@ -30,7 +30,7 @@ class JaText extends StatelessWidget {
     fontSize: size,
     height: 1.75,
     fontWeight: weight,
-    color: color ?? CN.pearl,
+    color: color ?? CN.text,
     letterSpacing: 0.4,
   );
 
@@ -88,7 +88,7 @@ class RomajiText extends StatelessWidget {
     fontFamilyFallback: const [CN.jaFont],
     fontSize: size,
     fontWeight: FontWeight.w700,
-    color: CN.pearl,
+    color: CN.text,
     height: 1.7,
     letterSpacing: 0.6,
     wordSpacing: 2,
@@ -101,7 +101,7 @@ class RomajiText extends StatelessWidget {
       future: RomajiMemo.of(japanese),
       builder: (context, snap) {
         if (snap.hasError) {
-          return Text('روماجی محاسبه نشد', style: TextStyle(color: CN.crimson.withValues(alpha: 0.9), fontSize: 12));
+          return Text('روماجی محاسبه نشد', style: TextStyle(color: CN.primaryText.withValues(alpha: 0.9), fontSize: 12));
         }
         final r = snap.data;
         if (r == null) {
@@ -111,7 +111,7 @@ class RomajiText extends StatelessWidget {
               height: size * 1.3,
               width: double.infinity,
               margin: const EdgeInsets.symmetric(vertical: 4),
-              decoration: BoxDecoration(color: CN.pearl.withValues(alpha: 0.06), borderRadius: BorderRadius.circular(6)),
+              decoration: BoxDecoration(color: CN.text.withValues(alpha: 0.06), borderRadius: BorderRadius.circular(6)),
             ),
           );
         }
@@ -142,10 +142,10 @@ class RomajiText extends StatelessWidget {
                 style: t.uncertain
                     ? base.copyWith(
                         fontFamily: CN.jaFont,
-                        color: CN.crimson,
+                        color: CN.primary,
                         decoration: TextDecoration.underline,
                         decorationStyle: TextDecorationStyle.dotted,
-                        decorationColor: CN.crimson,
+                        decorationColor: CN.primary,
                       )
                     : base,
               ),
@@ -165,7 +165,7 @@ class RomajiText extends StatelessWidget {
                 padding: const EdgeInsets.only(top: 2),
                 child: Text(
                   'بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.',
-                  style: TextStyle(fontSize: 11, color: CN.crimson.withValues(alpha: 0.85)),
+                  style: TextStyle(fontSize: 11, color: CN.primaryText.withValues(alpha: 0.85)),
                 ),
               ),
           ],
@@ -235,7 +235,7 @@ class FaText extends StatelessWidget {
       width: double.infinity,
       child: SelectableText(
         text,
-        style: TextStyle(fontFamily: CN.faFont, fontSize: size, height: 1.9, color: color ?? CN.pearl, fontWeight: weight),
+        style: TextStyle(fontFamily: CN.faFont, fontSize: size, height: 1.9, color: color ?? CN.text, fontWeight: weight),
       ),
     ),
   );

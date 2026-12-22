@@ -23,16 +23,29 @@ class CharacterDetailScreen extends StatelessWidget {
     final kana = isKana(character);
     return Scaffold(
       appBar: AppBar(title: Text(kana ? 'حرف $character' : 'کانجی $character')),
-      body: DictGate(
-        builder: (context, db, user) => _Body(character: character, db: db, user: user),
+      // The practice button sits in the body, above the system bar and (inside a tab) the floating
+      // nav bar: the Scaffold's own FAB slot only clears the system bar, so there a tap on it could
+      // land on the nav bar instead.
+      body: Stack(
+        children: [
+          Positioned.fill(
+            child: DictGate(
+              builder: (context, db, user) => _Body(character: character, db: db, user: user),
+            ),
+          ),
+          PositionedDirectional(
+            end: 16,
+            bottom: cnBottomInset(context, extra: 16),
+            child: FloatingActionButton.extended(
+              backgroundColor: CN.primary,
+              foregroundColor: CN.text,
+              onPressed: () => Navigator.of(context).push(cnRoute(StrokePracticeScreen(character: character))),
+              icon: const Icon(Icons.draw_rounded),
+              label: const Text('تمرین با انگشت', style: TextStyle(fontWeight: FontWeight.w800)),
+            ).animate().scale(delay: 500.ms, duration: 420.ms, curve: Curves.easeOutBack),
+          ),
+        ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        backgroundColor: CN.crimson,
-        foregroundColor: CN.pearl,
-        onPressed: () => Navigator.of(context).push(cnRoute(StrokePracticeScreen(character: character))),
-        icon: const Icon(Icons.draw_rounded),
-        label: const Text('تمرین با انگشت', style: TextStyle(fontWeight: FontWeight.w800)),
-      ).animate().scale(delay: 500.ms, duration: 420.ms, curve: Curves.easeOutBack),
     );
   }
 }
@@ -60,7 +73,7 @@ class _Body extends StatelessWidget {
         // big glyph + summary
         Container(
           padding: const EdgeInsets.all(18),
-          decoration: CN.card(glow: CN.crimson, radius: 26),
+          decoration: CN.card(glow: CN.primary, radius: 26),
           child: Row(
             children: [
               Hero(
@@ -88,15 +101,15 @@ class _Body extends StatelessWidget {
                       runSpacing: 6,
                       children: [
                         if (templates.every((t) => t != null))
-                          TagChip('${faDigits(templates.fold<int>(0, (a, t) => a + t!.strokes.length))} خط', color: CN.pearl),
-                        if (kanji?.jlpt != null) TagChip(jlptLabel(kanji!.jlpt!), color: CN.crimson),
+                          TagChip('${faDigits(templates.fold<int>(0, (a, t) => a + t!.strokes.length))} خط', color: CN.text),
+                        if (kanji?.jlpt != null) TagChip(jlptLabel(kanji!.jlpt!), color: CN.primary),
                         if (kanji?.grade != null)
-                          TagChip(kanji!.grade! <= 6 ? 'کلاس ${faDigits(kanji.grade!)} دبستان ژاپن' : 'دبیرستان ژاپن', color: CN.pearlDim),
-                        if (kanji?.freq != null) TagChip('رتبهٔ ${faDigits(kanji!.freq!)} در کاربرد', color: CN.gold),
+                          TagChip(kanji!.grade! <= 6 ? 'کلاس ${faDigits(kanji.grade!)} دبستان ژاپن' : 'دبیرستان ژاپن', color: CN.textDim),
+                        if (kanji?.freq != null) TagChip('رتبهٔ ${faDigits(kanji!.freq!)} در کاربرد', color: CN.accent),
                         if (best != null)
                           TagChip(
                             'بهترین امتیاز ${faDigits(best)}',
-                            color: best >= 80 ? CN.gold : CN.pearlDim,
+                            color: best >= 80 ? CN.accent : CN.textDim,
                             icon: Icons.emoji_events_rounded,
                           ),
                       ],
@@ -131,7 +144,7 @@ class _Body extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 8),
-              Text('عدد: ترتیب خط، نقطهٔ قرمز: شروع، فلش طلایی: جهت کشیدن', style: TextStyle(fontSize: 11.5, color: CN.pearlDim)),
+              Text('عدد: ترتیب خط، نقطهٔ قرمز: شروع، فلش طلایی: جهت کشیدن', style: TextStyle(fontSize: 11.5, color: CN.textDim)),
             ],
           ),
         ).stagger(i++),
@@ -148,9 +161,9 @@ class _Body extends StatelessWidget {
     Widget readingChip(String r, {required bool on}) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
-        color: (on ? CN.crimson : CN.gold).withValues(alpha: 0.1),
+        color: (on ? CN.primary : CN.accent).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: (on ? CN.crimson : CN.gold).withValues(alpha: 0.3)),
+        border: Border.all(color: (on ? CN.primary : CN.accent).withValues(alpha: 0.3)),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
@@ -165,27 +178,27 @@ class _Body extends StatelessWidget {
       const SizedBox(height: 12),
       CollapsibleSection(
         title: 'معنی و خوانش‌ها',
-        accent: CN.gold,
+        accent: CN.accent,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
               k.meaningsFa.isEmpty ? 'معنی (KANJIDIC2، انگلیسی)' : 'معنی (فارسی؛ انگلیسی KANJIDIC2 زیر آن)',
-              style: TextStyle(fontSize: 12, color: CN.pearlDim),
+              style: TextStyle(fontSize: 12, color: CN.textDim),
             ),
             const SizedBox(height: 4),
             KanjiMeanings(k),
             const SizedBox(height: 12),
-            Text('خوانش چینی‌تبار (اون‌یومی)، با کاتاکانا', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+            Text('خوانش چینی‌تبار (اون‌یومی)، با کاتاکانا', style: TextStyle(fontSize: 12, color: CN.textDim)),
             const SizedBox(height: 6),
             k.onyomi.isEmpty
-                ? Text('—', style: TextStyle(color: CN.pearlDim))
+                ? Text('—', style: TextStyle(color: CN.textDim))
                 : Wrap(spacing: 8, runSpacing: 8, children: [for (final r in k.onyomi) readingChip(r, on: true)]),
             const SizedBox(height: 12),
-            Text('خوانش ژاپنی (کون‌یومی)؛ بخشِ بعد از نقطه با هیراگانا نوشته می‌شود', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+            Text('خوانش ژاپنی (کون‌یومی)؛ بخشِ بعد از نقطه با هیراگانا نوشته می‌شود', style: TextStyle(fontSize: 12, color: CN.textDim)),
             const SizedBox(height: 6),
             k.kunyomi.isEmpty
-                ? Text('—', style: TextStyle(color: CN.pearlDim))
+                ? Text('—', style: TextStyle(color: CN.textDim))
                 : Wrap(spacing: 8, runSpacing: 8, children: [for (final r in k.kunyomi) readingChip(r, on: false)]),
           ],
         ),
@@ -200,19 +213,19 @@ class _Body extends StatelessWidget {
             children: [
               for (final c in k.components)
                 ActionChip(
-                  backgroundColor: CN.obsidian.withValues(alpha: 0.5),
-                  side: BorderSide(color: c.radical != null ? CN.crimson.withValues(alpha: 0.5) : CN.line),
+                  backgroundColor: CN.bg.withValues(alpha: 0.5),
+                  side: BorderSide(color: c.radical != null ? CN.primary.withValues(alpha: 0.5) : CN.line),
                   label: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(c.element, style: JaText.style(size: 20, weight: FontWeight.w700)),
                       if (c.position != null) ...[
                         const SizedBox(width: 6),
-                        Text(_posFa[c.position] ?? c.position!, style: TextStyle(fontSize: 11.5, color: CN.pearlDim)),
+                        Text(_posFa[c.position] ?? c.position!, style: TextStyle(fontSize: 11.5, color: CN.textDim)),
                       ],
                       if (c.radical != null) ...[
                         const SizedBox(width: 6),
-                        const Text('ریشه', style: TextStyle(fontSize: 11.5, color: CN.crimson)),
+                        Text('ریشه', style: TextStyle(fontSize: 11.5, color: CN.primaryText)),
                       ],
                     ],
                   ),
@@ -245,7 +258,7 @@ class _Body extends StatelessWidget {
       Text(
         'منابع: KANJIDIC2 (EDRDG)، KanjiVG (CC BY-SA 3.0)؛ سطح آزمون JLPT از فهرست غیررسمی جاناتان والر',
         textAlign: TextAlign.center,
-        style: TextStyle(fontSize: 11, color: CN.pearlFaint),
+        style: TextStyle(fontSize: 11, color: CN.textFaint),
       ),
     ];
   }

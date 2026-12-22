@@ -120,10 +120,10 @@ const Map<String, String> formInfoFa = {
 };
 
 Color toneColor(int tone) => switch (tone) {
-  1 => CN.gold,
-  3 => CN.crimson,
-  2 => CN.pearl,
-  _ => CN.pearlDim,
+  1 => CN.accent,
+  3 => CN.primary,
+  2 => CN.text,
+  _ => CN.textDim,
 };
 
 class MiscChip extends StatelessWidget {
@@ -179,7 +179,7 @@ class KanjiMeanings extends StatelessWidget {
               textAlign: TextAlign.start,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: CN.pearl, height: 1.5),
+              style: TextStyle(fontSize: 19, fontWeight: FontWeight.w700, color: CN.text, height: 1.5),
             ),
           ),
         if (en.isNotEmpty)
@@ -193,8 +193,8 @@ class KanjiMeanings extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: fa.isEmpty
-                    ? const TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: CN.pearl)
-                    : TextStyle(fontSize: 12.5, color: CN.pearlDim),
+                    ? TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: CN.text)
+                    : TextStyle(fontSize: 12.5, color: CN.textDim),
               ),
             ),
           ),
@@ -222,14 +222,14 @@ class KanjiMeanings extends StatelessWidget {
                     TextSpan(children: [
                       TextSpan(
                         text: '${faDigits(i + 1)}. ',
-                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: CN.gold.withValues(alpha: 0.85)),
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: CN.accent.withValues(alpha: 0.85)),
                       ),
                       TextSpan(
                         text: fa[i],
                         style: TextStyle(
                           fontSize: i == 0 ? 18 : 16,
                           fontWeight: i == 0 ? FontWeight.w800 : FontWeight.w600,
-                          color: CN.pearl,
+                          color: CN.text,
                           height: 1.5,
                         ),
                       ),
@@ -247,8 +247,8 @@ class KanjiMeanings extends StatelessWidget {
                 en.join(fa.isEmpty ? ', ' : ' · '),
                 textAlign: TextAlign.start,
                 style: fa.isEmpty
-                    ? const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: CN.pearl)
-                    : TextStyle(fontSize: 13, color: CN.pearlDim, height: 1.4),
+                    ? TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600, color: CN.text)
+                    : TextStyle(fontSize: 13, color: CN.textDim, height: 1.4),
               ),
             ),
           ),
@@ -257,9 +257,9 @@ class KanjiMeanings extends StatelessWidget {
             padding: const EdgeInsets.only(top: 6),
             child: Row(
               children: [
-                Icon(Icons.auto_awesome_rounded, size: 12, color: CN.gold.withValues(alpha: 0.8)),
+                Icon(Icons.auto_awesome_rounded, size: 12, color: CN.accent.withValues(alpha: 0.8)),
                 const SizedBox(width: 4),
-                Text(kanjiFaSourceLabel, style: TextStyle(fontSize: 10.5, color: CN.gold.withValues(alpha: 0.8))),
+                Text(kanjiFaSourceLabel, style: TextStyle(fontSize: 10.5, color: CN.accent.withValues(alpha: 0.8))),
               ],
             ),
           ),
@@ -339,7 +339,7 @@ class _Preparing extends StatelessWidget {
         children: [
           Text(
                 '辞',
-                style: JaText.style(size: 72, weight: FontWeight.w700, color: CN.crimson),
+                style: JaText.style(size: 72, weight: FontWeight.w700, color: CN.primary),
               )
               .animate(onPlay: (c) => c.repeat(reverse: true))
               .scaleXY(begin: 0.92, end: 1.06, duration: 900.ms, curve: Curves.easeInOut)
@@ -347,11 +347,11 @@ class _Preparing extends StatelessWidget {
           const SizedBox(height: 16),
           const Text('در حال آماده‌سازی واژه‌نامهٔ آفلاین…', style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          Text('فقط بار اول چند ثانیه طول می‌کشد.', style: TextStyle(fontSize: 12, color: CN.pearlDim)),
+          Text('فقط بار اول چند ثانیه طول می‌کشد.', style: TextStyle(fontSize: 12, color: CN.textDim)),
           const SizedBox(height: 18),
-          const SizedBox(
+          SizedBox(
             width: 160,
-            child: LinearProgressIndicator(minHeight: 3, color: CN.crimson, backgroundColor: CN.graphite),
+            child: LinearProgressIndicator(minHeight: 3, color: CN.primary, backgroundColor: CN.surface),
           ),
         ],
       ),
@@ -391,11 +391,11 @@ class EntryTile extends StatelessWidget {
                       runSpacing: 2,
                       children: [
                         Text(e.headword, style: JaText.style(size: 22, weight: FontWeight.w700)),
-                        if (e.kanji != null) Text(e.kana, style: JaText.style(size: 14, color: CN.pearlDim)),
+                        if (e.kanji != null) Text(e.kana, style: JaText.style(size: 14, color: CN.textDim)),
                         if (e.romaji != null)
                           Text(
                             e.romaji!,
-                            style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: CN.pearl, letterSpacing: 0.4),
+                            style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700, color: CN.text, letterSpacing: 0.4),
                           ),
                       ],
                     ),
@@ -414,7 +414,7 @@ class EntryTile extends StatelessWidget {
                       width: double.infinity,
                       child: Text(
                         e.gloss,
-                        style: TextStyle(fontSize: 12.5, color: CN.pearlDim, height: 1.4),
+                        style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.4),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -425,8 +425,8 @@ class EntryTile extends StatelessWidget {
                     spacing: 6,
                     runSpacing: 4,
                     children: [
-                      if (e.common) const TagChip('رایج', color: CN.gold, icon: Icons.star_rounded),
-                      if (e.jlpt != null) TagChip(jlptLabel(e.jlpt!), color: CN.crimson),
+                      if (e.common) TagChip('رایج', color: CN.accent, icon: Icons.star_rounded),
+                      if (e.jlpt != null) TagChip(jlptLabel(e.jlpt!), color: CN.primary),
                     ],
                   ),
                 ],
@@ -460,7 +460,7 @@ class FavoriteButton extends StatelessWidget {
         child: Icon(
           on ? Icons.favorite_rounded : Icons.favorite_border_rounded,
           key: ValueKey(on),
-          color: on ? CN.crimson : CN.pearlDim,
+          color: on ? CN.primary : CN.textDim,
           size: size,
         ),
       ),
@@ -473,16 +473,7 @@ Route<T> cnRoute<T>(Widget page) => PageRouteBuilder<T>(
   transitionDuration: const Duration(milliseconds: 380),
   reverseTransitionDuration: const Duration(milliseconds: 260),
   pageBuilder: (c, a, s) => page,
-  transitionsBuilder: (c, a, s, child) {
-    final curved = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-    return FadeTransition(
-      opacity: curved,
-      child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved),
-        child: child,
-      ),
-    );
-  },
+  transitionsBuilder: cnPageTransition,
 );
 
 /// Bottom sheet: add/remove an entry to/from personal collections (and create a new one).
@@ -491,7 +482,7 @@ Future<void> showCollectionsSheet(BuildContext context, UserStore store, int ent
       context: context,
       useRootNavigator: true,
       useSafeArea: true,
-    backgroundColor: CN.graphite,
+    backgroundColor: CN.surface,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (context) => _CollectionsSheet(store: store, entryId: entryId),
@@ -529,13 +520,13 @@ class _CollectionsSheetState extends State<_CollectionsSheet> {
             child: Container(
               width: 42,
               height: 4,
-              decoration: BoxDecoration(color: CN.pearlFaint, borderRadius: BorderRadius.circular(2)),
+              decoration: BoxDecoration(color: CN.textFaint, borderRadius: BorderRadius.circular(2)),
             ),
           ),
           const SizedBox(height: 14),
           const Text('مجموعه‌های من', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
           const SizedBox(height: 10),
-          if (cols.isEmpty) Text('هنوز مجموعه‌ای نساخته‌اید.', style: TextStyle(color: CN.pearlDim)),
+          if (cols.isEmpty) Text('هنوز مجموعه‌ای نساخته‌اید.', style: TextStyle(color: CN.textDim)),
           ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 300),
             child: ListView(
@@ -544,10 +535,10 @@ class _CollectionsSheetState extends State<_CollectionsSheet> {
                 for (final c in cols)
                   CheckboxListTile(
                     value: mine.contains(c.id),
-                    activeColor: CN.crimson,
+                    activeColor: CN.primary,
                     contentPadding: EdgeInsets.zero,
                     title: Text(c.name),
-                    subtitle: Text('${faDigits(c.count)} واژه', style: TextStyle(color: CN.pearlDim, fontSize: 12)),
+                    subtitle: Text('${faDigits(c.count)} واژه', style: TextStyle(color: CN.textDim, fontSize: 12)),
                     onChanged: (v) => setState(() => widget.store.setInCollection(c.id, widget.entryId, v ?? false)),
                   ),
               ],

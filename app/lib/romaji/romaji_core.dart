@@ -211,7 +211,9 @@ bool _isNumber(Morph m) => m.pos == '名詞' && m.pos1 == '数';
 bool _attaches(_Group g, Morph m) {
   final prev = g.last;
   if (_isPunct(prev) || _isSpace(prev)) return false;
-  if (prev.pos == '接頭詞') return true; // お茶, ご飯
+  // お茶, ご飯; but the prefix 本 "this, the present" before a whole noun is a word of its own
+  // (本日本人 hon nihonjin, never honnihonjin; 本研究 hon kenkyū).
+  if (prev.pos == '接頭詞') return !(prev.surface == '本' && m.pos == '名詞' && m.surface.length >= 2);
   final headInflects = g.morphs.any((x) => x.pos == '動詞' || x.pos == '形容詞') || prev.pos == '助動詞';
   switch (m.pos) {
     case '助動詞':
@@ -292,8 +294,67 @@ List<CoreToken> wordsFromMorphs(List<Morph> morphs) {
             : t,
   ];
   _fixAnalyzerSplits(out);
+  _applyMultiWordReadings(out);
   applyContextRules(out);
   return out;
+}
+
+/// Spans the analyzer cannot read as one word, with every reading offered as a candidate (first
+/// = the usual one). Korean leaders' names: Japanese media read them the Korean way (キム・ジョンウン),
+/// the Japanese on'yomi (きん しょうおん) is the other candidate. 本日本人: hon nihonjin (this Japanese
+/// person) or the other parse 本日 本人 honjitsu honnin (today, the person himself).
+const Map<String, List<(String, String)>> multiWordReadings = {
+  '金正恩': [('キムジョンウン', "Kimu Jon'un"), ('キンショウオン', 'Kin Shōon')],
+  '金正日': [('キムジョンイル', "Kimu Jon'iru"), ('キンショウニチ', 'Kin Shōnichi')],
+  '金日成': [('キムイルソン', 'Kimu Iruson'), ('キンニッセイ', 'Kin Nissei')],
+  '金与正': [('キムヨジョン', 'Kimu Yojon'), ('キンヨショウ', 'Kin Yoshō')],
+  '本日本人': [('ホンニホンジン', 'hon nihonjin'), ('ホンニッポンジン', 'hon nipponjin'), ('ホンジツホンニン', 'honjitsu honnin')],
+};
+
+/// Title / honorific the analyzer glues onto the last part of a name (恩氏) -> its romaji.
+const Map<String, (String, String)> _nameSuffixes = {
+  '氏': ('シ', 'shi'),
+  'さん': ('サン', 'san'),
+  '委員長': ('イインチョウ', 'iinchō'),
+  '総書記': ('ソウショキ', 'sōshoki'),
+  '主席': ('シュセキ', 'shuseki'),
+};
+
+void _applyMultiWordReadings(List<CoreToken> t) {
+  for (var i = 0; i < t.length; i++) {
+    if (t[i].kind != TokenKind.word) continue;
+    for (final e in multiWordReadings.entries) {
+      final name = e.key;
+      if (!name.startsWith(t[i].surface) && !t[i].surface.startsWith(name)) continue;
+      var j = i;
+      var joined = '';
+      while (j < t.length && t[j].kind == TokenKind.word && joined.length < name.length) {
+        joined += t[j].surface;
+        j++;
+      }
+      if (!joined.startsWith(name)) continue;
+      final rest = joined.substring(name.length);
+      final suffix = rest.isEmpty ? null : _nameSuffixes[rest];
+      if (rest.isNotEmpty && suffix == null) continue;
+      final isName = name != '本日本人';
+      final cands = [
+        for (final (kana, rom) in e.value)
+          ReadingCand(kana + (suffix?.$1 ?? ''), suffix == null ? rom : '$rom-${suffix.$2}', name, toHiragana(kana)),
+      ];
+      final tok = CoreToken(
+        joined,
+        cands.first.reading,
+        cands.map((c) => c.romaji).join('/'),
+        false,
+        lemma: name,
+        pos: '名詞',
+        cands: cands,
+        rule: isName ? 'korean-name' : 'two-parses',
+      );
+      t.replaceRange(i, j, [tok]);
+      break;
+    }
+  }
 }
 
 /// Certain context rules (each one unit-tested). Anything they do not cover stays ambiguous.
@@ -458,7 +519,9 @@ _Rendered _render(_Group g, List<String?> readings) {
       if (a != null && b != null) rom = '$a-$b';
     }
   }
-  if (g.head.pos1 == '固有名詞' && g.head.known && rom.isNotEmpty) {
+  // A name is capitalised only in its name reading: 金がない read かね/きん is the noun (kane), only キム is Kim.
+  final headReading = readings.isEmpty ? null : readings.first?.replaceAll('|', '');
+  if (g.head.pos1 == '固有名詞' && g.head.known && rom.isNotEmpty && (g.head.pos2 != '人名' || headReading == null || headReading == g.head.reading)) {
     rom = rom[0].toUpperCase() + rom.substring(1);
   }
   return _Rendered(rom, reading.toString(), false, true);
@@ -480,14 +543,16 @@ List<CoreToken> _groupToTokens(_Group g) {
     final rd = _suffixAsNoun[g.surface]!;
     return [CoreToken(g.surface, rd, readingToHepburn(rd) ?? g.surface, false, rule: 'noun-not-suffix')];
   }
-  // 三回薬を飲む: 薬 right after a counter is the word くすり, not the suffix やく of 風邪薬.
-  final ki = g.morphs.indexWhere((m) => m.surface == '薬');
-  if (ki > 0 && g.morphs[ki - 1].pos2 == '助数詞' && ki == g.morphs.length - 1) {
+  // 三回薬を飲む, 三日間雨が降った: a noun right after a number + counter is a word of its own (くすり,
+  // あめ), not the suffix IPADIC makes of it (風邪薬 やく, 雷雨 う).
+  final ki = g.morphs.length - 1;
+  final own = _nounAfterCounter[g.last.surface];
+  if (own != null && ki > 1 && g.morphs.take(ki).any(_isNumber) && (g.morphs[ki - 1].pos2 == '助数詞' || _isCounter(g.morphs[ki - 1]))) {
     final sub = _Group(g.morphs.first);
     for (final m in g.morphs.sublist(1, ki)) {
       sub.morphs.add(m);
     }
-    return [..._groupToTokens(sub), CoreToken('薬', 'クスリ', 'kusuri', false, rule: 'counter+薬')];
+    return [..._groupToTokens(sub), CoreToken(g.last.surface, own, readingToHepburn(own) ?? g.last.surface, false, rule: 'counter+noun')];
   }
   final counter = _counterReading(g);
   if (counter != null) {
@@ -639,10 +704,30 @@ String _posClass(Morph m) {
       final own = lemma == m.surface ? toHiragana(r) : toHiragana(r.substring(0, r.length - tailS.length)) + tailB;
       out.add((_morphReading(m) ?? r, lemma, own));
     }
-    if (out.length > 1) return (i, out);
+    if (out.length > 1) {
+      // A surname reading the analyzer guessed (金 キム at the start of a sentence) is the last
+      // candidate, unless a name suffix follows (金さん Kimu-san).
+      if (m.pos1 == '固有名詞' && m.pos2 == '人名') {
+        final ownIdx = out.indexWhere((o) => o.$1.replaceAll('|', '') == r);
+        if (ownIdx >= 0) {
+          final o = out.removeAt(ownIdx);
+          g.hyphenSuffix ? out.insert(0, o) : out.add(o);
+        }
+      }
+      // The everyday reading first where the generated order puts a rare one ahead (字 じ, not あざ).
+      final pref = _preferredReading[lemma];
+      if (pref != null) {
+        final k = out.indexWhere((o) => o.$3 == pref);
+        if (k > 0) out.insert(0, out.removeAt(k));
+      }
+      return (i, out);
+    }
   }
   return null;
 }
+
+/// Lemma -> its everyday reading, put first among the candidates (the rest stay, as rarer options).
+const Map<String, String> _preferredReading = {'字': 'じ'};
 
 String? _lemmaOf(_Group g) {
   final content = g.morphs.firstWhere((m) => m.pos != '接頭詞', orElse: () => g.head);
@@ -733,6 +818,10 @@ bool _isCounter(Morph m) => m.pos == '名詞' && (m.pos1 == '接尾' || m.surfac
   }
   return null;
 }
+
+/// Nouns IPADIC glues to a preceding number + counter as a suffix (三回薬 → さんかいやく, 三日間雨 →
+/// みっかかんう); there they are words of their own.
+const Map<String, String> _nounAfterCounter = {'薬': 'クスリ', '雨': 'アメ', '水': 'ミズ', '酒': 'サケ'};
 
 /// Words with a second common reading the generated table leaves out (JMdict lists it without a
 /// priority tag): context decides, so both stay candidates (人気のない ひとけ, 人気歌手 にんき).

@@ -28,12 +28,12 @@ class ReadingChoices extends StatelessWidget {
     final chosen = choice == null ? -1 : cands.indexWhere((c) => c.reading == choice!.reading);
     final order = [if (chosen >= 0) chosen, for (var i = 0; i < cands.length; i++) if (i != chosen) i];
     final base = RomajiText.style(size);
-    final small = base.copyWith(fontSize: size * 0.74, color: CN.gold, fontWeight: FontWeight.w600, letterSpacing: 0.3);
+    final small = base.copyWith(fontSize: size * 0.74, color: CN.accent, fontWeight: FontWeight.w600, letterSpacing: 0.3);
     final children = <Widget>[];
     for (var k = 0; k < order.length; k++) {
       final i = order[k];
       final isChosen = i == chosen;
-      if (k > 0) children.add(Text(' · ', style: small.copyWith(color: CN.gold.withValues(alpha: 0.7))));
+      if (k > 0) children.add(Text(' · ', style: small.copyWith(color: CN.accent.withValues(alpha: 0.7))));
       Widget w = InkWell(
         key: ValueKey('reading-${token.surface}-${cands[i].reading}'),
         borderRadius: BorderRadius.circular(6),
@@ -42,11 +42,11 @@ class ReadingChoices extends StatelessWidget {
             ? Container(
                 padding: const EdgeInsets.symmetric(horizontal: 4),
                 decoration: BoxDecoration(
-                  color: CN.gold.withValues(alpha: 0.16),
+                  color: CN.accent.withValues(alpha: 0.16),
                   borderRadius: BorderRadius.circular(6),
-                  border: Border(bottom: BorderSide(color: CN.gold.withValues(alpha: 0.9), width: 2)),
+                  border: Border(bottom: BorderSide(color: CN.accent.withValues(alpha: 0.9), width: 2)),
                 ),
-                child: Text(cands[i].romaji, style: base.copyWith(color: CN.pearl)),
+                child: Text(cands[i].romaji, style: base.copyWith(color: CN.text)),
               )
             : Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 1),
@@ -54,7 +54,7 @@ class ReadingChoices extends StatelessWidget {
               ),
       );
       w = isChosen
-          ? w.animate(key: ValueKey('chosen-${cands[i].reading}')).fadeIn(duration: 260.ms).scaleXY(begin: 0.85, curve: Curves.easeOutBack).shimmer(delay: 200.ms, duration: 900.ms, color: CN.gold.withValues(alpha: 0.6))
+          ? w.animate(key: ValueKey('chosen-${cands[i].reading}')).fadeIn(duration: 260.ms).scaleXY(begin: 0.85, curve: Curves.easeOutBack).shimmer(delay: 200.ms, duration: 900.ms, color: CN.accent.withValues(alpha: 0.6))
           : w.animate().fadeIn(duration: 320.ms, delay: (60 * k).ms).slideX(begin: 0.25, curve: Curves.easeOut);
       children.add(w);
     }
@@ -68,7 +68,7 @@ class ReadingChoices extends StatelessWidget {
               ? null
               : BoxDecoration(
                   borderRadius: BorderRadius.circular(8),
-                  border: Border.all(color: CN.gold.withValues(alpha: pending ? 0.6 : 0.35)),
+                  border: Border.all(color: CN.accent.withValues(alpha: pending ? 0.6 : 0.35)),
                 ),
           child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: children),
         ),
@@ -89,7 +89,7 @@ Future<void> showReadingSheet(BuildContext context, RomajiToken token, int index
       context: context,
       useRootNavigator: true,
       useSafeArea: true,
-    backgroundColor: CN.graphite,
+    backgroundColor: CN.surface,
     isScrollControlled: true,
     shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
     builder: (_) => ReadingSheet(token: token, initial: index, choice: choice),
@@ -150,7 +150,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Center(
-                  child: Container(width: 42, height: 4, decoration: BoxDecoration(color: CN.pearl.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(2))),
+                  child: Container(width: 42, height: 4, decoration: BoxDecoration(color: CN.text.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(2))),
                 ),
                 const SizedBox(height: 12),
                 JaText(widget.token.surface, size: 26, weight: FontWeight.w700, selectable: false)
@@ -158,7 +158,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
                     .fadeIn(duration: 250.ms)
                     .slideY(begin: 0.2),
                 const SizedBox(height: 4),
-                Text('این واژه ${_cands.length} خوانش دارد؛ هر خوانش معنی خودش را دارد.', style: TextStyle(fontSize: 12.5, color: CN.pearl.withValues(alpha: 0.7))),
+                Text('این واژه ${_cands.length} خوانش دارد؛ هر خوانش معنی خودش را دارد.', style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.7))),
                 const SizedBox(height: 12),
                 Directionality(
                   textDirection: TextDirection.ltr,
@@ -171,14 +171,14 @@ class _ReadingSheetState extends State<ReadingSheet> {
                           key: ValueKey('sheet-chip-${_cands[i].reading}'),
                           selected: i == _sel,
                           onSelected: (_) => setState(() => _sel = i),
-                          selectedColor: CN.crimson.withValues(alpha: 0.25),
-                          backgroundColor: CN.obsidian,
-                          side: BorderSide(color: i == chosen ? CN.gold : CN.pearl.withValues(alpha: 0.2)),
+                          selectedColor: CN.primary.withValues(alpha: 0.25),
+                          backgroundColor: CN.bg,
+                          side: BorderSide(color: i == chosen ? CN.accent : CN.text.withValues(alpha: 0.2)),
                           label: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              Text(_cands[i].romaji, style: TextStyle(fontWeight: FontWeight.w700, color: i == chosen ? CN.gold : CN.pearl)),
-                              Text(toHiragana(_cands[i].reading), style: JaText.style(size: 11, color: CN.pearl.withValues(alpha: 0.7))),
+                              Text(_cands[i].romaji, style: TextStyle(fontWeight: FontWeight.w700, color: i == chosen ? CN.accent : CN.text)),
+                              Text(toHiragana(_cands[i].reading), style: JaText.style(size: 11, color: CN.text.withValues(alpha: 0.7))),
                             ],
                           ),
                         ).animate().fadeIn(delay: (70 * i).ms, duration: 260.ms).scaleXY(begin: 0.9),
@@ -195,19 +195,19 @@ class _ReadingSheetState extends State<ReadingSheet> {
                 if (widget.choice == null)
                   Text(
                     'هنوز خوانشی از روی متن انتخاب نشده (آفلاین یا بی‌پاسخ)؛ همهٔ خوانش‌ها نشان داده می‌شوند.',
-                    style: TextStyle(fontSize: 12, color: CN.gold.withValues(alpha: 0.85)),
+                    style: TextStyle(fontSize: 12, color: CN.accent.withValues(alpha: 0.85)),
                   ),
                 if (same) ...[
                   const SizedBox(height: 10),
                   Container(
                     key: const ValueKey('same-meaning'),
                     padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(color: CN.gold.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
-                    child: const Row(
+                    decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
+                    child: Row(
                       children: [
-                        Icon(Icons.done_all_rounded, color: CN.gold, size: 18),
+                        Icon(Icons.done_all_rounded, color: CN.accent, size: 18),
                         SizedBox(width: 8),
-                        Text('همه یک معنی دارند', style: TextStyle(color: CN.gold, fontWeight: FontWeight.w700)),
+                        Text('همه یک معنی دارند', style: TextStyle(color: CN.accent, fontWeight: FontWeight.w700)),
                       ],
                     ),
                   ).animate().fadeIn().scaleXY(begin: 0.95),
@@ -222,7 +222,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
                   child: KeyedSubtree(key: ValueKey(_sel), child: _meanings(_sel, senses)),
                 ),
                 const SizedBox(height: 14),
-                Text('منبع معنی‌ها: JMdict (EDRDG). معنی‌های فارسی ترجمهٔ هوش مصنوعی‌اند.', style: TextStyle(fontSize: 11, color: CN.pearl.withValues(alpha: 0.5))),
+                Text('منبع معنی‌ها: JMdict (EDRDG). معنی‌های فارسی ترجمهٔ هوش مصنوعی‌اند.', style: TextStyle(fontSize: 11, color: CN.text.withValues(alpha: 0.5))),
               ],
             ),
           ),
@@ -240,10 +240,10 @@ class _ReadingSheetState extends State<ReadingSheet> {
       children: [
         Row(
           children: [
-            Text('معنی‌های ', style: TextStyle(color: CN.pearl.withValues(alpha: 0.8))),
-            Directionality(textDirection: TextDirection.ltr, child: Text(c.romaji, style: const TextStyle(fontWeight: FontWeight.w700, color: CN.gold))),
+            Text('معنی‌های ', style: TextStyle(color: CN.text.withValues(alpha: 0.8))),
+            Directionality(textDirection: TextDirection.ltr, child: Text(c.romaji, style: TextStyle(fontWeight: FontWeight.w700, color: CN.accent))),
             const SizedBox(width: 6),
-            Text('(${c.lemma})', style: JaText.style(size: 13, color: CN.pearl.withValues(alpha: 0.7))),
+            Text('(${c.lemma})', style: JaText.style(size: 13, color: CN.text.withValues(alpha: 0.7))),
           ],
         ),
         const SizedBox(height: 8),
@@ -252,22 +252,22 @@ class _ReadingSheetState extends State<ReadingSheet> {
             key: ValueKey('gloss-fa-${c.reading}'),
             margin: const EdgeInsets.only(bottom: 8),
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const TagChip('فارسی · هوش مصنوعی', color: CN.crimson, icon: Icons.auto_awesome_rounded),
+                TagChip('فارسی · هوش مصنوعی', color: CN.primary, icon: Icons.auto_awesome_rounded),
                 const SizedBox(height: 6),
                 Text(gloss, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               ],
             ),
           ),
         if (senses == null)
-          const Padding(padding: EdgeInsets.all(12), child: Center(child: CircularProgressIndicator(strokeWidth: 2)))
+          const Padding(padding: EdgeInsets.all(12), child: Center(child: CNLoader()))
         else if (list == null || list.isEmpty)
           Text(
             gloss == null ? 'معنی این خوانش در فرهنگ آفلاین پیدا نشد (فرهنگ هنوز آماده نیست یا این خوانش در آن نیست).' : 'معنی‌های انگلیسی این خوانش در فرهنگ آفلاین پیدا نشد.',
-            style: TextStyle(fontSize: 12.5, color: CN.pearl.withValues(alpha: 0.7)),
+            style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.7)),
           )
         else
           for (var k = 0; k < list.length; k++) _senseRow(k, list[k]).animate().fadeIn(delay: (40 * k).ms, duration: 240.ms).slideY(begin: 0.15),
@@ -286,8 +286,8 @@ class _ReadingSheetState extends State<ReadingSheet> {
             width: 22,
             height: 22,
             alignment: Alignment.center,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: CN.gold.withValues(alpha: 0.15)),
-            child: Text(faDigits(k + 1), style: const TextStyle(fontSize: 11, color: CN.gold)),
+            decoration: BoxDecoration(shape: BoxShape.circle, color: CN.accent.withValues(alpha: 0.15)),
+            child: Text(faDigits(k + 1), style: TextStyle(fontSize: 11, color: CN.accent)),
           ),
           const SizedBox(width: 8),
           Expanded(
@@ -296,7 +296,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
               children: [
                 if (fa != null && fa.isNotEmpty) ...[
                   Text(fa.join('، '), style: const TextStyle(fontSize: 14.5, height: 1.6)),
-                  Text('ترجمهٔ هوش مصنوعی', style: TextStyle(fontSize: 10.5, color: CN.crimson.withValues(alpha: 0.85))),
+                  Text('ترجمهٔ هوش مصنوعی', style: TextStyle(fontSize: 10.5, color: CN.primaryText.withValues(alpha: 0.85))),
                 ] else
                   Directionality(
                     textDirection: TextDirection.ltr,
@@ -305,7 +305,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
                 if (s.pos.isNotEmpty || s.misc.isNotEmpty)
                   Directionality(
                     textDirection: TextDirection.ltr,
-                    child: Text([...s.pos, ...s.misc].join(' · '), textAlign: TextAlign.left, style: TextStyle(fontSize: 10.5, color: CN.pearl.withValues(alpha: 0.5))),
+                    child: Text([...s.pos, ...s.misc].join(' · '), textAlign: TextAlign.left, style: TextStyle(fontSize: 10.5, color: CN.text.withValues(alpha: 0.5))),
                   ),
               ],
             ),
@@ -411,10 +411,10 @@ class _AmbiguousRomajiLineState extends State<AmbiguousRomajiLine> {
           style: t.uncertain
               ? base.copyWith(
                   fontFamily: CN.jaFont,
-                  color: CN.crimson,
+                  color: CN.primary,
                   decoration: TextDecoration.underline,
                   decorationStyle: TextDecorationStyle.dotted,
-                  decorationColor: CN.crimson,
+                  decorationColor: CN.primary,
                 )
               : base,
         ),
@@ -435,11 +435,11 @@ class _AmbiguousRomajiLineState extends State<AmbiguousRomajiLine> {
               anyChosen
                   ? 'واژه‌های طلایی چند خوانش دارند؛ خوانش پررنگ را هوش مصنوعی از روی متن انتخاب کرده. روی هر خوانش بزنید تا معنی‌اش را ببینید.'
                   : 'واژه‌های طلایی چند خوانش دارند و هیچ‌کدام حدس زده نشده؛ روی هر خوانش بزنید تا معنی‌اش را ببینید.',
-              style: TextStyle(fontSize: 11, color: CN.gold.withValues(alpha: 0.85)),
+              style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.85)),
             ),
           ),
         if (widget.showLegend && widget.result.hasUncertain)
-          Text('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', style: TextStyle(fontSize: 11, color: CN.crimson.withValues(alpha: 0.85))),
+          Text('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', style: TextStyle(fontSize: 11, color: CN.primaryText.withValues(alpha: 0.85))),
       ],
     );
   }

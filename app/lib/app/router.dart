@@ -21,8 +21,10 @@ import '../features/voice/dialogues_screen.dart';
 import '../features/voice/grammar_screen.dart';
 import '../features/voice/phrasebook_screen.dart';
 import '../features/voice/voice_settings_screen.dart';
+import '../features/settings/theme_picker.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
+import 'theme.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
@@ -32,16 +34,7 @@ CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) => Custo
   child: child,
   transitionDuration: const Duration(milliseconds: 380),
   reverseTransitionDuration: const Duration(milliseconds: 280),
-  transitionsBuilder: (context, a, sa, child) {
-    final curved = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-    return FadeTransition(
-      opacity: curved,
-      child: SlideTransition(
-        position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved),
-        child: child,
-      ),
-    );
-  },
+  transitionsBuilder: cnPageTransition,
 );
 
 int? _id(GoRouterState s) => int.tryParse(s.pathParameters['id'] ?? '');
@@ -146,6 +139,8 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/packs', pageBuilder: (c, s) => _fadePage(s, const PacksScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/voice', pageBuilder: (c, s) => _fadePage(s, const VoiceSettingsScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/theme-setup', pageBuilder: (c, s) => _fadePage(s, const ThemeSetupScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/appearance', pageBuilder: (c, s) => _fadePage(s, const AppearanceScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/credits', pageBuilder: (c, s) => _fadePage(s, const CreditsScreen())),
   ],
 );

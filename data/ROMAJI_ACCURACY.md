@@ -28,27 +28,39 @@ The engine never guesses a reading. What it does, in order:
 6. **Context choice**: the app asks the AI (inside the translation call, or `POST /v1/readings`) which candidate fits;
    the server rejects anything that is not a candidate. Offline every candidate is shown.
 
-## Golden test (`data/golden/romaji_golden.json`, 71 sentences)
+## Golden test (`data/golden/romaji_golden.json`, 103 sentences)
 
-Checked against JMdict + `hepburn.py` by `data/check_golden.py` (73 JMdict pairs, 28 ambiguity sets: ok) and run
-against the engine by `app/test/romaji_golden_test.dart`.
+Checked against JMdict + `hepburn.py` by `data/check_golden.py` (78 JMdict pairs, 43 ambiguity sets: ok, apart from 5 boundary checks that need the JmdictFurigana cache; words the
+engine flags with an unmarked second reading — 人気 ひとけ, 金, 術, 何時, 日本人 … — are checked against all JMdict
+readings of the spelling) and run against the engine by `app/test/romaji_golden_test.dart`, which now fails on any
+drop in reachable / exact / first-candidate lines.
 
-| Metric (2026-12-20) | Value |
+| Metric (2026-12-21) | Value |
 |---|---|
-| Correct line reachable (every certain word right; the right reading among the candidates) | 95.8 % (68/71) |
-| Exact with nothing chosen (offline, sentences without ambiguity) | 59.2 % (42/71) |
-| Taking the first (most frequent) candidate everywhere | 80.3 % (57/71) |
-| Ambiguity flags: precision / recall vs golden | 100 % (29/29) / 100 % (29/29) |
-| Live AI choice (gemini-3.1-flash-lite via /v1/readings, 3 calls; 66-sentence set) | 100 % (27/27) |
+| Correct line reachable (every certain word right; the right reading among the candidates) | 100 % (103/103) |
+| Exact with nothing chosen (offline) | 60.2 % (62/103) |
+| Taking the first (most frequent) candidate everywhere | 82.5 % (85/103) |
+| Ambiguity flags: precision / recall vs golden | 100 % (44/44) / 100 % (44/44) |
+| Live AI choice (gemini-3.1-flash-lite via /v1/readings; 66-sentence set, 2026-12-20) | 100 % (27/27) |
 
-Remaining misses: 薬 read as the suffix ヤク after 三回 (三回薬 → sankaiyaku; IPADIC segmentation); 三日間 (IPADIC
-gives 日間 one reading ニチカン, JMdict has no 三日間); 人気のない (= hitoke; only にんき is frequency-marked, so it
-is not flagged). Frequency-marked readings also flag words most readers consider settled (本 moto/hon, 私
-watashi/atashi/watakushi, 言う iu/yuu, 今日 kyō/konnichi): shown honestly, resolved by the AI when online.
+Fixed (65b5c67 + fix/writing-romaji): 三回薬 sankai kusuri; 三日間 mikkakan (number+counter module, 日間); 人気 always
+offered as ninki / hitoke (人気のない → hitoke chosen by context online); every ambiguous morpheme of a word gets its
+candidates (combinations, capped at 8), not only the first; a noun IPADIC glues to number + counter as a suffix is a
+word of its own (三日間雨 mikkakan ame — was "mikkakan'u" —, 三日間水 mizu, 二回酒 sake; 風邪薬 kazegusuri, 雷雨 raiu,
+炭酸水 tansansui unchanged). Added 2026-12-21 (#87–98): those cases plus 今日明日 (two ambiguous words side by side).
+Candidate order (#99–103): sentence-initial 金 (IPADIC: surname キム) offers kane / kin first and the surname Kimu
+last (first with a name suffix: 金さん Kimu-san), lower-case for the noun readings; the prefix 本 before a whole noun
+is its own word (本日本人 hon nihonjin, with the other parse honjitsu honnin as a candidate; 本研究 hon kenkyū); 字 offers ji before the rare aza.
 
-Added 2026-12-20 (#67–71): 冷蔵庫に入っていた生物を食べた (haitte certain, 生物 open), 冷蔵庫の生物を食べた,
-堂に入っている (haitte / itte open), 風呂に入ります, 気に入った. #52 部屋に入った is now certain (haitta).
-Known IPADIC quirk, not fixed: the rare spelling 這入る is read ハイイル by IPADIC (should be はいる).
+Known, not fixed: frequency-marked readings also flag words most readers consider settled (本 moto/hon, 私
+watashi/atashi/watakushi, 言う iu/yuu, 今日 kyō/konnichi, 字 ji/aza — ji first): shown honestly, resolved by the AI when online.
+IPADIC misparses that stay: 這入る ハイイル (should be はいる); 本日本人 is read hon nihonjin, and since
+2026-12-22 its other parse 本日 本人 (honjitsu honnin, "today the person himself") is offered as a candidate; 金正恩
+(and 金正日, 金日成, 金与正) is read as a Korean name, Kimu Jon'un first with the on'yomi Kin Shōon as a candidate
+(romaji_core.dart multiWordReadings).
+
+Earlier (2026-12-20, #67–71): 冷蔵庫に入っていた生物を食べた (haitte certain, 生物 open), 冷蔵庫の生物を食べた,
+堂に入っている (haitte / itte open), 風呂に入ります, 気に入った. #52 部屋に入った is certain (haitta).
 
 ## Meaning precision (prompt p6)
 

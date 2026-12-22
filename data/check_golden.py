@@ -26,6 +26,13 @@ from hepburn import kana_to_hepburn, reading_to_hepburn  # noqa: E402
 BAD = {'ok', 'ik', 'rk', 'sk'}
 # ambiguities the engine adds on purpose, beyond JMdict's own readings of the spelling
 ENGINE_RULES = {'何で': 'なんで "why" / 何 + で "by what"'}
+# words the engine flags with a second common reading JMdict lists WITHOUT a priority tag
+# (extraAmbiguousReadings in app/lib/romaji/romaji_core.dart): every candidate must still be a real
+# JMdict reading of the spelling
+EXTRA_UNMARKED = {'人気', '術', '何時', '金', '日本人', '描く', '怒る', '堪能', '得る'}
+# surname readings the analyzer (IPADIC) gives a word at the start of a sentence: the engine keeps
+# them as the LAST candidate (capitalised), so they are allowed beside the JMdict readings
+ANALYZER_NAMES = {'金': {'kimu'}}
 
 
 def bad(info):
@@ -78,6 +85,10 @@ def main(db_path: str, cache: str) -> int:
         for surface, cands in s['ambiguous'].items():
             lemma = lemmas.get(surface, surface)
             m = marked(lemma)
+            if surface in EXTRA_UNMARKED and lemma == surface:
+                m = m | {r for r, in db.execute(
+                    'SELECT f2.text FROM form f1 JOIN form f2 ON f1.entry_id=f2.entry_id '
+                    'WHERE f1.kind=0 AND f1.text=? AND f2.kind=1 AND (f2.restr IS NULL OR f2.restr LIKE ?)', (lemma, f'%{lemma}%'))}
             if surface in ENGINE_RULES:
                 print(f"skip #{s['id']} {surface}: candidates come from an engine rule ({ENGINE_RULES[surface]})")
                 continue
@@ -87,7 +98,7 @@ def main(db_path: str, cache: str) -> int:
             n_amb += 1
             if lemma == surface:
                 roms = {kana_to_hepburn(r) for r in m}
-                miss = [c for c in cands if c.lower() not in roms]
+                miss = [c for c in cands if c.lower() not in roms | ANALYZER_NAMES.get(surface, set())]
                 if miss or len(cands) < 2:
                     fails.append(f"#{s['id']} {surface}: {cands} vs JMdict marked {sorted(roms)}")
             elif len(m) < 2 or len(cands) > len(m):

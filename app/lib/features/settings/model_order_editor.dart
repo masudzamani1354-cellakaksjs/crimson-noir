@@ -86,7 +86,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
 
   Future<void> _save({bool reset = false}) async {
     if (!reset && !_hasHighQuota) {
-      showCnSnack(context, 'دست‌کم یک مدل پرسهمیه (مثل 3.1 Flash-Lite) باید روشن بماند', icon: Icons.error_outline, color: CN.crimson);
+      showCnSnack(context, 'دست‌کم یک مدل پرسهمیه (مثل 3.1 Flash-Lite) باید روشن بماند', icon: Icons.error_outline, color: CN.primary);
       return;
     }
     setState(() => _saving = true);
@@ -100,7 +100,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
       });
       showCnSnack(context, reset ? 'ترتیب پیش‌فرض برگشت' : 'ترتیب مدل‌ها روی سرور ذخیره شد');
     } on ApiException catch (e) {
-      if (mounted) showCnSnack(context, '${e.kind.titleFa}: ${e.displayFa}', icon: Icons.error_outline, color: CN.crimson);
+      if (mounted) showCnSnack(context, '${e.kind.titleFa}: ${e.displayFa}', icon: Icons.error_outline, color: CN.primary);
     } finally {
       if (mounted) setState(() => _saving = false);
     }
@@ -115,7 +115,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
         Text(
           'سرور مدل‌ها را از بالا به پایین امتحان می‌کند؛ اگر مدلی سهمیه‌اش تمام شد یا شلوغ بود، سراغ بعدی می‌رود. '
           'مدل‌های «کم‌سهمیه» فقط حدود ۲۰ ترجمه در روز دارند و فعلاً خیلی کندند (۵۰ تا ۹۰ ثانیه)، برای همین پیش‌فرض خاموش‌اند.',
-          style: TextStyle(fontSize: 12.5, color: CN.pearlDim, height: 1.7),
+          style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.7),
         ),
         const SizedBox(height: 10),
         if (cfg == null && !_loading && _error == null)
@@ -154,7 +154,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
                   key: const Key('router-save'),
                   onPressed: (_saving || !_dirty) ? null : () => _save(),
                   icon: _saving
-                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      ? const CNLoader(size: 12)
                       : const Icon(Icons.save_rounded, size: 18),
                   label: const Text('ذخیره روی سرور'),
                 ),
@@ -169,7 +169,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
           if (cfg.custom && !_dirty)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('ترتیب سفارشی فعال است.', style: TextStyle(fontSize: 11.5, color: CN.gold)),
+              child: Text('ترتیب سفارشی فعال است.', style: TextStyle(fontSize: 11.5, color: CN.accent)),
             ),
         ],
       ],
@@ -190,9 +190,9 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
       key: ValueKey('router-row-$id'),
       margin: const EdgeInsets.only(bottom: 6),
       decoration: BoxDecoration(
-        color: enabled ? CN.crimson.withValues(alpha: 0.06) : Colors.transparent,
+        color: enabled ? CN.primary.withValues(alpha: 0.06) : Colors.transparent,
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: (enabled ? CN.crimson : CN.pearlFaint).withValues(alpha: 0.25)),
+        border: Border.all(color: (enabled ? CN.primary : CN.textFaint).withValues(alpha: 0.25)),
       ),
       child: ListTile(
         dense: true,
@@ -203,21 +203,21 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(Icons.drag_indicator_rounded, color: CN.pearlFaint, size: 20),
+                    Icon(Icons.drag_indicator_rounded, color: CN.textFaint, size: 20),
                     CircleAvatar(
                       radius: 12,
-                      backgroundColor: CN.crimson.withValues(alpha: 0.15),
-                      child: Text(faDigits(i + 1), style: const TextStyle(color: CN.crimson, fontSize: 11, fontWeight: FontWeight.w800)),
+                      backgroundColor: CN.primary.withValues(alpha: 0.15),
+                      child: Text(faDigits(i + 1), style: TextStyle(color: CN.primaryText, fontSize: 11, fontWeight: FontWeight.w800)),
                     ),
                   ],
                 ),
               )
             : Padding(
                 padding: const EdgeInsetsDirectional.only(start: 4),
-                child: Icon(Icons.remove_circle_outline_rounded, color: CN.pearlFaint, size: 20),
+                child: Icon(Icons.remove_circle_outline_rounded, color: CN.textFaint, size: 20),
               ),
-        title: Text(label, style: TextStyle(fontWeight: FontWeight.w700, color: enabled ? CN.pearl : CN.pearlDim)),
-        subtitle: sub.isEmpty ? null : Text(sub, style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+        title: Text(label, style: TextStyle(fontWeight: FontWeight.w700, color: enabled ? CN.text : CN.textDim)),
+        subtitle: sub.isEmpty ? null : Text(sub, style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
         trailing: Switch(
           key: Key('router-switch-$id'),
           value: enabled,

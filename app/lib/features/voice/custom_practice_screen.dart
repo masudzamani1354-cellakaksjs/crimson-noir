@@ -113,7 +113,7 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                        Text(v['label_fa'] as String? ?? st, style: const TextStyle(color: CN.gold, fontWeight: FontWeight.w700)),
+                        Text(v['label_fa'] as String? ?? st, style: TextStyle(color: CN.accent, fontWeight: FontWeight.w700)),
                         KaraokeBlock(japanese: v['ja'] as String, persian: v['fa'] as String?, jaSize: 17),
                       ]),
                     ),
@@ -126,7 +126,7 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
                       alignment: AlignmentDirectional.centerStart,
                       child: OutlinedButton.icon(
                         onPressed: _analyzing ? null : () => _analyze(ja),
-                        icon: _analyzing ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.account_tree_rounded),
+                        icon: _analyzing ? const CNLoader(size: 12) : const Icon(Icons.account_tree_rounded),
                         label: const Text('تحلیل دستوری'),
                       ),
                     )
@@ -135,11 +135,11 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
                         Container(
                           margin: const EdgeInsets.only(bottom: 8),
                           padding: const EdgeInsets.all(10),
-                          decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(12)),
+                          decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(12)),
                           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                             KaraokeBlock(japanese: w.surface, jaSize: 18),
                             if (w.meaningFa != null) FaText('معنی: ${w.meaningFa}', size: 14),
-                            if (w.grammarRoleFa != null) FaText('نقش: ${w.grammarRoleFa}', size: 13.5, color: CN.gold),
+                            if (w.grammarRoleFa != null) FaText('نقش: ${w.grammarRoleFa}', size: 13.5, color: CN.accent),
                             if (w.formationFa != null) FaText('ساخت: ${w.formationFa}', size: 13),
                           ]),
                         ),
@@ -178,7 +178,7 @@ class _Chunks extends StatelessWidget {
           for (final c in chunks)
             Container(
               padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 4, 4),
-              decoration: BoxDecoration(color: CN.graphite, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 Text(c, style: JaText.style(size: 17)),
                 SpeakButton(request: () => SpeakRequest(c, key: 'chunk:$c'), size: 32),

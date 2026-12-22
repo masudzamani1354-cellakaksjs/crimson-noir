@@ -47,7 +47,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
         content: Text('برای روشن کردن موتور روی گوشی باید این بسته (${faMb(pack.bytes)}) یک بار دانلود شود.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('بعداً')),
-          FilledButton(style: FilledButton.styleFrom(backgroundColor: VoiceColors.turquoise, foregroundColor: CN.obsidian), onPressed: () => Navigator.pop(c, true), child: const Text('دانلود')),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: CN.audio, foregroundColor: CN.onAudio), onPressed: () => Navigator.pop(c, true), child: const Text('دانلود')),
         ],
       ),
     );
@@ -143,7 +143,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                           if (s.emotions.values.any((e) => e.vvm == v)) s.speaker,
                       ].toSet().join('، ')),
                       trailing: _installed.contains(v)
-                          ? const Icon(Icons.check_circle_rounded, color: VoiceColors.turquoise)
+                          ? Icon(Icons.check_circle_rounded, color: CN.audio)
                           : _dl.containsKey(v)
                               ? SizedBox(width: 60, child: LinearProgressIndicator(value: _dl[v]))
                               : TextButton(
@@ -165,21 +165,21 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             ],
             ListTile(
               key: const Key('voice-packs'),
-              leading: const Icon(Icons.download_for_offline_rounded, color: VoiceColors.turquoise),
+              leading: Icon(Icons.download_for_offline_rounded, color: CN.audio),
               title: const Text('بسته‌های دانلودی'),
               subtitle: const Text('صدای آفلاین ژاپنی و محتوای اختیاری دیگر'),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PacksScreen())).then((_) => _refresh()),
             ),
             const SizedBox(height: 8),
             ListTile(
-              leading: const Icon(Icons.record_voice_over_rounded, color: VoiceColors.turquoise),
+              leading: Icon(Icons.record_voice_over_rounded, color: CN.audio),
               title: const Text('انتخاب صدا: جنسیت / سن / حالت / افکت / موتور'),
               subtitle: Text('${cat.slotLabelFa(cat.slot(vs.prefs.selection.slot))} / ${cat.emotionsFa[vs.prefs.selection.emotion]}'),
               onTap: () => showVoicePicker(context),
             ),
             const Padding(padding: EdgeInsets.symmetric(horizontal: 12), child: AudioControls()),
             ListTile(
-              leading: const Icon(Icons.favorite_rounded, color: CN.crimson),
+              leading: Icon(Icons.favorite_rounded, color: CN.primary),
               title: const Text('اعتبار صداها (Credits)'),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CreditsScreen())),
             ),
@@ -203,7 +203,7 @@ class CreditsScreen extends StatelessWidget {
           const GoldNote(text: 'صداهای ژاپنی این برنامه با VOICEVOX ساخته شده‌اند (رایگان، با ذکر نام). از قوانین هر شخصیت پیروی می‌شود.'),
           const SizedBox(height: 8),
           for (final (credit, role) in cat?.credits ?? const <(String, String)>[])
-            ListTile(dense: true, leading: const Icon(Icons.record_voice_over_rounded, color: VoiceColors.turquoise), title: Text(credit, textDirection: TextDirection.ltr), subtitle: Text(role)),
+            ListTile(dense: true, leading: Icon(Icons.record_voice_over_rounded, color: CN.audio), title: Text(credit, textDirection: TextDirection.ltr), subtitle: Text(role)),
           const Divider(),
           const ListTile(dense: true, title: Text('VOICEVOX CORE 0.17.1 · ONNX Runtime (VOICEVOX build) · Open JTalk dictionary'), subtitle: Text('https://voicevox.hiroshiba.jp — MIT / modified BSD; voice models under each character\'s terms')),
           const ListTile(dense: true, title: Text('Gemini TTS (اختیاری، آنلاین)'), subtitle: Text('gemini-3.8-flash-tts · gemini-3.8-flash-lite-tts')),

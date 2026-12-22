@@ -52,7 +52,7 @@ class _HistoryListState extends State<HistoryList> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(c, false),
-              child: Text('انصراف', style: TextStyle(color: CN.pearlDim)),
+              child: Text('انصراف', style: TextStyle(color: CN.textDim)),
             ),
             FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
           ],
@@ -76,7 +76,7 @@ class _HistoryListState extends State<HistoryList> {
             },
             decoration: InputDecoration(
               hintText: 'جست‌وجو در متن و ترجمه…',
-              prefixIcon: Icon(Icons.search_rounded, color: CN.pearlDim),
+              prefixIcon: Icon(Icons.search_rounded, color: CN.textDim),
               suffixIcon: _q.text.isEmpty
                   ? null
                   : IconButton(
@@ -85,7 +85,7 @@ class _HistoryListState extends State<HistoryList> {
                         _load();
                         setState(() {});
                       },
-                      icon: Icon(Icons.close_rounded, color: CN.pearlDim),
+                      icon: Icon(Icons.close_rounded, color: CN.textDim),
                     ),
             ),
           ),
@@ -101,7 +101,7 @@ class _HistoryListState extends State<HistoryList> {
                     ? const EmptyState(icon: Icons.search_off_rounded, title: 'چیزی پیدا نشد')
                     : widget.empty ?? const EmptyState(icon: Icons.history_rounded, title: 'هنوز ترجمه‌ای ندارید'))
               : RefreshIndicator(
-                  color: CN.crimson,
+                  color: CN.primary,
                   onRefresh: _load,
                   child: ListView.builder(
                     padding: cnPagePadding(context),
@@ -121,8 +121,8 @@ class _HistoryListState extends State<HistoryList> {
                           background: Container(
                             alignment: AlignmentDirectional.centerEnd,
                             padding: const EdgeInsets.symmetric(horizontal: 24),
-                            decoration: BoxDecoration(color: CN.crimson.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(20)),
-                            child: const Icon(Icons.delete_outline_rounded, color: CN.crimson),
+                            decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(20)),
+                            child: Icon(Icons.delete_outline_rounded, color: CN.primary),
                           ),
                           child: _HistoryCard(e: e, onTap: () => context.push('${widget.detailsBase}/${e.id}')),
                         ),
@@ -155,11 +155,19 @@ class _HistoryCard extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(e.mode == 'manga' ? Icons.auto_stories_rounded : Icons.translate_rounded, size: 16, color: CN.crimson),
+                  Icon(e.mode == 'manga' ? Icons.auto_stories_rounded : Icons.translate_rounded, size: 16, color: CN.primary),
                   const SizedBox(width: 6),
-                  Text(faJa ? 'فارسی → ژاپنی' : 'ژاپنی → فارسی', style: TextStyle(fontSize: 11.5, color: CN.pearlDim)),
-                  const Spacer(),
-                  Text(faTime(e.createdAt), style: TextStyle(fontSize: 11.5, color: CN.pearlFaint)),
+                  Expanded(
+                    child: Text(
+                      faJa ? 'فارسی → ژاپنی' : 'ژاپنی → فارسی',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 11.5, color: CN.textDim),
+                    ),
+                  ),
+                  Flexible(
+                    child: Text(faTime(e.createdAt), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+                  ),
                   const SizedBox(width: 4),
                   _FavButton(e: e),
                 ],
@@ -171,7 +179,7 @@ class _HistoryCard extends StatelessWidget {
                 (faJa ? e.sourceText : e.translation).replaceAll('\n', ' '),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: TextStyle(color: CN.pearl.withValues(alpha: 0.85), fontSize: 14),
+                style: TextStyle(color: CN.text.withValues(alpha: 0.85), fontSize: 14),
               ),
             ],
           ),
@@ -186,7 +194,6 @@ class _FavButton extends StatelessWidget {
   final HistoryEntry e;
   @override
   Widget build(BuildContext context) => IconButton(
-    visualDensity: VisualDensity.compact,
     tooltip: e.favorite ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها',
     onPressed: () {
       Haptics.light();
@@ -202,7 +209,7 @@ class _FavButton extends StatelessWidget {
         e.favorite ? Icons.favorite_rounded : Icons.favorite_border_rounded,
         key: ValueKey(e.favorite),
         size: 20,
-        color: e.favorite ? CN.crimson : CN.pearlFaint,
+        color: e.favorite ? CN.primary : CN.textFaint,
       ),
     ),
   );
