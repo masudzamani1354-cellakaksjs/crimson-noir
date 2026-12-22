@@ -9,6 +9,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../romaji/romaji_engine.dart';
 import 'analysis_controller.dart';
+import 'copy_export.dart';
 
 /// One aligned pair of Japanese / Persian text (a chunk or a paragraph).
 class AlignedPair {
@@ -136,6 +137,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
 
     final cards = <Widget>[
       _header(r),
+      CopyActionsBar(result: r),
       if (_hasNotices(r)) _notices(r),
       // A — original
       CollapsibleSection(
@@ -160,7 +162,15 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (final p in splitParagraphs(japanese)) Padding(padding: const EdgeInsets.only(bottom: 14), child: JaWithRomaji(p)),
+                  for (final (k, p) in splitParagraphs(japanese).indexed)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: InkReveal(
+                        delay: Duration(milliseconds: 150 + 120 * k.clamp(0, 6)),
+                        direction: TextDirection.ltr,
+                        child: JaWithRomaji(p),
+                      ),
+                    ),
                 ],
               ),
       ),
@@ -173,7 +183,12 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _label('ترجمه‌ی روان', CN.crimson),
-            FaText(r.isFaToJa ? r.sourceText : (r.translationNatural ?? '—'), size: 17),
+            InkReveal(
+              key: const Key('translation-reveal'),
+              delay: const Duration(milliseconds: 250),
+              direction: TextDirection.rtl,
+              child: FaText(r.isFaToJa ? r.sourceText : (r.translationNatural ?? '—'), size: 17),
+            ),
             if (r.translationLiteral != null && r.translationLiteral!.trim().isNotEmpty) ...[
               const SizedBox(height: 12),
               Row(
@@ -683,7 +698,7 @@ class _WordTableState extends State<_WordTable> {
   }
 
   Widget _tableView(List<WordAnalysis> words, List<_WordRomaji>? rom) {
-    TextStyle h = const TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: CN.crimson);
+    TextStyle h = TextStyle(fontWeight: FontWeight.w700, fontSize: 12, color: CN.crimsonText);
     return SingleChildScrollView(
       key: const ValueKey('table'),
       scrollDirection: Axis.horizontal,
@@ -750,7 +765,7 @@ class _RomajiCell extends StatelessWidget {
               : base,
         ),
         if (w.uncertain)
-          Text(w.model != null ? 'پیشنهاد مدل، تأییدنشده' : 'خوانش نامشخص', style: const TextStyle(fontSize: 10, color: CN.crimson))
+          Text(w.model != null ? 'پیشنهاد مدل، تأییدنشده' : 'خوانش نامشخص', style: TextStyle(fontSize: 10, color: CN.crimsonText))
         else if (w.agree == false)
           Text(
             'مدل: ${w.model}',
