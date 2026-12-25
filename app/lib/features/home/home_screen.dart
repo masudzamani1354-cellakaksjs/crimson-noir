@@ -25,7 +25,7 @@ const _features = [
   _Feature('کتابچه‌ی سفر', '۲۵۶ جمله‌ی آماده، آفلاین', '/phrasebook', icon: Icons.luggage_rounded, push: true),
   _Feature('دیالوگ و داستان', 'چند شخصیت، تخیلی با افکت', '/dialogues', icon: Icons.theater_comedy_rounded, push: true),
   _Feature('گرامر ژاپنی', 'JLPT N5 تا N1', '/grammar', glyph: '文', push: true),
-  _Feature('جمله‌ی خودم', 'ترجمه و آموزش تکه‌به‌تکه', '/my-sentence', icon: Icons.school_rounded, push: true),
+  _Feature('جمله‌ی خودم', 'دستور زبان، تلفظ و تمرین', '/my-sentence', icon: Icons.school_rounded, push: true),
   _Feature('مانگا و داستان', 'دیالوگ، لحن، القاب', '/manga', icon: Icons.auto_stories_rounded, push: true, hero: 'feature-manga'),
   _Feature('واژه‌نامه', 'کانجی، کانا، روماجی', '/dictionary', icon: Icons.menu_book_rounded),
   _Feature('هیراگانا', 'ترتیب خطوط و تمرین', '/academy/hiragana', glyph: 'あ'),

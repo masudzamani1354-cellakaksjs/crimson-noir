@@ -117,7 +117,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
   /// [stt]: typed | device (the phone recognized the speech; text only) | gemini (audio fallback).
   Future<void> _send({required bool mine, String? text, String? audioB64, String stt = 'typed'}) async {
     final api = _api;
-    if (api == null || _busy) return;
+    if (_busy) return;
+    if (api == null) {
+      // was a silent no-op (a dead send button) when the server is not set up
+      setState(() => _error = 'سرور تنظیم نشده یا سرویس مکالمه در دسترس نیست. آدرس سرور را در «تنظیمات» وارد کنید.');
+      return;
+    }
     setState(() {
       _busy = true;
       _pendingMine = mine;
@@ -330,7 +335,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 padding: const EdgeInsets.fromLTRB(12, 8, 8, 10),
                 decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                  Text(v['label_fa'] as String? ?? v['style'] as String, style: TextStyle(color: CN.accent, fontWeight: FontWeight.w800)),
+                  Text(v['label_fa'] as String? ?? v['style'] as String, style: TextStyle(color: CN.accentText, fontWeight: FontWeight.w800)),
                   KaraokeBlock(
                     japanese: v['ja'] as String,
                     persian: v['fa'] as String?,

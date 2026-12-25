@@ -194,12 +194,11 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
               CollapsibleSection(
                 title: t('لحن‌های دیگر'),
                 child: Column(children: [
-                  for (final st in const ['polite', 'casual', 'rude', 'vulgar'])
-                    for (final v in (r['variants'] as List).whereType<Map>().where((v) => v['style'] == st))
+                  for (final v in (r['variants'] as List).whereType<Map>().where((v) => v['ja'] is String))
                       Padding(
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                          Text(v['label_fa'] as String? ?? st, style: TextStyle(color: CN.accentText, fontWeight: FontWeight.w700)),
+                          Text(v['label_fa'] as String? ?? v['style'] as String? ?? '', style: TextStyle(color: CN.accentText, fontWeight: FontWeight.w700)),
                           KaraokeBlock(japanese: v['ja'] as String, persian: v['fa'] as String?, jaSize: 17),
                         ]),
                       ),

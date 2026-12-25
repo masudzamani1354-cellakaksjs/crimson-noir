@@ -88,11 +88,20 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
     setState(() => _testResult = 'در حال آزمایش…');
     try {
       final sw = Stopwatch()..start();
-      await VoicevoxDevice.instance.start();
-      final r = await VoicevoxDevice.instance.tts('テストです。', 2, '0.vvm', const VvProsody());
-      setState(() => _testResult = 'کار می‌کند ✓ (${r.wav.length ~/ 1024} KB در ${sw.elapsedMilliseconds} ms)');
+      // test with a model that is really on the phone (was always 0.vvm, which fails when only other models are downloaded)
+      final dev = VoicevoxDevice.instance;
+      final voices = await VoiceModels.voices(await dev.installedModels(), modelsDir: await dev.modelsDir());
+      if (voices.isEmpty) {
+        setState(() => _testResult = 'هیچ مدل صدایی روی گوشی نیست؛ اول یکی از «مدل‌های صدا» را دانلود کنید.');
+        return;
+      }
+      final v = voices.first;
+      await dev.start();
+      final r = await dev.tts('テストです。', v.style, v.vvm, const VvProsody());
+      if (!mounted) return;
+      setState(() => _testResult = 'کار می‌کند ✓ (${v.speaker} · ${r.wav.length ~/ 1024} KB در ${sw.elapsedMilliseconds} ms)');
     } catch (e) {
-      setState(() => _testResult = 'کار نکرد: $e');
+      if (mounted) setState(() => _testResult = 'کار نکرد: $e');
     }
   }
 
