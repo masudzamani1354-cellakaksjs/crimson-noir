@@ -89,3 +89,20 @@ In this sandbox, run them with `NO_PROXY=127.0.0.1,localhost` set, or the test h
 - First launch: splash → `/theme-setup` (ThemeSetupScreen) until «شروع»; Settings → «ظاهر و تم» → `/appearance`.
   Both use `ThemePickerPanel` (live preview, dark switch, category tabs, cards). Splash and `CNLogo` paint the CN1
   logo from logoMark / logoOutline / bg (Rainbow: spectrum fill).
+
+## 2026-12-25 feedback (branch fix/feedback-1225)
+- Voice: ONE app-bar speaker icon (`VoiceMenuButton`, audio/widgets/voice_picker.dart) on every audio screen
+  (translator, details, manga, dictionary entry, grammar, dialogues, phrasebook, conversation, «جمله‌ی خودم», Academy);
+  no per-screen voice controls. Downloaded VOICEVOX models are listed speaker × style (VoiceModels) and the choice is
+  app-wide (`VoicePrefs.packVoice`). The idol slot is 冥鳴ひまり (1.vvm) and has no bundled clips: 230 preview clips.
+  Tests: test/voice_picker_test.dart, test/voice_section_test.dart.
+- Academy tab (features/home/academy_hub_screen.dart): «نوشتن» + «زبان و شنیدن» (grammar, dialogues, phrasebook,
+  «جمله‌ی خودم»), counts and a sample clip read from assets/content. Test: test/academy_hub_test.dart.
+- Conversation: chat by default; the upside-down Japanese half is its own toggle (prefs `conv.flip`, off by default;
+  layout in `conv.split`); message entrance / cross-fade / waiting bubble, all off under reduced motion.
+  Test: test/conversation_motion_test.dart.
+- «جمله‌ی خودم» (features/voice/custom_practice_screen.dart + pronunciation.dart): /v1/converse → /v1/analyze grammar
+  (classes from the romaji engine's POS), pitch accent + devoicing from the on-device VOICEVOX AudioQuery
+  (`VoicevoxDevice.audioQuery`; notice when the engine/model is missing), reading rules from engine tokens, practice
+  (phone recognizer score, word order). Test: test/my_sentence_test.dart.
+- Sandbox: tests leave /tmp/cn_* temp dirs (≈69 MB each); delete them when the disk fills ("Dart compiler exited").
