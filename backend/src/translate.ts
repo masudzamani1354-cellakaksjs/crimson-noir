@@ -1,6 +1,7 @@
 // POST /v1/translate — chunking, context carry-over, QA, reassembly. Never drops a chunk silently.
 
 import { KV_KEYS, LIMITS, MODEL_CATALOG, PROMPT_VERSION } from "./config";
+import { MASK_RETRY_HINT, newMasks } from "./uncensored";
 import type { KVLike } from "./env";
 import { type ClassifiedError, errorBody, KINDS, makeError } from "./errors";
 import { alignLineStructure, chunkText, countNonEmptyLines, joinSeparator, type Chunk } from "./chunker";
@@ -250,6 +251,17 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
         } catch {
           /* keep first attempt */
         }
+      }
+      // SPEC §3: a translation with words the model masked (ク○, f***) gets one corrective retry.
+      const masked = (pc: PieceOut) => newMasks(c.source, pc.translation).length + newMasks(c.source, pc.literal).length;
+      if (masked(piece)) {
+        try {
+          const again = await translatePiece(c.source, MASK_RETRY_HINT, 0, cq);
+          if (masked(again) < masked(piece)) piece = again;
+        } catch {
+          /* keep first attempt */
+        }
+        if (masked(piece)) warnings.push(`بخش ${c.index + 1}: مدل بعضی واژه‌ها را با علامت پوشانده بود (سانسور)؛ این خلاف قاعده‌ی برنامه است. دوباره امتحان کنید یا مدل دیگری را اول بگذارید.`);
       }
       if (qa.linesShort) warnings.push(`بخش ${c.index + 1}: تعداد خطوط ترجمه (${qa.tr}) کمتر از متن اصلی (${qa.src}) است؛ ممکن است خطی ادغام یا جا افتاده باشد. متن اصلی را با ترجمه مقایسه کنید.`);
       if (qa.ratioOff) warnings.push(`بخش ${c.index + 1}: طول ترجمه نسبت به متن اصلی غیرعادی است (نسبت ${qa.ratio.toFixed(2)})؛ احتمال جاافتادگی یا افزوده شدن مطلب هست.`);

@@ -15,6 +15,7 @@ import { errorBody, KINDS, makeError } from "./errors";
 import { asArray, asString, parseModelJson } from "./jsonparse";
 import { normalizePersian } from "./persian";
 import { MEANING_PRECISION } from "./prompts";
+import { UNCENSORED_RULE } from "./uncensored";
 import type { Prompt } from "./providers/types";
 import { Router, RouterError } from "./router";
 import type { Result } from "./translate";
@@ -147,7 +148,9 @@ const RULES = `READING RULES
 - confidence: "high" when the sentence makes it clear; "medium" when one reading is clearly more natural; "low" when the context genuinely allows several — still pick the most likely one and say in reason_fa what is missing.
 - reason_fa: one short Persian sentence naming the contextual clue (Japanese words stay in Japanese script). When it states what the word means, use the dictionary meaning exactly (see MEANING PRECISION).
 
-${MEANING_PRECISION}`;
+${MEANING_PRECISION}
+
+${UNCENSORED_RULE}`;
 const GLOSS_RULES = `- gloss_fa: for EVERY candidate that has glosses, a short Persian rendering (2–8 words) that is a FAITHFUL TRANSLATION of exactly those English glosses: same meaning, same strength, nothing added, nothing shifted (glosses "raw food; perishables" → «خوراکی خام؛ فاسدشدنی», never «فاسد» or «رو به خرابی»). Translate the glosses, not your idea of the word or of this sentence. Candidates without glosses get no gloss_fa entry.`;
 
 function answerShape(wantGlossFa: boolean): string {

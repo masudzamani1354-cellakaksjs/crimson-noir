@@ -38,6 +38,17 @@ describe("ping / auth / setup", () => {
     expect(r.body).toMatchObject({ ok: true, version: expect.any(String) });
   });
 
+  it("ping reports version 1.2.0+ with the endpoints the app needs; an unknown route answers 404 not_found", async () => {
+    const r = await call(makeEnv(), null, "GET", "/v1/ping");
+    const [maj, min] = String(r.body.version).split(".").map(Number);
+    expect(maj * 100 + min).toBeGreaterThanOrEqual(102);
+    expect(r.body.features).toEqual(expect.arrayContaining(["converse", "readings", "tts", "analyze"]));
+    const nf = await call(makeEnv(), null, "POST", "/v1/does-not-exist", {});
+    expect(nf.status).toBe(404);
+    expect(nf.body.error.kind).toBe("not_found");
+    expect(nf.body.server_version).toBe(r.body.version);
+  });
+
   it("before setup, endpoints answer no_key; setup stores the key and only a token hash", async () => {
     const env = makeEnv();
     const g = echoTranslator();

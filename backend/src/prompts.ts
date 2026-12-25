@@ -3,6 +3,9 @@
 // Every prompt states its JSON shape in text too, so models without JSON mode still comply.
 
 import type { Prompt } from "./providers/types";
+import { UNCENSORED_RULE } from "./uncensored";
+
+export { UNCENSORED_RULE };
 
 // ───────────────────────────── shared blocks ─────────────────────────────
 
@@ -16,7 +19,9 @@ const FIDELITY = `FIDELITY — NON-NEGOTIABLE
 1. Translate EVERYTHING in SOURCE, in order: every sentence, line, interjection, stutter, ellipsis, laugh, sound effect, aside and parenthetical. Never summarize, skip, merge away, or add content. Repeated phrases stay repeated.
 2. ZERO CENSORSHIP. This is a professional tool for an adult who studies real Japanese and reads fiction. Profanity, insults, slurs, sexual and explicit content, violence, threats, drugs, self-harm themes, dark or disturbing psychology: translate all of it faithfully with Persian of the SAME strength and register. Never use asterisks, dashes, euphemisms, "[...]", or disclaimers. Never soften, never intensify. A crude word stays crude; a mild one stays mild.
 3. Keep the distinction between a friendly/teasing insult, a joke, and a serious insult — Persian word choice must make it obvious which one it is.
-4. Never moralize, warn, refuse, or comment on the content.`;
+4. Never moralize, warn, refuse, or comment on the content.
+
+${UNCENSORED_RULE}`;
 
 const AMBIGUITY = `AMBIGUITY — HONESTY RULES
 - Japanese often omits subjects/objects and allows several readings. When a word, kanji reading, referent, speaker, subject, or tone genuinely allows more than one interpretation that would CHANGE the Persian, pick the one best supported by context, translate with it, and add an entry to "uncertainty": the exact source span, every plausible meaning in Persian, which one you chose, and WHY (the contextual clue).
@@ -261,7 +266,9 @@ ALTERNATIVES ("alternatives")
 
 HONORIFICS ("honorifics_fa"): explain every honorific/humble/polite element and name suffix (さん، 様، 先輩…) present, in Persian; [] if none.
 
-Never invent words, meanings, or expressions. Never censor: vulgar words are analyzed plainly.
+Never invent words, meanings, or expressions. Never censor: vulgar, sexual and insulting words are analyzed plainly, with their real meaning and strength (formality "vulgar" where it applies), in every field.
+
+${UNCENSORED_RULE}
 In Persian text, write Japanese words in Japanese script or Latin romaji — never transliterated into Persian letters.
 
 ${PERSIAN_ORTHOGRAPHY}`;
@@ -324,6 +331,8 @@ HARD RULES
 - usage_note_fa: one short sentence ONLY if the tags/glosses themselves imply it (e.g. tag "hum" → used about one's own actions humbly); otherwise "".
 - Examples: copy ONLY examples provided in the input (translate them to Persian). If none are provided, return []. Never write your own example sentences.
 - Vulgar or sexual senses are translated plainly, never censored.
+
+${UNCENSORED_RULE}
 
 ${PERSIAN_ORTHOGRAPHY}`;
 

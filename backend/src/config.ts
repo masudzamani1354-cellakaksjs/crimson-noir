@@ -1,9 +1,16 @@
 // Central configuration and defaults. Everything here can be overridden at runtime
 // (router via KV `cfg:router`, limits via wrangler [vars]).
 
-export const VERSION = "1.1.0";
+/** Server version reported by GET /v1/ping. The app compares it with its own minimum (lib/core/server_version.dart);
+ * bump it whenever an endpoint the app needs is added or changes shape. 1.2.0: /v1/converse, /v1/readings, /v1/tts,
+ * uncensored-rule audit (2026-12-25). */
+export const VERSION = "1.2.0";
+/** Oldest app build this server still answers correctly (informational). */
+export const MIN_APP_VERSION = "1.0.0";
+/** Endpoints this server has (the app can show which ones an outdated server lacks). */
+export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health"];
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
-export const PROMPT_VERSION = "p6";
+export const PROMPT_VERSION = "p7";
 
 export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 

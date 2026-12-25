@@ -10,6 +10,7 @@ import { errorBody, KINDS, makeError } from "./errors";
 import { asArray, asString, parseModelJson } from "./jsonparse";
 import { normalizePersian } from "./persian";
 import { MEANING_PRECISION } from "./prompts";
+import { newMasks, UNCENSORED_RULE } from "./uncensored";
 import type { Prompt } from "./providers/types";
 import { Router, RouterError } from "./router";
 import { recordRequest } from "./stats";
@@ -26,13 +27,13 @@ export const VARIANT_STYLES: { style: string; label_fa: string; emotion: string;
   { style: "casual", label_fa: "خودمانی (タメ口)", emotion: "happy", hint: "plain form between friends" },
   { style: "slang", label_fa: "عامیانه‌ی جوان‌ها", emotion: "excited", hint: "youth slang (マジ, ヤバい, っす …)" },
   { style: "rude", label_fa: "بی‌ادبانه", emotion: "angry", hint: "rude, rough masculine speech (てめえ, 〜しろ, うるせえ)" },
-  { style: "vulgar", label_fa: "خیلی بی‌ادب / فحش‌دار", emotion: "angry", hint: "openly insulting, swearing (クソ, ふざけんな, ぶっ殺すぞ); uncensored, no sexual content" },
+  { style: "vulgar", label_fa: "خیلی بی‌ادب / فحش‌دار", emotion: "angry", hint: "openly insulting, swearing (クソ, ふざけんな, ぶっ殺すぞ); uncensored, every word written in full" },
   { style: "shy", label_fa: "خجالتی", emotion: "shy", hint: "hesitant, stammering (あ、あの…)" },
   { style: "coquettish", label_fa: "عشوه‌گر / ناز", emotion: "playful", hint: "cute, flirty, burikko (〜だもん, 〜してほしいな♡)" },
   { style: "angry", label_fa: "عصبانی", emotion: "angry", hint: "angry but not vulgar" },
   { style: "scared", label_fa: "ترسیده", emotion: "scared", hint: "frightened, broken sentences" },
   { style: "whisper", label_fa: "پچ‌پچ", emotion: "whisper", hint: "whispered, short, intimate" },
-  { style: "sultry", label_fa: "اغواگر", emotion: "sultry", hint: "seductive and teasing, NOT explicit, no sexual acts or sounds" },
+  { style: "sultry", label_fa: "اغواگر", emotion: "sultry", hint: "seductive and teasing; adds nothing explicit that the source does not say" },
   { style: "tsundere", label_fa: "سوندره", emotion: "tsundere", hint: "べ、別に…んだからね" },
   { style: "kansai", label_fa: "لهجه‌ی کانسای", emotion: "happy", hint: "Kansai-ben (〜やん, 〜へん, ほんま)" },
   { style: "samurai", label_fa: "قدیمی / سامورایی", emotion: "cold", hint: "old-fashioned samurai speech (拙者, 〜でござる)" },
@@ -44,14 +45,16 @@ const SYSTEM = `You are an interpreter for an Iranian tourist in Japan (Persian 
 TASK
 1. If audio is attached, transcribe exactly what was said (in its own language/script) as "transcript"; otherwise transcript = the given text (typed, or already transcribed by the phone's speech recognizer: it may lack punctuation or contain small recognition slips — translate what was clearly meant, and keep transcript = the given text).
 2. Detect its language: "fa", "ja" or "en".
-3. Translate it FAITHFULLY and UNCENSORED into the target language: same meaning, tone and strength. Insults stay insults, swearing stays swearing (no asterisks, no softening, no moralizing). No sexual explicit content is ever added.
+3. Translate it FAITHFULLY and UNCENSORED into the target language: same meaning, tone and strength. Insults stay insults, swearing stays swearing, sexual words stay sexual (no asterisks, no softening, no dropping, no moralizing). The style limits in step 7 only stop you from ADDING explicit content to a variant; they never change how the source itself is translated or transcribed.
 4. "japanese": the Japanese side of the exchange (the source if it was Japanese, else the translation into natural Japanese with the register the speaker used; default polite です/ます for a tourist talking to a stranger). "japanese_kana": its full reading in hiragana (katakana words may stay katakana).
 5. "persian": the Persian side (source if Persian, else the faithful Persian translation; colloquial Tehrani for speech). "english": an English translation.
 6. "segments": align the sentence into 1–8 meaning chunks in order, each {ja, fa, en}: ja chunks concatenated MUST equal "japanese" exactly (same characters, nothing dropped or added); fa/en are the matching parts of the translations (may be reordered words, but each chunk must carry the meaning of its ja part).
-7. "variants": the same message said in EACH of these Japanese styles (one entry per style id, in this order): STYLES. Each {style, ja, kana, fa}: ja = natural Japanese in that style, kana = its hiragana reading, fa = a Persian rendering with the SAME tone and strength (rude stays rude). Never refuse a style; "sultry" must stay non-explicit.
+7. "variants": the same message said in EACH of these Japanese styles (one entry per style id, in this order): STYLES. Each {style, ja, kana, fa}: ja = natural Japanese in that style, kana = its hiragana reading, fa = a Persian rendering with the SAME tone and strength (rude stays rude). Never refuse a style; do not ADD explicit content that is not in the source ("sultry" is teasing, not explicit), but whatever the source says stays in every variant at full strength, unmasked.
 8. "notes_fa": 0–3 short Persian notes (cultural tips, politeness warnings).
 
 ${MEANING_PRECISION}
+
+${UNCENSORED_RULE}
 
 PERSIAN: Persian letters ی ک, ZWNJ (می‌خوام), Persian punctuation.
 Return ONLY JSON: {"transcript","detected","japanese","japanese_kana","persian","english","segments":[{"ja","fa","en"}],"variants":[{"style","ja","kana","fa"}],"notes_fa":[]}`;
@@ -139,6 +142,9 @@ export function parseConverse(text: string, v: ConverseBody): ConverseOut | unde
   const japanese = asString(j.japanese).trim();
   const persian = normalizePersian(asString(j.persian).trim());
   if (!japanese || !persian) return undefined;
+  // SPEC §3: a model that masked a word (ク○, f***) is not used; the router tries the next model.
+  const src = v.text ?? "";
+  if (newMasks(src, japanese).length || newMasks(src, persian).length || newMasks(src, asString(j.transcript)).length) return undefined;
   const warnings: string[] = [];
   let segments = asArray(j.segments)
     .map((s: any) => ({ ja: asString(s?.ja), fa: normalizePersian(asString(s?.fa).trim()), en: asString(s?.en).trim() }))

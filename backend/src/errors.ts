@@ -15,6 +15,7 @@ export type ErrorKind =
   | "bad_output"
   | "upstream_unreachable"
   | "bad_request" // request validation (not an AI failure)
+  | "not_found" // unknown route: usually an app newer than the deployed server
   | "unknown";
 
 export interface KindInfo {
@@ -93,6 +94,11 @@ export const KINDS: Record<ErrorKind, KindInfo> = {
     message_fa: "درخواست نامعتبر است.",
     fix_fa: "ورودی را بررسی کنید.",
     retry_same: false, try_next: false, http: 400,
+  },
+  not_found: {
+    message_fa: "این نسخه‌ی سرور چنین قابلیتی ندارد (سرور قدیمی است).",
+    fix_fa: "سرور (Cloudflare Worker) را به آخرین نسخه به‌روز کنید.",
+    retry_same: false, try_next: false, http: 404,
   },
   unknown: {
     message_fa: "خطای ناشناخته از سمت سرویس هوش مصنوعی.",

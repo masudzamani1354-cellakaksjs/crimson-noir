@@ -154,7 +154,7 @@ describe("meaning precision rule (p6)", () => {
     const { buildTranslatePrompt, MEANING_PRECISION } = await import("../src/prompts");
     const { buildReadingsPrompt, withReadingQueries } = await import("../src/readings");
     const { PROMPT_VERSION } = await import("../src/config");
-    expect(PROMPT_VERSION).toBe("p6");
+    expect(Number(PROMPT_VERSION.slice(1))).toBeGreaterThanOrEqual(6);
     expect(MEANING_PRECISION).toContain("perishable");
     const t = buildTranslatePrompt({ source: "冷蔵庫の生物を食べた", direction: "ja-fa", mode: "standard", wantLiteral: false });
     expect(t.system).toContain("MEANING PRECISION");

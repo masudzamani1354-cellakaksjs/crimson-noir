@@ -1,6 +1,6 @@
 // Crimson Noir API — Cloudflare Worker entry point.
 
-import { KV_KEYS, LIMITS, VERSION } from "./config";
+import { FEATURES, KV_KEYS, LIMITS, MIN_APP_VERSION, VERSION } from "./config";
 import type { Env, ExecCtx } from "./env";
 import { errorBody, makeError } from "./errors";
 import { handleAnalyze } from "./analyze";
@@ -54,7 +54,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
     if (req.method === "OPTIONS") return new Response(null, { status: 204 });
 
     if (path === "/v1/ping" && req.method === "GET") {
-      return json({ ok: true, version: VERSION, time: new Date().toISOString() });
+      return json({ ok: true, version: VERSION, min_app: MIN_APP_VERSION, features: FEATURES, time: new Date().toISOString() });
     }
 
     const readBody = async (): Promise<Record<string, unknown> | null> => {
@@ -80,9 +80,8 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
 
     const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse"];
     if (!known.includes(path)) {
-      const e = makeError("bad_request", "not found");
-      e.message_fa = "چنین مسیری وجود ندارد.";
-      return json(errorBody(e, requestId), 404);
+      const e = makeError("not_found", `unknown route ${path}`);
+      return json({ ...errorBody(e, requestId), server_version: VERSION }, 404);
     }
 
     // ---- auth ----
