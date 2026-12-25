@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
+import '../../audio/widgets/voice_picker.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
@@ -15,6 +16,7 @@ import '../dictionary/dict_db.dart';
 import '../dictionary/dict_widgets.dart';
 import '../dictionary/user_store.dart';
 import 'kana_data.dart';
+import 'pronounce.dart';
 import 'stroke_engine.dart';
 import 'stroke_widgets.dart';
 
@@ -26,7 +28,7 @@ class StrokePracticeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('تمرین نگارش')),
+      appBar: AppBar(title: const Text('تمرین نگارش'), actions: const [VoiceMenuButton()]),
       body: DictGate(
         builder: (context, db, user) => _Practice(initial: character, db: db, user: user),
       ),
@@ -135,9 +137,62 @@ class _PracticeState extends State<_Practice> {
     widget.user.logPractice(_queue.join(), r.score);
     if (r.score >= 80) {
       Haptics.medium();
+      if (r.passed) {
+        final (text, clip) = _sound();
+        if (text != null) autoplayJapanese(context, text, clipId: clip);
+      }
     } else {
       Haptics.light();
     }
+  }
+
+  /// What is spoken for the current item: kana → its sound; a kanji → its first dictionary reading (none = null).
+  (String?, String?) _sound() {
+    final item = _queue.join();
+    if (isKana(item)) {
+      final k = kanaSound(item);
+      return (k.speak, k.clipId);
+    }
+    final ch = _char;
+    final k = ch == null ? null : widget.db.kanji(ch);
+    if (k == null) return (null, null);
+    final r = [...k.kunyomi, ...k.onyomi].map(speakableReading).where((x) => x.isNotEmpty).firstOrNull;
+    return (r, null);
+  }
+
+  Widget _pronunciation() {
+    final item = _queue.join();
+    if (isKana(item)) return KanaSoundRow(key: const Key('practice-sound'), kana: item);
+    final ch = _char;
+    final k = ch == null ? null : widget.db.kanji(ch);
+    if (k == null) return const SizedBox.shrink();
+    final readings = [
+      for (final r in k.onyomi) (r, true),
+      for (final r in k.kunyomi) (r, false),
+    ].take(4).toList();
+    if (readings.isEmpty) {
+      return Text('برای این کانجی خوانشی در KANJIDIC2 نیست.', style: TextStyle(fontSize: 12, color: CN.textDim));
+    }
+    return SizedBox(
+      key: const Key('practice-sound'),
+      height: 52,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        children: [
+          for (final (r, on) in readings)
+            Padding(
+              padding: const EdgeInsetsDirectional.only(end: 6),
+              child: ActionChip(
+                key: Key('practice-reading-$r'),
+                avatar: Icon(Icons.volume_up_rounded, size: 18, color: CN.audio),
+                label: Text('$r  ${readingToHepburn(speakableReading(r)) ?? ''}', style: JaText.style(size: 14)),
+                tooltip: on ? 'اون‌یومی' : 'کون‌یومی',
+                onPressed: () => playJapanese(context, speakableReading(r)),
+              ),
+            ),
+        ],
+      ),
+    );
   }
 
   /// Short feedback shown in the hint line when a button is pressed while it has nothing to do, so a
@@ -278,6 +333,7 @@ class _PracticeState extends State<_Practice> {
               ),
             ],
           ),
+          _pronunciation(),
           if (_queue.length > 1)
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,

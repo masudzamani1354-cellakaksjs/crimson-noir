@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
+import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../romaji/kana_hepburn.dart';
@@ -10,6 +11,7 @@ import '../dictionary/dict_widgets.dart';
 import '../dictionary/entry_detail_screen.dart';
 import '../dictionary/user_store.dart';
 import 'kana_data.dart';
+import 'pronounce.dart';
 import 'stroke_practice_screen.dart';
 import 'stroke_widgets.dart';
 
@@ -22,7 +24,7 @@ class CharacterDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final kana = isKana(character);
     return Scaffold(
-      appBar: AppBar(title: Text(kana ? 'حرف $character' : 'کانجی $character')),
+      appBar: AppBar(title: Text(kana ? 'حرف $character' : 'کانجی $character'), actions: const [VoiceMenuButton()]),
       // The practice button sits in the body, above the system bar and (inside a tab) the floating
       // nav bar: the Scaffold's own FAB slot only clears the system bar, so there a tap on it could
       // land on the nav bar instead.
@@ -67,9 +69,14 @@ class _Body extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final playerSize = chars.length == 1 ? (width - 64).clamp(200.0, 340.0) : ((width - 64) / chars.length).clamp(130.0, 200.0);
 
+    final firstReading = kanji == null ? null : [...kanji.kunyomi, ...kanji.onyomi].map(speakableReading).where((r) => r.isNotEmpty).firstOrNull;
     return ListView(
       padding: cnPagePadding(context, extra: 88), // room for the FAB
       children: [
+        _AutoplayOnce(
+          text: isK ? firstReading : kanaSound(character).speak,
+          clipId: isK ? null : kanaSound(character).clipId,
+        ),
         // big glyph + summary
         Container(
           padding: const EdgeInsets.all(18),
@@ -91,8 +98,7 @@ class _Body extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (!isK)
-                      Text(kanaRomaji(character), style: const TextStyle(fontSize: 30, fontWeight: FontWeight.w800, letterSpacing: 1)),
+                    if (!isK) KanaSoundRow(kana: character, big: true),
                     if (kanji != null && (kanji.meaningsFa.isNotEmpty || kanji.meanings.isNotEmpty))
                       KanjiMeanings(kanji, compact: true, maxFa: 3),
                     const SizedBox(height: 8),
@@ -158,22 +164,38 @@ class _Body extends StatelessWidget {
   List<Widget> _kanjiSections(BuildContext context, KanjiInfo k, int start) {
     var i = start;
     String ro(String kana) => readingToHepburn(kana.replaceAll('.', '').replaceAll('-', '')) ?? '';
-    Widget readingChip(String r, {required bool on}) => Container(
+    Widget readingChip(String r, {required bool on}) => InkWell(
+      key: Key('reading-${on ? 'on' : 'kun'}-$r'),
+      borderRadius: BorderRadius.circular(12),
+      onTap: () => playJapanese(context, speakableReading(r)),
+      child: Container(
+      constraints: const BoxConstraints(minHeight: 48),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: (on ? CN.primary : CN.accent).withValues(alpha: 0.1),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: (on ? CN.primary : CN.accent).withValues(alpha: 0.3)),
       ),
-      child: Column(
+      child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(r, style: JaText.style(size: 16, weight: FontWeight.w600)),
-          Text(ro(r), style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
+          Icon(Icons.volume_up_rounded, size: 18, color: CN.audio),
+          const SizedBox(width: 6),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(r, style: JaText.style(size: 16, weight: FontWeight.w600)),
+              Text(ro(r), textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700)),
+              if (romajiToPersian(ro(r)).isNotEmpty)
+                Text(romajiToPersian(ro(r)), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.accentText)),
+            ],
+          ),
         ],
       ),
+    ),
     );
     final words = db.wordsForKanji(k.literal);
+    final examples = words.where((w) => w.kanji != null && w.kana.isNotEmpty).take(3).toList();
     return [
       const SizedBox(height: 12),
       CollapsibleSection(
@@ -189,6 +211,8 @@ class _Body extends StatelessWidget {
             const SizedBox(height: 4),
             KanjiMeanings(k),
             const SizedBox(height: 12),
+            Text('روی هر خوانش بزنید تا تلفظش را بشنوید.', style: TextStyle(fontSize: 12, color: CN.accentText)),
+            const SizedBox(height: 8),
             Text('خوانش چینی‌تبار (اون‌یومی)، با کاتاکانا', style: TextStyle(fontSize: 12, color: CN.textDim)),
             const SizedBox(height: 6),
             k.onyomi.isEmpty
@@ -203,6 +227,19 @@ class _Body extends StatelessWidget {
           ],
         ),
       ).stagger(i++),
+      if (examples.isNotEmpty) ...[
+        const SizedBox(height: 12),
+        CollapsibleSection(
+          key: const Key('kanji-examples'),
+          title: 'واژه‌های نمونه با تلفظ',
+          accent: CN.audio,
+          child: Column(
+            children: [
+              for (final w in examples) _ExampleWord(entry: w, persian: user.persianGloss(w.id)),
+            ],
+          ),
+        ).stagger(i++),
+      ],
       if (k.components.isNotEmpty) ...[
         const SizedBox(height: 12),
         CollapsibleSection(
@@ -302,3 +339,70 @@ const Map<String, String> _posFa = {
   'tarec': 'آویز',
   'kamaec': 'قاب',
 };
+
+/// Plays the character once when its page opens (if «پخش خودکار تلفظ» is on).
+class _AutoplayOnce extends StatefulWidget {
+  const _AutoplayOnce({required this.text, this.clipId});
+  final String? text;
+  final String? clipId;
+  @override
+  State<_AutoplayOnce> createState() => _AutoplayOnceState();
+}
+
+class _AutoplayOnceState extends State<_AutoplayOnce> {
+  @override
+  void initState() {
+    super.initState();
+    final t = widget.text;
+    if (t != null && t.isNotEmpty) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) autoplayJapanese(context, t, clipId: widget.clipId);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+/// An example word from JMdict: headword, its dictionary reading (kana, romaji, Persian letters), meaning, play.
+class _ExampleWord extends StatelessWidget {
+  const _ExampleWord({required this.entry, this.persian});
+  final EntrySummary entry;
+  final String? persian;
+  @override
+  Widget build(BuildContext context) {
+    final ro = entry.romaji ?? readingToHepburn(entry.kana) ?? '';
+    final fa = romajiToPersian(ro);
+    return InkWell(
+      key: Key('example-${entry.id}'),
+      onTap: () => Navigator.of(context).push(cnRoute(EntryDetailScreen(entryId: entry.id))),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 6),
+        child: Row(
+          children: [
+            PronounceButton(key: Key('example-play-${entry.id}'), text: entry.kana, size: 38),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(entry.headword, style: JaText.style(size: 20, weight: FontWeight.w700)),
+                      Text(entry.kana, style: JaText.style(size: 15, color: CN.textDim)),
+                    ],
+                  ),
+                  Text(fa.isEmpty ? ro : '$ro  ·  $fa', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: CN.accentText)),
+                  Text(persian ?? entry.gloss, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

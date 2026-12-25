@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
+import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../dictionary/dict_db.dart';
@@ -11,6 +12,7 @@ import '../dictionary/dict_widgets.dart';
 import '../dictionary/user_store.dart';
 import 'character_detail_screen.dart';
 import 'kana_data.dart';
+import 'pronounce.dart';
 
 /// Hiragana / Katakana gojūon grid, or Kanji browsing by JLPT level with search.
 class AcademyScreen extends StatelessWidget {
@@ -26,7 +28,7 @@ class AcademyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_title)),
+      appBar: AppBar(title: Text(_title), actions: const [VoiceMenuButton()]),
       body: script == 'kanji'
           ? DictGate(
               builder: (c, db, user) => _KanjiBrowser(db: db, user: user),
@@ -82,6 +84,14 @@ class _KanaGridState extends State<_KanaGrid> {
     final sections = <(String, String, List<List<String?>>, int)>[
       for (final s in kanaSections) (s.titleFa, s.subtitleFa, s.rows, s.columns),
       if (widget.script == 'katakana') ('ترکیب‌های ویژهٔ کاتاکانا', 'برای صداهای واژه‌های خارجی', katakanaExtended, 5),
+      (
+        widget.script == 'katakana' ? 'ッ کوچک و ー' : 'っ کوچک',
+        widget.script == 'katakana'
+            ? 'ッ همخوانِ بعدی را دوبار می‌کند (مکث کوتاه)؛ ー صدادارِ قبلی را می‌کشد'
+            : 'っ همخوانِ بعدی را دوبار می‌کند (مکث کوتاه)',
+        [widget.script == 'katakana' ? kanaSpecialsKatakana : kanaSpecialsHiragana],
+        5,
+      ),
     ];
     var cell = 0;
     final learned = _scores.entries.where((e) => e.value >= 80).length;
@@ -102,7 +112,8 @@ class _KanaGridState extends State<_KanaGrid> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('روی هر حرف بزنید تا ترتیب خطوطش را ببینید و تمرین کنید.', style: TextStyle(fontWeight: FontWeight.w700)),
+                    const Text('روی هر حرف بزنید تا تلفظش را بشنوید؛ نگه دارید تا ترتیب خطوط و تمرین باز شود.',
+                        style: TextStyle(fontWeight: FontWeight.w700)),
                     const SizedBox(height: 4),
                     Text(
                       'حرف‌هایی که با امتیاز ۸۰ یا بیشتر بنویسید طلایی می‌شوند. تا حالا: ${faDigits(learned)} حرف',
@@ -114,6 +125,8 @@ class _KanaGridState extends State<_KanaGrid> {
             ],
           ),
         ).stagger(0),
+        const SizedBox(height: 6),
+        const AutoplaySwitch(),
         for (final (title, sub, rows, cols) in sections) ...[
           const SizedBox(height: 18),
           Text(
@@ -137,11 +150,11 @@ class _KanaGridState extends State<_KanaGrid> {
                           Expanded(
                             child: c < row.length && row[c] != null
                                 ? _KanaCell(
-                                    kana: kanaForScript(row[c]!, widget.script),
-                                    score: _scores[kanaForScript(row[c]!, widget.script)],
+                                    kana: _forScript(row[c]!),
+                                    score: _scores[_forScript(row[c]!)],
                                     index: cell++,
                                   )
-                                : const SizedBox(height: 74),
+                                : const SizedBox(height: 86),
                           ),
                         ],
                       ],
@@ -154,6 +167,10 @@ class _KanaGridState extends State<_KanaGrid> {
       ],
     );
   }
+}
+
+extension on _KanaGridState {
+  String _forScript(String k) => k == 'ー' ? k : kanaForScript(k, widget.script);
 }
 
 class _KanaCell extends StatelessWidget {
@@ -169,9 +186,15 @@ class _KanaCell extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 8),
           border: mastered ? CN.accent.withValues(alpha: 0.55) : null,
           glow: mastered ? CN.accent : null,
-          onTap: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: kana))),
+          // tap = hear it; long-press = stroke order and practice
+          onTap: () {
+            final s = kanaSound(kana);
+            playJapanese(context, s.speak, clipId: s.clipId);
+          },
+          onLongPress: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: kana))),
           child: SizedBox(
-            height: 58,
+            key: Key('kana-tile-$kana'),
+            height: 70,
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Column(
@@ -192,9 +215,15 @@ class _KanaCell extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    kanaRomaji(kana),
+                    kanaSound(kana).romaji,
                     style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.textDim, height: 1.1),
                   ),
+                  if (kanaSound(kana).clipId != null)
+                    Text(
+                      kanaSound(kana).persian,
+                      textDirection: TextDirection.rtl,
+                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: CN.accentText, height: 1.2),
+                    ),
                 ],
               ),
             ),

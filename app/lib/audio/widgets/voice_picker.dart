@@ -1,11 +1,13 @@
 // The ONE voice picker of the app (user feedback 2026-12-25): every screen that plays audio has a single small
-// speaker icon ([VoiceMenuButton]) that opens this frosted-glass sheet; the choice applies app-wide.
+// frosted voice chip ([VoiceMenuButton]) that opens this frosted-glass sheet; the choice applies app-wide.
 // Sections: the current voice with preview, slow / loop / repeat, every speaker × style of the DOWNLOADED voice
 // models (on-device VOICEVOX, recommended natural voices first, each with preview), the ready-made catalog voices
 // (gender / age / special), speaking style (emotion), effect and engine.
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/theme.dart';
 import '../../core/widgets/cn_widgets.dart';
@@ -88,17 +90,134 @@ class FrostedSheet extends StatelessWidget {
   }
 }
 
-/// The single small speaker icon for an AppBar: opens the frosted voice picker (app-wide choice).
-class VoiceMenuButton extends StatelessWidget {
+/// The app-wide voice chip (feedback 2026-12-25: the small icon was hard to notice). A frosted-glass pill with the
+/// speaker icon and the CURRENT voice's name, always at the same place (the end of the app bar) on every screen
+/// that plays audio; at least 48 dp tall. On the first visit it pulses three times (skipped under reduced motion) and
+/// says «صدا را اینجا انتخاب کنید». Opens the frosted voice picker; the choice applies app-wide.
+class VoiceMenuButton extends StatefulWidget {
   const VoiceMenuButton({super.key});
+  static const hintedKey = 'voice_chip_hinted';
+
+  /// The name shown on the chip: the downloaded voice's speaker, else the catalog voice's speaker.
+  static String currentName(VoiceService vs) {
+    final pack = vs.prefs.packVoice;
+    if (pack != null && pack.speaker.isNotEmpty) return pack.speaker;
+    try {
+      return vs.catalog.slot(vs.prefs.selection.slot).speaker;
+    } catch (_) {
+      return 'صدا';
+    }
+  }
+
+  @override
+  State<VoiceMenuButton> createState() => _VoiceMenuButtonState();
+}
+
+class _VoiceMenuButtonState extends State<VoiceMenuButton> with SingleTickerProviderStateMixin {
+  late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  bool _hint = false;
+  Timer? _hintTimer;
+
+  @override
+  void initState() {
+    super.initState();
+    if (VoiceService.maybe == null) return;
+    SharedPreferences.getInstance().then((p) async {
+      if (p.getBool(VoiceMenuButton.hintedKey) ?? false) return;
+      await p.setBool(VoiceMenuButton.hintedKey, true);
+      if (!mounted) return;
+      setState(() => _hint = true);
+      if (!MediaQuery.of(context).disableAnimations) {
+        await _pulse.repeat(count: 3);
+        _pulse.value = 0;
+      }
+      if (!mounted) return;
+      _hintTimer = Timer(const Duration(seconds: 3), () {
+        if (mounted) setState(() => _hint = false);
+      });
+    }).catchError((_) {});
+  }
+
+  @override
+  void dispose() {
+    _hintTimer?.cancel();
+    _pulse.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    if (VoiceService.maybe == null) return const SizedBox.shrink();
-    return IconButton(
-      key: const Key('voice-menu'),
-      tooltip: 'انتخاب صدا',
-      icon: Icon(Icons.volume_up_rounded, color: CN.audio),
-      onPressed: () => showVoicePicker(context),
+    final vs = VoiceService.maybe;
+    if (vs == null) return const SizedBox.shrink();
+    return ListenableBuilder(
+      listenable: vs.prefs,
+      builder: (context, _) {
+        final name = VoiceMenuButton.currentName(vs);
+        final chip = Semantics(
+          button: true,
+          label: 'انتخاب صدا: $name',
+          child: Tooltip(
+            message: _hint ? 'صدا را اینجا انتخاب کنید' : 'انتخاب صدا (برای همهٔ صفحه‌ها)',
+            triggerMode: TooltipTriggerMode.longPress,
+            child: InkWell(
+              key: const Key('voice-menu'),
+              borderRadius: BorderRadius.circular(24),
+              onTap: () => showVoicePicker(context),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(minHeight: 48, minWidth: 48, maxWidth: 168),
+                child: Center(
+                  widthFactor: 1,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(22),
+                    child: BackdropFilter(
+                      filter: ui.ImageFilter.blur(sigmaX: 14, sigmaY: 14),
+                      child: AnimatedBuilder(
+                        animation: _pulse,
+                        builder: (context, child) {
+                          final t = _pulse.isAnimating ? (1 - (2 * _pulse.value - 1).abs()) : 0.0;
+                          return Container(
+                            height: 40,
+                            padding: const EdgeInsetsDirectional.only(start: 8, end: 12),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(22),
+                              color: Color.lerp(CN.surface.withValues(alpha: 0.62), CN.audio.withValues(alpha: 0.35), t),
+                              border: Border.all(color: CN.audio.withValues(alpha: 0.55 + 0.45 * t), width: 1.2),
+                              boxShadow: [BoxShadow(color: CN.audio.withValues(alpha: 0.18 + 0.4 * t), blurRadius: 8 + 10 * t)],
+                            ),
+                            child: child,
+                          );
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 26,
+                              height: 26,
+                              decoration: BoxDecoration(shape: BoxShape.circle, color: CN.audio),
+                              child: Icon(Icons.volume_up_rounded, size: 17, color: CN.onAudio),
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                name,
+                                key: const Key('voice-menu-name'),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: CN.text),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        return Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: chip);
+      },
     );
   }
 }

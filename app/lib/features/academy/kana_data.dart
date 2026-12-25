@@ -45,6 +45,10 @@ const List<KanaSection> kanaSections = [
   ], columns: 3),
 ];
 
+/// Small っ (doubles the next consonant) and, for katakana, the long-vowel mark ー.
+const List<String> kanaSpecialsHiragana = ['っ'];
+const List<String> kanaSpecialsKatakana = ['ッ', 'ー'];
+
 /// Extra katakana-only combinations used for foreign words.
 const List<List<String?>> katakanaExtended = [
   ['ファ', 'フィ', null, 'フェ', 'フォ'],
