@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
+import '../../audio/widgets/voice_picker.dart';
 import '../../core/api/api_client.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/models/models.dart';
@@ -78,7 +79,7 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
     final r = _res;
     final ja = r?['japanese'] as String? ?? '';
     return Scaffold(
-      appBar: AppBar(title: const Text('تمرین جمله‌ی خودم')),
+      appBar: AppBar(title: const Text('تمرین جمله‌ی خودم'), actions: const [VoiceMenuButton()]),
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
@@ -95,7 +96,7 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
             const SizedBox(height: 12),
             CollapsibleSection(
               title: '۱. خواندن با روماجی',
-              child: KaraokeBlock(japanese: ja, persian: r['persian'] as String?, showControls: true, segmentsJa: [for (final s in (r['segments'] as List? ?? const [])) (s as Map)['ja'] as String? ?? ''], segmentsFa: [for (final s in (r['segments'] as List? ?? const [])) (s as Map)['fa'] as String? ?? '']),
+              child: KaraokeBlock(japanese: ja, persian: r['persian'] as String?, segmentsJa: [for (final s in (r['segments'] as List? ?? const [])) (s as Map)['ja'] as String? ?? ''], segmentsFa: [for (final s in (r['segments'] as List? ?? const [])) (s as Map)['fa'] as String? ?? '']),
             ),
             CollapsibleSection(title: '۲. شنیدن تکه‌به‌تکه', child: _Chunks(japanese: ja)),
             CollapsibleSection(

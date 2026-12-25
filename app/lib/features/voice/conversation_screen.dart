@@ -16,6 +16,7 @@ import '../../audio/speech_input.dart';
 import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
+import '../../audio/widgets/voice_picker.dart';
 import '../../core/api/api_client.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/services.dart';
@@ -99,6 +100,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       appBar: AppBar(
         title: const Text('مکالمه'),
         actions: [
+          const VoiceMenuButton(),
           IconButton(
             tooltip: _split ? 'حالت چت' : 'حالت روبه‌رو',
             icon: Icon(_split ? Icons.chat_rounded : Icons.splitscreen_rounded),
@@ -227,8 +229,6 @@ class _ConversationScreenState extends State<ConversationScreen> {
           padding: EdgeInsets.fromLTRB(16, 16, 16, sheetBottomInset(ctx)),
           children: [
             const Text('همین جمله با لحن‌های دیگر', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
-            const SizedBox(height: 4),
-            const AudioControls(compact: true),
             const SizedBox(height: 8),
             for (final v in t.variants)
               Container(

@@ -158,6 +158,11 @@ void main() {
           final vs = await service();
           final r = previewRequest(cat, VoiceSelection(slot: s.id, emotion: e), 'k');
           final c = lib[r.clipId!];
+          if (s.id == 'idol') {
+            // the idol voice is 冥鳴ひまり (1.vvm) since 2026-12-25: no bundled clips, always synthesised
+            expect(c, isNull, reason: 'idol has no bundled preview clips');
+            continue;
+          }
           expect(c, isNotNull, reason: 'clip ${r.clipId}');
           expect(c!.slot, s.id);
           expect(c.emotion, e);
@@ -174,7 +179,7 @@ void main() {
           n++;
         }
       }
-      expect(n, 248);
+      expect(n, 230); // 13 voices with bundled clips (idol excluded)
     });
 
     test('an effect on a preview skips the dry clip and synthesises with the effect (on-device engine)', () async {

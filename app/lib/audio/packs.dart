@@ -35,7 +35,7 @@ const List<DownloadPack> kDownloadPacks = [
   DownloadPack(
     id: voicePackId,
     titleFa: 'صدای آفلاین ژاپنی',
-    descFa: 'موتور VOICEVOX روی گوشی: واژه‌نامه‌ی تلفظ Open JTalk + صداهای ずんだもん (0) و 青山龍星 (15). هر جمله‌ای، بدون اینترنت.',
+    descFa: 'موتور VOICEVOX روی گوشی: واژه‌نامه‌ی تلفظ Open JTalk + دو مدل صدای 0.vvm و 15.vvm با ۶ شخصیت و ۲۰ سبک (四国めたん، ずんだもん، 春日部つむぎ، 雨晴はう، 青山龍星، 小夜/SAYO). هر جمله‌ای، بدون اینترنت. مدل‌های بیشتر: «تنظیمات ← صدا ← مدل‌های صدا»؛ همه‌ی صداهای دانلودشده در «انتخاب صدا» می‌آیند.',
     files: [
       PackFile(
         kind: PackFileKind.openJtalkDict,

@@ -177,7 +177,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
               key: const Key('voice-packs'),
               leading: Icon(Icons.download_for_offline_rounded, color: CN.audio),
               title: const Text('بسته‌های دانلودی'),
-              subtitle: const Text('صدای آفلاین ژاپنی و محتوای اختیاری دیگر'),
+              subtitle: const Text('موتور + Open JTalk + مدل‌های 0.vvm و 15.vvm (۶ شخصیت، ۲۰ سبک)؛ مدل‌های دیگر در «مدل‌های صدا» بالا'),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const PacksScreen())).then((_) => _refresh()),
             ),
             const SizedBox(height: 8),
