@@ -6,6 +6,7 @@ import '../../app/theme.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
+import '../../core/widgets/server_banner.dart';
 import '../../core/widgets/ja_text.dart';
 import '../translator/translator_screen.dart' show QueueSheet;
 import 'model_order_editor.dart';
@@ -155,6 +156,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         builder: (context, _) => ListView(
           padding: cnPagePadding(context, top: 8),
           children: [
+            const ServerVersionBanner(),
             _Section(
               title: 'ظاهر و تم',
               icon: Icons.palette_rounded,

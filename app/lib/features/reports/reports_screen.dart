@@ -10,6 +10,7 @@ import '../../core/api/api_errors.dart';
 import '../../core/models/models.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
+import '../../core/widgets/server_banner.dart';
 
 enum Overall { ok, degraded, down, unknown }
 
@@ -46,6 +47,7 @@ class ReportsController extends ChangeNotifier {
       try {
         ping = await svc.api.ping();
         server = ping!.ok ? StepState.ok : StepState.fail;
+        if (ping!.ok) svc.connectivity.reportServerVersion(ping!.version);
         svc.connectivity.reportSuccess();
       } on ApiException catch (e) {
         server = StepState.fail;
@@ -141,6 +143,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
             child: ListView(
               padding: cnPagePadding(context, top: 8),
               children: [
+                const ServerVersionBanner(),
                 _StatusOrb(overall: _c.overall, running: _c.running).stagger(i++),
                 const SizedBox(height: 10),
                 Center(
@@ -331,7 +334,7 @@ class _Chain extends StatelessWidget {
         children: [
           step('دستگاه', Icons.smartphone_rounded, c.device, c.device == StepState.fail ? 'آفلاین' : null),
           link(c.device),
-          step('سرور', Icons.dns_rounded, c.server, c.ping?.latencyMs != null ? '${faDigits(c.ping!.latencyMs!)} ms' : null),
+          step('سرور', Icons.dns_rounded, c.server, c.ping?.latencyMs != null ? '${faDigits(c.ping!.latencyMs!)} ms${c.ping!.version != null ? ' · v${c.ping!.version}' : ''}' : null),
           link(c.server),
           step('Gemini', Icons.auto_awesome_rounded, c.ai, null),
         ],

@@ -47,7 +47,9 @@ class AppServices {
     );
     connectivity.pinger = () async {
       try {
-        return (await api.ping()).ok;
+        final r = await api.ping();
+        if (r.ok) connectivity.reportServerVersion(r.version);
+        return r.ok;
       } catch (_) {
         return false;
       }

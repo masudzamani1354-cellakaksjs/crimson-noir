@@ -4,6 +4,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 
 import '../api/api_errors.dart';
+import '../server_version.dart';
 
 enum ServerReach { unknown, checking, ok, unreachable }
 
@@ -30,6 +31,8 @@ class ConnectivityService extends ChangeNotifier {
   ApiErrorKind? _lastKind;
   DateTime? _lastCheck;
   int? _latencyMs;
+  String? _serverVersion;
+  bool _routeMissing = false;
   StreamSubscription<bool>? _sub;
   Timer? _timer;
   final _backOnline = StreamController<void>.broadcast();
@@ -39,6 +42,21 @@ class ConnectivityService extends ChangeNotifier {
   ApiErrorKind? get lastKind => _lastKind;
   DateTime? get lastCheck => _lastCheck;
   int? get latencyMs => _latencyMs;
+
+  /// Version the server reported on its last /v1/ping (null until it answered).
+  String? get serverVersion => _serverVersion;
+
+  /// The server is older than this app needs: its ping version is below [kMinServerVersion], or it answered
+  /// 404 for an endpoint the app calls (an old Worker that never reported its version).
+  bool get serverOutdated => isServerOutdated(_serverVersion) || (_routeMissing && (_serverVersion == null || isServerOutdated(_serverVersion)));
+
+  /// Called with the version from each successful /v1/ping.
+  void reportServerVersion(String? v) {
+    if (v == _serverVersion) return;
+    _serverVersion = v;
+    if (v != null && !isServerOutdated(v)) _routeMissing = false;
+    notifyListeners();
+  }
 
   /// Fires when the device goes from offline to online, or the server becomes reachable again.
   Stream<void> get onBackOnline => _backOnline.stream;
@@ -140,6 +158,10 @@ class ConnectivityService extends ChangeNotifier {
 
   void reportFailure(ApiErrorKind kind) {
     _lastKind = kind;
+    if (kind == ApiErrorKind.serverOutdated && !_routeMissing) {
+      _routeMissing = true;
+      notifyListeners();
+    }
     if (kind == ApiErrorKind.serverUnreachable) {
       _setServer(ServerReach.unreachable, _server);
     } else if (kind == ApiErrorKind.offline) {

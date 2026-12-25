@@ -82,6 +82,12 @@ enum ApiErrorKind {
     'سرور درخواست را نپذیرفت (مثلاً متن خالی یا بیش از حد طولانی).',
     'متن را بررسی کنید و دوباره بفرستید.',
   ),
+  serverOutdated(
+    'server_outdated',
+    'سرور قدیمی است و باید به‌روز شود',
+    'نسخه‌ی سرور (Cloudflare Worker) قدیمی‌تر از برنامه است و این قابلیت را هنوز ندارد (مثلاً «مکالمه» یا «تمرین جمله‌ی خودم»). مشکل از درخواست شما یا اینترنت نیست.',
+    'سرور را به آخرین نسخه به‌روز (دوباره deploy) کنید؛ بعد از به‌روزرسانی همین صفحه بدون تغییر دیگری کار می‌کند. وضعیت نسخه در «گزارش‌ها» دیده می‌شود.',
+  ),
   notConfigured(
     'not_configured',
     'نشانی سرور تنظیم نشده',
@@ -123,6 +129,9 @@ class ApiException implements Exception {
   final String? endpoint;
 
   String get displayFa => (messageFa != null && messageFa!.trim().isNotEmpty) ? messageFa! : kind.reasonFa;
+  /// One line for an inline error: «عنوان: توضیح».
+  String get summaryFa => '${kind.titleFa}: $displayFa';
+
   String get displayFixFa => (fixFa != null && fixFa!.trim().isNotEmpty) ? fixFa! : kind.fixFa;
 
   @override
@@ -194,6 +203,14 @@ ApiException classifyResponse(int? status, dynamic data, {String? endpoint}) {
     kindCode ??= data['kind']?.toString();
     messageFa ??= data['message_fa']?.toString();
     messageRaw ??= data['message']?.toString();
+  }
+  // An unknown route: the app is newer than the deployed Worker (old Workers answer 404 bad_request
+  // «چنین مسیری وجود ندارد», new ones 404 not_found). Never shown as «درخواست نامعتبر».
+  if (status == 404 && !(data is String && _looksLikeHtml(data)) && (kindCode == null || kindCode == 'bad_request' || kindCode == 'not_found')) {
+    return ApiException(ApiErrorKind.serverOutdated, httpStatus: status, messageRaw: messageRaw ?? 'HTTP 404 (route missing)', endpoint: endpoint);
+  }
+  if (kindCode == 'not_found') {
+    return ApiException(ApiErrorKind.serverOutdated, httpStatus: status, messageRaw: messageRaw, endpoint: endpoint);
   }
   if (kindCode != null) {
     final k = ApiErrorKind.fromCode(kindCode);
