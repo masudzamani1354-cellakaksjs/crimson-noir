@@ -37,7 +37,11 @@ void main() {
 
   testWidgets('splash plays and lands on home', (tester) async {
     await boot(tester, '/splash');
-    await frames(tester, 35);
+    // the intro advances at most 50 ms per frame (a janky frame slows it, never skips it): pump real frames
+    for (var i = 0; i < 230; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    await frames(tester, 10);
     expect(find.text('ترجمه کن'), findsOneWidget);
   });
 

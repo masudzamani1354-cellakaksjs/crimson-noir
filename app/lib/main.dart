@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'app/app.dart';
+import 'app/splash_screen.dart';
 import 'app/theme.dart';
 import 'core/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,7 +15,10 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // restore the saved theme before the first frame, so even the splash is themed
   try {
-    ThemeController.I.restore(await SharedPreferences.getInstance());
+    final prefs = await SharedPreferences.getInstance();
+    ThemeController.I.restore(prefs);
+    SplashGate.introMode = prefs.getString('intro_mode') ?? 'full';
+    SplashGate.introSound = prefs.getBool('intro_sound') ?? false;
   } catch (_) {}
   applySystemBars();
 
@@ -22,8 +26,11 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks(['Vazirmatn'], await rootBundle.loadString('assets/fonts/OFL-Vazirmatn.txt'));
     yield LicenseEntryWithLineBreaks(['Noto Sans JP'], await rootBundle.loadString('assets/fonts/OFL-NotoSansJP.txt'));
   });
-  await AppServices.init();
-  // Start the on-device analyzer in the background so the first romaji line appears quickly.
-  unawaited(RomajiEngine.instance.warmUp().catchError((Object _) {}));
+  // Start-up runs WHILE the intro plays; the splash waits for it (and for its own last frame) before it
+  // cross-fades into Home, so neither cuts the other.
+  SplashGate.startup = AppServices.init().then((_) {
+    // the on-device analyzer warms up in the background so the first romaji line appears quickly
+    unawaited(RomajiEngine.instance.warmUp().catchError((Object _) {}));
+  });
   runApp(const CrimsonNoirApp());
 }

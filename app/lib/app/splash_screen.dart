@@ -5,25 +5,32 @@
 //  4) the swoosh slashes under the letters like a katana cut: white blade flash, spark burst, crimson embers
 //  5) a crimson glow pulse + shockwave ring
 //  6) title glitch-decodes 紅黒 → «Crimson Noir» (Pearl) with the gold tagline «ژاپنی ⇄ فارسی» fading in RTL
-//  7) zoom-through into Home.
-// No tap-to-skip: it advances to Home only when the animation completes. Settings → «انیمیشن شروع»: کامل / کوتاه / خاموش, and an optional whoosh sound (off by default).
+//  7) push-in, then the last frame cross-fades into Home (ThemeSwapFade snapshot, 650 ms).
+// Progress is frame-driven (≤ 50 ms per frame), so a busy start-up slows the intro instead of skipping scenes;
+// start-up work (SplashGate.startup) runs in parallel and the splash leaves only when BOTH are done.
+// No tap-to-skip: it advances to Home only when the animation completes (and start-up is done). Settings → «انیمیشن شروع»: کامل / کوتاه / خاموش, and an optional whoosh sound (off by default).
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/services.dart';
+import 'app.dart';
 import 'theme.dart';
 
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({super.key, this.onDone});
+  const SplashScreen({super.key, this.onDone, this.ready});
 
-  /// Test hook; defaults to navigating to Home.
+  /// Test hook; defaults to cross-fading into Home.
   final VoidCallback? onDone;
+
+  /// Start-up work to wait for (defaults to [SplashGate.startup]).
+  final Future<void>? ready;
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
@@ -102,33 +109,74 @@ class _LogoPainter extends CustomPainter {
   bool shouldRepaint(_LogoPainter o) => o.mark != mark || o.outline != outline || o.bg != bg || o.p != p;
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+/// Start-up work that runs WHILE the intro plays (services, database, voices). The splash leaves only when both
+/// the animation has played to its last frame and this future has completed, so slow start-up never cuts the
+/// animation and a fast one never shortens it. main() sets it; tests can pass their own to [SplashScreen].
+class SplashGate {
+  static Future<void>? startup;
+
+  /// Intro mode read straight from preferences in main() (AppServices may still be starting).
+  static String? introMode;
+  static bool? introSound;
+
+  /// Longest step the animation takes in one frame. A janky start-up frame (the phone busy loading) slows the
+  /// intro down instead of skipping whole scenes, so every scene is seen and the ending is never cut.
+  static const maxFrameStep = Duration(milliseconds: 50);
+
+  /// Cross-fade from the intro's last frame into the app.
+  static const crossFade = Duration(milliseconds: 650);
+}
+
+class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMixin {
   late final AnimationController _c;
+  Ticker? _ticker;
+  Duration _lastTick = Duration.zero;
   LogoParts? _parts;
+  bool _animDone = false;
+  bool _ready = false;
   bool _done = false;
   AudioPlayer? _sfx;
 
-  String get _mode => AppServices.isReady ? AppServices.I.settings.introMode : 'full';
+  String get _mode => SplashGate.introMode ?? (AppServices.isReady ? AppServices.I.settings.introMode : 'full');
 
   @override
   void initState() {
     super.initState();
     final ms = _mode == 'short' ? 1500 : 2800;
     _c = AnimationController(vsync: this, duration: Duration(milliseconds: ms));
-    _c.addStatusListener((s) {
-      if (s == AnimationStatus.completed) _finish();
+    (widget.ready ?? SplashGate.startup ?? Future<void>.value()).catchError((Object _) {}).whenComplete(() {
+      _ready = true;
+      _maybeFinish();
     });
     if (_mode == 'off') {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _finish());
+      _animDone = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _maybeFinish());
       return;
     }
     LogoParts.load().then((p) {
       if (!mounted) return;
       setState(() => _parts = p);
-      _c.forward();
+      _start();
       _haptics();
       _sound();
     });
+  }
+
+  /// Frame-driven progress: each frame advances by its real duration, capped at [SplashGate.maxFrameStep].
+  void _start() {
+    final total = _c.duration!.inMicroseconds;
+    _ticker = createTicker((elapsed) {
+      var dt = elapsed - _lastTick;
+      _lastTick = elapsed;
+      if (dt > SplashGate.maxFrameStep) dt = SplashGate.maxFrameStep;
+      final v = (_c.value + dt.inMicroseconds / total).clamp(0.0, 1.0);
+      _c.value = v;
+      if (v >= 1.0) {
+        _ticker?.stop();
+        _animDone = true;
+        _maybeFinish();
+      }
+    })..start();
   }
 
   void _haptics() {
@@ -138,25 +186,35 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   }
 
   void _sound() {
-    if (!AppServices.isReady || !AppServices.I.settings.introSound) return;
+    final on = SplashGate.introSound ?? (AppServices.isReady && AppServices.I.settings.introSound);
+    if (!on) return;
     try {
       _sfx = AudioPlayer();
       _sfx!.play(AssetSource('brand/intro_whoosh.ogg'), volume: 0.8);
     } catch (_) {}
   }
 
-  void _finish() {
-    if (_done || !mounted) return;
+  void _maybeFinish() {
+    if (_done || !mounted || !_animDone || !_ready) return;
     _done = true;
     if (widget.onDone != null) {
       widget.onDone!();
     } else {
+      // the last intro frame dissolves over Home (snapshot cross-fade in the app shell)
+      ThemeSwapFade.crossFadeHook?.call(SplashGate.crossFade, zoom: 0.12);
       context.go(ThemeController.I.hasSelectedTheme ? '/' : '/theme-setup');
     }
   }
 
+  /// For tests: animation progress 0..1 and whether the splash is waiting for start-up.
+  @visibleForTesting
+  double get progress => _c.value;
+  @visibleForTesting
+  bool get waitingForStartup => _animDone && !_ready;
+
   @override
   void dispose() {
+    _ticker?.dispose();
     _c.dispose();
     _sfx?.dispose();
     super.dispose();
@@ -170,11 +228,12 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
           animation: _c,
           builder: (context, _) {
             final t = _c.value;
-            final zoom = _seg(t, 0.9, 1.0);
+            // last scene: a gentle push-in; the cross-fade into Home finishes the zoom-through
+            final zoom = Curves.easeInCubic.transform(_seg(t, 0.9, 1.0));
             return Opacity(
-              opacity: 1 - Curves.easeIn.transform(zoom) * 0.95,
+              opacity: 1 - zoom * 0.15,
               child: Transform.scale(
-                scale: 1 + Curves.easeInCubic.transform(zoom) * 5,
+                scale: 1 + zoom * 0.35,
                 child: Stack(fit: StackFit.expand, children: [
                   RepaintBoundary(child: CustomPaint(painter: _IntroPainter(t, _parts))),
                   _Title(t: t),

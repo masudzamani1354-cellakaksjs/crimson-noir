@@ -92,6 +92,11 @@ void applySystemBars() {
 class ThemeSwapFade extends StatefulWidget {
   const ThemeSwapFade({super.key, required this.child});
   final Widget child;
+
+  /// Cross-fades a snapshot of the current frame out over whatever is shown next ([duration], with a slight
+  /// zoom). The splash calls it right before it navigates, so the intro dissolves into Home instead of cutting.
+  /// Returns false when nothing was captured (no app shell, reduced motion).
+  static bool Function(Duration duration, {double zoom})? crossFadeHook;
   @override
   State<ThemeSwapFade> createState() => _ThemeSwapFadeState();
 }
@@ -103,23 +108,36 @@ class _ThemeSwapFadeState extends State<ThemeSwapFade> with SingleTickerProvider
       if (s == AnimationStatus.completed) _drop();
     });
   ui.Image? _snap;
+  double _zoom = 0;
 
   @override
   void initState() {
     super.initState();
     ThemeController.I.beforeChange = _capture;
+    ThemeSwapFade.crossFadeHook = _crossFade;
   }
 
-  void _capture() {
-    if (!mounted || CN.reduceMotion(context)) return;
+  void _capture() => _snapshot(const Duration(milliseconds: 300), 0);
+
+  bool _crossFade(Duration d, {double zoom = 0}) => _snapshot(d, zoom);
+
+  bool _snapshot(Duration d, double zoom) {
+    if (!mounted || CN.reduceMotion(context)) return false;
     try {
       final ro = _key.currentContext?.findRenderObject();
-      if (ro is! RenderRepaintBoundary || !ro.hasSize || ro.debugNeedsPaint) return;
+      if (ro is! RenderRepaintBoundary || !ro.hasSize || ro.debugNeedsPaint) return false;
       final img = ro.toImageSync(pixelRatio: MediaQuery.devicePixelRatioOf(context));
       _snap?.dispose();
-      setState(() => _snap = img);
+      _c.duration = d;
+      setState(() {
+        _snap = img;
+        _zoom = zoom;
+      });
       _c.forward(from: 0);
-    } catch (_) {}
+      return true;
+    } catch (_) {
+      return false;
+    }
   }
 
   void _drop() {
@@ -132,6 +150,7 @@ class _ThemeSwapFadeState extends State<ThemeSwapFade> with SingleTickerProvider
   @override
   void dispose() {
     if (ThemeController.I.beforeChange == _capture) ThemeController.I.beforeChange = null;
+    if (ThemeSwapFade.crossFadeHook == _crossFade) ThemeSwapFade.crossFadeHook = null;
     _c.dispose();
     _snap?.dispose();
     super.dispose();
@@ -150,7 +169,10 @@ class _ThemeSwapFadeState extends State<ThemeSwapFade> with SingleTickerProvider
               animation: _c,
               builder: (_, _) => Opacity(
                 opacity: 1 - Curves.easeOutCubic.transform(_c.value),
-                child: RawImage(image: snap, fit: BoxFit.fill),
+                child: Transform.scale(
+                  scale: 1 + _zoom * Curves.easeInCubic.transform(_c.value),
+                  child: RawImage(image: snap, fit: BoxFit.fill),
+                ),
               ),
             ),
           ),
