@@ -1,5 +1,8 @@
 // «مکالمه» — talk with a Japanese person: type or speak on both sides. Persian (or English) ⇄ Japanese.
-// Two layouts: face-to-face split screen (the Japanese speaker's half is rotated 180°) and chat.
+// Two layouts: chat (default) and face-to-face split screen. Turning the Japanese speaker's half upside down (180°,
+// for someone sitting opposite) is a separate toggle, OFF by default (feedback 2026-12-25); both choices are kept.
+// New messages slide in from their side, the face-to-face halves cross-fade, the chat follows the newest message and a
+// «در حال ترجمه…» bubble shows while waiting; all of it is plain under reduced motion (MediaQuery.disableAnimations).
 // One /v1/converse call gives the transcript, the faithful translation, alignment segments (karaoke) and ≥12
 // variants («حالت‌های دیگه»). Japanese is spoken; Persian is shown only (never spoken).
 import 'dart:async';
@@ -7,9 +10,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/theme.dart';
 import '../../audio/speech_input.dart';
@@ -48,12 +53,61 @@ class ConversationScreen extends StatefulWidget {
 }
 
 class _ConversationScreenState extends State<ConversationScreen> {
-  bool _split = true;
+  bool _split = false;
+  bool _flip = false; // the Japanese half upside down (face-to-face only); off by default
   bool _english = false;
   bool _autoSpeak = true;
   final List<Turn> _turns = [];
   bool _busy = false;
+  bool? _pendingMine; // which side is waiting for /v1/converse
   String? _error;
+  final _scroll = ScrollController();
+
+  static const _kSplit = 'conv.split', _kFlip = 'conv.flip';
+
+  @override
+  void initState() {
+    super.initState();
+    _restore();
+  }
+
+  Future<void> _restore() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      if (!mounted) return;
+      setState(() {
+        _split = p.getBool(_kSplit) ?? false;
+        _flip = p.getBool(_kFlip) ?? false;
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _save() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setBool(_kSplit, _split);
+      await p.setBool(_kFlip, _flip);
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  /// Follows the newest message in the chat (a jump under reduced motion).
+  void _toBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scroll.hasClients) return;
+      final end = _scroll.position.maxScrollExtent;
+      if (CN.reduceMotion(context)) {
+        _scroll.jumpTo(end);
+      } else {
+        _scroll.animateTo(end, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic);
+      }
+    });
+  }
 
   VoiceApi? get _api => widget.api ?? (AppServices.isReady && AppServices.I.api is VoiceApi ? AppServices.I.api as VoiceApi : null);
 
@@ -66,8 +120,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
     if (api == null || _busy) return;
     setState(() {
       _busy = true;
+      _pendingMine = mine;
       _error = null;
     });
+    _toBottom();
     try {
       final body = <String, dynamic>{
         'from': mine ? (_english ? 'en' : 'fa') : 'ja',
@@ -82,6 +138,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       final j = await api.converse(body);
       final turn = Turn(mine: mine, data: j);
       setState(() => _turns.add(turn));
+      _toBottom();
       if (_autoSpeak && mine && turn.ja.isNotEmpty) {
         unawaited(VoiceService.maybe?.speak(SpeakRequest(turn.ja)));
       }
@@ -90,7 +147,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
     } catch (e) {
       setState(() => _error = 'خطا: $e');
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _pendingMine = null;
+        });
+      }
     }
   }
 
@@ -102,17 +164,27 @@ class _ConversationScreenState extends State<ConversationScreen> {
         actions: [
           const VoiceMenuButton(),
           IconButton(
+            key: const Key('conv-layout'),
             tooltip: _split ? 'حالت چت' : 'حالت روبه‌رو',
             icon: Icon(_split ? Icons.chat_rounded : Icons.splitscreen_rounded),
-            onPressed: () => setState(() => _split = !_split),
+            onPressed: () {
+              setState(() => _split = !_split);
+              _save();
+            },
           ),
           PopupMenuButton<String>(
-            onSelected: (v) => setState(() {
-              if (v == 'en') _english = !_english;
-              if (v == 'auto') _autoSpeak = !_autoSpeak;
-              if (v == 'clear') _turns.clear();
-            }),
+            key: const Key('conv-menu'),
+            onSelected: (v) {
+              setState(() {
+                if (v == 'flip') _flip = !_flip;
+                if (v == 'en') _english = !_english;
+                if (v == 'auto') _autoSpeak = !_autoSpeak;
+                if (v == 'clear') _turns.clear();
+              });
+              if (v == 'flip') _save();
+            },
             itemBuilder: (_) => [
+              CheckedPopupMenuItem(key: const Key('conv-flip'), value: 'flip', checked: _flip, child: const Text('نیمه‌ی ژاپنی وارونه (روبه‌رو)')),
               CheckedPopupMenuItem(value: 'en', checked: _english, child: const Text('زبان من: انگلیسی')),
               CheckedPopupMenuItem(value: 'auto', checked: _autoSpeak, child: const Text('پخش خودکار ژاپنی')),
               const PopupMenuItem(value: 'clear', child: Text('پاک کردن گفتگو')),
@@ -125,7 +197,14 @@ class _ConversationScreenState extends State<ConversationScreen> {
         child: Column(children: [
           if (_error != null) Padding(padding: const EdgeInsets.all(8), child: WarnNote(text: _error!)),
           if (_busy) LinearProgressIndicator(minHeight: 2, color: CN.audio),
-          Expanded(child: _split ? _splitView() : _chatView()),
+          Expanded(
+            child: AnimatedSwitcher(
+              duration: CN.reduceMotion(context) ? Duration.zero : const Duration(milliseconds: 320),
+              switchInCurve: Curves.easeOutCubic,
+              switchOutCurve: Curves.easeInCubic,
+              child: KeyedSubtree(key: ValueKey('layout-$_split-$_flip'), child: _split ? _splitView() : _chatView()),
+            ),
+          ),
         ]),
       ),
     );
@@ -134,16 +213,18 @@ class _ConversationScreenState extends State<ConversationScreen> {
   Widget _splitView() {
     final last = _turns.isEmpty ? null : _turns.last;
     return Column(children: [
-      // The Japanese speaker's half, facing them (rotated 180°).
+      // The Japanese speaker's half; upside down (facing someone opposite) only when that toggle is on.
       Expanded(
         child: RotatedBox(
-          quarterTurns: 2,
+          key: const Key('ja-half'),
+          quarterTurns: _flip ? 2 : 0,
           child: Container(
             color: CN.surface.withValues(alpha: 0.6),
             child: Column(children: [
               Expanded(
                 child: ListView(padding: const EdgeInsets.all(14), children: [
-                  if (last != null && last.mine) _bigJa(last) else const _Hint(ja: '日本語で話してください。', fa: 'طرف ژاپنی: اینجا بنویسید یا میکروفون را بزنید'),
+                  _swap(last != null && last.mine ? KeyedSubtree(key: ObjectKey(last), child: _bigJa(last)) : const _Hint(key: ValueKey('hint-ja'), ja: '日本語で話してください。', fa: 'طرف ژاپنی: اینجا بنویسید یا میکروفون را بزنید')),
+                  if (_busy && _pendingMine == false) const _Thinking(mine: false),
                 ]),
               ),
               _InputBar(lang: 'ja', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: false, text: t, stt: stt), onAudio: (b) => _send(mine: false, audioB64: b)),
@@ -156,7 +237,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
         child: Column(children: [
           Expanded(
             child: ListView(padding: const EdgeInsets.all(14), children: [
-              if (last != null && !last.mine) _turnCard(last) else if (last != null) _turnCard(last) else const _Hint(ja: '', fa: 'به فارسی بنویسید یا بگویید؛ ترجمه‌ی ژاپنی برای طرف مقابل نشان داده و خوانده می‌شود.'),
+              _swap(last != null ? KeyedSubtree(key: ObjectKey(last), child: _turnCard(last)) : const _Hint(key: ValueKey('hint-me'), ja: '', fa: 'به فارسی بنویسید یا بگویید؛ ترجمه‌ی ژاپنی برای طرف مقابل نشان داده و خوانده می‌شود.')),
+              if (_busy && _pendingMine == true) const _Thinking(mine: true),
             ]),
           ),
           _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: true, text: t, stt: stt), onAudio: (b) => _send(mine: true, audioB64: b)),
@@ -165,6 +247,14 @@ class _ConversationScreenState extends State<ConversationScreen> {
     ]);
   }
 
+  /// Cross-fade + slight zoom when the shown message changes (instant under reduced motion).
+  Widget _swap(Widget child) => AnimatedSwitcher(
+    duration: CN.reduceMotion(context) ? Duration.zero : const Duration(milliseconds: 380),
+    switchInCurve: Curves.easeOutBack,
+    transitionBuilder: (c, a) => FadeTransition(opacity: a, child: ScaleTransition(scale: Tween(begin: 0.96, end: 1.0).animate(a), child: c)),
+    child: child,
+  );
+
   Widget _bigJa(Turn t) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
     KaraokeBlock(japanese: t.ja, jaSize: 24, romajiSize: 15, segmentsJa: [for (final s in t.segments) s['ja'] as String? ?? ''], segmentsFa: const []),
   ]);
@@ -172,14 +262,18 @@ class _ConversationScreenState extends State<ConversationScreen> {
   Widget _chatView() => Column(children: [
     Expanded(
       child: ListView(
+        controller: _scroll,
         padding: const EdgeInsets.all(12),
         children: [
           if (_turns.isEmpty) const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. برای جمله‌ی طرف ژاپنی، دکمه‌ی 🇯🇵 را بزنید.'),
           for (final t in _turns)
             Align(
+              key: ObjectKey(t),
               alignment: t.mine ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
-              child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: _turnCard(t)),
+              child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: _MessageIn(mine: t.mine, child: _turnCard(t))),
             ),
+          if (_busy && _pendingMine != null)
+            Align(alignment: _pendingMine! ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd, child: _Thinking(mine: _pendingMine!)),
         ],
       ),
     ),
@@ -257,8 +351,53 @@ class _ConversationScreenState extends State<ConversationScreen> {
   }
 }
 
+/// A new message's entrance: fades in, rises and slides in from its own side with a soft settle. Runs once per message
+/// (each message keeps its element), and not at all under reduced motion.
+class _MessageIn extends StatelessWidget {
+  const _MessageIn({required this.mine, required this.child});
+  final bool mine;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    // «start» side = mine; in RTL start is the right edge (+x)
+    final fromStart = rtl ? 0.12 : -0.12;
+    return MotionGate(
+      animate: (w) => w
+          .animate()
+          .fadeIn(duration: 300.ms, curve: Curves.easeOut)
+          .slideX(begin: mine ? fromStart : -fromStart, end: 0, duration: 420.ms, curve: Curves.easeOutCubic)
+          .slideY(begin: 0.10, end: 0, duration: 420.ms, curve: Curves.easeOutCubic)
+          .scaleXY(begin: 0.97, end: 1, duration: 480.ms, curve: Curves.easeOutBack),
+      child: child,
+    );
+  }
+}
+
+/// «در حال ترجمه…» bubble on the waiting side (the loader is static under reduced motion).
+class _Thinking extends StatelessWidget {
+  const _Thinking({required this.mine});
+  final bool mine;
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const Key('conv-thinking'),
+    margin: const EdgeInsets.only(bottom: 10),
+    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+    decoration: BoxDecoration(
+      color: (mine ? CN.primary : CN.audio).withValues(alpha: 0.10),
+      borderRadius: BorderRadius.circular(18),
+      border: Border.all(color: (mine ? CN.primary : CN.audio).withValues(alpha: 0.30)),
+    ),
+    child: Row(mainAxisSize: MainAxisSize.min, children: [
+      const CNLoader(size: 12),
+      const SizedBox(width: 8),
+      Text(mine ? 'در حال ترجمه…' : '翻訳中…', style: TextStyle(fontSize: 12.5, color: CN.textDim)),
+    ]),
+  ).stagger(0, stepMs: 0);
+}
+
 class _Hint extends StatelessWidget {
-  const _Hint({required this.ja, required this.fa});
+  const _Hint({super.key, required this.ja, required this.fa});
   final String ja, fa;
   @override
   Widget build(BuildContext context) => Padding(
