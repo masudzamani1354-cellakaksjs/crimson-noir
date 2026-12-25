@@ -10,7 +10,7 @@ export const MIN_APP_VERSION = "1.0.0";
 /** Endpoints this server has (the app can show which ones an outdated server lacks). */
 export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health"];
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
-export const PROMPT_VERSION = "p7";
+export const PROMPT_VERSION = "p8";
 
 export const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta";
 

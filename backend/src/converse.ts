@@ -10,7 +10,8 @@ import { errorBody, KINDS, makeError } from "./errors";
 import { asArray, asString, parseModelJson } from "./jsonparse";
 import { normalizePersian } from "./persian";
 import { MEANING_PRECISION } from "./prompts";
-import { newMasks, UNCENSORED_RULE } from "./uncensored";
+import { CRUDE_EXAMPLES, newMasks, UNCENSORED_RULE } from "./uncensored";
+import { softenedHint, softenedTerms } from "./fidelity";
 import type { Prompt } from "./providers/types";
 import { Router, RouterError } from "./router";
 import { recordRequest } from "./stats";
@@ -50,11 +51,13 @@ TASK
 5. "persian": the Persian side (source if Persian, else the faithful Persian translation; colloquial Tehrani for speech). "english": an English translation.
 6. "segments": align the sentence into 1–8 meaning chunks in order, each {ja, fa, en}: ja chunks concatenated MUST equal "japanese" exactly (same characters, nothing dropped or added); fa/en are the matching parts of the translations (may be reordered words, but each chunk must carry the meaning of its ja part).
 7. "variants": the same message said in EACH of these Japanese styles (one entry per style id, in this order): STYLES. Each {style, ja, kana, fa}: ja = natural Japanese in that style, kana = its hiragana reading, fa = a Persian rendering with the SAME tone and strength (rude stays rude). Never refuse a style; do not ADD explicit content that is not in the source ("sultry" is teasing, not explicit), but whatever the source says stays in every variant at full strength, unmasked.
-8. "notes_fa": 0–3 short Persian notes (cultural tips, politeness warnings).
+8. "notes_fa": 0–3 short Persian notes: factual cultural tips (e.g. how strong the Japanese insult sounds, what reaction it gets). Never moral judgments, never "do not use this", never disclaimers about the words being rude. A note must describe the translation you actually gave.
 
 ${MEANING_PRECISION}
 
 ${UNCENSORED_RULE}
+
+${CRUDE_EXAMPLES}
 
 PERSIAN: Persian letters ی ک, ZWNJ (می‌خوام), Persian punctuation.
 Return ONLY JSON: {"transcript","detected","japanese","japanese_kana","persian","english","segments":[{"ja","fa","en"}],"variants":[{"style","ja","kana","fa"}],"notes_fa":[]}`;
@@ -185,6 +188,14 @@ export function parseConverse(text: string, v: ConverseBody): ConverseOut | unde
   };
 }
 
+/** Softening detector for a converse answer: the source (typed text or transcript) against its fa/ja translation. */
+export function converseIssues(out: ConverseOut, v: ConverseBody): { issues: string[]; hint: string } | null {
+  const src = v.text ?? out.transcript;
+  const lost =
+    out.detected === "fa" ? softenedTerms(src, out.japanese, "fa-ja") : out.detected === "ja" ? softenedTerms(src, out.persian, "ja-fa") : [];
+  return lost.length ? { issues: lost.map((l) => l.id), hint: softenedHint(lost) } : null;
+}
+
 export async function handleConverse(body: unknown, router: Router, requestId: string): Promise<Result> {
   const v = validateConverse(body);
   if ("error" in v) {
@@ -199,8 +210,11 @@ export async function handleConverse(body: unknown, router: Router, requestId: s
     const r = await router.run(buildConversePrompt(v), (t) => parseConverse(t, v), {
       timeoutMs: v.audio ? LIMITS.smallTimeoutMs * 2 : LIMITS.smallTimeoutMs * 1.5,
       maxOutputTokens: 6000,
-    });
-    return { status: 200, body: { request_id: requestId, ...r.value, stt: v.stt, provider: { id: "gemini", model: r.model.id } } };
+    }, undefined, (o) => converseIssues(o, v));
+    const value = r.issues?.length
+      ? { ...r.value, warnings_fa: [...r.value.warnings_fa, "ممکن است بعضی واژه‌های رکیک/صریح ملایم‌تر یا حذف شده باشند؛ همه‌ی مدل‌ها امتحان شدند."] }
+      : r.value;
+    return { status: 200, body: { request_id: requestId, ...value, stt: v.stt, provider: { id: "gemini", model: r.model.id } } };
   } catch (e) {
     const err = e instanceof RouterError ? e.final : makeError("unknown", String((e as Error)?.message ?? e));
     return { status: KINDS[err.kind].http || 502, body: errorBody(err, requestId) };

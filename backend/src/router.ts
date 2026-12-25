@@ -58,6 +58,20 @@ export interface RouterSuccess<T> {
   model: ModelSpec;
   result: ProviderResult;
   errors: ClassifiedError[];
+  /** Fidelity issues still present (every model softened; the least-softened answer was used). Empty/undefined = clean. */
+  issues?: string[];
+}
+
+/**
+ * Fidelity check on a parsed answer (SPEC §3 softening detector). Return null when clean, else the issue ids and a
+ * hint. A flagged answer is NOT retried on the same model: the router moves to the next model with `hint` appended
+ * to the prompt, and falls back to the answer with the fewest issues when every model softens (never an error).
+ */
+export type FidelityCheck<T> = (value: T) => { issues: string[]; hint: string } | null;
+
+interface Softened<T> {
+  best: RouterSuccess<T> | null;
+  hint: string | null;
 }
 
 function customSpec(model: string): ModelSpec {
@@ -166,8 +180,10 @@ export class Router {
    * Run a prompt through the router. `parse` turns model text into T or returns undefined
    * (→ bad_output, retried). Throws RouterError when every model failed.
    */
-  async run<T>(prompt: Prompt, parse: (text: string) => T | undefined, opts: CallOpts, onlyModel?: string): Promise<RouterSuccess<T>> {
+  async run<T>(prompt: Prompt, parse: (text: string) => T | undefined, opts: CallOpts, onlyModel?: string, check?: FidelityCheck<T>): Promise<RouterSuccess<T>> {
     const errors: ClassifiedError[] = [];
+    const soft: Softened<T> = { best: null, hint: null };
+    const promptNow = (): Prompt => (soft.hint ? { ...prompt, user: `${prompt.user}\n\nIMPORTANT: ${soft.hint}` } : prompt);
     const state = await this.exhaustedNow();
     const tries = this.d.triesPerModel ?? LIMITS.triesPerModel;
     const base = this.d.backoffBaseMs ?? LIMITS.backoffBaseMs;
@@ -208,18 +224,20 @@ export class Router {
         this.events.push({ model: model.id, kind: "rpm_wait", http_status: null, detail: `${wait} ms` });
         await this.sleep(wait);
       }
-      const r = await this.tryModel(model, prompt, parse, opts, tries, base, state, errors);
+      const r = await this.tryModel(model, promptNow(), parse, opts, tries, base, state, errors, check, soft);
       if (r) return r;
     }
     // Everything usable was only cooling down (e.g. a burst of 503s on an earlier chunk):
     // give each such model one more chance rather than failing the whole chunk outright.
     if (skipped === models.length && cooledOnly.length) {
       for (const model of cooledOnly) {
-        const r = await this.tryModel(model, prompt, parse, opts, 1, base, state, errors);
+        const r = await this.tryModel(model, promptNow(), parse, opts, 1, base, state, errors, check, soft);
         if (r) return r;
       }
       skipped = 0;
     }
+    // Every model that answered softened something: use the least-softened answer rather than failing.
+    if (soft.best) return { ...soft.best, errors };
     const real = errors.filter((e) => e.detail !== "skipped");
     const final = skipped === models.length
       ? makeError("quota_exhausted", "all models exhausted for today", 429, "all_skipped")
@@ -230,10 +248,12 @@ export class Router {
   private async tryModel<T>(
     model: ModelSpec, prompt: Prompt, parse: (text: string) => T | undefined, opts: CallOpts,
     tries: number, base: number, state: RouterState, errors: ClassifiedError[],
+    check?: FidelityCheck<T>, soft?: Softened<T>,
   ): Promise<RouterSuccess<T> | null> {
     {
       for (let t = 0; t < tries; t++) {
         if (this.d.budget.remaining <= 0) {
+          if (soft?.best) return { ...soft.best, errors };
           const e = makeError("unknown", "per-request upstream call budget exhausted", null, "budget");
           e.message_fa = "تعداد تلاش‌های ناموفق این درخواست از سقف مجاز سرور گذشت.";
           e.fix_fa = "چند دقیقه بعد دوباره امتحان کنید یا متن را کوتاه‌تر بفرستید.";
@@ -250,7 +270,15 @@ export class Router {
           const value = parse(result.text);
           if (value !== undefined) {
             recordCall(model.id, this.d.endpoint, true, undefined, result.usage, result.latency_ms);
-            return { value, model, result, errors };
+            const flagged = check ? check(value) : null;
+            if (!flagged || !soft) return { value, model, result, errors };
+            // Softened/dropped terms: remember the least-softened answer, go to the next model with a hint.
+            this.events.push({ model: model.id, kind: "softened", http_status: 200, detail: flagged.issues.join(",") });
+            if (!soft.best || flagged.issues.length < (soft.best.issues?.length ?? Infinity)) {
+              soft.best = { value, model, result, errors, issues: flagged.issues };
+            }
+            soft.hint = flagged.hint;
+            return null;
           }
           err = makeError("bad_output", `unparseable/invalid output (${result.text.length} chars)`, 200, "unparseable");
           recordCall(model.id, this.d.endpoint, false, err, result.usage, result.latency_ms);

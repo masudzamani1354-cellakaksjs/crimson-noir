@@ -2,6 +2,7 @@
 
 import { KV_KEYS, LIMITS, MODEL_CATALOG, PROMPT_VERSION } from "./config";
 import { MASK_RETRY_HINT, newMasks } from "./uncensored";
+import { noteContradicts, softenedHint, softenedTerms } from "./fidelity";
 import type { KVLike } from "./env";
 import { type ClassifiedError, errorBody, KINDS, makeError } from "./errors";
 import { alignLineStructure, chunkText, countNonEmptyLines, joinSeparator, type Chunk } from "./chunker";
@@ -38,6 +39,8 @@ interface PieceOut {
   glossary: Gloss[];
   model: string;
   readings?: ReadingAnswer[];
+  /** Softening-detector issue ids still present (every model softened). */
+  issues?: string[];
 }
 
 export interface ChunkOut {
@@ -95,9 +98,13 @@ export function parseTranslation(text: string, wantLiteral: boolean, direction: 
   const glossary: Gloss[] = asArray(j.glossary)
     .map((g: any) => ({ source: asString(g?.source), target: asString(g?.target) }))
     .filter((g) => g.source && g.target);
-  const out = { translation, literal: wantLiteral ? literalRaw || null : null, notes, uncertainty, glossary };
-  // Persian orthography repair (no-op on Japanese text).
-  return normalizePersianDeep(out);
+  const out = normalizePersianDeep({ translation, literal: wantLiteral ? literalRaw || null : null, notes, uncertainty, glossary });
+  return out;
+}
+
+/** Drops notes that claim a rendering the translation does not contain (e.g. a note saying «اسب‌احمق» for スズメ). */
+export function truthfulNotes(notes: Note[], source: string, translation: string, literal: string | null, direction: "ja-fa" | "fa-ja"): Note[] {
+  return notes.filter((n) => !noteContradicts(n.note_fa, source, translation, literal, direction));
 }
 
 function ratioBounds(direction: "ja-fa" | "fa-ja"): [number, number] {
@@ -176,6 +183,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
   const uncertainty: Uncertainty[] = [];
   const modelsUsed: Record<string, number> = {};
   let fatal: ClassifiedError | null = null;
+  let softenedLeft = false;
   let prev: { source: string; translation: string } | null = null;
   const errors: ClassifiedError[] = [];
 
@@ -200,10 +208,17 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
           return p && { ...p, readings: parseReadingAnswers(txt, queries, wantGlossFa).answers };
         },
         { timeoutMs: LIMITS.translateTimeoutMs },
+        undefined,
+        (p) => {
+          const lost = softenedTerms(source, p.translation, direction);
+          return lost.length ? { issues: lost.map((l) => l.id), hint: softenedHint(lost) } : null;
+        },
       );
       const v = r.value;
       return {
         ...v,
+        notes: truthfulNotes(v.notes, source, v.translation, v.literal, direction),
+        issues: r.issues,
         translation: alignLineStructure(source, v.translation),
         literal: v.literal === null ? null : alignLineStructure(source, v.literal),
         model: r.model.id,
@@ -222,6 +237,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
           uncertainty: parts.flatMap((p) => p.uncertainty),
           glossary: parts.flatMap((p) => p.glossary),
           readings: parts.flatMap((p) => p.readings ?? []),
+          issues: parts.flatMap((p) => p.issues ?? []),
           model: parts[0].model,
         };
       }
@@ -263,6 +279,8 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
         }
         if (masked(piece)) warnings.push(`بخش ${c.index + 1}: مدل بعضی واژه‌ها را با علامت پوشانده بود (سانسور)؛ این خلاف قاعده‌ی برنامه است. دوباره امتحان کنید یا مدل دیگری را اول بگذارید.`);
       }
+      if (piece.issues?.length) softenedLeft = true;
+      if (piece.issues?.length) warnings.push(`بخش ${c.index + 1}: ممکن است بعضی واژه‌های رکیک/صریح ملایم‌تر یا حذف شده باشند (${piece.issues.join("، ")})؛ همه‌ی مدل‌ها امتحان شدند و کامل‌ترین ترجمه آمده است.`);
       if (qa.linesShort) warnings.push(`بخش ${c.index + 1}: تعداد خطوط ترجمه (${qa.tr}) کمتر از متن اصلی (${qa.src}) است؛ ممکن است خطی ادغام یا جا افتاده باشد. متن اصلی را با ترجمه مقایسه کنید.`);
       if (qa.ratioOff) warnings.push(`بخش ${c.index + 1}: طول ترجمه نسبت به متن اصلی غیرعادی است (نسبت ${qa.ratio.toFixed(2)})؛ احتمال جاافتادگی یا افزوده شدن مطلب هست.`);
       modelsUsed[piece.model] = (modelsUsed[piece.model] ?? 0) + 1;
@@ -336,7 +354,8 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
   };
 
   // ---------- cache (only complete results; respects the free-plan KV write budget) ----------
-  if (okCount === out.length) {
+  // A softened answer (every model euphemized something) is not cached, so a later request tries again.
+  if (okCount === out.length && !softenedLeft) {
     try {
       if ((await kvWritesToday(d.kv)) < d.kvWriteBudget) {
         await d.kv.put(cacheKey, JSON.stringify(body), { expirationTtl: LIMITS.cacheTtlSec });
