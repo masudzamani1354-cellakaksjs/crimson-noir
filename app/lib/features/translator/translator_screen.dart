@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../audio/widgets/voice_picker.dart';
 import '../../app/theme.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/models/models.dart';
@@ -40,6 +41,7 @@ class TranslatorScreen extends StatelessWidget {
             onPressed: () => context.push('/manga'),
             icon: const Icon(Icons.auto_stories_outlined),
           ),
+          const VoiceMenuButton(),
           const NetIndicator(compact: true),
         ],
       ),

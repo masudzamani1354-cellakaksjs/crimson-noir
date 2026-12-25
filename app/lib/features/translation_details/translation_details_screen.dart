@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../audio/widgets/voice_picker.dart';
 import '../../app/theme.dart';
 import '../../core/services.dart';
 import '../../core/storage/app_database.dart';
@@ -68,6 +69,7 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
       appBar: AppBar(
         title: const Text('جزئیات ترجمه'),
         actions: [
+          const VoiceMenuButton(),
           FutureBuilder<HistoryEntry?>(
             future: _f,
             builder: (context, s) => s.data == null

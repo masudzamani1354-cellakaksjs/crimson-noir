@@ -4,6 +4,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'voice_models.dart';
+
 /// Engine a character speaks with. `auto` = bundled clip → on-device VOICEVOX → Gemini (if chosen) → phone.
 enum VoiceEngine { auto, voicevox, gemini, geminiLite, phone }
 
@@ -59,6 +61,28 @@ class VoicePrefs extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The app-wide on-device voice (a speaker/style from a downloaded model), or null for the catalog voice
+  /// ([selection]). When set, every Japanese line that is not a story character's own voice is synthesised on
+  /// the phone with it (cached), instead of the bundled pre-rendered clip.
+  PackVoice? get packVoice {
+    final raw = _p.getString('voice.pack');
+    if (raw == null) return null;
+    try {
+      return PackVoice.fromJson(jsonDecode(raw));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> setPackVoice(PackVoice? v) async {
+    if (v == null) {
+      await _p.remove('voice.pack');
+    } else {
+      await _p.setString('voice.pack', jsonEncode(v.toJson()));
+    }
+    notifyListeners();
+  }
+
   /// Fall back to the phone's TTS when quota runs out or an engine fails (default ON).
   bool get phoneFallback => _p.getBool('voice.fallback') ?? true;
   Future<void> setPhoneFallback(bool v) async {
@@ -66,8 +90,9 @@ class VoicePrefs extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// On-device VOICEVOX (experimental flag; native code untested on a real phone at build time).
-  bool get onDevice => _p.getBool('voice.ondevice') ?? false;
+  /// On-device VOICEVOX. ON by default since 2026-12-25: it is used only when the engine, the dictionary and the
+  /// voice model are on the phone, and any failure falls through to the next engine.
+  bool get onDevice => _p.getBool('voice.ondevice') ?? true;
   Future<void> setOnDevice(bool v) async {
     await _p.setBool('voice.ondevice', v);
     notifyListeners();

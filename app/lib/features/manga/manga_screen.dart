@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
+import '../../audio/widgets/voice_picker.dart';
 import '../../app/theme.dart';
 import '../../core/models/models.dart';
 import '../../core/services.dart';
@@ -29,7 +30,7 @@ class MangaScreen extends StatelessWidget {
             const Flexible(child: Text('مانگا و داستان', maxLines: 1, overflow: TextOverflow.ellipsis)),
           ],
         ),
-        actions: const [NetIndicator(compact: true)],
+        actions: const [VoiceMenuButton(), NetIndicator(compact: true)],
       ),
       body: TranslatorBody(
         controller: TranslatorController.manga,

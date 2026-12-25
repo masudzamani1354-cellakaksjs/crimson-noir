@@ -8,8 +8,8 @@ import '../../app/theme.dart';
 import '../../audio/engines/voicevox_device.dart';
 import '../../audio/engines/voicevox_ffi.dart';
 import '../../audio/packs.dart';
+import '../../audio/voice_models.dart';
 import '../../audio/voice_service.dart';
-import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../packs/packs_screen.dart';
@@ -25,6 +25,8 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
   Set<String> _installed = {};
   final Map<String, double> _dl = {};
   String? _testResult;
+  Map<String, List<VvmSpeaker>> _table = {};
+  Map<String, int> _sizes = {};
 
   @override
   void initState() {
@@ -63,6 +65,8 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
   }
 
   Future<void> _refresh() async {
+    final t = await VoiceModels.table();
+    final sz = await VoiceModels.sizesMb();
     final s = await VoicevoxDevice.instance.shipped();
     Set<String> inst = {};
     if (s) {
@@ -74,6 +78,8 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
       setState(() {
         _shipped = s;
         _installed = inst;
+        _table = t;
+        _sizes = sz;
       });
     }
   }
@@ -95,7 +101,9 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
     final vs = VoiceService.maybe;
     if (vs == null) return Scaffold(appBar: AppBar(title: const Text('صدا')), body: const Center(child: Text('سرویس صدا در دسترس نیست.')));
     final cat = vs.catalog;
-    final vvms = {for (final s in cat.slots) for (final e in s.emotions.values) e.vvm}.toList()..sort((a, b) => (int.tryParse(a.split('.').first) ?? 999).compareTo(int.tryParse(b.split('.').first) ?? 999));
+    // every model of the VOICEVOX release (vvm_metas.json), plus any the catalog uses
+    final vvms = {..._table.keys, for (final s in cat.slots) for (final e in s.emotions.values) e.vvm}.toList()
+      ..sort((a, b) => (a.startsWith('n') ? 1000 : int.tryParse(a.split('.').first) ?? 999).compareTo(b.startsWith('n') ? 1000 : int.tryParse(b.split('.').first) ?? 999));
     return Scaffold(
       appBar: AppBar(title: const Text('صدا')),
       body: ListenableBuilder(
@@ -120,11 +128,11 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             SwitchListTile(
               value: vs.prefs.onDevice,
               onChanged: _shipped == true ? (v) => _setOnDevice(vs, v) : null,
-              title: const Text('موتور VOICEVOX روی گوشی (آزمایشی)'),
+              title: const Text('موتور VOICEVOX روی گوشی'),
               subtitle: Text(_shipped == null
                   ? '…'
                   : _shipped!
-                      ? 'هر جمله‌ای، بدون اینترنت و بی‌محدودیت. ${_installed.length} مدل صدا روی گوشی.'
+                      ? 'هر جمله‌ای، بدون اینترنت و بی‌محدودیت. ${_installed.length} مدل صدا روی گوشی؛ همه‌ی صداهایشان در «انتخاب صدا» (آیکن بلندگو در هر صفحه) هستند.'
                       : 'این نسخه‌ی برنامه موتور روی گوشی را ندارد.'),
             ),
             if (_shipped == true) ...[
@@ -138,10 +146,12 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                     ListTile(
                       dense: true,
                       title: Text(v),
-                      subtitle: Text([
-                        for (final s in cat.slots)
-                          if (s.emotions.values.any((e) => e.vvm == v)) s.speaker,
-                      ].toSet().join('، ')),
+                      subtitle: Text(
+                        (_table[v]?.map((sp) => '${sp.name} (${sp.styles.length})').join('، ')) ??
+                            [for (final s in cat.slots) if (s.emotions.values.any((e) => e.vvm == v)) s.speaker].toSet().join('، '),
+                        textDirection: TextDirection.ltr,
+                        textAlign: TextAlign.right,
+                      ),
                       trailing: _installed.contains(v)
                           ? Icon(Icons.check_circle_rounded, color: CN.audio)
                           : _dl.containsKey(v)
@@ -157,7 +167,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                                     _dl.remove(v);
                                     await _refresh();
                                   },
-                                  child: Text('${cat.vvmSizesMb[v] ?? 60} MB'),
+                                  child: Text('${_sizes[v] ?? cat.vvmSizesMb[v] ?? 60} MB'),
                                 ),
                     ),
                 ]),
@@ -173,11 +183,10 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             const SizedBox(height: 8),
             ListTile(
               leading: Icon(Icons.record_voice_over_rounded, color: CN.audio),
-              title: const Text('انتخاب صدا: جنسیت / سن / حالت / افکت / موتور'),
-              subtitle: Text('${cat.slotLabelFa(cat.slot(vs.prefs.selection.slot))} / ${cat.emotionsFa[vs.prefs.selection.emotion]}'),
-              onTap: () => showVoicePicker(context),
+              title: const Text('انتخاب صدا (برای همه‌ی صفحه‌ها)'),
+              subtitle: Text('${vs.prefs.packVoice?.labelFa ?? cat.slotLabelFa(cat.slot(vs.prefs.selection.slot))} / ${cat.emotionsFa[vs.prefs.selection.emotion]}'),
+              onTap: () => showVoicePicker(context).then((_) => _refresh()),
             ),
-            const Padding(padding: EdgeInsets.symmetric(horizontal: 12), child: AudioControls()),
             ListTile(
               leading: Icon(Icons.favorite_rounded, color: CN.primary),
               title: const Text('اعتبار صداها (Credits)'),
@@ -204,12 +213,26 @@ class CreditsScreen extends StatelessWidget {
           const SizedBox(height: 8),
           for (final (credit, role) in cat?.credits ?? const <(String, String)>[])
             ListTile(dense: true, leading: Icon(Icons.record_voice_over_rounded, color: CN.audio), title: Text(credit, textDirection: TextDirection.ltr), subtitle: Text(role)),
+          FutureBuilder<Map<String, List<VvmSpeaker>>>(
+            future: VoiceModels.table(),
+            builder: (context, snap) {
+              final names = <String>{for (final l in (snap.data ?? const <String, List<VvmSpeaker>>{}).values) for (final sp in l) sp.name}
+                ..removeAll({for (final (c, _) in cat?.credits ?? const <(String, String)>[]) c.replaceFirst('VOICEVOX:', '')});
+              if (names.isEmpty) return const SizedBox.shrink();
+              return ListTile(
+                dense: true,
+                leading: Icon(Icons.library_music_rounded, color: CN.audio),
+                title: const Text('صداهای دانلودی (انتخاب صدا)'),
+                subtitle: Text(names.map((n) => 'VOICEVOX:$n').join('، '), textDirection: TextDirection.ltr, textAlign: TextAlign.right),
+              );
+            },
+          ),
           const Divider(),
           const ListTile(dense: true, title: Text('VOICEVOX CORE 0.17.1 · ONNX Runtime (VOICEVOX build) · Open JTalk dictionary'), subtitle: Text('https://voicevox.hiroshiba.jp — MIT / modified BSD; voice models under each character\'s terms')),
           const ListTile(dense: true, title: Text('Gemini TTS (اختیاری، آنلاین)'), subtitle: Text('gemini-3.8-flash-tts · gemini-3.8-flash-lite-tts')),
           const ListTile(dense: true, title: Text('فهرست گرامر JLPT'), subtitle: Text('JLPTsensei.com (فهرست نکات N5–N1)')),
           const ListTile(dense: true, title: Text('افکت‌ها'), subtitle: Text('پردازش صدای خود برنامه (Dart DSP)، روی گوشی و رایگان')),
-          const ListTile(dense: true, title: Text('آیدل مجازی'), subtitle: Text('صدای VOICEVOX:春歌ナナ با افکت دیجیتال؛ هیچ صدای هاتسونه میکو یا شبیه‌سازی آن استفاده نشده است.')),
+          const ListTile(dense: true, title: Text('آیدل مجازی'), subtitle: Text('صدای VOICEVOX:冥鳴ひまり (پخته و آرام)؛ هیچ صدای هاتسونه میکو یا شبیه‌سازی آن استفاده نشده است.')),
         ],
       ),
     );

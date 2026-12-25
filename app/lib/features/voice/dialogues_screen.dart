@@ -9,6 +9,7 @@ import '../../audio/voice_catalog.dart';
 import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
+import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'content.dart';
 
@@ -33,7 +34,7 @@ class DialoguesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('دیالوگ‌ها و داستان‌ها')),
+      appBar: AppBar(title: const Text('دیالوگ‌ها و داستان‌ها'), actions: const [VoiceMenuButton()]),
       body: FutureBuilder<Map<String, dynamic>>(
         future: ContentStore.load('dialogues'),
         builder: (context, snap) {
@@ -112,7 +113,7 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
         if (pb.key != l['ja'] && !done.isCompleted) done.complete();
       }
 
-      await vs.speak(SpeakRequest(l['ja'] as String, clipId: l['id'] as String, voice: _sel(l)));
+      await vs.speak(SpeakRequest(l['ja'] as String, clipId: l['id'] as String, voice: _sel(l), character: true));
       vs.state.addListener(listener);
       await done.future.timeout(const Duration(seconds: 30), onTimeout: () {});
       vs.state.removeListener(listener);
@@ -137,7 +138,7 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
   Widget build(BuildContext context) {
     final cat = VoiceCatalog.cached;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.dialogue['title_fa'] as String)),
+      appBar: AppBar(title: Text(widget.dialogue['title_fa'] as String), actions: const [VoiceMenuButton()]),
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
@@ -150,8 +151,6 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
               label: Text(_playingAll ? 'توقف' : 'پخش کامل'),
             ),
           ]),
-          const SizedBox(height: 6),
-          const AudioControls(compact: true),
           const SizedBox(height: 10),
           for (final (i, l) in _lines.indexed)
             AnimatedContainer(
@@ -179,7 +178,7 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
                   ),
                 ]),
                 const SizedBox(height: 4),
-                KaraokeBlock(japanese: l['ja'] as String, persian: l['fa'] as String, tokens: tokensFromJson(l['tok'] as List?), clipId: l['id'] as String, voice: _sel(l), jaSize: 18),
+                KaraokeBlock(japanese: l['ja'] as String, persian: l['fa'] as String, tokens: tokensFromJson(l['tok'] as List?), clipId: l['id'] as String, voice: _sel(l), character: true, jaSize: 18),
               ]),
             ).stagger(i),
         ],

@@ -6,6 +6,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../audio/widgets/speak.dart';
+import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'content.dart';
@@ -27,6 +28,7 @@ class GrammarScreen extends StatelessWidget {
           child: Scaffold(
             appBar: AppBar(
               title: const Text('گرامر ژاپنی (JLPT)'),
+              actions: const [VoiceMenuButton()],
               bottom: TabBar(indicatorColor: CN.primary, tabs: [
                 for (final l in levels)
                   Tab(text: '$l  ${pts.where((p) => p['level'] == l && p['ready'] == true).length}/${pts.where((p) => p['level'] == l).length}'),
@@ -128,7 +130,7 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
     final reg = (regs[_reg] as Map).cast<String, dynamic>();
     final kanjiInAnswer = (exr['answer_ja'] as String).characters.where((c) => RegExp(r'[\u4e00-\u9fff\u3041-\u3096\u30a1-\u30fa]').hasMatch(c)).toSet().toList();
     return Scaffold(
-      appBar: AppBar(title: Text('${pt['level']} · ${pt['pattern']}')),
+      appBar: AppBar(title: Text('${pt['level']} · ${pt['pattern']}'), actions: const [VoiceMenuButton()]),
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
@@ -147,7 +149,6 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
             title: 'مثال‌ها',
             initiallyExpanded: true,
             child: Column(children: [
-              const AudioControls(compact: true),
               for (final e in ex)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),

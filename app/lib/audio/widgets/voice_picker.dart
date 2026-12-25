@@ -1,20 +1,47 @@
-// Voice picker: an iOS-style grouped settings table — جنسیت / سن / حالت گفتار / افکت / موتور — each row with its
-// own preview button; the selected row gets a light-purple rounded-rectangle outline.
+// The ONE voice picker of the app (user feedback 2026-12-25): every screen that plays audio has a single small
+// speaker icon ([VoiceMenuButton]) that opens this frosted-glass sheet; the choice applies app-wide.
+// Sections: the current voice with preview, slow / loop / repeat, every speaker × style of the DOWNLOADED voice
+// models (on-device VOICEVOX, recommended natural voices first, each with preview), the ready-made catalog voices
+// (gender / age / special), speaking style (emotion), effect and engine.
+import 'dart:ui' as ui;
+
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../dsp/effects.dart';
+import '../engines/voicevox_device.dart';
 import '../voice_catalog.dart';
+import '../voice_models.dart';
 import '../voice_prefs.dart';
 import '../voice_service.dart';
 import 'speak.dart';
 
-/// Preview of a voice: its emotion's sentence, played from the bundled clip of exactly that slot × emotion when
-/// there is no effect (offline, the real voice), otherwise synthesised through the normal engine chain.
+/// Preview of a catalog voice: its emotion's sentence, played from the bundled clip of exactly that slot × emotion when
+/// there is no effect (offline, the real voice), otherwise synthesised through the normal engine chain. It always
+/// previews the catalog voice itself, even while a downloaded voice is the app-wide choice.
 SpeakRequest previewRequest(VoiceCatalog cat, VoiceSelection v, String key) {
   final (ja, clip, emo) = cat.preview(v.slot, v.emotion);
-  return SpeakRequest(ja, key: key, clipId: clip, voice: v.copyWith(emotion: emo));
+  return SpeakRequest(ja, key: key, clipId: clip, voice: v.copyWith(emotion: emo), character: true);
+}
+
+/// Preview of a downloaded on-device voice (synthesised on the phone).
+SpeakRequest packPreviewRequest(VoiceCatalog cat, PackVoice v, VoiceSelection sel) {
+  final ja = cat.previewJa[sel.emotion] ?? cat.previewJa['neutral'] ?? 'これは日本語の練習です。';
+  return SpeakRequest(ja, key: 'preview:pack:${v.id}', pack: v, voice: sel);
+}
+
+/// Every voice of the downloaded models (empty when this build has no on-device engine or nothing is downloaded).
+Future<List<PackVoice>> installedPackVoices() async {
+  try {
+    if (!await VoicevoxDevice.instance.shipped()) return const [];
+    final dir = await VoicevoxDevice.instance.modelsDir();
+    final inst = await VoicevoxDevice.instance.installedModels();
+    if (inst.isEmpty) return const [];
+    return await VoiceModels.voices(inst, modelsDir: dir);
+  } catch (_) {
+    return const [];
+  }
 }
 
 Future<void> showVoicePicker(BuildContext context) {
@@ -25,16 +52,73 @@ Future<void> showVoicePicker(BuildContext context) {
     useRootNavigator: true,
     useSafeArea: true,
     isScrollControlled: true,
-    backgroundColor: CN.bg,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(24))),
-    builder: (_) => FractionallySizedBox(heightFactor: 0.92, child: VoicePicker(service: vs)),
+    elevation: 0,
+    backgroundColor: Colors.transparent,
+    barrierColor: CN.bg.withValues(alpha: 0.28),
+    builder: (_) => FractionallySizedBox(heightFactor: 0.9, child: FrostedSheet(child: VoicePicker(service: vs))),
   );
 }
 
-class VoicePicker extends StatelessWidget {
-  const VoicePicker({super.key, required this.service, this.embedded = false});
+/// Apple-like frosted glass: the page behind blurs through a translucent, rounded surface with a hairline edge.
+class FrostedSheet extends StatelessWidget {
+  const FrostedSheet({super.key, required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) {
+    const r = BorderRadius.vertical(top: Radius.circular(28));
+    return ClipRRect(
+      borderRadius: r,
+      child: BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 26, sigmaY: 26),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: r,
+            color: CN.surface.withValues(alpha: 0.74),
+            border: Border.all(color: CN.text.withValues(alpha: 0.10), width: 0.8),
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [CN.text.withValues(alpha: 0.06), CN.surface.withValues(alpha: 0.0)],
+            ),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
+/// The single small speaker icon for an AppBar: opens the frosted voice picker (app-wide choice).
+class VoiceMenuButton extends StatelessWidget {
+  const VoiceMenuButton({super.key});
+  @override
+  Widget build(BuildContext context) {
+    if (VoiceService.maybe == null) return const SizedBox.shrink();
+    return IconButton(
+      key: const Key('voice-menu'),
+      tooltip: 'انتخاب صدا',
+      icon: Icon(Icons.volume_up_rounded, color: CN.audio),
+      onPressed: () => showVoicePicker(context),
+    );
+  }
+}
+
+class VoicePicker extends StatefulWidget {
+  const VoicePicker({super.key, required this.service, this.embedded = false, this.installedLoader});
   final VoiceService service;
   final bool embedded;
+
+  /// Loads the downloaded voices (tests pass their own).
+  final Future<List<PackVoice>> Function()? installedLoader;
+
+  @override
+  State<VoicePicker> createState() => _VoicePickerState();
+}
+
+class _VoicePickerState extends State<VoicePicker> {
+  late final Future<List<PackVoice>> _installed = (widget.installedLoader ?? installedPackVoices)();
+
+  VoiceService get service => widget.service;
 
   @override
   Widget build(BuildContext context) {
@@ -43,53 +127,65 @@ class VoicePicker extends StatelessWidget {
       listenable: service.prefs,
       builder: (context, _) {
         final sel = service.prefs.selection;
+        final pack = service.prefs.packVoice;
         final slot = cat.slot(sel.slot);
         final engine = service.prefs.engineFor(slot.id);
-        void set(VoiceSelection s) {
+        void set(VoiceSelection s, {bool slotChosen = false}) {
           // children never get "sultry": move to neutral when switching to a child voice
           final target = cat.slot(s.slot);
           service.prefs.setSelection(target.emotions.containsKey(s.emotion) ? s : s.copyWith(emotion: 'neutral'));
+          if (slotChosen && service.prefs.packVoice != null) service.prefs.setPackVoice(null);
         }
 
         final summary = [
-          cat.slotLabelFa(slot),
+          pack?.labelFa ?? cat.slotLabelFa(slot),
           cat.emotionsFa[sel.emotion] ?? sel.emotion,
           if (sel.effect != 'none') effectById(sel.effect)?.fa ?? sel.effect,
         ].join(' / ');
         return Directionality(
           textDirection: TextDirection.rtl,
           child: ListView(
-            padding: EdgeInsets.fromLTRB(16, embedded ? 8 : 12, 16, sheetBottomInset(context)),
+            padding: EdgeInsets.fromLTRB(16, widget.embedded ? 8 : 10, 16, sheetBottomInset(context)),
             children: [
-              if (!embedded)
-                Center(child: Container(width: 44, height: 5, margin: const EdgeInsets.only(bottom: 12), decoration: BoxDecoration(color: CN.text.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(3)))),
-              Text('انتخاب صدا', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800)),
-              const SizedBox(height: 6),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
+              if (!widget.embedded)
+                Center(child: Container(width: 40, height: 5, margin: const EdgeInsets.only(bottom: 12), decoration: BoxDecoration(color: CN.text.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(3)))),
+              Row(children: [
+                Expanded(child: Text('انتخاب صدا', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
+                Text('برای همه‌ی صفحه‌ها', style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+              ]),
+              const SizedBox(height: 8),
+              _Glass(
                 child: Row(children: [
-                  Expanded(child: Text(summary, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
-                  SpeakButton(request: () => previewRequest(cat, sel, 'preview:current')),
+                  Expanded(child: Text(summary, key: const Key('voice-summary'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
+                  SpeakButton(request: () => pack != null ? packPreviewRequest(cat, pack, sel) : previewRequest(cat, sel, 'preview:current')),
                 ]),
               ),
               Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text('شخصیت: ${slot.speaker} — ${slot.credit}', style: TextStyle(fontSize: 11.5, color: CN.text.withValues(alpha: 0.6))),
+                padding: const EdgeInsets.only(top: 6, bottom: 4),
+                child: Text(
+                  pack != null ? 'صدای روی گوشی (VOICEVOX:${pack.speaker}) — هر جمله روی خود گوشی ساخته می‌شود.' : 'شخصیت: ${slot.speaker} — ${slot.credit}',
+                  style: TextStyle(fontSize: 11.5, color: CN.textFaint),
+                ),
               ),
-              _Section(title: 'جنسیت', rows: [
+              const AudioControls(),
+              FutureBuilder<List<PackVoice>>(
+                future: _installed,
+                builder: (context, snap) => _packSection(context, snap.data, pack, sel, cat),
+              ),
+              _Section(title: 'صداهای آماده (جنسیت)', rows: [
                 for (final g in const ['f', 'm'])
                   _Row(
                     label: VoiceCatalog.gendersFa[g]!,
-                    selected: slot.gender == g && slot.age != 'special',
-                    onTap: () => set(sel.copyWith(slot: (cat.find(g, slot.age == 'special' ? 'young' : slot.age) ?? cat.find(g, 'young')!).id)),
+                    selected: pack == null && slot.gender == g && slot.age != 'special',
+                    onTap: () => set(sel.copyWith(slot: (cat.find(g, slot.age == 'special' ? 'young' : slot.age) ?? cat.find(g, 'young')!).id), slotChosen: true),
                     preview: () => previewRequest(cat, sel.copyWith(slot: (cat.find(g, slot.age == 'special' ? 'young' : slot.age) ?? cat.find(g, 'young')!).id), 'preview:g$g'),
                   ),
                 for (final s in cat.slots.where((s) => s.age == 'special'))
                   _Row(
                     label: s.labelFa ?? s.id,
-                    selected: slot.id == s.id,
-                    onTap: () => set(sel.copyWith(slot: s.id)),
+                    subtitle: s.speaker,
+                    selected: pack == null && slot.id == s.id,
+                    onTap: () => set(sel.copyWith(slot: s.id), slotChosen: true),
                     preview: () => previewRequest(cat, sel.copyWith(slot: s.id), 'preview:${s.id}'),
                   ),
               ]),
@@ -99,8 +195,8 @@ class VoicePicker extends StatelessWidget {
                     _Row(
                       label: a.value,
                       subtitle: cat.find(slot.gender, a.key)!.speaker,
-                      selected: slot.age == a.key,
-                      onTap: () => set(sel.copyWith(slot: cat.find(slot.gender, a.key)!.id)),
+                      selected: pack == null && slot.age == a.key,
+                      onTap: () => set(sel.copyWith(slot: cat.find(slot.gender, a.key)!.id), slotChosen: true),
                       preview: () => previewRequest(cat, sel.copyWith(slot: cat.find(slot.gender, a.key)!.id), 'preview:a${a.key}'),
                     ),
               ]),
@@ -109,10 +205,10 @@ class VoicePicker extends StatelessWidget {
                   if (slot.emotions.containsKey(e.key))
                     _Row(
                       label: e.value,
-                      subtitle: slot.emotions[e.key]!.native ? 'سبک اصلی شخصیت' : 'ساخته‌شده با سرعت، زیر و بمی و آهنگ',
+                      subtitle: pack != null ? 'روی صدای انتخابی با سرعت، زیر و بمی و آهنگ' : (slot.emotions[e.key]!.native ? 'سبک اصلی شخصیت' : 'ساخته‌شده با سرعت، زیر و بمی و آهنگ'),
                       selected: sel.emotion == e.key,
                       onTap: () => set(sel.copyWith(emotion: e.key)),
-                      preview: () => previewRequest(cat, sel.copyWith(emotion: e.key), 'preview:e${e.key}'),
+                      preview: () => pack != null ? packPreviewRequest(cat, pack, sel.copyWith(emotion: e.key)) : previewRequest(cat, sel.copyWith(emotion: e.key), 'preview:e${e.key}'),
                     ),
               ]),
               for (final g in kEffectGroupsFa.entries)
@@ -122,10 +218,10 @@ class VoicePicker extends StatelessWidget {
                       label: fx.fa,
                       selected: sel.effect == fx.id,
                       onTap: () => set(sel.copyWith(effect: fx.id)),
-                      preview: () => previewRequest(cat, sel.copyWith(effect: fx.id), 'preview:x${fx.id}'),
+                      preview: () => pack != null ? packPreviewRequest(cat, pack, sel.copyWith(effect: fx.id)) : previewRequest(cat, sel.copyWith(effect: fx.id), 'preview:x${fx.id}'),
                     ),
                 ]),
-              _Section(title: 'موتور صدای این شخصیت', rows: [
+              _Section(title: 'موتور صدای آماده‌ی «${slot.speaker}»', rows: [
                 for (final e in VoiceEngine.values)
                   _Row(
                     label: e.fa,
@@ -135,8 +231,8 @@ class VoicePicker extends StatelessWidget {
               ]),
               const SizedBox(height: 8),
               Text(
-                'افکت‌ها روی خودِ گوشی و رایگان ساخته می‌شوند (روی صدای VOICEVOX روی گوشی یا Gemini). صدای آماده‌ی جمله‌های ثابت با صدای خودش پخش می‌شود.',
-                style: TextStyle(fontSize: 11.5, color: CN.text.withValues(alpha: 0.6), height: 1.7),
+                'افکت‌ها روی خودِ گوشی و رایگان ساخته می‌شوند. با صدای دانلودشده، جمله‌های آماده هم با همان صدا روی گوشی ساخته و ذخیره می‌شوند؛ صدای آماده‌ی جمله‌های ثابت فقط برای صداهای آماده پخش می‌شود.',
+                style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.7),
               ),
             ],
           ),
@@ -144,6 +240,101 @@ class VoicePicker extends StatelessWidget {
       },
     );
   }
+
+  Widget _packSection(BuildContext context, List<PackVoice>? voices, PackVoice? current, VoiceSelection sel, VoiceCatalog cat) {
+    if (voices == null) return const SizedBox.shrink();
+    if (voices.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 14),
+        child: _Glass(
+          child: Row(children: [
+            Icon(Icons.download_for_offline_rounded, color: CN.audio),
+            const SizedBox(width: 10),
+            const Expanded(child: Text('صداهای بیشتر: مدل‌های صدای VOICEVOX را از «تنظیمات ← صدا» دانلود کنید تا اینجا با پیش‌نمایش دیده شوند.', style: TextStyle(fontSize: 12.5, height: 1.7))),
+          ]),
+        ),
+      );
+    }
+    final rec = voices.where((v) => kRecommendedVoices.contains(v.id)).toList();
+    final bySpeaker = <String, List<PackVoice>>{};
+    for (final v in voices) {
+      (bySpeaker[v.speaker] ??= []).add(v);
+    }
+    Widget chip(PackVoice v, {bool showSpeaker = false}) {
+      final on = current == v;
+      return Container(
+        key: Key('pack-${v.id}'),
+        decoration: BoxDecoration(
+          color: on ? VoiceColors.pickerOutline.withValues(alpha: 0.12) : CN.surface.withValues(alpha: 0.55),
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: on ? VoiceColors.pickerOutline : CN.text.withValues(alpha: 0.10), width: on ? 1.6 : 1),
+        ),
+        child: Row(mainAxisSize: MainAxisSize.min, children: [
+          InkWell(
+            borderRadius: BorderRadius.circular(14),
+            onTap: () => service.prefs.setPackVoice(v),
+            child: Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
+              child: Text(showSpeaker ? v.labelFa : v.styleFa, style: TextStyle(fontSize: 13.5, fontWeight: on ? FontWeight.w800 : FontWeight.w500)),
+            ),
+          ),
+          SpeakButton(request: () => packPreviewRequest(cat, v, sel), size: 30, tooltip: 'پیش‌نمایش'),
+        ]),
+      );
+    }
+
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
+        child: Text('صداهای دانلودشده روی گوشی (${faCount(voices.length)} صدا)', style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
+      ),
+      _Glass(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          if (rec.isNotEmpty) ...[
+            Text('پیشنهادی: طبیعی و تمیز', style: TextStyle(fontSize: 12, color: CN.accentText, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 6),
+            Wrap(spacing: 8, runSpacing: 8, children: [for (final v in rec) chip(v, showSpeaker: true)]),
+            const SizedBox(height: 12),
+          ],
+          for (final e in bySpeaker.entries) ...[
+            Text(e.key, style: const TextStyle(fontFamily: CN.jaFont, fontSize: 14, fontWeight: FontWeight.w700), textDirection: TextDirection.ltr),
+            const SizedBox(height: 4),
+            Wrap(spacing: 8, runSpacing: 8, children: [for (final v in e.value) chip(v)]),
+            const SizedBox(height: 10),
+          ],
+          if (current != null)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                onPressed: () => service.prefs.setPackVoice(null),
+                icon: const Icon(Icons.undo_rounded),
+                label: const Text('برگشت به صدای آماده'),
+              ),
+            ),
+        ]),
+      ),
+    ]);
+  }
+}
+
+String faCount(int n) {
+  const fa = '۰۱۲۳۴۵۶۷۸۹';
+  return '$n'.replaceAllMapped(RegExp(r'\d'), (m) => fa[int.parse(m[0]!)]);
+}
+
+class _Glass extends StatelessWidget {
+  const _Glass({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: CN.surface.withValues(alpha: 0.55),
+      borderRadius: BorderRadius.circular(16),
+      border: Border.all(color: CN.text.withValues(alpha: 0.07)),
+    ),
+    child: child,
+  );
 }
 
 class _Section extends StatelessWidget {
@@ -156,11 +347,11 @@ class _Section extends StatelessWidget {
     children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
-        child: Text(title, style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.55), fontWeight: FontWeight.w700, letterSpacing: 0.3)),
+        child: Text(title, style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700, letterSpacing: 0.3)),
       ),
       Container(
         padding: const EdgeInsets.symmetric(vertical: 4),
-        decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
+        decoration: BoxDecoration(color: CN.surface.withValues(alpha: 0.55), borderRadius: BorderRadius.circular(16), border: Border.all(color: CN.text.withValues(alpha: 0.07))),
         child: Column(children: [
           for (var i = 0; i < rows.length; i++) ...[
             rows[i],
@@ -198,7 +389,7 @@ class _Row extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
               Text(label, style: TextStyle(fontSize: 15, fontWeight: selected ? FontWeight.w800 : FontWeight.w500)),
-              if (subtitle != null) Text(subtitle!, style: TextStyle(fontSize: 11, color: CN.text.withValues(alpha: 0.5))),
+              if (subtitle != null) Text(subtitle!, style: TextStyle(fontSize: 11, color: CN.textFaint)),
             ]),
           ),
           if (selected) Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Icon(Icons.check_rounded, color: VoiceColors.pickerOutline, size: 20)),

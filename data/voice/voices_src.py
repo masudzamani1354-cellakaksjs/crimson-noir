@@ -12,7 +12,7 @@ Base voices were chosen by measured median F0 (sandbox, same sentence, 2026-12-2
   f_child ずんだもん 393 Hz · f_elem 東北きりたん 267 · f_teen 四国めたん 329 · f_young 九州そら 273 ·
   f_adult 中部つるぎ 240 · f_elder VOICEVOX Nemo 女声6 267 (lowered; no free native elderly female voice) ·
   m_child 満別花丸(ボーイ) 222 · m_elem 白上虎太郎 182 · m_teen 玄野武宏 143 · m_young 剣崎雌雄 149 ·
-  m_adult 青山龍星 113 · m_elder ちび式じい 104 · narrator 雀松朱司 116 · idol 春歌ナナ 366.
+  m_adult 青山龍星 113 · m_elder ちび式じい 104 · narrator 雀松朱司 116 · idol 冥鳴ひまり (was 春歌ナナ 366, too childlike).
 Excluded on purpose: もち子さん (user's rule), No.7 (licence), any Hatsune Miku voice or clone.
 """
 import json, os
@@ -87,7 +87,9 @@ SLOTS = {
 }
 SPECIAL = {
     "narrator": ("雀松朱司", "12.vvm", 52, {}, (0, 1.0, 1.0), "ja-jp-storyteller-5", None, "راوی"),
-    "idol": ("春歌ナナ", "13.vvm", 54, {}, (0.02, 1.03, 1.25), "ja-jp-commercial-3", "idol", "آیدل مجازی"),
+    # 2026-12-25 (user: the old 春歌ナナ idol sounded like a toddler): mature, calm, clear 冥鳴ひまり, no DSP.
+    # Its pre-rendered previews were removed (the app synthesises them on device / online).
+    "idol": ("冥鳴ひまり", "1.vvm", 14, {}, (-0.01, 1.0, 1.0), "ja-jp-commercial-3", None, "آیدل مجازی"),
 }
 # Character credits, as the VOICEVOX terms ask ("VOICEVOX:Name"). Nemo voices: "VOICEVOX Nemo".
 def credit(name):

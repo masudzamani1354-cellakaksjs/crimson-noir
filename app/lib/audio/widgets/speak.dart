@@ -116,7 +116,7 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
   }
 }
 
-/// Repeat ⟳, loop ∞ and slow 🐢 for the last played item, plus the fallback badge.
+/// Repeat ⟳, loop ∞ and slow 🐢 for the last played item, plus the fallback badge (shown inside the voice picker).
 class AudioControls extends StatelessWidget {
   const AudioControls({super.key, this.compact = false});
   final bool compact;
@@ -155,7 +155,6 @@ class AudioControls extends StatelessWidget {
             chip(Icons.replay_rounded, 'تکرار', false, vs.repeat),
             chip(Icons.all_inclusive_rounded, 'حلقه', vs.prefs.loop, () => vs.prefs.setLoop(!vs.prefs.loop)),
             chip(Icons.slow_motion_video_rounded, 'آهسته', vs.prefs.slow, () => vs.prefs.setSlow(!vs.prefs.slow)),
-            chip(Icons.tune_rounded, 'صدا', false, () => showVoicePicker(context)),
             if (pb.fallback) const FallbackBadge(),
             if (pb.error != null)
               Padding(
@@ -198,7 +197,11 @@ class KaraokeBlock extends StatelessWidget {
     this.faSize = 15,
     this.showControls = false,
     this.trailing,
+    this.character = false,
   });
+
+  /// A story character's own voice: the app-wide downloaded voice does not replace it.
+  final bool character;
   final String japanese;
   final String? persian;
   final List<KToken>? tokens;
@@ -211,7 +214,7 @@ class KaraokeBlock extends StatelessWidget {
   final bool showControls;
   final Widget? trailing;
 
-  SpeakRequest _req() => SpeakRequest(japanese, clipId: clipId, clipSlotSuffix: clipSlotSuffix, voice: voice);
+  SpeakRequest _req() => SpeakRequest(japanese, clipId: clipId, clipSlotSuffix: clipSlotSuffix, voice: voice, character: character);
 
   @override
   Widget build(BuildContext context) {

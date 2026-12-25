@@ -3,9 +3,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
-import '../../audio/voice_prefs.dart';
-import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
+import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'content.dart';
 
@@ -16,7 +15,6 @@ class PhrasebookScreen extends StatefulWidget {
 }
 
 class _PhrasebookScreenState extends State<PhrasebookScreen> {
-  String _voice = 'f_young';
   String _q = '';
 
   @override
@@ -30,6 +28,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
           child: Scaffold(
             appBar: AppBar(
               title: const Text('کتابچه‌ی سفر (آفلاین)'),
+              actions: const [VoiceMenuButton()],
               bottom: scen.isEmpty
                   ? null
                   : TabBar(
@@ -51,15 +50,8 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                             onChanged: (v) => setState(() => _q = v.trim()),
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        SegmentedButton<String>(
-                          segments: const [ButtonSegment(value: 'f_young', label: Text('زن')), ButtonSegment(value: 'm_adult', label: Text('مرد'))],
-                          selected: {_voice},
-                          onSelectionChanged: (s) => setState(() => _voice = s.first),
-                        ),
                       ]),
                     ),
-                    const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: AudioControls(compact: true)),
                     Expanded(
                       child: TabBarView(children: [
                         for (final s in scen)
@@ -70,7 +62,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                                 if (_q.isEmpty || (it['fa'] as String).contains(_q) || (it['ja'] as String).contains(_q))
                                   Padding(
                                     padding: const EdgeInsets.only(bottom: 10),
-                                    child: _PhraseCard(line: JaLine.fromJson(it.cast<String, dynamic>()), voice: _voice).stagger(i % 12),
+                                    child: _PhraseCard(line: JaLine.fromJson(it.cast<String, dynamic>())).stagger(i % 12),
                                   ),
                             ],
                           ),
@@ -85,19 +77,19 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
 }
 
 class _PhraseCard extends StatelessWidget {
-  const _PhraseCard({required this.line, required this.voice});
+  const _PhraseCard({required this.line});
   final JaLine line;
-  final String voice;
   @override
   Widget build(BuildContext context) {
-    final sel = (VoiceService.maybe?.prefs.selection ?? const VoiceSelection()).copyWith(slot: voice, emotion: 'neutral', effect: 'none');
+    // the app-wide voice (speaker icon in the app bar); clips exist for the two default voices, other voices are
+    // synthesised (and fall back to a clip offline)
     return Container(
       padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
       decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(16)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(line.fa, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700), textDirection: TextDirection.rtl),
         const SizedBox(height: 6),
-        KaraokeBlock(japanese: line.ja, tokens: line.tokens, clipId: line.id, clipSlotSuffix: true, voice: sel, jaSize: 18),
+        KaraokeBlock(japanese: line.ja, tokens: line.tokens, clipId: line.id, clipSlotSuffix: true, jaSize: 18),
         if (line.en != null) Text(line.en!, style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.5)), textDirection: TextDirection.ltr),
       ]),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
+import '../../audio/widgets/voice_picker.dart';
 import '../../app/theme.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/connectivity/connectivity_service.dart';
@@ -20,7 +21,7 @@ class EntryDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('جزئیات واژه')),
+      appBar: AppBar(title: const Text('جزئیات واژه'), actions: const [VoiceMenuButton()]),
       body: DictGate(
         builder: (context, db, user) {
           final e = db.entry(entryId);
