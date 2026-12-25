@@ -6,6 +6,7 @@
 // added by CI (build-apk.yml), which also writes assets/voicevox/engine.txt; a build without it simply
 // reports the engine as unavailable.
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
@@ -130,6 +131,20 @@ class VoicevoxDevice {
     return VvResult(l[0] as Uint8List, [for (final m in l[1] as List) ((m as List)[0] as String, m[1] as int, m[2] as int)]);
   }
 
+  /// The AudioQuery (Open JTalk accent phrases + the model's predicted per-mora pitch; a devoiced mora has an
+  /// upper-case vowel and pitch 0) for [text] with [style] from [vvm]. Used for the pronunciation rules of
+  /// «جمله‌ی خودم» — real engine data, nothing estimated.
+  Future<Map<String, dynamic>> audioQuery(String text, int style, String vvm) async {
+    await start();
+    final id = _next++;
+    final c = Completer<Object?>();
+    _pending[id] = c;
+    _port!.send([id, p.join(await modelsDir(), vvm), text, style, 'aq']);
+    final r = await c.future.timeout(const Duration(seconds: 60));
+    if (r is List && r.length == 2 && r[0] == 'aq') return jsonDecode(r[1] as String) as Map<String, dynamic>;
+    throw VoicevoxException('audio_query', -1, '$r');
+  }
+
   /// Downloads a voice model from VOICEVOX's public release (progress 0..1), checked against [sha256].
   Future<void> download(String vvm, String urlTemplate, void Function(double) progress, {String? sha256}) async {
     final out = File(p.join(await modelsDir(), vvm));
@@ -227,6 +242,10 @@ void _worker(List<Object?> args) {
     final id = m[0] as int;
     try {
       core.loadModel(m[1] as String);
+      if (m.length == 5 && m[4] == 'aq') {
+        replies.send([id, ['aq', jsonEncode(core.audioQuery(m[2] as String, m[3] as int))]]);
+        return;
+      }
       final r = core.tts(m[2] as String, m[3] as int,
           VvProsody(speed: m[4] as double, pitch: m[5] as double, intonation: m[6] as double, volume: m[7] as double, pause: m.length > 8 ? m[8] as double : 1));
       replies.send([id, [r.wav, [for (final x in r.moras) [x.$1, x.$2, x.$3]]]]);

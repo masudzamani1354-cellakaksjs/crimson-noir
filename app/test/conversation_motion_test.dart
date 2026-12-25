@@ -21,8 +21,7 @@ class _NoSpeech implements SpeechInput {
 }
 
 class _Api implements VoiceApi {
-  _Api({this.ja = 'くそったれ！ふざけんなよ。', this.fa = 'لعنتی! مسخره‌بازی درنیار، عوضی.'});
-  final String ja, fa;
+  static const ja = 'くそったれ！ふざけんなよ。', fa = 'لعنتی! مسخره‌بازی درنیار، عوضی.';
   @override
   Future<Map<String, dynamic>> converse(Map<String, dynamic> body) async => {
     'transcript': body['text'] ?? '',
