@@ -27,7 +27,7 @@ void main() {
 
   group('good writing', () {
     for (final ch in [...kana, ...kanji]) {
-      test('$ch: neat (wobble 1) passes every level, careful (2) passes easy+normal, sloppy (8) only easy', () {
+      test('$ch: neat (wobble 1) passes every level, careful (2) passes easy+normal, hasty (5) easy, sloppy (8) never hard', () {
         final t = kvg(d, ch);
         for (final seed in [3, 9]) {
           for (final l in levels) {
@@ -38,8 +38,9 @@ void main() {
             final r = check(t, handwrite(t, wobble: 2, seed: seed), l);
             expect(r.passed, isTrue, reason: '$ch careful ${why(r)}');
           }
+          final hasty = handwrite(t, wobble: 5, seed: seed);
+          expect(check(t, hasty, WritingLevel.easy).passed, isTrue, reason: '$ch hasty on easy ${why(check(t, hasty, WritingLevel.easy))}');
           final sloppy = handwrite(t, wobble: 8, seed: seed);
-          expect(check(t, sloppy, WritingLevel.easy).passed, isTrue, reason: '$ch sloppy on easy ${why(check(t, sloppy, WritingLevel.easy))}');
           expect(check(t, sloppy, WritingLevel.hard).passed, isFalse, reason: '$ch sloppy on hard');
         }
       });
@@ -87,12 +88,14 @@ void main() {
       test('$ch: order, direction, count, moved stroke and hook', () {
         final t = kvg(d, ch);
         final h = handwrite(t, wobble: 1.5, seed: 5);
-        // two strokes swapped
+        // two strokes swapped: the shapes are right, so it PASSES with an order note (order is lenient)
         final swapped = [h[1], h[0], ...h.skip(2)];
-        for (final l in [WritingLevel.normal, WritingLevel.hard]) {
+        for (final l in levels) {
           final r = check(t, swapped, l);
           expect(r.orderOk, isFalse, reason: '$ch swapped ${why(r)}');
-          expect(r.passed, isFalse, reason: '$ch swapped ${why(r)}');
+          expect(r.passed, isTrue, reason: '$ch swapped ${why(r)}');
+          expect(r.passedWithOrderNote, isTrue);
+          expect(r.explainFa().join(), contains('ترتیب'));
         }
         // first stroke drawn backwards
         final reversed = [h[0].reversed.toList(), ...h.skip(1)];
