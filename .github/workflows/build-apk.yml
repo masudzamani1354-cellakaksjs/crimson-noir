@@ -18,13 +18,9 @@ jobs:
   mecari:
     uses: ./.github/workflows/mecari-android.yml
 
-  # WORLD vocoder for the same-speaker style blend («ترکیب دو حالت»), arm64, from source with the NDK
-  world:
-    uses: ./.github/workflows/world-android.yml
-
   apk:
-    needs: [mecari, world]
-    # the APK still builds if the Mecari or WORLD job failed; it then ships without that engine and the app says so / hides it
+    needs: mecari
+    # the APK still builds if the Mecari job (or the WORLD step) failed; it then ships without that engine and the app says so / hides it
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -222,52 +218,53 @@ jobs:
       # ---------------------------------------------------------------- on-device Mecari (readings + pitch accent)
       # libmecari_capi.so from the mecari job into jniLibs, plus the assets/mecari/engine.txt marker. The model is NOT
       # bundled: the app downloads mecari_readings_pitch.bin on demand («بسته‌های دانلودی»).
+      # Handed over through the Actions CACHE (same key as mecari-android.yml), not an artifact: the account's
+      # artifact storage quota can be full (run 51934765506), which must not drop the engine from the APK.
       - name: Mecari library
         id: mecari_lib
-        continue-on-error: true
-        uses: actions/download-artifact@v4
+        uses: actions/cache/restore@v4
         with:
-          name: mecari-android-arm64
-          path: mecari-out
+          path: native/mecari/out
+          key: mecari-android-arm64-${{ hashFiles('native/mecari/PIN', 'native/mecari/build_android.sh') }}
 
       - name: Mecari into jniLibs
-        if: steps.mecari_lib.outcome == 'success'
+        id: mecari_jni
+        if: steps.mecari_lib.outputs.cache-hit == 'true'
         run: |
           set -euo pipefail
           J=app/android/app/src/main/jniLibs/arm64-v8a; mkdir -p $J
-          (cd mecari-out && sha256sum -c SHA256SUMS)
-          cp mecari-out/libmecari_capi.so $J/
-          sha=$(cut -d' ' -f1 mecari-out/SHA256SUMS)
+          (cd native/mecari/out && sha256sum -c SHA256SUMS)
+          cp native/mecari/out/libmecari_capi.so $J/
+          sha=$(cut -d' ' -f1 native/mecari/out/SHA256SUMS)
           echo "Google Mecari (libmecari_capi.so, arm64-v8a, sha256 $sha) · model downloads in the app" > app/assets/mecari/engine.txt
           ls -la $J app/assets/mecari
-          { echo "## Mecari on-device"; echo '```'; ls -la $J/libmecari_capi.so; cat mecari-out/build_info.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## Mecari on-device"; echo '```'; ls -la $J/libmecari_capi.so; cat native/mecari/out/build_info.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Mecari missing
-        if: steps.mecari_lib.outcome != 'success'
+        if: steps.mecari_lib.outputs.cache-hit != 'true'
         run: echo "::warning::Mecari library not available (mecari job failed); this APK has no on-device readings for free text."
 
       # ---------------------------------------------------------------- WORLD (style blend)
-      # libcn_world.so from the world job into jniLibs, plus the assets/voicevox/world.txt marker. Without it the
-      # picker shows no «ترکیب دو حالت» at all.
-      - name: WORLD library
+      # libcn_world.so built here from source with the NDK (native/world/build.sh, ~15 s) into jniLibs, plus the
+      # assets/voicevox/world.txt marker. Without it the picker shows no «ترکیب دو حالت» at all.
+      - name: WORLD into jniLibs
         id: world_lib
         continue-on-error: true
-        uses: actions/download-artifact@v4
-        with:
-          name: world-android-arm64
-          path: world-out
-
-      - name: WORLD into jniLibs
-        if: steps.world_lib.outcome == 'success'
         run: |
           set -euo pipefail
+          export ANDROID_NDK_HOME="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          cat "$ANDROID_NDK_HOME/source.properties"
+          bash native/world/build.sh android world-out
+          f=world-out/libcn_world.so
+          file "$f" | grep -q 'ARM aarch64'
+          nm=$(ls -d "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/*/bin | head -1)/llvm-nm
+          "$nm" -D --defined-only "$f" | grep -E ' T cn_world_morph$'
           J=app/android/app/src/main/jniLibs/arm64-v8a; mkdir -p $J app/assets/voicevox
-          (cd world-out && sha256sum -c SHA256SUMS)
-          cp world-out/libcn_world.so $J/
-          sha=$(cut -d' ' -f1 world-out/SHA256SUMS)
+          cp "$f" $J/
+          sha=$(sha256sum "$f" | cut -d' ' -f1)
           echo "WORLD vocoder (libcn_world.so, arm64-v8a, sha256 $sha, modified BSD: WORLD-LICENSE.txt)" > app/assets/voicevox/world.txt
           cp world-out/WORLD-LICENSE.txt app/assets/voicevox/WORLD-LICENSE.txt
-          { echo "## WORLD on-device"; echo '```'; ls -la $J/libcn_world.so; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          { echo "## WORLD on-device"; echo '```'; ls -la $J/libcn_world.so; echo "sha256 $sha"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: WORLD missing
         if: steps.world_lib.outcome != 'success'

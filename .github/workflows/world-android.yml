@@ -1,6 +1,7 @@
 # WORLD vocoder (M. Morise, modified BSD) + cn_world_morph.cpp → libcn_world.so for Android arm64-v8a, built from
-# source with the Android NDK (native/world/build.sh, pin in native/world/PIN). build-apk.yml calls this workflow and
-# copies the library into jniLibs with the assets/voicevox/world.txt marker («ترکیب دو حالت» in the voice picker).
+# source with the Android NDK (native/world/build.sh, pin in native/world/PIN). This workflow checks the build on
+# branches; build-apk.yml runs the same script inline and copies the library into jniLibs with the
+# assets/voicevox/world.txt marker («ترکیب دو حالت» in the voice picker).
 name: world-android
 
 on:
@@ -49,11 +50,3 @@ jobs:
           "$nm" -D --defined-only "$f" | grep -E ' T (cn_world_morph|cn_world_version)$'
           (cd native/world/out && sha256sum -c SHA256SUMS)
           { echo "## WORLD Android"; echo '```'; ls -la native/world/out; cat native/world/out/SHA256SUMS; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Upload library for the APK job
-        uses: actions/upload-artifact@v4
-        with:
-          name: world-android-arm64
-          path: native/world/out/
-          retention-days: 1
-          if-no-files-found: error

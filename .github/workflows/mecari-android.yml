@@ -1,6 +1,6 @@
 # Google Mecari (reading + pitch-accent predictor, Apache-2.0) for Android arm64-v8a, built from source with the
 # Android NDK (native/mecari/build_android.sh, pins in native/mecari/PIN). build-apk.yml calls this workflow and
-# copies the library into jniLibs; the model itself is NOT bundled (the app downloads it on demand).
+# restores the library from the Actions cache (key below) into jniLibs; the model itself is NOT bundled (the app downloads it on demand).
 # The built library is cached by the hash of the pins and the script, so it is rebuilt only when they change.
 name: mecari-android
 
@@ -62,7 +62,10 @@ jobs:
           cat native/mecari/out/SHA256SUMS
           { echo "## Mecari Android"; echo '```'; ls -la native/mecari/out; cat native/mecari/out/build_info.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Upload library for the APK job
+      # build-apk.yml takes the library from the cache above (same key); this artifact is only a convenience and
+      # must not fail the job when the account's artifact storage quota is full.
+      - name: Upload library (optional)
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: mecari-android-arm64
