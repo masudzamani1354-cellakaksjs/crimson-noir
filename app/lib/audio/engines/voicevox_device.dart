@@ -118,6 +118,28 @@ class VoicevoxDevice {
     }
   }
 
+  /// True once the engine isolate runs (Open JTalk + ONNX runtime loaded).
+  bool get engineWarm => _port != null;
+
+  final Set<String> _warmModels = {};
+
+  /// True once [vvm] has been loaded into the engine (the first synthesis with it no longer pays the load).
+  bool modelWarm(String vvm) => _warmModels.contains(vvm);
+
+  /// Starts the engine and loads [vvm] in the background isolate, so the first play does not pay for it
+  /// (called when a voice is chosen and at app start).
+  Future<void> preload(String vvm) async {
+    if (_warmModels.contains(vvm)) return;
+    await start();
+    final id = _next++;
+    final c = Completer<Object?>();
+    _pending[id] = c;
+    _port!.send([id, p.join(await modelsDir(), vvm), 'load']);
+    final r = await c.future.timeout(const Duration(seconds: 90));
+    if (r is String && r != 'ok') throw VoicevoxException('load', -1, r);
+    _warmModels.add(vvm);
+  }
+
   /// Synthesises [text] with [style] from [vvm] (a file name in the models dir).
   Future<VvResult> tts(String text, int style, String vvm, VvProsody prosody) async {
     await start();
@@ -127,6 +149,7 @@ class VoicevoxDevice {
     _port!.send([id, p.join(await modelsDir(), vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause]);
     final r = await c.future.timeout(const Duration(seconds: 60));
     if (r is String) throw VoicevoxException('tts', -1, r);
+    _warmModels.add(vvm);
     final l = r as List;
     return VvResult(l[0] as Uint8List, [for (final m in l[1] as List) ((m as List)[0] as String, m[1] as int, m[2] as int)]);
   }
@@ -242,6 +265,10 @@ void _worker(List<Object?> args) {
     final id = m[0] as int;
     try {
       core.loadModel(m[1] as String);
+      if (m.length == 3 && m[2] == 'load') {
+        replies.send([id, 'ok']);
+        return;
+      }
       if (m.length == 5 && m[4] == 'aq') {
         replies.send([id, ['aq', jsonEncode(core.audioQuery(m[2] as String, m[3] as int))]]);
         return;

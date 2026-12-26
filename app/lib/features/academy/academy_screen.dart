@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
+import '../../audio/voice_service.dart';
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
@@ -56,6 +57,16 @@ class _KanaGridState extends State<_KanaGrid> {
   void initState() {
     super.initState();
     unawaited(_loadScores());
+    // with a downloaded voice: make every kana of this page in that voice in the background, so taps start at once
+    final vs = VoiceService.maybe;
+    if (vs != null && vs.prefs.packVoice != null) {
+      unawaited(vs.prefetch([
+        for (final s in kanaSections)
+          for (final row in s.rows)
+            for (final k in row)
+              if (k != null) kanaSound(_forScript(k)).speak,
+      ]));
+    }
   }
 
   Future<void> _loadScores() async {

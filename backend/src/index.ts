@@ -6,6 +6,7 @@ import { errorBody, makeError } from "./errors";
 import { handleAnalyze } from "./analyze";
 import { handleConverse } from "./converse";
 import { handleTts } from "./tts";
+import { handleTtsNeural } from "./tts_neural";
 import { checkToken, handleSetup } from "./auth";
 import { handleDictionaryExplain } from "./dictionary";
 import { handleHealth } from "./health";
@@ -78,7 +79,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return finish(json(r.body, r.status));
     }
 
-    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse"];
+    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse", "/v1/tts-neural"];
     if (!known.includes(path)) {
       const e = makeError("not_found", `unknown route ${path}`);
       return json({ ...errorBody(e, requestId), server_version: VERSION }, 404);
@@ -97,6 +98,14 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       recordRequest("router");
       const body = req.method === "GET" ? null : await readBody();
       const r = await handleRouterConfig(kv, req.method, body, requestId);
+      return finish(json(r.body, r.status));
+    }
+
+    if (path === "/v1/tts-neural" && req.method === "POST") {
+      recordRequest("tts-neural");
+      const body = await readBody();
+      if (!body) return badJson();
+      const r = await handleTtsNeural(body, kv, requestId);
       return finish(json(r.body, r.status));
     }
 

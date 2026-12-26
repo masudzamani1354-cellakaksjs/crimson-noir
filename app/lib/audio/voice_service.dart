@@ -15,6 +15,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/api/api_client.dart';
+import 'audio_cache.dart';
 import 'dsp/effects.dart';
 import 'dsp/wav.dart';
 import 'engines/voicevox_device.dart';
@@ -27,8 +28,11 @@ import 'voice_prefs.dart';
 final RegExp _persian = RegExp(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]');
 
 class SpeakRequest {
-  SpeakRequest(this.text, {this.lang = 'ja', this.clipId, this.voice, String? key, this.clipSlotSuffix = false, this.pack, this.character = false})
+  SpeakRequest(this.text, {this.lang = 'ja', this.clipId, this.voice, String? key, this.clipSlotSuffix = false, this.pack, this.character = false, this.neural})
       : key = key ?? text;
+
+  /// Speak with exactly this online neural voice (picker preview), whatever the app-wide choice is.
+  final String? neural;
 
   /// Speak with exactly this downloaded on-device voice (picker preview), whatever the app-wide choice is.
   final PackVoice? pack;
@@ -131,7 +135,7 @@ const Map<String, String> _geminiStyle = {
   'angry': 'angry, harsh',
   'scared': 'scared, trembling',
   'whisper': 'whispering',
-  'sultry': 'low, sultry, teasing (not explicit)',
+  'sultry': 'low, sultry, teasing',
   'sad': 'sad, on the verge of tears',
   'excited': 'very excited, energetic',
   'surprised': 'surprised',
@@ -173,16 +177,125 @@ class VoiceService extends ChangeNotifier {
   /// Test seam for the app-wide on-device voice (a style of a downloaded model).
   @visibleForTesting
   Future<VvResult> Function(String text, PackVoice voice, String emotion, double rate)? packSynthOverride;
+  /// Test seam: replaces the native engine call inside the cached synthesis (keeps the caches in the path).
+  @visibleForTesting
+  Future<VvResult> Function(String text, int style, String vvm, VvProsody pr)? engineTtsOverride;
+
+  /// Test seam: whether the on-device engine is already running with the model loaded.
+  @visibleForTesting
+  bool Function(String vvm)? engineWarmOverride;
+
+  /// Final audio (effects applied) of recent plays, keyed by voice + text + prosody + effects.
+  final AudioLru memCache = AudioLru();
+  DiskAudioCache? _disk;
+
+  /// Time to first sound of the last play (speak() → player start), for logs and tests.
+  int? lastTtfsMs;
+  Stopwatch? _ttfs;
+
+  /// Max wait for an online voice before falling back to the next engine.
+  Duration onlineTimeout = const Duration(seconds: 8);
+
   SpeakRequest? _last;
   int _gen = 0;
   bool? _deviceShipped;
+  int _prefetchGen = 0;
 
   static Future<VoiceService> init({VoiceApi? api}) async {
     final s = VoiceService(prefs: await VoicePrefs.load(), catalog: await VoiceCatalog.load(), api: api);
     await s.clips.load();
     await VoiceDescriptions.load();
     _instance = s;
+    // keep the chosen on-device voice warm: load the engine + model now and whenever the voice changes
+    s.prefs.addListener(s._onPrefs);
+    unawaited(s.warmUp());
     return s;
+  }
+
+  PackVoice? _warmed;
+  void _onPrefs() {
+    if (prefs.packVoice != _warmed) unawaited(warmUp());
+  }
+
+  bool _engineWarm(String vvm) => engineWarmOverride?.call(vvm) ?? VoicevoxDevice.instance.modelWarm(vvm);
+
+  /// Starts the on-device engine and loads the chosen voice's model in its background isolate (no-op without
+  /// a downloaded voice or the engine). Never throws.
+  Future<void> warmUp() async {
+    final pack = prefs.packVoice;
+    _warmed = pack;
+    if (pack == null || !prefs.onDevice) return;
+    try {
+      _deviceShipped ??= await VoicevoxDevice.instance.shipped();
+      if (_deviceShipped != true) return;
+      if (!(await VoicevoxDevice.instance.installedModels()).contains(pack.vvm)) return;
+      final sw = Stopwatch()..start();
+      await VoicevoxDevice.instance.preload(pack.vvm);
+      debugPrint('[voice] warm-up ${pack.vvm}: ${sw.elapsedMilliseconds} ms');
+    } catch (e) {
+      debugPrint('[voice] warm-up failed: $e');
+    }
+  }
+
+  Future<DiskAudioCache?> _diskCache() async {
+    if (_disk != null) return _disk;
+    try {
+      return _disk = DiskAudioCache(Directory(p.join((await getTemporaryDirectory()).path, 'vv')));
+    } catch (_) {
+      return null;
+    }
+  }
+
+  List<String> _fxChain(VoiceSelection sel, VoiceSlot? slot) => [
+    if (slot?.dsp != null) 'emotion:${slot!.dsp}',
+    if (catalog.emotionDsp[sel.emotion] != null && sel.effect == 'none') 'emotion:${catalog.emotionDsp[sel.emotion]}',
+    if (sel.effect != 'none') sel.effect,
+  ];
+
+  String _packKey(String text, PackVoice v, VoiceSelection sel, double rate) =>
+      audioKey(['pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, ..._fxChain(sel, null)]);
+
+  /// Synthesises [texts] in the chosen on-device voice in the background, so tapping them later starts at
+  /// once (kana grid, visible items). Sequential, lowest priority (waits while something is loading), stops
+  /// when a newer prefetch starts. No-op without a downloaded voice.
+  Future<int> prefetch(Iterable<String> texts) async {
+    final pack = prefs.packVoice;
+    if (pack == null || !prefs.onDevice) return 0;
+    final my = ++_prefetchGen;
+    final sel = prefs.selection;
+    final rate = prefs.slow ? 0.72 : 1.0;
+    var made = 0;
+    for (final t in texts) {
+      if (my != _prefetchGen) break;
+      if (t.trim().isEmpty || _persian.hasMatch(t)) continue;
+      final key = _packKey(t, pack, sel, rate);
+      if (memCache.contains(key)) continue;
+      while (state.value.loading && my == _prefetchGen) {
+        await Future<void>.delayed(const Duration(milliseconds: 60));
+      }
+      try {
+        final res = await (packSynthOverride ?? _vvPack)(t, pack, sel.emotion, rate);
+        await _finalAudio(key, res.wav, res.moras, sel, null);
+        made++;
+      } catch (_) {
+        break; // engine not available: stop quietly
+      }
+    }
+    return made;
+  }
+
+  /// Applies the effect chain once and keeps the result in the memory cache.
+  Future<CachedAudio> _finalAudio(String key, Uint8List wav, List<(String, int, int)> moras0, VoiceSelection sel, VoiceSlot? slot) async {
+    final chain = _fxChain(sel, slot);
+    var bytes = wav;
+    var moras = moras0;
+    if (chain.isNotEmpty) {
+      bytes = await compute(_applyChain, (bytes, chain));
+      moras = scaleMoras(moras, effectTimeScale(chain));
+    }
+    final a = CachedAudio(bytes, moras);
+    memCache.put(key, a);
+    return a;
   }
 
   AudioPlayer get player => _player ??= AudioPlayer();
@@ -217,8 +330,12 @@ class VoiceService extends ChangeNotifier {
       state.value = Playback(key: r.key, error: 'متن فارسی خوانده نمی‌شود.');
       return;
     }
+    if (state.value.key == r.key && state.value.loading) return; // never start the same item twice
     await stop();
+    _prefetchGen++; // a user play outranks background prefetch
     final gen = ++_gen;
+    _ttfs = Stopwatch()..start();
+    lastTtfsMs = null;
     _last = r;
     final sel = r.voice ?? prefs.selection;
     final slot = catalog.slot(sel.slot);
@@ -227,14 +344,47 @@ class VoiceService extends ChangeNotifier {
     final engine = prefs.engineFor(slot.id);
     final errors = <String>[];
 
+    // -1) «صداهای طبیعی‌تر» online (Edge neural via the backend; unofficial): cached, short timeout, and on any
+    //     failure the normal chain below plays the same text
+    final neural = r.neural ?? (r.character || r.pack != null ? null : prefs.neuralVoice);
+    if (neural != null && r.lang == 'ja' && api is NeuralVoiceApi) {
+      try {
+        final mp3 = await _neural(r.text, neural, rate).timeout(onlineTimeout);
+        if (gen != _gen) return;
+        await _playMp3(gen, r, mp3, 'edge');
+        unawaited(prefs.count('edge'));
+        return;
+      } catch (e) {
+        if (gen != _gen) return;
+        errors.add('Edge: $e');
+      }
+    }
+
     // 0) the app-wide on-device voice from a downloaded model (or the one being previewed): synthesised on the
     //    phone (cached) INSTEAD of the bundled clip, so the chosen voice is heard everywhere.
     final pack = r.pack ?? (r.character ? null : prefs.packVoice);
     if (pack != null && r.lang == 'ja' && (r.pack != null || prefs.onDevice)) {
+      final key = _packKey(r.text, pack, sel, rate);
+      final hit = memCache.get(key);
+      if (hit != null) {
+        await _playFinal(gen, r, hit, 'voicevox', fallback: false);
+        unawaited(prefs.count('voicevox'));
+        return;
+      }
+      // cold engine + a bundled kana clip: play the clip NOW, make the chosen voice ready for the next tap
+      final coldClip = r.clipId != null && r.pack == null && !_engineWarm(pack.vvm) ? clips[r.clipId!] : null;
+      if (coldClip != null) {
+        unawaited(prefs.count('clip'));
+        await _playAsset(gen, r, coldClip, rate, 'clip', fallback: true);
+        unawaited(warmUp().then((_) => prefetch([r.text])));
+        return;
+      }
       try {
         final res = await (packSynthOverride ?? _vvPack)(r.text, pack, sel.emotion, rate);
         if (gen != _gen) return;
-        await _playWav(gen, r, res.wav, res.moras, sel, null, 'voicevox', fallback: false, applyFx: true);
+        final a = await _finalAudio(key, res.wav, res.moras, sel, null);
+        if (gen != _gen) return;
+        await _playFinal(gen, r, a, 'voicevox', fallback: false);
         unawaited(prefs.count('voicevox'));
         return;
       } catch (e) {
@@ -272,7 +422,7 @@ class VoiceService extends ChangeNotifier {
     final gm = engine.geminiModel ?? (engine == VoiceEngine.auto ? 'gemini-3.8-flash-lite-tts' : null);
     if (gm != null && api != null) {
       try {
-        final wav = await _gemini(r.text, slot, sel.emotion, gm, r.lang);
+        final wav = await _gemini(r.text, slot, sel.emotion, gm, r.lang).timeout(onlineTimeout);
         if (gen != _gen) return;
         await _playWav(gen, r, wav, const [], sel, slot, 'gemini', fallback: false, applyFx: true, rate: rate);
         unawaited(prefs.count('gemini'));
@@ -352,25 +502,12 @@ class VoiceService extends ChangeNotifier {
   /// Device synthesis with a disk cache (temp dir «vv/»): the same sentence in the same voice plays instantly
   /// the second time.
   Future<VvResult> _cachedTts(String text, int style, String vvm, VvProsody pr) async {
-    File? wavF, jsonF;
-    try {
-      final dir = Directory(p.join((await getTemporaryDirectory()).path, 'vv'));
-      if (!dir.existsSync()) dir.createSync(recursive: true);
-      final key = sha1.convert(utf8.encode([text, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause].join('|'))).toString();
-      wavF = File(p.join(dir.path, '$key.wav'));
-      jsonF = File(p.join(dir.path, '$key.json'));
-      if (wavF.existsSync() && jsonF.existsSync()) {
-        final m = jsonDecode(jsonF.readAsStringSync()) as List;
-        return VvResult(wavF.readAsBytesSync(), [for (final x in m) ((x as List)[0] as String, (x[1] as num).toInt(), (x[2] as num).toInt())]);
-      }
-    } catch (_) {
-      wavF = jsonF = null;
-    }
-    final r = await VoicevoxDevice.instance.tts(text, style, vvm, pr);
-    try {
-      await wavF?.writeAsBytes(r.wav, flush: true);
-      await jsonF?.writeAsString(jsonEncode([for (final m in r.moras) [m.$1, m.$2, m.$3]]));
-    } catch (_) {}
+    final disk = await _diskCache();
+    final key = audioKey([text, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
+    final hit = disk?.read(key);
+    if (hit != null) return VvResult(hit.wav, hit.moras);
+    final r = await (engineTtsOverride ?? VoicevoxDevice.instance.tts)(text, style, vvm, pr);
+    unawaited(disk?.write(key, CachedAudio(r.wav, r.moras)));
     return r;
   }
 
@@ -388,17 +525,56 @@ class VoiceService extends ChangeNotifier {
     if (!dir.existsSync()) dir.createSync(recursive: true);
     final key = sha1.convert(utf8.encode([text, slot.geminiVoice, emotion, model, lang].join('|'))).toString();
     final f = File(p.join(dir.path, '$key.wav'));
+    final mem = memCache.get('gemini:$key');
+    if (mem != null) return mem.wav;
     if (f.existsSync()) return f.readAsBytes();
     final j = await api!.tts({'text': text, 'voice': slot.geminiVoice ?? 'ja-jp-assistant-4', 'style': _geminiStyle[emotion] ?? '', 'model': model, 'lang': lang});
     final bytes = base64Decode(j['audio_b64'] as String);
-    await f.writeAsBytes(bytes);
+    // a provider that silently left words out is not cached, and the caller falls back to a full engine
+    if (looksTruncated(text, decodeWavDurationMs(bytes))) throw StateError('صدای آنلاین بخشی از متن را نخواند');
+    memCache.put('gemini:$key', CachedAudio(bytes, const []));
+    unawaited(f.writeAsBytes(bytes).then((_) {}, onError: (_) {}));
     return bytes;
+  }
+
+  Future<Uint8List> _neural(String text, String voice, double rate) async {
+    final key = audioKey(['edge', voice, rate, text]);
+    final mem = memCache.get(key);
+    if (mem != null) return mem.wav;
+    final dir = Directory(p.join((await getTemporaryDirectory()).path, 'edge'));
+    final f = File(p.join(dir.path, '$key.mp3'));
+    if (f.existsSync()) return f.readAsBytes();
+    final j = await (api! as NeuralVoiceApi).ttsNeural({'text': text, 'voice': voice, 'rate': ((rate - 1) * 100).round()});
+    final bytes = base64Decode(j['audio_b64'] as String);
+    // MP3 at 48 kbit/s: a reply far too short for the text means words were dropped → fall back, never cache it
+    if (looksTruncated(text, bytes.length * 8 ~/ 48)) throw StateError('صدای آنلاین بخشی از متن را نخواند');
+    memCache.put(key, CachedAudio(bytes, const []));
+    unawaited(() async {
+      try {
+        if (!dir.existsSync()) dir.createSync(recursive: true);
+        await f.writeAsBytes(bytes);
+      } catch (_) {}
+    }());
+    return bytes;
+  }
+
+  Future<void> _playMp3(int gen, SpeakRequest r, Uint8List mp3, String engine) async {
+    final f = File(p.join((await getTemporaryDirectory()).path, 'cn_play_${gen % 4}.mp3'));
+    await f.writeAsBytes(mp3);
+    if (gen != _gen) return;
+    state.value = Playback(key: r.key, loading: true, durMs: mp3.length * 8 ~/ 48, engine: engine);
+    await _listen(gen, r);
+    await player.setPlaybackRate(1.0);
+    _markFirstSound(engine);
+    await player.play(DeviceFileSource(f.path));
+    if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
 
   Future<void> _playAsset(int gen, SpeakRequest r, ClipInfo c, double rate, String engine, {bool fallback = false}) async {
     state.value = Playback(key: r.key, loading: true, moras: c.moras, durMs: c.ms, engine: engine, fallback: fallback);
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
+    _markFirstSound(engine);
     await player.play(AssetSource(c.asset));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
@@ -406,24 +582,34 @@ class VoiceService extends ChangeNotifier {
   Future<void> _playWav(int gen, SpeakRequest r, Uint8List wav, List<(String, int, int)> moras0, VoiceSelection sel, VoiceSlot? slot, String engine, {required bool fallback, bool applyFx = false, double rate = 1.0}) async {
     var bytes = wav;
     var moras = moras0;
-    final chain = <String>[
-      if (slot?.dsp != null) 'emotion:${slot!.dsp}',
-      if (catalog.emotionDsp[sel.emotion] != null && sel.effect == 'none') 'emotion:${catalog.emotionDsp[sel.emotion]}',
-      if (sel.effect != 'none') sel.effect,
-    ];
+    final chain = _fxChain(sel, slot);
     if (applyFx && chain.isNotEmpty) {
       bytes = await compute(_applyChain, (bytes, chain));
       // giant / tiny / glitch change the speech length: keep the karaoke highlight on the word being heard
       moras = scaleMoras(moras, effectTimeScale(chain));
     }
+    if (gen != _gen) return;
+    await _playFinal(gen, r, CachedAudio(bytes, moras), engine, fallback: fallback, rate: rate);
+  }
+
+  /// Plays audio whose effects are already applied (from the memory cache or just made).
+  Future<void> _playFinal(int gen, SpeakRequest r, CachedAudio a, String engine, {required bool fallback, double rate = 1.0}) async {
     final f = File(p.join((await getTemporaryDirectory()).path, 'cn_play_${gen % 4}.wav'));
-    await f.writeAsBytes(bytes, flush: true);
-    final dur = (decodeWavDurationMs(bytes));
-    state.value = Playback(key: r.key, loading: true, moras: moras, durMs: dur, engine: engine, fallback: fallback);
+    await f.writeAsBytes(a.wav);
+    if (gen != _gen) return;
+    state.value = Playback(key: r.key, loading: true, moras: a.moras, durMs: decodeWavDurationMs(a.wav), engine: engine, fallback: fallback);
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
+    _markFirstSound(engine);
     await player.play(DeviceFileSource(f.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
+  }
+
+  void _markFirstSound(String engine) {
+    final sw = _ttfs;
+    if (sw == null || lastTtfsMs != null) return;
+    lastTtfsMs = sw.elapsedMilliseconds;
+    debugPrint('[voice] first sound after $lastTtfsMs ms ($engine)');
   }
 
   Future<void> _listen(int gen, SpeakRequest r) async {
@@ -461,6 +647,7 @@ class VoiceService extends ChangeNotifier {
       }
     });
     state.value = Playback(key: r.key, loading: false, playing: true, engine: 'phone', fallback: fallback);
+    _markFirstSound('phone');
     final res = await t.speak(r.text);
     if (res != 1 && res != null && res != true) throw StateError('TTS گوشی پاسخ نداد');
   }
@@ -481,6 +668,14 @@ Uint8List _applyChain((Uint8List, List<String>) a) {
     x = id.startsWith('emotion:') ? emotionFx(id.substring(8), x, pcm.sampleRate) : (effectById(id)?.run(x, pcm.sampleRate) ?? x);
   }
   return encodeWav(Pcm(x, pcm.sampleRate));
+}
+
+/// True when an online voice clearly left part of [text] out (a provider that silently drops words): less than
+/// 45 ms of audio per kana/kanji. Then the next engine (on-device / phone) speaks the full text.
+bool looksTruncated(String text, int durMs) {
+  final n = RegExp(r'[\u3040-\u30FF\u4E00-\u9FFF]').allMatches(text).length;
+  if (n < 4 || durMs <= 0) return false;
+  return durMs < n * 45;
 }
 
 int decodeWavDurationMs(Uint8List wav) {

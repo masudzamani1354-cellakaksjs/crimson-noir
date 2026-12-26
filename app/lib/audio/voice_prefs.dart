@@ -79,6 +79,20 @@ class VoicePrefs extends ChangeNotifier {
       await _p.remove('voice.pack');
     } else {
       await _p.setString('voice.pack', jsonEncode(v.toJson()));
+      await _p.remove('voice.neural');
+    }
+    notifyListeners();
+  }
+
+  /// «صداهای طبیعی‌تر»: an online Microsoft Edge neural voice ('ja-JP-NanamiNeural' / 'ja-JP-KeitaNeural') used
+  /// app-wide for Japanese; when it fails the normal chain (downloaded voice, clip, phone) plays instead.
+  String? get neuralVoice => _p.getString('voice.neural');
+  Future<void> setNeuralVoice(String? id) async {
+    if (id == null) {
+      await _p.remove('voice.neural');
+    } else {
+      await _p.setString('voice.neural', id);
+      await _p.remove('voice.pack');
     }
     notifyListeners();
   }

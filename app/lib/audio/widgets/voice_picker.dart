@@ -14,6 +14,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../dsp/effects.dart';
 import '../engines/voicevox_device.dart';
 import '../voice_catalog.dart';
+import '../../core/api/api_client.dart';
 import '../voice_descriptions.dart';
 import '../voice_models.dart';
 import '../voice_prefs.dart';
@@ -101,6 +102,8 @@ class VoiceMenuButton extends StatefulWidget {
 
   /// The name shown on the chip: the downloaded voice's speaker, else the catalog voice's speaker.
   static String currentName(VoiceService vs) {
+    final neural = vs.prefs.neuralVoice;
+    if (neural != null) return VoiceDescriptions.cached.edge[neural]?.fa ?? neural;
     final pack = vs.prefs.packVoice;
     if (pack != null && pack.speaker.isNotEmpty) return pack.speaker;
     try {
@@ -278,8 +281,9 @@ class _VoicePickerState extends State<VoicePicker> {
           if (slotChosen && service.prefs.packVoice != null) service.prefs.setPackVoice(null);
         }
 
+        final neural = service.prefs.neuralVoice;
         final summary = [
-          pack?.labelFa ?? cat.slotLabelFa(slot),
+          if (neural != null) '${VoiceDescriptions.cached.edge[neural]?.fa ?? neural} (آنلاین)' else pack?.labelFa ?? cat.slotLabelFa(slot),
           cat.emotionsFa[sel.emotion] ?? sel.emotion,
           if (sel.effect != 'none') effectById(sel.effect)?.fa ?? sel.effect,
         ].join(' / ');
@@ -309,6 +313,7 @@ class _VoicePickerState extends State<VoicePicker> {
                 ),
               ),
               const AudioControls(),
+              _neuralSection(context),
               FutureBuilder<List<PackVoice>>(
                 future: _installed,
                 builder: (context, snap) => _packSection(context, snap.data, pack, sel, cat),
@@ -453,6 +458,68 @@ class _VoicePickerState extends State<VoicePicker> {
                 label: const Text('برگشت به صدای آماده'),
               ),
             ),
+        ]),
+      ),
+    ]);
+  }
+}
+
+/// «صداهای طبیعی‌تر»: Microsoft Edge's neural Japanese voices, online through the app's server. Free but
+/// unofficial (labelled so); when one fails the app plays its own voice instead.
+const List<String> kNeuralVoices = ['ja-JP-NanamiNeural', 'ja-JP-KeitaNeural'];
+
+extension on _VoicePickerState {
+  Widget _neuralSection(BuildContext context) {
+    final current = service.prefs.neuralVoice;
+    final online = service.api is NeuralVoiceApi;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
+        child: Text('صداهای طبیعی‌تر', style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
+      ),
+      _Glass(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(
+            'آنلاین و رایگان، ولی غیررسمی (صداهای عصبی Microsoft Edge از راه سرور برنامه). ممکن است هر وقت از کار بیفتد؛ '
+            'در آن صورت برنامه خودش با صدای دیگری همان متن را کامل می‌خواند.',
+            key: const Key('neural-note'),
+            style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.7),
+          ),
+          const SizedBox(height: 8),
+          for (final id in kNeuralVoices)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Container(
+                key: Key('neural-$id'),
+                decoration: BoxDecoration(
+                  color: current == id ? VoiceColors.pickerOutline.withValues(alpha: 0.12) : CN.surface.withValues(alpha: 0.55),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: current == id ? VoiceColors.pickerOutline : CN.text.withValues(alpha: 0.10), width: current == id ? 1.6 : 1),
+                ),
+                child: Row(children: [
+                  Expanded(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: online ? () => service.prefs.setNeuralVoice(current == id ? null : id) : null,
+                      child: Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text(id.replaceAll('ja-JP-', '').replaceAll('Neural', ''), textDirection: TextDirection.ltr, style: TextStyle(fontWeight: current == id ? FontWeight.w800 : FontWeight.w600)),
+                          SpeakerBlurb(speaker: id, description: VoiceDescriptions.cached.edge[id]),
+                        ]),
+                      ),
+                    ),
+                  ),
+                  SpeakButton(
+                    key: Key('neural-preview-$id'),
+                    request: () => SpeakRequest(service.catalog.previewJa['neutral'] ?? 'これは日本語の練習です。', key: 'preview:neural:$id', neural: id),
+                    size: 40,
+                    tooltip: 'پیش‌نمایش',
+                  ),
+                ]),
+              ),
+            ),
+          if (!online) Text('برای این صداها اتصال به سرور برنامه لازم است.', style: TextStyle(fontSize: 11.5, color: CN.textDim)),
         ]),
       ),
     ]);

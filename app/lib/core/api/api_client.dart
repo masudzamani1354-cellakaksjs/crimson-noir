@@ -52,9 +52,14 @@ abstract class VoiceApi {
   Future<Map<String, dynamic>> converse(Map<String, dynamic> body);
 }
 
+/// «صداهای طبیعی‌تر» online: Microsoft Edge's neural voices through the backend (/v1/tts-neural, unofficial).
+abstract class NeuralVoiceApi {
+  Future<Map<String, dynamic>> ttsNeural(Map<String, dynamic> body);
+}
+
 typedef ErrorSink = void Function(ApiException e);
 
-class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi {
+class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi {
   ApiClient({
     required this.config,
     Dio? dio,
@@ -280,6 +285,10 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi {
   @override
   Future<Map<String, dynamic>> tts(Map<String, dynamic> body) =>
       _request('POST', '/v1/tts', body: body, receiveTimeout: const Duration(seconds: 70), retries: 0);
+
+  @override
+  Future<Map<String, dynamic>> ttsNeural(Map<String, dynamic> body) =>
+      _request('POST', '/v1/tts-neural', body: body, receiveTimeout: const Duration(seconds: 20), retries: 0);
 
   @override
   Future<Map<String, dynamic>> converse(Map<String, dynamic> body) =>
