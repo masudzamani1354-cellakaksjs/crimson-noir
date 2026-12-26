@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { DEFAULT_MODELS, KV_KEYS } from "../src/config";
+import { DEFAULT_MODELS, KV_KEYS, MODEL_CATALOG } from "../src/config";
 import { MemoryKV } from "../src/env";
 import { ProviderError } from "../src/errors";
 import { GeminiProvider, SAFETY_CATEGORIES } from "../src/providers/gemini";
@@ -7,7 +7,9 @@ import { Router, RouterError } from "../src/router";
 import { fakeGoogle, geminiBody, googleError, jsonResponse, noSleep, resetAll } from "./helpers";
 
 const flash = DEFAULT_MODELS[0];
-const gemma = DEFAULT_MODELS[1];
+const gemma = MODEL_CATALOG.find((m) => m.id === "gemma-4-31b-it")!;
+/** The second model of the default order (the router falls back to it). */
+const next = DEFAULT_MODELS[1].id;
 const prompt = { system: "SYS", user: "USER", schema: { type: "OBJECT", properties: { a: { type: "STRING" } } } };
 
 beforeEach(resetAll);
@@ -100,8 +102,8 @@ describe("Router", () => {
     const g = fakeGoogle((m) => (m === "gemini-3.1-flash-lite" ? googleError(503, "high demand", "UNAVAILABLE") : jsonResponse(geminiBody({ a: "ok" }))));
     const r = router(g.fetchFn);
     const res = await r.run(prompt, parseA, { timeoutMs: 1000 });
-    expect(res.model.id).toBe("gemma-4-31b-it");
-    expect(g.calls.map((c) => c.url.match(/models\/([^:]+)/)![1])).toEqual(["gemini-3.1-flash-lite", "gemini-3.1-flash-lite", "gemma-4-31b-it"]);
+    expect(res.model.id).toBe(next);
+    expect(g.calls.map((c) => c.url.match(/models\/([^:]+)/)![1])).toEqual(["gemini-3.1-flash-lite", "gemini-3.1-flash-lite", next]);
     expect(r.events).toHaveLength(2);
   });
 
@@ -111,7 +113,7 @@ describe("Router", () => {
     const g = fakeGoogle((m) => (m === "gemini-3.1-flash-lite" ? googleError(503, "high demand", "UNAVAILABLE") : jsonResponse(geminiBody({ a: "ok" }))));
     const res = await router(g.fetchFn).run(prompt, parseA, { timeoutMs: 1000 });
     spy.mockRestore();
-    expect(res.model.id).toBe("gemma-4-31b-it");
+    expect(res.model.id).toBe(next);
     expect(g.calls).toHaveLength(2);
   });
 
@@ -127,8 +129,8 @@ describe("Router", () => {
     expect(state.exhausted["gemini-3.1-flash-lite"]).toBeGreaterThan(Date.now());
     g.calls.length = 0;
     const res = await router(g.fetchFn, kv).run(prompt, parseA, { timeoutMs: 1000 });
-    expect(res.model.id).toBe("gemma-4-31b-it");
-    expect(g.calls.every((c) => !c.url.includes("flash-lite"))).toBe(true);
+    expect(res.model.id).toBe(next);
+    expect(g.calls.every((c) => !c.url.includes("gemini-3.1-flash-lite"))).toBe(true);
   });
 
   it("stops immediately on an invalid key or region block", async () => {
@@ -145,7 +147,7 @@ describe("Router", () => {
   it("moves to the next model on a safety block without retrying", async () => {
     const g = fakeGoogle((m) => (m === "gemini-3.1-flash-lite" ? jsonResponse({ promptFeedback: { blockReason: "SAFETY" } }) : jsonResponse(geminiBody({ a: "ok" }))));
     const res = await router(g.fetchFn).run(prompt, parseA, { timeoutMs: 1000 });
-    expect(res.model.id).toBe("gemma-4-31b-it");
+    expect(res.model.id).toBe(next);
     expect(g.calls).toHaveLength(2);
   });
 

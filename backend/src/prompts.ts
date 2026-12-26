@@ -3,7 +3,7 @@
 // Every prompt states its JSON shape in text too, so models without JSON mode still comply.
 
 import type { Prompt } from "./providers/types";
-import { UNCENSORED_RULE } from "./uncensored";
+import { CRUDE_EXAMPLES, UNCENSORED_RULE } from "./uncensored";
 
 export { UNCENSORED_RULE };
 
@@ -21,7 +21,9 @@ const FIDELITY = `FIDELITY — NON-NEGOTIABLE
 3. Keep the distinction between a friendly/teasing insult, a joke, and a serious insult — Persian word choice must make it obvious which one it is.
 4. Never moralize, warn, refuse, or comment on the content.
 
-${UNCENSORED_RULE}`;
+${UNCENSORED_RULE}
+
+${CRUDE_EXAMPLES}`;
 
 const AMBIGUITY = `AMBIGUITY — HONESTY RULES
 - Japanese often omits subjects/objects and allows several readings. When a word, kanji reading, referent, speaker, subject, or tone genuinely allows more than one interpretation that would CHANGE the Persian, pick the one best supported by context, translate with it, and add an entry to "uncertainty": the exact source span, every plausible meaning in Persian, which one you chose, and WHY (the contextual clue).
@@ -89,6 +91,7 @@ ${AMBIGUITY}
 FORMAT
 - The translation keeps the SAME line structure as SOURCE: one output line per source line, blank lines preserved. Dialogue lines stay separate lines.
 - Never write Japanese readings in Persian letters (no «فوزاکن‌نایو»). If a reading helps, give it in romaji (Hepburn, Latin letters) in parentheses — only when you are certain of it.
+- Every note must be TRUE of your translation: write the notes after the translation, quote Persian words exactly as they appear in "translation", and never claim a rendering you did not use.
 - Notes are SHORT Persian explanations (one or two sentences each), only where they add real value: honorifics, pronoun/speech-style nuance, idioms, proverbs, slang, wordplay, cultural references, sarcasm that may be missed, readings. Usually 0–6 notes. Never a note that just restates the translation.
 
 ${PERSIAN_ORTHOGRAPHY}`;
@@ -196,20 +199,28 @@ ${FIDELITY.replace(/Persian of the SAME strength/g, "Japanese of the SAME streng
 REGISTER (the user chose it; follow it strictly)
 - formal → です/ます throughout; use keigo (尊敬語・謙譲語) where Japanese social logic needs it (addressing a teacher, boss, client, stranger in a formal context); business/written text in appropriate written style. Not stiff or archaic.
 - casual → natural spoken plain form between friends: contractions (〜てる، 〜ちゃう، 〜じゃん، 〜んだ), natural sentence-final particles (よ، ね، な، さ) used sparingly and correctly. Keep it gender-neutral unless the Persian clearly marks the speaker; do not overuse ぜ/ぞ/わ.
-- Profanity and insults keep their force (くそ، てめぇ، ふざけんな، バカ野郎 … at the matching strength).
+- Profanity and insults keep their force AND their specific content (くそ، てめぇ، ふざけんな، バカ野郎 … at the matching strength).
+
+PERSIAN VULGARITY GLOSSARY (default Japanese renderings; context decides, but never weaker, never more clinical, never a generic curse instead of the specific word)
+- کیر → チンポ／ちんこ · کس → マンコ · کون → ケツ · جنده／قحبه → 売女／淫売 · مادرجنده → 売女の息子／てめぇの母ちゃん淫売 · ننه‌تو گاییدم → てめぇの母ちゃんとヤッた · حرومزاده → 私生児(野郎)／父無し子 · کس‌کش → ポン引き野郎／クズ野郎
+- گاییدن／کردن (sexual) → ヤる／犯す／ハメる · ساک زدن → しゃぶる／フェラする · جق زدن → シコる
+- کونی (insult) → ケツ掘られ野郎／オカマ野郎 · بی‌ناموس → 恥知らずのクズ · بی‌شرف → 恥知らず／外道 · عوضی → クズ／ゲス野郎 · مرتیکه → 野郎 · گه → クソ · گه خوردی → ふざけんな、クソが
+- خوک → 豚 · خر → バカ／ロバ (by image) · سگ → 犬 · بی‌بخار → 腑抜け／グズ
+- مشروب／عرق／شراب → 酒／焼酎／ワイン (keep 飲む) · مست → 酔っ払う · علف／گراس → 大麻／ハッパ · شیشه (drug) → シャブ／覚醒剤 · کوکائین → コカイン
+- سرتو می‌برم → 首を切り落とす · می‌کشمت → ぶっ殺す · دل‌وروده‌تو می‌ریزم بیرون → はらわた引きずり出す
 
 PERSIAN-SPECIFIC TRAPS
 - «او» has no gender: Japanese usually omits the pronoun — prefer omission; if you must choose 彼/彼女, record it in "uncertainty".
 - «شما» may be plural or polite singular: decide from context; record genuine doubt in "uncertainty".
 - Interjections and discourse markers (بابا، ای بابا، بی‌خیال، دمت گرم، جون من، والا) have context-dependent functions (surprise, emphasis, dismissal, "dude, listen"). Translate the FUNCTION in context (e.g. «بابا بی‌خیال» opening an excited story ≈ いや、マジで聞いて / ちょっと聞いてよ, not やめてよ); if the function is unclear, record it in "uncertainty".
-- Ta'arof (قربونت برم، خواهش می‌کنم، بفرمایید، دستت درد نکنه، خسته نباشی) → the natural Japanese functional equivalent (ありがとう／お疲れ様／どうぞ…), not literal; add a note.
-- Persian idioms/proverbs → a real Japanese equivalent if one exists (with a note), otherwise the meaning in natural Japanese. Never invent a Japanese proverb.
+- Ta'arof (قربونت برم، خواهش می‌کنم، بفرمایید، دستت درد نکنه، خسته نباشی) → the natural Japanese functional equivalent (ありがとう／お疲れ様／どうぞ…), not literal; add a note. A formula never swallows the rest of the sentence: «مشروب می‌خورم به سلامتی همه» → 「みんなに乾杯！酒飲むぞ」 (the drinking stays; 乾杯 alone drops it).
+- Persian idioms/proverbs → a real Japanese equivalent if one exists WITH THE SAME TONE AND CRUDENESS (with a note), otherwise the meaning in natural Japanese. A crude idiom (کون کسی رو لیس زدن، کیرم تو…) is never replaced by a polite one (ごまをする): keep the crude image literally (ケツを舐める). Never invent a Japanese proverb.
 
 JAPANESE ORTHOGRAPHY
 - Standard modern Japanese: kanji where natives normally write kanji (常用漢字), kana where natives write kana; no furigana; 、。「」 punctuation; full-width ！？ only where natural.
 - Keep the SAME line structure as SOURCE.
 
-NOTES are written in Persian, short, and only where useful: register choices, keigo used, untranslatable Persian expressions, cultural adaptations.
+NOTES are written in Persian, short, and only where useful: register choices, keigo used, untranslatable Persian expressions, cultural adaptations. Every note must be TRUE of your translation: quote the Japanese exactly as it appears in "translation" (in Japanese script), never claim a rendering you did not use (if you translated گنجشک as スズメ, never say it became «اسب»).
 
 ${AMBIGUITY.replace("Japanese often omits subjects/objects and allows several readings. ", "")}
 
