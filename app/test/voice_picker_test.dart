@@ -45,10 +45,11 @@ void main() {
   tearDown(() => VoiceService.instance = null);
 
   group('VoiceModels', () {
-    test('the offline pack (0.vvm + 15.vvm) gives 6 speakers × 20 styles, unique, recommended first', () async {
+    test('the offline pack (0.vvm + 15.vvm) gives 6 speakers × 18 styles (no セクシー: not official adults), unique, recommended first', () async {
       final v = await VoiceModels.voices({'15.vvm', '0.vvm'}, bundle: _DiskBundle());
-      expect(v.length, 20);
-      expect(v.map((x) => x.id).toSet().length, 20);
+      expect(v.length, 18);
+      expect(v.map((x) => x.id).toSet().length, 18);
+      expect(v.where((x) => x.styleName == 'セクシー'), isEmpty);
       expect(v.map((x) => x.speaker).toSet(), {'四国めたん', 'ずんだもん', '春日部つむぎ', '雨晴はう', '青山龍星', '小夜/SAYO'});
       expect(v.take(2).map((x) => x.id).toList(), ['0.vvm#2', '15.vvm#13']);
     });

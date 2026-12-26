@@ -79,4 +79,4 @@ const Set<String> kCheerfulStyles = {'あまあま', '甘々', '喜び', 'わー
 const Set<String> kWhisperStyles = {'ささやき', '囁き', 'ヒソヒソ', '内緒話'};
 
 /// The tag shown on a style chip: «شاد / بازیگوش» or «نجوا», else null.
-String? styleTagFa(String styleName) => kCheerfulStyles.contains(styleName) ? 'شاد / بازیگوش' : (kWhisperStyles.contains(styleName) ? 'نجوا' : null);
+String? styleTagFa(String styleName) => kCheerfulStyles.contains(styleName) ? '😊 شاد/بازیگوش' : (kWhisperStyles.contains(styleName) ? '🤫 نجوایی' : null);
