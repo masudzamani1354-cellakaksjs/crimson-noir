@@ -16,7 +16,9 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../dsp/wav.dart';
 import 'voicevox_ffi.dart';
+import 'world_morph.dart';
 
 class VoicevoxDevice {
   VoicevoxDevice._();
@@ -154,6 +156,39 @@ class VoicevoxDevice {
     return VvResult(l[0] as Uint8List, [for (final m in l[1] as List) ((m as List)[0] as String, m[1] as int, m[2] as int)]);
   }
 
+  /// Marker written by CI next to libcn_world.so (the WORLD vocoder for «ترکیب دو حالت»).
+  static const worldAsset = 'assets/voicevox/world.txt';
+
+  /// True when this build carries the WORLD library (style blend) and runs on Android.
+  Future<bool> worldShipped() async {
+    if (!Platform.isAndroid) return false;
+    try {
+      final m = await AssetManifest.loadFromAssetBundle(rootBundle);
+      return m.listAssets().contains(worldAsset);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// A real blend of two styles of one speaker: one AudioQuery (base style, so both renditions share the
+  /// timing), synthesised in both styles, then morphed with WORLD by [rate] (0 = base, 1 = second style's
+  /// timbre on the base pitch). See world_morph.dart.
+  Future<VvResult> ttsMix(String text, int style, String vvm, int style2, String vvm2, double rate, VvProsody prosody) async {
+    await start();
+    final id = _next++;
+    final c = Completer<Object?>();
+    _pending[id] = c;
+    final dir = await modelsDir();
+    _port!.send([id, p.join(dir, vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause, 'mix', p.join(dir, vvm2), style2, rate]);
+    final r = await c.future.timeout(const Duration(seconds: 90));
+    if (r is String) throw VoicevoxException('mix', -1, r);
+    _warmModels
+      ..add(vvm)
+      ..add(vvm2);
+    final l = r as List;
+    return VvResult(l[0] as Uint8List, [for (final m in l[1] as List) ((m as List)[0] as String, m[1] as int, m[2] as int)]);
+  }
+
   /// The AudioQuery (Open JTalk accent phrases + the model's predicted per-mora pitch; a devoiced mora has an
   /// upper-case vowel and pitch 0) for [text] with [style] from [vvm]. Used for the pronunciation rules of
   /// «جمله‌ی خودم» — real engine data, nothing estimated.
@@ -258,6 +293,7 @@ void _worker(List<Object?> args) {
     ready.send('$e');
     return;
   }
+  WorldMorph? world;
   final inbox = ReceivePort();
   ready.send(inbox.sendPort);
   inbox.listen((msg) {
@@ -267,6 +303,18 @@ void _worker(List<Object?> args) {
       core.loadModel(m[1] as String);
       if (m.length == 3 && m[2] == 'load') {
         replies.send([id, 'ok']);
+        return;
+      }
+      if (m.length == 13 && m[9] == 'mix') {
+        core.loadModel(m[10] as String);
+        final pr = VvProsody(speed: m[4] as double, pitch: m[5] as double, intonation: m[6] as double, volume: m[7] as double, pause: m[8] as double);
+        final styleA = m[3] as int, styleB = m[11] as int;
+        final q = core.preparedQuery(m[2] as String, styleA, pr);
+        final a = decodeWav(core.synthesisQuery(q, styleA));
+        final b = decodeWav(core.synthesisQuery(q, styleB));
+        world ??= WorldMorph.open();
+        final out = world!.morph(a.samples, b.samples, a.sampleRate, m[12] as double);
+        replies.send([id, [encodeWav(Pcm(out, a.sampleRate)), [for (final x in VoicevoxCore.moraTimings(q)) [x.$1, x.$2, x.$3]]]]);
         return;
       }
       if (m.length == 5 && m[4] == 'aq') {

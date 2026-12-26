@@ -180,6 +180,12 @@ class VoicevoxCore {
   }
 
   VvResult tts(String text, int style, [VvProsody p = const VvProsody()]) {
+    final q = preparedQuery(text, style, p);
+    return VvResult(synthesisQuery(q, style), moraTimings(q));
+  }
+
+  /// The AudioQuery of [text] for [style] with the prosody [p] applied (what [tts] synthesises).
+  Map<String, dynamic> preparedQuery(String text, int style, [VvProsody p = const VvProsody()]) {
     final q = audioQuery(text, style);
     q['speedScale'] = p.speed;
     q['pitchScale'] = p.pitch;
@@ -189,7 +195,7 @@ class VoicevoxCore {
     q['postPhonemeLength'] = p.post;
     q['outputSamplingRate'] = 24000;
     if (p.pause != 1) scalePauses(q, p.pause);
-    return VvResult(synthesisQuery(q, style), moraTimings(q));
+    return q;
   }
 
   /// Multiplies every punctuation pause (pause_mora vowel length) by [k] (same as data/voice/gen_audio.py).

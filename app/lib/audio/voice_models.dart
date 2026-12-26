@@ -33,6 +33,21 @@ class PackVoice {
   int get hashCode => Object.hash(vvm, style);
 }
 
+/// A second style blended into the app-wide voice: [rate] of [voice] (0..1, e.g. 0.3 = 70% base + 30% this).
+class PackMix {
+  const PackMix(this.voice, this.rate);
+  final PackVoice voice;
+  final double rate;
+
+  Map<String, Object> toJson() => {...voice.toJson(), 'rate': rate};
+  static PackMix? fromJson(Object? j) {
+    final v = PackVoice.fromJson(j);
+    final r = j is Map ? j['rate'] : null;
+    if (v == null || r is! num) return null;
+    return PackMix(v, r.toDouble().clamp(0.0, 1.0));
+  }
+}
+
 class VvmSpeaker {
   const VvmSpeaker(this.name, this.styles);
   final String name;
@@ -52,7 +67,7 @@ const Map<String, String> kStyleFa = {
   'ヘロヘロ': 'خسته', 'へろへろ': 'خسته', 'よわよわ': 'ضعیف', 'つよつよ': 'قوی', 'びくびく': 'ترسیده', 'こわがり': 'ترسو',
   '恐怖': 'وحشت‌زده', 'おどおど': 'دستپاچه', '人見知り': 'خجالتی', 'おどろき': 'شگفت‌زده', 'ぶりっ子': 'لوس', 'ボーイ': 'پسرانه',
   'クイーン': 'ملکه‌وار', 'シリアス': 'جدی', '呆れ': 'کلافه', '実況風': 'گزارشگر', 'アナウンス': 'گوینده', '読み聞かせ': 'قصه‌گو',
-  'ロリ': 'بچگانه', '第二形態': 'فرم دوم', 'つぼみ': 'نوجوان',
+  '第二形態': 'فرم دوم', 'つぼみ': 'غنچه',
 };
 
 String styleNameFa(String ja) => kStyleFa[ja] ?? ja;

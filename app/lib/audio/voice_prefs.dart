@@ -84,6 +84,30 @@ class VoicePrefs extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// «ترکیب دو حالت»: a second style of the SAME speaker as [packVoice], blended in by [PackMix.rate] (WORLD morph,
+  /// world_morph.dart). Null when off, when there is no downloaded voice, or when it belongs to another speaker.
+  PackMix? get packMix {
+    final v = packVoice;
+    final raw = _p.getString('voice.pack_mix');
+    if (v == null || raw == null) return null;
+    try {
+      final m = PackMix.fromJson(jsonDecode(raw));
+      if (m == null || m.voice.speaker != v.speaker || m.voice == v || m.rate <= 0) return null;
+      return m;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> setPackMix(PackMix? m) async {
+    if (m == null) {
+      await _p.remove('voice.pack_mix');
+    } else {
+      await _p.setString('voice.pack_mix', jsonEncode(m.toJson()));
+    }
+    notifyListeners();
+  }
+
   /// «صداهای طبیعی‌تر»: an online Microsoft Edge neural voice ('ja-JP-NanamiNeural' / 'ja-JP-KeitaNeural') used
   /// app-wide for Japanese; when it fails the normal chain (downloaded voice, clip, phone) plays instead.
   String? get neuralVoice => _p.getString('voice.neural');
