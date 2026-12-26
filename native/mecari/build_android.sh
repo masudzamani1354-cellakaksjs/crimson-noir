@@ -29,8 +29,10 @@ commit=$(val pymecari_commit)
 upstream_commit=$(val upstream_commit)
 PIN
 
+# --extra_toolchains: the NDK C++ toolchain wins over any auto-configured host toolchain for the Android target
+# (CI run 51930923065 produced a library that failed the AArch64 check below).
 UMECARI_PYMECARI_SRC="$work/pymecari" UMECARI_MOBILE_WS="$work/ws-android" \
-  bash "$um/native/mobile/build_mobile.sh" android-arm64
+  bash "$um/native/mobile/build_mobile.sh" android-arm64 --extra_toolchains=@androidndk//:all
 
 src="$um/build/native/android-arm64"
 rm -rf "$out"; mkdir -p "$out"
@@ -40,7 +42,8 @@ cp "$src/libmecari_capi.so" "$src/build_info.json" "$out/"
 # Static checks: AArch64, 16 KB page alignment, the C ABI exported, no libc++_shared dependency.
 bin="$(ls -d "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/*/bin | head -1)"
 so="$out/libmecari_capi.so"
-"$bin/llvm-readelf" -h "$so" | grep -q AArch64 || { echo "not AArch64" >&2; exit 1; }
+hdr="$("$bin/llvm-readelf" -h "$so")"   # captured first: no grep -q / pipefail race
+grep -q 'Machine:.*AArch64' <<<"$hdr" || { echo "not AArch64:" >&2; echo "$hdr" >&2; file "$so" >&2 || true; cat "$out/build_info.json" >&2; exit 1; }
 for a in $("$bin/llvm-readelf" -lW "$so" | awk '$1 == "LOAD" { print $NF }'); do
   [ $((a)) -ge 16384 ] || { echo "LOAD segment aligned below 16 KB: $a" >&2; exit 1; }
 done
