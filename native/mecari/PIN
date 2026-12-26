@@ -1,0 +1,12 @@
+# Mecari native library for Android (arm64-v8a), built from source in CI by native/mecari/build_android.sh.
+# Bump deliberately; the CI cache key is the hash of this file and the build script.
+#
+# Build recipe (Bazel workspace + Android NDK toolchain): uMecari (Apache-2.0, unofficial Unity SDK)
+umecari_repo=https://github.com/ayutaz/uMecari.git
+umecari_commit=a737ce8c153b8d654b28995fec5f4f2fb2543429
+# C ABI implementation (mecari_capi.h): pymecari v0.4.0 (Apache-2.0, unofficial), the same native code as the
+# pymecari 0.4.0 wheel that tools/mecari/precompute.py uses for the bundled readings.
+pymecari_repo=https://github.com/ayutaz/pymecari.git
+pymecari_commit=96d81b5d3769f8b4b081f01579017b19441270f9
+# Official Mecari core (google/mecari, Apache-2.0) pinned by that pymecari commit:
+upstream_commit=00416d6d72baf77b68d848cb88bb68dd93cab6fe

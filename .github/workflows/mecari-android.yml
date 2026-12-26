@@ -1,0 +1,71 @@
+# Google Mecari (reading + pitch-accent predictor, Apache-2.0) for Android arm64-v8a, built from source with the
+# Android NDK (native/mecari/build_android.sh, pins in native/mecari/PIN). build-apk.yml calls this workflow and
+# copies the library into jniLibs; the model itself is NOT bundled (the app downloads it on demand).
+# The built library is cached by the hash of the pins and the script, so it is rebuilt only when they change.
+name: mecari-android
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: ['feat/mecari**']
+    paths: ['native/mecari/**', '.github/workflows/mecari-android.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache built library
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: native/mecari/out
+          key: mecari-android-arm64-${{ hashFiles('native/mecari/PIN', 'native/mecari/build_android.sh') }}
+
+      - name: Free disk space
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/.ghcup /usr/share/swift || true
+          df -h /
+
+      - name: Select NDK
+        run: |
+          ndk="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          test -d "$ndk"
+          cat "$ndk/source.properties"
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+
+      - name: Set up Bazel
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: bazel-contrib/setup-bazel@0.19.0
+        with:
+          bazelisk-cache: true
+          repository-cache: true
+          disk-cache: false
+
+      - name: Build libmecari_capi.so (NDK, API 24, arm64-v8a)
+        if: steps.cache.outputs.cache-hit != 'true'
+        env:
+          CC: /usr/bin/clang          # host (exec) tools; target code uses the NDK toolchain
+          USE_BAZEL_VERSION: 9.x
+        run: bash native/mecari/build_android.sh native/mecari/out
+
+      - name: Summary
+        run: |
+          ls -la native/mecari/out
+          cat native/mecari/out/SHA256SUMS
+          { echo "## Mecari Android"; echo '```'; ls -la native/mecari/out; cat native/mecari/out/build_info.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload library for the APK job
+        uses: actions/upload-artifact@v4
+        with:
+          name: mecari-android-arm64
+          path: native/mecari/out/
+          retention-days: 1
+          if-no-files-found: error
