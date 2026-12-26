@@ -147,6 +147,7 @@ class VoicevoxDevice {
   bool get engineWarm => _port != null;
 
   final Set<String> _warmModels = {};
+  final Set<String> _warmStyles = {};
 
   /// True once [vvm] has been loaded into the engine (the first synthesis with it no longer pays the load).
   bool modelWarm(String vvm) => _warmModels.contains(vvm);
@@ -155,12 +156,13 @@ class VoicevoxDevice {
   /// (called when a voice is chosen and at app start).
   /// With [style], one tiny synthesis also runs, so ONNX Runtime's first-run cost is paid now, not on the first tap.
   Future<void> preload(String vvm, {int? style}) async {
-    if (_warmModels.contains(vvm)) return;
+    if (style == null ? _warmModels.contains(vvm) : _warmStyles.contains('$vvm#$style')) return;
     await start();
     final path = p.join(await modelsDir(), vvm);
     final r = await _call([_next++, path, 'load', ?style], const Duration(seconds: 90));
     if (r is String && r != 'ok') throw VoicevoxException('load', -1, r);
     _warmModels.add(vvm);
+    if (style != null) _warmStyles.add('$vvm#$style');
   }
 
   /// Synthesises [text] with [style] from [vvm] (a file name in the models dir).

@@ -27,6 +27,15 @@ import 'voice_models.dart';
 import 'voice_policy.dart';
 import 'voice_prefs.dart';
 
+/// The chosen voice/style's model is not on the phone. Never answered by a silent substitute voice: the
+/// message (Persian) is shown and nothing else plays.
+class VoiceModelMissing implements Exception {
+  VoiceModelMissing(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
 final RegExp _persian = RegExp(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]');
 
 class SpeakRequest {
@@ -215,30 +224,50 @@ class VoiceService extends ChangeNotifier {
     return s;
   }
 
-  PackVoice? _warmed;
-  void _onPrefs() {
-    if (prefs.packVoice != _warmed) unawaited(warmUp());
+  String? _warmed;
+
+  /// The model + style that the next play will use: the app-wide downloaded voice, else the regular voice
+  /// (the selected slot with its real style for the selected emotion).
+  (String, int)? warmTarget() {
+    final pack = prefs.packVoice;
+    if (pack != null) return (pack.vvm, pack.style);
+    if (catalog.slots.isEmpty) return null;
+    final sel = prefs.selection;
+    final slot = catalog.slot(sel.slot);
+    if (prefs.engineFor(slot.id) != VoiceEngine.auto && prefs.engineFor(slot.id) != VoiceEngine.voicevox) return null;
+    final e = realStyleFor(slot, sel.emotion);
+    return (e.vvm, e.style);
   }
 
-  bool _engineWarm(String vvm) => engineWarmOverride?.call(vvm) ?? VoicevoxDevice.instance.modelWarm(vvm);
+  void _onPrefs() {
+    final t = warmTarget();
+    if (t != null && '${t.$1}#${t.$2}' != _warmed) unawaited(warmUp());
+  }
 
-  /// Starts the on-device engine and loads the chosen voice's model in its background isolate (no-op without
-  /// a downloaded voice or the engine). Never throws.
+  /// Starts the on-device engine and loads the voice that will speak next (a downloaded voice or a regular
+  /// one) in its background isolate, with one tiny synthesis so the first tap does not pay ONNX Runtime's
+  /// first-run cost. No-op without the engine or the model. Never throws.
   Future<void> warmUp() async {
-    final pack = prefs.packVoice;
-    _warmed = pack;
-    if (pack == null || !prefs.onDevice) return;
+    final t = warmTarget();
+    if (t == null || !prefs.onDevice) return;
+    _warmed = '${t.$1}#${t.$2}';
     try {
       _deviceShipped ??= await VoicevoxDevice.instance.shipped();
       if (_deviceShipped != true) return;
-      if (!(await VoicevoxDevice.instance.installedModels()).contains(pack.vvm)) return;
+      if (!(await VoicevoxDevice.instance.installedModels()).contains(t.$1)) return;
       final sw = Stopwatch()..start();
-      await VoicevoxDevice.instance.preload(pack.vvm);
-      debugPrint('[voice] warm-up ${pack.vvm}: ${sw.elapsedMilliseconds} ms');
+      await (preloadOverride ?? (String vvm, int style) => VoicevoxDevice.instance.preload(vvm, style: style))(t.$1, t.$2);
+      debugPrint('[voice] warm-up ${t.$1} style ${t.$2}: ${sw.elapsedMilliseconds} ms');
     } catch (e) {
       debugPrint('[voice] warm-up failed: $e');
     }
   }
+
+  bool _engineWarm(String vvm) => engineWarmOverride?.call(vvm) ?? VoicevoxDevice.instance.modelWarm(vvm);
+
+  /// Test seam for [warmUp]'s engine call.
+  @visibleForTesting
+  Future<void> Function(String vvm, int style)? preloadOverride;
 
   Future<DiskAudioCache?> _diskCache() async {
     if (_disk != null) return _disk;
@@ -249,15 +278,16 @@ class VoiceService extends ChangeNotifier {
     }
   }
 
+  /// The slot's own character DSP (part of that voice, e.g. the aged voice) and the effect the user picked.
+  /// No simulated emotion (tremble/breath/wobble): a style is only ever the speaker's real VOICEVOX style.
   List<String> _fxChain(VoiceSelection sel, VoiceSlot? slot) => [
     if (slot?.dsp != null) 'emotion:${slot!.dsp}',
-    if (catalog.emotionDsp[sel.emotion] != null && sel.effect == 'none') 'emotion:${catalog.emotionDsp[sel.emotion]}',
     if (sel.effect != 'none') sel.effect,
   ];
 
   String _packKey(String text, PackVoice v, VoiceSelection sel, double rate) {
     final m = v == prefs.packVoice ? prefs.packMix : null;
-    return audioKey(['pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, ..._fxChain(sel, null), if (m != null) 'mix:${m.voice.id}@${m.rate}']);
+    return audioKey(['voicevox', 'pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, ..._fxChain(sel, null), if (m != null) 'mix:${m.voice.id}@${m.rate}']);
   }
 
   bool? _worldShipped;
@@ -284,7 +314,8 @@ class VoiceService extends ChangeNotifier {
   /// Synthesis in a downloaded voice: the emotion preset (never a seductive one on a speaker that is not an
   /// official adult, voice_policy.dart), and the style blend when one is set.
   Future<VvResult> _packSynth(String text, PackVoice pack, String emotion, double rate) async {
-    final emo = emotionAllowed(pack.speaker, emotion) ? emotion : 'neutral';
+    // the downloaded voice IS a real style (pack.style); no emotion preset is layered on it
+    const emo = 'neutral';
     final mix = await activeMix(pack);
     if (mix != null) return (mixSynthOverride ?? _vvMix)(text, pack, mix, emo, rate);
     return (packSynthOverride ?? _vvPack)(text, pack, emo, rate);
@@ -432,6 +463,9 @@ class VoiceService extends ChangeNotifier {
         await _playFinal(gen, r, a, 'voicevox', fallback: false);
         unawaited(prefs.count('voicevox'));
         return;
+      } on VoiceModelMissing catch (e) {
+        state.value = Playback(key: r.key, error: e.message);
+        return;
       } catch (e) {
         errors.add('VOICEVOX (${pack.speaker}): $e');
       }
@@ -459,6 +493,9 @@ class VoiceService extends ChangeNotifier {
         await _playWav(gen, r, res.wav, res.moras, sel, slot, 'voicevox', fallback: false, applyFx: true);
         unawaited(prefs.count('voicevox'));
         return;
+      } on VoiceModelMissing catch (e) {
+        state.value = Playback(key: r.key, error: e.message);
+        return;
       } catch (e) {
         errors.add('VOICEVOX: $e');
       }
@@ -469,7 +506,8 @@ class VoiceService extends ChangeNotifier {
       try {
         final wav = await _gemini(r.text, slot, sel.emotion, gm, r.lang).timeout(onlineTimeout);
         if (gen != _gen) return;
-        await _playWav(gen, r, wav, const [], sel, slot, 'gemini', fallback: false, applyFx: true, rate: rate);
+        // Gemini standing in for the on-device voice (auto) is marked «صدای جایگزین»
+        await _playWav(gen, r, wav, const [], sel, slot, 'gemini', fallback: engine.geminiModel == null, applyFx: true, rate: rate);
         unawaited(prefs.count('gemini'));
         return;
       } catch (e) {
@@ -498,32 +536,37 @@ class VoiceService extends ChangeNotifier {
     state.value = Playback(key: r.key, error: errors.isEmpty ? 'هیچ صدایی در دسترس نیست (صدای جایگزین خاموش است).' : 'پخش نشد: ${errors.join(' · ')}');
   }
 
-  /// One piece of a long text, made by the first engine that answers, in the same order as [speak]: online
-  /// neural (timeout) → the app-wide downloaded voice → the slot's on-device voice → Gemini (timeout).
-  Future<_Piece> _synthPiece(String text, SpeakRequest r, VoiceSelection sel, VoiceSlot slot, double rate, VoiceEngine engine) async {
+  /// One piece of a long text. With [only] null, made by the first engine that answers, in the same order as
+  /// [speak]: online neural (timeout) → the app-wide downloaded voice → the slot's on-device voice → Gemini
+  /// (timeout). With [only] set (the engine the first piece used), ONLY that engine is tried, so one utterance
+  /// never changes voice half-way.
+  Future<_Piece> _synthPiece(String text, SpeakRequest r, VoiceSelection sel, VoiceSlot slot, double rate, VoiceEngine engine, {String? only}) async {
     final errors = <String>[];
+    bool may(String src) => only == null || only == src;
     final neural = r.neural ?? (r.character || r.pack != null ? null : prefs.neuralVoice);
-    if (neural != null && api is NeuralVoiceApi) {
+    if (may('edge') && neural != null && api is NeuralVoiceApi) {
       try {
-        return _Piece(await _neural(text, neural, rate).timeout(onlineTimeout), const [], 'edge', mp3: true);
+        return _Piece(await _neural(text, neural, rate).timeout(onlineTimeout), const [], 'edge', mp3: true, src: 'edge');
       } catch (e) {
         errors.add('Edge: $e');
       }
     }
     final pack = r.pack ?? (r.character ? null : prefs.packVoice);
-    if (pack != null && (r.pack != null || prefs.onDevice)) {
+    if (may('pack') && pack != null && (r.pack != null || prefs.onDevice)) {
       try {
         final key = _packKey(text, pack, sel, rate);
         final hit = memCache.get(key);
-        if (hit != null) return _Piece(hit.wav, hit.moras, 'voicevox');
+        if (hit != null) return _Piece(hit.wav, hit.moras, 'voicevox', src: 'pack');
         final res = await _packSynth(text, pack, sel.emotion, rate);
         final a = await _finalAudio(key, res.wav, res.moras, sel, null);
-        return _Piece(a.wav, a.moras, 'voicevox');
+        return _Piece(a.wav, a.moras, 'voicevox', src: 'pack');
+      } on VoiceModelMissing {
+        rethrow;
       } catch (e) {
         errors.add('VOICEVOX (${pack.speaker}): $e');
       }
     }
-    if ((engine == VoiceEngine.auto || engine == VoiceEngine.voicevox) && prefs.onDevice) {
+    if (may('vv') && (engine == VoiceEngine.auto || engine == VoiceEngine.voicevox) && prefs.onDevice) {
       try {
         final res = await (deviceSynthOverride ?? _vvDevice)(text, slot, sel.emotion, rate);
         final chain = _fxChain(sel, slot);
@@ -533,17 +576,19 @@ class VoiceService extends ChangeNotifier {
           bytes = await compute(_applyChain, (bytes, chain));
           moras = scaleMoras(moras, effectTimeScale(chain));
         }
-        return _Piece(bytes, moras, 'voicevox');
+        return _Piece(bytes, moras, 'voicevox', src: 'vv');
+      } on VoiceModelMissing {
+        rethrow;
       } catch (e) {
         errors.add('VOICEVOX: $e');
       }
     }
     final gm = engine.geminiModel ?? (engine == VoiceEngine.auto ? 'gemini-3.8-flash-lite-tts' : null);
-    if (gm != null && api != null) {
+    if (may('gemini') && gm != null && api != null) {
       try {
         final wav = await _gemini(text, slot, sel.emotion, gm, r.lang).timeout(onlineTimeout);
         final chain = _fxChain(sel, slot);
-        return _Piece(chain.isEmpty ? wav : await compute(_applyChain, (wav, chain)), const [], 'gemini', rate: rate);
+        return _Piece(chain.isEmpty ? wav : await compute(_applyChain, (wav, chain)), const [], 'gemini', rate: rate, src: 'gemini', fallback: engine.geminiModel == null);
       } catch (e) {
         errors.add('Gemini: $e');
       }
@@ -551,18 +596,22 @@ class VoiceService extends ChangeNotifier {
     throw StateError(errors.isEmpty ? 'no engine' : errors.join(' · '));
   }
 
-  /// Plays [chunks] one after another, making piece n+1 while piece n plays. Returns false when not even the
-  /// first piece could be made (the caller then tries the clip / phone paths with the whole text). When a later
-  /// piece fails, the phone's voice reads the rest of the exact text (or the error says where it stopped).
+  /// Plays [chunks] one after another, making piece n+1 while piece n plays. Every piece after the first is made
+  /// by the first piece's engine (one retry; never a hand-off to another engine or the phone's voice). Returns
+  /// false when not even the first piece could be made (the caller then tries the whole text).
   Future<bool> _speakChunked(int gen, SpeakRequest r, List<String> chunks, VoiceSelection sel, VoiceSlot slot, double rate, VoiceEngine engine) async {
-    Future<_Piece> make(int i) => _synthPiece(chunks[i], r, sel, slot, rate, engine);
     _Piece first;
     try {
-      first = await make(0);
+      first = await _synthPiece(chunks[0], r, sel, slot, rate, engine);
+    } on VoiceModelMissing catch (e) {
+      state.value = Playback(key: r.key, error: e.message);
+      return true;
     } catch (_) {
       return false;
     }
     if (gen != _gen) return true;
+    final lock = first.src;
+    Future<_Piece> make(int i) => _synthPiece(chunks[i], r, sel, slot, rate, engine, only: lock);
     final starts = <int>[0];
     for (final c in chunks) {
       starts.add(starts.last + c.length);
@@ -573,6 +622,7 @@ class VoiceService extends ChangeNotifier {
     for (var i = 0; i < chunks.length; i++) {
       if (gen != _gen) return true;
       chunkLog.add(chunks[i]);
+      engineLog.add(piece.src);
       await _playPiece(gen, r, piece, starts[i], chunks[i].length, i);
       if (gen != _gen) return true;
       if (i + 1 >= chunks.length) break;
@@ -581,17 +631,15 @@ class VoiceService extends ChangeNotifier {
       next?.ignore();
       try {
         piece = await upcoming;
-      } catch (e) {
+      } catch (_) {
         if (gen != _gen) return true;
-        final rest = r.text.substring(starts[i + 1]);
-        if (prefs.phoneFallback) {
-          try {
-            await _phone(gen, SpeakRequest(rest, lang: r.lang, key: r.key), rate, fallback: true);
-            return true;
-          } catch (_) {}
+        try {
+          piece = await make(i + 1); // one retry, same engine
+        } catch (e) {
+          if (gen != _gen) return true;
+          state.value = Playback(key: r.key, engine: first.engine, error: 'پخش از «${chunks[i + 1]}» به بعد با ${_engineFa(first.engine)} ممکن نشد: $e');
+          return true;
         }
-        state.value = Playback(key: r.key, error: 'پخش از «${chunks[i + 1]}» به بعد ممکن نشد: $e');
-        return true;
       }
     }
     if (gen == _gen && prefs.loop) {
@@ -601,6 +649,12 @@ class VoiceService extends ChangeNotifier {
     }
     return true;
   }
+
+  static String _engineFa(String e) => switch (e) { 'voicevox' => 'VOICEVOX', 'edge' => 'Edge', 'gemini' => 'Gemini', _ => e };
+
+  /// Engine of each piece of the last chunked play (tests: one utterance = one engine).
+  @visibleForTesting
+  final List<String> engineLog = [];
 
   /// Texts shorter than this are spoken in one piece (one call keeps the sentence's own intonation; a single
   /// sentence is fast enough). Longer texts are split (see [splitSpeechChunks]).
@@ -616,7 +670,7 @@ class VoiceService extends ChangeNotifier {
     if (gen != _gen) return;
     final durMs = a.mp3 ? a.bytes.length * 8 ~/ 48 : decodeWavDurationMs(a.bytes);
     // karaoke: the highlight follows the character offset within the whole text
-    state.value = Playback(key: r.key, loading: index == 0, playing: index > 0, durMs: durMs, charPos: charStart, engine: a.engine);
+    state.value = Playback(key: r.key, loading: index == 0, playing: index > 0, durMs: durMs, charPos: charStart, engine: a.engine, fallback: a.fallback);
     await _posSub?.cancel();
     await _doneSub?.cancel();
     final finished = Completer<void>();
@@ -639,31 +693,22 @@ class VoiceService extends ChangeNotifier {
     if (gen == _gen) state.value = state.value.copyWith(playing: false);
   }
 
+  /// The slot's voice with the emotion's REAL VOICEVOX style (no pitch/speed/intonation imitation of an
+  /// emotion: an emotion the speaker has no style for is spoken in its normal style). A missing model is
+  /// reported in Persian ([VoiceModelMissing]); another voice never stands in.
   Future<VvResult> _vvDevice(String text, VoiceSlot slot, String emotion, double rate) async {
     _deviceShipped ??= await VoicevoxDevice.instance.shipped();
     if (_deviceShipped != true) throw StateError('این نسخه موتور روی گوشی ندارد');
     final installed = await VoicevoxDevice.instance.installedModels();
-    var e = slot.emotion(emotion);
-    var style = e.style;
-    var vvm = e.vvm;
-    var prosody = VvProsody(speed: e.speed * rate, pitch: e.pitch, intonation: e.intonation, volume: e.volume, pause: e.pause);
-    if (!installed.contains(vvm)) {
-      final base = slot.emotion('neutral');
-      if (installed.contains(base.vvm)) {
-        // emotion's own style is in a model that is not on the phone: base style + full prosody preset
-        style = slot.baseStyle;
-        vvm = base.vvm;
-      } else {
-        // the character is not on the phone at all: nearest bundled voice of the same gender, pitched for age
-        final alt = _nearestInstalled(slot, installed);
-        if (alt == null) throw StateError('مدل صدای ${slot.speaker} روی گوشی نیست');
-        final ae = alt.emotion(emotion);
-        style = installed.contains(ae.vvm) ? ae.style : alt.baseStyle;
-        vvm = installed.contains(ae.vvm) ? ae.vvm : alt.emotion('neutral').vvm;
-        prosody = VvProsody(speed: e.speed * rate * (slot.age == 'elder' ? 0.9 : 1), pitch: e.pitch + _agePitch(slot.age), intonation: e.intonation, volume: e.volume, pause: e.pause);
-      }
+    final n = slot.emotion('neutral');
+    final e = realStyleFor(slot, emotion);
+    if (!installed.contains(e.vvm)) {
+      final styleFa = emotion == 'neutral' || e == n ? '' : ' (حالت «${catalog.emotionsFa[emotion] ?? emotion}»)';
+      throw VoiceModelMissing('مدل صدای ${slot.speaker}$styleFa روی گوشی نیست؛ از «بسته‌های دانلودی» دانلودش کنید. صدای دیگری جایش پخش نمی‌شود.');
     }
-    return _cachedTts(text, style, vvm, prosody);
+    // the character's own base prosody (the slot's voice design), the same for every style
+    final prosody = VvProsody(speed: n.speed * rate, pitch: n.pitch, intonation: n.intonation, volume: n.volume, pause: n.pause);
+    return _cachedTts(text, e.style, e.vvm, prosody);
   }
 
   /// On-device synthesis with a downloaded model's style; the emotion's prosody comes from the narrator slot (the
@@ -672,21 +717,8 @@ class VoiceService extends ChangeNotifier {
     _deviceShipped ??= await VoicevoxDevice.instance.shipped();
     if (_deviceShipped != true) throw StateError('این نسخه موتور روی گوشی ندارد');
     final installed = await VoicevoxDevice.instance.installedModels();
-    if (!installed.contains(v.vvm)) throw StateError('مدل ${v.vvm} روی گوشی نیست');
-    return _cachedTts(text, v.style, v.vvm, _packProsody(emotion, rate));
-  }
-
-  /// The emotion's prosody for a downloaded voice: the narrator slot's full preset relative to its neutral.
-  VvProsody _packProsody(String emotion, double rate) {
-    final base = catalog.slots.any((s) => s.id == 'narrator') ? catalog.slot('narrator') : catalog.slots.first;
-    final e = base.emotion(emotion), n = base.emotion('neutral');
-    return VvProsody(
-      speed: (e.speed / n.speed) * rate,
-      pitch: e.pitch - n.pitch,
-      intonation: e.intonation / n.intonation,
-      volume: e.volume / n.volume,
-      pause: e.pause,
-    );
+    if (!installed.contains(v.vvm)) throw VoiceModelMissing('مدل ${v.speaker} (${v.styleName}) روی گوشی نیست');
+    return _cachedTts(text, v.style, v.vvm, VvProsody(speed: rate));
   }
 
   /// «ترکیب دو حالت»: both styles from one AudioQuery, morphed with WORLD on the phone (disk-cached like [_cachedTts]).
@@ -696,9 +728,9 @@ class VoiceService extends ChangeNotifier {
     final installed = await VoicevoxDevice.instance.installedModels();
     if (!installed.contains(v.vvm)) throw StateError('مدل ${v.vvm} روی گوشی نیست');
     if (!installed.contains(m.voice.vvm)) throw StateError('مدل ${m.voice.vvm} روی گوشی نیست');
-    final pr = _packProsody(emotion, rate);
+    final pr = VvProsody(speed: rate);
     final disk = await _diskCache();
-    final key = audioKey(['mix', text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
+    final key = audioKey(['voicevox-world', 'mix', text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
     final hit = disk?.read(key);
     if (hit != null) return VvResult(hit.wav, hit.moras);
     final r = await VoicevoxDevice.instance.ttsMix(text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr);
@@ -710,7 +742,7 @@ class VoiceService extends ChangeNotifier {
   /// the second time.
   Future<VvResult> _cachedTts(String text, int style, String vvm, VvProsody pr) async {
     final disk = await _diskCache();
-    final key = audioKey([text, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
+    final key = audioKey(['voicevox', text, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
     final hit = disk?.read(key);
     if (hit != null) return VvResult(hit.wav, hit.moras);
     final r = await (engineTtsOverride ?? VoicevoxDevice.instance.tts)(text, style, vvm, pr);
@@ -718,19 +750,19 @@ class VoiceService extends ChangeNotifier {
     return r;
   }
 
-  static double _agePitch(String age) => switch (age) { 'child' => 0.08, 'elem' => 0.05, 'teen' => 0.02, 'adult' => -0.02, 'elder' => -0.05, _ => 0.0 };
+  int _onlineWrites = 0;
 
-  VoiceSlot? _nearestInstalled(VoiceSlot s, Set<String> installed) {
-    final same = catalog.slots.where((x) => x.gender == s.gender && installed.contains(x.emotion('neutral').vvm)).toList();
-    if (same.isNotEmpty) return same.first;
-    final any = catalog.slots.where((x) => installed.contains(x.emotion('neutral').vvm)).toList();
-    return any.isEmpty ? null : any.first;
+  /// Size caps of the online-voice disk caches (Gemini «tts/», Edge «edge/»): checked on the first write and
+  /// every 20th after, so the folders never grow without bound (and lookups never slow down).
+  static const onlineCacheMaxFiles = 300, onlineCacheMaxBytes = 40 << 20;
+  void _pruneOnline(Directory dir) {
+    if (_onlineWrites++ % 20 == 0) pruneAudioDir(dir, maxFiles: onlineCacheMaxFiles, maxBytes: onlineCacheMaxBytes);
   }
 
   Future<Uint8List> _gemini(String text, VoiceSlot slot, String emotion, String model, String lang) async {
     final dir = Directory(p.join((await getTemporaryDirectory()).path, 'tts'));
     if (!dir.existsSync()) dir.createSync(recursive: true);
-    final key = sha1.convert(utf8.encode([text, slot.geminiVoice, emotion, model, lang].join('|'))).toString();
+    final key = sha1.convert(utf8.encode(['gemini', text, slot.geminiVoice, emotion, model, lang].join('|'))).toString();
     final f = File(p.join(dir.path, '$key.wav'));
     final mem = memCache.get('gemini:$key');
     if (mem != null) return mem.wav;
@@ -740,7 +772,7 @@ class VoiceService extends ChangeNotifier {
     // a provider that silently left words out is not cached, and the caller falls back to a full engine
     if (looksTruncated(text, decodeWavDurationMs(bytes))) throw StateError('صدای آنلاین بخشی از متن را نخواند');
     memCache.put('gemini:$key', CachedAudio(bytes, const []));
-    unawaited(f.writeAsBytes(bytes).then((_) {}, onError: (_) {}));
+    unawaited(f.writeAsBytes(bytes).then((_) => _pruneOnline(dir), onError: (_) {}));
     return bytes;
   }
 
@@ -760,6 +792,7 @@ class VoiceService extends ChangeNotifier {
       try {
         if (!dir.existsSync()) dir.createSync(recursive: true);
         await f.writeAsBytes(bytes);
+        _pruneOnline(dir);
       } catch (_) {}
     }());
     return bytes;
@@ -870,7 +903,9 @@ class VoiceService extends ChangeNotifier {
 
 /// One synthesised piece of a long text.
 class _Piece {
-  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0});
+  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0, this.src = '', this.fallback = false});
+  final String src;
+  final bool fallback;
   final Uint8List bytes;
   final List<(String, int, int)> moras;
   final String engine;
@@ -930,6 +965,14 @@ Uint8List _applyChain((Uint8List, List<String>) a) {
     x = id.startsWith('emotion:') ? emotionFx(id.substring(8), x, pcm.sampleRate) : (effectById(id)?.run(x, pcm.sampleRate) ?? x);
   }
   return encodeWav(Pcm(x, pcm.sampleRate));
+}
+
+/// The emotion as the speaker's real VOICEVOX style: its own style when the catalog marks it native, else the
+/// speaker's normal style. Never a prosody imitation.
+EmotionParams realStyleFor(VoiceSlot slot, String emotion) {
+  final e = slot.emotions[emotion];
+  if (e != null && e.native) return e;
+  return slot.emotion('neutral');
 }
 
 /// True when an online voice clearly left part of [text] out (a provider that silently drops words): less than

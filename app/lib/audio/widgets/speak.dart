@@ -62,10 +62,10 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
     final key = _key ??= widget.request().key;
     // rebuild only when THIS button's state changes (not on every position tick of any playback: the old
     // ValueListenableBuilder rebuilt every button on screen ~5×/s while anything played — lag on long lists)
-    return PlaybackSelector<(bool, bool, String)>(
-      select: (pb) => pb.key == key ? (pb.playing || pb.loading, pb.loading, pb.engine) : (false, false, ''),
+    return PlaybackSelector<(bool, bool, String, String?)>(
+      select: (pb) => pb.key == key ? (pb.playing || pb.loading, pb.loading, pb.engine.isEmpty ? '' : engineLabelFa(pb.engine, fallback: pb.fallback), pb.error) : (false, false, '', null),
       builder: (context, sel) {
-        final pb = (active: sel.$1, loading: sel.$2, engine: sel.$3);
+        final pb = (active: sel.$1, loading: sel.$2, engine: sel.$3, error: sel.$4);
         final active = pb.active;
         if (active && !_c.isAnimating) _c.repeat();
         if (!active && _c.isAnimating) {
@@ -73,7 +73,7 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
           _c.value = 0;
         }
         return Tooltip(
-          message: active && pb.engine.isNotEmpty ? '${widget.tooltip} · ${engineLabelFa(pb.engine)}' : widget.tooltip,
+          message: pb.error != null ? pb.error! : active && pb.engine.isNotEmpty ? '${widget.tooltip} · ${pb.engine}' : widget.tooltip,
           child: GestureDetector(
             child: InkResponse(
               radius: widget.size * 0.7,
@@ -94,7 +94,15 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
                           Positioned(
                             bottom: -widget.size * 0.28,
                             child: IgnorePointer(
-                              child: Text(engineLabelFa(pb.engine), key: const Key('engine-label'), maxLines: 1, style: TextStyle(fontSize: 9, color: VoiceColors.turquoise, fontWeight: FontWeight.w700)),
+                              child: Text(pb.engine, key: const Key('engine-label'), maxLines: 1, style: TextStyle(fontSize: 9, color: VoiceColors.turquoise, fontWeight: FontWeight.w700)),
+                            ),
+                          ),
+                        // a missing voice model (or an engine failure) is said, never covered by another voice
+                        if (!active && pb.error != null)
+                          Positioned(
+                            bottom: -widget.size * 0.28,
+                            child: IgnorePointer(
+                              child: Text('خطای صدا', key: const Key('voice-error-label'), maxLines: 1, style: TextStyle(fontSize: 9, color: CN.errorText, fontWeight: FontWeight.w700)),
                             ),
                           ),
                         if (active)
@@ -368,14 +376,18 @@ class _MecariJa extends StatelessWidget {
 
 
 /// The engine names shown while something plays.
-String engineLabelFa(String engine) => switch (engine) {
-      'clip' => 'صدای ضبط‌شده',
-      'voicevox' => 'VOICEVOX روی گوشی',
-      'edge' => 'آنلاین (Edge)',
-      'gemini' => 'آنلاین (Gemini)',
-      'phone' => 'صدای گوشی',
-      _ => engine,
-    };
+/// With [fallback], the engine is standing in for the chosen voice («جایگزین»).
+String engineLabelFa(String engine, {bool fallback = false}) {
+  final l = switch (engine) {
+    'clip' => 'صدای ضبط‌شده',
+    'voicevox' => 'VOICEVOX روی گوشی',
+    'edge' => 'آنلاین (Edge)',
+    'gemini' => 'آنلاین (Gemini)',
+    'phone' => 'صدای گوشی',
+    _ => engine,
+  };
+  return fallback ? '$l · جایگزین' : l;
+}
 
 /// Rebuilds [builder] only when [select] of the voice playback state changes (== on the selected value).
 class PlaybackSelector<T> extends StatefulWidget {

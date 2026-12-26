@@ -89,20 +89,36 @@ class DiskAudioCache {
   }
 
   /// Removes the oldest cached files beyond the limits. Only files named <sha1>.wav/.json in [dir] are touched.
-  void prune() {
-    try {
-      if (isProtectedVoicePath(dir.path)) return;
-      final files = dir.listSync().whereType<File>().where((f) => RegExp(r'^[0-9a-f]{40}\.(wav|json)$').hasMatch(p.basename(f.path))).toList()
-        ..sort((a, b) => a.statSync().modified.compareTo(b.statSync().modified));
-      var total = files.fold<int>(0, (s, f) => s + f.lengthSync());
-      var n = files.length;
-      for (final f in files) {
-        if (n <= maxFiles && total <= maxBytes) break;
-        if (isProtectedVoicePath(f.path)) continue;
-        total -= f.lengthSync();
-        f.deleteSync();
-        n--;
-      }
-    } catch (_) {}
-  }
+  void prune() => pruneAudioDir(dir, maxFiles: maxFiles, maxBytes: maxBytes);
+}
+
+/// Caps a cache folder of <sha1>.wav/.json/.mp3 files (the on-device «vv/», online Gemini «tts/» and Edge
+/// «edge/» caches) at [maxFiles] / [maxBytes], deleting the oldest first. One stat per file (no stat inside
+/// the sort), so pruning stays cheap as the folder grows. Never touches a downloaded-voice folder.
+int pruneAudioDir(Directory dir, {required int maxFiles, required int maxBytes}) {
+  var deleted = 0;
+  try {
+    if (isProtectedVoicePath(dir.path) || !dir.existsSync()) return 0;
+    final re = RegExp(r'^[0-9a-f]{40}\.(wav|json|mp3)$');
+    final files = <(File, DateTime, int)>[];
+    for (final f in dir.listSync().whereType<File>()) {
+      if (!re.hasMatch(p.basename(f.path))) continue;
+      final st = f.statSync();
+      files.add((f, st.modified, st.size));
+    }
+    files.sort((a, b) => a.$2.compareTo(b.$2));
+    var total = files.fold<int>(0, (s, f) => s + f.$3);
+    var n = files.length;
+    for (final f in files) {
+      if (n <= maxFiles && total <= maxBytes) break;
+      if (isProtectedVoicePath(f.$1.path)) continue;
+      try {
+        f.$1.deleteSync();
+        deleted++;
+      } catch (_) {}
+      total -= f.$3;
+      n--;
+    }
+  } catch (_) {}
+  return deleted;
 }

@@ -1,7 +1,7 @@
 // Long text plays piece by piece: split at 。！？、 and newlines, first piece synthesised and played at once,
 // piece n+1 made while piece n plays. Measured with a fake SLOW engine (time grows with the text length) and a
 // fake player whose pieces "play" for a fixed time. Also: exact text (uncensored, nothing dropped), the online
-// timeout (4 s), and a failing later piece handing the exact rest to the phone's voice.
+// timeout (4 s), and a failing later piece: retried once with the same engine, never another voice.
 import 'dart:async';
 import 'dart:io';
 
@@ -144,7 +144,7 @@ void main() {
       expect(vs.lastTtfsMs, lessThan(msPerChar * 6 + 250));
     });
 
-    test('a later piece that fails: the phone reads the exact rest (no words dropped)', () async {
+    test('a later piece that fails once: retried with the SAME engine, never another voice', () async {
       final (vs, player, asked) = await setup(failThird: true);
       final tts = FakeTts();
       final vs2 = VoiceService(prefs: vs.prefs, catalog: cat, player: player, tts: tts)
@@ -152,9 +152,25 @@ void main() {
         ..packSynthOverride = vs.packSynthOverride;
       final chunks = splitSpeechChunks(longText);
       await vs2.speak(SpeakRequest(longText));
-      expect(vs2.chunkLog, chunks.sublist(0, 2));
-      expect(tts.spoken.single, chunks.sublist(2).join());
-      expect(vs2.chunkLog.join() + tts.spoken.single, longText);
+      expect(vs2.chunkLog, chunks);
+      expect(vs2.chunkLog.join(), longText);
+      expect(vs2.engineLog.toSet(), {'pack'}); // one utterance, one engine
+      expect(tts.spoken, isEmpty); // no hand-off to the phone's voice
+    });
+
+    test('a later piece that keeps failing: stops with a Persian error, no hand-off to the phone', () async {
+      SharedPreferences.setMockInitialValues({'voice.ondevice': true, 'voice.pack': packPref});
+      final tts = FakeTts();
+      final vs = VoiceService(prefs: await VoicePrefs.load(), catalog: cat, player: _TimedPlayer(50), tts: tts)..engineWarmOverride = ((_) => true);
+      final chunks = splitSpeechChunks(longText);
+      vs.packSynthOverride = (text, v, emo, rate) async {
+        if (text == chunks[2]) throw StateError('engine crashed');
+        return VvResult(tone(sec: 0.1), const []);
+      };
+      await vs.speak(SpeakRequest(longText));
+      expect(vs.chunkLog, chunks.sublist(0, 2));
+      expect(tts.spoken, isEmpty);
+      expect(vs.state.value.error, contains('VOICEVOX'));
     });
 
     test('stop() during a long text ends it (no further pieces)', () async {

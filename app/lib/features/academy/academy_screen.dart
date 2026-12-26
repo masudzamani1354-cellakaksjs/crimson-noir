@@ -164,7 +164,7 @@ class _KanaGridState extends State<_KanaGrid> {
                                     score: _scores[_forScript(row[c]!)],
                                     index: cell++,
                                   )
-                                : const SizedBox(height: 86),
+                                : const SizedBox(height: 122),
                           ),
                         ],
                       ],
@@ -199,59 +199,74 @@ class _KanaCell extends StatelessWidget {
           // one tap = open the character for learning (no hold gestures, feedback 2026-12-26); sound only from the
           // explicit play control on the tile (no audio on opening or tapping a card)
           onTap: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: kana))),
-          child: SizedBox(
+          child: Column(
             key: Key('kana-tile-$kana'),
-            height: 70,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Hero(
-                    tag: 'glyph-$kana',
-                    child: Material(
-                      type: MaterialType.transparency,
-                      child: Text(
-                        kana,
-                        style: JaText.style(
-                          size: kana.length > 1 ? 22 : 28,
-                          weight: FontWeight.w600,
-                          color: mastered ? CN.accent : CN.text,
-                        ).copyWith(height: 1.25),
-                      ),
-                    ),
-                  ),
-                  Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SizedBox(
+                height: 54,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Semantics(
-                        button: true,
-                        label: 'شنیدن تلفظ $kana',
-                        child: InkResponse(
-                          key: Key('kana-tile-play-$kana'),
-                          radius: 18,
-                          onTap: () {
-                            final s = kanaSound(kana);
-                            playJapanese(context, s.speak, clipId: s.clipId, key: 'academy:${s.speak}');
-                          },
-                          child: Padding(padding: const EdgeInsets.all(4), child: Icon(Icons.volume_up_rounded, size: 16, color: CN.audio)),
+                      Hero(
+                        tag: 'glyph-$kana',
+                        child: Material(
+                          type: MaterialType.transparency,
+                          child: Text(
+                            kana,
+                            style: JaText.style(
+                              size: kana.length > 1 ? 22 : 28,
+                              weight: FontWeight.w600,
+                              color: mastered ? CN.accent : CN.text,
+                            ).copyWith(height: 1.25),
+                          ),
                         ),
                       ),
-                      Text(
-                        kanaSound(kana).romaji,
-                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.textDim, height: 1.1),
-                      ),
+                      if (kanaSound(kana).clipId != null)
+                        Text(
+                          kanaSound(kana).persian,
+                          textDirection: TextDirection.rtl,
+                          style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: CN.accentText, height: 1.2),
+                        ),
                     ],
                   ),
-                  if (kanaSound(kana).clipId != null)
-                    Text(
-                      kanaSound(kana).persian,
-                      textDirection: TextDirection.rtl,
-                      style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: CN.accentText, height: 1.2),
-                    ),
-                ],
+                ),
               ),
-            ),
+              // a full-width 48dp play strip (Android tap-target size); the rest of the tile opens the character
+              Semantics(
+                button: true,
+                label: 'شنیدن تلفظ $kana',
+                child: InkResponse(
+                  key: Key('kana-tile-play-$kana'),
+                  containedInkWell: true,
+                  highlightShape: BoxShape.rectangle,
+                  onTap: () {
+                    final s = kanaSound(kana);
+                    playJapanese(context, s.speak, clipId: s.clipId, key: 'academy:${s.speak}');
+                  },
+                  child: SizedBox(
+                    height: 52, // ≥ 48dp even where a row of cells is scaled down to fit
+                    width: double.infinity,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.volume_up_rounded, size: 16, color: CN.audio),
+                          const SizedBox(width: 2),
+                          Text(
+                            kanaSound(kana).romaji,
+                            style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.textDim, height: 1.1),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         )
         .animate(delay: (18 * (index < 60 ? index : 60)).ms)

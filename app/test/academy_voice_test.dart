@@ -178,8 +178,9 @@ void main() {
         await t.pump(const Duration(milliseconds: 300));
         expect((vs.player as FakePlayer).played.last, contains('audio/'));
         final n0 = (vs.player as FakePlayer).played.length;
-        await t.tap(find.text(first).first);
+        await t.tap(find.descendant(of: find.byKey(Key('kana-tile-$first')), matching: find.text(first)));
         await t.pump(const Duration(milliseconds: 600));
+        await t.pump(const Duration(milliseconds: 600)); // the route's first frame is offstage (Hero)
         expect((vs.player as FakePlayer).played.length, n0, reason: 'opening a character plays nothing');
         expect(find.byType(CharacterDetailScreen), findsOneWidget);
         await t.pumpWidget(const SizedBox());

@@ -353,17 +353,20 @@ class _VoicePickerState extends State<VoicePicker> {
                       preview: () => previewRequest(cat, sel.copyWith(slot: cat.find(slot.gender, a.key)!.id), 'preview:a${a.key}'),
                     ),
               ]),
-              _Section(title: 'حالت / سبک گفتار', rows: [
-                for (final e in cat.emotionsFa.entries)
-                  if (slot.emotions.containsKey(e.key) && (pack == null || emotionAllowed(pack.speaker, e.key)))
-                    _Row(
-                      label: e.value,
-                      subtitle: pack != null ? 'روی صدای انتخابی با سرعت، زیر و بمی و آهنگ' : (slot.emotions[e.key]!.native ? 'سبک اصلی شخصیت' : 'ساخته‌شده با سرعت، زیر و بمی و آهنگ'),
-                      selected: sel.emotion == e.key,
-                      onTap: () => set(sel.copyWith(emotion: e.key)),
-                      preview: () => pack != null ? packPreviewRequest(cat, pack, sel.copyWith(emotion: e.key)) : previewRequest(cat, sel.copyWith(emotion: e.key), 'preview:e${e.key}'),
-                    ),
-              ]),
+              // only the speaker's REAL VOICEVOX styles (no imitation with speed/pitch); a downloaded voice is
+              // already one real style, chosen above. Tapping the selected style goes back to normal.
+              if (pack == null)
+                _Section(title: 'حالت / سبک گفتار', rows: [
+                  for (final e in cat.emotionsFa.entries)
+                    if (realStyleEmotions(slot).contains(e.key))
+                      _Row(
+                        label: e.value,
+                        subtitle: e.key == 'neutral' ? 'سبک عادی شخصیت' : 'سبک واقعی VOICEVOX این شخصیت',
+                        selected: sel.emotion == e.key,
+                        onTap: () => set(sel.copyWith(emotion: sel.emotion == e.key ? 'neutral' : e.key)),
+                        preview: () => previewRequest(cat, sel.copyWith(emotion: e.key), 'preview:e${e.key}'),
+                      ),
+                ]),
               for (final g in kEffectGroupsFa.entries)
                 _Section(title: g.key == 'mood' ? 'افکت' : 'افکت · ${g.value}', rows: [
                   for (final fx in kVoiceEffects.where((x) => x.group == g.key))
@@ -425,7 +428,7 @@ class _VoicePickerState extends State<VoicePicker> {
         child: Row(mainAxisSize: MainAxisSize.min, children: [
           InkWell(
             borderRadius: BorderRadius.circular(14),
-            onTap: () => service.prefs.setPackVoice(v),
+            onTap: () => service.prefs.setPackVoice(on ? deselectedPackVoice(v, bySpeaker[v.speaker] ?? const []) : v),
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -724,4 +727,22 @@ class _StyleMixSectionState extends State<StyleMixSection> {
       },
     );
   }
+}
+
+/// The emotions a slot offers: neutral plus each one the catalog maps to the speaker's own VOICEVOX style
+/// (and allowed for that speaker by voice_policy.dart).
+List<String> realStyleEmotions(VoiceSlot slot) => [
+  'neutral',
+  for (final e in slot.emotions.entries)
+    if (e.key != 'neutral' && e.value.native && emotionAllowed(slot.speaker, e.key)) e.key,
+];
+
+/// Tapping the selected downloaded style deselects it: back to the same speaker's normal style (ノーマル) when it
+/// is on the phone, otherwise off the downloaded voice entirely.
+PackVoice? deselectedPackVoice(PackVoice v, List<PackVoice> sameSpeaker) {
+  if (v.styleName == 'ノーマル') return null;
+  for (final x in sameSpeaker) {
+    if (x.styleName == 'ノーマル') return x;
+  }
+  return null;
 }

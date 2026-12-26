@@ -3,13 +3,13 @@
 // Audio always goes through VoiceService (app-wide voice: a downloaded VOICEVOX model when chosen, otherwise the
 // bundled kana clip, otherwise on-device synthesis / the phone's Japanese TTS). A button is never silent: when
 // nothing can play, a Persian hint says how to get a voice.
-import '../../audio/widgets/speak.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
 import '../../audio/voice_service.dart';
+import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
 import '../../romaji/kana_hepburn.dart';
 

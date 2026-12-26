@@ -20,6 +20,7 @@ import 'package:crimson_noir/audio/widgets/voice_picker.dart';
 import 'package:crimson_noir/core/api/api_client.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:crimson_noir/audio/voice_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -123,12 +124,12 @@ void main() {
   });
 
   group('catalog', () {
-    test('14 voices; adults 18 emotions, children 17 (no sultry); every emotion inside the listening limits', () {
+    test('14 voices; «اغواگر» only on official adults (18), others 17; every emotion inside the listening limits', () {
       expect(cat.slots.length, 14);
       for (final s in cat.slots) {
-        final kid = s.age == 'child' || s.age == 'elem';
-        expect(s.emotions.length, kid ? 17 : 18, reason: s.id);
-        expect(s.emotions.containsKey('sultry'), !kid, reason: s.id);
+        final adult = isOfficialAdult(s.speaker);
+        expect(s.emotions.length, adult ? 18 : 17, reason: s.id);
+        expect(s.emotions.containsKey('sultry'), adult, reason: s.id);
         for (final e in s.emotions.entries) {
           final p = e.value;
           expect(p.pitch.abs() <= 0.12 + 1e-9, isTrue, reason: '${s.id}.${e.key} pitch ${p.pitch}');
@@ -179,7 +180,7 @@ void main() {
           n++;
         }
       }
-      expect(n, 230); // 13 voices with bundled clips (idol excluded)
+      expect(n, 224); // 13 voices with bundled clips (idol excluded); sultry only on official adults
     });
 
     test('an effect on a preview skips the dry clip and synthesises with the effect (on-device engine)', () async {
@@ -287,23 +288,32 @@ void main() {
     });
   });
 
-  testWidgets('voice picker: every emotion row selectable for the chosen voice; preview plays that clip', (tester) async {
+  testWidgets('voice picker: only the speaker\'s real styles are listed; each selectable; tapping the selected one goes back to normal', (tester) async {
     // a tall surface builds every row of the lazy list (a .first finder cannot be scrolled to before it is built)
     tester.view.physicalSize = const Size(1080, 24000);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
-    final vs = await tester.runAsync(() => service(prefs: {'voice.sel': jsonEncode(const VoiceSelection(slot: 'm_elder').toJson())}));
+    final vs = await tester.runAsync(() => service(prefs: {'voice.sel': jsonEncode(const VoiceSelection(slot: 'm_teen').toJson())}));
     await tester.pumpWidget(MaterialApp(home: Scaffold(body: VoicePicker(service: vs!, embedded: true))));
     await tester.pumpAndSettle();
-    final slot = cat.slot('m_elder');
-    for (final e in slot.emotions.keys) {
+    final slot = cat.slot('m_teen');
+    final real = realStyleEmotions(slot);
+    expect(real.length, greaterThan(3));
+    for (final e in slot.emotions.keys.where((e) => !real.contains(e))) {
+      expect(find.text(cat.emotionsFa[e]!), findsNothing, reason: 'no imitated style «$e»');
+    }
+    for (final e in real) {
       final label = find.text(cat.emotionsFa[e]!).first;
       await tester.ensureVisible(label);
       await tester.pumpAndSettle();
       await tester.tap(label);
       await tester.pumpAndSettle();
       expect(vs.prefs.selection.emotion, e);
-      expect(vs.prefs.selection.slot, 'm_elder');
+      expect(vs.prefs.selection.slot, 'm_teen');
+      if (e == 'neutral') continue;
+      await tester.tap(label); // tap the selected style again → normal
+      await tester.pumpAndSettle();
+      expect(vs.prefs.selection.emotion, 'neutral');
     }
   });
 }

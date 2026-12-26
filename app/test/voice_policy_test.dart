@@ -147,7 +147,7 @@ void main() {
       expect(prefs.selection.emotion, 'neutral');
     });
 
-    test('synthesis in a non-adult downloaded voice never applies the sultry preset (even if asked)', () async {
+    test('synthesis in a non-adult downloaded voice never applies the sultry preset (even if asked); no preset on any downloaded style', () async {
       SharedPreferences.setMockInitialValues({'voice.ondevice': true});
       final vs = VoiceService(prefs: await VoicePrefs.load(), catalog: cat, player: FakePlayer(), tts: FakeTts());
       final asked = <String>[];
@@ -161,7 +161,8 @@ void main() {
       await vs.speak(packPreviewRequest(cat, metan, const VoiceSelection(slot: 'm_adult', emotion: 'sultry')));
       await vs.speak(SpeakRequest('こんにちは', pack: metan, voice: const VoiceSelection(slot: 'm_adult', emotion: 'sultry')));
       await vs.speak(SpeakRequest('こんにちは', pack: ryusei, voice: const VoiceSelection(slot: 'm_adult', emotion: 'sultry')));
-      expect(asked, ['四国めたん:neutral', '四国めたん:neutral', '青山龍星:sultry']);
+      // a downloaded voice IS one real style: no emotion preset (speed/pitch imitation) is ever layered on it
+      expect(asked, ['四国めたん:neutral', '四国めたん:neutral', '青山龍星:neutral']);
       await vs.stop();
     });
   });
