@@ -193,8 +193,9 @@ class VoiceService extends ChangeNotifier {
   int? lastTtfsMs;
   Stopwatch? _ttfs;
 
-  /// Max wait for an online voice before falling back to the next engine.
-  Duration onlineTimeout = const Duration(seconds: 8);
+  /// Max wait for an online voice before falling back to the next engine (the user's target: first sound within
+  /// about 1 s for a word and at most 5 s for a sentence, so an online voice gets 4 s, then the phone's engines).
+  Duration onlineTimeout = const Duration(seconds: 4);
 
   SpeakRequest? _last;
   int _gen = 0;
@@ -344,6 +345,16 @@ class VoiceService extends ChangeNotifier {
     final engine = prefs.engineFor(slot.id);
     final errors = <String>[];
 
+    // Long text: split at sentence punctuation and newlines; the first piece is synthesised and played at once
+    // and piece n+1 is made while piece n plays. The pieces join back to exactly the text (nothing dropped).
+    // A bundled clip of the whole item still wins (instant).
+    final hasClip = r.clipId != null && engine == VoiceEngine.auto && (clips[r.clipSlotSuffix ? '${r.clipId}.${slot.id}' : r.clipId!] != null);
+    final chunks = r.lang == 'ja' && !hasClip && r.text.length >= chunkMinChars ? splitSpeechChunks(r.text) : const <String>[];
+    if (chunks.length > 1) {
+      final done = await _speakChunked(gen, r, chunks, sel, slot, rate, engine);
+      if (done || gen != _gen) return;
+    }
+
     // -1) «صداهای طبیعی‌تر» online (Edge neural via the backend; unofficial): cached, short timeout, and on any
     //     failure the normal chain below plays the same text
     final neural = r.neural ?? (r.character || r.pack != null ? null : prefs.neuralVoice);
@@ -451,6 +462,147 @@ class VoiceService extends ChangeNotifier {
       }
     }
     state.value = Playback(key: r.key, error: errors.isEmpty ? 'هیچ صدایی در دسترس نیست (صدای جایگزین خاموش است).' : 'پخش نشد: ${errors.join(' · ')}');
+  }
+
+  /// One piece of a long text, made by the first engine that answers, in the same order as [speak]: online
+  /// neural (timeout) → the app-wide downloaded voice → the slot's on-device voice → Gemini (timeout).
+  Future<_Piece> _synthPiece(String text, SpeakRequest r, VoiceSelection sel, VoiceSlot slot, double rate, VoiceEngine engine) async {
+    final errors = <String>[];
+    final neural = r.neural ?? (r.character || r.pack != null ? null : prefs.neuralVoice);
+    if (neural != null && api is NeuralVoiceApi) {
+      try {
+        return _Piece(await _neural(text, neural, rate).timeout(onlineTimeout), const [], 'edge', mp3: true);
+      } catch (e) {
+        errors.add('Edge: $e');
+      }
+    }
+    final pack = r.pack ?? (r.character ? null : prefs.packVoice);
+    if (pack != null && (r.pack != null || prefs.onDevice)) {
+      try {
+        final key = _packKey(text, pack, sel, rate);
+        final hit = memCache.get(key);
+        if (hit != null) return _Piece(hit.wav, hit.moras, 'voicevox');
+        final res = await (packSynthOverride ?? _vvPack)(text, pack, sel.emotion, rate);
+        final a = await _finalAudio(key, res.wav, res.moras, sel, null);
+        return _Piece(a.wav, a.moras, 'voicevox');
+      } catch (e) {
+        errors.add('VOICEVOX (${pack.speaker}): $e');
+      }
+    }
+    if ((engine == VoiceEngine.auto || engine == VoiceEngine.voicevox) && prefs.onDevice) {
+      try {
+        final res = await (deviceSynthOverride ?? _vvDevice)(text, slot, sel.emotion, rate);
+        final chain = _fxChain(sel, slot);
+        var bytes = res.wav;
+        var moras = res.moras;
+        if (chain.isNotEmpty) {
+          bytes = await compute(_applyChain, (bytes, chain));
+          moras = scaleMoras(moras, effectTimeScale(chain));
+        }
+        return _Piece(bytes, moras, 'voicevox');
+      } catch (e) {
+        errors.add('VOICEVOX: $e');
+      }
+    }
+    final gm = engine.geminiModel ?? (engine == VoiceEngine.auto ? 'gemini-3.8-flash-lite-tts' : null);
+    if (gm != null && api != null) {
+      try {
+        final wav = await _gemini(text, slot, sel.emotion, gm, r.lang).timeout(onlineTimeout);
+        final chain = _fxChain(sel, slot);
+        return _Piece(chain.isEmpty ? wav : await compute(_applyChain, (wav, chain)), const [], 'gemini', rate: rate);
+      } catch (e) {
+        errors.add('Gemini: $e');
+      }
+    }
+    throw StateError(errors.isEmpty ? 'no engine' : errors.join(' · '));
+  }
+
+  /// Plays [chunks] one after another, making piece n+1 while piece n plays. Returns false when not even the
+  /// first piece could be made (the caller then tries the clip / phone paths with the whole text). When a later
+  /// piece fails, the phone's voice reads the rest of the exact text (or the error says where it stopped).
+  Future<bool> _speakChunked(int gen, SpeakRequest r, List<String> chunks, VoiceSelection sel, VoiceSlot slot, double rate, VoiceEngine engine) async {
+    Future<_Piece> make(int i) => _synthPiece(chunks[i], r, sel, slot, rate, engine);
+    _Piece first;
+    try {
+      first = await make(0);
+    } catch (_) {
+      return false;
+    }
+    if (gen != _gen) return true;
+    final starts = <int>[0];
+    for (final c in chunks) {
+      starts.add(starts.last + c.length);
+    }
+    Future<_Piece>? next = chunks.length > 1 ? make(1) : null;
+    next?.ignore();
+    var piece = first;
+    for (var i = 0; i < chunks.length; i++) {
+      if (gen != _gen) return true;
+      chunkLog.add(chunks[i]);
+      await _playPiece(gen, r, piece, starts[i], chunks[i].length, i);
+      if (gen != _gen) return true;
+      if (i + 1 >= chunks.length) break;
+      final upcoming = next!;
+      next = i + 2 < chunks.length ? make(i + 2) : null;
+      next?.ignore();
+      try {
+        piece = await upcoming;
+      } catch (e) {
+        if (gen != _gen) return true;
+        final rest = r.text.substring(starts[i + 1]);
+        if (prefs.phoneFallback) {
+          try {
+            await _phone(gen, SpeakRequest(rest, lang: r.lang, key: r.key), rate, fallback: true);
+            return true;
+          } catch (_) {}
+        }
+        state.value = Playback(key: r.key, error: 'پخش از «${chunks[i + 1]}» به بعد ممکن نشد: $e');
+        return true;
+      }
+    }
+    if (gen == _gen && prefs.loop) {
+      Future.delayed(const Duration(milliseconds: 450), () {
+        if (gen == _gen) speak(r);
+      });
+    }
+    return true;
+  }
+
+  /// Texts shorter than this are spoken in one piece (one call keeps the sentence's own intonation; a single
+  /// sentence is fast enough). Longer texts are split (see [splitSpeechChunks]).
+  int chunkMinChars = 40;
+
+  /// Pieces of the last chunked play, in the order they were played (tests).
+  @visibleForTesting
+  final List<String> chunkLog = [];
+
+  Future<void> _playPiece(int gen, SpeakRequest r, _Piece a, int charStart, int charLen, int index) async {
+    final f = File(p.join((await getTemporaryDirectory()).path, 'cn_chunk_${gen % 4}_${index % 3}.${a.mp3 ? 'mp3' : 'wav'}'));
+    await f.writeAsBytes(a.bytes);
+    if (gen != _gen) return;
+    final durMs = a.mp3 ? a.bytes.length * 8 ~/ 48 : decodeWavDurationMs(a.bytes);
+    // karaoke: the highlight follows the character offset within the whole text
+    state.value = Playback(key: r.key, loading: index == 0, playing: index > 0, durMs: durMs, charPos: charStart, engine: a.engine);
+    await _posSub?.cancel();
+    await _doneSub?.cancel();
+    final finished = Completer<void>();
+    _posSub = player.onPositionChanged.listen((d) {
+      if (gen != _gen) return;
+      final frac = durMs <= 0 ? 0.0 : (d.inMilliseconds / durMs).clamp(0.0, 0.999);
+      state.value = state.value.copyWith(posMs: d.inMilliseconds, playing: true, loading: false, charPos: charStart + (frac * charLen).floor());
+    });
+    _doneSub = player.onPlayerComplete.listen((_) {
+      if (!finished.isCompleted) finished.complete();
+    });
+    await player.setPlaybackRate(a.rate);
+    _markFirstSound(a.engine);
+    await player.play(DeviceFileSource(f.path));
+    if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
+    // wait for the piece to end (or for a stop / a newer play)
+    while (!finished.isCompleted && gen == _gen) {
+      await Future.any([finished.future, Future<void>.delayed(const Duration(milliseconds: 100))]);
+    }
+    if (gen == _gen) state.value = state.value.copyWith(playing: false);
   }
 
   Future<VvResult> _vvDevice(String text, VoiceSlot slot, String emotion, double rate) async {
@@ -659,6 +811,61 @@ class VoiceService extends ChangeNotifier {
     _player?.dispose();
     super.dispose();
   }
+}
+
+/// One synthesised piece of a long text.
+class _Piece {
+  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0});
+  final Uint8List bytes;
+  final List<(String, int, int)> moras;
+  final String engine;
+  final bool mp3;
+  final double rate;
+}
+
+/// Splits [text] for speaking at 。！？、 (and ASCII ! ? , .), and newlines; each piece keeps its punctuation, and
+/// the pieces join back to exactly [text] (nothing is dropped or changed). Pieces shorter than [minChars] are
+/// joined to the next one, so a lone 「はい、」 does not become its own synthesis call.
+List<String> splitSpeechChunks(String text, {int minChars = 4}) {
+  final raw = <String>[];
+  final buf = StringBuffer();
+  final rs = text.runes.toList();
+  for (var i = 0; i < rs.length; i++) {
+    final c = String.fromCharCode(rs[i]);
+    buf.write(c);
+    final isBreak = '。！？、!?\n'.contains(c);
+    if (!isBreak) continue;
+    // keep closing quotes / repeated marks / spaces with this piece
+    while (i + 1 < rs.length && '」』）)！？!?。…\n 　'.contains(String.fromCharCode(rs[i + 1]))) {
+      buf.write(String.fromCharCode(rs[++i]));
+    }
+    raw.add(buf.toString());
+    buf.clear();
+  }
+  if (buf.isNotEmpty) raw.add(buf.toString());
+  final out = <String>[];
+  var carry = '';
+  bool speakable(String s) => RegExp(r'[\u3040-\u30FF\u4E00-\u9FFF\uFF66-\uFF9Fa-zA-Z0-9０-９]').hasMatch(s);
+  for (final piece in raw) {
+    final t = carry + piece;
+    final letters = RegExp(r'[\u3040-\u30FF\u4E00-\u9FFFa-zA-Z0-9０-９]').allMatches(t).length;
+    if (letters < minChars || !speakable(t)) {
+      carry = t;
+      continue;
+    }
+    out.add(t);
+    carry = '';
+  }
+  if (carry.isNotEmpty) {
+    if (out.isEmpty) {
+      out.add(carry);
+    } else if (!speakable(carry)) {
+      out[out.length - 1] += carry; // trailing punctuation / spaces stay with the last piece
+    } else {
+      out.add(carry);
+    }
+  }
+  return out;
 }
 
 Uint8List _applyChain((Uint8List, List<String>) a) {
