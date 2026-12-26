@@ -323,6 +323,8 @@ class _PracticeState extends State<_Practice> {
                     style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800),
                   ),
                 ),
+              // the item's sound is always one tap away, even on small phones where the reading row is hidden
+              PronounceButton(key: const Key('practice-play'), text: _sound().$1 ?? '', clipId: _sound().$2, size: 40),
               const Spacer(),
               Text('${faDigits(t.strokes.length)} خط', style: TextStyle(color: CN.textDim)),
               IconButton(
@@ -333,7 +335,8 @@ class _PracticeState extends State<_Practice> {
               ),
             ],
           ),
-          _pronunciation(),
+          // romaji + Persian letters + every KANJIDIC2 reading, when the screen has room (the canvas comes first)
+          if (MediaQuery.sizeOf(context).height >= 720) _pronunciation(),
           if (_queue.length > 1)
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,

@@ -20,6 +20,7 @@ import 'dsp/wav.dart';
 import 'engines/voicevox_device.dart';
 import 'engines/voicevox_ffi.dart';
 import 'voice_catalog.dart';
+import 'voice_descriptions.dart';
 import 'voice_models.dart';
 import 'voice_prefs.dart';
 
@@ -179,6 +180,7 @@ class VoiceService extends ChangeNotifier {
   static Future<VoiceService> init({VoiceApi? api}) async {
     final s = VoiceService(prefs: await VoicePrefs.load(), catalog: await VoiceCatalog.load(), api: api);
     await s.clips.load();
+    await VoiceDescriptions.load();
     _instance = s;
     return s;
   }

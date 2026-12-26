@@ -106,10 +106,14 @@ class _Body extends StatelessWidget {
                           PronounceButton(key: Key('kanji-detail-play-$character'), text: firstReading ?? '', size: 44),
                           const SizedBox(width: 8),
                           Expanded(
-                            child: Text(
-                              firstReading == null ? noReadingHintFa : '$firstReading  ${readingToHepburn(firstReading) ?? ''}',
-                              style: firstReading == null ? TextStyle(fontSize: 12, color: CN.textDim) : JaText.style(size: 16, weight: FontWeight.w700),
-                            ),
+                            child: firstReading == null
+                                ? Text(noReadingHintFa, style: TextStyle(fontSize: 12, color: CN.textDim))
+                                : Text(
+                                    '$firstReading  ${readingToHepburn(firstReading) ?? ''}',
+                                    textDirection: TextDirection.ltr,
+                                    textAlign: TextAlign.start,
+                                    style: JaText.style(size: 16, weight: FontWeight.w700),
+                                  ),
                           ),
                         ],
                       ),

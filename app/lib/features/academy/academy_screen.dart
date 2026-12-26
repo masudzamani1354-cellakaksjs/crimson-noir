@@ -363,7 +363,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
               maxCrossAxisExtent: 96,
               mainAxisSpacing: 8,
               crossAxisSpacing: 8,
-              childAspectRatio: 0.82,
+              childAspectRatio: 0.6, // glyph + meaning on top, a 48dp play strip below
             ),
             itemCount: _items.length,
             itemBuilder: (context, i) {
@@ -374,7 +374,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                 children: [
                   Positioned.fill(
                     child: PressableCard(
-                padding: const EdgeInsets.all(4),
+                padding: const EdgeInsets.fromLTRB(4, 4, 4, 52),
                 border: mastered ? CN.accent.withValues(alpha: 0.55) : null,
                 onTap: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: k.literal))),
                 child: FittedBox(
@@ -410,20 +410,27 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                 ),
               ),
                   ),
-                  PositionedDirectional(
-                    top: 0,
-                    start: 0,
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
                     child: Semantics(
                       button: true,
                       label: 'شنیدن تلفظ ${k.literal}',
                       child: InkResponse(
                         key: Key('kanji-play-${k.literal}'),
-                        radius: 18,
+                        radius: 24,
                         onTap: () => playJapanese(context, say ?? ''),
                         child: SizedBox(
-                          width: 34,
-                          height: 34,
-                          child: Icon(say == null ? Icons.volume_off_rounded : Icons.volume_up_rounded, size: 16, color: say == null ? CN.textDim : CN.audio),
+                          height: 48,
+                          child: Center(
+                            child: Container(
+                              width: 34,
+                              height: 34,
+                              decoration: BoxDecoration(shape: BoxShape.circle, color: (say == null ? CN.textDim : CN.audio).withValues(alpha: 0.16)),
+                              child: Icon(say == null ? Icons.volume_off_rounded : Icons.volume_up_rounded, size: 18, color: say == null ? CN.textDim : CN.audio),
+                            ),
+                          ),
                         ),
                       ),
                     ),

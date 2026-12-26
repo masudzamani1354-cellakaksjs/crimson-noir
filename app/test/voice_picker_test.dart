@@ -55,7 +55,7 @@ void main() {
 
     test('Persian style names; PackVoice survives a JSON round trip', () {
       const p = PackVoice(vvm: '15.vvm', style: 86, speaker: '青山龍星', styleName: '囁き');
-      expect(p.styleFa, 'پچ‌پچ');
+      expect(p.styleFa, 'نجوا');
       expect(PackVoice.fromJson(p.toJson()), p);
       expect(PackVoice.fromJson({'vvm': 3}), isNull);
     });
@@ -86,10 +86,10 @@ void main() {
 
       // choose 青山龍星 · 囁き
       final chip = find.byKey(const Key('pack-15.vvm#86'));
-      await tester.tap(find.descendant(of: chip, matching: find.text('پچ‌پچ')));
+      await tester.tap(find.descendant(of: chip, matching: find.text('نجوا')));
       await tester.pumpAndSettle();
       expect(vs.prefs.packVoice?.id, '15.vvm#86');
-      expect(find.textContaining('青山龍星 · پچ‌پچ'), findsOneWidget); // the summary line
+      expect(find.textContaining('青山龍星 · نجوا'), findsOneWidget); // the summary line
 
       // preview of a chip synthesises exactly that voice on the device
       PackVoice? asked;

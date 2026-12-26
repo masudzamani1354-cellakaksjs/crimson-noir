@@ -8,6 +8,7 @@ import '../../app/theme.dart';
 import '../../audio/engines/voicevox_device.dart';
 import '../../audio/engines/voicevox_ffi.dart';
 import '../../audio/packs.dart';
+import '../../audio/voice_descriptions.dart';
 import '../../audio/voice_models.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/voice_picker.dart';
@@ -65,6 +66,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
   }
 
   Future<void> _refresh() async {
+    await VoiceDescriptions.load();
     final t = await VoiceModels.table();
     final sz = await VoiceModels.sizesMb();
     final s = await VoicevoxDevice.instance.shipped();
@@ -155,12 +157,28 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                     ListTile(
                       dense: true,
                       title: Text(v),
-                      subtitle: Text(
-                        (_table[v]?.map((sp) => '${sp.name} (${sp.styles.length})').join('، ')) ??
-                            [for (final s in cat.slots) if (s.emotions.values.any((e) => e.vvm == v)) s.speaker].toSet().join('، '),
-                        textDirection: TextDirection.ltr,
-                        textAlign: TextAlign.right,
-                      ),
+                      subtitle: _table[v] == null
+                          ? Text(
+                              [for (final s in cat.slots) if (s.emotions.values.any((e) => e.vvm == v)) s.speaker].toSet().join('، '),
+                              textDirection: TextDirection.ltr,
+                              textAlign: TextAlign.right,
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                for (final sp in _table[v]!)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 4),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(sp.name, style: const TextStyle(fontFamily: CN.jaFont, fontWeight: FontWeight.w700)),
+                                        SpeakerBlurb(speaker: sp.name, styles: [for (final st in sp.styles) st.$1]),
+                                      ],
+                                    ),
+                                  ),
+                              ],
+                            ),
                       trailing: _installed.contains(v)
                           ? Icon(Icons.check_circle_rounded, color: CN.audio)
                           : _dl.containsKey(v)

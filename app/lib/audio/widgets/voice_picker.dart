@@ -14,6 +14,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../dsp/effects.dart';
 import '../engines/voicevox_device.dart';
 import '../voice_catalog.dart';
+import '../voice_descriptions.dart';
 import '../voice_models.dart';
 import '../voice_prefs.dart';
 import '../voice_service.dart';
@@ -250,6 +251,14 @@ class VoicePicker extends StatefulWidget {
 class _VoicePickerState extends State<VoicePicker> {
   late final Future<List<PackVoice>> _installed = (widget.installedLoader ?? installedPackVoices)();
 
+  @override
+  void initState() {
+    super.initState();
+    VoiceDescriptions.load().then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
   VoiceService get service => widget.service;
 
   @override
@@ -430,6 +439,7 @@ class _VoicePickerState extends State<VoicePicker> {
           ],
           for (final e in bySpeaker.entries) ...[
             Text(e.key, style: const TextStyle(fontFamily: CN.jaFont, fontSize: 14, fontWeight: FontWeight.w700), textDirection: TextDirection.ltr),
+            SpeakerBlurb(speaker: e.key, styles: [for (final v in e.value) v.styleName]),
             const SizedBox(height: 4),
             Wrap(spacing: 8, runSpacing: 8, children: [for (final v in e.value) chip(v)]),
             const SizedBox(height: 10),

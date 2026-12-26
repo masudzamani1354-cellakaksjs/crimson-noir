@@ -1,0 +1,320 @@
+{
+ "_about": "Persian names and voice descriptions. VOICEVOX: Persian translation of the official voice description on each character page of voicevox.hiroshiba.jp (desc_ja is the original); a voice without a source has only its transliteration. Gender only where the source states it. Edge: Microsoft voice list.",
+ "speakers": {
+  "四国めたん": {
+   "fa": "شیکوکو مِتان",
+   "desc_fa": "صدایی واضح و محکم",
+   "desc_ja": "はっきりした芯のある声",
+   "source": "https://voicevox.hiroshiba.jp/product/shikoku_metan/"
+  },
+  "ずんだもん": {
+   "fa": "زونداموْن",
+   "desc_fa": "صدایی بچگانه و نسبتاً زیر",
+   "desc_ja": "子供っぽい高めの声",
+   "source": "https://voicevox.hiroshiba.jp/product/zundamon/"
+  },
+  "春日部つむぎ": {
+   "fa": "کاسوکابه تسوموگی",
+   "desc_fa": "صدایی پرانرژی و شاد",
+   "desc_ja": "元気な明るい声",
+   "source": "https://voicevox.hiroshiba.jp/product/kasukabe_tsumugi/"
+  },
+  "雨晴はう": {
+   "fa": "آمه‌هاره هائو",
+   "desc_fa": "صدایی مهربان و بانمک",
+   "desc_ja": "優しく可愛い声",
+   "source": "https://voicevox.hiroshiba.jp/product/amehare_hau/"
+  },
+  "波音リツ": {
+   "fa": "نامینه ریتسو",
+   "desc_fa": "صدایی نسبتاً بم و خونسرد",
+   "desc_ja": "低めのクールな声",
+   "source": "https://voicevox.hiroshiba.jp/product/namine_ritsu/"
+  },
+  "玄野武宏": {
+   "fa": "کورونو تاکه‌هیرو",
+   "desc_fa": "صدای مرد جوانی سرزنده و شاداب",
+   "desc_ja": "爽やかな青年の声",
+   "source": "https://voicevox.hiroshiba.jp/product/kurono_takehiro/",
+   "gender_fa": "مرد"
+  },
+  "白上虎太郎": {
+   "fa": "شیراکامی کوتارو",
+   "desc_fa": "صدای پسری که صدایش تازه دورگه شده",
+   "desc_ja": "声変わり直後の少年の声",
+   "source": "https://voicevox.hiroshiba.jp/product/shirakami_kotarou/",
+   "gender_fa": "پسر"
+  },
+  "青山龍星": {
+   "fa": "آئویاما ریووسِی",
+   "desc_fa": "صدایی سنگین و بم",
+   "desc_ja": "重厚で低音な声",
+   "source": "https://voicevox.hiroshiba.jp/product/aoyama_ryusei/"
+  },
+  "冥鳴ひまり": {
+   "fa": "مِی‌مِی هیماری",
+   "desc_fa": "صدایی نرم و گرم",
+   "desc_ja": "柔らかく温かい声",
+   "source": "https://voicevox.hiroshiba.jp/product/meimei_himari/"
+  },
+  "九州そら": {
+   "fa": "کیووشوو سورا",
+   "desc_fa": "صدایی باوقار و پخته",
+   "desc_ja": "気品のある大人な声",
+   "source": "https://voicevox.hiroshiba.jp/product/kyushu_sora/"
+  },
+  "もち子さん": {
+   "fa": "موچیکو‌سان",
+   "desc_fa": "صدایی واضح و آرام",
+   "desc_ja": "明瞭で穏やかな声",
+   "source": "https://voicevox.hiroshiba.jp/product/mochikosan/"
+  },
+  "剣崎雌雄": {
+   "fa": "کِنزاکی مِسوئو",
+   "desc_fa": "صدایی آرام و اطمینان‌بخش",
+   "desc_ja": "安心感のある落ち着いた声",
+   "source": "https://voicevox.hiroshiba.jp/product/kenzaki_mesuo/"
+  },
+  "WhiteCUL": {
+   "fa": "وایت‌کال",
+   "desc_fa": "صدایی خوش‌شنید و رُک",
+   "desc_ja": "聞き心地のよい率直な声",
+   "source": "https://voicevox.hiroshiba.jp/product/white_cul/"
+  },
+  "後鬼": {
+   "fa": "گوکی",
+   "desc_fa": "صدایی مهربان، پرحوصله و فروتن",
+   "desc_ja": "包容力のある奥ゆかしい声",
+   "source": "https://voicevox.hiroshiba.jp/product/goki/"
+  },
+  "No.7": {
+   "fa": "شماره‌ی ۷",
+   "desc_fa": "صدایی محکم و باصلابت",
+   "desc_ja": "しっかりした凛々しい声",
+   "source": "https://voicevox.hiroshiba.jp/product/number_seven/"
+  },
+  "ちび式じい": {
+   "fa": "چیبی‌شیکی جی",
+   "desc_fa": "صدایی خش‌دار و صمیمی",
+   "desc_ja": "親しみのある嗄れ声",
+   "source": "https://voicevox.hiroshiba.jp/product/chibishikiji/"
+  },
+  "櫻歌ミコ": {
+   "fa": "اوکا میکو",
+   "desc_fa": "صدای دختری بانمک",
+   "desc_ja": "かわいらしい少女の声",
+   "source": "https://voicevox.hiroshiba.jp/product/ouka_miko/",
+   "gender_fa": "دختر"
+  },
+  "小夜/SAYO": {
+   "fa": "سایو",
+   "desc_fa": "صدایی ملایم و خوش‌خلق",
+   "desc_ja": "和やかで温厚な声",
+   "source": "https://voicevox.hiroshiba.jp/product/sayo/"
+  },
+  "ナースロボ＿タイプＴ": {
+   "fa": "نرس‌روبو تایپ تی",
+   "desc_fa": "صدایی خونسرد و متین",
+   "desc_ja": "冷静で慎み深い声",
+   "source": "https://voicevox.hiroshiba.jp/product/nurserobo_typet/"
+  },
+  "†聖騎士 紅桜†": {
+   "fa": "هولی‌نایت بِنی‌زاکورا",
+   "desc_fa": "صدایی سرزنده و شمرده",
+   "desc_ja": "快活でハキハキした声",
+   "source": "https://voicevox.hiroshiba.jp/product/horinaito_benizakura/"
+  },
+  "雀松朱司": {
+   "fa": "واکاماتسو آکاشی",
+   "desc_fa": "صدایی آرام و یکنواخت",
+   "desc_ja": "物静かで安定した声",
+   "source": "https://voicevox.hiroshiba.jp/product/wakamatsu_akashi/"
+  },
+  "麒ヶ島宗麟": {
+   "fa": "کیگاشیما سورین",
+   "desc_fa": "صدای مردی میان‌سال، پخته و جاافتاده",
+   "desc_ja": "渋いおじさん声",
+   "source": "https://voicevox.hiroshiba.jp/product/kigashima_sourin/",
+   "gender_fa": "مرد"
+  },
+  "春歌ナナ": {
+   "fa": "هاروکا نانا",
+   "desc_fa": "صدایی سرحال و پرقدرت",
+   "desc_ja": "はつらつとした力強い声",
+   "source": "https://voicevox.hiroshiba.jp/product/haruka_nana/"
+  },
+  "猫使アル": {
+   "fa": "نِکوتسوکا آرو",
+   "desc_fa": "صدایی پُر و خودمانی",
+   "desc_ja": "厚みのある気さくな声",
+   "source": "https://voicevox.hiroshiba.jp/product/nekotsuka_aru/"
+  },
+  "猫使ビィ": {
+   "fa": "نِکوتسوکا بی",
+   "desc_fa": "صدایی پاک و معصوم",
+   "desc_ja": "ピュアであどけない声",
+   "source": "https://voicevox.hiroshiba.jp/product/nekotsuka_bi/"
+  },
+  "中国うさぎ": {
+   "fa": "چووگوکو اوساگی",
+   "desc_fa": "صدایی رازآلود و تازه و بی‌تجربه",
+   "desc_ja": "幽玄で初々しい声",
+   "source": "https://voicevox.hiroshiba.jp/product/chugoku_usagi/"
+  },
+  "栗田まろん": {
+   "fa": "کوریتا مارون",
+   "desc_fa": "صدایی عمیق و میان‌جنسیتی (نه کاملاً زنانه، نه مردانه)",
+   "desc_ja": "深みのある中性的な声",
+   "source": "https://voicevox.hiroshiba.jp/product/kurita_maron/"
+  },
+  "あいえるたん": {
+   "fa": "آی‌اِروتان",
+   "desc_fa": "صدایی دلنشین و نرم",
+   "desc_ja": "心地よい物柔らかな声",
+   "source": "https://voicevox.hiroshiba.jp/product/aierutan/"
+  },
+  "満別花丸": {
+   "fa": "مانبتسو هانامارو",
+   "desc_fa": "صدایی سرزنده و متمایز",
+   "desc_ja": "生き生きとした際立つ声",
+   "source": "https://voicevox.hiroshiba.jp/product/manbetsu_hanamaru/"
+  },
+  "琴詠ニア": {
+   "fa": "کوتویومی نیا",
+   "desc_fa": "صدایی روان و بی‌احساس (ماشینی)",
+   "desc_ja": "滑らかで無機質な声",
+   "source": "https://voicevox.hiroshiba.jp/product/kotoyomi_nia/"
+  },
+  "Voidoll": {
+   "fa": "ووید‌ال",
+   "desc_fa": "صدایی فروتن و الکترونیکی",
+   "desc_ja": "慎ましやかで電子的な声",
+   "source": "https://voicevox.hiroshiba.jp/product/voidoll/"
+  },
+  "ぞん子": {
+   "fa": "زونکو",
+   "desc_fa": "صدایی پرشور و زنده",
+   "desc_ja": "熱血的でありありとした声",
+   "source": "https://voicevox.hiroshiba.jp/product/zonko/"
+  },
+  "中部つるぎ": {
+   "fa": "چووبو تسوروگی",
+   "desc_fa": "صدایی جدی و پرحضور",
+   "desc_ja": "凛然とした存在感のある声",
+   "source": "https://voicevox.hiroshiba.jp/product/chubu_tsurugi/"
+  },
+  "離途": {
+   "fa": "ریتو",
+   "desc_fa": "صدایی نفس‌دار که شنونده را در بر می‌گیرد",
+   "desc_ja": "包み込む息遣いな声",
+   "source": "https://voicevox.hiroshiba.jp/product/rito/"
+  },
+  "黒沢冴白": {
+   "fa": "کوروساوا کوهاکو",
+   "desc_fa": "صدایی پرجرئت و پرطنین",
+   "desc_ja": "強気で張りのある声",
+   "source": "https://voicevox.hiroshiba.jp/product/kurosawa_kohaku/"
+  },
+  "ユーレイちゃん": {
+   "fa": "یوورِی‌چان",
+   "desc_fa": "صدایی نرم و موج‌دار",
+   "desc_ja": "柔和な揺蕩う声",
+   "source": "https://voicevox.hiroshiba.jp/product/yureichan/"
+  },
+  "東北ずん子": {
+   "fa": "توهوکو زونکو",
+   "desc_fa": "صدایی باوقار و دلنشین",
+   "desc_ja": "しとやかで愛嬌のある声",
+   "source": "https://voicevox.hiroshiba.jp/product/tohoku_zunko/"
+  },
+  "東北きりたん": {
+   "fa": "توهوکو کیریتان",
+   "desc_fa": "صدایی ساده، بی‌پیرایه و جمع‌وجور",
+   "desc_ja": "淡麗でつづまやかな声",
+   "source": "https://voicevox.hiroshiba.jp/product/tohoku_kiritan/"
+  },
+  "東北イタコ": {
+   "fa": "توهوکو ایتاکو",
+   "desc_fa": "صدایی ظریف و اشرافی با طنینی ماندگار",
+   "desc_ja": "雅やかで余韻のある声",
+   "source": "https://voicevox.hiroshiba.jp/product/tohoku_itako/"
+  },
+  "あんこもん": {
+   "fa": "آنکومون",
+   "desc_fa": "صدایی آرام اما سرسخت و رقابت‌جو",
+   "desc_ja": "抑えめで負けず嫌いな声",
+   "source": "https://voicevox.hiroshiba.jp/product/ankomon/"
+  },
+  "夜語トバリ": {
+   "fa": "یوگاتاری توباری",
+   "desc_fa": "صدایی خردمندانه و واضح",
+   "desc_ja": "理知的で輪郭のある声",
+   "source": "https://voicevox.hiroshiba.jp/product/yogatari_tobari/"
+  },
+  "暁記ミタマ": {
+   "fa": "آکاتسوکی میتاما",
+   "desc_fa": "صدایی شکننده و رؤیایی",
+   "desc_ja": "儚げで浮遊感のある声",
+   "source": "https://voicevox.hiroshiba.jp/product/akatsuki_mitama/"
+  },
+  "里石ユカ": {
+   "fa": "ساتوئیشی یوکا"
+  },
+  "ブイブイ・コバコ": {
+   "fa": "بوئی‌بوئی کوباکو",
+   "desc_fa": "صدایی بی‌ریا و سرحال",
+   "desc_ja": "無邪気でぱちっとした声",
+   "source": "https://voicevox.hiroshiba.jp/product/buibui_kobako/"
+  },
+  "女声1": {
+   "fa": "صدای زن ۱",
+   "gender_fa": "زن"
+  },
+  "女声2": {
+   "fa": "صدای زن ۲",
+   "gender_fa": "زن"
+  },
+  "女声3": {
+   "fa": "صدای زن ۳",
+   "gender_fa": "زن"
+  },
+  "女声4": {
+   "fa": "صدای زن ۴",
+   "gender_fa": "زن"
+  },
+  "女声5": {
+   "fa": "صدای زن ۵",
+   "gender_fa": "زن"
+  },
+  "女声6": {
+   "fa": "صدای زن ۶",
+   "gender_fa": "زن"
+  },
+  "男声1": {
+   "fa": "صدای مرد ۱",
+   "gender_fa": "مرد"
+  },
+  "男声2": {
+   "fa": "صدای مرد ۲",
+   "gender_fa": "مرد"
+  },
+  "男声3": {
+   "fa": "صدای مرد ۳",
+   "gender_fa": "مرد"
+  }
+ },
+ "edge": {
+  "ja-JP-NanamiNeural": {
+   "fa": "نانامی",
+   "gender_fa": "زن",
+   "desc_fa": "صمیمی و مثبت",
+   "source": "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/voices/list (Gender: Female, VoicePersonalities: Friendly, Positive)"
+  },
+  "ja-JP-KeitaNeural": {
+   "fa": "کِیتا",
+   "gender_fa": "مرد",
+   "desc_fa": "صمیمی و مثبت",
+   "source": "https://speech.platform.bing.com/consumer/speech/synthesize/readaloud/voices/list (Gender: Male, VoicePersonalities: Friendly, Positive)"
+  }
+ }
+}
