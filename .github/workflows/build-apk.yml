@@ -226,11 +226,12 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload APK artifacts
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: crimson-noir-apks
           path: dist/
-          retention-days: 30
+          retention-days: 3
 
       - name: Move "latest" tag to this commit
         run: |
