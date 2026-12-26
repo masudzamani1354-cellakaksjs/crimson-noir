@@ -1,0 +1,151 @@
+{
+ "version": 1,
+ "about": "Reading corrections applied before ANY speech synthesis (app/lib/audio/reading_guard.dart, tools/irodori). Exact surface → its only reading in this app's content. Add names and exceptions here; app/test/reading_guard_test.dart checks the file.",
+ "entries": [
+  {
+   "surface": "一日中",
+   "kana": "いちにちじゅう",
+   "note": "jukujikun-like: 中 read じゅう"
+  },
+  {
+   "surface": "お腹",
+   "kana": "おなか",
+   "note": "not おはら"
+  },
+  {
+   "surface": "大人",
+   "kana": "おとな",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "一人",
+   "kana": "ひとり",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "二人",
+   "kana": "ふたり",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "今朝",
+   "kana": "けさ",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "果物",
+   "kana": "くだもの",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "眼鏡",
+   "kana": "めがね",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "土産",
+   "kana": "みやげ",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "部屋",
+   "kana": "へや",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "時計",
+   "kana": "とけい",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "上手",
+   "kana": "じょうず",
+   "note": "common reading (not うわて)"
+  },
+  {
+   "surface": "下手",
+   "kana": "へた",
+   "note": "common reading (not したて)"
+  },
+  {
+   "surface": "七夕",
+   "kana": "たなばた",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "火影",
+   "kana": "ほかげ",
+   "note": "name (NARUTO title), used in content"
+  },
+  {
+   "surface": "北海道",
+   "kana": "ほっかいどう",
+   "note": "place name"
+  },
+  {
+   "surface": "大阪",
+   "kana": "おおさか",
+   "note": "place name"
+  },
+  {
+   "surface": "京都",
+   "kana": "きょうと",
+   "note": "place name"
+  },
+  {
+   "surface": "東京",
+   "kana": "とうきょう",
+   "note": "place name"
+  },
+  {
+   "surface": "日本人",
+   "kana": "にほんじん",
+   "note": "not にっぽんじん in this app's lessons"
+  },
+  {
+   "surface": "五月雨",
+   "kana": "さみだれ",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "梅雨",
+   "kana": "つゆ",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "田舎",
+   "kana": "いなか",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "迷子",
+   "kana": "まいご",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "足袋",
+   "kana": "たび",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "浴衣",
+   "kana": "ゆかた",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "息子",
+   "kana": "むすこ",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "素人",
+   "kana": "しろうと",
+   "note": "jukujikun"
+  },
+  {
+   "surface": "玄人",
+   "kana": "くろうと",
+   "note": "jukujikun"
+  }
+ ]
+}

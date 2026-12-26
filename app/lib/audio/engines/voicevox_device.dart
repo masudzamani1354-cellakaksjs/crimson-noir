@@ -166,9 +166,9 @@ class VoicevoxDevice {
   }
 
   /// Synthesises [text] with [style] from [vvm] (a file name in the models dir).
-  Future<VvResult> tts(String text, int style, String vvm, VvProsody prosody) async {
+  Future<VvResult> tts(String text, int style, String vvm, VvProsody prosody, {String? kanaText, String? expected}) async {
     await start();
-    final r = await _call([_next++, p.join(await modelsDir(), vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause],
+    final r = await _call([_next++, p.join(await modelsDir(), vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause, kanaText, expected],
         const Duration(seconds: 60));
     if (r is String) throw VoicevoxException('tts', -1, r);
     _warmModels.add(vvm);
@@ -192,10 +192,10 @@ class VoicevoxDevice {
   /// A real blend of two styles of one speaker: one AudioQuery (base style, so both renditions share the
   /// timing), synthesised in both styles, then morphed with WORLD by [rate] (0 = base, 1 = second style's
   /// timbre on the base pitch). See world_morph.dart.
-  Future<VvResult> ttsMix(String text, int style, String vvm, int style2, String vvm2, double rate, VvProsody prosody) async {
+  Future<VvResult> ttsMix(String text, int style, String vvm, int style2, String vvm2, double rate, VvProsody prosody, {String? kanaText, String? expected}) async {
     await start();
     final dir = await modelsDir();
-    final r = await _call([_next++, p.join(dir, vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause, 'mix', p.join(dir, vvm2), style2, rate],
+    final r = await _call([_next++, p.join(dir, vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause, 'mix', p.join(dir, vvm2), style2, rate, kanaText, expected],
         const Duration(seconds: 90));
     if (r is String) throw VoicevoxException('mix', -1, r);
     _warmModels
@@ -317,11 +317,11 @@ void _worker(List<Object?> args) {
         replies.send([id, 'ok']);
         return;
       }
-      if (m.length == 13 && m[9] == 'mix') {
+      if (m.length >= 13 && m[9] == 'mix') {
         core.loadModel(m[10] as String);
         final pr = VvProsody(speed: m[4] as double, pitch: m[5] as double, intonation: m[6] as double, volume: m[7] as double, pause: m[8] as double);
         final styleA = m[3] as int, styleB = m[11] as int;
-        final q = core.preparedQuery(m[2] as String, styleA, pr);
+        final q = core.guardedQuery(m[2] as String, styleA, pr, kanaText: m.length > 13 ? m[13] as String? : null, expected: m.length > 14 ? m[14] as String? : null);
         final a = decodeWav(core.synthesisQuery(q, styleA));
         final b = decodeWav(core.synthesisQuery(q, styleB));
         world ??= WorldMorph.open();
@@ -333,8 +333,9 @@ void _worker(List<Object?> args) {
         replies.send([id, ['aq', jsonEncode(core.audioQuery(m[2] as String, m[3] as int))]]);
         return;
       }
-      final r = core.tts(m[2] as String, m[3] as int,
-          VvProsody(speed: m[4] as double, pitch: m[5] as double, intonation: m[6] as double, volume: m[7] as double, pause: m.length > 8 ? m[8] as double : 1));
+      final r = core.ttsGuarded(m[2] as String, m[3] as int,
+          VvProsody(speed: m[4] as double, pitch: m[5] as double, intonation: m[6] as double, volume: m[7] as double, pause: m.length > 8 ? m[8] as double : 1),
+          kanaText: m.length > 9 ? m[9] as String? : null, expected: m.length > 10 ? m[10] as String? : null);
       replies.send([id, [TransferableTypedData.fromList([r.wav]), [for (final x in r.moras) [x.$1, x.$2, x.$3]]]]);
     } catch (e) {
       replies.send([id, '$e']);

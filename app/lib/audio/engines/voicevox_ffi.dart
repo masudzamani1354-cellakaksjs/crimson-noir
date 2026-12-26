@@ -13,6 +13,8 @@ import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 
+import '../reading_guard.dart' show sameReading, queryReading;
+
 final class _LoadOrtOpts extends Struct {
   external Pointer<Utf8> filename;
 }
@@ -182,6 +184,25 @@ class VoicevoxCore {
   VvResult tts(String text, int style, [VvProsody p = const VvProsody()]) {
     final q = preparedQuery(text, style, p);
     return VvResult(synthesisQuery(q, style), moraTimings(q));
+  }
+
+  /// [tts] with the reading guard (reading_guard.dart): Open JTalk's reading of [text] is compared with
+  /// [expected]; when they differ, [kanaText] (the same words written in kana) is synthesised instead, so the
+  /// audio says the verified reading. Without [expected], the kana text is used whenever it differs from [text].
+  VvResult ttsGuarded(String text, int style, VvProsody p, {String? kanaText, String? expected}) =>
+      _synth(guardedQuery(text, style, p, kanaText: kanaText, expected: expected), style);
+
+  VvResult _synth(Map<String, dynamic> q, int style) => VvResult(synthesisQuery(q, style), moraTimings(q));
+
+  /// The AudioQuery [ttsGuarded] synthesises.
+  Map<String, dynamic> guardedQuery(String text, int style, VvProsody p, {String? kanaText, String? expected}) {
+    final useKana = kanaText != null && kanaText.isNotEmpty && kanaText != text;
+    if (!useKana) return preparedQuery(text, style, p);
+    if (expected != null) {
+      final q = preparedQuery(text, style, p);
+      if (sameReading(queryReading(q), expected)) return q; // Open JTalk already reads it right: keep its accent
+    }
+    return preparedQuery(kanaText, style, p);
   }
 
   /// The AudioQuery of [text] for [style] with the prosody [p] applied (what [tts] synthesises).

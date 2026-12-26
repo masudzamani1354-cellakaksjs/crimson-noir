@@ -16,11 +16,14 @@ import 'package:path_provider/path_provider.dart';
 
 import '../core/api/api_client.dart';
 import 'audio_cache.dart';
+import '../features/readings/mecari/mecari_device.dart' show Mecari;
+import '../features/readings/mecari/mecari_models.dart';
 import 'dsp/effects.dart';
 import 'dsp/wav.dart';
 import 'engines/voicevox_device.dart';
 import 'engines/voicevox_ffi.dart';
 import 'engines/world_morph.dart';
+import 'reading_guard.dart';
 import 'voice_catalog.dart';
 import 'voice_descriptions.dart';
 import 'voice_models.dart';
@@ -730,22 +733,43 @@ class VoiceService extends ChangeNotifier {
     if (!installed.contains(m.voice.vvm)) throw StateError('مدل ${m.voice.vvm} روی گوشی نیست');
     final pr = VvProsody(speed: rate);
     final disk = await _diskCache();
-    final key = audioKey(['voicevox-world', 'mix', text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
+    final plan = await readingPlan(text);
+    final key = audioKey(['voicevox-world', 'mix', text, plan.kanaText, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
     final hit = disk?.read(key);
     if (hit != null) return VvResult(hit.wav, hit.moras);
-    final r = await VoicevoxDevice.instance.ttsMix(text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr);
+    final r = await VoicevoxDevice.instance.ttsMix(text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr, kanaText: plan.kanaText, expected: plan.expected);
     unawaited(disk?.write(key, CachedAudio(r.wav, r.moras)));
     return r;
+  }
+
+  /// Test seam: the Mecari analysis used by [readingPlan] (null = none).
+  @visibleForTesting
+  Future<MecariAnalysis?> Function(String text)? mecariOverride;
+
+  /// The reading plan for [text] (reading_guard.dart): correction dictionary, then Mecari (bundled content, or the
+  /// on-device model when downloaded; at most 1.5 s, else the dictionary alone). Never throws.
+  Future<ReadingPlan> readingPlan(String text) async {
+    final dict = await ReadingCorrections.load();
+    if (ReadingGuard.kanaOnly(text)) return ReadingPlan(text, text, text, complete: true);
+    MecariAnalysis? a;
+    try {
+      a = await (mecariOverride ?? (String t) => Mecari.analyze(t))(text).timeout(const Duration(milliseconds: 1500));
+    } catch (_) {}
+    final plan = ReadingGuard.plan(text, mecari: a, corrections: dict);
+    if (!plan.complete) debugPrint('[voice] reading not fully known (no Mecari reading): «$text»');
+    return plan;
   }
 
   /// Device synthesis with a disk cache (temp dir «vv/»): the same sentence in the same voice plays instantly
   /// the second time.
   Future<VvResult> _cachedTts(String text, int style, String vvm, VvProsody pr) async {
     final disk = await _diskCache();
-    final key = audioKey(['voicevox', text, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
+    final plan = await readingPlan(text);
+    final key = audioKey(['voicevox', text, plan.kanaText, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
     final hit = disk?.read(key);
     if (hit != null) return VvResult(hit.wav, hit.moras);
-    final r = await (engineTtsOverride ?? VoicevoxDevice.instance.tts)(text, style, vvm, pr);
+    final o = engineTtsOverride;
+    final r = o != null ? await o(text, style, vvm, pr) : await VoicevoxDevice.instance.tts(text, style, vvm, pr, kanaText: plan.kanaText, expected: plan.expected);
     unawaited(disk?.write(key, CachedAudio(r.wav, r.moras)));
     return r;
   }
