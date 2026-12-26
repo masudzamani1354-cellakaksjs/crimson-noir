@@ -18,9 +18,13 @@ jobs:
   mecari:
     uses: ./.github/workflows/mecari-android.yml
 
+  # WORLD vocoder for the same-speaker style blend («ترکیب دو حالت»), arm64, from source with the NDK
+  world:
+    uses: ./.github/workflows/world-android.yml
+
   apk:
-    needs: mecari
-    # the APK still builds if the Mecari job failed; it then ships without the engine and the app says so
+    needs: [mecari, world]
+    # the APK still builds if the Mecari or WORLD job failed; it then ships without that engine and the app says so / hides it
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -241,6 +245,33 @@ jobs:
       - name: Mecari missing
         if: steps.mecari_lib.outcome != 'success'
         run: echo "::warning::Mecari library not available (mecari job failed); this APK has no on-device readings for free text."
+
+      # ---------------------------------------------------------------- WORLD (style blend)
+      # libcn_world.so from the world job into jniLibs, plus the assets/voicevox/world.txt marker. Without it the
+      # picker shows no «ترکیب دو حالت» at all.
+      - name: WORLD library
+        id: world_lib
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: world-android-arm64
+          path: world-out
+
+      - name: WORLD into jniLibs
+        if: steps.world_lib.outcome == 'success'
+        run: |
+          set -euo pipefail
+          J=app/android/app/src/main/jniLibs/arm64-v8a; mkdir -p $J app/assets/voicevox
+          (cd world-out && sha256sum -c SHA256SUMS)
+          cp world-out/libcn_world.so $J/
+          sha=$(cut -d' ' -f1 world-out/SHA256SUMS)
+          echo "WORLD vocoder (libcn_world.so, arm64-v8a, sha256 $sha, modified BSD: WORLD-LICENSE.txt)" > app/assets/voicevox/world.txt
+          cp world-out/WORLD-LICENSE.txt app/assets/voicevox/WORLD-LICENSE.txt
+          { echo "## WORLD on-device"; echo '```'; ls -la $J/libcn_world.so; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: WORLD missing
+        if: steps.world_lib.outcome != 'success'
+        run: echo "::warning::WORLD library not available (world job failed); this APK has no style blend (the picker hides it)."
 
       # ---------------------------------------------------------------- build
       - name: Build universal APK

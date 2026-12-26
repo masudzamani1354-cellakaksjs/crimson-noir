@@ -1,0 +1,59 @@
+# WORLD vocoder (M. Morise, modified BSD) + cn_world_morph.cpp → libcn_world.so for Android arm64-v8a, built from
+# source with the Android NDK (native/world/build.sh, pin in native/world/PIN). build-apk.yml calls this workflow and
+# copies the library into jniLibs with the assets/voicevox/world.txt marker («ترکیب دو حالت» in the voice picker).
+name: world-android
+
+on:
+  workflow_call:
+  workflow_dispatch:
+  push:
+    branches: ['wip/style-mixer**']
+    paths: ['native/world/**', '.github/workflows/world-android.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache built library
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: native/world/out
+          key: world-android-arm64-${{ hashFiles('native/world/PIN', 'native/world/build.sh', 'native/world/cn_world_morph.cpp') }}
+
+      - name: Select NDK
+        run: |
+          ndk="${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"
+          test -d "$ndk"
+          cat "$ndk/source.properties"
+          echo "ANDROID_NDK_HOME=$ndk" >> "$GITHUB_ENV"
+
+      - name: Build libcn_world.so (NDK, API 24, arm64-v8a)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          bash native/world/build.sh android native/world/out
+          (cd native/world/out && sha256sum libcn_world.so > SHA256SUMS)
+
+      - name: Check the library
+        run: |
+          set -euo pipefail
+          f=native/world/out/libcn_world.so
+          file "$f" | tee /dev/stderr | grep -q 'ARM aarch64'
+          nm=$(ls -d "$ANDROID_NDK_HOME"/toolchains/llvm/prebuilt/*/bin | head -1)/llvm-nm
+          "$nm" -D --defined-only "$f" | grep -E ' T (cn_world_morph|cn_world_version)$'
+          (cd native/world/out && sha256sum -c SHA256SUMS)
+          { echo "## WORLD Android"; echo '```'; ls -la native/world/out; cat native/world/out/SHA256SUMS; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload library for the APK job
+        uses: actions/upload-artifact@v4
+        with:
+          name: world-android-arm64
+          path: native/world/out/
+          retention-days: 1
+          if-no-files-found: error
