@@ -189,7 +189,7 @@ class _KanaCell extends StatelessWidget {
           // tap = hear it; long-press = stroke order and practice
           onTap: () {
             final s = kanaSound(kana);
-            playJapanese(context, s.speak, clipId: s.clipId);
+            playJapanese(context, s.speak, clipId: s.clipId, key: 'academy:${s.speak}');
           },
           onLongPress: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: kana))),
           child: SizedBox(
@@ -214,9 +214,16 @@ class _KanaCell extends StatelessWidget {
                       ),
                     ),
                   ),
-                  Text(
-                    kanaSound(kana).romaji,
-                    style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.textDim, height: 1.1),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.volume_up_rounded, key: Key('kana-tile-play-$kana'), size: 12, color: CN.audio),
+                      const SizedBox(width: 2),
+                      Text(
+                        kanaSound(kana).romaji,
+                        style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.textDim, height: 1.1),
+                      ),
+                    ],
                   ),
                   if (kanaSound(kana).clipId != null)
                     Text(
@@ -362,7 +369,11 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
             itemBuilder: (context, i) {
               final k = _items[i];
               final mastered = (_scores[k.literal] ?? 0) >= 80;
-              return PressableCard(
+              final say = kanjiSpeakText(k.kunyomi, k.onyomi);
+              return Stack(
+                children: [
+                  Positioned.fill(
+                    child: PressableCard(
                 padding: const EdgeInsets.all(4),
                 border: mastered ? CN.accent.withValues(alpha: 0.55) : null,
                 onTap: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: k.literal))),
@@ -397,6 +408,27 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                     ],
                   ),
                 ),
+              ),
+                  ),
+                  PositionedDirectional(
+                    top: 0,
+                    start: 0,
+                    child: Semantics(
+                      button: true,
+                      label: 'شنیدن تلفظ ${k.literal}',
+                      child: InkResponse(
+                        key: Key('kanji-play-${k.literal}'),
+                        radius: 18,
+                        onTap: () => playJapanese(context, say ?? ''),
+                        child: SizedBox(
+                          width: 34,
+                          height: 34,
+                          child: Icon(say == null ? Icons.volume_off_rounded : Icons.volume_up_rounded, size: 16, color: say == null ? CN.textDim : CN.audio),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ).animate(delay: (12 * (i % 40)).ms).fadeIn(duration: 240.ms).scaleXY(begin: 0.85, end: 1, curve: Curves.easeOutBack);
             },
           ),

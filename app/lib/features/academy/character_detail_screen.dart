@@ -69,7 +69,7 @@ class _Body extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final playerSize = chars.length == 1 ? (width - 64).clamp(200.0, 340.0) : ((width - 64) / chars.length).clamp(130.0, 200.0);
 
-    final firstReading = kanji == null ? null : [...kanji.kunyomi, ...kanji.onyomi].map(speakableReading).where((r) => r.isNotEmpty).firstOrNull;
+    final firstReading = kanji == null ? null : kanjiSpeakText(kanji.kunyomi, kanji.onyomi);
     return ListView(
       padding: cnPagePadding(context, extra: 88), // room for the FAB
       children: [
@@ -99,6 +99,20 @@ class _Body extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (!isK) KanaSoundRow(kana: character, big: true),
+                    if (isK)
+                      Row(
+                        key: const Key('kanji-sound'),
+                        children: [
+                          PronounceButton(key: Key('kanji-detail-play-$character'), text: firstReading ?? '', size: 44),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              firstReading == null ? noReadingHintFa : '$firstReading  ${readingToHepburn(firstReading) ?? ''}',
+                              style: firstReading == null ? TextStyle(fontSize: 12, color: CN.textDim) : JaText.style(size: 16, weight: FontWeight.w700),
+                            ),
+                          ),
+                        ],
+                      ),
                     if (kanji != null && (kanji.meaningsFa.isNotEmpty || kanji.meanings.isNotEmpty))
                       KanjiMeanings(kanji, compact: true, maxFa: 3),
                     const SizedBox(height: 8),

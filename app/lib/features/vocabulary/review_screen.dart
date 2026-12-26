@@ -10,6 +10,7 @@ import '../../core/widgets/ja_text.dart';
 import '../dictionary/dict_db.dart';
 import '../dictionary/dict_widgets.dart';
 import '../dictionary/user_store.dart';
+import '../academy/pronounce.dart';
 
 /// Flash-card review (Leitner boxes), offline. Front: the word. Back: reading, romaji, meanings.
 class ReviewScreen extends StatelessWidget {
@@ -220,6 +221,7 @@ class _ReviewState extends State<_Review> {
             textAlign: TextAlign.center,
             style: JaText.style(size: 20, color: CN.textDim),
           ),
+        Center(child: PronounceButton(key: Key('review-play-${e.id}'), text: e.reading, size: 44)),
         if (e.romaji != null)
           Text(
             e.romaji!,

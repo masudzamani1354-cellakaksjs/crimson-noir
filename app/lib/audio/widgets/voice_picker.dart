@@ -117,6 +117,12 @@ class _VoiceMenuButtonState extends State<VoiceMenuButton> with SingleTickerProv
   late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
   bool _hint = false;
   Timer? _hintTimer;
+  final GlobalKey<TooltipState> _tip = GlobalKey<TooltipState>();
+
+  /// Widest the chip may be at this screen width: narrow phones (360dp) keep room for the page title; below
+  /// [iconOnlyBelow] only the speaker icon is shown (the name stays in the tooltip and semantics).
+  static double maxChipWidth(double screenWidth) => screenWidth < 400 ? 108 : 168;
+  static const double iconOnlyBelow = 330;
 
   @override
   void initState() {
@@ -127,6 +133,10 @@ class _VoiceMenuButtonState extends State<VoiceMenuButton> with SingleTickerProv
       await p.setBool(VoiceMenuButton.hintedKey, true);
       if (!mounted) return;
       setState(() => _hint = true);
+      // show the hint once (a tooltip, so it never takes room from the title)
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _tip.currentState?.ensureTooltipVisible();
+      });
       if (!MediaQuery.of(context).disableAnimations) {
         await _pulse.repeat(count: 3);
         _pulse.value = 0;
@@ -153,18 +163,21 @@ class _VoiceMenuButtonState extends State<VoiceMenuButton> with SingleTickerProv
       listenable: vs.prefs,
       builder: (context, _) {
         final name = VoiceMenuButton.currentName(vs);
+        final screenW = MediaQuery.sizeOf(context).width;
+        final iconOnly = screenW < _VoiceMenuButtonState.iconOnlyBelow;
         final chip = Semantics(
           button: true,
           label: 'انتخاب صدا: $name',
           child: Tooltip(
-            message: _hint ? 'صدا را اینجا انتخاب کنید' : 'انتخاب صدا (برای همهٔ صفحه‌ها)',
+            key: _tip,
+            message: _hint ? 'صدا را اینجا انتخاب کنید ($name)' : 'انتخاب صدا (برای همهٔ صفحه‌ها): $name',
             triggerMode: TooltipTriggerMode.longPress,
             child: InkWell(
               key: const Key('voice-menu'),
               borderRadius: BorderRadius.circular(24),
               onTap: () => showVoicePicker(context),
               child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: 48, minWidth: 48, maxWidth: 168),
+                constraints: BoxConstraints(minHeight: 48, minWidth: 48, maxWidth: _VoiceMenuButtonState.maxChipWidth(screenW)),
                 child: Center(
                   widthFactor: 1,
                   child: ClipRRect(
@@ -177,7 +190,7 @@ class _VoiceMenuButtonState extends State<VoiceMenuButton> with SingleTickerProv
                           final t = _pulse.isAnimating ? (1 - (2 * _pulse.value - 1).abs()) : 0.0;
                           return Container(
                             height: 40,
-                            padding: const EdgeInsetsDirectional.only(start: 8, end: 12),
+                            padding: EdgeInsetsDirectional.only(start: 8, end: iconOnly ? 8 : 12),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(22),
                               color: Color.lerp(CN.surface.withValues(alpha: 0.62), CN.audio.withValues(alpha: 0.35), t),
@@ -196,8 +209,8 @@ class _VoiceMenuButtonState extends State<VoiceMenuButton> with SingleTickerProv
                               decoration: BoxDecoration(shape: BoxShape.circle, color: CN.audio),
                               child: Icon(Icons.volume_up_rounded, size: 17, color: CN.onAudio),
                             ),
-                            const SizedBox(width: 6),
-                            Flexible(
+                            if (!iconOnly) const SizedBox(width: 6),
+                            if (!iconOnly) Flexible(
                               child: Text(
                                 name,
                                 key: const Key('voice-menu-name'),

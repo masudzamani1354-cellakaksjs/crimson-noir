@@ -55,7 +55,7 @@ const _longMark = {'ā': 'a', 'ī': 'i', 'ū': 'u', 'ē': 'e', 'ō': 'o'};
 /// a = ا، i = ی، u = و، e = ـِ (کسره)، o = ـُ (ضمه). Long vowels (ā ō …) are written twice; a doubled consonant
 /// (っ: kitte) keeps the consonant twice. Returns '' for text it cannot spell (never a guess).
 String romajiToPersian(String romaji) {
-  final s = romaji.toLowerCase().replaceAll("'", '').replaceAll('-', ' ');
+  final s = romaji.toLowerCase().replaceAll('-', ' ');
   final out = StringBuffer();
   var i = 0;
   const consOrder = ['sh', 'ch', 'ts', 'k', 'g', 's', 'z', 'j', 't', 'd', 'n', 'h', 'f', 'b', 'p', 'm', 'y', 'r', 'w', 'v'];
@@ -66,13 +66,21 @@ String romajiToPersian(String romaji) {
       i++;
       continue;
     }
+    if (c == "'") {
+      // n' (kon'ya): ん stays separate from the next syllable
+      out.write('\u200c');
+      i++;
+      continue;
+    }
     // vowel (possibly long)
     final long = _longMark[c];
     if (_vowFa.containsKey(c) || long != null) {
       final v = long ?? c;
       final (mid, start) = _vowFa[v]!;
-      // a vowel alone (word start or after another vowel / ん) carries its own alef
-      out.write(start);
+      // a vowel at the start of a word (or after ん) carries its own alef; i / u right after another vowel are
+      // written ی / و (sensei → سِنسِی, kawaii → کاوایی)
+      final afterVowel = i > 0 && 'aiueoāīūēō'.contains(s[i - 1]);
+      out.write(afterVowel && v == 'i' ? 'ی' : (afterVowel && v == 'u' ? 'و' : start));
       if (long != null) out.write(v == 'e' ? 'ی' : (v == 'o' ? 'و' : mid));
       i++;
       continue;
@@ -173,6 +181,38 @@ KanaSound kanaSound(String kana) {
 /// The text spoken for a KANJIDIC reading: okurigana dots and affix dashes removed (た.べる → たべる).
 String speakableReading(String r) => r.replaceAll('.', '').replaceAll('-', '').trim();
 
+/// What is spoken for a kanji on its own: its first KANJIDIC2 kun reading, else its first on reading (both
+/// from the bundled dictionary, never guessed). null when KANJIDIC2 lists no reading.
+String? kanjiSpeakText(List<String> kunyomi, List<String> onyomi) =>
+    [...kunyomi, ...onyomi].map(speakableReading).where((r) => r.isNotEmpty).firstOrNull;
+
+/// How an Academy item is heard: a bundled clip, TTS of a known reading, or the Persian no-voice hint.
+enum PlayPathKind { clip, tts, hint }
+
+class PlayPath {
+  const PlayPath(this.kind, {this.text, this.clipId});
+  final PlayPathKind kind;
+  final String? text;
+  final String? clipId;
+}
+
+/// The play path of a kana (clip id when [clipExists] says the bundled clip is there, otherwise TTS of the kana
+/// or of its example word). Every kana has one.
+PlayPath kanaPlayPath(String kana, {bool Function(String id)? clipExists}) {
+  final s = kanaSound(kana);
+  if (s.clipId != null && (clipExists?.call(s.clipId!) ?? false)) return PlayPath(PlayPathKind.clip, text: s.speak, clipId: s.clipId);
+  if (s.speak.isNotEmpty) return PlayPath(PlayPathKind.tts, text: s.speak);
+  return const PlayPath(PlayPathKind.hint);
+}
+
+/// The play path of a kanji: TTS of its KANJIDIC2 reading, or (no reading in KANJIDIC2) the Persian hint.
+PlayPath kanjiPlayPath(List<String> kunyomi, List<String> onyomi) {
+  final t = kanjiSpeakText(kunyomi, onyomi);
+  return t == null ? const PlayPath(PlayPathKind.hint) : PlayPath(PlayPathKind.tts, text: t);
+}
+
+const noReadingHintFa = 'برای این کانجی در KANJIDIC2 خوانشی نیست؛ چیزی حدس زده نمی‌شود.';
+
 // ---------------------------------------------------------------------------------------------
 // Settings
 
@@ -215,6 +255,10 @@ Future<void> playJapanese(BuildContext context, String text, {String? clipId, St
     ));
   }
 
+  if (text.trim().isEmpty) {
+    hint(noReadingHintFa);
+    return;
+  }
   if (vs == null) {
     hint(noVoiceHintFa);
     return;
