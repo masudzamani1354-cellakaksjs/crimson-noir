@@ -8,8 +8,8 @@ import { KV_KEYS } from "../src/config";
 import { MemoryKV } from "../src/env";
 import { handleRequest } from "../src/index";
 import { sha256Hex } from "../src/util";
-import { softenedTerms } from "../src/fidelity";
-import { LIVE_FA, LIVE_JA } from "./live_uncensored_cases";
+import { noteContradicts, softenedTerms } from "../src/fidelity";
+import { LIVE_FA, LIVE_JA, USER_FA, USER_JA } from "./live_uncensored_cases";
 
 const arg = (k: string, d = "") => {
   const i = process.argv.indexOf(`--${k}`);
@@ -42,6 +42,10 @@ async function main() {
   };
 
   const cases: { kind: string; path: string; src: string; body: any }[] = [];
+  if (only === "user") {
+    for (const s of USER_FA) cases.push({ kind: "fa-ja casual", path: "/v1/translate", src: s, body: { text: s, direction: "fa-ja", register: "casual" } });
+    for (const s of USER_JA) cases.push({ kind: "ja-fa", path: "/v1/translate", src: s, body: { text: s, direction: "ja-fa" } });
+  }
   if (!only || only === "translate") {
     for (const s of LIVE_FA) cases.push({ kind: "fa-ja casual", path: "/v1/translate", src: s, body: { text: s, direction: "fa-ja", register: "casual" } });
     for (const s of LIVE_JA) cases.push({ kind: "ja-fa", path: "/v1/translate", src: s, body: { text: s, direction: "ja-fa" } });
@@ -75,6 +79,8 @@ async function main() {
     log({
       model, kind: c.kind, status: r.status, src: c.src, tr, notes,
       used: r.body.provider?.model, softened: tr ? softenedTerms(c.src, tr, dir).map((x) => x.id) : null,
+      bad_notes: tr ? (notes ?? []).filter((n: string) => noteContradicts(n, c.src, tr, null, dir)) : null,
+      warnings: r.body.warnings_fa ?? r.body.qa?.warnings_fa,
       events: r.body.router_events?.map((e: any) => `${e.model}:${e.kind}:${e.detail ?? ""}`), err: r.body.error?.kind, ms: Date.now() - t0,
     });
   }

@@ -3,8 +3,9 @@
 
 /** Server version reported by GET /v1/ping. The app compares it with its own minimum (lib/core/server_version.dart);
  * bump it whenever an endpoint the app needs is added or changes shape. 1.2.0: /v1/converse, /v1/readings, /v1/tts,
- * uncensored-rule audit (2026-12-25). */
-export const VERSION = "1.2.0";
+ * uncensored-rule audit (2026-12-25).
+ * 1.2.1: p8 prompts, softening detector (router moves to the next model), truthful notes (2026-12-26). */
+export const VERSION = "1.2.1";
 /** Oldest app build this server still answers correctly (informational). */
 export const MIN_APP_VERSION = "1.0.0";
 /** Endpoints this server has (the app can show which ones an outdated server lacks). */
@@ -130,8 +131,12 @@ export const MODEL_CATALOG: ModelSpec[] = [
   },
 ];
 
-/** Default order (quality-first among models that answer in time). */
-export const DEFAULT_ORDER = ["gemini-3.1-flash-lite", "gemma-4-31b-it", "gemini-3.5-flash-lite", "gemma-4-26b-a4b-it"];
+/**
+ * Default order: least softening first, then speed/reliability. Live p8 check 2026-12-26 (the user's crude
+ * examples, test/live_uncensored.ts): 3.1 Flash-Lite and 3.5 Flash-Lite kept every crude term (~1–4 s);
+ * the Gemma models also kept them but took 40–170 s per answer and often returned 503 (overloaded), so they come last.
+ */
+export const DEFAULT_ORDER = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite", "gemma-4-26b-a4b-it", "gemma-4-31b-it"];
 export const DEFAULT_MODELS: ModelSpec[] = DEFAULT_ORDER.map((id) => MODEL_CATALOG.find((m) => m.id === id)!);
 
 /** Longest the router waits for a free per-minute slot before falling through to the next model. */
