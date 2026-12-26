@@ -49,7 +49,7 @@ def main():
          "* **Prosody** = speed, pitch, intonation (pitch-contour range), volume and **pause** (scale of the pauses at 、。！？; v2). Presets are mild: pitch ±0.06, speed 0.86–1.15, intonation ≥ 0.75 (no flat monotone), ≤ 1.35 on non-native voices (a stronger contour push measured as unintelligible).",
          "* **Listening-proxy limits** (natural, no chipmunk/slur): final pitch within ±0.12 and speed within 0.85–1.20 after the slot's age adjustment; values beyond are clamped in `resolve()`. Rows that hit a clamp are marked ⚑ below.",
          "* DSP hints (`tremble`, `breath`, `wobble`, slot `aged`/`idol`) are applied by the app's own effect code (`app/lib/audio/dsp/effects.dart`), identically in pre-rendered clips.",
-         "* Children's slots (f_child, f_elem, m_child, m_elem) have no `sultry`.", ""]
+         "* `sultry` exists only on officially adult speakers (青山龍星, 剣崎雌雄, 雀松朱司, 冥鳴ひまり: slots m_adult, m_young, narrator, idol). No child, teen, student or speaker without an official adult age has it (product rule 2026-12-26).", ""]
     tot = defaultdict(lambda: [0, 0])
     allc = []
     for s in V["slots"]:

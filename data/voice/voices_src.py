@@ -6,7 +6,8 @@ bundled clip → on-device VOICEVOX (if the slot's .vvm is on the phone) → Gem
 
 Every emotion resolves to a VOICEVOX style id plus prosody (speed / pitch / intonation / volume). When the
 character has a NATIVE style for the emotion (e.g. 青山龍星 熱血 for "excited") that style is used with a milder
-prosody; otherwise the base style gets the full prosody preset. Children's slots never get "sultry".
+prosody; otherwise the base style gets the full prosody preset. "sultry" exists only on officially adult speakers
+(OFFICIAL_ADULT below); every other slot, children and teens included, never gets it.
 
 Base voices were chosen by measured median F0 (sandbox, same sentence, 2026-12-21) and character age:
   f_child ずんだもん 393 Hz · f_elem 東北きりたん 267 · f_teen 四国めたん 329 · f_young 九州そら 273 ·
@@ -27,7 +28,7 @@ OUT = os.path.join(HERE, "..", "..", "app", "assets", "voice", "voices.json")
 EMOTIONS = [
     ("neutral", "عادی", (1.00, 0.00, 1.00, 1.00, 1.00), None),
     ("happy", "شاد", (1.06, 0.030, 1.25, 1.05, 0.90), None),
-    ("playful", "شیطون / عشوه‌گر", (1.00, 0.040, 1.35, 1.00, 1.00), None),
+    ("playful", "شیطون / بازیگوش", (1.00, 0.040, 1.35, 1.00, 1.00), None),
     ("shy", "خجالتی", (0.93, 0.010, 0.85, 0.80, 1.30), None),
     ("angry", "عصبانی", (1.08, -0.010, 1.35, 1.15, 0.80), None),
     ("scared", "ترسیده", (1.10, 0.040, 0.90, 0.85, 1.20), "tremble"),
@@ -68,7 +69,7 @@ PREVIEW = {
     "smug": ("ふふ、私の勝ちだね。", "ふふ、わたしのかちだね"),
 }
 
-AGES = [("child", "خردسال"), ("elem", "دبستانی"), ("teen", "دبیرستانی"), ("young", "جوان"), ("adult", "میانسال"), ("elder", "سالمند")]
+AGES = [("child", "خردسال"), ("elem", "صدای زیر و روشن"), ("teen", "صدای روشن و جوان"), ("young", "جوان"), ("adult", "میانسال"), ("elder", "سالمند")]
 
 # slot -> (speaker, vvm, base style, native styles {emotion: style id}, slot adjust (pitch, speed, intonation), gemini voice, dsp)
 SLOTS = {
@@ -97,12 +98,36 @@ def credit(name):
 
 ON_DEVICE_BUNDLED = ["0.vvm", "15.vvm"]  # shipped inside the APK (see .github/workflows/build-apk.yml)
 VVM_URL = "https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/{vvm}"
+# PRODUCT RULE (2026-12-26): no voice, style or preset may combine a minor / school-age character with a seductive
+# style. "sultry" (and any native セクシー style) is offered ONLY on speakers that are officially adults on their
+# official VOICEVOX profile (voicevox.hiroshiba.jp/dormitory/<id>/, read 2026-12-26). A speaker with no stated age, an
+# age under 18, or a student (高校 / 高等部 / 学生) is NOT an adult here. Mirror: app/lib/audio/voice_policy.dart.
 ADULT_ONLY = {"sultry"}
+OFFICIAL_ADULT = {
+    "青山龍星": "24 歳",
+    "剣崎雌雄": "3600 歳",
+    "雀松朱司": "26 歳",
+    "冥鳴ひまり": "18 歳",
+}
+# Not adults under the rule (slot speakers): 四国めたん 17 歳 高等部二年生 · ずんだもん no age (ずんだ餅の精) ·
+# 九州そら 0 歳 (外見年齢は17歳) · 東北きりたん 11歳 · 白上虎太郎 18 歳 but voiced as 声変わり直後の少年 ·
+# 玄野武宏 20代前後 (not stated ≥ 18) · 中部つるぎ no age · 満別花丸 no age · ちび式じい no age (妖精) ·
+# VOICEVOX Nemo 女声6 (no character profile).
 _SP = json.load(open("/workspace/tools/voicevox/speakers.json")) if os.path.exists("/workspace/tools/voicevox/speakers.json") else []
 STYLE_VVM = {}
 for _c in _SP:
     if not _c["vvm"].startswith("s"):
         for _n, _i in _c["styles"]: STYLE_VVM.setdefault(_i, _c["vvm"])
+_METAS = os.path.join(HERE, "..", "..", "app", "assets", "voice", "vvm_metas.json")
+if not STYLE_VVM and os.path.exists(_METAS):  # same table, read from the app's copy of the models' metas.json
+    for _v, _m in json.load(open(_METAS))["models"].items():
+        for _c in _m["speakers"]:
+            for _n, _i in _c["styles"]: STYLE_VVM.setdefault(_i, _v)
+
+
+def allowed(speaker, emotion):
+    """Rule above: a seductive emotion only for an officially adult speaker."""
+    return emotion not in ADULT_ONLY or speaker in OFFICIAL_ADULT
 
 
 # Intelligibility retune (CER matrix, voice_qa.py): cells whose clips measured > 5 % CER get their prosody push scaled
@@ -250,11 +275,12 @@ def main():
         g, a = sid.split("_")
         slots.append({"id": sid, "gender": g, "age": a, "speaker": speaker, "credit": credit(speaker), "vvm": vvm, "base_style": base,
                       "gemini_voice": gem, "dsp": dsp,
-                      "emotions": {e[0]: resolve(sid, e[0]) for e in EMOTIONS if not (a in ("child", "elem") and e[0] in ADULT_ONLY)}})
+                      "official_adult": speaker in OFFICIAL_ADULT,
+                      "emotions": {e[0]: resolve(sid, e[0]) for e in EMOTIONS if allowed(speaker, e[0])}})
     for sid, (speaker, vvm, base, native, adj, gem, dsp, fa) in SPECIAL.items():
         slots.append({"id": sid, "gender": "f" if sid == "idol" else "m", "age": "special", "label_fa": fa, "speaker": speaker, "credit": credit(speaker),
-                      "vvm": vvm, "base_style": base, "gemini_voice": gem, "dsp": dsp,
-                      "emotions": {e[0]: resolve(sid, e[0]) for e in EMOTIONS}})
+                      "vvm": vvm, "base_style": base, "gemini_voice": gem, "dsp": dsp, "official_adult": speaker in OFFICIAL_ADULT,
+                      "emotions": {e[0]: resolve(sid, e[0]) for e in EMOTIONS if allowed(speaker, e[0])}})
     out = {
         "version": 2,
         "emotions": [{"id": e[0], "fa": e[1], "dsp": e[3], "preview": PREVIEW[e[0]][0]} for e in EMOTIONS],
@@ -269,6 +295,8 @@ def main():
     for s in slots:
         p = os.path.join(vdir, s["vvm"])
         if os.path.exists(p): out["vvm_sizes_mb"][s["vvm"]] = round(os.path.getsize(p) / 1e6)
+    if not out["vvm_sizes_mb"]:
+        out["vvm_sizes_mb"] = json.load(open(OUT)).get("vvm_sizes_mb", {}) if os.path.exists(OUT) else {}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
     print("wrote", OUT, len(slots), "slots", len(EMOTIONS), "emotions")

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'voice_models.dart';
+import 'voice_policy.dart';
 
 /// Engine a character speaks with. `auto` = bundled clip → on-device VOICEVOX → Gemini (if chosen) → phone.
 enum VoiceEngine { auto, voicevox, gemini, geminiLite, phone }
@@ -68,13 +69,19 @@ class VoicePrefs extends ChangeNotifier {
     final raw = _p.getString('voice.pack');
     if (raw == null) return null;
     try {
-      return PackVoice.fromJson(jsonDecode(raw));
+      final v = PackVoice.fromJson(jsonDecode(raw));
+      // product rule (voice_policy.dart): a seductive style saved by an older version is never used again
+      return v == null || !styleAllowed(v.speaker, v.styleName) ? null : v;
     } catch (_) {
       return null;
     }
   }
 
   Future<void> setPackVoice(PackVoice? v) async {
+    if (v != null && !styleAllowed(v.speaker, v.styleName)) v = null;
+    if (v != null && !emotionAllowed(v.speaker, selection.emotion)) {
+      await _p.setString('voice.sel', jsonEncode(selection.copyWith(emotion: 'neutral').toJson()));
+    }
     if (v == null) {
       await _p.remove('voice.pack');
     } else {

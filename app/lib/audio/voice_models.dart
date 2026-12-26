@@ -7,6 +7,8 @@ import 'dart:io';
 import 'package:archive/archive_io.dart';
 import 'package:flutter/services.dart';
 
+import 'voice_policy.dart';
+
 /// One on-device voice: a style of a speaker inside a downloaded model.
 class PackVoice {
   const PackVoice({required this.vvm, required this.style, required this.speaker, required this.styleName});
@@ -67,7 +69,7 @@ const Map<String, String> kStyleFa = {
   'ヘロヘロ': 'خسته', 'へろへろ': 'خسته', 'よわよわ': 'ضعیف', 'つよつよ': 'قوی', 'びくびく': 'ترسیده', 'こわがり': 'ترسو',
   '恐怖': 'وحشت‌زده', 'おどおど': 'دستپاچه', '人見知り': 'خجالتی', 'おどろき': 'شگفت‌زده', 'ぶりっ子': 'لوس', 'ボーイ': 'پسرانه',
   'クイーン': 'ملکه‌وار', 'シリアス': 'جدی', '呆れ': 'کلافه', '実況風': 'گزارشگر', 'アナウンス': 'گوینده', '読み聞かせ': 'قصه‌گو',
-  '第二形態': 'فرم دوم', 'つぼみ': 'غنچه',
+  'ロリ': 'بچگانه', '第二形態': 'فرم دوم', 'つぼみ': 'غنچه',
 };
 
 String styleNameFa(String ja) => kStyleFa[ja] ?? ja;
@@ -92,7 +94,7 @@ class VoiceModels {
               (st[0] as String, (st[1] as num).toInt())
             else if (st is Map && (st['type'] == null || st['type'] == 'talk' || st['type'] == 'streaming_talk'))
               (st['name'] as String, (st['id'] as num).toInt()),
-        ]),
+        ].where((st) => styleAllowed(s['name'] as String, st.$1)).toList()), // product rule: voice_policy.dart
   ];
 
   static Future<Map<String, List<VvmSpeaker>>> table([AssetBundle? bundle]) async {

@@ -13,10 +13,12 @@ import '../../app/theme.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../dsp/effects.dart';
 import '../engines/voicevox_device.dart';
+import '../engines/world_morph.dart';
 import '../voice_catalog.dart';
 import '../../core/api/api_client.dart';
 import '../voice_descriptions.dart';
 import '../voice_models.dart';
+import '../voice_policy.dart';
 import '../voice_prefs.dart';
 import '../voice_service.dart';
 import 'speak.dart';
@@ -31,8 +33,10 @@ SpeakRequest previewRequest(VoiceCatalog cat, VoiceSelection v, String key) {
 
 /// Preview of a downloaded on-device voice (synthesised on the phone).
 SpeakRequest packPreviewRequest(VoiceCatalog cat, PackVoice v, VoiceSelection sel) {
-  final ja = cat.previewJa[sel.emotion] ?? cat.previewJa['neutral'] ?? 'これは日本語の練習です。';
-  return SpeakRequest(ja, key: 'preview:pack:${v.id}', pack: v, voice: sel);
+  // product rule (voice_policy.dart): a seductive preset is never previewed on a speaker that is not an official adult
+  final s = emotionAllowed(v.speaker, sel.emotion) ? sel : sel.copyWith(emotion: 'neutral');
+  final ja = cat.previewJa[s.emotion] ?? cat.previewJa['neutral'] ?? 'これは日本語の練習です。';
+  return SpeakRequest(ja, key: 'preview:pack:${v.id}', pack: v, voice: s);
 }
 
 /// Every voice of the downloaded models (empty when this build has no on-device engine or nothing is downloaded).
@@ -275,9 +279,12 @@ class _VoicePickerState extends State<VoicePicker> {
         final slot = cat.slot(sel.slot);
         final engine = service.prefs.engineFor(slot.id);
         void set(VoiceSelection s, {bool slotChosen = false}) {
-          // children never get "sultry": move to neutral when switching to a child voice
+          // a voice without the chosen emotion (e.g. «اغواگر» exists only on official adults, voice_policy.dart):
+          // move to neutral when switching to it
           final target = cat.slot(s.slot);
-          service.prefs.setSelection(target.emotions.containsKey(s.emotion) ? s : s.copyWith(emotion: 'neutral'));
+          final p = slotChosen ? null : service.prefs.packVoice;
+          final ok = target.emotions.containsKey(s.emotion) && (p == null || emotionAllowed(p.speaker, s.emotion));
+          service.prefs.setSelection(ok ? s : s.copyWith(emotion: 'neutral'));
           if (slotChosen && service.prefs.packVoice != null) service.prefs.setPackVoice(null);
         }
 
@@ -335,7 +342,7 @@ class _VoicePickerState extends State<VoicePicker> {
                     preview: () => previewRequest(cat, sel.copyWith(slot: s.id), 'preview:${s.id}'),
                   ),
               ]),
-              _Section(title: 'سن', rows: [
+              _Section(title: 'سن و رنگ صدا', rows: [
                 for (final a in cat.agesFa.entries)
                   if (cat.find(slot.gender, a.key) != null)
                     _Row(
@@ -348,7 +355,7 @@ class _VoicePickerState extends State<VoicePicker> {
               ]),
               _Section(title: 'حالت / سبک گفتار', rows: [
                 for (final e in cat.emotionsFa.entries)
-                  if (slot.emotions.containsKey(e.key))
+                  if (slot.emotions.containsKey(e.key) && (pack == null || emotionAllowed(pack.speaker, e.key)))
                     _Row(
                       label: e.value,
                       subtitle: pack != null ? 'روی صدای انتخابی با سرعت، زیر و بمی و آهنگ' : (slot.emotions[e.key]!.native ? 'سبک اصلی شخصیت' : 'ساخته‌شده با سرعت، زیر و بمی و آهنگ'),
@@ -421,7 +428,10 @@ class _VoicePickerState extends State<VoicePicker> {
             onTap: () => service.prefs.setPackVoice(v),
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(12, 8, 4, 8),
-              child: Text(showSpeaker ? v.labelFa : v.styleFa, style: TextStyle(fontSize: 13.5, fontWeight: on ? FontWeight.w800 : FontWeight.w500)),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
+                Text(showSpeaker ? v.labelFa : v.styleFa, style: TextStyle(fontSize: 13.5, fontWeight: on ? FontWeight.w800 : FontWeight.w500)),
+                if (styleTagFa(v.styleName) != null) ...[const SizedBox(width: 6), StyleTag(v.styleName)],
+              ]),
             ),
           ),
           SpeakButton(request: () => packPreviewRequest(cat, v, sel), size: 30, tooltip: 'پیش‌نمایش'),
@@ -449,6 +459,7 @@ class _VoicePickerState extends State<VoicePicker> {
             Wrap(spacing: 8, runSpacing: 8, children: [for (final v in e.value) chip(v)]),
             const SizedBox(height: 10),
           ],
+          if (current != null) StyleMixSection(service: service, current: current, voices: bySpeaker[current.speaker] ?? const [], sel: sel),
           if (current != null)
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -607,4 +618,110 @@ class _Row extends StatelessWidget {
       ),
     ),
   );
+}
+
+
+/// A clear tag on a style chip: cheerful / playful styles and whisper styles (styleTagFa).
+class StyleTag extends StatelessWidget {
+  const StyleTag(this.styleName, {super.key});
+  final String styleName;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = styleTagFa(styleName);
+    if (t == null) return const SizedBox.shrink();
+    final whisper = kWhisperStyles.contains(styleName);
+    final c = whisper ? CN.audio : CN.accentText;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(color: c.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(8), border: Border.all(color: c.withValues(alpha: 0.5))),
+      child: Text(t, style: TextStyle(fontSize: 10.5, color: c, fontWeight: FontWeight.w700)),
+    );
+  }
+}
+
+/// «ترکیب دو حالت»: blends a second style of the SAME speaker into the app-wide downloaded voice (a real WORLD
+/// morph on the phone, world_morph.dart). Shown only when this build carries the WORLD library, never for a
+/// speaker whose terms forbid morphing (Voidoll), never with a seductive style (voice_policy.dart, world_morph.dart).
+class StyleMixSection extends StatefulWidget {
+  const StyleMixSection({super.key, required this.service, required this.current, required this.voices, required this.sel});
+  final VoiceService service;
+  final PackVoice current;
+  final List<PackVoice> voices;
+  final VoiceSelection sel;
+
+  @override
+  State<StyleMixSection> createState() => _StyleMixSectionState();
+}
+
+class _StyleMixSectionState extends State<StyleMixSection> {
+  late final Future<bool> _world = widget.service.worldAvailable();
+  double? _drag;
+
+  @override
+  Widget build(BuildContext context) {
+    final cur = widget.current;
+    final options = [
+      for (final v in widget.voices)
+        if (v.speaker == cur.speaker && canMixStyles(cur.speaker, cur.styleName, v.styleName) && styleAllowed(v.speaker, v.styleName)) v,
+    ];
+    if (options.isEmpty) return const SizedBox.shrink();
+    return FutureBuilder<bool>(
+      future: _world,
+      builder: (context, snap) {
+        if (snap.data != true) return const SizedBox.shrink();
+        final prefs = widget.service.prefs;
+        final mix = prefs.packMix;
+        final rate = _drag ?? mix?.rate ?? 0.5;
+        return Padding(
+          key: const Key('style-mix'),
+          padding: const EdgeInsets.only(top: 6, bottom: 6),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('ترکیب دو حالت «${cur.speaker}»', style: TextStyle(fontSize: 12.5, color: CN.accentText, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 2),
+            Text('حالت دوم همین گوینده با حالت فعلی (${cur.styleFa}) روی خود گوشی ترکیب می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.6)),
+            const SizedBox(height: 6),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              for (final v in options)
+                ChoiceChip(
+                  key: Key('mix-${v.id}'),
+                  selected: mix?.voice == v,
+                  label: Row(mainAxisSize: MainAxisSize.min, children: [
+                    Text(v.styleFa),
+                    if (styleTagFa(v.styleName) != null) ...[const SizedBox(width: 6), StyleTag(v.styleName)],
+                  ]),
+                  onSelected: (on) => prefs.setPackMix(on ? PackMix(v, mix?.rate ?? 0.5) : null),
+                ),
+            ]),
+            if (mix != null) ...[
+              Row(children: [
+                Text(cur.styleFa, style: const TextStyle(fontSize: 12)),
+                Expanded(
+                  child: Slider(
+                    key: const Key('mix-slider'),
+                    value: rate,
+                    min: 0.1,
+                    max: 0.9,
+                    divisions: 8,
+                    label: '${faCount((rate * 100).round())}٪ ${mix.voice.styleFa}',
+                    onChanged: (r) => setState(() => _drag = r),
+                    onChangeEnd: (r) async {
+                      await prefs.setPackMix(PackMix(mix.voice, r));
+                      if (mounted) setState(() => _drag = null);
+                    },
+                  ),
+                ),
+                Text(mix.voice.styleFa, style: const TextStyle(fontSize: 12)),
+              ]),
+              Row(children: [
+                Expanded(child: Text('${faCount((rate * 100).round())}٪ «${mix.voice.styleFa}»', style: TextStyle(fontSize: 11.5, color: CN.textDim))),
+                SpeakButton(request: () => packPreviewRequest(widget.service.catalog, cur, widget.sel), size: 30, tooltip: 'پیش‌نمایش ترکیب'),
+                TextButton(key: const Key('mix-off'), onPressed: () => prefs.setPackMix(null), child: const Text('بدون ترکیب')),
+              ]),
+            ],
+          ]),
+        );
+      },
+    );
+  }
 }

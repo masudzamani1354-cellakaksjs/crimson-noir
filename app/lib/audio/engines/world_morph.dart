@@ -70,3 +70,13 @@ const Set<String> kNoMixStyles = {'セクシー', 'ロリ'};
 /// True when [styleA] and [styleB] of [speaker] may be blended.
 bool canMixStyles(String speaker, String styleA, String styleB) =>
     !kNoMorphSpeakers.contains(speaker) && styleA != styleB && !kNoMixStyles.contains(styleA) && !kNoMixStyles.contains(styleB);
+
+
+/// Cheerful / playful VOICEVOX styles (tagged in the picker).
+const Set<String> kCheerfulStyles = {'あまあま', '甘々', '喜び', 'わーい', 'たのしい', '明るい', 'うきうき', '元気', '楽々', 'ぶりっ子', '熱血', '覚醒'};
+
+/// Whisper styles (tagged in the picker).
+const Set<String> kWhisperStyles = {'ささやき', '囁き', 'ヒソヒソ', '内緒話'};
+
+/// The tag shown on a style chip: «شاد / بازیگوش» or «نجوا», else null.
+String? styleTagFa(String styleName) => kCheerfulStyles.contains(styleName) ? 'شاد / بازیگوش' : (kWhisperStyles.contains(styleName) ? 'نجوا' : null);

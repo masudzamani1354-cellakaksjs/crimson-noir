@@ -20,9 +20,11 @@ import 'dsp/effects.dart';
 import 'dsp/wav.dart';
 import 'engines/voicevox_device.dart';
 import 'engines/voicevox_ffi.dart';
+import 'engines/world_morph.dart';
 import 'voice_catalog.dart';
 import 'voice_descriptions.dart';
 import 'voice_models.dart';
+import 'voice_policy.dart';
 import 'voice_prefs.dart';
 
 final RegExp _persian = RegExp(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]');
@@ -253,8 +255,40 @@ class VoiceService extends ChangeNotifier {
     if (sel.effect != 'none') sel.effect,
   ];
 
-  String _packKey(String text, PackVoice v, VoiceSelection sel, double rate) =>
-      audioKey(['pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, ..._fxChain(sel, null)]);
+  String _packKey(String text, PackVoice v, VoiceSelection sel, double rate) {
+    final m = v == prefs.packVoice ? prefs.packMix : null;
+    return audioKey(['pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, ..._fxChain(sel, null), if (m != null) 'mix:${m.voice.id}@${m.rate}']);
+  }
+
+  bool? _worldShipped;
+
+  /// Test hook: whether the WORLD library (style blend) is in this build.
+  Future<bool> Function()? worldShippedOverride;
+
+  /// Test hook for the blend synthesis (base voice, blended style, rate, emotion, speech rate).
+  Future<VvResult> Function(String text, PackVoice voice, PackMix mix, String emotion, double rate)? mixSynthOverride;
+
+  /// True when this build carries libcn_world.so (CI marker assets/voicevox/world.txt).
+  Future<bool> worldAvailable() async => await worldShippedOverride?.call() ?? (_worldShipped ??= await VoicevoxDevice.instance.worldShipped());
+
+  /// The «ترکیب دو حالت» blend that applies to [pack]: only the app-wide voice, only a second style of the same
+  /// speaker that may be blended (world_morph.dart canMixStyles, voice_policy.dart), only when the library is here.
+  Future<PackMix?> activeMix(PackVoice pack) async {
+    final m = prefs.packMix;
+    if (m == null || pack != prefs.packVoice) return null;
+    if (!canMixStyles(pack.speaker, pack.styleName, m.voice.styleName)) return null;
+    if (!styleAllowed(pack.speaker, m.voice.styleName)) return null;
+    return await worldAvailable() ? m : null;
+  }
+
+  /// Synthesis in a downloaded voice: the emotion preset (never a seductive one on a speaker that is not an
+  /// official adult, voice_policy.dart), and the style blend when one is set.
+  Future<VvResult> _packSynth(String text, PackVoice pack, String emotion, double rate) async {
+    final emo = emotionAllowed(pack.speaker, emotion) ? emotion : 'neutral';
+    final mix = await activeMix(pack);
+    if (mix != null) return (mixSynthOverride ?? _vvMix)(text, pack, mix, emo, rate);
+    return (packSynthOverride ?? _vvPack)(text, pack, emo, rate);
+  }
 
   /// Synthesises [texts] in the chosen on-device voice in the background, so tapping them later starts at
   /// once (kana grid, visible items). Sequential, lowest priority (waits while something is loading), stops
@@ -275,7 +309,7 @@ class VoiceService extends ChangeNotifier {
         await Future<void>.delayed(const Duration(milliseconds: 60));
       }
       try {
-        final res = await (packSynthOverride ?? _vvPack)(t, pack, sel.emotion, rate);
+        final res = await _packSynth(t, pack, sel.emotion, rate);
         await _finalAudio(key, res.wav, res.moras, sel, null);
         made++;
       } catch (_) {
@@ -391,7 +425,7 @@ class VoiceService extends ChangeNotifier {
         return;
       }
       try {
-        final res = await (packSynthOverride ?? _vvPack)(r.text, pack, sel.emotion, rate);
+        final res = await _packSynth(r.text, pack, sel.emotion, rate);
         if (gen != _gen) return;
         final a = await _finalAudio(key, res.wav, res.moras, sel, null);
         if (gen != _gen) return;
@@ -482,7 +516,7 @@ class VoiceService extends ChangeNotifier {
         final key = _packKey(text, pack, sel, rate);
         final hit = memCache.get(key);
         if (hit != null) return _Piece(hit.wav, hit.moras, 'voicevox');
-        final res = await (packSynthOverride ?? _vvPack)(text, pack, sel.emotion, rate);
+        final res = await _packSynth(text, pack, sel.emotion, rate);
         final a = await _finalAudio(key, res.wav, res.moras, sel, null);
         return _Piece(a.wav, a.moras, 'voicevox');
       } catch (e) {
@@ -639,16 +673,37 @@ class VoiceService extends ChangeNotifier {
     if (_deviceShipped != true) throw StateError('این نسخه موتور روی گوشی ندارد');
     final installed = await VoicevoxDevice.instance.installedModels();
     if (!installed.contains(v.vvm)) throw StateError('مدل ${v.vvm} روی گوشی نیست');
+    return _cachedTts(text, v.style, v.vvm, _packProsody(emotion, rate));
+  }
+
+  /// The emotion's prosody for a downloaded voice: the narrator slot's full preset relative to its neutral.
+  VvProsody _packProsody(String emotion, double rate) {
     final base = catalog.slots.any((s) => s.id == 'narrator') ? catalog.slot('narrator') : catalog.slots.first;
     final e = base.emotion(emotion), n = base.emotion('neutral');
-    final prosody = VvProsody(
+    return VvProsody(
       speed: (e.speed / n.speed) * rate,
       pitch: e.pitch - n.pitch,
       intonation: e.intonation / n.intonation,
       volume: e.volume / n.volume,
       pause: e.pause,
     );
-    return _cachedTts(text, v.style, v.vvm, prosody);
+  }
+
+  /// «ترکیب دو حالت»: both styles from one AudioQuery, morphed with WORLD on the phone (disk-cached like [_cachedTts]).
+  Future<VvResult> _vvMix(String text, PackVoice v, PackMix m, String emotion, double rate) async {
+    _deviceShipped ??= await VoicevoxDevice.instance.shipped();
+    if (_deviceShipped != true) throw StateError('این نسخه موتور روی گوشی ندارد');
+    final installed = await VoicevoxDevice.instance.installedModels();
+    if (!installed.contains(v.vvm)) throw StateError('مدل ${v.vvm} روی گوشی نیست');
+    if (!installed.contains(m.voice.vvm)) throw StateError('مدل ${m.voice.vvm} روی گوشی نیست');
+    final pr = _packProsody(emotion, rate);
+    final disk = await _diskCache();
+    final key = audioKey(['mix', text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
+    final hit = disk?.read(key);
+    if (hit != null) return VvResult(hit.wav, hit.moras);
+    final r = await VoicevoxDevice.instance.ttsMix(text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr);
+    unawaited(disk?.write(key, CachedAudio(r.wav, r.moras)));
+    return r;
   }
 
   /// Device synthesis with a disk cache (temp dir «vv/»): the same sentence in the same voice plays instantly

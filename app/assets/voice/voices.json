@@ -15,7 +15,7 @@
   },
   {
    "id": "playful",
-   "fa": "شیطون / عشوه‌گر",
+   "fa": "شیطون / بازیگوش",
    "dsp": null,
    "preview": "ねえ、ちょっとだけ遊ぼうよ。"
   },
@@ -117,11 +117,11 @@
   },
   {
    "id": "elem",
-   "fa": "دبستانی"
+   "fa": "صدای زیر و روشن"
   },
   {
    "id": "teen",
-   "fa": "دبیرستانی"
+   "fa": "صدای روشن و جوان"
   },
   {
    "id": "young",
@@ -157,6 +157,7 @@
    "base_style": 3,
    "gemini_voice": null,
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 3,
@@ -340,6 +341,7 @@
    "base_style": 108,
    "gemini_voice": null,
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 108,
@@ -523,6 +525,7 @@
    "base_style": 2,
    "gemini_voice": "ja-jp-csagent-8",
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 2,
@@ -592,16 +595,6 @@
      "intonation": 0.967,
      "volume": 0.95,
      "pause": 1.1,
-     "native": true
-    },
-    "sultry": {
-     "style": 4,
-     "vvm": "0.vvm",
-     "speed": 0.96,
-     "pitch": -0.01,
-     "intonation": 1.033,
-     "volume": 0.967,
-     "pause": 1.2,
      "native": true
     },
     "sad": {
@@ -716,6 +709,7 @@
    "base_style": 16,
    "gemini_voice": "ja-jp-assistant-4",
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 16,
@@ -785,16 +779,6 @@
      "intonation": 0.967,
      "volume": 0.95,
      "pause": 1.1,
-     "native": true
-    },
-    "sultry": {
-     "style": 17,
-     "vvm": "2.vvm",
-     "speed": 0.99,
-     "pitch": -0.003,
-     "intonation": 1.008,
-     "volume": 0.992,
-     "pause": 1.05,
      "native": true
     },
     "sad": {
@@ -909,6 +893,7 @@
    "base_style": 94,
    "gemini_voice": "ja-jp-assistant-1",
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 94,
@@ -979,16 +964,6 @@
      "volume": 0.975,
      "pause": 1.05,
      "native": true
-    },
-    "sultry": {
-     "style": 94,
-     "vvm": "18.vvm",
-     "speed": 0.88,
-     "pitch": -0.03,
-     "intonation": 1.1,
-     "volume": 0.9,
-     "pause": 1.4,
-     "native": false
     },
     "sad": {
      "style": 98,
@@ -1102,6 +1077,7 @@
    "base_style": 10006,
    "gemini_voice": "ja-jp-assistant-6",
    "dsp": "aged",
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 10006,
@@ -1171,16 +1147,6 @@
      "intonation": 0.78,
      "volume": 0.963,
      "pause": 1.05,
-     "native": false
-    },
-    "sultry": {
-     "style": 10006,
-     "vvm": "n0.vvm",
-     "speed": 0.85,
-     "pitch": -0.12,
-     "intonation": 0.88,
-     "volume": 0.9,
-     "pause": 1.4,
      "native": false
     },
     "sad": {
@@ -1295,6 +1261,7 @@
    "base_style": 73,
    "gemini_voice": null,
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 73,
@@ -1478,6 +1445,7 @@
    "base_style": 12,
    "gemini_voice": null,
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 12,
@@ -1661,6 +1629,7 @@
    "base_style": 11,
    "gemini_voice": "ja-jp-commercial-4",
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 11,
@@ -1730,16 +1699,6 @@
      "intonation": 0.9,
      "volume": 0.85,
      "pause": 1.2,
-     "native": false
-    },
-    "sultry": {
-     "style": 11,
-     "vvm": "4.vvm",
-     "speed": 0.88,
-     "pitch": -0.03,
-     "intonation": 1.1,
-     "volume": 0.9,
-     "pause": 1.4,
      "native": false
     },
     "sad": {
@@ -1854,6 +1813,7 @@
    "base_style": 21,
    "gemini_voice": "ja-jp-tutor-4",
    "dsp": null,
+   "official_adult": true,
    "emotions": {
     "neutral": {
      "style": 21,
@@ -2047,6 +2007,7 @@
    "base_style": 13,
    "gemini_voice": "ja-jp-techagent-4",
    "dsp": null,
+   "official_adult": true,
    "emotions": {
     "neutral": {
      "style": 13,
@@ -2240,6 +2201,7 @@
    "base_style": 42,
    "gemini_voice": "ja-jp-podcaster-7",
    "dsp": null,
+   "official_adult": false,
    "emotions": {
     "neutral": {
      "style": 42,
@@ -2309,16 +2271,6 @@
      "intonation": 0.99,
      "volume": 0.985,
      "pause": 1.02,
-     "native": false
-    },
-    "sultry": {
-     "style": 42,
-     "vvm": "10.vvm",
-     "speed": 0.921,
-     "pitch": -0.007,
-     "intonation": 1.025,
-     "volume": 0.975,
-     "pause": 1.1,
      "native": false
     },
     "sad": {
@@ -2434,6 +2386,7 @@
    "base_style": 52,
    "gemini_voice": "ja-jp-storyteller-5",
    "dsp": null,
+   "official_adult": true,
    "emotions": {
     "neutral": {
      "style": 52,
@@ -2628,6 +2581,7 @@
    "base_style": 14,
    "gemini_voice": "ja-jp-commercial-3",
    "dsp": null,
+   "official_adult": true,
    "emotions": {
     "neutral": {
      "style": 14,

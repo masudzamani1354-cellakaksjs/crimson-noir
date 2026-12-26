@@ -13,7 +13,7 @@ Typical judge-1-only misses (not voice faults): 駅 heard as 敵/歴/行き in a
 * **Prosody** = speed, pitch, intonation (pitch-contour range), volume and **pause** (scale of the pauses at 、。！？; v2). Presets are mild: pitch ±0.06, speed 0.86–1.15, intonation ≥ 0.75 (no flat monotone), ≤ 1.35 on non-native voices (a stronger contour push measured as unintelligible).
 * **Listening-proxy limits** (natural, no chipmunk/slur): final pitch within ±0.12 and speed within 0.85–1.20 after the slot's age adjustment; values beyond are clamped in `resolve()`. Rows that hit a clamp are marked ⚑ below.
 * DSP hints (`tremble`, `breath`, `wobble`, slot `aged`/`idol`) are applied by the app's own effect code (`app/lib/audio/dsp/effects.dart`), identically in pre-rendered clips.
-* Children's slots (f_child, f_elem, m_child, m_elem) have no `sultry`.
+* `sultry` exists only on officially adult speakers (青山龍星, 剣崎雌雄, 雀松朱司, 冥鳴ひまり: slots m_adult, m_young, narrator, idol). No child, teen, student or speaker without an official adult age has it (product rule 2026-12-26).
 
 ## f_child — ずんだもん (VOICEVOX:ずんだもん)
 
@@ -79,7 +79,6 @@ Native 9 / prosody 9.
 | angry | ツンツン (6) | native | 1.027 | -0.003 | 1.117 | 1.05 | 0.9 | 0% / 0% |
 | scared | ヒソヒソ (37) | native | 1.033 | 0.013 | 0.967 | 0.95 | 1.1 | 0% / 0% |
 | whisper | ささやき (36) | native | 0.983 | 0.0 | 0.967 | 0.95 | 1.1 | 0% / 0% |
-| sultry | セクシー (4) | native | 0.96 | -0.01 | 1.033 | 0.967 | 1.2 | 0% / 0% |
 | sad | ノーマル (2) | prosody | 0.88 | -0.03 | 0.8 | 0.85 | 1.5 | 0% / 0% |
 | excited | ノーマル (2) | prosody | 1.12 | 0.05 | 1.35 | 1.12 | 0.8 | 0% / 0% |
 | surprised | ノーマル (2) | prosody | 1.08 | 0.06 | 1.35 | 1.1 | 1.0 | 0% / 0% |
@@ -105,7 +104,6 @@ Native 8 / prosody 10.
 | angry | ツンツン (18) | native | 1.007 | -0.001 | 1.029 | 1.012 | 0.97 | 0% / 0% |
 | scared | ノーマル (16) | prosody | 1.1 | 0.04 | 0.9 | 0.85 | 1.2 | 0% / 0% |
 | whisper | ささやき (19) | native | 0.983 | 0.0 | 0.967 | 0.95 | 1.1 | 0% / 0% |
-| sultry | セクシー (17) | native | 0.99 | -0.003 | 1.008 | 0.992 | 1.05 | 0% / 0% |
 | sad | ノーマル (16) | prosody | 0.88 | -0.03 | 0.8 | 0.85 | 1.5 | 0% / 0% |
 | excited | ノーマル (16) | prosody | 1.12 | 0.05 | 1.35 | 1.12 | 0.8 | 0% / 0% |
 | surprised | ノーマル (16) | prosody | 1.08 | 0.06 | 1.35 | 1.1 | 1.0 | 0% / 0% |
@@ -131,7 +129,6 @@ Native 7 / prosody 11.
 | angry | 怒り (95) | native | 1.027 | -0.003 | 1.117 | 1.05 | 0.9 | 0% / 0% |
 | scared | おどおど (97) | native | 1.033 | 0.013 | 0.967 | 0.95 | 1.1 | 0% / 0% |
 | whisper | ヒソヒソ (96) | native | 0.992 | 0.0 | 0.983 | 0.975 | 1.05 | 0% / 0% |
-| sultry | ノーマル (94) | prosody | 0.88 | -0.03 | 1.1 | 0.9 | 1.4 | 0% / 0% |
 | sad | 絶望と敗北 (98) | native | 0.911 | -0.003 | 0.983 | 0.988 | 1.06 | 0% / 0% |
 | excited | ノーマル (94) | prosody | 1.075 | 0.025 | 1.225 | 1.06 | 0.9 | 0% / 0% |
 | surprised | ノーマル (94) | prosody | 1.08 | 0.06 | 1.35 | 1.1 | 1.0 | 0% / 0% |
@@ -157,7 +154,6 @@ Native 0 / prosody 18.
 | angry | ノーマル (10006) | prosody | 0.929 | -0.11 | 1.08 | 1.15 | 0.8 | 0% / 0% |
 | scared | ノーマル (10006) | prosody | 0.903 | -0.08 | 0.76 | 0.925 | 1.1 | 0% / 0% |
 | whisper | ノーマル (10006) | prosody | 0.85 | -0.1 | 0.78 | 0.963 | 1.05 | 0% / 8% ⚑ |
-| sultry | ノーマル (10006) | prosody | 0.85 | -0.12 | 0.88 | 0.9 | 1.4 | 0% / 0% ⚑ |
 | sad | ノーマル (10006) | prosody | 0.85 | -0.12 | 0.64 | 0.85 | 1.5 | 0% / 0% ⚑ |
 | excited | ノーマル (10006) | prosody | 0.963 | -0.05 | 1.08 | 1.12 | 0.8 | 0% / 0% |
 | surprised | ノーマル (10006) | prosody | 0.929 | -0.04 | 1.08 | 1.1 | 1.0 | 0% / 0% |
@@ -233,7 +229,6 @@ Native 6 / prosody 12.
 | angry | ツンギレ (40) | native | 1.027 | -0.003 | 1.117 | 1.05 | 0.9 | 0% / 0% |
 | scared | ノーマル (11) | prosody | 1.1 | 0.04 | 0.9 | 0.85 | 1.2 | 0% / 0% |
 | whisper | ノーマル (11) | prosody | 0.95 | 0.0 | 0.9 | 0.85 | 1.2 | 0% / 0% |
-| sultry | ノーマル (11) | prosody | 0.88 | -0.03 | 1.1 | 0.9 | 1.4 | 0% / 0% |
 | sad | 悲しみ (41) | native | 0.96 | -0.01 | 0.933 | 0.95 | 1.25 | 0% / 0% |
 | excited | 喜び (39) | native | 1.025 | 0.008 | 1.075 | 1.02 | 0.95 | 0% / 0% |
 | surprised | ノーマル (11) | prosody | 1.08 | 0.06 | 1.35 | 1.1 | 1.0 | 0% / 0% |
@@ -311,7 +306,6 @@ Native 0 / prosody 18.
 | angry | ノーマル (42) | prosody | 1.026 | -0.01 | 1.35 | 1.15 | 0.8 | 0% / 0% |
 | scared | ノーマル (42) | prosody | 0.974 | 0.01 | 0.975 | 0.963 | 1.05 | 0% / 0% |
 | whisper | ノーマル (42) | prosody | 0.945 | 0.0 | 0.99 | 0.985 | 1.02 | 0% / 0% |
-| sultry | ノーマル (42) | prosody | 0.921 | -0.007 | 1.025 | 0.975 | 1.1 | 0% / 0% |
 | sad | ノーマル (42) | prosody | 0.921 | -0.007 | 0.95 | 0.963 | 1.12 | 0% / 0% |
 | excited | ノーマル (42) | prosody | 1.021 | 0.025 | 1.225 | 1.06 | 0.9 | 0% / 0% |
 | surprised | ノーマル (42) | prosody | 0.969 | 0.015 | 1.125 | 1.025 | 1.0 | 0% / 0% |
