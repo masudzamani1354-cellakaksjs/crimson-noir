@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { handleRequest } from "../src/index";
 import { readStats } from "../src/stats";
 import { extractAudio, resetTtsState, toWavB64, validateTts } from "../src/tts";
-import { CONVERSE_LIMITS, VARIANT_STYLES, validateConverse } from "../src/converse";
+import { CONVERSE_LIMITS, converseBudget, VARIANT_STYLES, validateConverse } from "../src/converse";
 import { ctx, fakeGoogle, geminiBody, googleError, jsonResponse, makeEnv, noSleep, resetAll, userText } from "./helpers";
 
 beforeEach(() => {
@@ -123,6 +123,27 @@ describe("/v1/converse", () => {
     expect(validateConverse({ audio: { mime: "audio/wav", data: "AAAA" }, from: "ja", to: "fa" })).toMatchObject({ stt: "gemini" });
     // text plus audio: the text wins and no audio is sent to the model
     expect(validateConverse({ text: "はい", audio: { mime: "audio/wav", data: "AAAA" }, from: "ja", to: "fa", stt: "device" })).toMatchObject({ stt: "device", audio: undefined });
+  });
+
+  it("fast call (want_variants:false): no variants asked in the schema, small output budget, short timeout; answer usable", async () => {
+    const env = makeEnv();
+    const g = fake({ converse: () => converseReply({ variants: [] }) });
+    const token = await setup(env, g.fetchFn);
+    const before = g.calls.length;
+    const r = await call(env, g.fetchFn, "/v1/converse", { text: "کیرم تو این ایستگاه، کجاست؟", from: "fa", to: "ja", want_variants: false, stt: "typed" }, token);
+    expect(r.status).toBe(200);
+    expect(r.body.japanese).toBe("こんにちは、駅はどこですか。");
+    expect(r.body.variants).toEqual([]);
+    const modelCalls = g.calls.slice(before).filter((c) => c.url.includes(":generateContent"));
+    expect(modelCalls.length).toBeGreaterThanOrEqual(1);
+    const gc = modelCalls[0].body.generationConfig ?? modelCalls[0].body.generation_config;
+    expect(gc.maxOutputTokens ?? gc.max_output_tokens).toBeLessThanOrEqual(1600);
+    const schema = gc.responseSchema ?? gc.response_schema;
+    if (schema) {
+      expect(Object.keys(schema.properties)).not.toContain("variants");
+      expect(schema.required).not.toContain("variants");
+    }
+    expect(converseBudget({ want_variants: false } as any).timeoutMs).toBeLessThan(converseBudget({ want_variants: true } as any).timeoutMs);
   });
 
   it("text from the phone's recognizer: one model call, no audio part, all variants, stt counted", async () => {

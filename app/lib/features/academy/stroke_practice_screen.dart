@@ -137,10 +137,6 @@ class _PracticeState extends State<_Practice> {
     widget.user.logPractice(_queue.join(), r.score);
     if (r.score >= 80) {
       Haptics.medium();
-      if (r.passed) {
-        final (text, clip) = _sound();
-        if (text != null) autoplayJapanese(context, text, clipId: clip);
-      }
     } else {
       Haptics.light();
     }

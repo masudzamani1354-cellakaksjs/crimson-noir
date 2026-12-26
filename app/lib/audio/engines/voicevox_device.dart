@@ -99,6 +99,29 @@ class VoicevoxDevice {
 
   Future<void> start() => _starting ??= _start();
 
+  /// ONNX Runtime threads for this phone: half the cores, at most 4 (8-core Galaxy A17 → 4; VOICEVOX CORE's own
+  /// default is half the physical cores). The old fixed 2 left the big cores idle.
+  static int engineThreads(int cores) => (cores ~/ 2).clamp(1, 4);
+
+  /// Sends [msg] (id first) and waits; a timeout drops the pending entry (no leak) and throws.
+  Future<Object?> _call(List<Object?> msg, Duration timeout) async {
+    final id = msg[0] as int;
+    final c = Completer<Object?>();
+    _pending[id] = c;
+    _port!.send(msg);
+    try {
+      return await c.future.timeout(timeout);
+    } finally {
+      _pending.remove(id);
+    }
+  }
+
+  static VvResult _result(List l) {
+    final w = l[0];
+    final wav = w is TransferableTypedData ? w.materialize().asUint8List() : w as Uint8List;
+    return VvResult(wav, [for (final m in l[1] as List) ((m as List)[0] as String, m[1] as int, m[2] as int)]);
+  }
+
   Future<void> _start() async {
     try {
       await _unpack();
@@ -109,7 +132,7 @@ class VoicevoxDevice {
         final m = msg as List;
         _pending.remove(m[0] as int)?.complete(m[1]);
       });
-      await Isolate.spawn(_worker, [ready.sendPort, replies.sendPort, 'libvoicevox_core.so', 'libvoicevox_onnxruntime.so', _dictDir(root)]);
+      await Isolate.spawn(_worker, [ready.sendPort, replies.sendPort, 'libvoicevox_core.so', 'libvoicevox_onnxruntime.so', _dictDir(root), engineThreads(Platform.numberOfProcessors)]);
       final first = await ready.first;
       if (first is String) throw StateError(first);
       _port = first as SendPort;
@@ -130,14 +153,12 @@ class VoicevoxDevice {
 
   /// Starts the engine and loads [vvm] in the background isolate, so the first play does not pay for it
   /// (called when a voice is chosen and at app start).
-  Future<void> preload(String vvm) async {
+  /// With [style], one tiny synthesis also runs, so ONNX Runtime's first-run cost is paid now, not on the first tap.
+  Future<void> preload(String vvm, {int? style}) async {
     if (_warmModels.contains(vvm)) return;
     await start();
-    final id = _next++;
-    final c = Completer<Object?>();
-    _pending[id] = c;
-    _port!.send([id, p.join(await modelsDir(), vvm), 'load']);
-    final r = await c.future.timeout(const Duration(seconds: 90));
+    final path = p.join(await modelsDir(), vvm);
+    final r = await _call([_next++, path, 'load', ?style], const Duration(seconds: 90));
     if (r is String && r != 'ok') throw VoicevoxException('load', -1, r);
     _warmModels.add(vvm);
   }
@@ -145,15 +166,11 @@ class VoicevoxDevice {
   /// Synthesises [text] with [style] from [vvm] (a file name in the models dir).
   Future<VvResult> tts(String text, int style, String vvm, VvProsody prosody) async {
     await start();
-    final id = _next++;
-    final c = Completer<Object?>();
-    _pending[id] = c;
-    _port!.send([id, p.join(await modelsDir(), vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause]);
-    final r = await c.future.timeout(const Duration(seconds: 60));
+    final r = await _call([_next++, p.join(await modelsDir(), vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause],
+        const Duration(seconds: 60));
     if (r is String) throw VoicevoxException('tts', -1, r);
     _warmModels.add(vvm);
-    final l = r as List;
-    return VvResult(l[0] as Uint8List, [for (final m in l[1] as List) ((m as List)[0] as String, m[1] as int, m[2] as int)]);
+    return _result(r as List);
   }
 
   /// Marker written by CI next to libcn_world.so (the WORLD vocoder for «ترکیب دو حالت»).
@@ -175,18 +192,14 @@ class VoicevoxDevice {
   /// timbre on the base pitch). See world_morph.dart.
   Future<VvResult> ttsMix(String text, int style, String vvm, int style2, String vvm2, double rate, VvProsody prosody) async {
     await start();
-    final id = _next++;
-    final c = Completer<Object?>();
-    _pending[id] = c;
     final dir = await modelsDir();
-    _port!.send([id, p.join(dir, vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause, 'mix', p.join(dir, vvm2), style2, rate]);
-    final r = await c.future.timeout(const Duration(seconds: 90));
+    final r = await _call([_next++, p.join(dir, vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause, 'mix', p.join(dir, vvm2), style2, rate],
+        const Duration(seconds: 90));
     if (r is String) throw VoicevoxException('mix', -1, r);
     _warmModels
       ..add(vvm)
       ..add(vvm2);
-    final l = r as List;
-    return VvResult(l[0] as Uint8List, [for (final m in l[1] as List) ((m as List)[0] as String, m[1] as int, m[2] as int)]);
+    return _result(r as List);
   }
 
   /// The AudioQuery (Open JTalk accent phrases + the model's predicted per-mora pitch; a devoiced mora has an
@@ -194,11 +207,7 @@ class VoicevoxDevice {
   /// «جمله‌ی خودم» — real engine data, nothing estimated.
   Future<Map<String, dynamic>> audioQuery(String text, int style, String vvm) async {
     await start();
-    final id = _next++;
-    final c = Completer<Object?>();
-    _pending[id] = c;
-    _port!.send([id, p.join(await modelsDir(), vvm), text, style, 'aq']);
-    final r = await c.future.timeout(const Duration(seconds: 60));
+    final r = await _call([_next++, p.join(await modelsDir(), vvm), text, style, 'aq'], const Duration(seconds: 60));
     if (r is List && r.length == 2 && r[0] == 'aq') return jsonDecode(r[1] as String) as Map<String, dynamic>;
     throw VoicevoxException('audio_query', -1, '$r');
   }
@@ -288,7 +297,7 @@ void _worker(List<Object?> args) {
   final replies = args[1] as SendPort;
   VoicevoxCore core;
   try {
-    core = VoicevoxCore.open(corePath: args[2] as String, onnxruntimePath: args[3] as String, dictDir: args[4] as String);
+    core = VoicevoxCore.open(corePath: args[2] as String, onnxruntimePath: args[3] as String, dictDir: args[4] as String, threads: args.length > 5 ? args[5] as int : 2);
   } catch (e) {
     ready.send('$e');
     return;
@@ -301,7 +310,8 @@ void _worker(List<Object?> args) {
     final id = m[0] as int;
     try {
       core.loadModel(m[1] as String);
-      if (m.length == 3 && m[2] == 'load') {
+      if ((m.length == 3 || m.length == 4) && m[2] == 'load') {
+        if (m.length == 4) core.tts('あ', m[3] as int); // first-run warm-up of this style's session
         replies.send([id, 'ok']);
         return;
       }
@@ -314,7 +324,7 @@ void _worker(List<Object?> args) {
         final b = decodeWav(core.synthesisQuery(q, styleB));
         world ??= WorldMorph.open();
         final out = world!.morph(a.samples, b.samples, a.sampleRate, m[12] as double);
-        replies.send([id, [encodeWav(Pcm(out, a.sampleRate)), [for (final x in VoicevoxCore.moraTimings(q)) [x.$1, x.$2, x.$3]]]]);
+        replies.send([id, [TransferableTypedData.fromList([encodeWav(Pcm(out, a.sampleRate))]), [for (final x in VoicevoxCore.moraTimings(q)) [x.$1, x.$2, x.$3]]]]);
         return;
       }
       if (m.length == 5 && m[4] == 'aq') {
@@ -323,7 +333,7 @@ void _worker(List<Object?> args) {
       }
       final r = core.tts(m[2] as String, m[3] as int,
           VvProsody(speed: m[4] as double, pitch: m[5] as double, intonation: m[6] as double, volume: m[7] as double, pause: m.length > 8 ? m[8] as double : 1));
-      replies.send([id, [r.wav, [for (final x in r.moras) [x.$1, x.$2, x.$3]]]]);
+      replies.send([id, [TransferableTypedData.fromList([r.wav]), [for (final x in r.moras) [x.$1, x.$2, x.$3]]]]);
     } catch (e) {
       replies.send([id, '$e']);
     }

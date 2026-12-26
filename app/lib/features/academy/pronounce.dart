@@ -3,10 +3,10 @@
 // Audio always goes through VoiceService (app-wide voice: a downloaded VOICEVOX model when chosen, otherwise the
 // bundled kana clip, otherwise on-device synthesis / the phone's Japanese TTS). A button is never silent: when
 // nothing can play, a Persian hint says how to get a voice.
+import '../../audio/widgets/speak.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/theme.dart';
 import '../../audio/voice_service.dart';
@@ -216,25 +216,6 @@ const noReadingHintFa = 'برای این کانجی در KANJIDIC2 خوانشی 
 // ---------------------------------------------------------------------------------------------
 // Settings
 
-/// «پخش خودکار تلفظ»: speak a kana / kanji when its page opens and after a correct trace (default on).
-class AcademyAudioPrefs extends ValueNotifier<bool> {
-  AcademyAudioPrefs._() : super(true) {
-    unawaited(SharedPreferences.getInstance().then((p) {
-      final v = p.getBool(key);
-      if (v != null) value = v;
-    }).catchError((_) {}));
-  }
-  static const key = 'academy_autoplay';
-  static final AcademyAudioPrefs I = AcademyAudioPrefs._();
-  bool get autoplay => value;
-  Future<void> setAutoplay(bool v) async {
-    value = v;
-    try {
-      await (await SharedPreferences.getInstance()).setBool(key, v);
-    } catch (_) {}
-  }
-}
-
 // ---------------------------------------------------------------------------------------------
 // Playing
 
@@ -291,7 +272,6 @@ class PronounceButton extends StatelessWidget {
           child: InkResponse(
             radius: size * 0.7,
             onTap: () => playJapanese(context, text, clipId: clipId),
-            onLongPress: () => showVoicePicker(context),
             child: SizedBox(
               width: size < 48 ? 48 : size,
               height: size < 48 ? 48 : size,
@@ -314,9 +294,9 @@ class PronounceButton extends StatelessWidget {
           ),
         );
     if (vs == null) return body(false, false);
-    return ValueListenableBuilder<Playback>(
-      valueListenable: vs.state,
-      builder: (context, pb, _) => body(pb.key == k && pb.playing, pb.key == k && pb.loading),
+    return PlaybackSelector<(bool, bool)>(
+      select: (pb) => (pb.key == k && pb.playing, pb.key == k && pb.loading),
+      builder: (context, v) => body(v.$1, v.$2),
     );
   }
 }
@@ -351,28 +331,4 @@ class KanaSoundRow extends StatelessWidget {
       ],
     );
   }
-}
-
-/// Switch for [AcademyAudioPrefs] (shown on the kana grid and kanji pages).
-class AutoplaySwitch extends StatelessWidget {
-  const AutoplaySwitch({super.key});
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-        valueListenable: AcademyAudioPrefs.I,
-        builder: (context, on, _) => SwitchListTile(
-          key: const Key('academy-autoplay'),
-          dense: true,
-          contentPadding: EdgeInsets.zero,
-          value: on,
-          onChanged: AcademyAudioPrefs.I.setAutoplay,
-          title: const Text('پخش خودکار تلفظ', style: TextStyle(fontWeight: FontWeight.w700)),
-          subtitle: Text('هنگام باز شدن هر حرف و بعد از نوشتن درست', style: TextStyle(fontSize: 12, color: CN.textDim)),
-        ),
-      );
-}
-
-/// Plays [text] once if auto-play is on (no hint: an automatic sound never interrupts with a snackbar).
-void autoplayJapanese(BuildContext context, String text, {String? clipId}) {
-  if (!AcademyAudioPrefs.I.autoplay || VoiceService.maybe == null) return;
-  unawaited(playJapanese(context, text, clipId: clipId, quiet: true));
 }

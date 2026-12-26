@@ -75,10 +75,6 @@ class _Body extends StatelessWidget {
     return ListView(
       padding: cnPagePadding(context, extra: 88), // room for the FAB
       children: [
-        _AutoplayOnce(
-          text: isK ? firstReading : kanaSound(character).speak,
-          clipId: isK ? null : kanaSound(character).clipId,
-        ),
         // big glyph + summary
         Container(
           padding: const EdgeInsets.all(18),
@@ -361,31 +357,6 @@ const Map<String, String> _posFa = {
   'tarec': 'آویز',
   'kamaec': 'قاب',
 };
-
-/// Plays the character once when its page opens (if «پخش خودکار تلفظ» is on).
-class _AutoplayOnce extends StatefulWidget {
-  const _AutoplayOnce({required this.text, this.clipId});
-  final String? text;
-  final String? clipId;
-  @override
-  State<_AutoplayOnce> createState() => _AutoplayOnceState();
-}
-
-class _AutoplayOnceState extends State<_AutoplayOnce> {
-  @override
-  void initState() {
-    super.initState();
-    final t = widget.text;
-    if (t != null && t.isNotEmpty) {
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) autoplayJapanese(context, t, clipId: widget.clipId);
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) => const SizedBox.shrink();
-}
 
 /// An example word from JMdict: headword, its dictionary reading (kana, romaji, Persian letters), meaning, play.
 class _ExampleWord extends StatelessWidget {

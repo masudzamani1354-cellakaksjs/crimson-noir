@@ -158,7 +158,7 @@ void main() {
     }
 
     for (final script in const ['hiragana', 'katakana']) {
-      testWidgets('$script: every tile has a play mark and a tap plays it in the chosen voice', (t) async {
+      testWidgets('$script: every tile has a play control; it plays in the chosen voice, a tap on the tile opens the character (no sound)', (t) async {
         big(t);
         final vs = (await t.runAsync(service))!;
         VoiceService.instance = vs;
@@ -174,44 +174,31 @@ void main() {
           expect(find.byKey(Key('kana-tile-play-$k')), findsOneWidget, reason: k);
         }
         final first = script == 'katakana' ? 'カ' : 'か';
-        await t.tap(find.byKey(Key('kana-tile-$first')));
+        await t.tap(find.byKey(Key('kana-tile-play-$first')));
         await t.pump(const Duration(milliseconds: 300));
         expect((vs.player as FakePlayer).played.last, contains('audio/'));
+        final n0 = (vs.player as FakePlayer).played.length;
+        await t.tap(find.text(first).first);
+        await t.pump(const Duration(milliseconds: 600));
+        expect((vs.player as FakePlayer).played.length, n0, reason: 'opening a character plays nothing');
+        expect(find.byType(CharacterDetailScreen), findsOneWidget);
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 1));
       });
     }
   });
 
-  group('auto-play', () {
-    testWidgets('off: opening plays nothing; on: plays once', (t) async {
-      final vs = (await t.runAsync(service))!;
-      VoiceService.instance = vs;
-      final player = vs.player as FakePlayer;
-      await AcademyAudioPrefs.I.setAutoplay(false);
-      await t.pumpWidget(wrap(Scaffold(body: Builder(builder: (c) {
-        autoplayJapanese(c, 'あ', clipId: 'kana.あ');
-        return const SizedBox();
-      }))));
-      await t.pump(const Duration(milliseconds: 200));
-      expect(player.played, isEmpty);
-      await AcademyAudioPrefs.I.setAutoplay(true);
-      await t.pumpWidget(wrap(Scaffold(body: Builder(builder: (c) {
-        autoplayJapanese(c, 'い', clipId: 'kana.い');
-        return const SizedBox();
-      }))));
-      await t.pump(const Duration(milliseconds: 200));
-      expect(player.played.length, 1);
-      expect(AcademyAudioPrefs.key, 'academy_autoplay');
-    });
-
-    testWidgets('no reading → Persian hint, never silent', (t) async {
-      final vs = (await t.runAsync(service))!;
-      VoiceService.instance = vs;
-      await t.pumpWidget(wrap(const Scaffold(body: PronounceButton(text: ''))));
-      await t.tap(find.byType(PronounceButton));
-      await t.pump(const Duration(milliseconds: 100));
-      expect(find.text(noReadingHintFa), findsOneWidget);
+  group('no automatic sound (feedback 2026-12-26)', () {
+    test('there is no auto-play: no switch, no helper', () {
+      final lib = [
+        File('lib/features/academy/pronounce.dart').readAsStringSync(),
+        File('lib/features/academy/character_detail_screen.dart').readAsStringSync(),
+        File('lib/features/academy/stroke_practice_screen.dart').readAsStringSync(),
+        File('lib/features/academy/academy_screen.dart').readAsStringSync(),
+      ].join();
+      expect(lib.contains('autoplayJapanese'), isFalse);
+      expect(lib.contains('AutoplaySwitch'), isFalse);
+      expect(lib.contains('onLongPress'), isFalse);
     });
   });
 

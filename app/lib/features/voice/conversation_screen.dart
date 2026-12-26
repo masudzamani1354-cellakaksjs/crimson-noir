@@ -69,6 +69,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
   void initState() {
     super.initState();
     _restore();
+    // the reply is spoken as soon as it arrives: have the engine and the chosen voice ready before that
+    unawaited(VoiceService.maybe?.warmUp());
   }
 
   Future<void> _restore() async {
@@ -133,7 +135,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
       final body = <String, dynamic>{
         'from': mine ? (_english ? 'en' : 'fa') : 'ja',
         'to': mine ? 'ja' : (_english ? 'en' : 'fa'),
-        'want_variants': true,
+        // fast call: translation only (variants are fetched when «حالت‌های دیگه» is tapped), so the text shows
+        // and the Japanese starts playing as soon as possible (feedback 2026-12-26: conversation far too slow)
+        'want_variants': false,
         'context': [for (final t in _turns.reversed.take(4).toList().reversed) {'who': t.mine ? 'me' : 'them', 'text': t.mine ? t.transcript : t.ja}],
         if (text != null) 'text': text,
         if (audioB64 != null && text == null) 'audio': {'mime': 'audio/wav', 'data': audioB64},
@@ -306,13 +310,44 @@ class _ConversationScreenState extends State<ConversationScreen> {
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
-            onPressed: t.variants.isEmpty ? null : () => _showVariants(t),
-            icon: Icon(Icons.theater_comedy_rounded, color: CN.audio),
-            label: Text('حالت‌های دیگه (${t.variants.length})'),
+            key: Key('variants-${_turns.indexOf(t)}'),
+            onPressed: _variantsLoading.contains(t) ? null : () => _openVariants(t),
+            icon: _variantsLoading.contains(t)
+                ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: CN.audio))
+                : Icon(Icons.theater_comedy_rounded, color: CN.audio),
+            label: Text(t.variants.isEmpty ? 'حالت‌های دیگه' : 'حالت‌های دیگه (${t.variants.length})'),
           ),
         ),
       ]),
     );
+  }
+
+  final Set<Turn> _variantsLoading = {};
+
+  /// Variants are a second, on-demand call (the main call stays small and fast).
+  Future<void> _openVariants(Turn t) async {
+    if (t.variants.isNotEmpty) return _showVariants(t);
+    final api = _api;
+    if (api == null) return;
+    setState(() => _variantsLoading.add(t));
+    try {
+      final j = await api.converse({
+        'from': t.mine ? (_english ? 'en' : 'fa') : 'ja',
+        'to': t.mine ? 'ja' : (_english ? 'en' : 'fa'),
+        'want_variants': true,
+        'text': t.transcript,
+        'stt': 'typed',
+        'context': const [],
+      });
+      t.data['variants'] = j['variants'];
+      if (mounted) _showVariants(t);
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = '${e.kind.titleFa}: ${e.messageFa ?? ''}');
+    } catch (e) {
+      if (mounted) setState(() => _error = 'خطا: $e');
+    } finally {
+      if (mounted) setState(() => _variantsLoading.remove(t));
+    }
   }
 
   void _showVariants(Turn t) {

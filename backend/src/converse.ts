@@ -30,7 +30,7 @@ export const VARIANT_STYLES: { style: string; label_fa: string; emotion: string;
   { style: "rude", label_fa: "بی‌ادبانه", emotion: "angry", hint: "rude, rough masculine speech (てめえ, 〜しろ, うるせえ)" },
   { style: "vulgar", label_fa: "خیلی بی‌ادب / فحش‌دار", emotion: "angry", hint: "openly insulting, swearing (クソ, ふざけんな, ぶっ殺すぞ); uncensored, every word written in full" },
   { style: "shy", label_fa: "خجالتی", emotion: "shy", hint: "hesitant, stammering (あ、あの…)" },
-  { style: "coquettish", label_fa: "عشوه‌گر / ناز", emotion: "playful", hint: "cute, flirty, burikko (〜だもん, 〜してほしいな♡)" },
+  { style: "coquettish", label_fa: "ناز / لوس", emotion: "playful", hint: "cute, flirty, burikko (〜だもん, 〜してほしいな♡)" },
   { style: "angry", label_fa: "عصبانی", emotion: "angry", hint: "angry but not vulgar" },
   { style: "scared", label_fa: "ترسیده", emotion: "scared", hint: "frightened, broken sentences" },
   { style: "whisper", label_fa: "پچ‌پچ", emotion: "whisper", hint: "whispered, short, intimate" },
@@ -82,6 +82,20 @@ const SCHEMA = {
   propertyOrdering: ["transcript", "detected", "japanese", "japanese_kana", "persian", "english", "segments", "variants", "notes_fa"],
 };
 
+/** The same answer without the 16 style variants (the main, fast call). */
+export const FAST_SCHEMA = {
+  ...SCHEMA,
+  properties: Object.fromEntries(Object.entries(SCHEMA.properties).filter(([k]) => k !== "variants")),
+  required: SCHEMA.required.filter((k) => k !== "variants"),
+  propertyOrdering: SCHEMA.propertyOrdering.filter((k) => k !== "variants"),
+};
+
+/** Output budget and timeout for one converse call: the fast call (no variants) is small and gets a short timeout. */
+export function converseBudget(v: ConverseBody): { timeoutMs: number; maxOutputTokens: number } {
+  if (!v.want_variants) return { timeoutMs: v.audio ? LIMITS.smallTimeoutMs * 1.5 : LIMITS.smallTimeoutMs, maxOutputTokens: 1600 };
+  return { timeoutMs: v.audio ? LIMITS.smallTimeoutMs * 2 : LIMITS.smallTimeoutMs * 1.5, maxOutputTokens: 6000 };
+}
+
 export interface ConverseBody {
   text?: string;
   audio?: { mime: string; data: string };
@@ -118,7 +132,10 @@ export function buildConversePrompt(v: ConverseBody): Prompt {
   const ctx = v.context.length ? `\nCONVERSATION SO FAR (for context only):\n${v.context.map((c) => `${c.who === "me" ? "Tourist" : "Japanese person"}: ${c.text}`).join("\n")}\n` : "";
   const src = v.audio ? "The input is the attached audio recording." : `INPUT TEXT:\n<<<\n${v.text}\n>>>`;
   const user = `Source language: ${v.from === "auto" ? "detect it" : v.from}. Target language: ${v.to}.${ctx}\n${src}`;
-  const p: Prompt = { system: sys, user, schema: SCHEMA };
+  // Fast path (2026-12-26 feedback: conversation far too slow): without variants the answer is a few hundred
+  // tokens instead of ~6000, so the schema does not ask for them at all. The app fetches variants on demand.
+  const schema = v.want_variants ? SCHEMA : FAST_SCHEMA;
+  const p: Prompt = { system: sys, user, schema };
   if (v.audio) p.inline = [{ mimeType: v.audio.mime, data: v.audio.data }];
   return p;
 }
@@ -207,10 +224,7 @@ export async function handleConverse(body: unknown, router: Router, requestId: s
   // device recognition costs nothing; the optional Gemini audio fallback rides on the same single call.
   recordRequest(`converse_${v.stt}`);
   try {
-    const r = await router.run(buildConversePrompt(v), (t) => parseConverse(t, v), {
-      timeoutMs: v.audio ? LIMITS.smallTimeoutMs * 2 : LIMITS.smallTimeoutMs * 1.5,
-      maxOutputTokens: 6000,
-    }, undefined, (o) => converseIssues(o, v));
+    const r = await router.run(buildConversePrompt(v), (t) => parseConverse(t, v), converseBudget(v), undefined, (o) => converseIssues(o, v));
     const value = r.issues?.length
       ? { ...r.value, warnings_fa: [...r.value.warnings_fa, "ممکن است بعضی واژه‌های رکیک/صریح ملایم‌تر یا حذف شده باشند؛ همه‌ی مدل‌ها امتحان شدند."] }
       : r.value;

@@ -10,7 +10,6 @@ import '../../romaji/romaji_engine.dart';
 import '../karaoke.dart';
 import '../voice_prefs.dart';
 import '../voice_service.dart';
-import 'voice_picker.dart';
 import '../../features/readings/mecari/mecari_device.dart';
 import '../../features/readings/mecari/mecari_models.dart';
 import '../../features/readings/mecari/mecari_widgets.dart';
@@ -42,6 +41,13 @@ class SpeakButton extends StatefulWidget {
 
 class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStateMixin {
   late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+  String? _key;
+
+  @override
+  void didUpdateWidget(SpeakButton old) {
+    super.didUpdateWidget(old);
+    _key = null;
+  }
 
   @override
   void dispose() {
@@ -53,20 +59,22 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
   Widget build(BuildContext context) {
     final vs = VoiceService.maybe;
     if (vs == null) return SizedBox(width: widget.size, height: widget.size);
-    return ValueListenableBuilder<Playback>(
-      valueListenable: vs.state,
-      builder: (context, pb, _) {
-        final key = widget.request().key;
-        final active = pb.key == key && (pb.playing || pb.loading);
+    final key = _key ??= widget.request().key;
+    // rebuild only when THIS button's state changes (not on every position tick of any playback: the old
+    // ValueListenableBuilder rebuilt every button on screen ~5×/s while anything played — lag on long lists)
+    return PlaybackSelector<(bool, bool, String)>(
+      select: (pb) => pb.key == key ? (pb.playing || pb.loading, pb.loading, pb.engine) : (false, false, ''),
+      builder: (context, sel) {
+        final pb = (active: sel.$1, loading: sel.$2, engine: sel.$3);
+        final active = pb.active;
         if (active && !_c.isAnimating) _c.repeat();
         if (!active && _c.isAnimating) {
           _c.stop();
           _c.value = 0;
         }
         return Tooltip(
-          message: widget.tooltip,
+          message: active && pb.engine.isNotEmpty ? '${widget.tooltip} · ${engineLabelFa(pb.engine)}' : widget.tooltip,
           child: GestureDetector(
-            onLongPress: () => showVoicePicker(context),
             child: InkResponse(
               radius: widget.size * 0.7,
               onTap: () => vs.toggle(widget.request()),
@@ -79,7 +87,16 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
                     height: widget.size,
                     child: Stack(
                       alignment: Alignment.center,
+                      clipBehavior: Clip.none,
                       children: [
+                        // which engine is speaking, small and clear (never a silent engine switch)
+                        if (active && !pb.loading && pb.engine.isNotEmpty)
+                          Positioned(
+                            bottom: -widget.size * 0.28,
+                            child: IgnorePointer(
+                              child: Text(engineLabelFa(pb.engine), key: const Key('engine-label'), maxLines: 1, style: TextStyle(fontSize: 9, color: VoiceColors.turquoise, fontWeight: FontWeight.w700)),
+                            ),
+                          ),
                         if (active)
                           for (final k in const [0.0, 0.5])
                             Opacity(
@@ -99,7 +116,7 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
                             gradient: LinearGradient(colors: [VoiceColors.turquoise, VoiceColors.turquoiseDeep], begin: Alignment.topLeft, end: Alignment.bottomRight),
                             boxShadow: [BoxShadow(color: VoiceColors.turquoise.withValues(alpha: active ? 0.55 : 0.25), blurRadius: active ? 14 : 6)],
                           ),
-                          child: pb.loading && pb.key == key
+                          child: pb.loading
                               ? Padding(padding: EdgeInsets.all(widget.size * 0.22), child: CircularProgressIndicator(strokeWidth: 2.2, color: VoiceColors.onTurquoise))
                               : Transform.scale(
                                   scale: active ? 1 + 0.08 * math.sin(t * math.pi * 2) : 1,
@@ -255,9 +272,11 @@ class KaraokeBlock extends StatelessWidget {
   Widget _body(BuildContext context, List<KToken> toks, {RomajiResult? engine}) {
     final vs = VoiceService.maybe;
     if (vs == null) return _plain(context);
-    return ValueListenableBuilder<Playback>(
-      valueListenable: vs.state,
-      builder: (context, pb, _) {
+    return PlaybackSelector<Playback?>(
+      // only the block that is playing follows the position ticks; every other block stays still
+      select: (pb) => pb.key == japanese && (pb.playing || pb.loading) ? pb : null,
+      builder: (context, sel) {
+        final pb = sel ?? const Playback();
         final mine = pb.key == japanese && (pb.playing || pb.loading);
         if (!mine) {
           // not playing: the full romaji widget (ambiguity choices, uncertain marks)
@@ -345,4 +364,67 @@ class _MecariJa extends StatelessWidget {
         valueListenable: MecariPrefs.furigana,
         builder: (context, on, _) => on && a.hasReadings ? FuriganaText(a, size: size) : JaText(a.text, size: size),
       );
+}
+
+
+/// The engine names shown while something plays.
+String engineLabelFa(String engine) => switch (engine) {
+      'clip' => 'صدای ضبط‌شده',
+      'voicevox' => 'VOICEVOX روی گوشی',
+      'edge' => 'آنلاین (Edge)',
+      'gemini' => 'آنلاین (Gemini)',
+      'phone' => 'صدای گوشی',
+      _ => engine,
+    };
+
+/// Rebuilds [builder] only when [select] of the voice playback state changes (== on the selected value).
+class PlaybackSelector<T> extends StatefulWidget {
+  const PlaybackSelector({super.key, required this.select, required this.builder});
+  final T Function(Playback pb) select;
+  final Widget Function(BuildContext context, T value) builder;
+
+  @override
+  State<PlaybackSelector<T>> createState() => _PlaybackSelectorState<T>();
+}
+
+class _PlaybackSelectorState<T> extends State<PlaybackSelector<T>> {
+  VoiceService? _vs;
+  late T _v;
+
+  @override
+  void initState() {
+    super.initState();
+    _attach();
+  }
+
+  void _attach() {
+    _vs = VoiceService.maybe;
+    _vs?.state.addListener(_on);
+    _v = widget.select(_vs?.state.value ?? const Playback());
+  }
+
+  void _on() {
+    final v = widget.select(_vs!.state.value);
+    if (v != _v && mounted) setState(() => _v = v);
+  }
+
+  @override
+  void didUpdateWidget(PlaybackSelector<T> old) {
+    super.didUpdateWidget(old);
+    if (VoiceService.maybe != _vs) {
+      _vs?.state.removeListener(_on);
+      _attach();
+    } else {
+      _v = widget.select(_vs?.state.value ?? const Playback());
+    }
+  }
+
+  @override
+  void dispose() {
+    _vs?.state.removeListener(_on);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(context, _v);
 }

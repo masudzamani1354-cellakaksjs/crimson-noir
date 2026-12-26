@@ -137,7 +137,6 @@ class _KanaGridState extends State<_KanaGrid> {
           ),
         ).stagger(0),
         const SizedBox(height: 6),
-        const AutoplaySwitch(),
         for (final (title, sub, rows, cols) in sections) ...[
           const SizedBox(height: 18),
           Text(
@@ -197,12 +196,9 @@ class _KanaCell extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 8),
           border: mastered ? CN.accent.withValues(alpha: 0.55) : null,
           glow: mastered ? CN.accent : null,
-          // tap = hear it; long-press = stroke order and practice
-          onTap: () {
-            final s = kanaSound(kana);
-            playJapanese(context, s.speak, clipId: s.clipId, key: 'academy:${s.speak}');
-          },
-          onLongPress: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: kana))),
+          // one tap = open the character for learning (no hold gestures, feedback 2026-12-26); sound only from the
+          // explicit play control on the tile (no audio on opening or tapping a card)
+          onTap: () => Navigator.of(context).push(cnRoute(CharacterDetailScreen(character: kana))),
           child: SizedBox(
             key: Key('kana-tile-$kana'),
             height: 70,
@@ -228,8 +224,19 @@ class _KanaCell extends StatelessWidget {
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.volume_up_rounded, key: Key('kana-tile-play-$kana'), size: 12, color: CN.audio),
-                      const SizedBox(width: 2),
+                      Semantics(
+                        button: true,
+                        label: 'شنیدن تلفظ $kana',
+                        child: InkResponse(
+                          key: Key('kana-tile-play-$kana'),
+                          radius: 18,
+                          onTap: () {
+                            final s = kanaSound(kana);
+                            playJapanese(context, s.speak, clipId: s.clipId, key: 'academy:${s.speak}');
+                          },
+                          child: Padding(padding: const EdgeInsets.all(4), child: Icon(Icons.volume_up_rounded, size: 16, color: CN.audio)),
+                        ),
+                      ),
                       Text(
                         kanaSound(kana).romaji,
                         style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.textDim, height: 1.1),
