@@ -189,7 +189,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.text('۱۰۰٪'), findsOneWidget);
-    expect(find.textContaining('عالی'), findsOneWidget);
+    expect(find.textContaining('قبول'), findsOneWidget);
 
     for (var i = 0; i < 6; i++) {
       await tester.tap(find.byKey(Key('wo-p-$i')));

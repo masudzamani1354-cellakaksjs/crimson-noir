@@ -22,7 +22,9 @@ import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../romaji/romaji_engine.dart';
+import 'my_sentence_drills.dart';
 import 'pronunciation.dart';
+import 'sentence_grading.dart';
 
 final _fa = RegExp(r'[\u0600-\u06FF]');
 
@@ -176,13 +178,24 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
               title: t('تمرین'),
               initiallyExpanded: true,
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                _SayIt(japanese: ja, speech: widget.speech ?? DeviceSpeechInput.I),
+                _SayIt(japanese: ja, speech: widget.speech ?? DeviceSpeechInput.I, targetReading: _analysis == null ? null : readingFromAnalysis(_analysis!)),
                 if (_analysis != null && _analysis!.words.length >= 2) ...[
                   const SizedBox(height: 14),
                   _WordOrder(key: ValueKey('order-$ja'), words: [for (final w in _analysis!.words) w.surface]),
                 ],
               ]),
             ).stagger(4),
+            CollapsibleSection(
+              key: const Key('my-write'),
+              title: t('خودتان بنویسید'),
+              child: WriteItYourself(key: ValueKey('wiy-$ja'), japanese: ja),
+            ).stagger(4),
+            if (_analysis != null && _analysis!.words.isNotEmpty)
+              CollapsibleSection(
+                key: const Key('my-exercises'),
+                title: t('تمرین‌های همین جمله'),
+                child: SentenceExercises(key: ValueKey('ex-$ja'), japanese: ja, analysis: _analysis!, persian: r['persian'] as String?),
+              ).stagger(4),
             CollapsibleSection(
               title: t('نوشتن هر حرف'),
               child: Wrap(spacing: 6, runSpacing: 6, children: [
@@ -432,9 +445,12 @@ class _SpeechRulesState extends State<_SpeechRules> {
 /// «بگو»: listen to the sentence, say it, and the phone's recognizer checks how close it was (romaji of both, from
 /// the app's engine).
 class _SayIt extends StatefulWidget {
-  const _SayIt({required this.japanese, required this.speech});
+  const _SayIt({required this.japanese, required this.speech, this.targetReading});
   final String japanese;
   final SpeechInput speech;
+
+  /// The sentence's reading from /v1/analyze (preferred); otherwise the bundled analyzer's.
+  final String? targetReading;
   @override
   State<_SayIt> createState() => _SayItState();
 }
@@ -442,7 +458,7 @@ class _SayIt extends StatefulWidget {
 class _SayItState extends State<_SayIt> {
   bool _listening = false;
   String? _heard;
-  double? _score;
+  SpeechScore? _score;
   String? _note;
 
   Future<void> _go() async {
@@ -469,12 +485,18 @@ class _SayItState extends State<_SayIt> {
       case SttOutcome.text:
         final said = r.text.trim();
         if (said.isEmpty) return;
-        final a = romajiKey(await RomajiMemo.of(widget.japanese));
-        final b = romajiKey(await RomajiMemo.of(said));
+        // both sides as kana readings (backend / bundled analyzer only); a word with no certain reading → no score
+        final target = widget.targetReading ?? readingFromRomaji(await RomajiMemo.of(widget.japanese));
+        final heard = bare(said) == bare(widget.japanese) && target != null ? [target] : readingsFromRomaji(await RomajiMemo.of(said));
         if (!mounted) return;
         setState(() {
           _heard = said;
-          _score = bare(said) == bare(widget.japanese) ? 1 : similarity(a, b);
+          final sc = target == null ? null : bestSpeechScore(target, heard);
+          if (sc == null) {
+            _note = 'خوانش مطمئنِ ${target == null ? 'جمله' : 'آنچه گفتید'} در دست نیست؛ نمره داده نمی‌شود (حدس زده نمی‌شود).';
+          } else {
+            _score = sc;
+          }
         });
       case SttOutcome.unavailable:
         setState(() => _note = sttInstallHintFa('ja'));
@@ -490,7 +512,6 @@ class _SayItState extends State<_SayIt> {
   @override
   Widget build(BuildContext context) {
     final s = _score;
-    final verdict = s == null ? null : (s >= 0.9 ? 'عالی! همان جمله را گفتید.' : s >= 0.65 ? 'نزدیک است؛ دوباره گوش کنید و تکرار کنید.' : 'هنوز فاصله دارد؛ تکه‌به‌تکه گوش کنید و دوباره بگویید.');
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       Text('بشنوید و بلند تکرار کنید', style: TextStyle(fontWeight: FontWeight.w800, color: CN.text)),
       const SizedBox(height: 6),
@@ -506,15 +527,7 @@ class _SayItState extends State<_SayIt> {
         ),
       ]),
       if (_heard != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text('شنیده شد: $_heard', key: const Key('say-heard'), style: JaText.style(size: 15))),
-      if (s != null)
-        Padding(
-          padding: const EdgeInsets.only(top: 6),
-          child: Row(children: [
-            Text('${_faN((s * 100).round())}٪', key: const Key('say-score'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w900, color: s >= 0.9 ? CN.success : (s >= 0.65 ? CN.accentText : CN.errorText))),
-            const SizedBox(width: 10),
-            Expanded(child: Text(verdict!, style: TextStyle(fontSize: 13, color: CN.textDim))),
-          ]),
-        ),
+      if (s != null) Padding(padding: const EdgeInsets.only(top: 6), child: SpeechScoreView(score: s)),
       if (_note != null) Padding(padding: const EdgeInsets.only(top: 8), child: WarnNote(key: const Key('say-note'), text: _note!)),
     ]);
   }
