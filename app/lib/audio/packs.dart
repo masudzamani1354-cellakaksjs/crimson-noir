@@ -6,9 +6,12 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:flutter/material.dart' show IconData, Icons;
+
+import '../features/readings/mecari/mecari_device.dart';
 import 'engines/voicevox_device.dart';
 
-enum PackFileKind { openJtalkDict, vvm }
+enum PackFileKind { openJtalkDict, vvm, mecariModel }
 
 class PackFile {
   const PackFile({required this.kind, required this.name, required this.url, required this.bytes, required this.sha256});
@@ -20,8 +23,11 @@ class PackFile {
 }
 
 class DownloadPack {
-  const DownloadPack({required this.id, required this.titleFa, required this.descFa, required this.files});
+  const DownloadPack({required this.id, required this.titleFa, required this.descFa, required this.files, this.icon});
   final String id;
+
+  /// Card icon (default: the voice icon).
+  final IconData? icon;
   final String titleFa;
   final String descFa;
   final List<PackFile> files;
@@ -60,7 +66,25 @@ const List<DownloadPack> kDownloadPacks = [
       ),
     ],
   ),
+  DownloadPack(
+    id: mecariPackId,
+    titleFa: 'خوانش و آکسان آفلاین (Mecari)',
+    descFa: 'مدل رسمی Google Mecari (readings_pitch، انتشار models-20261223، مجوز Apache-2.0): فوریگانای کانجی‌ها و الگوی زیر و بمی (آکسان) برای متن‌های آزاد مثل نتیجه‌ی ترجمه و «جمله‌ی خودم»، روی گوشی و بدون اینترنت. درس‌ها و گفت‌وگوهای داخل برنامه بدون این دانلود هم خوانش دارند.',
+    icon: Icons.translate_rounded,
+    files: [
+      PackFile(
+        kind: PackFileKind.mecariModel,
+        name: MecariModelFile.name,
+        url: MecariModelFile.url,
+        bytes: MecariModelFile.bytes,
+        sha256: MecariModelFile.sha256,
+      ),
+    ],
+  ),
 ];
+
+/// Google Mecari model for on-device furigana + pitch accent of free text.
+const mecariPackId = 'mecari-readings';
 
 DownloadPack? packById(String id) {
   for (final p in kDownloadPacks) {
@@ -79,23 +103,27 @@ abstract class PackBackend {
 class DevicePackBackend implements PackBackend {
   const DevicePackBackend();
   VoicevoxDevice get _vv => VoicevoxDevice.instance;
+  MecariModelStore get _mec => MecariDevice.instance.store;
 
   @override
   Future<bool> installed(PackFile f) async => switch (f.kind) {
         PackFileKind.openJtalkDict => _vv.dictInstalled(),
         PackFileKind.vvm => (await _vv.installedModels()).contains(f.name),
+        PackFileKind.mecariModel => _mec.installed(),
       };
 
   @override
   Future<void> fetch(PackFile f, void Function(double) progress) => switch (f.kind) {
         PackFileKind.openJtalkDict => _vv.downloadDict(progress),
         PackFileKind.vvm => _vv.download(f.name, f.url, progress, sha256: f.sha256),
+        PackFileKind.mecariModel => _mec.download(progress),
       };
 
   @override
   Future<void> remove(PackFile f) => switch (f.kind) {
         PackFileKind.openJtalkDict => _vv.deleteDict(),
         PackFileKind.vvm => _vv.deleteModel(f.name),
+        PackFileKind.mecariModel => _mec.remove(),
       };
 }
 

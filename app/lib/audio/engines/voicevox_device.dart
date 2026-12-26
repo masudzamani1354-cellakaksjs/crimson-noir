@@ -69,7 +69,7 @@ class VoicevoxDevice {
     final dictDir = Directory(p.join(root, 'dict'));
     final tmp = File(p.join(root, 'open_jtalk_dic.tar.gz.part'));
     tmp.parent.createSync(recursive: true);
-    await _fetch(dictUrl, tmp, dictSha256, (x) => progress(x * 0.9));
+    await fetchVerified(dictUrl, tmp, dictSha256, (x) => progress(x * 0.9));
     final tar = TarDecoder().decodeBytes(GZipDecoder().decodeBytes(tmp.readAsBytesSync()));
     if (dictDir.existsSync()) dictDir.deleteSync(recursive: true);
     for (final f in tar.files) {
@@ -172,7 +172,7 @@ class VoicevoxDevice {
   Future<void> download(String vvm, String urlTemplate, void Function(double) progress, {String? sha256}) async {
     final out = File(p.join(await modelsDir(), vvm));
     final tmp = File('${out.path}.part');
-    await _fetch(urlTemplate.replaceAll('{vvm}', vvm), tmp, sha256, progress);
+    await fetchVerified(urlTemplate.replaceAll('{vvm}', vvm), tmp, sha256, progress);
     tmp.renameSync(out.path);
   }
 
@@ -194,7 +194,7 @@ class VoicevoxDevice {
 
   /// Streams [url] into [out]; resumes a leftover partial file with an HTTP Range request (the server may
   /// answer 200, then it starts over). Deletes the file and throws when the SHA256 does not match [expectSha].
-  static Future<void> _fetch(String url, File out, String? expectSha, void Function(double) progress, {bool allowResume = true}) async {
+  static Future<void> fetchVerified(String url, File out, String? expectSha, void Function(double) progress, {bool allowResume = true}) async {
     final client = HttpClient()..connectionTimeout = const Duration(seconds: 20);
     try {
       var have = allowResume && out.existsSync() ? out.lengthSync() : 0;
@@ -205,7 +205,7 @@ class VoicevoxDevice {
         await res.drain<void>();
         out.deleteSync();
         client.close(force: true);
-        return await _fetch(url, out, expectSha, progress, allowResume: false);
+        return await fetchVerified(url, out, expectSha, progress, allowResume: false);
       }
       if (res.statusCode != 200 && res.statusCode != 206) throw HttpException('HTTP ${res.statusCode}');
       final digestOut = _DigestSink();

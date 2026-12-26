@@ -10,6 +10,8 @@ import 'app/theme.dart';
 import 'core/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'romaji/romaji_engine.dart';
+import 'features/readings/mecari/mecari_static.dart';
+import 'features/readings/mecari/mecari_widgets.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -25,7 +27,12 @@ Future<void> main() async {
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(['Vazirmatn'], await rootBundle.loadString('assets/fonts/OFL-Vazirmatn.txt'));
     yield LicenseEntryWithLineBreaks(['Noto Sans JP'], await rootBundle.loadString('assets/fonts/OFL-NotoSansJP.txt'));
+    yield LicenseEntryWithLineBreaks(['Google Mecari', 'pymecari', 'uMecari'],
+        '${await rootBundle.loadString('assets/mecari/NOTICE.txt')}\n\n${await rootBundle.loadString('assets/mecari/LICENSE-Apache-2.0.txt')}');
   });
+  // Mecari readings (bundled lessons) and the furigana / pitch switches
+  unawaited(MecariStatic.load());
+  unawaited(MecariPrefs.load());
   // Start-up runs WHILE the intro plays; the splash waits for it (and for its own last frame) before it
   // cross-fades into Home, so neither cuts the other.
   SplashGate.startup = AppServices.init().then((_) {

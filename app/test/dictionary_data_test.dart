@@ -29,6 +29,19 @@ void main() {
       expect(r.first.common, isTrue);
       expect(r.first.jlpt, 5);
     });
+    test('Mecari pitch for kanji example words (橋 はしꜜ vs 箸 はꜜし, 東京 flat), when the data build had pymecari', () {
+      int? nucleus(String w) {
+        final e = db.searchJapanese(w).firstWhere((e) => e.kanji == w);
+        return db.mecariPitch(e.id)?.$2;
+      }
+
+      final hasTable = db.db.select("SELECT 1 FROM sqlite_master WHERE name = 'mecari_pitch'").isNotEmpty;
+      if (!hasTable) return; // built without pymecari: the app shows plain readings
+      expect(nucleus('橋'), 2);
+      expect(nucleus('箸'), 1);
+      expect(nucleus('東京'), 0);
+      expect(nucleus('学校'), 0);
+    });
     test('kana and katakana variants', () {
       expect(db.searchJapanese('たべる').map((e) => e.kanji), contains('食べる'));
       expect(db.searchJapanese('テレビ').first.kana, 'テレビ');

@@ -59,6 +59,7 @@ flutter:
     - assets/audio/kana/
     - assets/audio/pv/    # voice-picker previews, one per slot x emotion (voices_src.py PREVIEW)
     - assets/voicevox/    # engine.txt marker (added by CI); dictionary + models download in the app
+    - assets/mecari/      # Mecari NOTICE/LICENSE + engine.txt marker (added by CI); the model downloads in the app
   fonts:
     - family: Vazirmatn
       fonts:

@@ -14,7 +14,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Google Mecari for Android arm64 (built from source with the NDK; cached by its pins)
+  mecari:
+    uses: ./.github/workflows/mecari-android.yml
+
   apk:
+    needs: mecari
+    # the APK still builds if the Mecari job failed; it then ships without the engine and the app says so
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     defaults:
@@ -63,8 +70,21 @@ jobs:
             mkdir -p data/.cache && touch $stamp
           fi
 
+      - name: pymecari (Google Mecari, for pitch accent in the offline data)
+        continue-on-error: true
+        run: python3 -m pip install --quiet pymecari==0.4.0
+
       - name: Build offline data assets
+        env:
+          MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
         run: bash data/build_assets.sh
+
+      - name: Mecari readings of the bundled content are up to date (non-blocking)
+        continue-on-error: true
+        env:
+          MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
+        run: |
+          python3 tools/mecari/precompute.py --check || echo "::warning::app/assets/db/mecari_content.json.gz is out of date: run python3 tools/mecari/precompute.py"
 
       - name: Flutter pub get
         working-directory: app
@@ -194,6 +214,33 @@ jobs:
             echo "## VOICEVOX on-device"
             echo '```'; ls -la $J app/assets/voicevox; echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # ---------------------------------------------------------------- on-device Mecari (readings + pitch accent)
+      # libmecari_capi.so from the mecari job into jniLibs, plus the assets/mecari/engine.txt marker. The model is NOT
+      # bundled: the app downloads mecari_readings_pitch.bin on demand («بسته‌های دانلودی»).
+      - name: Mecari library
+        id: mecari_lib
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: mecari-android-arm64
+          path: mecari-out
+
+      - name: Mecari into jniLibs
+        if: steps.mecari_lib.outcome == 'success'
+        run: |
+          set -euo pipefail
+          J=app/android/app/src/main/jniLibs/arm64-v8a; mkdir -p $J
+          (cd mecari-out && sha256sum -c SHA256SUMS)
+          cp mecari-out/libmecari_capi.so $J/
+          sha=$(cut -d' ' -f1 mecari-out/SHA256SUMS)
+          echo "Google Mecari (libmecari_capi.so, arm64-v8a, sha256 $sha) · model downloads in the app" > app/assets/mecari/engine.txt
+          ls -la $J app/assets/mecari
+          { echo "## Mecari on-device"; echo '```'; ls -la $J/libmecari_capi.so; cat mecari-out/build_info.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Mecari missing
+        if: steps.mecari_lib.outcome != 'success'
+        run: echo "::warning::Mecari library not available (mecari job failed); this APK has no on-device readings for free text."
 
       # ---------------------------------------------------------------- build
       - name: Build universal APK

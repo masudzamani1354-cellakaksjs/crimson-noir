@@ -11,6 +11,9 @@ import '../karaoke.dart';
 import '../voice_prefs.dart';
 import '../voice_service.dart';
 import 'voice_picker.dart';
+import '../../features/readings/mecari/mecari_device.dart';
+import '../../features/readings/mecari/mecari_models.dart';
+import '../../features/readings/mecari/mecari_widgets.dart';
 
 /// Voice colours, all from the ACTIVE theme (CN tokens): the speaker uses the theme's audio colour (turquoise in
 /// Crimson Noir), the karaoke highlight the theme accent, the picker outline the readable accent text colour.
@@ -258,12 +261,15 @@ class KaraokeBlock extends StatelessWidget {
         final mine = pb.key == japanese && (pb.playing || pb.loading);
         if (!mine) {
           // not playing: the full romaji widget (ambiguity choices, uncertain marks)
+          // Mecari readings for bundled content (exact text): ruby over kanji + pitch-accent line, per the switches
+          final mec = Mecari.staticLookup(japanese);
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             if (tokens != null) ...[
-              JaText(japanese, size: jaSize),
+              if (mec != null) _MecariJa(mec, jaSize) else JaText(japanese, size: jaSize),
               _romajiLine(toks, -1),
             ] else
               JaWithRomajiPlain(japanese, jaSize: jaSize, romajiSize: romajiSize),
+            if (mec != null) MecariReading(mec, jaSize: jaSize, showJapanese: false),
             if (persian != null) FaText(persian!, size: faSize, color: CN.text.withValues(alpha: 0.85)),
           ]);
         }
@@ -328,3 +334,15 @@ class KaraokeBlock extends StatelessWidget {
 List<KToken> tokensFromJson(List<dynamic>? tok) => [
   for (final t in tok ?? const []) KToken((t as List)[0] as String, t[1] as String, t[2] as String),
 ];
+
+/// The Japanese line of a karaoke block: with furigana when it is switched on and Mecari has readings.
+class _MecariJa extends StatelessWidget {
+  const _MecariJa(this.a, this.size);
+  final MecariAnalysis a;
+  final double size;
+  @override
+  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
+        valueListenable: MecariPrefs.furigana,
+        builder: (context, on, _) => on && a.hasReadings ? FuriganaText(a, size: size) : JaText(a.text, size: size),
+      );
+}

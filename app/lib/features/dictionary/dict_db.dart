@@ -626,6 +626,19 @@ FROM entry e''';
   }
 
   /// Common words containing the kanji (precomputed, best ranked first).
+  bool? _hasMecariPitch;
+
+  /// Google Mecari pitch accent of a word (table mecari_pitch, written by tools/mecari/dict_pitch.py in the data
+  /// build): (kana, nucleus) — only when Mecari's reading was the word's JMdict reading. Null = nothing to show.
+  (String, int)? mecariPitch(int entryId) {
+    if (!isReady) return null;
+    _hasMecariPitch ??= db.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'mecari_pitch'").isNotEmpty;
+    if (_hasMecariPitch != true) return null;
+    final r = db.select('SELECT kana, nucleus FROM mecari_pitch WHERE entry_id = ?', [entryId]);
+    if (r.isEmpty) return null;
+    return (r.first['kana'] as String, r.first['nucleus'] as int);
+  }
+
   List<EntrySummary> wordsForKanji(String ch, {int limit = 16}) {
     if (!isReady) return const [];
     final ids = [

@@ -12,6 +12,7 @@ import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'content.dart';
+import '../readings/mecari/mecari_widgets.dart';
 
 const _catFa = {
   'daily': 'روزمره',
@@ -151,6 +152,8 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
               label: Text(_playingAll ? 'توقف' : 'پخش کامل'),
             ),
           ]),
+          const SizedBox(height: 8),
+          const MecariToggles(),
           const SizedBox(height: 10),
           for (final (i, l) in _lines.indexed)
             AnimatedContainer(

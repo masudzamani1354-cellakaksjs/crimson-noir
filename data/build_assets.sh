@@ -109,6 +109,14 @@ for gen in counter_readings reading_tables; do
   elif ! cmp -s "$BUILD_DIR/$gen.g.dart" "$ROOT/app/lib/romaji/$gen.g.dart"; then echo "NOTE    $gen.g.dart differs from this JMdict build (rerun with CN_REGEN_TABLES=1)"; fi
 done
 
+# Google Mecari pitch accent for the kanji example words (optional: needs `pip install pymecari==0.4.0`; the
+# model downloads once into $MECARI_MODELS_DIR or tools/mecari/.models). Without it the app shows no pitch there.
+if python3 -c "import pymecari" 2>/dev/null; then
+  python3 "$ROOT/tools/mecari/dict_pitch.py" "$TMP_DB" || echo "WARNING Mecari pitch for example words failed; dictionary built without it"
+else
+  echo "NOTE    pymecari not installed: no Mecari pitch for kanji example words"
+fi
+
 gzip -9 -n -c "$TMP_DB" > "$OUT_DIR/dict.sqlite.gz.part"
 mv "$OUT_DIR/dict.sqlite.gz.part" "$OUT_DIR/dict.sqlite.gz"
 sha256sum "$OUT_DIR/dict.sqlite.gz" | cut -c1-16 > "$OUT_DIR/dict.version"

@@ -1,0 +1,18 @@
+Google Mecari — Japanese pronunciation and pitch-accent predictor
+Copyright 2026 Google LLC. Licensed under the Apache License, Version 2.0.
+https://github.com/google/mecari  (Mecari is not an official Google product.)
+
+Used in Crimson Noir:
+- Readings (furigana) and pitch accent of the bundled lessons, precomputed with the official models
+  mecari_readings.bin and mecari_readings_pitch.bin (release models-20261223, Apache-2.0).
+- On-device analysis of free text: libmecari_capi.so (official Mecari C++ core + its dependencies, built
+  from source for Android arm64-v8a) and the downloaded model mecari_readings_pitch.bin (models-20261223).
+
+The C ABI (mecari_capi) and the build recipe come from community projects, unofficial and not affiliated with
+Google, both Apache-2.0:
+- pymecari, Copyright 2026 pymecari authors — https://github.com/ayutaz/pymecari
+- uMecari — https://github.com/ayutaz/uMecari
+
+The native library also contains Abseil, ICU (Unicode License V3), FlatBuffers, RE2, xxHash, marisa-trie,
+libunibreak, XZ Utils (liblzma, 0BSD/public domain), protobuf and Gloop/Subako NLP code, each under its own
+open-source license (Apache-2.0, BSD or similar).

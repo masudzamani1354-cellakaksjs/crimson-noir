@@ -154,7 +154,7 @@ class _PackCard extends StatelessWidget {
         padding: const EdgeInsets.all(14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            Icon(Icons.record_voice_over_rounded, color: CN.audio),
+            Icon(pack.icon ?? Icons.record_voice_over_rounded, color: CN.audio),
             const SizedBox(width: 8),
             Expanded(child: Text(pack.titleFa, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: CN.text))),
             Text(faMb(pack.bytes), style: TextStyle(color: CN.accent, fontSize: 12)),

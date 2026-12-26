@@ -10,6 +10,7 @@ import '../../core/widgets/ja_text.dart';
 import '../../romaji/romaji_engine.dart';
 import 'analysis_controller.dart';
 import 'copy_export.dart';
+import '../readings/mecari/mecari_widgets.dart';
 
 /// One aligned pair of Japanese / Persian text (a chunk or a paragraph).
 class AlignedPair {
@@ -174,6 +175,14 @@ class _TranslationResultViewState extends State<TranslationResultView> {
                 ],
               ),
       ),
+      // Furigana + pitch accent of the Japanese text (Google Mecari, on-device)
+      if (japanese.trim().isNotEmpty)
+        CollapsibleSection(
+          key: const Key('section-mecari'),
+          title: 'فوریگانا و آکسان',
+          subtitle: 'خوانش کانجی‌ها و الگوی زیر و بمی (Mecari، روی گوشی)',
+          child: MecariTextView(japanese),
+        ),
       // C — Persian
       CollapsibleSection(
         letter: 'C',

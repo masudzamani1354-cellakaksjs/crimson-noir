@@ -10,6 +10,7 @@ import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'content.dart';
+import '../readings/mecari/mecari_widgets.dart';
 
 const kRegistersFa = {'polite': 'مؤدبانه (丁寧・敬語)', 'casual': 'خودمانی (タメ口)', 'rude': 'بی‌ادبانه (乱暴)'};
 
@@ -149,6 +150,7 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
             title: 'مثال‌ها',
             initiallyExpanded: true,
             child: Column(children: [
+              const Align(alignment: AlignmentDirectional.centerStart, child: MecariToggles()),
               for (final e in ex)
                 Padding(
                   padding: const EdgeInsets.only(top: 10),

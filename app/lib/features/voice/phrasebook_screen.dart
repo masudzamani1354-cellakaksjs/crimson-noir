@@ -7,6 +7,7 @@ import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'content.dart';
+import '../readings/mecari/mecari_widgets.dart';
 
 class PhrasebookScreen extends StatefulWidget {
   const PhrasebookScreen({super.key});
@@ -52,6 +53,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                         ),
                       ]),
                     ),
+                    const Padding(padding: EdgeInsets.fromLTRB(16, 2, 16, 2), child: MecariToggles()),
                     Expanded(
                       child: TabBarView(children: [
                         for (final s in scen)

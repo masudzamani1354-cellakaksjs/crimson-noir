@@ -25,6 +25,7 @@ import '../../romaji/romaji_engine.dart';
 import 'my_sentence_drills.dart';
 import 'pronunciation.dart';
 import 'sentence_grading.dart';
+import '../readings/mecari/mecari_widgets.dart';
 
 final _fa = RegExp(r'[\u0600-\u06FF]');
 
@@ -150,6 +151,13 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
               initiallyExpanded: true,
               child: KaraokeBlock(japanese: ja, persian: r['persian'] as String?, segmentsJa: _seg('ja'), segmentsFa: _seg('fa')),
             ).stagger(0),
+            CollapsibleSection(
+              key: const Key('my-mecari'),
+              title: 'فوریگانا و آکسان',
+              subtitle: 'Google Mecari، روی گوشی',
+              initiallyExpanded: false,
+              child: MecariTextView(ja),
+            ),
             CollapsibleSection(
               key: const Key('my-grammar'),
               title: t('دستور زبان جمله'),

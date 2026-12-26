@@ -14,6 +14,8 @@ import 'kana_data.dart';
 import 'pronounce.dart';
 import 'stroke_practice_screen.dart';
 import 'stroke_widgets.dart';
+import '../readings/mecari/mecari_models.dart';
+import '../readings/mecari/mecari_widgets.dart';
 
 /// Big glyph, animated stroke order, and (for kanji) meanings, readings, components and words.
 class CharacterDetailScreen extends StatelessWidget {
@@ -253,7 +255,9 @@ class _Body extends StatelessWidget {
           accent: CN.audio,
           child: Column(
             children: [
-              for (final w in examples) _ExampleWord(entry: w, persian: user.persianGloss(w.id)),
+              for (final w in examples) _ExampleWord(entry: w, persian: user.persianGloss(w.id), pitch: db.mecariPitch(w.id)),
+              if (examples.any((w) => db.mecariPitch(w.id) != null))
+                Align(alignment: AlignmentDirectional.centerStart, child: Text(kMecariCreditFa, style: TextStyle(fontSize: 11, color: CN.textFaint))),
             ],
           ),
         ).stagger(i++),
@@ -385,9 +389,12 @@ class _AutoplayOnceState extends State<_AutoplayOnce> {
 
 /// An example word from JMdict: headword, its dictionary reading (kana, romaji, Persian letters), meaning, play.
 class _ExampleWord extends StatelessWidget {
-  const _ExampleWord({required this.entry, this.persian});
+  const _ExampleWord({required this.entry, this.persian, this.pitch});
   final EntrySummary entry;
   final String? persian;
+
+  /// Google Mecari (kana, nucleus) when it agreed with the JMdict reading; else the plain reading is shown.
+  final (String, int)? pitch;
   @override
   Widget build(BuildContext context) {
     final ro = entry.romaji ?? readingToHepburn(entry.kana) ?? '';
@@ -410,7 +417,19 @@ class _ExampleWord extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(entry.headword, style: JaText.style(size: 20, weight: FontWeight.w700)),
-                      Text(entry.kana, style: JaText.style(size: 15, color: CN.textDim)),
+                      if (pitch != null && pitch!.$1 == entry.kana)
+                        ValueListenableBuilder<bool>(
+                          valueListenable: MecariPrefs.pitch,
+                          builder: (context, on, _) => on
+                              ? Directionality(
+                                  key: Key('example-pitch-${entry.id}'),
+                                  textDirection: TextDirection.ltr,
+                                  child: PitchPhrase(AccentPhrase(0, entry.headword.length, entry.kana, pitch!.$2), size: 15),
+                                )
+                              : Text(entry.kana, style: JaText.style(size: 15, color: CN.textDim)),
+                        )
+                      else
+                        Text(entry.kana, style: JaText.style(size: 15, color: CN.textDim)),
                     ],
                   ),
                   Text(fa.isEmpty ? ro : '$ro  ·  $fa', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: CN.accentText)),
