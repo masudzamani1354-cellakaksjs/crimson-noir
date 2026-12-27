@@ -55,8 +55,10 @@ class _EntryBodyState extends State<_EntryBody> {
     super.initState();
     _fa = widget.user.cachedPersian(e.id);
     widget.user.addListener(_refresh);
-    // Ask for the AI Persian meaning only when the server is reachable; offline nothing is waited on.
-    if (_fa == null && AppServices.isReady && AppServices.I.connectivity.level == NetLevel.online) {
+    // A word without the offline Persian glosses gets the AI Persian meaning automatically, once, when the server is
+    // reachable (cached in the user store, so the list shows it next time); offline nothing is waited on. Words that
+    // already have the offline Persian do not spend the server's quota unless the user asks for the AI explanation.
+    if (_fa == null && !e.hasOfflineFa && AppServices.isReady && AppServices.I.connectivity.level == NetLevel.online) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _fetchPersian());
     }
   }
@@ -271,13 +273,21 @@ class _EntryBodyState extends State<_EntryBody> {
                     ),
                   ],
                 ),
+              if (!_loadingFa && _fa == null && _faError == null && e.hasOfflineFa)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Text(
+                    'معنی فارسی هر کاربرد در بخش «معانی» پایین آمده (ترجمه‌ی ماشینی، بدون اینترنت). برای خلاصه، یادداشت کاربرد و ترجمه‌ی نمونه‌جمله‌ها:',
+                    style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.6),
+                  ),
+                ),
               if (!_loadingFa && _fa == null && _faError == null)
                 Align(
                   alignment: AlignmentDirectional.centerStart,
                   child: OutlinedButton.icon(
                     onPressed: AppServices.isReady ? _fetchPersian : null,
                     icon: const Icon(Icons.translate_rounded, size: 18),
-                    label: const Text('دریافت معنی فارسی'),
+                    label: Text(e.hasOfflineFa ? 'توضیح فارسی هوش مصنوعی' : 'دریافت معنی فارسی'),
                   ),
                 ),
             ],
@@ -287,8 +297,8 @@ class _EntryBodyState extends State<_EntryBody> {
 
         // ---------------------------------------------------------------- senses (JMdict)
         CollapsibleSection(
-          title: 'معانی (JMdict، انگلیسی)',
-          letter: 'EN',
+          title: e.senses.any((s) => s.glossFa != null) || _faSenses.isNotEmpty ? 'معانی (فارسی، با انگلیسی JMdict)' : 'معانی (JMdict، انگلیسی)',
+          letter: e.senses.any((s) => s.glossFa != null) || _faSenses.isNotEmpty ? 'فا' : 'EN',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [for (final s in e.senses) _SenseView(sense: s, tags: tags, fa: _faFor(s.ord), db: widget.db)],
@@ -483,20 +493,24 @@ class _SenseView extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 4),
-                if (fa != null && (fa!['meanings_fa'] as List?)?.isNotEmpty == true)
-                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: Text((fa!['meanings_fa'] as List).join('، '), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700))), FaSpeakButton((fa!['meanings_fa'] as List).join('، '), size: 26)]),
-                if (fa?['usage_note_fa'] is String && (fa!['usage_note_fa'] as String).isNotEmpty)
-                  Text(fa!['usage_note_fa'] as String, style: TextStyle(fontSize: 12.5, color: CN.accent.withValues(alpha: 0.9))),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: SelectableText(
-                      s.glosses.join('; '),
-                      style: TextStyle(fontSize: 14, color: CN.text.withValues(alpha: 0.85), height: 1.5),
-                    ),
-                  ),
+                // Persian first (offline machine translation, else the cached AI meaning), English beside / under it.
+                Builder(
+                  builder: (context) {
+                    final ai = (fa?['meanings_fa'] as List?)?.whereType<String>().toList() ?? const <String>[];
+                    final faLine = s.glossFa ?? (ai.isEmpty ? null : ai.join('، '));
+                    return FaEnGloss(
+                      key: Key('sense-${s.ord}'),
+                      fa: faLine,
+                      en: s.glosses.join('; '),
+                      faSize: 15.5,
+                      enSize: 14,
+                      selectable: true,
+                      faTrailing: faLine == null ? null : FaSpeakButton(faLine, size: 26),
+                    );
+                  },
                 ),
+                if (fa?['usage_note_fa'] is String && (fa!['usage_note_fa'] as String).isNotEmpty)
+                  Text(fa!['usage_note_fa'] as String, style: TextStyle(fontSize: 12.5, color: CN.accentText)),
                 if (s.info != null)
                   Directionality(
                     textDirection: TextDirection.ltr,

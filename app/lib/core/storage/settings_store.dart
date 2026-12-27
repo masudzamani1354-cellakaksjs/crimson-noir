@@ -191,6 +191,14 @@ class SettingsStore extends ChangeNotifier implements ApiConfig {
     notifyListeners();
   }
 
+  /// Dictionary: show the English JMdict glosses next to the Persian ones (English always shows when a word
+  /// has no Persian yet).
+  bool get dictShowEnglish => _prefs.getBool('dict_show_english') ?? true;
+  Future<void> setDictShowEnglish(bool v) async {
+    await _prefs.setBool('dict_show_english', v);
+    notifyListeners();
+  }
+
   bool get richMotion => _prefs.getBool(_kRichMotion) ?? true;
   Future<void> setRichMotion(bool v) async {
     await _prefs.setBool(_kRichMotion, v);

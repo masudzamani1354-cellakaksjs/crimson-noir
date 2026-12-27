@@ -30,12 +30,15 @@ class EntrySummary {
     required this.common,
     required this.rank,
     this.jlpt,
+    this.glossFa,
   });
   final int id;
   final String? kanji;
   final String kana;
   final String? romaji;
   final String gloss; // first sense, English
+  /// First sense in Persian: machine translation shipped in dict.sqlite (sense.gloss_fa, tools/dict_fa), or null.
+  final String? glossFa;
   final bool common;
   final int rank;
   final int? jlpt;
@@ -65,9 +68,12 @@ class DictSense {
     this.xref = const [],
     this.ant = const [],
     this.lsource = const [],
+    this.glossFa,
   });
   final int ord;
   final List<String> glosses;
+  /// This sense in Persian (machine translation of the English glosses, shipped offline) or null.
+  final String? glossFa;
   final List<String> pos, misc, field, dial, xref, ant, lsource;
   final String? info;
 }
@@ -102,6 +108,9 @@ class DictEntry {
   String get headword => kanjiForms.isNotEmpty ? kanjiForms.first.text : kanaForms.first.text;
   String get reading => kanaForms.first.text;
   String? get romaji => kanaForms.first.romaji;
+
+  /// True when every sense has the offline Persian line (no AI call needed for the meaning).
+  bool get hasOfflineFa => senses.isNotEmpty && senses.every((s) => s.glossFa != null);
 
   /// Payload for POST /v1/dictionary/explain (the backend refuses without the JMdict data).
   Map<String, dynamic> toExplainJson() => {
@@ -192,9 +201,11 @@ DictSearchResult dictSearch(DictDb db, String q, {List<int> cachedFaIds = const 
   var kanji = const <KanjiInfo>[];
   if (DictDb.hasPersian(q)) {
     final fa = normalizePersian(q);
-    final cached = db.summaries(cachedFaIds);
+    final offline = db.searchPersian(q);
+    if (offline.isNotEmpty) sections.add((title: 'از معنی فارسی واژه‌نامه (ترجمه‌ی ماشینی)', items: offline, note: null));
+    final seen = {for (final e in offline) e.id};
+    final cached = db.summaries(cachedFaIds).where((e) => seen.add(e.id)).toList();
     if (cached.isNotEmpty) sections.add((title: 'از معنی‌های فارسی ذخیره‌شده', items: cached, note: null));
-    final seen = {for (final e in cached) e.id};
     final viaReadings = db.searchCandidates(readingLemmas).where((e) => seen.add(e.id)).toList();
     if (viaReadings.isNotEmpty) sections.add((title: 'از معنی خوانش‌ها', items: viaReadings, note: null));
     kanji = db.searchKanji(fa, limit: 40);
@@ -365,13 +376,27 @@ class DictDb {
     return [for (final r in rows) r['text'] as String];
   }
 
-  static const _summarySql = '''
+  String get _summarySql => '''
 SELECT e.id, e.common, e.rank, e.jlpt,
   (SELECT text FROM form WHERE entry_id = e.id AND kind = 0 AND ord = 0) AS k,
   (SELECT text FROM form WHERE entry_id = e.id AND kind = 1 AND ord = 0) AS r,
   (SELECT romaji FROM form WHERE entry_id = e.id AND kind = 1 AND ord = 0) AS ro,
-  (SELECT gloss FROM sense WHERE entry_id = e.id AND ord = 0) AS g
+  (SELECT gloss FROM sense WHERE entry_id = e.id AND ord = 0) AS g,
+  ${hasFaGlosses ? '(SELECT gloss_fa FROM sense WHERE entry_id = e.id AND ord = 0)' : 'NULL'} AS gfa
 FROM entry e''';
+
+  bool? _hasFa, _hasFaSearch;
+
+  /// The database carries the offline Persian glosses (sense.gloss_fa); older builds and test fixtures do not.
+  bool get hasFaGlosses =>
+      _hasFa ??= isReady && db.select('PRAGMA table_info(sense)').any((r) => r['name'] == 'gloss_fa');
+
+  /// Persian search table over the offline glosses (fa_gloss).
+  bool get hasFaSearch =>
+      _hasFaSearch ??= isReady && db.select("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'fa_gloss'").isNotEmpty;
+
+  /// How many entries have offline Persian glosses (0 when this build has none).
+  int get faGlossCount => hasFaSearch ? db.select('SELECT count(*) AS n FROM fa_gloss').first['n'] as int : 0;
 
   EntrySummary _summary(Row r) => EntrySummary(
     id: r['id'] as int,
@@ -382,6 +407,7 @@ FROM entry e''';
     common: (r['common'] as int) == 1,
     rank: r['rank'] as int,
     jlpt: r['jlpt'] as int?,
+    glossFa: r['gfa'] as String?,
   );
 
   List<EntrySummary> summaries(List<int> ids) {
@@ -436,6 +462,7 @@ FROM entry e''';
           xref: split(s['xref'], '|'),
           ant: split(s['ant'], '|'),
           lsource: split(s['lsource'], '|'),
+          glossFa: hasFaGlosses ? s['gloss_fa'] as String? : null,
         ),
     ];
     final examples = [
@@ -565,6 +592,45 @@ FROM entry e''';
       return (exact ? 0 : (first ? 2000 : 4000)) + (s.common ? 0 : 1000) + s.rank;
     }
 
+    sums.sort((a, b) => score(a).compareTo(score(b)));
+    return sums.take(limit).toList();
+  }
+
+  /// Persian search over the offline Persian glosses (fa_gloss): ZWNJ/space/none, Arabic ي/ك/ى, harakat and
+  /// tatweel all match, as in [normalizePersian]. A sense whose Persian line (or one of its «،»-separated
+  /// equivalents) is exactly the query comes first, then one that starts with it, then the rest; within each,
+  /// common and frequent words first.
+  List<EntrySummary> searchPersian(String q, {int limit = 80}) {
+    if (!isReady || !hasFaSearch) return const [];
+    final fa = normalizePersian(q).trim();
+    if (fa.isEmpty) return const [];
+    final joined = persianJoined(fa);
+    final rows = db.select(
+      "SELECT entry_id, norm FROM fa_gloss WHERE norm LIKE ? OR replace(norm, ' ', '') LIKE ? LIMIT 1500",
+      ['%$fa%', '%$joined%'],
+    );
+    if (rows.isEmpty) return const [];
+    final best = <int, int>{};
+    for (final r in rows) {
+      // equivalents of every sense; "گربه (به‌ویژه گربهٔ خانگی)" also counts as an exact «گربه»
+      final items = (r['norm'] as String)
+          .replaceAll(RegExp(r'\s*[(（][^)）]*[)）]'), '')
+          .split(RegExp(r'\s*[،؛,;]\s*'))
+          .map((x) => x.trim())
+          .toList();
+      var sc = 2;
+      for (final it in items) {
+        final itJ = it.replaceAll(' ', '');
+        if (it == fa || itJ == joined) {
+          sc = 0;
+          break;
+        }
+        if (it.startsWith(fa) || itJ.startsWith(joined)) sc = 1;
+      }
+      best[r['entry_id'] as int] = sc;
+    }
+    final sums = summaries(best.keys.toList());
+    int score(EntrySummary s) => best[s.id]! * 10000 + (s.common ? 0 : 1000) + s.rank * 10 + (s.jlpt == null ? 5 : 5 - s.jlpt!);
     sums.sort((a, b) => score(a).compareTo(score(b)));
     return sums.take(limit).toList();
   }

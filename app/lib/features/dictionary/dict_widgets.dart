@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
+import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'dict_db.dart';
@@ -359,11 +360,115 @@ class _Preparing extends StatelessWidget {
   }
 }
 
-/// List row for an entry: headword, reading + romaji, gloss (Persian if cached), badges.
+/// Whether the dictionary shows the English JMdict glosses next to the Persian ones (Settings → واژه‌نامه).
+/// English is always shown when a word or sense has no Persian.
+bool dictShowEnglish() => !AppServices.isReady || AppServices.I.settings.dictShowEnglish;
+
+/// Small, honest label for machine-translated Persian (offline glosses and the AI meaning alike).
+class MachineTranslationBadge extends StatelessWidget {
+  const MachineTranslationBadge({super.key});
+  @override
+  Widget build(BuildContext context) {
+    // No fill: the text tier sits directly on the card, where every theme guarantees AA contrast for it.
+    return Container(
+      key: const Key('mt-badge'),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: CN.textDim.withValues(alpha: 0.45)),
+      ),
+      child: Text('ترجمه‌ی ماشینی', style: TextStyle(fontSize: 10, height: 1.4, color: CN.textDim, fontWeight: FontWeight.w600)),
+    );
+  }
+}
+
+/// Persian first, English beside it: side by side when there is room (≥ 520 px), English directly under the
+/// Persian on a narrow phone. [fa] null → English only (no Persian for this word yet).
+class FaEnGloss extends StatelessWidget {
+  const FaEnGloss({
+    super.key,
+    required this.fa,
+    required this.en,
+    this.faSize = 14.5,
+    this.enSize = 12.5,
+    this.faMaxLines,
+    this.enMaxLines,
+    this.selectable = false,
+    this.badge = true,
+    this.faTrailing,
+  });
+  final String? fa;
+  final String en;
+  final double faSize, enSize;
+  final int? faMaxLines, enMaxLines;
+  final bool selectable;
+  final bool badge;
+  final Widget? faTrailing;
+
+  static const wideMin = 520.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final showEn = fa == null || dictShowEnglish();
+    final faStyle = TextStyle(fontSize: faSize, fontWeight: FontWeight.w600, color: CN.text, height: 1.55);
+    final enStyle = TextStyle(fontSize: enSize, color: CN.textDim, height: 1.45);
+    Widget text(String t, TextStyle st, int? lines) => selectable
+        ? SelectableText(t, style: st, maxLines: lines)
+        : Text(t, style: st, maxLines: lines, overflow: lines == null ? null : TextOverflow.ellipsis);
+    final faPart = fa == null
+        ? null
+        : Directionality(
+            textDirection: TextDirection.rtl,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    spacing: 6,
+                    runSpacing: 2,
+                    children: [text(fa!, faStyle, faMaxLines), if (badge) const MachineTranslationBadge()],
+                  ),
+                ),
+                ?faTrailing,
+              ],
+            ),
+          );
+    final enPart = !showEn
+        ? null
+        : Directionality(
+            textDirection: TextDirection.ltr,
+            child: SizedBox(width: double.infinity, child: text(en, enStyle, enMaxLines)),
+          );
+    if (faPart == null) return enPart!;
+    if (enPart == null) return faPart;
+    return LayoutBuilder(
+      builder: (context, c) => c.maxWidth >= wideMin
+          ? Row(
+              key: const Key('fa-en-wide'),
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 5, child: faPart),
+                const SizedBox(width: 14),
+                Expanded(flex: 4, child: enPart),
+              ],
+            )
+          : Column(
+              key: const Key('fa-en-narrow'),
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [faPart, const SizedBox(height: 2), enPart],
+            ),
+    );
+  }
+}
+
+/// List row for an entry: headword, reading + romaji, then the meaning: Persian first (the offline machine
+/// translation, or a cached AI meaning) with English beside or under it, and badges.
 class EntryTile extends StatelessWidget {
   const EntryTile({super.key, required this.entry, required this.onTap, this.persian, this.trailing, this.index = 0});
   final EntrySummary entry;
   final VoidCallback onTap;
+  /// Persian to show instead of the offline gloss (the cached AI meaning); falls back to [EntrySummary.glossFa].
   final String? persian;
   final Widget? trailing;
   final int index;
@@ -371,6 +476,7 @@ class EntryTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final e = entry;
+    final fa = e.glossFa ?? persian;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: PressableCard(
@@ -401,25 +507,7 @@ class EntryTile extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  if (persian != null)
-                    Text(
-                      persian!,
-                      style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  Directionality(
-                    textDirection: TextDirection.ltr,
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: Text(
-                        e.gloss,
-                        style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.4),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ),
+                  FaEnGloss(fa: fa, en: e.gloss, faMaxLines: 2, enMaxLines: 2),
                   const SizedBox(height: 6),
                   Wrap(
                     spacing: 6,

@@ -311,6 +311,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ).stagger(i++),
             _Section(
+              title: 'واژه‌نامه',
+              icon: Icons.menu_book_rounded,
+              children: [
+                SwitchListTile(
+                  key: const Key('dict-show-english'),
+                  contentPadding: EdgeInsets.zero,
+                  title: const Text('نمایش معنی انگلیسی کنار فارسی'),
+                  subtitle: Text(
+                    'معنی فارسی واژه‌ها ترجمه‌ی ماشینیِ معنی‌های انگلیسی JMdict است؛ واژه‌ای که هنوز فارسی ندارد همیشه انگلیسی نشان داده می‌شود.',
+                    style: TextStyle(fontSize: 12, color: CN.textFaint),
+                  ),
+                  value: s.dictShowEnglish,
+                  onChanged: s.setDictShowEnglish,
+                ),
+              ],
+            ).stagger(i++),
+            _Section(
               title: 'حافظه و داده‌ها',
               icon: Icons.storage_rounded,
               children: [

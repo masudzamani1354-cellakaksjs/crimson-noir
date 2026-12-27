@@ -52,7 +52,10 @@ jobs:
         env:
           CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
           MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
-        run: bash data/build_assets.sh
+          GH_TOKEN: ${{ github.token }}   # pinned Persian glosses (data/dict_fa.lock.json) from a release of this private repo
+        run: |
+          python3 -m unittest tools/dict_fa/test_dict_fa.py
+          bash data/build_assets.sh
       - name: Hand over app/assets/db
         uses: actions/cache/save@v4
         with:
