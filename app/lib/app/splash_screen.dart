@@ -170,7 +170,10 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       var dt = elapsed - _lastTick;
       _lastTick = elapsed;
       if (dt > SplashGate.maxFrameStep) dt = SplashGate.maxFrameStep;
-      final v = (_c.value + dt.inMicroseconds / total).clamp(0.0, 1.0);
+      var v = (_c.value + dt.inMicroseconds / total).clamp(0.0, 1.0);
+      // a machine that draws only a few frames a second (software rendering, no GPU) must not drag the intro on:
+      // after three times its length in real time it ends
+      if (elapsed.inMicroseconds >= total * 3) v = 1.0;
       _c.value = v;
       if (v >= 1.0) {
         _ticker?.stop();

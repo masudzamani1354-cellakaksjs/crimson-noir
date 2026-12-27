@@ -177,8 +177,8 @@ jobs:
             dbus-launch --exit-with-session true
             app/build/linux/x64/release/bundle/crimson_noir > "$CN_SHOTS_DIR/release_linux.log" 2>&1 &
             pid=$!
-            sleep 14; import -window root "$CN_SHOTS_DIR/00_linux_release_first_launch.png"
-            sleep 6;  import -window root "$CN_SHOTS_DIR/00_linux_release_after_intro.png"
+            sleep 6; import -window root "$CN_SHOTS_DIR/00_linux_release_first_launch.png"
+            sleep 24; import -window root "$CN_SHOTS_DIR/00_linux_release_after_intro.png"
             kill $pid || true'
           ls -la "$CN_SHOTS_DIR"
 

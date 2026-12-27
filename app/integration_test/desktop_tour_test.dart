@@ -13,6 +13,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:crimson_noir/app/router.dart';
+import 'package:crimson_noir/app/splash_screen.dart';
 import 'package:crimson_noir/audio/engines/voicevox_device.dart';
 import 'package:crimson_noir/audio/engines/voicevox_ffi.dart';
 import 'package:crimson_noir/audio/dsp/wav.dart';
@@ -88,14 +89,34 @@ Future<void> _shot(WidgetTester t, String name) async {
 
 GoRouter get _router => GoRouter.of(rootNavigatorKey.currentContext!);
 
+/// Linux CI draws with software GL (Xvfb, llvmpipe) in a debug build: a few frames a second, so screens need longer.
+final int _slow = Platform.isLinux ? 3 : 1;
+
+/// Waits up to [seconds] for [f] to find something; true when it did.
+Future<bool> _waitFor(WidgetTester t, Finder f, {int seconds = 30}) async {
+  final sw = Stopwatch()..start();
+  while (f.evaluate().isEmpty && sw.elapsed.inSeconds < seconds) {
+    await _wait(t, 250);
+  }
+  return f.evaluate().isNotEmpty;
+}
+
 Future<void> _go(WidgetTester t, String loc) async {
   _router.go(loc);
-  await _wait(t, 1200);
+  await _wait(t, 1200 * _slow);
 }
 
 Future<void> _translate(WidgetTester t, String text, String name) async {
   await _go(t, '/translator');
   final input = find.byKey(const Key('translator-input'));
+  if (!await _waitFor(t, input)) {
+    await _go(t, '/translator'); // once more (a late route change can replace it)
+    if (!await _waitFor(t, input)) {
+      proof('translator: input not shown after 60 s (screenshot shows what is on screen instead)');
+      await _shot(t, name);
+      return;
+    }
+  }
   await t.enterText(input, text);
   await _wait(t, 400);
   // the second enterText on a live desktop app can leave the old text: set the field's controller directly then
@@ -161,7 +182,15 @@ void main() {
     }
 
     app.main();
-    await _wait(t, 9000); // intro + start-up
+    await _wait(t, 3000);
+    // intro + start-up: the splash leaves by itself (on slow software GL it takes longer); the tour starts only
+    // after it, so the splash's own hand-over to Home cannot replace a screen the tour opened
+    final introSw = Stopwatch()..start();
+    while (find.byType(SplashScreen).evaluate().isNotEmpty && introSw.elapsed.inSeconds < 120) {
+      await _wait(t, 250);
+    }
+    proof('intro left after ${introSw.elapsedMilliseconds + 3000} ms${find.byType(SplashScreen).evaluate().isNotEmpty ? ' (STILL SHOWN after 120 s)' : ''}');
+    await _wait(t, 2000 * _slow);
     await _shot(t, 'home');
     await _translate(t, 'سلام! امروز هوا خیلی خوبه، بریم بیرون قدم بزنیم؟', 'translator_fa_to_ja');
     await _translate(t, '今日はとてもいい天気ですね。散歩に行きませんか？', 'translator_ja_to_fa');
@@ -181,18 +210,18 @@ void main() {
     if (search.evaluate().isNotEmpty) {
       proof('dictionary ready after ${sw.elapsedMilliseconds} ms');
       await t.enterText(search, '猫');
-      await _wait(t, 2500);
+      await _wait(t, 2500 * _slow);
     } else {
       proof('dictionary: search box not shown after 90 s (screenshot shows what is on screen instead)');
     }
     await _shot(t, 'dictionary');
     await _go(t, '/');
     _router.push('/settings');
-    await _wait(t, 1500);
+    await _wait(t, 1500 * _slow);
     await _shot(t, 'settings');
     _router.pop();
     _router.push('/voice');
-    await _wait(t, 2500);
+    await _wait(t, 2500 * _slow);
     final testBtn = find.text('آزمایش موتور');
     if (testBtn.evaluate().isNotEmpty) {
       await t.ensureVisible(testBtn);
@@ -208,15 +237,15 @@ void main() {
     await _shot(t, 'voice_settings');
     _router.pop();
     _router.push('/packs');
-    await _wait(t, 2000);
+    await _wait(t, 2000 * _slow);
     await _shot(t, 'packs');
     _router.pop();
     _router.push('/theme-setup');
-    await _wait(t, 2000);
+    await _wait(t, 2000 * _slow);
     await _shot(t, 'theme_picker');
     _router.pop();
     _router.push('/conversation');
-    await _wait(t, 2000);
+    await _wait(t, 2000 * _slow);
     await _shot(t, 'conversation');
     _router.pop();
     await _wait(t, 500);
