@@ -145,7 +145,17 @@ jobs:
           CN_WORLD_LIB: ${{ github.workspace }}/app/linux/native_libs/libcn_world.so
         run: |
           flutter test test/voicevox_ffi_test.dart test/mecari_ffi_test.dart test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart --reporter expanded
-          flutter test
+          # The rest of the suite describes the phone app and, as in build-apk, runs before the engine markers exist
+          # (assets/voicevox/engine.txt, world.txt, assets/mecari/engine.txt make the app treat the engines as shipped).
+          m="$RUNNER_TEMP/markers"; mkdir -p "$m"
+          for f in assets/voicevox/engine.txt assets/voicevox/world.txt assets/mecari/engine.txt; do
+            if [[ -f $f ]]; then mv "$f" "$m/${f//\//_}"; fi
+          done
+          rc=0; flutter test || rc=$?
+          for f in assets/voicevox/engine.txt assets/voicevox/world.txt assets/mecari/engine.txt; do
+            if [[ -f "$m/${f//\//_}" ]]; then mv "$m/${f//\//_}" "$f"; fi
+          done
+          exit $rc
 
       - name: Build Linux release
         working-directory: app
