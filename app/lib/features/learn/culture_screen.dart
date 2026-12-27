@@ -31,7 +31,7 @@ class CultureScreen extends StatelessWidget {
   const CultureScreen({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('پل فرهنگی ایران ⇄ ژاپن'), actions: const [VoiceMenuButton()]),
+        appBar: AppBar(title: const Text('پل فرهنگی ایران و ژاپن'), actions: const [VoiceMenuButton()]),
         body: PackBuilder(
           revision: LearnPacks.revision,
           load: () => LearnPacks.load('culture'),

@@ -32,7 +32,7 @@ const kLearnSideFeatures = <LearnSideFeature>[
   LearnSideFeature('fa.particles', 'fa', '/learn/particles', 'は', 'حروف اضافه (助詞)', 'کاربرد، مقایسه، اشتباه‌های رایج، تمرین', twin: 'ja.preps'),
   LearnSideFeature('fa.verbs', 'fa', '/learn/verbs', '活', 'فعل‌ها و زمان‌ها', 'صرف‌کننده، درس زمان و نمود، تمرین', twin: 'ja.faverbs'),
   LearnSideFeature('fa.keigo', 'fa', '/learn/keigo', '敬', 'کِیگو (زبان احترام)', 'پنج نوع، فعل‌های ویژه، جمله‌های اداری، تمرین', twin: 'ja.politeness'),
-  LearnSideFeature('fa.culture', 'fa', '/learn/culture', '橋', 'پل فرهنگی ایران ⇄ ژاپن', 'تعارف، صدا زدن، رسمی/خودمانی، آداب', twin: 'ja.culture'),
+  LearnSideFeature('fa.culture', 'fa', '/learn/culture', '橋', 'پل فرهنگی ایران و ژاپن', 'تعارف، صدا زدن، رسمی/خودمانی، آداب', twin: 'ja.culture'),
   LearnSideFeature('fa.ency', 'fa', '/learn/ency', '百', 'دانشنامه', 'غذا، نوشیدنی، طب سنتی، دخانیات؛ باورها جدا', twin: 'ja.ency'),
   LearnSideFeature('fa.exams', 'fa', '/learn/exams', '試', 'آزمون‌های مرحله‌ای و تمرینیِ JLPT', 'N5 تا N1 از محتوای برنامه', twin: 'ja.exams'),
   // ── Japanese-speaker side (learns Persian)

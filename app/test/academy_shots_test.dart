@@ -11,6 +11,8 @@ import 'package:crimson_noir/app/app.dart';
 import 'package:crimson_noir/app/themes/registry.dart';
 import 'package:crimson_noir/app/themes/theme_controller.dart';
 import 'package:crimson_noir/core/platform/desktop.dart';
+import 'package:crimson_noir/features/learn/learn_pack.dart';
+import 'package:crimson_noir/features/voice/content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -51,6 +53,9 @@ void main() {
     addTearDown(t.view.reset);
     debugHostOs = desktop ? 'linux' : 'android';
     addTearDown(() => debugHostOs = 'android');
+    // pack futures cached by an earlier test belong to that test's zone: load again inside this one
+    ContentStore.clear();
+    LearnPacks.clearForTests();
     await t.runAsync(() async => buildTestEnv());
     await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: route)));
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1500)));
