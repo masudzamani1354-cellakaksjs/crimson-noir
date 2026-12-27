@@ -7,9 +7,10 @@
 name: irodori-pack
 
 on:
-  # a push to irodori-pilot/** runs a short pilot (1 shard, 3 lines) to measure CPU time and check the pipeline
+  # a push to irodori-pilot/** runs a short pilot (1 shard, 3 lines) to measure CPU time and check the pipeline;
+  # a push to irodori-full/** runs the whole set in 4 shards (workflow_dispatch needs the file on the default branch)
   push:
-    branches: ['irodori-pilot/**']
+    branches: ['irodori-pilot/**', 'irodori-full/**']
     paths: ['tools/irodori/**', '.github/workflows/irodori-pack.yml']
   workflow_dispatch:
     inputs:
@@ -31,9 +32,9 @@ permissions:
 
 env:
   SET: ${{ inputs.set || 'dialogues' }}
-  SHARDS: ${{ inputs.shards || '1' }}
+  SHARDS: ${{ inputs.shards || (startsWith(github.ref, 'refs/heads/irodori-full/') && '4' || '1') }}
   ONLY: ${{ inputs.only || '' }}
-  LIMIT: ${{ inputs.limit || '3' }}
+  LIMIT: ${{ inputs.limit || (startsWith(github.ref, 'refs/heads/irodori-full/') && '0' || '3') }}
   IRODORI_SHA: f3c7855777276a46fc8114034226fb2288b53424  # Aratako/Irodori-TTS main, 2026-12-25 (v5 code, MIT)
   TAG: packs-irodori-v1
 
