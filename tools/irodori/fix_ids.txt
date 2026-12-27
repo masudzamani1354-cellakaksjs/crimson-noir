@@ -1,0 +1,17 @@
+# lines regenerated/re-verified by irodori-fix/** (failed in run 52053077210 with the old pykakasi-based check)
+dl.ramen_shop.02
+dl.fx_dragon_cave.03
+dl.fx_villain_demon.03
+dl.lost_child.02
+dl.izakaya.04
+dl.shopping_discount.03
+dl.wedding_speech.02
+dl.school_confession.02
+dl.first_date.01
+dl.cafe_order.03
+dl.grandma_cooking.00
+dl.office_boss.02
+dl.doctor_visit.01
+dl.siblings_fight.04
+dl.story_fox.00
+dl.fx_dragon_cave.02
