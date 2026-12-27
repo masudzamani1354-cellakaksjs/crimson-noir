@@ -128,7 +128,8 @@ void main() {
     testWidgets('open: ja ency anbarnesa $m', (t) async {
       ThemeController.I.debugReset(dark: dark);
       await shot(t, '/ja/learn/ency', 'ja_ency_anbarnesa_$m', desktop: false, act: () async {
-        await t.scrollUntilVisible(find.byKey(const Key('ency-anbarnesa')), 300, scrollable: find.byType(Scrollable).first);
+        await t.enterText(find.byType(TextField).first, 'アンバル');
+        await _frames(t, 5);
         await tapKey(t, 'ency-anbarnesa');
       });
     }, skip: !on);
@@ -140,16 +141,20 @@ void main() {
       ThemeController.I.debugReset(dark: dark);
       await shot(t, '/learn/exams', 'fa_exam_N5_stage1_$m', desktop: false, act: () async {
         await tapKey(t, 'stage-N5-0');
-        await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
-        await _frames(t, 10);
+        for (var k = 0; k < 8; k++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+          await _frames(t, 3);
+        }
       });
     }, skip: !on);
     testWidgets('open: Persian test stage $m', (t) async {
       ThemeController.I.debugReset(dark: dark);
       await shot(t, '/ja/learn/exams', 'ja_fatest_stage1_$m', desktop: false, act: () async {
         await tapKey(t, 'fastage-0-0');
-        await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
-        await _frames(t, 10);
+        for (var k = 0; k < 5; k++) {
+          await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+          await _frames(t, 3);
+        }
       });
     }, skip: !on);
     testWidgets('open: culture taarof topic $m', (t) async {
