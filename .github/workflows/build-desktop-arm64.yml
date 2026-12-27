@@ -1,5 +1,5 @@
 # Desktop builds, arm64 (2026-12-27):
-#   Linux arm64   (ubuntu-24.04-arm, built in an Ubuntu 20.04 arm64 container): every engine — VOICEVOX CORE 0.17.1,
+#   Linux arm64   (ubuntu-24.04-arm, built in an Ubuntu 22.04 arm64 container: glibc 2.35 floor, as the linux-arm64 Dart SDK needs 2.34): every engine — VOICEVOX CORE 0.17.1,
 #                 VOICEVOX ONNX Runtime 1.17.3 and uMecari publish linux-arm64 builds; WORLD from source.
 #   Windows arm64 (windows-11-arm): ONLINE VOICES ONLY — voicevox_core 0.17.1 / VOICEVOX ONNX Runtime 1.17.3 / uMecari
 #                 have no windows-arm64 build and sherpa-onnx (Piper) ships x64 DLLs only; WORLD + libopus from source.
@@ -16,7 +16,8 @@ permissions:
   contents: write
 
 concurrency:
-  group: build-desktop-arm64-${{ github.ref }}
+  # branch runs: one group per commit, so a new push does not cancel the Windows job of the previous one
+  group: build-desktop-arm64-${{ github.ref }}${{ github.ref != 'refs/heads/main' && format('-{0}', github.sha) || '' }}
   cancel-in-progress: true
 
 jobs:
@@ -29,6 +30,8 @@ jobs:
     with:
       arch: arm64
       runner: ubuntu-24.04-arm
+      image: 'ubuntu:22.04'     # the linux-arm64 Dart SDK needs glibc 2.34
+      build_vvcore: false       # the release library's glibc 2.34 is below 22.04's 2.35 anyway
       assets_key: ${{ needs.assets.outputs.key }}
       shots_branch: ci/desktop-shots-linux-arm64
     secrets: inherit
@@ -44,8 +47,8 @@ jobs:
       distros: |
         [
          {
-          "name": "ubuntu-20.04",
-          "image": "ubuntu:20.04",
+          "name": "ubuntu-22.04",
+          "image": "ubuntu:22.04",
           "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
          },
          {
