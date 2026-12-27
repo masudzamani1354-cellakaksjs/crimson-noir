@@ -23,6 +23,12 @@ out="$(cd "$out" && pwd)"
 VV_CORE=0.17.1; VV_ORT=1.17.3; UMECARI=v0.1.0-preview.2; OPUS=1.5.2
 
 sha() { if command -v sha256sum >/dev/null; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi; }
+unz() { # zip dir   (Git Bash on the Windows runner has no unzip; 7-Zip is there)
+  mkdir -p "$2"
+  if command -v unzip >/dev/null; then unzip -o -q "$1" -d "$2"
+  elif command -v 7z >/dev/null; then 7z x -y -bd -o"$2" "$1" >/dev/null
+  else python -c 'import sys,zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$1" "$2"; fi
+}
 get() { # url file sha256
   local f="$cache/$2"
   if [[ ! -s "$f" || "$(sha "$f")" != "$3" ]]; then
@@ -55,9 +61,9 @@ case "$os" in
 esac
 
 x="$cache/x-$os"; rm -rf "$x"; mkdir -p "$x"
-unzip -o -q "$cache/vv-core.zip" -d "$x/core"
+unz "$cache/vv-core.zip" "$x/core"
 tar -xzf "$cache/vv-ort.tgz" -C "$x"
-unzip -o -q "$cache/mecari.zip" -d "$x/mecari"
+unz "$cache/mecari.zip" "$x/mecari"
 if [[ $os == linux ]]; then
   cp "$(find "$x/core" -name libvoicevox_core.so | head -1)" "$out/libvoicevox_core.so"
   cp "$(find "$x" -name 'libvoicevox_onnxruntime.so.*' -type f | head -1)" "$out/libvoicevox_onnxruntime.so"
