@@ -37,13 +37,32 @@ class RubyLabel extends StatelessWidget {
     final rh = rs * 1.1;
     // Every piece is a cell (an empty ruby line, or its reading) so a line keeps one baseline. Kana/kanji are one cell
     // per character (Japanese wraps anywhere); a Latin word or a number stays one cell.
-    Widget cell(String b, String? r) => Column(mainAxisSize: MainAxisSize.min, children: [
-      SizedBox(
-        height: rh,
-        child: r == null ? null : Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
-      ),
-      Text(b, style: line, maxLines: 1, softWrap: false),
-    ]);
+    // A cell with a reading is exactly as wide as its kanji: the reading is centred above and may overhang the
+    // neighbours by up to half a character each side (shrunk beyond that), so «本当の意味» never opens a gap.
+    final scaler = MediaQuery.textScalerOf(context);
+    double widthOf(String t, TextStyle st) {
+      final tp = TextPainter(text: TextSpan(text: t, style: st), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout();
+      final w = tp.width;
+      tp.dispose();
+      return w;
+    }
+
+    Widget cell(String b, String? r) {
+      if (r == null) {
+        return Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(height: rh), Text(b, style: line, maxLines: 1, softWrap: false)]);
+      }
+      final bw = widthOf(b, line);
+      final maxRuby = bw + scaler.scale(size);
+      Widget ruby = Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false, overflow: TextOverflow.visible);
+      if (widthOf(r, rubyStyle) > maxRuby) ruby = SizedBox(width: maxRuby, child: FittedBox(fit: BoxFit.scaleDown, child: ruby));
+      return SizedBox(
+        width: bw,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          SizedBox(height: rh, width: bw, child: OverflowBox(minWidth: 0, maxWidth: maxRuby, child: Center(child: ruby))),
+          Text(b, style: line, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
+        ]),
+      );
+    }
     final spans = <InlineSpan>[];
     void plainRun(String s) {
       for (final m in RegExp(r'[A-Za-z0-9.,:%+\-_/@]+|\s+|.', unicode: true).allMatches(s)) {

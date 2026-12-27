@@ -447,12 +447,12 @@ class _SlangTile extends StatelessWidget {
               Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 ja
                     ? Text(e.word, key: const Key('slang-word'), style: JaText.style(size: 20, weight: FontWeight.w800, color: CN.text))
-                    : Text(e.word, key: const Key('slang-word'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: CN.text)),
+                    : Text(e.word, key: const Key('slang-word'), textDirection: TextDirection.rtl, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: CN.text)),
                 if (sub.isNotEmpty) Text(sub, style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w600)),
               ]),
               const SizedBox(height: 4),
               ja
-                  ? Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: CN.text, height: 1.45))
+                  ? Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 14, color: CN.text, height: 1.45))
                   : Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: JaText.style(size: 13.5, color: CN.text)),
               const SizedBox(height: 6),
               _RegisterRow(entry: e, ja: ja),
@@ -564,7 +564,8 @@ class SlangDetail extends StatelessWidget {
       child: RubyLabel(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
     );
     Widget jaText(String t, {double size = 16}) => Text(t, style: JaText.style(size: size, color: CN.text));
-    Widget faText(String t, {double size = 15}) => Text(t, style: TextStyle(fontSize: size, color: CN.text, height: 1.6));
+    // Persian content is always laid out right-to-left (punctuation at the right end) even inside the Japanese side's LTR UI
+    Widget faText(String t, {double size = 15}) => Text(t, textDirection: TextDirection.rtl, style: TextStyle(fontSize: size, color: CN.text, height: 1.6));
     return ListView(
       key: const Key('slang-detail'),
       controller: controller,
@@ -575,7 +576,7 @@ class SlangDetail extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               ja
                   ? Text(e.word, style: JaText.style(size: 32, weight: FontWeight.w800, color: CN.text))
-                  : Text(e.word, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: CN.text)),
+                  : Text(e.word, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: CN.text)),
               const SizedBox(height: 2),
               if (ja) ...[
                 if (e.reading != e.word) Text(e.reading, key: const Key('slang-reading'), style: JaText.style(size: 15, color: CN.textDim)),
@@ -678,7 +679,7 @@ class _EquivBox extends StatelessWidget {
           style: TextStyle(fontSize: 13.5, color: CN.textDim, height: 1.5));
     } else if (ja) {
       body = Row(children: [
-        Expanded(child: Text(q.text, key: const Key('slang-equiv'), style: TextStyle(fontSize: 16, color: CN.text, height: 1.6, fontWeight: FontWeight.w700))),
+        Expanded(child: Text(q.text, key: const Key('slang-equiv'), textDirection: TextDirection.rtl, style: TextStyle(fontSize: 16, color: CN.text, height: 1.6, fontWeight: FontWeight.w700))),
         FaSpeakButton(q.text, size: 30),
       ]);
     } else {
