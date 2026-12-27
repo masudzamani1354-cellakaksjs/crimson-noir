@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
 import '../../audio/packs.dart';
+import '../../core/connectivity/connectivity_service.dart' show guardedConnectivity;
 import '../../core/widgets/cn_widgets.dart';
 
 String faMb(int bytes) => '${faDigits((bytes / (1024 * 1024)).toStringAsFixed(1)).replaceAll('.', '٫')} مگابایت';
@@ -15,7 +16,8 @@ String faMb(int bytes) => '${faDigits((bytes / (1024 * 1024)).toStringAsFixed(1)
 /// True when the phone is on mobile data (not Wi-Fi/ethernet). Unknown → false.
 Future<bool> onMobileData() async {
   try {
-    final r = await Connectivity().checkConnectivity();
+    final r = await guardedConnectivity(() => Connectivity().checkConnectivity());
+    if (r == null) return false;
     return r.contains(ConnectivityResult.mobile) && !r.contains(ConnectivityResult.wifi) && !r.contains(ConnectivityResult.ethernet);
   } catch (_) {
     return false;

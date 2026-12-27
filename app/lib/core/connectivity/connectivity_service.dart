@@ -93,11 +93,7 @@ class ConnectivityService extends ChangeNotifier {
       _changes ??= c.onConnectivityChanged.map(_anyUp);
       _check ??= () async => _anyUp(await c.checkConnectivity());
     }
-    try {
-      _deviceOnline = await _check!();
-    } catch (_) {
-      _deviceOnline = true;
-    }
+    _deviceOnline = await guardedConnectivity(_check!) ?? true;
     notifyListeners();
     // Linux: connectivity_plus asks NetworkManager over D-Bus when the stream is first listened to, from an async
     // callback whose failure (no NetworkManager: minimal desktops, containers, CI) is not delivered to the stream but
@@ -194,4 +190,23 @@ class ConnectivityService extends ChangeNotifier {
     _backOnline.close();
     super.dispose();
   }
+}
+
+/// Runs a connectivity_plus call so that its failure can never escape as an uncaught error. On Linux the plugin asks
+/// NetworkManager over the system D-Bus, and without one (containers, CI, minimal systems, WSL) the error is thrown from
+/// an async callback that `await` + try/catch does not see. Null when it failed or took longer than [timeout].
+Future<T?> guardedConnectivity<T>(Future<T> Function() call, {Duration timeout = const Duration(seconds: 4)}) {
+  final done = Completer<T?>();
+  runZonedGuarded(() async {
+    try {
+      final v = await call();
+      if (!done.isCompleted) done.complete(v);
+    } catch (_) {
+      if (!done.isCompleted) done.complete(null);
+    }
+  }, (e, _) {
+    debugPrint('connectivity: device network state unavailable ($e)');
+    if (!done.isCompleted) done.complete(null);
+  });
+  return done.future.timeout(timeout, onTimeout: () => null);
 }
