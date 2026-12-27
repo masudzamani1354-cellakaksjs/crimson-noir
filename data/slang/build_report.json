@@ -1,0 +1,70 @@
+{
+ "ja": {
+  "youth": 113,
+  "school": 52,
+  "net": 108,
+  "colloq": 38,
+  "regional": 36,
+  "insult": 80,
+  "sexual": 62
+ },
+ "fa": {
+  "youth": 24,
+  "street": 5,
+  "colloquial": 44,
+  "insult": 40,
+  "sexual": 35
+ },
+ "ja_examples": {
+  "editor": 389,
+  "tatoeba": 100
+ },
+ "fa_finglish": {
+  "wiktionary": 78,
+  "editor": 70
+ },
+ "ja_reading_check": {
+  "kana": 271,
+  "jmdict+furigana": 210,
+  "jmdict": 8
+ },
+ "ja_era": {
+  "current": 487,
+  "dated": 2
+ },
+ "furigana_words": 1020,
+ "furigana_skipped_unverified": 38,
+ "furigana_skipped_words": [
+  "かぎ回っ",
+  "ぶっ飛ん",
+  "アドレス帳",
+  "サ終",
+  "スレ違い",
+  "ド下手",
+  "ポン引き",
+  "リア充",
+  "付き合っ",
+  "修",
+  "勉",
+  "卒アル",
+  "即レス",
+  "去",
+  "可愛い",
+  "呼び出さ",
+  "太刀打ち",
+  "存",
+  "年齢的",
+  "引っ込めろ",
+  "微",
+  "既読スルー",
+  "東京駅",
+  "東大卒",
+  "枠取り",
+  "渋谷",
+  "激",
+  "爆",
+  "爆誕",
+  "甲斐性",
+  "追い出さ"
+ ]
+}

@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../audio/engines/voicevox_device.dart';
 import '../audio/irodori_pack.dart';
+import '../features/slang/slang_store.dart';
 import '../audio/voice_service.dart';
 import '../features/academy/stroke_widgets.dart';
 import '../features/readings/mecari/mecari_device.dart';
@@ -45,6 +46,7 @@ class AppServices {
     _installMemoryGuard();
     final settings = await SettingsStore.load();
     IrodoriStore.serverUrl = () => settings.baseUrl;
+    SlangStore.serverUrl = () => settings.baseUrl;
     final db = await AppDatabase.open();
     final connectivity = ConnectivityService();
     final api = ApiClient(

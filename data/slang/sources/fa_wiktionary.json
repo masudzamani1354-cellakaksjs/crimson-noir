@@ -1,0 +1,2580 @@
+{
+ "خفن": {
+  "t": "خفن",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "xafan"
+  ],
+  "ipa": [
+   "ir=xafan"
+  ],
+  "defs": [
+   "{{lb|fa|slang}} [[badass]]; [[cool]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|چه خفنه|tr=če '''xafan'''-e|t=that’s so '''cool'''}}"
+  ]
+ },
+ "داف": {
+  "t": "داف",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "dâf"
+  ],
+  "ipa": [
+   "teh=dāf"
+  ],
+  "defs": [
+   "{{lb|fa|slang}} [[chick]], [[girl]] (especially an attractive one), sometimes used to mean [[bimbo]]."
+  ],
+  "ex": [
+   "#: {{coi|fa|'''داف''' سکسی|tr='''dâf'''-e seksi|t=sexy '''chick'''}}"
+  ]
+ },
+ "رل زدن": {
+  "t": "رل زدن",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "rel zadan"
+  ],
+  "ipa": [
+   "teh=rel zadan"
+  ],
+  "defs": [
+   "{{lb|fa|slang|intransitive}} to enter a relationship {{+obj|fa|:با}}"
+  ],
+  "ex": []
+ },
+ "رل": {
+  "t": "رل",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "rol",
+   "rol",
+   "rel"
+  ],
+  "ipa": [
+   "prs=rul|ir=rul",
+   "ir=rul"
+  ],
+  "defs": [
+   "[[steering wheel]]",
+   "[[role]]",
+   "{{lb|fa|informal}} romantic or sexual [[relationship]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|رابطه}}"
+  ]
+ },
+ "زرشک": {
+  "t": "زرشک",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "zerešk"
+  ],
+  "ipa": [
+   "zirišk"
+  ],
+  "defs": [
+   "[[barberry]]",
+   "{{lb|fa|slang}} [[nonsense]]!",
+   "{{lb|fa|slang}} [[oh man|Oh man]]!"
+  ],
+  "ex": [
+   "#: {{syn|fa|انبر باریس|انبرباریس|امبر باریس|امبرباریس|زارج|زارچ|tr1=anbar bâris|tr2=anbarbâris|tr3=ambar bâris|tr4=ambarbâris|tr5=zârej|tr6=zâreč}}",
+   "#: {{ux|fa|{{w|lang=fa|'''زرشک'''‌پلو}}|tr=zerešk-polow|barberry rice}}"
+  ]
+ },
+ "مخ زدن": {
+  "t": "مخ زدن",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "mox zadan"
+  ],
+  "ipa": [
+   "teh=ˈmux zadan"
+  ],
+  "defs": [
+   "{{tlb|fa|slang}} to [[hit on]], to [[hook up]]"
+  ],
+  "ex": [
+   "#: {{coa|fa|'''مخ''' کسی رو '''زدن'''|tr='''mox'''-e kasi ro '''zadan'''|t=to hit on somebody}}"
+  ]
+ },
+ "پشمام": {
+  "t": "پشمام",
+  "cats": [
+   "slang"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|slang}} an interjection of sheer [[surprise]] or [[shock]], equivalent to \"[[holy shit]]!\"."
+  ],
+  "ex": [
+   "#: {{syn|fa|بَرگام!<tr:bargâm><t:my [[leave]]s!><q:euphemistic>}}",
+   "#: {{ux|fa|حاجی پشمام!|tr=hâji '''pašmâm'''!|t='''Holy shit''' dude!}}"
+  ]
+ },
+ "پشمام ریخت": {
+  "t": "پشمام ریخت",
+  "cats": [
+   "slang"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|slang|spoken}} I was [[freaked out]]!"
+  ],
+  "ex": [
+   "#: {{syn|fa|بَرگام ریخت!<tr:bargâm rixt!><t:my [[leave]]s fell!><q:euphemistic>}}",
+   "#: {{ux|fa|حاجی اصن '''پشمام ریخت''' وقتی اینو فهمیدم!|tr=hâji asan '''pašmâm rixt''' vaqti ino fahmidam!|t=Man, I was totally '''freaked out''' when I learned about this!}}"
+  ]
+ },
+ "کات": {
+  "t": "کات",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "kât"
+  ],
+  "ipa": [
+   "teh=kāt"
+  ],
+  "defs": [
+   "[[breakup]] (of a romantic relationship)",
+   "[[cutting]] [[weight]]"
+  ],
+  "ex": []
+ },
+ "کات کردن": {
+  "t": "کات کردن",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "kât kardan"
+  ],
+  "ipa": [
+   "teh=ˈkāt kardan"
+  ],
+  "defs": [
+   "{{tlb|fa|slang}} to [[break up]]"
+  ],
+  "ex": []
+ },
+ "گرخیدن": {
+  "t": "گرخیدن",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "gorxidan"
+  ],
+  "ipa": [
+   "teh=gurxī`dan"
+  ],
+  "defs": [
+   "to get [[scared]]",
+   "to get [[shocked]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|ترسیدن<tr:tarsidan>}}"
+  ]
+ },
+ "پایه": {
+  "t": "پایه",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "pâye",
+   "pâye"
+  ],
+  "ipa": [
+   "pā`ya"
+  ],
+  "defs": [
+   "[[base]], [[basis]], [[foundation]]",
+   "{{lb|fa|linear algebra}} [[basis]]",
+   "{{lb|fa|education}} [[grade]]",
+   "any [[object]] placed under another to provide [[support]]; [[prop]], [[pole]]",
+   "{{lb|fa|slang}} someone who is usually [[in]], [[participate]]s and is willing to [[join]] and [[accompany]] friends"
+  ],
+  "ex": [
+   "#: {{syn|fa|اساس|tr=asâs|مبنا|tr2=mabnâ}}",
+   "#: {{syn|fa|تکیه‌گاه|tr=tekye-gâh}}"
+  ]
+ },
+ "پاستوریزه": {
+  "t": "پاستوریزه",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "pâstorize"
+  ],
+  "ipa": [
+   "ir=pāsturīˈza"
+  ],
+  "defs": [
+   "[[pasteurized]]",
+   "{{lb|fa|figurative|slang}} [[sheltered]], [[naive]]"
+  ],
+  "ex": [
+   "#: {{coi|fa|شیر '''پاستوریزه'''|tr=šir-e '''pâstorize'''|t='''pasteurized''' milk}}"
+  ]
+ },
+ "هلو": {
+  "t": "هلو",
+  "cats": [
+   "slang",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "{{xlit"
+  ],
+  "ipa": [
+   "ir=hulū|teh=hūlū",
+   "dari=halō"
+  ],
+  "defs": [
+   "{{lb|fa|Iran}} [[peach]]",
+   "{{lb|fa|mostly|Iran|slang}} [[stunning]], [[sexy]], [[attractive]], [[pretty]]",
+   "{{lb|fa|Dari|telephony}} [[hello]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|سلام|tr=salâm}}"
+  ]
+ },
+ "خز": {
+  "t": "خز",
+  "cats": [
+   "slang"
+  ],
+  "tr": [],
+  "ipa": [
+   "xaz"
+  ],
+  "defs": [
+   "[[fur]] (used for clothing)",
+   "{{lb|fa|archaic}} [[marten]]",
+   "{{tlb|fa|slang}} [[unfashionable]]"
+  ],
+  "ex": []
+ },
+ "گعده": {
+  "t": "گعده",
+  "cats": [
+   "slang",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "ga'de",
+   "دَورِهَمِی"
+  ],
+  "ipa": [
+   "ir=ga'`da"
+  ],
+  "defs": [
+   "{{lb|fa|Iran|slang}} a casual [[gathering]] in which people sit on the [[floor]]"
+  ],
+  "ex": [
+   "#: {{near-syn|fa|{{fa-l|دَورِهَمِی}}}}"
+  ]
+ },
+ "شلم شوربا": {
+  "t": "شلم شوربا",
+  "cats": [
+   "slang",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "šalam-šurbâ"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|slang|Iran}} [[messy]], lacking [[order]]"
+  ],
+  "ex": []
+ },
+ "سیکتیر": {
+  "t": "سیکتیر",
+  "cats": [
+   "slang",
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "ir=sīktīr"
+  ],
+  "defs": [
+   "{{lb|fa|slang|somewhat|_|vulgar}} [[screw you]], [[please]], [[fuck off]]; {{n-g|used to express annoyance or exasperation}}."
+  ],
+  "ex": []
+ },
+ "کاپوت": {
+  "t": "کاپوت",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "kâput"
+  ],
+  "ipa": [
+   "ir=kāpūt"
+  ],
+  "defs": [
+   "{{lb|fa|slang}} [[condom]]",
+   "[[hood]], [[bonnet]] (of a car)"
+  ],
+  "ex": [
+   "#: {{syn|fa|کاندوم<tr:kândom>}}"
+  ]
+ },
+ "اگزجره": {
+  "t": "اگزجره",
+  "cats": [
+   "slang",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "egzajere"
+  ],
+  "ipa": [
+   "ir=igzajira"
+  ],
+  "defs": [
+   "{{lb|fa|chiefly|Iran|slang}} [[exaggeration]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|غلوّ|tr=ġuluww / ġolovv}} "
+  ]
+ },
+ "قمپز درکردن": {
+  "t": "قمپز درکردن",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "qompoz darkardan"
+  ],
+  "ipa": [
+   "qum`puz darkar`dan"
+  ],
+  "defs": [
+   "{{lb|fa|idiomatic|slang}} to [[exaggerate]], to [[overstate]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|گزاف گفتن|tr1=gazâf goftan|لاف زدن|tr2=lâf zadan}}"
+  ]
+ },
+ "آچار به دست": {
+  "t": "آچار به دست",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "āčār-be-dast"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|slang}} a person with [[hands-on]] mentality or a [[practical]] or highly [[skilled]] person"
+  ],
+  "ex": []
+ },
+ "رخ عقاب گرفتن": {
+  "t": "رخ عقاب گرفتن",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "rox-e 'oqâb gereftan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|idiomatic|slang}} to get a [[smug]] look, to [[turn up one's nose]]"
+  ],
+  "ex": []
+ },
+ "هات": {
+  "t": "هات",
+  "cats": [
+   "slang"
+  ],
+  "tr": [
+   "hât"
+  ],
+  "ipa": [
+   "teh=hāt"
+  ],
+  "defs": [
+   "{{tlb|fa|slang}} [[hot]], [[sexy]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|اون خیلی هاته.|tr=un xeyli '''hât'''-e.|t=He/she's very '''hot'''.}}"
+  ]
+ },
+ "فمبوی": {
+  "t": "فمبوی",
+  "cats": [
+   "slang"
+  ],
+  "tr": [],
+  "ipa": [
+   "ir=fimbuy"
+  ],
+  "defs": [
+   "{{lb|fa|slang}} [[femboy]]"
+  ],
+  "ex": []
+ },
+ "علف": {
+  "t": "علف",
+  "cats": [
+   "slang"
+  ],
+  "tr": [],
+  "ipa": [
+   "a`laf"
+  ],
+  "defs": [
+   "[[fodder]], [[provender]], [[grass]], [[hay]]",
+   "[[weed]] (unwanted plant growing at a misplaced location)",
+   "{{lb|fa|slang}} [[cannabis]], [[weed]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|اسپست|tr=aspast|واش|tr2=vâš}}",
+   "#: {{syn|fa|گل|tr=gol|بنگ|tr2=bang}}"
+  ]
+ },
+ "ساقی": {
+  "t": "ساقی",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "sâqi"
+  ],
+  "ipa": [
+   "sā`qī"
+  ],
+  "defs": [
+   "[[cupbearer]]",
+   "{{lb|fa|colloquial|Iran}} [[drug dealer]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|موادفروش|tr=mavâd-foruš|فروشنده مواد مخدر|tr2=forušande-ye mavâdd-e moxadder}}"
+  ]
+ },
+ "سوتی دادن": {
+  "t": "سوتی دادن",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "suti dâdan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|colloquial|Iran}} To [[give away]] {{gloss|To unintentionally reveal a secret, divulge undisclosed information, or expose someone.}}"
+  ],
+  "ex": []
+ },
+ "جیم زدن": {
+  "t": "جیم زدن",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "jim zadan"
+  ],
+  "ipa": [
+   "ir=ˈjīm zadan"
+  ],
+  "defs": [
+   "to [[sneak]] [[away]]; to [[escape]]",
+   "to [[play hooky]]; to [[play truant]]"
+  ],
+  "ex": []
+ },
+ "خالی بستن": {
+  "t": "خالی بستن",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "xâli bastan"
+  ],
+  "ipa": [
+   "ir=xālī bastan"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial|Iran}} to [[lie]], to [[deceive]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|لاف زدن|دروغ گفتن|tr1=lâf zadan|tr2=doruġ goftan}}"
+  ]
+ },
+ "کف کردن": {
+  "t": "کف کردن",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "kaf kardan"
+  ],
+  "ipa": [],
+  "defs": [
+   "to [[foam]] or [[froth]]",
+   "{{lb|fa|figurative|colloquial}} to get [[amazed]] or [[stunned]]",
+   "{{lb|fa|figurative|colloquial}} to get [[fed up]]"
+  ],
+  "ex": [
+   "#: ''{{lang|fa|دیگه '''کف کردم''' بس که خوندم!}}''",
+   "#:: ''dige '''kaf kardam''' bas ke xundam!''"
+  ]
+ },
+ "کفری": {
+  "t": "کفری",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "kofri",
+   "کُفْر",
+   "ـِی"
+  ],
+  "ipa": [
+   "ir=kuf`rī"
+  ],
+  "defs": [
+   "[[blasphemous]]",
+   "{{lb|fa|colloquial}} [[angry]], [[furious]], having [[lose|lost]] one's [[temper]]"
+  ],
+  "ex": []
+ },
+ "کنفت": {
+  "t": "کنفت",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "keneft"
+  ],
+  "ipa": [
+   "ki`nift"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial}} [[embarrassed]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|سنف<tr:sanaf><q:Dari>}}"
+  ]
+ },
+ "لفت دادن": {
+  "t": "لفت دادن",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "left dâdan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|Iran|colloquial}} to [[delay]]"
+  ],
+  "ex": []
+ },
+ "دول دادن": {
+  "t": "دول دادن",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "daval dâdan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|Iran|colloquial}} to [[put off]], [[temporize]], [[delay]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|سردواندن<tr:sar-davândan>}}"
+  ]
+ },
+ "ساپورت کردن": {
+  "t": "ساپورت کردن",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "sâport kardan"
+  ],
+  "ipa": [
+   "teh=sāˈpurt kardan"
+  ],
+  "defs": [
+   "{{tlb|fa|transitive|colloquial}} to [[support]] (various senses)"
+  ],
+  "ex": [
+   "#: {{ux|fa|بعد از طلاق درآمدش هزینه‌هاشو '''ساپورت نمی‌کرد'''.|tr=ba'd az talâq darâmad-eš hazine-hâ-š-o '''sâport ne-mi-kard'''.|t=After the divorce, her income did not '''support''' her living expenses.}}"
+  ]
+ },
+ "سینگل": {
+  "t": "سینگل",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "singel"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|informal}} [[single]] {{gloss|Not married or (in modern times) not involved in a romantic relationship without being married or not dating anyone exclusively}}"
+  ],
+  "ex": [
+   "#: {{syn|fa|مجرد<tr:mojarrad><t:unmarried>}}"
+  ]
+ },
+ "ماچ": {
+  "t": "ماچ",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [],
+  "ipa": [
+   "māč|haz=māx"
+  ],
+  "defs": [
+   "{{lb|fa|informal}} [[kiss]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|بوس<tr:bus>|بوسه<tr:buse>}}"
+  ]
+ },
+ "خرپول": {
+  "t": "خرپول",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "xarpul"
+  ],
+  "ipa": [
+   "xarˈpūl"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial}} [[rich]] [[person]]"
+  ],
+  "ex": []
+ },
+ "ژیگول": {
+  "t": "ژیگول",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "žigul"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|colloquial}} [[dandy]], [[beau]]"
+  ],
+  "ex": [
+   "#: {{nsyn|fa|فکلی<tr:fokoli><t:westernised dandy>}}"
+  ]
+ },
+ "قبراق": {
+  "t": "قبراق",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "qebrâq"
+  ],
+  "ipa": [
+   "qib`rāq"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial}} [[vigorous]]"
+  ],
+  "ex": []
+ },
+ "تعارف تیکه پاره کردن": {
+  "t": "تعارف تیکه پاره کردن",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "ta'ârof tikke pâre kardan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|idiomatic|informal}} to practice [[taarof]] in an [[excessive]] manner"
+  ],
+  "ex": []
+ },
+ "حوصله سر رفتن": {
+  "t": "حوصله سر رفتن",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "howsele sar raftan"
+  ],
+  "ipa": [
+   "ir=hawsiˈla sar rafˈtan"
+  ],
+  "defs": [
+   "{{lb|fa|informal|with possessive enclitic}} to become [[bored]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|چی کار کنم '''حوصلم سر رفته'''؟|tr=či kâr konam '''howsala-m sar rafte'''?|t=What do I do now that '''I'm bored'''?|ll=<<colloquial>> <<Iranian>>}}"
+  ]
+ },
+ "در رفتن": {
+  "t": "در رفتن",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "dar raftan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|informal}} to [[get away]] (to [[escape]])"
+  ],
+  "ex": [
+   "#: {{syn|fa|فرار کردن<tr:farâr kardan>}}",
+   "#: {{lang|fa|نتونستیم دزد و پیدا کنیم قبل از اینکه در رفت.}}"
+  ]
+ },
+ "ماست‌مالی": {
+  "t": "ماست‌مالی",
+  "cats": [
+   "Iranian Persian",
+   "informal terms"
+  ],
+  "tr": [
+   "لَاپُوشَانِی"
+  ],
+  "ipa": [
+   "ir=māstmāˈlī|teh=māsmā`lī"
+  ],
+  "defs": [
+   "[[cover-up]] {{gl|i.e. of a problem}}",
+   "a [[mess]]ed up or [[badly]] done [[job]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|{{fa-l|لَاپُوشَانِی}}}}"
+  ]
+ },
+ "بند «پ»": {
+  "t": "بند «پ»",
+  "cats": [
+   "Iranian Persian",
+   "informal terms"
+  ],
+  "tr": [],
+  "ipa": [
+   "ir=band-i `pa"
+  ],
+  "defs": [
+   "{{lb|fa|Iran|informal|humorous|sarcastic}} [[paragraph|Paragraph]] (p) (a [[fictional]] [[clause]] used as a reference to [[cronyism]])."
+  ],
+  "ex": [
+   "#: {{ux|fa|چطوری تونستی تو اون اداره استخدام بشی؟<br>طبق '''بند پ'''.|tr=četori tunesti tu un edâre estexdâm beši?<br>tebq-e '''band-e pe'''.|t=How did you manage to get employed by that office?<br>Per the '''Paragraph (p)'''.}}"
+  ]
+ },
+ "توپیدن": {
+  "t": "توپیدن",
+  "cats": [
+   "Iranian Persian",
+   "informal terms"
+  ],
+  "tr": [
+   "tupidan"
+  ],
+  "ipa": [
+   "ir=tūpīdan"
+  ],
+  "defs": [
+   "{{lb|fa|Iran}} To [[assault]] [[verbally]]. To [[badmouth]]."
+  ],
+  "ex": []
+ },
+ "چاپیدن": {
+  "t": "چاپیدن",
+  "cats": [
+   "Iranian Persian",
+   "informal terms"
+  ],
+  "tr": [
+   "čâpidan"
+  ],
+  "ipa": [
+   "ir=čāpīdan"
+  ],
+  "defs": [
+   "{{lb|fa|Iran}} to [[swindle]], to [[scam]]"
+  ],
+  "ex": []
+ },
+ "داغون": {
+  "t": "داغون",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "dâġun"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|Iran|colloquial}} [[wrecked]], [[destroyed]], [[broken]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|پاشخورده|tr=pâš-xurda|q=colloquial Dari|ازهم پاشیده|tr2=az ham pâšide|فروپاشی شده|tr3=forupâši šode|تباه|tr4=tabâh}}"
+  ]
+ },
+ "ایول": {
+  "t": "ایول",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [],
+  "ipa": [
+   "teh=ay`wal"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial}} [[bravo]], [[good job]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|آفرین<tr:âfarin>}}"
+  ]
+ },
+ "آبجی": {
+  "t": "آبجی",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "âbji"
+  ],
+  "ipa": [
+   "ir=āb`jī"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial}} [[sister]] (either older or younger)"
+  ],
+  "ex": [
+   "#: {{syn|fa|خواهر<tr:xâhar>}}"
+  ]
+ },
+ "داداش": {
+  "t": "داداش",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "dâdâš"
+  ],
+  "ipa": [
+   "dā`dāš"
+  ],
+  "defs": [
+   "{{lb|fa|very|_|informal}} [[brother]]",
+   "{{lb|fa|very|_|informal|in the|_|vocative}} [[dude]], [[bro]]. Used to address a [[young]] [[male]] [[friend]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|بیادر<tr:biyâdar><q:Dari>}}"
+  ]
+ },
+ "دست شما درد نکنه": {
+  "t": "دست شما درد نکنه",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|idiomatic|colloquial}} [[thank you]]"
+  ],
+  "ex": []
+ },
+ "ولش کن": {
+  "t": "ولش کن",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "veleš kon"
+  ],
+  "ipa": [
+   "wiliš kun"
+  ],
+  "defs": [
+   "{{lb|fa|idiomatic|colloquial}} [[forget it]], [[never mind]]",
+   "{{&lit|fa|ول کردن}}"
+  ],
+  "ex": []
+ },
+ "نه بابا": {
+  "t": "نه بابا",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|informal}} [[no way]]!, [[hell no]]!"
+  ],
+  "ex": []
+ },
+ "نه پس": {
+  "t": "نه پس",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [],
+  "ipa": [
+   "na-pas"
+  ],
+  "defs": [
+   "{{lb|fa|informal|sarcastic}} no; [[really#Interjection|really]] ({{n-g|indicating that what another person has said was [[obvious]] and [[unnecessary]]}})"
+  ],
+  "ex": [
+   "#: {{ux|fa|"
+  ]
+ },
+ "یهو": {
+  "t": "یهو",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [],
+  "ipa": [
+   "ir=ya%`haw|teh=ya%`hu"
+  ],
+  "defs": [
+   "[[suddenly]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|یکدفعه<tr:yekdaf'e>|ناگهان<tr:nâgahân>}}"
+  ]
+ },
+ "یهویی": {
+  "t": "یهویی",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "yahuyī"
+  ],
+  "ipa": [
+   "yahu`yī"
+  ],
+  "defs": [
+   "{{lb|fa|informal}} [[suddenly]]"
+  ],
+  "ex": []
+ },
+ "چرت و پرت": {
+  "t": "چرت و پرت",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "čart-o-part"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|informal}} [[nonsense]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|چرت<tr:čart>|چرند<tr:čarand>|شر و ور<tr:šer-o-ver>|کسشعر<tr:koseše'r>}}"
+  ]
+ },
+ "شر و ور": {
+  "t": "شر و ور",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "šer-o-ver"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|informal}} [[nonsense]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|چرت<tr:čert>|چرت و پرت<tr:čert-o-pert>|کسشعر<tr:koseše'r>}}"
+  ]
+ },
+ "بیخودی": {
+  "t": "بیخودی",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "bixodi",
+   "bixodi"
+  ],
+  "ipa": [
+   "bē.xwadī"
+  ],
+  "defs": [
+   "{{lb|fa|informal}} [[unnecessary]], [[needless]]",
+   "{{lb|fa|informal}} [[unnecessarily]], [[needlessly]]",
+   "{{lb|fa|Sufism}} [[selflessness]] (More than mere selflessness, it describes a state of ecstasy and joyous intoxication resulting from a state of unity with God.)"
+  ],
+  "ex": []
+ },
+ "تند تند": {
+  "t": "تند تند",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [],
+  "ipa": [
+   "tund-ˈtund|teh=tunˈtun"
+  ],
+  "defs": [
+   "{{lb|fa|informal}} [[quickly]], [[hurriedly]]"
+  ],
+  "ex": [
+   "#: {{ant|fa|آرام آرام|tr1=ârâm ârâm|آهسته آهسته|tr2=âheste âheste|گاماس گاماس|tr3=gâmâs gâmâs}}"
+  ]
+ },
+ "یواش یواش": {
+  "t": "یواش یواش",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|informal}} [[gradually]], [[slowly]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|آرام آرام|tr1=ârâm ârâm|آهسته آهسته|tr2=âheste âheste|گاماس گاماس|tr3=gâmâs gâmâs}}",
+   "#: {{antonyms|fa|تند تند|tr=tond tond}}"
+  ]
+ },
+ "اکیپ": {
+  "t": "اکیپ",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [],
+  "ipa": [
+   "ir=ikīp"
+  ],
+  "defs": [
+   "{{lb|fa|informal}} team, group, [[gang]]"
+  ],
+  "ex": []
+ },
+ "هم‌پالکی": {
+  "t": "هم‌پالکی",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "hampâla(e)ki"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|dated}} People who travel together in a [[wagon]], travelling [[companion]]s.",
+   "{{lb|fa|informal}} a [[chum]], a [[pal]]."
+  ],
+  "ex": []
+ },
+ "فکسنی": {
+  "t": "فکسنی",
+  "cats": [
+   "informal terms"
+  ],
+  "tr": [
+   "fakas(s)ani"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|informal}} in poor condition, [[feeble]], [[rickety]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|زهواردررفته|tr1=zehvâr-dar-rafte|زپرتی|tr2=zeperti}}"
+  ]
+ },
+ "کیف کردن": {
+  "t": "کیف کردن",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "keyf kardan"
+  ],
+  "ipa": [
+   "kayf kar`dan"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial}} to [[enjoy]]"
+  ],
+  "ex": []
+ },
+ "شوت": {
+  "t": "شوت",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "šut",
+   "šut"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|soccer}} [[shot]], [[kick]]",
+   "{{lb|fa|Iran|colloquial}} [[crazy]], [[weirdo]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|پرتافت|tr=partâft}}"
+  ]
+ },
+ "چلمن": {
+  "t": "چلمن",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [],
+  "ipa": [
+   "teh=čulman"
+  ],
+  "defs": [
+   "{{lb|fa|Iran|colloquial}} [[fool]], [[simpleton]]"
+  ],
+  "ex": []
+ },
+ "دبنگ": {
+  "t": "دبنگ",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [
+   "dabang",
+   "dabang"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|colloquial|Iran}} [[dumb]]",
+   "[[dummy]] (stupid person)"
+  ],
+  "ex": []
+ },
+ "کصخل": {
+  "t": "کصخل",
+  "cats": [
+   "derogatory terms",
+   "Iranian Persian"
+  ],
+  "tr": [],
+  "ipa": [
+   "ir=kusxul"
+  ],
+  "defs": [
+   "{{lb|fa|derogatory|Iran}} [[dumbass]], [[idiot]]"
+  ],
+  "ex": []
+ },
+ "عوضی": {
+  "t": "عوضی",
+  "cats": [
+   "offensive terms"
+  ],
+  "tr": [
+   "'avazi"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|archaic}} [[changeling]]",
+   "{{lb|fa|offensive}} [[obnoxious]], [[sly]], [[devious]], [[unscrupulous]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|تخمِ جن|tr=toxm-e jen}}"
+  ]
+ },
+ "ببو": {
+  "t": "ببو",
+  "cats": [
+   "offensive terms"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|offensive}} [[stupid]]",
+   "{{lb|fa|offensive}} [[incompetent]]",
+   "{{lb|fa|regional}} [[baby]]"
+  ],
+  "ex": []
+ },
+ "دهاتی": {
+  "t": "دهاتی",
+  "cats": [
+   "derogatory terms"
+  ],
+  "tr": [],
+  "ipa": [
+   "dihāˈtī|tg=dēhāˈtī"
+  ],
+  "defs": [
+   "[[villager]]; [[rural]] person {{n-g|(as opposed to one who lives in an urban area)}}",
+   "{{lb|fa|derogatory}} [[uncivilised]]; [[uneducated]]; [[simple-minded]]"
+  ],
+  "ex": []
+ },
+ "خر": {
+  "t": "خر",
+  "cats": [
+   "vulgarities",
+   "derogatory terms",
+   "offensive terms",
+   "Iranian Persian",
+   "ethnic slurs"
+  ],
+  "tr": [],
+  "ipa": [
+   "xar"
+  ],
+  "defs": [
+   "{{lb|fa|animal|_|name|or|vulgar}} [[donkey]], [[ass]]",
+   "[[fool]]",
+   "{{n-g|in compounds meaning big, large}}",
+   "{{lb|fa|Iran|derogatory|offensive|ethnic slur}} someone of [[Turkic]] origin, such as an [[Azerbaijani]]"
+  ],
+  "ex": []
+ },
+ "حیوان": {
+  "t": "حیوان",
+  "cats": [
+   "offensive terms"
+  ],
+  "tr": [
+   "جَانْوَر",
+   "حَیَات"
+  ],
+  "ipa": [
+   "hay`vān"
+  ],
+  "defs": [
+   "[[animal]]",
+   "{{lb|fa|offensive}} [[beast]], [[brute]]; person who behaves [[wildly]]",
+   "{{lb|fa|literary}} [[life]], [[vital force]]; {{lb|fa|in particular}} [[eternal]] [[life]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|{{fa-l|جَانْوَر}}}}",
+   "#: {{coa|fa|حیوان وحشی|tr='''heyvân'''-e vahši|t=wild '''animal'''}}"
+  ]
+ },
+ "سگ": {
+  "t": "سگ",
+  "cats": [
+   "derogatory terms"
+  ],
+  "tr": [
+   "بَچَّهٔ سَگ! خَرِی یَا آدَمِی؟",
+   "sag",
+   "sag"
+  ],
+  "ipa": [
+   "sag"
+  ],
+  "defs": [
+   "[[dog]]",
+   "{{lb|fa|taxonomy}} [[Canis]]",
+   "{{lb|fa|derogatory|a person}} [[dog]], [[wretch]] {{gl|[[annoying]], [[worthless]], or [[reprehensible]] person}}"
+  ],
+  "ex": [
+   "#: {{ux|fa|'''سگ''' من تندتر از سگ تو می‌دوه.|tr='''sag'''-e man tond-tar az sag-e to mi-dave.|My '''dog''' runs faster than yours.}}",
+   "#: {{ux|fa|بچه سگ! خری یا آدمی؟|tr={{fa-xlit|بَچَّهٔ سَگ! خَرِی یَا آدَمِی؟}}|t=You child of dogs! Are you a donkey (idiot) or a human?}}"
+  ]
+ },
+ "خاک بر سر": {
+  "t": "خاک بر سر",
+  "cats": [
+   "offensive terms"
+  ],
+  "tr": [],
+  "ipa": [
+   "ˈxāk bar ˈsar"
+  ],
+  "defs": [
+   "{{lb|fa|figurative}} [[wretched]]; [[miserable]]; in [[extreme]] [[grief]]",
+   "{{lb|fa|offensive}} {{n-g|Used in strong insults.}}"
+  ],
+  "ex": [
+   "#: {{ux|fa|'''خاک بر سر'''م.|tr='''xâk bar sar'''-am.|t=I should go kill myself.|lit='''Dust on''' my '''head'''.|footer=(e.g. after making a serious mistake)}}",
+   "#: {{ux|fa|خاک بر سر تو!|tr='''xâk bar sar'''-e to!|t=Go kill yourself!|lit='''Dust on''' your '''head'''!}}"
+  ]
+ },
+ "اندازه گاو فهمیدن": {
+  "t": "اندازه گاو فهمیدن",
+  "cats": [
+   "derogatory terms",
+   "informal terms"
+  ],
+  "tr": [
+   "andâze-ye gâv fahmidan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|informal|pejorative}} (usually in the [[negative]]) to be [[dumb as a bag of hammers]], [[thick as a brick]]"
+  ],
+  "ex": []
+ },
+ "از بیخ عرب بودن": {
+  "t": "از بیخ عرب بودن",
+  "cats": [
+   "offensive terms",
+   "colloquialisms"
+  ],
+  "tr": [],
+  "ipa": [
+   "az bēx 'arab būdan"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial|offensive}} to [[not]] [[know]] [[at all]],  to find [[all Greek to me|all Greek to one]], to be [[stupid]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|تو تاریخ از بیخ عرب بودم.|tr=tu târix '''az bix 'arab budam'''.|t='''I was a total ignoramus''' about history.}}"
+  ]
+ },
+ "بی‌عرضه": {
+  "t": "بی‌عرضه",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "بی-",
+   "عُرْضَه",
+   "بی‌هُنَر"
+  ],
+  "ipa": [
+   "bē-ur`za"
+  ],
+  "defs": [
+   "{{tlb|fa|colloquial}} [[incompetent]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|{{fa-l|بی‌هُنَر}}}}",
+   "#: {{ux|fa|دفتر خاطرات یک بچه '''بی‌عرضه'''|tr=daftar-e xâterât-e yek bačče-ye '''bi-orze'''|t={{w|Diary of a Wimpy Kid|Diary of a '''Wimpy''' Kid}}}}"
+  ]
+ },
+ "جلب": {
+  "t": "جلب",
+  "cats": [
+   "derogatory terms"
+  ],
+  "tr": [
+   "jalb",
+   "jalab",
+   "jalab"
+  ],
+  "ipa": [
+   "jalb",
+   "ja`lab"
+  ],
+  "defs": [
+   "[[draw]]ing, [[attract]]ing",
+   "[[procuring]], [[acquiring]]",
+   "{{lb|fa|derogatory}} [[slut]], [[whore]]",
+   "{{tlb|fa|obsolete}} [[tumult]], [[shout]]"
+  ],
+  "ex": [
+   "#: {{coi|fa|'''جلب''' توجه|tr='''jalb'''-e tavajjoh|t='''drawing''' attention}}",
+   "#: {{coi|fa|'''جلب''' محبت|tr='''jalb'''-e mohabbat|t='''attracting''' love}}"
+  ]
+ },
+ "هرجایی": {
+  "t": "هرجایی",
+  "cats": [
+   "derogatory terms"
+  ],
+  "tr": [
+   "هَرْجَائِی",
+   "هَرْجَا",
+   "ـیِی"
+  ],
+  "ipa": [
+   "harjāˈyī",
+   "harˈjāyī"
+  ],
+  "defs": [
+   "[[vagrant]], [[wandering]], [[itinerant]]",
+   "{{lb|fa|derogatory}} [[slutty]], [[whorish]], [[loose]]",
+   "[[wherever]]"
+  ],
+  "ex": []
+ },
+ "عقب‌افتاده": {
+  "t": "عقب‌افتاده",
+  "cats": [
+   "offensive terms"
+  ],
+  "tr": [
+   "عَقَب اَفْتَادَه//عَقَب اُفْتَادَه",
+   "عَقَب اَفْتَادَن//عَقَب اُفْتَادَن",
+   "عَقَب‌مَانْدَه"
+  ],
+  "ipa": [
+   "ir=aˈqab-uftāˈda|dari=aˈqab-aftāˈda"
+  ],
+  "defs": [
+   "{{lb|fa|<<offensive>>}} [[retarded]]",
+   "[[undeveloped]], [[backward]]",
+   "{{inflection of|fa|عقب افتادن||past participle|tr={{fa-xlit|عَقَب اَفْتَادَن//عَقَب اُفْتَادَن}}|t=to fall back}}"
+  ],
+  "ex": [
+   "#: {{syn|fa|{{fa-l|عَقَب‌مَانْدَه}}}}"
+  ]
+ },
+ "پفیوز": {
+  "t": "پفیوز",
+  "cats": [
+   "vulgarities",
+   "derogatory terms"
+  ],
+  "tr": [
+   "pof(i)yuz"
+  ],
+  "ipa": [
+   "puf(i)yōz"
+  ],
+  "defs": [
+   "{{lb|fa|obsolete}} [[lazy]], [[weak]]",
+   "{{lb|fa|obsolete}} [[cuckold]]",
+   "{{lb|fa|vulgar|derogatory}} [[pathetic]], [[worthless]], [[incompetent]]",
+   "{{R:Dehkhoda}}",
+   "Sadeghi, Ali Ashraf. “Pazhūheshhā-ye Loghavī: Goyārande yā Goyāzande, Pofyūz, Pāpey Shodan, Esqāt, Esqātī, Asqāt, Shoghāl, Shaghād.” Farhangnevīsī, no. 8 (1393).[https://web.archive.org/web/20200211141609/http://ensani.ir/file/download/article/20141211105146-9547-118.pdf] Page 99."
+  ],
+  "ex": [
+   "#: {{ux|fa|مرتیکه‌ی '''پُفیوز''' منو راه نداد تو!|tr=martike-ye '''pofiyuz''' man-o râh nadâd tu!|t=That '''worthless''' piece of shit didn't let me in!}}"
+  ]
+ },
+ "کله کیری": {
+  "t": "کله کیری",
+  "cats": [
+   "slang",
+   "vulgarities",
+   "derogatory terms",
+   "offensive terms",
+   "colloquialisms"
+  ],
+  "tr": [
+   "kalle kiri"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|colloquial|pejorative|slang}} [[angry]], [[pissed off]], [[furious]]",
+   "{{lb|fa|derogatory|vulgar|offensive|slang}} [[dickhead]], [[annoying]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|'''کله‌اش کیری''' بود، زد زیر همه چی.|He lost his shit, he trashed everything.",
+   "#: {{ux|fa|بعد از بازی '''کله‌اش کیری''' شد و تلویزیونو شکست.|After the match he got super pissed and smashed the TV.|tr=ba'd az bâzi kalle-aš kiri šod va televizyono šekast}}"
+  ]
+ },
+ "کیری": {
+  "t": "کیری",
+  "cats": [
+   "vulgarities",
+   "derogatory terms"
+  ],
+  "tr": [
+   "kiri"
+  ],
+  "ipa": [
+   "ir=kīrī"
+  ],
+  "defs": [
+   "{{lb|fa|pejorative|vulgar}} [[dickish]], [[shitty]], [[crappy]], [[worthless]], [[annoying]], [[boring]], [[unpleasant]]."
+  ],
+  "ex": []
+ },
+ "کسشعر": {
+  "t": "کسشعر",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "koseše'r,kosše'r",
+   "kos(e)še'r"
+  ],
+  "ipa": [
+   "kusi`ši'r,kus`ši'r"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[bullshit]]",
+   "{{lb|fa|vulgar}} [[bullshit]], [[absurd]], [[awful]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|[[شدن|میشه]] [[لطفا|لُطفاً]] [[اینقدر|اینقَدر]] '''کُسِشِعر''' َ[[گفتن|نَگی]]؟|tr=mi-še lotfan inqadr '''koseše'r''' nagi?|Would you please stop saying so much '''bullshit'''?}}",
+   "#: {{ux|fa|[[تو|توَ]] [[در|دَر]] [[زمینه|زَمینِهٔ]] '''کُسِشِعر''' [[گفتن|گُفتَن]] [[استعداد|اِستِعداد]] خارِق‌اُلعاده‌ای [[داشتن|داری]]|tr=to dar zamine-ye '''koseše'r''' goftan este'dâd-e xâreq-ol-'âdde-i dâri|You have an extraordinary talent for talking '''bullshit'''}}"
+  ]
+ },
+ "کس‌دست": {
+  "t": "کس‌دست",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "kusˈdast"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[clumsy]], [[inept]]"
+  ],
+  "ex": []
+ },
+ "کون‌گشاد": {
+  "t": "کون‌گشاد",
+  "cats": [
+   "slang",
+   "vulgarities"
+  ],
+  "tr": [
+   "kun-gošâd",
+   "kun-gošâd"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|slang|vulgar}} [[lazy ass]]",
+   "{{lb|fa|slang|vulgar}} [[lazy ass]]"
+  ],
+  "ex": []
+ },
+ "مادر جنده": {
+  "t": "مادر جنده",
+  "cats": [
+   "slang",
+   "vulgarities",
+   "derogatory terms",
+   "offensive terms"
+  ],
+  "tr": [
+   "mâdar jende"
+  ],
+  "ipa": [
+   "ir=mādar jinda"
+  ],
+  "defs": [
+   "{{lb|fa|slang|vulgar|offensive|derogatory|}} [[motherfucker]]"
+  ],
+  "ex": []
+ },
+ "مادر کسده": {
+  "t": "مادر کسده",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "mâdar kos-deh"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} [[son of a bitch]]"
+  ],
+  "ex": []
+ },
+ "خارکسه": {
+  "t": "خارکسه",
+  "cats": [
+   "slang",
+   "vulgarities",
+   "derogatory terms",
+   "offensive terms"
+  ],
+  "tr": [
+   "khârkose"
+  ],
+  "ipa": [
+   "ir=khārkose"
+  ],
+  "defs": [
+   "{{lb|fa|slang|vulgar|offensive|derogatory|}} [[sisterfucker]]"
+  ],
+  "ex": []
+ },
+ "حرام‌زاده": {
+  "t": "حرام‌زاده",
+  "cats": [
+   "vulgarities",
+   "derogatory terms"
+  ],
+  "tr": [
+   "{{fa-xlit",
+   "حَرَامْ زَادَه",
+   "حَرَامْزَادَه"
+  ],
+  "ipa": [
+   "harām zāda|teh=harūm zāda"
+  ],
+  "defs": [
+   "[[illegitimate]] child, [[bastard]]",
+   "{{lb|fa|derogatory|vulgar}} [[son of a bitch]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|{{fa-l|روسْپِی‌زَادَه}}|{{fa-l|سُنْدَرَه}}|{{fa-l|پَ%دَرْسوخْتَه}}}}"
+  ]
+ },
+ "کس‌کش": {
+  "t": "کس‌کش",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "ir=kus-ka%š"
+  ],
+  "defs": [
+   "[[pimp]]",
+   "[[cuckold]]",
+   "[[whore]]"
+  ],
+  "ex": []
+ },
+ "جاکش": {
+  "t": "جاکش",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "kus-ka%š"
+  ],
+  "ipa": [
+   "jā`ka%š"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[cuckold]], [[pimp]]",
+   "{{lb|fa|Dari}} [[mover]]"
+  ],
+  "ex": []
+ },
+ "دیوث": {
+  "t": "دیوث",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "dayyūs"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[cuckold]]",
+   "{{lb|fa|vulgar}} [[pimp]]"
+  ],
+  "ex": []
+ },
+ "گور بابات": {
+  "t": "گور بابات",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "gōre bā`bāt"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[fuck you]], [[eat shit]]"
+  ],
+  "ex": []
+ },
+ "کیرم دهنت": {
+  "t": "کیرم دهنت",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} [[fuck off]], [[screw you]], [[up yours]], [[fuck you]]"
+  ],
+  "ex": []
+ },
+ "گه": {
+  "t": "گه",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "goh"
+  ],
+  "ipa": [
+   "ir=guh"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[shit]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|عن|tr='an}}"
+  ]
+ },
+ "ریدم": {
+  "t": "ریدم",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "ir=rī`dam"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[what the fuck]], [[WTF]]",
+   "{{inflection of|fa|ریدن|tr=ridan||1|s|past|indicative}}"
+  ],
+  "ex": []
+ },
+ "ریدن": {
+  "t": "ریدن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "rīˈdan"
+  ],
+  "defs": [
+   "to [[shit]]",
+   "to [[fuck up]], to [[screw up]], to [[mess up]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|غایط کردن<tr:ġâyet kardan>}}",
+   "#: {{syn|fa|گند زدن<tr:gand zadan>}}"
+  ]
+ },
+ "گوز": {
+  "t": "گوز",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "gowz",
+   "guz"
+  ],
+  "ipa": [
+   "gawz",
+   "gōz"
+  ],
+  "defs": [
+   "{{C|fa|Fagales order plants}}{{senseid|fa|walnut}} {{lb|fa|archaic}} [[walnut]]",
+   "{{lb|fa|vulgar}} [[fart]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|چارمغز|tr=čârmaġz|q=Dari|گردو|tr2=gerdu|q2=Iranian Persian|جوز|tr3=jowz|گردکان|tr4=gerdekân}}"
+  ]
+ },
+ "چس": {
+  "t": "چس",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "čos"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} silent [[fart]]",
+   "[[fizzle]]"
+  ],
+  "ex": []
+ },
+ "گنده گوزی": {
+  "t": "گنده گوزی",
+  "cats": [
+   "slang",
+   "vulgarities"
+  ],
+  "tr": [
+   "gonde guzi"
+  ],
+  "ipa": [
+   "ir=gunda gūˈzī"
+  ],
+  "defs": [
+   "{{tlb|fa|slang|vulgar}} [[talk a good game|talking a good game]] (bragging without actual abilities)"
+  ],
+  "ex": []
+ },
+ "جنده": {
+  "t": "جنده",
+  "cats": [
+   "vulgarities",
+   "colloquialisms"
+  ],
+  "tr": [],
+  "ipa": [
+   "jinda"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} a [[prostitute]]",
+   "{{lb|fa|vulgar}} a [[promiscuous]] woman",
+   "{{lb|fa|colloquial}} overused"
+  ],
+  "ex": []
+ },
+ "جنده‌خانه": {
+  "t": "جنده‌خانه",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "jende-xâne"
+  ],
+  "ipa": [
+   "jindaxāna"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[whorehouse]]"
+  ],
+  "ex": []
+ },
+ "فاحشه": {
+  "t": "فاحشه",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "fâheše-hâ",
+   "jinda",
+   "rōspī"
+  ],
+  "ipa": [
+   "fāhi`ša"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[prostitute]], [[whore]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|{{fa-l|جنده|tr=jinda}}|{{fa-l|روسپی|tr=rōspī}}|{{fa-l|تن‌فروش|tr=tan-furōš}}}}"
+  ]
+ },
+ "کیر": {
+  "t": "کیر",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "kêr"
+  ],
+  "ipa": [
+   "kēr"
+  ],
+  "defs": [
+   "{{lb|fa|anatomy|vulgar}} [[penis]], [[cock]], [[prick]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|آلت<tr:âlat>|دول<tr:dul>|نری<tr:nari>|ذکر<tr:zakar>|چل<tr:čol>|قضیب<tr:qazib>}}",
+   "#: {{lang|fa|دوستان کار '''کیر''' بازی نیست / هیچ کاری بدین درازی نیست}}"
+  ]
+ },
+ "کس": {
+  "t": "کس",
+  "cats": [
+   "slang",
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "kas|teh=kas,kis",
+   "kus"
+  ],
+  "defs": [
+   "[[one]], [[person]], [[somebody]] {{q|in relative clauses}}",
+   "{{lb|fa|archaic}} [[person]] (as a standalone noun)",
+   "[[pussy]], [[cunt]], [[fanny]]",
+   "an attractive [[girl]] or [[woman]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|همه '''کسا'''یی که شبیه من فکر میکنن|tr=hame '''kasâ'''yi ke šabih-e man fekr mi-konan|t=every'''one''' who thinks like me}} "
+  ]
+ },
+ "کون": {
+  "t": "کون",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "kun",
+   "کُونِی",
+   "بَچَّه‌کُونِی"
+  ],
+  "ipa": [
+   "kūn",
+   "kawn|teh=kun"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[arse]], [[ass]]",
+   "{{lb|fa|vulgar}} [[anus]]",
+   "[[existence]]",
+   "[[creation]]",
+   "{{lb|fa|dialectal|Isfahan}} {{verb form of|fa|کردن||pres|stem}}"
+  ],
+  "ex": [
+   "#: {{lang|fa|بوکون!}}",
+   "#:: Do it!"
+  ]
+ },
+ "سوراخ کون": {
+  "t": "سوراخ کون",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "surâx kun"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} [[asshole]], [[anus]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|مقعد<tr:maq'ad>}}"
+  ]
+ },
+ "ممه": {
+  "t": "ممه",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "mame"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} [[boob]], [[tit]]",
+   "{{lb|fa|metonymy}} [[breast milk]]"
+  ],
+  "ex": []
+ },
+ "خایه": {
+  "t": "خایه",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "xâye",
+   "هَاگ"
+  ],
+  "ipa": [
+   "xāya"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[testicle]], [[balls]]",
+   "{{lb|fa|metaphor|vulgar}} [[courage]], [[guts]], [[balls]]",
+   "{{lb|fa|archaic}} [[egg]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|تُخم<tr:toxm>|بیضه<tr:beyze>|تستیکول<tr:testikul>}}",
+   "#: {{syn|fa|تُخم<tr:toxm>}}"
+  ]
+ },
+ "آب کیر": {
+  "t": "آب کیر",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "âb(-e) kir"
+  ],
+  "ipa": [
+   "āb(i)kēr"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[semen]], [[cum]]"
+  ],
+  "ex": []
+ },
+ "آب آمدن": {
+  "t": "آب آمدن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "āb āma`dan|teh=āb ūma`dan|kbl=aw āmā`dan|haz=aw āmā`dan"
+  ],
+  "defs": [
+   "{{lb|fa|[[intransitive]]|,|with|_|[[possessive]]|vulgar|sex}} {{rfv-sense|fa}} to [[orgasm]], [[cum]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|آ‌‌خ '''آبم میاد'''.|tr=âx '''âbam miyâd'''.|t=}}"
+  ]
+ },
+ "سر کیر": {
+  "t": "سر کیر",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "sar-e kir"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} [[glans penis]], [[knob]], [[dickhead]], [[cockhead]], [[bell-end]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|حشفه|ختنه‌گاه}}"
+  ]
+ },
+ "کله کیر": {
+  "t": "کله کیر",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} [[glans penis]]"
+  ],
+  "ex": []
+ },
+ "جق": {
+  "t": "جق",
+  "cats": [
+   "vulgarities",
+   "colloquialisms"
+  ],
+  "tr": [
+   "jaq"
+  ],
+  "ipa": [
+   "jaq"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial|vulgar}} [[masturbation]]"
+  ],
+  "ex": [
+   "#: {{synsee|fa|thesaurus:جلق}}"
+  ]
+ },
+ "جق زدن": {
+  "t": "جق زدن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "jaq zadan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} to [[masturbate]], to [[jerk off]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|استمنا کردن<tr:estemnâ kardan>}}"
+  ]
+ },
+ "جقی": {
+  "t": "جقی",
+  "cats": [
+   "vulgarities",
+   "derogatory terms",
+   "colloquialisms"
+  ],
+  "tr": [
+   "jaqi",
+   "jaqi"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{sid|fa|fapper n.}} {{lb|fa|colloquial|vulgar|derogatory}} [[fapper]]; [[wanker]] {{gloss|someone who [[masturbate]]s excessively or habitually}}",
+   "{{sid|fa|fapper adj.}} prone or inclined to [[masturbate|masturbating]] excessively or frequently",
+   "{{sid|fa|dimwit}}{{lb|fa|by extension}} [[absent-minded]] or [[clumsy]]"
+  ],
+  "ex": []
+ },
+ "جلق زدن": {
+  "t": "جلق زدن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "jalq zadan"
+  ],
+  "ipa": [
+   "jalq za`dan"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} to [[masturbate]], to [[fap]], to [[jack off]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|استمنا کردن<tr:estemnâ kardan>}}"
+  ]
+ },
+ "گائیدن": {
+  "t": "گائیدن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "gâ'idan"
+  ],
+  "ipa": [
+   "gāyī`dan"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} to [[fuck]], to [[screw]], to [[hump]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|کردن|tr=kardan|سپوختن|tr2=sopuxtan}}"
+  ]
+ },
+ "گاییدنی": {
+  "t": "گاییدنی",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} [[fuckable]], sexually attractive"
+  ],
+  "ex": []
+ },
+ "کردنی": {
+  "t": "کردنی",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "karda`nī"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[fuckable]], sexually attractive"
+  ],
+  "ex": []
+ },
+ "کس کردن": {
+  "t": "کس کردن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "kus kar`dan"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} to [[fuck]] {{qualifier|literally, ‘to do pussy’}}"
+  ],
+  "ex": []
+ },
+ "کون کردن": {
+  "t": "کون کردن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "kun kardan"
+  ],
+  "ipa": [
+   "kūn kardan"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} to ass-[[fuck]], to [[sodomize]], to [[bum]], to [[cornhole]]"
+  ],
+  "ex": [
+   "#: {{lang|fa|تمام شب کونش را می‌کردم.}}",
+   "#:: Tamâm-e šab kunaš-râ mi-kardam. {{qualifier|literary}}"
+  ]
+ },
+ "کون دادن": {
+  "t": "کون دادن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "kun dâdan"
+  ],
+  "ipa": [
+   "kūn dā`dan"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} to (consensually) let somebody [[fuck]] you ''(with a female or male as subject and a male as indirect object; literally, to give [[ass]])''. Used to show disapproval."
+  ],
+  "ex": []
+ },
+ "کس دادن": {
+  "t": "کس دادن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "kos dâdan"
+  ],
+  "ipa": [
+   "kus dā`dan"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} To [[fuck]] ''(with a female as [[subject]] and a male as [[indirect object]]. Literally, to give [[pussy]].)''"
+  ],
+  "ex": []
+ },
+ "ساک زدن": {
+  "t": "ساک زدن",
+  "cats": [
+   "slang",
+   "vulgarities"
+  ],
+  "tr": [
+   "sâk zadan"
+  ],
+  "ipa": [
+   "ir=ˈsāk zadan"
+  ],
+  "defs": [
+   "{{lb|fa|slang|vulgar}} to [[suck]] {{qualifier|penis}}, to [[blow]], to [[give head]]"
+  ],
+  "ex": [
+   "#: {{ux|fa|'''ساک زدن''' کیر شوهرم|tr='''sâk zadan'''-e kir-e šowhar-am|t='''sucking''' my husband's dick}}"
+  ]
+ },
+ "کیر خوردن": {
+  "t": "کیر خوردن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "kēr xwar`dan|tg=kēr xwar`dan,kēr xōr`dan"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} to suck dick, to give a [[blowjob]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|کیر مکیدن|tr=kir makidan}}"
+  ]
+ },
+ "کس لیسیدن": {
+  "t": "کس لیسیدن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [],
+  "ipa": [
+   "kus lēsī`dan"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} to eat [[pussy]], to lick [[pussy]]"
+  ],
+  "ex": []
+ },
+ "شق کردن": {
+  "t": "شق کردن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "šaqq kardan"
+  ],
+  "ipa": [
+   "šaqq kardan|haz=šax kadō"
+  ],
+  "defs": [
+   "to [[split]]",
+   "to [[straighten]]",
+   "{{lb|fa|vulgar}} to get an [[erection]], to get a [[hard-on]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|بلند کردن<tr:boland kardan>|راست کردن<tr:râst kardan>|سیخ کردن<tr:six kardan>}}"
+  ]
+ },
+ "حشری": {
+  "t": "حشری",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "حَشَر",
+   "ـِی"
+  ],
+  "ipa": [
+   "haš`rī,haša`rī"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial}} [[horny]]"
+  ],
+  "ex": []
+ },
+ "حشری شدن": {
+  "t": "حشری شدن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "hašari šodan"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} to get [[horny]], to become [[sexually]] [[aroused]]"
+  ],
+  "ex": []
+ },
+ "شهوتی": {
+  "t": "شهوتی",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "šahvati",
+   "šahvatí"
+  ],
+  "ipa": [
+   "šahwatī"
+  ],
+  "defs": [
+   "[[lusty]]",
+   "{{lb|fa|vulgar}} [[horny]]"
+  ],
+  "ex": []
+ },
+ "بکن‌بکن": {
+  "t": "بکن‌بکن",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "bokon-bokon"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|vulgar}} [[sex]] [[spree]]",
+   "{{lb|fa|vulgar|figurative}} an absolutely [[challenging]] or [[troubling]] situation"
+  ],
+  "ex": []
+ },
+ "کونی": {
+  "t": "کونی",
+  "cats": [
+   "vulgarities",
+   "derogatory terms"
+  ],
+  "tr": [
+   "کُونْ",
+   "ـِی",
+   "kun"
+  ],
+  "ipa": [
+   "kū`nī"
+  ],
+  "defs": [
+   "{{lb|fa|pejorative|vulgar}} [[faggot]]",
+   "{{lb|fa|pejorative|vulgar}} The receiving partner in the practice of [[anal sex]], male or female, [[bot]] or [[bottom]]."
+  ],
+  "ex": [
+   "#: {{ux|fa|اون اینقد می‌گه من از '''کونیا''' بدم می‌آد که من بعضی وقتا دوست دارم بدونم نکنه خودشم '''کونیه'''. هیچ آدم استریتی اینقد دربارهٔ '''کونیا''' فکر نمی‌کنه.|tr={{xlit|fa-ira|اون اینْقَد می‌گِه مَن اَز '''کونِیَا''' بَدَم مِیَاد کِه مَن بَعْضی وَقْتا دوسْت دارَم بِدونَم نَکُنِه خُدِشَم '''کونِیِه'''. هیچ آدَمِ اِسْتِرِیْتی اینْقَد دَرْبارِهٔ '''کونِیَا''' فِکْر نِمی‌کُنِه.}}|t=He says \"I hate '''fags'''\" so much that I sometimes wonder if he's a '''fag''' himself. No straight man thinks so much about '''fags'''.|ll=<<colloquial>> <<Tehrani>>}}"
+  ]
+ },
+ "بچه‌کونی": {
+  "t": "بچه‌کونی",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "بَچَّه",
+   "کُونِی",
+   "کُونِی"
+  ],
+  "ipa": [
+   "bačča-kū`nī"
+  ],
+  "defs": [
+   "{{lb|fa|vulgar}} [[faggot]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|کونی|tr={{fa-xlit|کُونِی}}}}"
+  ]
+ },
+ "همجنس‌باز": {
+  "t": "همجنس‌باز",
+  "cats": [
+   "derogatory terms"
+  ],
+  "tr": [
+   "hamjens-bâz",
+   "hamjens-bâz"
+  ],
+  "ipa": [],
+  "defs": [
+   "{{lb|fa|derogatory}} [[homosexual]], [[homophile]]",
+   "{{lb|fa|derogatory}} [[homosexual]], [[homophile]]"
+  ],
+  "ex": []
+ },
+ "سیخ": {
+  "t": "سیخ",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "six",
+   "six"
+  ],
+  "ipa": [
+   "sīx",
+   "ir=sēx"
+  ],
+  "defs": [
+   "[[spit]], [[skewer]]",
+   "{{lb|fa|colloquial}} [[stiff]], [[erect]], [[hard]] (esp. of a penis)"
+  ],
+  "ex": [
+   "#: {{coa|fa|'''سیخ''' شدن کیر|tr='''six''' šodan-e kir|t=the dick getting '''hard'''}}"
+  ]
+ },
+ "مالوندن": {
+  "t": "مالوندن",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "mâlundan"
+  ],
+  "ipa": [
+   "teh=mālūnˈdan"
+  ],
+  "defs": [
+   "to [[rub]], to [[massage]]",
+   "to [[fuck]], to [[pound]]",
+   "to [[defeat]], to [[beat someone's ass]]"
+  ],
+  "ex": [
+   "#: {{coi|fa|'''مالوندن''' کس و کون|tr='''mâlundan'''-e kos u kun|t='''pounding''' ass and pussy}}"
+  ]
+ },
+ "لعنت": {
+  "t": "لعنت",
+  "cats": [
+   "vulgarities"
+  ],
+  "tr": [
+   "لَعْنَتِی"
+  ],
+  "ipa": [
+   "la'ˈnat|kbl=lāˈnat,nā`lat|haz=lā`nat,nā`lat|teh=laːˈnat"
+  ],
+  "defs": [
+   "[[curse]], [[execration]]",
+   "[[damning]], [[damnation]]",
+   "{{lb|fa|vulgar}} [[damn]]"
+  ],
+  "ex": []
+ },
+ "پشم": {
+  "t": "پشم",
+  "cats": [
+   "slang"
+  ],
+  "tr": [],
+  "ipa": [
+   "pašm"
+  ],
+  "defs": [
+   "[[wool]]",
+   "{{lb|fa|slang}} [[androgenic hair]]",
+   "{{lb|fa|slang}} [[pubic hair]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|صوف|tr1=suf}}",
+   "#: {{coi|fa|'''پشمِ''' گوسفند|tr='''pašm'''-e gusfand|[[fleece]] (''lit.'' sheep '''wool''')}}"
+  ]
+ },
+ "اون ممه رو لولو برد": {
+  "t": "اون ممه رو لولو برد",
+  "cats": [
+   "vulgarities",
+   "colloquialisms"
+  ],
+  "tr": [
+   "un mama ro lulu bord"
+  ],
+  "ipa": [
+   "ir=ūn mamæ-ru lūlū burd"
+  ],
+  "defs": [
+   "{{lb|fa|idiomatic|colloquial|vulgar}} [[that ship has sailed]], [[the party is over]]"
+  ],
+  "ex": []
+ },
+ "چخه": {
+  "t": "چخه",
+  "cats": [
+   "slang"
+  ],
+  "tr": [],
+  "ipa": [
+   "čē-xē"
+  ],
+  "defs": [
+   "{{lb|fa|slang|used of a dog}} [[go away]]; [[shoo]]",
+   "{{lb|fa|childish|slang}} [[dog]]"
+  ],
+  "ex": []
+ },
+ "عرعر": {
+  "t": "عرعر",
+  "cats": [
+   "colloquialisms"
+  ],
+  "tr": [
+   "ar'ar"
+  ],
+  "ipa": [
+   "ir=ar'ar"
+  ],
+  "defs": [
+   "{{lb|fa|zoology|sound}} the [[bray]]ing / [[heehaw]] of a [[donkey]]",
+   "{{lb|fa|colloquial}} [[shouting]], [[yelling]], [[screaming]], raising one’s voice loudly (usually with negative connotation)"
+  ],
+  "ex": [
+   "#: {{ux|fa|الاغ توی حیاط '''عرعر''' کرد.|The donkey brayed in the yard.|tr=olâgh tuye hayât '''ar'ar''' kard}}",
+   "#: {{ux|fa|از دور صدای '''عرعر''' الاغ می‌اومد.|From afar came the sound of a donkey braying.|tr=az dur sedâ-ye '''ar'ar'''–e olâgh miyâmad}}"
+  ]
+ },
+ "موجی": {
+  "t": "موجی",
+  "cats": [
+   "colloquialisms",
+   "Iranian Persian"
+  ],
+  "tr": [],
+  "ipa": [
+   "mawˈjī"
+  ],
+  "defs": [
+   "{{lb|fa|colloquial|Iran}} a [[veteran]] of the {{w|Iran-Iraq War}}, especially one with [[PTSD]] or other [[psychological]] [[symptom]]s",
+   "[[zig-zag]]",
+   "[[wavy]]"
+  ],
+  "ex": [
+   "#: {{syn|fa|موج‌دار<q:more common>|tr=mowj-dâr}}"
+  ]
+ }
+}

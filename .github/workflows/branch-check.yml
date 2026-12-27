@@ -37,6 +37,8 @@ jobs:
 
   app-test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # only for the ci/slang-shots screenshot branch push
     timeout-minutes: 45
     env:
       CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
@@ -76,6 +78,24 @@ jobs:
         run: |
           set -o pipefail
           flutter test --reporter expanded 2>&1 | tee /tmp/test.log
+      # «اصطلاحات» screenshots (phone + desktop, dark + light) for review; slang branches only.
+      - name: Slang screenshots
+        if: always() && contains(github.ref, 'slang')
+        working-directory: app
+        run: CN_SCREENSHOTS=1 CN_SHOTS_DIR=build/slang_shots flutter test test/slang_shots_test.dart
+      - name: Slang screenshots to branch ci/slang-shots (artifact storage can be full)
+        if: always() && contains(github.ref, 'slang')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          [[ -d app/build/slang_shots ]] || exit 0
+          d="$RUNNER_TEMP/slang-shots"; rm -rf "$d"; mkdir -p "$d"
+          cp app/build/slang_shots/*.png "$d/"
+          cd "$d"
+          echo "run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
+          git init -q; git checkout -q -b ci/slang-shots; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "slang shots run ${{ github.run_id }} ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/slang-shots
       - name: Test summary
         if: always()
         run: |

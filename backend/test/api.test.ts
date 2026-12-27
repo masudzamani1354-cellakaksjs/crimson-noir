@@ -46,6 +46,26 @@ describe("voice packs", () => {
     const bad = await handleRequest(new Request(BASE + "/v1/packs/../cfg"), env, ctx, {});
     expect(bad.status).toBe(404);
   });
+
+  it("slang JSON packs: meta route, JSON content type, version + sha256 headers; meta 404 without packmeta", async () => {
+    const env = makeEnv();
+    const body = new TextEncoder().encode(JSON.stringify({ pack: "slang-ja", version: 2, entries: [] }));
+    const sha = [...new Uint8Array(await crypto.subtle.digest("SHA-256", body))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    await env.CN_KV.put("pack:slang-ja", btoa(String.fromCharCode(...body)));
+    expect((await handleRequest(new Request(BASE + "/v1/packs/slang-ja/meta"), env, ctx, {})).status).toBe(404);
+    await env.CN_KV.put("packmeta:slang-ja", JSON.stringify({ version: 2, sha256: sha, bytes: body.length, content_type: "application/json; charset=utf-8" }));
+    const m = await handleRequest(new Request(BASE + "/v1/packs/slang-ja/meta"), env, ctx, {});
+    expect(m.status).toBe(200);
+    expect(await m.json()).toEqual({ name: "slang-ja", version: 2, sha256: sha, bytes: body.length });
+    const r = await handleRequest(new Request(BASE + "/v1/packs/slang-ja"), env, ctx, {});
+    expect(r.status).toBe(200);
+    expect(r.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(r.headers.get("x-pack-version")).toBe("2");
+    expect(r.headers.get("x-pack-sha256")).toBe(sha);
+    expect(new Uint8Array(await r.arrayBuffer())).toEqual(body);
+    // cfg:* is never reachable through the pack route
+    expect((await handleRequest(new Request(BASE + "/v1/packs/cfg:token_hash"), env, ctx, {})).status).toBe(404);
+  });
 });
 
 describe("ping / auth / setup", () => {
