@@ -84,13 +84,21 @@ class AcademyHubScreen extends StatelessWidget {
                   onTap: () => context.push('/phrasebook'),
                 ).stagger(i + 2),
                 _HubCard(
+                  key: const Key('academy-slang'),
+                  glyph: '俗',
+                  title: 'اصطلاحات',
+                  subtitle: 'عامیانه، جوونانه، اینترنتی، لهجه‌ها و فحش‌ها؛ ژاپنی و فارسی، بدون سانسور',
+                  audio: 'هر واژه و مثال با صدا · آزمونک · نشان‌کردن',
+                  onTap: () => context.push('/slang'),
+                ).stagger(i + 3),
+                _HubCard(
                   key: const Key('academy-my-sentence'),
                   glyph: '私',
                   title: 'جمله‌ی خودم',
                   subtitle: 'جمله‌ات را بنویس: دستور زبان کامل، قواعد تلفظ، شنیدن و تمرین',
                   audio: 'با صدای انتخابی شما ساخته و پخش می‌شود',
                   onTap: () => context.push('/my-sentence'),
-                ).stagger(i + 3),
+                ).stagger(i + 4),
               ]);
             },
           ),

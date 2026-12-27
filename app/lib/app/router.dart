@@ -12,6 +12,7 @@ import '../features/manga/manga_screen.dart';
 import '../features/packs/packs_screen.dart';
 import '../features/reports/reports_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/slang/slang_screen.dart';
 import '../features/translation_details/translation_details_screen.dart';
 import '../features/translator/translator_screen.dart';
 import '../features/vocabulary/vocabulary_screen.dart';
@@ -155,6 +156,7 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/phrasebook', pageBuilder: (c, s) => _fadePage(s, const PhrasebookScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/dialogues', pageBuilder: (c, s) => _fadePage(s, const DialoguesScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/grammar', pageBuilder: (c, s) => _fadePage(s, const GrammarScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/slang', pageBuilder: (c, s) => _fadePage(s, const SlangScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/packs', pageBuilder: (c, s) => _fadePage(s, const PacksScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/voice', pageBuilder: (c, s) => _fadePage(s, const VoiceSettingsScreen())),

@@ -9,12 +9,14 @@
  * 1.2.3: audit-1227 (parallel KV reads, «می» fix, Persian fixer only on Persian fields) + Persian voice in /v1/tts
  * (Edge Dilara/Farid, optional Gemini emotion layer with quota notice) (2026-12-27).
  * 1.2.4: /v1/converse without length/turn limits: rolling memory summary (summary + summary_update), long text split
- * into sentence chunks server-side, KV cache of identical requests, quota notice with reset_at (2026-12-27). */
-export const VERSION = "1.2.4";
+ * into sentence chunks server-side, KV cache of identical requests, quota notice with reset_at (2026-12-27).
+ * 1.2.5: GET /v1/packs/<name>/meta (KV packmeta:<name>: version, sha256, bytes, content type) for the «اصطلاحات»
+ * slang packs slang-ja / slang-fa; JSON packs served as application/json (2026-12-27). */
+export const VERSION = "1.2.5";
 /** Oldest app build this server still answers correctly (informational). */
 export const MIN_APP_VERSION = "1.0.0";
 /** Endpoints this server has (the app can show which ones an outdated server lacks). */
-export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs", "converse_memory"];
+export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs", "converse_memory", "packs-meta"];
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
 export const PROMPT_VERSION = "p8";
 

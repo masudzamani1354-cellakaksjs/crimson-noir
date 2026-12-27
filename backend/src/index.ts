@@ -58,21 +58,51 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return json({ ok: true, version: VERSION, min_app: MIN_APP_VERSION, features: FEATURES, time: new Date().toISOString() });
     }
 
-    // Downloadable voice packs («بسته‌های دانلودی», e.g. the Irodori-TTS pack of the dialogues): public, read-only.
-    // Stored base64 in KV under pack:<name> (uploaded with wrangler after tools/irodori/gen_pack.py); the app checks
-    // the SHA-256 it ships with.
-    const pm = /^\/v1\/packs\/([a-z0-9][a-z0-9-]{0,39})$/.exec(path);
+    // Downloadable packs («بسته‌های دانلودی»: the Irodori-TTS clips of the dialogues; the «اصطلاحات» slang packs
+    // slang-ja / slang-fa): public, read-only. Stored base64 in KV under pack:<name>; optional packmeta:<name> =
+    // {"version", "sha256", "bytes", "content_type"} (written with the pack by tools/slang/upload_packs.sh) lets the
+    // app check for a newer version without downloading the pack (GET /v1/packs/<name>/meta). The app checks the
+    // SHA-256 it gets from the meta (slang) or ships with (Irodori).
+    const pm = /^\/v1\/packs\/([a-z0-9][a-z0-9-]{0,39})(\/meta)?$/.exec(path);
     if (pm && req.method === "GET") {
-      const b64 = await kv.get(`pack:${pm[1]}`);
+      const name = pm[1];
+      type PackMeta = { version?: number; sha256?: string; bytes?: number; content_type?: string };
+      const readMeta = async (): Promise<PackMeta | null> => {
+        try {
+          const m = await kv.get(`packmeta:${name}`);
+          return m ? (JSON.parse(m) as PackMeta) : null;
+        } catch {
+          return null;
+        }
+      };
+      const meta = await readMeta();
+      if (pm[2]) {
+        if (!meta || typeof meta.version !== "number" || typeof meta.sha256 !== "string") {
+          const e = makeError("not_found", `no meta for pack ${name}`);
+          e.message_fa = "اطلاعات نسخه‌ی این بسته روی سرور نیست.";
+          return json(errorBody(e, requestId), 404);
+        }
+        return new Response(JSON.stringify({ name, version: meta.version, sha256: meta.sha256, bytes: meta.bytes ?? null }), {
+          status: 200,
+          headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=300" },
+        });
+      }
+      const b64 = await kv.get(`pack:${name}`);
       if (!b64) {
-        const e = makeError("not_found", `no pack ${pm[1]}`);
+        const e = makeError("not_found", `no pack ${name}`);
         e.message_fa = "این بسته روی سرور نیست.";
         return json(errorBody(e, requestId), 404);
       }
       const bin = atob(b64);
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return new Response(bytes, { status: 200, headers: { "content-type": "application/x-tar", "cache-control": "public, max-age=86400" } });
+      const headers: Record<string, string> = {
+        "content-type": meta?.content_type || "application/x-tar",
+        "cache-control": meta ? "public, max-age=300" : "public, max-age=86400",
+      };
+      if (meta?.version != null) headers["x-pack-version"] = String(meta.version);
+      if (meta?.sha256) headers["x-pack-sha256"] = meta.sha256;
+      return new Response(bytes, { status: 200, headers });
     }
 
     const readBody = async (): Promise<Record<string, unknown> | null> => {

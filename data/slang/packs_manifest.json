@@ -1,0 +1,14 @@
+{
+ "slang-ja": {
+  "version": 1,
+  "sha256": "819cae5e96731d15a9879c905b0e6d45c4939117e1bccf70ae9672f14e9b7854",
+  "bytes": 458724,
+  "entries": 489
+ },
+ "slang-fa": {
+  "version": 1,
+  "sha256": "6abd9ab6653864447e090dcb312dfec8a4fc114c6f8432ded018ff8f2be5457e",
+  "bytes": 72401,
+  "entries": 148
+ }
+}

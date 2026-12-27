@@ -1,0 +1,36 @@
+{
+ "ja": {
+  "youth": 113,
+  "school": 52,
+  "net": 108,
+  "colloq": 38,
+  "regional": 36,
+  "insult": 80,
+  "sexual": 62
+ },
+ "fa": {
+  "youth": 24,
+  "street": 5,
+  "colloquial": 44,
+  "insult": 40,
+  "sexual": 35
+ },
+ "ja_examples": {
+  "editor": 389,
+  "tatoeba": 100
+ },
+ "fa_finglish": {
+  "wiktionary": 78,
+  "editor": 70
+ },
+ "ja_reading_check": {
+  "kana headword (JMdict reading form)": 271,
+  "JMdict reading + JmdictFurigana alignment": 210,
+  "JMdict reading (headword has no kanji)": 6,
+  "JMdict reading (JmdictFurigana has no alignment for this spelling)": 2
+ },
+ "ja_era": {
+  "current": 487,
+  "dated": 2
+ }
+}

@@ -56,7 +56,7 @@ void main() {
   Widget app() => MaterialApp.router(
     routerConfig: GoRouter(routes: [
       GoRoute(path: '/', builder: (_, _) => const AcademyHubScreen()),
-      for (final r in ['/grammar', '/dialogues', '/phrasebook', '/my-sentence', '/academy/hiragana', '/academy/katakana', '/academy/kanji', '/academy/practice'])
+      for (final r in ['/grammar', '/dialogues', '/phrasebook', '/my-sentence', '/slang', '/academy/hiragana', '/academy/katakana', '/academy/kanji', '/academy/practice'])
         GoRoute(path: r, builder: (_, _) {
           opened.add(r);
           return Scaffold(body: Text('page $r'));
@@ -81,7 +81,7 @@ void main() {
     expect(find.byKey(const Key('academy-section-language')), findsOneWidget);
     expect(find.text('نوشتن'), findsOneWidget);
     expect(find.text('زبان و شنیدن'), findsOneWidget);
-    for (final k in ['academy-grammar', 'academy-dialogues', 'academy-phrasebook', 'academy-my-sentence']) {
+    for (final k in ['academy-grammar', 'academy-dialogues', 'academy-phrasebook', 'academy-my-sentence', 'academy-slang']) {
       expect(find.byKey(Key(k)), findsOneWidget, reason: k);
     }
     expect(find.text('کتابچه‌ی سفر'), findsOneWidget);
@@ -111,7 +111,7 @@ void main() {
   });
 
   testWidgets('each card opens its screen', (tester) async {
-    for (final (k, route) in [('academy-grammar', '/grammar'), ('academy-dialogues', '/dialogues'), ('academy-phrasebook', '/phrasebook'), ('academy-my-sentence', '/my-sentence')]) {
+    for (final (k, route) in [('academy-grammar', '/grammar'), ('academy-dialogues', '/dialogues'), ('academy-phrasebook', '/phrasebook'), ('academy-my-sentence', '/my-sentence'), ('academy-slang', '/slang')]) {
       opened.clear();
       await pump(tester);
       await tester.tap(find.descendant(of: find.byKey(Key(k)), matching: find.byType(Text)).first);
