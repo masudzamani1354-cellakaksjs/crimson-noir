@@ -1,0 +1,518 @@
+// 2. Furigana Generator («فوریگانا ساز» / ふりがなジェネレーター): paste Japanese → hiragana above every kanji word,
+// entirely on the device (works offline):
+//   reading sources, in order of trust: the correction dictionary (assets/voice/reading_corrections.json: names and
+//   known exceptions) → Google Mecari (when its model is downloaded) → the dictionary engine (kuromoji + JmdictFurigana
+//   + JMdict readings). Nothing is guessed: a word no source can read gets no ruby and is marked; a word with
+//   several dictionary readings, or where Mecari and the dictionary disagree, is marked ambiguous and lists every
+//   reading (tap it).
+//   modes: all kanji / only kanji above a JLPT level (KANJIDIC2 JLPT levels from the offline dictionary) / off.
+//   copy/export: 漢字(かんじ), HTML <ruby>, kana only.
+// Persian side (for Japanese learners): Finglish above every Persian word, from the server with each spelling
+// checked against the Persian letters (unchecked ones are left out); kept on the device afterwards.
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../app/theme.dart';
+import '../../audio/reading_guard.dart';
+import '../../core/widgets/cn_widgets.dart';
+import '../../core/widgets/ja_text.dart';
+import '../../romaji/kana_hepburn.dart' show isKanji;
+import '../../romaji/romaji_engine.dart';
+import '../dictionary/dict_db.dart';
+import '../readings/mecari/mecari_device.dart';
+import '../readings/mecari/mecari_models.dart';
+import 'learn_core.dart';
+import 'learn_widgets.dart';
+
+/// One word of the text with its reading for ruby.
+class FuriToken {
+  FuriToken(this.start, this.end, this.surface, this.reading, {this.alts = const [], this.source = '', this.unknown = false});
+  final int start, end;
+  final String surface;
+
+  /// Hiragana reading (null = no ruby).
+  final String? reading;
+
+  /// Every reading that fits when it is ambiguous (first = the one shown).
+  final List<String> alts;
+  final String source; // 'correction' | 'mecari' | 'dict'
+  /// A kanji word no source could read (shown without ruby, marked).
+  final bool unknown;
+  bool get ambiguous => alts.length > 1;
+  bool get hasKanji => surface.runes.any(isKanji);
+}
+
+enum FuriMode { all, aboveLevel, off }
+
+/// Builds the furigana of one sentence. [mecari] may be null (no model); [engine] is the dictionary engine's result.
+List<FuriToken> buildFurigana(String text, RomajiResult engine, MecariAnalysis? mecari, ReadingCorrections corr) {
+  final out = <FuriToken>[];
+  // the dictionary engine's words with offsets
+  final words = <(int, int, RomajiToken)>[];
+  var at = 0;
+  for (final t in engine.tokens) {
+    if (t.surface.isEmpty) continue;
+    final i = text.indexOf(t.surface, at);
+    if (i < 0) continue;
+    words.add((i, i + t.surface.length, t));
+    at = i + t.surface.length;
+  }
+  final mt = (mecari != null && mecari.text == text) ? mecari.tokens : const <MecariToken>[];
+  String? mecariReading(int s, int e) {
+    final inside = [for (final m in mt) if (m.start >= s && m.end <= e) m];
+    if (inside.isEmpty || inside.first.start != s || inside.last.end != e) return null;
+    for (var k = 1; k < inside.length; k++) {
+      if (inside[k].start != inside[k - 1].end) return null;
+    }
+    if (inside.any((m) => m.reading == null && needsRuby(m.surface))) return null;
+    return inside.map((m) => m.reading ?? toHiragana(m.surface)).join();
+  }
+
+  var i = 0;
+  var wi = 0;
+  while (i < text.length) {
+    final c = corr.at(text, i);
+    if (c != null) {
+      out.add(FuriToken(i, i + c.surface.length, c.surface, toHiragana(c.kana), source: 'correction'));
+      i += c.surface.length;
+      while (wi < words.length && words[wi].$2 <= i) {
+        wi++;
+      }
+      continue;
+    }
+    while (wi < words.length && words[wi].$2 <= i) {
+      wi++;
+    }
+    if (wi >= words.length) {
+      out.add(FuriToken(i, text.length, text.substring(i), null));
+      break;
+    }
+    final (s, e, t) = words[wi];
+    if (s > i) {
+      out.add(FuriToken(i, s, text.substring(i, s), null));
+      i = s;
+      continue;
+    }
+    if (s < i) {
+      // a correction ended inside this word: the rest has no reading of its own
+      final rest = text.substring(i, e);
+      out.add(FuriToken(i, e, rest, null, unknown: needsRuby(rest)));
+      i = e;
+      wi++;
+      continue;
+    }
+    final surface = text.substring(s, e);
+    if (!needsRuby(surface)) {
+      out.add(FuriToken(s, e, surface, null));
+    } else {
+      final dict = t.reading == null ? null : toHiragana(t.reading!);
+      final cands = [for (final c in t.candidates) toHiragana(c.reading)];
+      final mec = mecariReading(s, e);
+      if (mec != null) {
+        final alts = <String>{mec};
+        if (t.ambiguous) alts.addAll(cands);
+        if (dict != null && dict != mec && !t.uncertain) alts.add(dict); // the two sources disagree → show both
+        out.add(FuriToken(s, e, surface, mec, alts: alts.length > 1 ? alts.toList() : const [], source: 'mecari'));
+      } else if (dict != null && !t.uncertain) {
+        out.add(FuriToken(s, e, surface, dict, alts: t.ambiguous ? cands : const [], source: 'dict'));
+      } else {
+        out.add(FuriToken(s, e, surface, null, unknown: true));
+      }
+    }
+    i = e;
+    wi++;
+  }
+  return out;
+}
+
+/// Whether [t] gets ruby in [mode] (aboveLevel: only words with a kanji harder than JLPT N[level], or not in JLPT).
+bool showRuby(FuriToken t, FuriMode mode, int level, Map<String, int?> jlpt) {
+  if (t.reading == null || mode == FuriMode.off) return false;
+  if (mode == FuriMode.all) return true;
+  for (final r in t.surface.runes) {
+    if (!isKanji(r)) continue;
+    final l = jlpt[String.fromCharCode(r)];
+    if (l == null || l < level) return true; // N5=5 … N1=1: smaller number = harder
+  }
+  return false;
+}
+
+String furiganaParens(List<FuriToken> toks, bool Function(FuriToken) on) => toks.map((t) {
+      if (!on(t)) return t.surface;
+      return rubySegments(t.surface, t.reading).map((s) => s.ruby == null || s.ruby!.isEmpty ? s.base : '${s.base}(${s.ruby})').join();
+    }).join();
+
+String furiganaHtml(List<FuriToken> toks, bool Function(FuriToken) on) => toks.map((t) {
+      final esc = t.surface.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+      if (!on(t)) return esc;
+      return rubySegments(t.surface, t.reading).map((s) => s.ruby == null || s.ruby!.isEmpty ? s.base : '<ruby>${s.base}<rt>${s.ruby}</rt></ruby>').join();
+    }).join();
+
+String furiganaKana(List<FuriToken> toks) => toks.map((t) => t.reading ?? t.surface).join();
+
+class FuriganaToolScreen extends StatefulWidget {
+  const FuriganaToolScreen({super.key, this.initialText = ''});
+  final String initialText;
+  @override
+  State<FuriganaToolScreen> createState() => _FuriganaToolScreenState();
+}
+
+class _FuriganaToolScreenState extends State<FuriganaToolScreen> {
+  String _text = '';
+  bool _busy = false;
+  List<List<FuriToken>> _lines = const [];
+  String? _engineNote;
+  FuriMode _mode = FuriMode.all;
+  int _level = 4;
+  final Map<String, int?> _jlpt = {};
+  int _run = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_loadPrefs());
+    if (widget.initialText.trim().isNotEmpty) unawaited(_go(widget.initialText.trim()));
+  }
+
+  Future<void> _loadPrefs() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      setState(() {
+        _mode = FuriMode.values.firstWhere((m) => m.name == p.getString('furi.mode'), orElse: () => FuriMode.all);
+        _level = p.getInt('furi.level') ?? 4;
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _savePrefs() async {
+    try {
+      final p = await SharedPreferences.getInstance();
+      await p.setString('furi.mode', _mode.name);
+      await p.setInt('furi.level', _level);
+    } catch (_) {}
+  }
+
+  Future<void> _go(String text) async {
+    final run = ++_run;
+    setState(() {
+      _text = text;
+      _busy = true;
+    });
+    if (detectLang(text) == 'fa') {
+      setState(() => _busy = false);
+      return;
+    }
+    final corr = await ReadingCorrections.load();
+    final noMecari = await MecariDevice.instance.unavailable();
+    final lines = <List<FuriToken>>[];
+    for (final para in splitParagraphs(text)) {
+      final line = <FuriToken>[];
+      for (final s in splitJapaneseSentences(para)) {
+        final (eng, mec) = await (RomajiMemo.of(s), noMecari == null ? Mecari.analyze(s) : Mecari.analyze(s, allowDevice: false)).wait;
+        if (run != _run || !mounted) return;
+        final toks = buildFurigana(s, eng, mec, corr);
+        // sentences inside a paragraph are joined back with their offsets shifted
+        final base = line.isEmpty ? 0 : line.last.end;
+        line.addAll([for (final t in toks) FuriToken(base + t.start, base + t.end, t.surface, t.reading, alts: t.alts, source: t.source, unknown: t.unknown)]);
+      }
+      lines.add(line);
+    }
+    // JLPT level of every kanji (offline dictionary; unknown when it is not unpacked yet)
+    try {
+      if (await DictDb.instance.open()) {
+        for (final l in lines) {
+          for (final t in l) {
+            for (final r in t.surface.runes) {
+              if (!isKanji(r)) continue;
+              final ch = String.fromCharCode(r);
+              _jlpt.putIfAbsent(ch, () => DictDb.instance.kanji(ch)?.jlpt);
+            }
+          }
+        }
+      }
+    } catch (_) {}
+    if (run != _run || !mounted) return;
+    setState(() {
+      _lines = lines;
+      _busy = false;
+      _engineNote = noMecari == null
+          ? null
+          : L.t('مدل Mecari روی دستگاه نیست؛ خوانش‌ها از فرهنگ روی دستگاه (JMdict) است. برای دقت بیشتر در متن آزاد، Mecari را از «بسته‌های دانلودی» بگیرید.',
+              'Mecariモデルが未導入のため、端末内辞書（JMdict）の読みを使用しています。');
+    });
+  }
+
+  bool _on(FuriToken t) => showRuby(t, _mode, _level, _jlpt);
+
+  void _copy(String s, String what) {
+    Clipboard.setData(ClipboardData(text: s));
+    showCnSnack(context, L.t('کپی شد: $what', 'コピーしました：$what'), icon: Icons.copy_rounded, color: CN.accent);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final fa = detectLang(_text) == 'fa';
+    final all = [for (final l in _lines) ...l];
+    final unknown = all.where((t) => t.unknown).length;
+    final ambiguous = all.where((t) => t.ambiguous).length;
+    return Scaffold(
+      appBar: AppBar(title: Text(L.t('فوریگانا ساز', 'ふりがなジェネレーター'))),
+      body: ListView(
+        padding: cnPagePadding(context, top: 8),
+        children: [
+          LearnInputCard(
+            initial: widget.initialText,
+            maxChars: 3000,
+            minLines: 3,
+            busy: _busy,
+            actionLabel: L.t('ساختن', '作成'),
+            hint: L.t('متن ژاپنی (برای فوریگانا) یا فارسی (برای فینگلیش)', '日本語（ふりがな）またはペルシア語（フィングリッシュ）'),
+            onSubmit: _go,
+          ),
+          const SizedBox(height: 12),
+          if (_text.isEmpty)
+            GoldNote(
+              text: L.t('فوریگانا روی دستگاه و بدون اینترنت ساخته می‌شود و هیچ خوانشی حدس زده نمی‌شود: واژه‌ی چندخوانشی با رنگ جدا علامت می‌خورد.',
+                  'ふりがなは端末内でオフライン生成。読みは推測せず、複数の読みがある語は色分けして示します。'),
+            )
+          else if (fa)
+            _PersianFinglish(text: _text)
+          else ...[
+            _modeBar(),
+            const SizedBox(height: 10),
+            if (_busy && _lines.isEmpty)
+              const SkeletonCard(lines: 3)
+            else
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: CN.card(radius: 20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (i, l) in _lines.indexed)
+                      enter(Padding(padding: const EdgeInsets.only(bottom: 14), child: FuriLine(tokens: l, on: _on, size: 22)), i),
+                  ],
+                ),
+              ),
+            const SizedBox(height: 10),
+            Wrap(spacing: 8, runSpacing: 8, children: [
+              OutlinedButton.icon(key: const Key('furi-copy-parens'), onPressed: () => _copy(_lines.map((l) => furiganaParens(l, _on)).join('\n'), '漢字(かんじ)'), icon: const Icon(Icons.copy_rounded, size: 18), label: const Text('漢字(かんじ)')),
+              OutlinedButton.icon(key: const Key('furi-copy-html'), onPressed: () => _copy(_lines.map((l) => furiganaHtml(l, _on)).join('<br>\n'), 'HTML <ruby>'), icon: const Icon(Icons.code_rounded, size: 18), label: const Text('HTML <ruby>')),
+              OutlinedButton.icon(key: const Key('furi-copy-kana'), onPressed: () => _copy(_lines.map(furiganaKana).join('\n'), L.t('فقط کانا', 'かなのみ')), icon: const Icon(Icons.text_fields_rounded, size: 18), label: Text(L.t('فقط کانا', 'かなのみ'))),
+            ]),
+            const SizedBox(height: 10),
+            if (ambiguous > 0)
+              GoldNote(icon: Icons.help_outline_rounded, text: L.t('${faDigits(ambiguous)} واژه بیش از یک خوانش ممکن دارد (رنگ متفاوت)؛ رویش بزنید تا همه‌ی خوانش‌ها را ببینید.', '読みが複数あり得る語が $ambiguous 個あります（色付き）。タップで全候補を表示。')),
+            if (unknown > 0) ...[
+              const SizedBox(height: 8),
+              WarnNote(text: L.t('${faDigits(unknown)} واژه در منابع روی دستگاه خوانش ندارد و بدون فوریگانا مانده (حدس زده نمی‌شود).', '端末内の情報源に読みがない語 $unknown 個はふりがなを付けていません（推測しません）。')),
+            ],
+            if (_engineNote != null) ...[const SizedBox(height: 8), Text(_engineNote!, style: TextStyle(fontSize: 12, color: CN.textDim))],
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _modeBar() => Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          SegmentedButton<FuriMode>(
+            key: const Key('furi-mode'),
+            showSelectedIcon: false,
+            segments: [
+              ButtonSegment(value: FuriMode.all, label: Text(L.t('همه', 'すべて'))),
+              ButtonSegment(value: FuriMode.aboveLevel, label: Text(L.t('سخت‌تر از سطح', 'レベル以上'))),
+              ButtonSegment(value: FuriMode.off, label: Text(L.t('خاموش', 'オフ'))),
+            ],
+            selected: {_mode},
+            onSelectionChanged: (s) {
+              setState(() => _mode = s.first);
+              unawaited(_savePrefs());
+            },
+          ),
+          if (_mode == FuriMode.aboveLevel)
+            DropdownButton<int>(
+              key: const Key('furi-level'),
+              value: _level,
+              items: [for (final l in [5, 4, 3, 2]) DropdownMenuItem(value: l, child: Text(L.t('بلدم تا N$l', 'N$lまで既知')))],
+              onChanged: (v) {
+                if (v == null) return;
+                setState(() => _level = v);
+                unawaited(_savePrefs());
+              },
+            ),
+        ],
+      );
+}
+
+/// One paragraph with ruby; ambiguous words in the candidate colour, unknown kanji words with a dotted underline.
+class FuriLine extends StatelessWidget {
+  const FuriLine({super.key, required this.tokens, required this.on, this.size = 20});
+  final List<FuriToken> tokens;
+  final bool Function(FuriToken) on;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final rubySize = (size * 0.5).clamp(10.0, 14.0);
+    final spans = <InlineSpan>[];
+    for (final t in tokens) {
+      final color = t.ambiguous ? CN.candidate : CN.text;
+      final base = JaText.style(size: size).copyWith(
+        color: color,
+        height: 1.2,
+        decoration: t.unknown ? TextDecoration.underline : null,
+        decorationStyle: TextDecorationStyle.dotted,
+        decorationColor: CN.errorText,
+      );
+      final ruby = TextStyle(fontFamily: CN.jaFont, fontSize: rubySize, height: 1.1, color: t.ambiguous ? CN.candidate : CN.accentText, fontWeight: FontWeight.w600);
+      Widget cell(String b, String? r) => Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(r ?? '', style: ruby, maxLines: 1, softWrap: false),
+            Text(b, style: base),
+          ]);
+      final segs = on(t) ? rubySegments(t.surface, t.reading) : [(base: t.surface, ruby: null)];
+      for (final s in segs) {
+        final chars = s.ruby == null ? s.base.characters.toList() : [s.base];
+        for (final ch in chars) {
+          final w = cell(ch, s.ruby);
+          spans.add(WidgetSpan(
+            alignment: PlaceholderAlignment.bottom,
+            child: t.ambiguous || t.unknown
+                ? GestureDetector(onTap: () => _explain(context, t), child: MouseRegion(cursor: SystemMouseCursors.click, child: w))
+                : w,
+          ));
+        }
+      }
+    }
+    return Semantics(
+      label: tokens.map((t) => t.reading == null ? t.surface : '${t.surface}(${t.reading})').join(),
+      excludeSemantics: true,
+      child: Directionality(textDirection: TextDirection.ltr, child: Text.rich(TextSpan(children: spans), textAlign: TextAlign.left)),
+    );
+  }
+
+  void _explain(BuildContext context, FuriToken t) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (c) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
+        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(t.surface, textAlign: TextAlign.center, style: JaText.style(size: 34, weight: FontWeight.w700)),
+          const SizedBox(height: 10),
+          if (t.unknown)
+            Text(L.t('هیچ منبع روی دستگاه خوانشی برای این واژه ندارد؛ چیزی حدس زده نمی‌شود.', '端末内のどの情報源にも読みがありません。推測はしません。'), textAlign: TextAlign.center)
+          else ...[
+            Text(L.t('خوانش‌های ممکن (اولی = نشان داده‌شده):', '考えられる読み（最初が表示中）：'), style: TextStyle(color: CN.textDim, fontSize: 13)),
+            const SizedBox(height: 8),
+            Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+              for (final (i, a) in t.alts.indexed)
+                Chip(
+                  label: Text('$a · ${readingToHepburn(a)}', style: JaText.style(size: 16, color: i == 0 ? CN.onAccent : CN.text)),
+                  backgroundColor: i == 0 ? CN.accent : CN.surfaceHigh,
+                ),
+            ]),
+            const SizedBox(height: 8),
+            Text(
+              t.source == 'mecari'
+                  ? L.t('اولی از Mecari (با توجه به جمله)، بقیه از فرهنگ.', '最初はMecari（文脈から）、他は辞書から。')
+                  : L.t('همه از فرهنگ JMdict؛ جمله به‌تنهایی یکی را قطعی نمی‌کند.', 'すべてJMdict由来。文だけでは確定できません。'),
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: CN.textFaint),
+            ),
+          ],
+        ]),
+      ),
+    );
+  }
+}
+
+/// Persian text with checked Finglish above each word (online once, then kept on the device).
+class _PersianFinglish extends StatelessWidget {
+  const _PersianFinglish({required this.text});
+  final String text;
+  @override
+  Widget build(BuildContext context) => LearnLoader(
+        key: ValueKey('fin:$text'),
+        feature: 'finglish',
+        text: text,
+        lang: 'fa',
+        skeletonLines: 3,
+        builder: (context, r) {
+          final words = jl(r.json['words']);
+          final byStart = <int, (int, String?)>{};
+          for (final w in words) {
+            final s = jspan(w['s']);
+            if (s == null || s.$1 < 0 || s.$2 > text.length) continue;
+            byStart[s.$1] = (s.$2, w['finglish'] as String?);
+          }
+          final spans = <InlineSpan>[];
+          final faStyle = langStyle('fa', size: 20, weight: FontWeight.w600);
+          final finStyle = TextStyle(fontSize: 12, color: CN.accentText, fontWeight: FontWeight.w700, height: 1.1, letterSpacing: 0.3);
+          var i = 0;
+          final plain = StringBuffer();
+          void flush() {
+            if (plain.isEmpty) return;
+            spans.add(TextSpan(text: plain.toString(), style: faStyle));
+            plain.clear();
+          }
+
+          while (i < text.length) {
+            final w = byStart[i];
+            if (w == null) {
+              plain.write(text[i]);
+              i++;
+              continue;
+            }
+            flush();
+            final word = text.substring(i, w.$1);
+            spans.add(WidgetSpan(
+              alignment: PlaceholderAlignment.bottom,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 1),
+                child: Column(mainAxisSize: MainAxisSize.min, children: [
+                  Text(w.$2 ?? ' ', style: finStyle, textDirection: TextDirection.ltr),
+                  Text(word, style: faStyle),
+                ]),
+              ),
+            ));
+            i = w.$1;
+          }
+          flush();
+          final rejected = (r.json['rejected'] as num?)?.toInt() ?? 0;
+          final fin = [for (final w in words) w['finglish'] as String? ?? '…'].join(' ');
+          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Container(
+              padding: const EdgeInsets.all(16),
+              decoration: CN.card(radius: 20),
+              child: Directionality(textDirection: TextDirection.rtl, child: Text.rich(TextSpan(children: spans), key: const Key('finglish-ruby'))),
+            ),
+            const SizedBox(height: 10),
+            Row(children: [
+              LangSpeakButton(text, 'fa'),
+              const SizedBox(width: 8),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Clipboard.setData(ClipboardData(text: fin));
+                  showCnSnack(context, L.t('فینگلیش کپی شد', 'コピーしました'), icon: Icons.copy_rounded, color: CN.accent);
+                },
+                icon: const Icon(Icons.copy_rounded, size: 18),
+                label: Text(L.t('کپی فینگلیش', 'フィングリッシュをコピー')),
+              ),
+            ]),
+            const SizedBox(height: 8),
+            GoldNote(
+              text: L.t(
+                'فینگلیش هر واژه با حروفِ همان واژه‌ی فارسی بررسی شده (صامت‌ها)؛ ${rejected > 0 ? '${faDigits(rejected)} مورد که جور نبود نشان داده نمی‌شود. ' : ''}مصوت‌های کوتاه در خط فارسی نوشته نمی‌شوند، پس آن‌ها از تلفظ رایج آمده‌اند.',
+                '各語のフィングリッシュはペルシア文字の子音と照合済み${rejected > 0 ? '（不一致 $rejected 件は非表示）' : ''}。短母音は文字に書かれないため、一般的な発音に基づきます。',
+              ),
+            ),
+          ]);
+        },
+      );
+}

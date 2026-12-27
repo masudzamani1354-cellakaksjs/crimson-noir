@@ -102,6 +102,16 @@ describe("prompts", () => {
     }
     expect(buildLearnPrompt(inp("finglish", "سلام", "ja")).system).toContain("UNCENSORED OUTPUT");
   });
+  it("deep meaning, tone lab and DNA demand plain everyday words and short sentences (user style rule)", () => {
+    for (const f of ["deep", "tone", "dna", "split"] as const) {
+      for (const l of ["fa", "ja"] as const) {
+        const p = buildLearnPrompt(inp(f, "それはちょっと難しいですね", l));
+        expect(p.system).toContain("PLAIN WORDS");
+        expect(p.system).toMatch(/SHORT sentences/);
+        expect(p.system).toMatch(/No heavy linguistic jargon/);
+      }
+    }
+  });
   it("Japanese readings are never asked of the model", () => {
     expect(buildLearnPrompt(inp("split", "猫が好き。")).system).toContain("Never write a reading of Japanese words");
     expect(buildLearnPrompt(inp("dna", "猫が好き。")).system).toContain("Never write Japanese readings");
@@ -320,7 +330,7 @@ describe("POST /v1/learn", () => {
     expect(b.body.cached).toBe(true);
     expect(n).toBe(1);
     const key = await learnCacheKey(validateLearn(req) as LearnInput);
-    expect(key.startsWith("learn:l1:deep:")).toBe(true);
+    expect(key.startsWith("learn:l2:deep:")).toBe(true);
     expect(await env.CN_KV.get(key)).toBeTruthy();
     // another feature for the same text is a different cache entry
     const c = await call(env, g.fetchFn, "POST", "/v1/learn", { ...req, feature: "tone" }, token);

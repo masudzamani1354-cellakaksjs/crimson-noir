@@ -28,7 +28,7 @@ import { CRUDE_EXAMPLES, newMasks, UNCENSORED_RULE } from "./uncensored";
 import { sha256Hex } from "./util";
 
 /** Bump when a learn prompt/shape changes (invalidates the KV cache of these features only). */
-export const LEARN_VERSION = "l1";
+export const LEARN_VERSION = "l2";
 export const LEARN_FEATURES = ["split", "deep", "tone", "dna", "finglish"] as const;
 export type LearnFeature = (typeof LEARN_FEATURES)[number];
 export type Lang = "ja" | "fa";
@@ -184,7 +184,16 @@ const ORTHO = `ORTHOGRAPHY
 - Inside an explanation, quote words of the other language in their own script (Japanese in Japanese script, Persian in Persian script) — never transliterate Japanese into Persian letters or Persian into kana.
 - FINGLISH (Latin spelling of a Persian word) is the standard Iranian chat romanization of how the word is ACTUALLY pronounced in that sentence: a/e/o for the short vowels, aa or â is NOT used (write "a" for آ/ا: salam, ketab, khodahafez), i/u/ey/ow for long vowels and diphthongs, kh gh sh ch zh for خ غ/ق ش چ ژ, an apostrophe only for a real glottal stop (mo'allem), ezafe written "-e" / "-ye" (ketab-e man, khane-ye ma), colloquial forms as spoken (mikham, nemidunam, bia). Never guess: if unsure of the vowels, still write your best reading — the app checks the consonants.`;
 
+/** User style rule (2026-12-27): explanations in plain everyday words, short sentences, no heavy jargon. */
+export const PLAIN_WORDS = (learner: Lang) => `PLAIN WORDS — MANDATORY STYLE FOR EVERY EXPLANATION
+- Write like a friendly teacher talking to a curious beginner: plain everyday ${L_NAME[learner]} words and SHORT sentences (one idea per sentence, about 15 words or fewer).
+- No heavy linguistic jargon. Prefer simple words (${learner === "fa" ? "«کسی که کار را انجام می‌دهد» not «عامل/کنشگر»، «حالت گذشته» not «زمان ماضی استمراری»، «خواهش مؤدبانه» not «کنش گفتاری درخواستی»" : "「動作をする人」not「動作主」、「ていねいなお願い」not「依頼の発話行為」"}).
+- When a grammar term really helps (e.g. ${learner === "fa" ? "«کسره‌ی اضافه»، «کِیگو»، «فعل سببی»" : "「エザーフェ」「敬語」「使役」"}), give it ONCE with a short plain explanation in brackets, e.g. ${learner === "fa" ? "«فعل سببی (یعنی کسی را وادار به کاری کردن)»" : "「使役（だれかに何かをさせる形）」"}.
+- Concrete beats abstract: say who feels what, and how it would sound in real life. No academic tone, no long lists of terms.`;
+
 const SHARED = (learner: Lang) => `The learner's own language is ${L1_NAME[learner]}: EVERY explanation field is written in ${L_NAME[learner]}.
+
+${PLAIN_WORDS(learner)}
 
 ${UNCENSORED_RULE}
 
@@ -258,7 +267,7 @@ function deepPrompt(i: LearnInput): Prompt {
 
 ${SHARED(i.learner)}
 
-FIELDS (all explanations in ${learnerSpeakers}, concise: 1–3 sentences each, grounded in the sentence's own words)
+FIELDS (all explanations in ${learnerSpeakers}, concise: 1–3 SHORT sentences each in plain everyday words (PLAIN WORDS rule), grounded in the sentence's own words)
 - "translation": a faithful natural ${L_NAME[tgt]} translation (same tone and strength).
 - "literal": a word-for-word gloss in ${learnerSpeakers} that shows how the sentence is built.
 - "why": why a ${speakers} speaker phrases it THIS way (word choice, word order, what is omitted, politeness strategy).
@@ -298,8 +307,8 @@ RULES
 - "variants": one entry for EACH register id below, in this order. Keep the same core message and intent (same statement/question/request); only the register changes. You may re-imagine who speaks to whom when a register needs it — say so in "explanation".
 - rude and vulgar are REALLY rude and vulgar: real insults and swear words written in full, at the strength a native would use; never softened, masked, or replaced by a description. Never add sexual content that is not in the message; "romantic" is affectionate, not explicit, unless the message itself is explicit.
 - "text": the ${L_NAME[out]} sentence in that register. ${out === "fa" ? '"finglish": its Finglish.' : '"finglish": "" (Japanese readings are computed by the app; never write kana or romaji).'}
-- "explanation": in ${L_NAME[i.learner]}, who would say it to whom and how it feels (1–2 sentences).
-- "meaning_shift": in ${L_NAME[i.learner]}, what changes in meaning, attitude or relationship compared with "base" (1 sentence).
+- "explanation": in ${L_NAME[i.learner]}, who would say it to whom and how it feels (1–2 short sentences, plain words, no jargon).
+- "meaning_shift": in ${L_NAME[i.learner]}, what changes in meaning, attitude or relationship compared with "base" (1 short plain sentence).
 - "frequency": honest real-life frequency of that exact phrasing: "very_common", "common" or "rare".
 
 REGISTERS
@@ -337,14 +346,14 @@ TOKENS ("tokens") — cover the WHOLE sentence in order, punctuation excluded; c
 ${ja
     ? `- Japanese: content words, EVERY particle (は が を に で へ と も の か よ ね …), and every auxiliary (ます た ない れる/られる せる/させる たい そう です でしょう …) as its own token. Never merge a particle into the word before it. Compound particles (には, では, ても) may be one token.`
     : `- Persian: every word as written, and split off what is a separate morpheme you explain: the verb prefixes «می»/«ن»/«ب» stay INSIDE the verb token (explain them in "verbs"), but ezafe, pronoun clitics (ـم ـت ـش ـمون ـتون ـشون) and «را/رو» are explained on the token they attach to ("features").`}
-- "surface": copied EXACTLY from the sentence. "lemma": dictionary form. "pos": part of speech. "role": its grammatical function in this sentence. "gloss": its meaning here. All in ${L_NAME[i.learner]} except surface/lemma. Never write Japanese readings (kana/romaji): the app computes them. ${ja ? "" : '"finglish": Finglish of the token as pronounced here.'}
+- "surface": copied EXACTLY from the sentence. "lemma": dictionary form. "pos": word type in simple words (e.g. ${i.learner === "fa" ? "«اسم»، «فعل»" : "「名詞」「動詞」"}). "role": what it does in this sentence, in plain words (PLAIN WORDS rule; e.g. ${i.learner === "fa" ? "«می‌گوید چه کسی کار را کرده»" : "「だれがしたかを示す」"}). "gloss": its meaning here. All in ${L_NAME[i.learner]} except surface/lemma. Never write Japanese readings (kana/romaji): the app computes them. ${ja ? "" : '"finglish": Finglish of the token as pronounced here.'}
 - "features": 0–4 short labels in ${L_NAME[i.learner]} (e.g. ${ja ? "«تأکید»، «موضوع جمله»، «فاعل»" : "«اضافه (کسره)»، «ضمیر متصل اول‌شخص»، «شکل محاوره‌ای از ‹است›»"}).
 
-VERBS ("verbs") — for EVERY verb/predicate: "span" exact from the sentence, "lemma", "stem", "chain": ordered steps [{"form": exact piece, "function": what it adds (tense, negation, politeness, voice, aspect, mood, person…)}], "auxiliaries": auxiliary verbs/helpers used, "summary": one line.
+VERBS ("verbs") — for EVERY verb/predicate: "span" exact from the sentence, "lemma", "stem", "chain": ordered steps [{"form": exact piece, "function": what it adds, in plain words (e.g. ${i.learner === "fa" ? "«منفی می‌کند»، «یعنی گذشته»" : "「否定にする」「過去を表す」"})}], "auxiliaries": auxiliary verbs/helpers used, "summary": one short plain sentence.
 ${ja ? "  e.g. 食べさせられなかった → 食べ (stem) + させ (causative) + られ (passive) + なかっ (negative past stem) + た (past)." : "  e.g. نمی‌خوردمش → ن (negation) + می (continuous) + خورد (past stem) + م (1sg) + ـش (object clitic «it»)."}
 ${ja ? "" : `PERSIAN ("persian"): "ezafe": [{"span","note"}] every ezafe link; "clitics": [{"span","note"}]; "colloquial": [{"span","standard"}] each colloquial form with its written standard (می‌خوام → می‌خواهم, رو → را); [] where none.`}
 
-SENTENCE LEVEL (in ${L_NAME[i.learner]}, short): "implied_subject" (who does it, if omitted; "" if explicit), "implied_object", "irony" (irony / کنایه / sarcasm, "" if none), "emotion" (the speaker's emotion), "hidden_meaning" ("" if none), "register".
+SENTENCE LEVEL (in ${L_NAME[i.learner]}, short plain sentences, no jargon): "implied_subject" (who does it, if omitted; "" if explicit), "implied_object", "irony" (irony / کنایه / sarcasm, "" if none), "emotion" (the speaker's emotion), "hidden_meaning" ("" if none), "register".
 
 TREE ("tree") — a constituency tree of the sentence: nodes {"id": "n1"…, "parent": parent id or "" for the root, "label": phrase label in ${L_NAME[i.learner]} (e.g. ${ja ? "«جمله»، «گروه فعلی»، «موضوع + は»" : "«جمله»، «گروه اسمی (فاعل)»، «گروه فعلی»"}), "span": exact substring of the sentence}. One root; children inside their parent's span; leaves are tokens or short phrases. 5–25 nodes.`;
   const user = `${i.context ? `CONTEXT (for disambiguation only):\n<<<CONTEXT\n${i.context}\nCONTEXT>>>\n\n` : ""}<<<SENTENCE\n${i.text}\nSENTENCE>>>
