@@ -10,8 +10,9 @@ import 'package:flutter/material.dart' show IconData, Icons;
 
 import '../features/readings/mecari/mecari_device.dart';
 import 'engines/voicevox_device.dart';
+import 'irodori_pack.dart';
 
-enum PackFileKind { openJtalkDict, vvm, mecariModel }
+enum PackFileKind { openJtalkDict, vvm, mecariModel, irodoriPack }
 
 class PackFile {
   const PackFile({required this.kind, required this.name, required this.url, required this.bytes, required this.sha256});
@@ -81,7 +82,25 @@ const List<DownloadPack> kDownloadPacks = [
       ),
     ],
   ),
+  DownloadPack(
+    id: irodoriPackId,
+    titleFa: 'گفت‌وگوها با Irodori',
+    descFa: 'صدای Irodori-TTS v5-Small (مجوز MIT) برای جمله‌های گفت‌وگوهای آماده، با حالت احساسی هر جمله (فقط کنترل‌های مستند خود مدل: توضیح صدا و سبک + برچسب حالت). این مدل ۱٫۱۹ میلیارد پارامتری روی گوشی اجرا نمی‌شود، پس کلیپ‌ها از قبل ساخته شده‌اند: خوانش هر جمله با Whisper بررسی شده و کلیپ‌های نامفهوم یا خراب کنار گذاشته شده‌اند. متن آزاد همچنان با VOICEVOX خوانده می‌شود. بعد از نصب: «تنظیمات ← صدا» یا موتور «Irodori» در انتخاب صدا.',
+    icon: Icons.record_voice_over_rounded,
+    files: [
+      PackFile(
+        kind: PackFileKind.irodoriPack,
+        name: IrodoriPackFile.name,
+        url: IrodoriPackFile.path,
+        bytes: IrodoriPackFile.bytes,
+        sha256: IrodoriPackFile.sha256,
+      ),
+    ],
+  ),
 ];
+
+/// Irodori-TTS clips of the dialogue lines (generated offline; the model cannot run on a phone).
+const irodoriPackId = 'irodori-dialogues';
 
 /// Google Mecari model for on-device furigana + pitch accent of free text.
 const mecariPackId = 'mecari-readings';
@@ -110,6 +129,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.openJtalkDict => _vv.dictInstalled(),
         PackFileKind.vvm => (await _vv.installedModels()).contains(f.name),
         PackFileKind.mecariModel => _mec.installed(),
+        PackFileKind.irodoriPack => IrodoriStore.instance.installed(),
       };
 
   @override
@@ -117,6 +137,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.openJtalkDict => _vv.downloadDict(progress),
         PackFileKind.vvm => _vv.download(f.name, f.url, progress, sha256: f.sha256),
         PackFileKind.mecariModel => _mec.download(progress),
+        PackFileKind.irodoriPack => IrodoriStore.instance.download(progress),
       };
 
   @override
@@ -124,6 +145,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.openJtalkDict => _vv.deleteDict(),
         PackFileKind.vvm => _vv.deleteModel(f.name),
         PackFileKind.mecariModel => _mec.remove(),
+        PackFileKind.irodoriPack => IrodoriStore.instance.remove(),
       };
 }
 

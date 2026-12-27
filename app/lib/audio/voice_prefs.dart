@@ -8,7 +8,8 @@ import 'voice_models.dart';
 import 'voice_policy.dart';
 
 /// Engine a character speaks with. `auto` = bundled clip → on-device VOICEVOX → Gemini (if chosen) → phone.
-enum VoiceEngine { auto, voicevox, gemini, geminiLite, phone }
+/// (Stored by index: append new engines at the end.)
+enum VoiceEngine { auto, voicevox, gemini, geminiLite, phone, irodori }
 
 extension VoiceEngineX on VoiceEngine {
   String get fa => switch (this) {
@@ -17,6 +18,7 @@ extension VoiceEngineX on VoiceEngine {
     VoiceEngine.gemini => 'Gemini 3.8 Flash TTS (آنلاین)',
     VoiceEngine.geminiLite => 'Gemini 3.8 Flash-Lite TTS (آنلاین)',
     VoiceEngine.phone => 'صدای گوشی',
+    VoiceEngine.irodori => 'Irodori (کلیپ‌های آماده‌ی گفت‌وگوها؛ متن آزاد با موتور همیشگی)',
   };
   String? get geminiModel => switch (this) {
     VoiceEngine.gemini => 'gemini-3.8-flash-tts',
@@ -161,6 +163,13 @@ class VoicePrefs extends ChangeNotifier {
   bool get loop => _p.getBool('voice.loop') ?? false;
   Future<void> setLoop(bool v) async {
     await _p.setBool('voice.loop', v);
+    notifyListeners();
+  }
+
+  /// Every dialogue line with an Irodori clip (downloaded pack) plays it, whatever each character's engine is.
+  bool get irodoriDialogues => _p.getBool('voice.irodori.dialogues') ?? false;
+  Future<void> setIrodoriDialogues(bool v) async {
+    await _p.setBool('voice.irodori.dialogues', v);
     notifyListeners();
   }
 

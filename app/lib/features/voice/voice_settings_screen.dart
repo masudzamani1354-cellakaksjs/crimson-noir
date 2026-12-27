@@ -128,6 +128,21 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
               title: const Text('صدای جایگزین (صدای گوشی)'),
               subtitle: const Text('وقتی سهمیه تمام شود یا موتوری خطا بدهد، با صدای خود گوشی خوانده شود (با نشان «صدای جایگزین»).'),
             ),
+            ListenableBuilder(
+              listenable: PackManager.instance,
+              builder: (context, _) {
+                final have = PackManager.instance.isInstalled(irodoriPackId);
+                return SwitchListTile(
+                  key: const Key('irodori-dialogues'),
+                  value: vs.prefs.irodoriDialogues,
+                  onChanged: vs.prefs.setIrodoriDialogues,
+                  title: const Text('گفت‌وگوها با Irodori'),
+                  subtitle: Text(have
+                      ? 'جمله‌های گفت‌وگوهای آماده با کلیپ‌های Irodori-TTS و حالت احساسی هر جمله پخش می‌شوند (کارائوکه هم دارد). جمله‌ای که کلیپ Irodori ندارد با موتور همیشگی و نشان «جایگزین» خوانده می‌شود.'
+                      : 'اول بسته‌ی «گفت‌وگوها با Irodori» را از «بسته‌های دانلودی» بگیرید؛ تا آن موقع جمله‌ها با موتور همیشگی و نشان «جایگزین» خوانده می‌شوند.'),
+                );
+              },
+            ),
             SwitchListTile(
               key: const Key('stt-gemini-fallback'),
               value: vs.prefs.sttGeminiFallback,

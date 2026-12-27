@@ -4,12 +4,13 @@
 /** Server version reported by GET /v1/ping. The app compares it with its own minimum (lib/core/server_version.dart);
  * bump it whenever an endpoint the app needs is added or changes shape. 1.2.0: /v1/converse, /v1/readings, /v1/tts,
  * uncensored-rule audit (2026-12-25).
- * 1.2.1: p8 prompts, softening detector (router moves to the next model), truthful notes (2026-12-26). */
-export const VERSION = "1.2.1";
+ * 1.2.1: p8 prompts, softening detector (router moves to the next model), truthful notes (2026-12-26).
+ * 1.2.2: GET /v1/packs/<name> (downloadable voice packs from KV pack:<name>, e.g. the Irodori dialogue clips) (2026-12-27). */
+export const VERSION = "1.2.2";
 /** Oldest app build this server still answers correctly (informational). */
 export const MIN_APP_VERSION = "1.0.0";
 /** Endpoints this server has (the app can show which ones an outdated server lacks). */
-export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health"];
+export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs"];
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
 export const PROMPT_VERSION = "p8";
 

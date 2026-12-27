@@ -19,6 +19,7 @@ import 'audio_cache.dart';
 import '../features/readings/mecari/mecari_device.dart' show Mecari;
 import '../features/readings/mecari/mecari_models.dart';
 import 'dsp/effects.dart';
+import 'irodori_pack.dart';
 import 'dsp/wav.dart';
 import 'engines/voicevox_device.dart';
 import 'engines/voicevox_ffi.dart';
@@ -70,7 +71,7 @@ class SpeakRequest {
 }
 
 class Playback {
-  const Playback({this.key, this.playing = false, this.loading = false, this.posMs = 0, this.durMs = 0, this.moras = const [], this.charPos = -1, this.engine = '', this.fallback = false, this.error});
+  const Playback({this.key, this.playing = false, this.loading = false, this.posMs = 0, this.durMs = 0, this.moras = const [], this.charPos = -1, this.engine = '', this.fallback = false, this.error, this.notice});
   final String? key;
   final bool playing;
   final bool loading;
@@ -84,6 +85,10 @@ class Playback {
   final bool fallback;
   final String? error;
 
+  /// Why the chosen engine did not speak this item (e.g. no Irodori clip for free text); shown in Persian
+  /// alongside the «جایگزین» label, so a stand-in voice is never silent about it.
+  final String? notice;
+
   Playback copyWith({bool? playing, bool? loading, int? posMs, int? durMs, List<(String, int, int)>? moras, int? charPos, String? engine, bool? fallback, String? error}) => Playback(
     key: key,
     playing: playing ?? this.playing,
@@ -95,6 +100,7 @@ class Playback {
     engine: engine ?? this.engine,
     fallback: fallback ?? this.fallback,
     error: error,
+    notice: notice,
   );
 }
 
@@ -213,6 +219,10 @@ class VoiceService extends ChangeNotifier {
 
   SpeakRequest? _last;
   int _gen = 0;
+  String? _notice;
+
+  /// Irodori-TTS clip pack (downloaded; see irodori_pack.dart).
+  IrodoriStore irodori = IrodoriStore.instance;
   bool? _deviceShipped;
   int _prefetchGen = 0;
 
@@ -410,8 +420,31 @@ class VoiceService extends ChangeNotifier {
     final slot = catalog.slot(sel.slot);
     state.value = Playback(key: r.key, loading: true);
     final rate = prefs.slow ? 0.72 : 1.0;
-    final engine = prefs.engineFor(slot.id);
+    var engine = prefs.engineFor(slot.id);
     final errors = <String>[];
+    _notice = null;
+
+    // Irodori-TTS: pre-generated clips of the FIXED lines (the model cannot run on the phone). Chosen per voice
+    // (engine «Irodori») or app-wide for the dialogues. The whole item is the Irodori clip, or — when there is none
+    // (free text, a line left out of the pack, pack not installed) — the whole item goes to the regular chain with
+    // a Persian notice and the «جایگزین» label; never a switch half-way through.
+    final irodoriWanted = r.lang == 'ja' && (engine == VoiceEngine.irodori || (prefs.irodoriDialogues && (r.clipId ?? '').startsWith('dl.')));
+    if (irodoriWanted) {
+      final lib = await irodori.clips();
+      if (gen != _gen) return;
+      final ic = r.clipId == null ? null : lib[r.clipId!];
+      if (ic != null) {
+        unawaited(prefs.count('irodori'));
+        await _playIrodori(gen, r, ic, rate);
+        return;
+      }
+      _notice = lib.isEmpty
+          ? 'بسته‌ی Irodori نصب نیست («تنظیمات ← بسته‌های دانلودی»)؛ این جمله با موتور همیشگی خوانده شد.'
+          : r.clipId == null
+              ? 'Irodori فقط جمله‌های آماده‌ی گفت‌وگوها را دارد (متن آزاد روی گوشی ساخته نمی‌شود)؛ این جمله با موتور همیشگی خوانده شد.'
+              : 'برای این جمله کلیپ Irodori نیست (در بررسی کیفیت کنار گذاشته شده یا جزو گفت‌وگوها نیست)؛ با موتور همیشگی خوانده شد.';
+      if (engine == VoiceEngine.irodori) engine = VoiceEngine.auto;
+    }
 
     // Long text: split at sentence punctuation and newlines; the first piece is synthesised and played at once
     // and piece n+1 is made while piece n plays. The pieces join back to exactly the text (nothing dropped).
@@ -673,7 +706,7 @@ class VoiceService extends ChangeNotifier {
     if (gen != _gen) return;
     final durMs = a.mp3 ? a.bytes.length * 8 ~/ 48 : decodeWavDurationMs(a.bytes);
     // karaoke: the highlight follows the character offset within the whole text
-    state.value = Playback(key: r.key, loading: index == 0, playing: index > 0, durMs: durMs, charPos: charStart, engine: a.engine, fallback: a.fallback);
+    state.value = Playback(key: r.key, loading: index == 0, playing: index > 0, durMs: durMs, charPos: charStart, engine: a.engine, fallback: a.fallback || _notice != null, notice: _notice);
     await _posSub?.cancel();
     await _doneSub?.cancel();
     final finished = Completer<void>();
@@ -826,7 +859,7 @@ class VoiceService extends ChangeNotifier {
     final f = File(p.join((await getTemporaryDirectory()).path, 'cn_play_${gen % 4}.mp3'));
     await f.writeAsBytes(mp3);
     if (gen != _gen) return;
-    state.value = Playback(key: r.key, loading: true, durMs: mp3.length * 8 ~/ 48, engine: engine);
+    state.value = Playback(key: r.key, loading: true, durMs: mp3.length * 8 ~/ 48, engine: engine, fallback: _notice != null, notice: _notice);
     await _listen(gen, r);
     await player.setPlaybackRate(1.0);
     _markFirstSound(engine);
@@ -835,11 +868,20 @@ class VoiceService extends ChangeNotifier {
   }
 
   Future<void> _playAsset(int gen, SpeakRequest r, ClipInfo c, double rate, String engine, {bool fallback = false}) async {
-    state.value = Playback(key: r.key, loading: true, moras: c.moras, durMs: c.ms, engine: engine, fallback: fallback);
+    state.value = Playback(key: r.key, loading: true, moras: c.moras, durMs: c.ms, engine: engine, fallback: fallback || _notice != null, notice: _notice);
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
     _markFirstSound(engine);
     await player.play(AssetSource(c.asset));
+    if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
+  }
+
+  Future<void> _playIrodori(int gen, SpeakRequest r, IrodoriClip c, double rate) async {
+    state.value = Playback(key: r.key, loading: true, moras: c.moras, durMs: c.ms, engine: 'irodori');
+    await _listen(gen, r);
+    await player.setPlaybackRate(rate);
+    _markFirstSound('irodori');
+    await player.play(DeviceFileSource(c.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
 
@@ -861,7 +903,7 @@ class VoiceService extends ChangeNotifier {
     final f = File(p.join((await getTemporaryDirectory()).path, 'cn_play_${gen % 4}.wav'));
     await f.writeAsBytes(a.wav);
     if (gen != _gen) return;
-    state.value = Playback(key: r.key, loading: true, moras: a.moras, durMs: decodeWavDurationMs(a.wav), engine: engine, fallback: fallback);
+    state.value = Playback(key: r.key, loading: true, moras: a.moras, durMs: decodeWavDurationMs(a.wav), engine: engine, fallback: fallback || _notice != null, notice: _notice);
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
     _markFirstSound(engine);
@@ -910,7 +952,7 @@ class VoiceService extends ChangeNotifier {
         });
       }
     });
-    state.value = Playback(key: r.key, loading: false, playing: true, engine: 'phone', fallback: fallback);
+    state.value = Playback(key: r.key, loading: false, playing: true, engine: 'phone', fallback: fallback || _notice != null, notice: _notice);
     _markFirstSound('phone');
     final res = await t.speak(r.text);
     if (res != 1 && res != null && res != true) throw StateError('TTS گوشی پاسخ نداد');

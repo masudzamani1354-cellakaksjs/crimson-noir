@@ -384,6 +384,7 @@ String engineLabelFa(String engine, {bool fallback = false}) {
     'edge' => 'آنلاین (Edge)',
     'gemini' => 'آنلاین (Gemini)',
     'phone' => 'صدای گوشی',
+    'irodori' => 'Irodori',
     _ => engine,
   };
   return fallback ? '$l · جایگزین' : l;

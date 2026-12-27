@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
+import '../audio/voice_service.dart';
 import '../core/offline_queue.dart';
 import '../core/services.dart';
 import '../core/widgets/cn_widgets.dart';
@@ -33,10 +34,23 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   StreamSubscription<QueueCompletion>? _sub;
+  ValueNotifier<Playback>? _voiceState;
+  String? _shownNotice;
+
+  /// A chosen engine that could not speak an item (e.g. Irodori has no clip for free text) is said in Persian.
+  void _onVoice() {
+    final pb = _voiceState?.value;
+    final n = pb?.notice;
+    final id = n == null ? null : '${pb!.key}|$n';
+    if (n == null || id == _shownNotice || !mounted) return;
+    _shownNotice = id;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(duration: const Duration(seconds: 5), content: Text(n)));
+  }
 
   @override
   void initState() {
     super.initState();
+    _voiceState = VoiceService.maybe?.state?..addListener(_onVoice);
     if (AppServices.isReady) {
       _sub = AppServices.I.queue.completed.listen((c) {
         if (!mounted) return;
@@ -65,6 +79,7 @@ class _AppShellState extends State<AppShell> {
 
   @override
   void dispose() {
+    _voiceState?.removeListener(_onVoice);
     _sub?.cancel();
     super.dispose();
   }
