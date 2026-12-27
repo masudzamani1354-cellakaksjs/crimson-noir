@@ -40,7 +40,27 @@ def verbs(chk):
                        'ex': [ex(chk, e, l['id']) for e in l['ex']]} for l in m.L]}
 
 
-PACKS = {'particles': particles, 'verbs': verbs}
+def keigo(chk):
+    from jatok import kana_to_hepburn
+    m = importlib.import_module('src.keigo')
+
+    def rom(k):
+        if k in ('—', ''):
+            return ''
+        return ' / '.join(kana_to_hepburn(x.strip(), x.strip().endswith('う')) or '' for x in k.split('/'))
+    verbs = []
+    for i, (pl, plk, so, sok, ke, kek, te, fa) in enumerate(m.VERBS):
+        verbs.append({'id': f'v{i}', 'plain': pl, 'plain_kana': plk, 'plain_r': rom(plk), 'son': so, 'son_kana': sok, 'son_r': rom(sok),
+                      'ken': ke, 'ken_kana': kek, 'ken_r': rom(kek), 'tei': te, 'fa': fa, 'updated': DATE})
+    return {'version': 1, 'updated': DATE, 'sources': m.SOURCES,
+            'types': [dict({k: t[k] for k in ('id', 'ja', 'r', 'title', 'text')}, ex=[ex(chk, e, t['id']) for e in t['ex']], updated=DATE) for t in m.TYPES],
+            'items': verbs,
+            'phrases': [dict(id=f'p{i}', cat=c, when=w, updated=DATE, **ex(chk, (j, fa), 'phrase')) for i, (c, j, fa, w) in enumerate(m.PHRASES)],
+            'levels': [dict({k: l[k] for k in ('id', 'title', 'text')}, ex=ex(chk, l['ex'], l['id']), updated=DATE) for l in m.LEVELS],
+            'mistakes': [{'title': a, 'text': b} for a, b in m.MISTAKES]}
+
+
+PACKS = {'particles': particles, 'verbs': verbs, 'keigo': keigo}
 
 if __name__ == '__main__':
     chk = ReadingCheck(sys.argv[1])
