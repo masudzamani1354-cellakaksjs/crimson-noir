@@ -106,3 +106,19 @@ In this sandbox, run them with `NO_PROXY=127.0.0.1,localhost` set, or the test h
   (`VoicevoxDevice.audioQuery`; notice when the engine/model is missing), reading rules from engine tokens, practice
   (phone recognizer score, word order). Test: test/my_sentence_test.dart.
 - Sandbox: tests leave /tmp/cn_* temp dirs (≈69 MB each); delete them when the disk fills ("Dart compiler exited").
+
+## «مکالمه» without limits (2026-12-27, wip/converse-unlimited)
+- Storage: features/voice/conversation_store.dart — tables conv_session / conv_turn / conv_cache created on first use in the
+  app database (no schema version bump). Sessions: new / open saved / clear / delete from the ⋮ menu; the last one resumes.
+- Screen: reversed ListView.builder over a TurnWindow (cap 240 turns in memory, 60 per page; older/newer pages load on scroll).
+- Memory: buildConvContext() sends the last 8 turns verbatim + `summary`; when ≥ 6 turns fell out of the recent window
+  unsummarized it sends `summary_update` (≤ 24 turns) and stores the model's new summary (backend 1.2.4). Turns still
+  waiting are sent as short lines, so nothing is silently dropped.
+- Long input: text → ≤ 1000-char sentence pieces; Gemini-fallback recordings → ≤ 50 s WAV pieces cut at the quietest
+  moment (20-minute safety cap per recording). Pieces go one after another into ONE message («بخش ۲ از ۵»).
+- Quota: identical request → phone cache (500 rows); on quota/offline the earlier translation of the same words is used
+  with a note; all models out → quotaNoticeFa() with reset time (server reset_at or next Pacific midnight), retry and
+  offline dictionary buttons. UI says plainly that online translation depends on the free daily quota.
+- Voice: VoiceService.freeOnlyScope while the screen is open → no automatic Gemini TTS fallback (Edge / VOICEVOX /
+  clips / phone voice); Persian lines get FaSpeakButton (Edge, Piper offline).
+- Tests: test/conversation_unlimited_test.dart (5000-turn SQLite soak, paging, resume, memory folds, splitting, quota, cache).
