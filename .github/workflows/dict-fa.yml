@@ -58,7 +58,7 @@ jobs:
           rm -f data/dict_fa.lock.json   # the plan needs only the sources, not the current pinned pack
           bash data/build_assets.sh
       - name: Select entries
-        run: python3 tools/dict_fa/select_entries.py --cache data/.cache --out work/entries.jsonl.gz
+        run: mkdir -p work && python3 tools/dict_fa/select_entries.py --cache data/.cache --out work/entries.jsonl.gz
       - name: Current translations (release)
         env:
           GH_TOKEN: ${{ github.token }}

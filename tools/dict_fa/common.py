@@ -13,6 +13,7 @@ from __future__ import annotations
 import gzip
 import hashlib
 import json
+import os
 import re
 import unicodedata
 
@@ -36,6 +37,7 @@ def read_jsonl(path: str) -> list[dict]:
 
 
 def write_jsonl(path: str, rows) -> None:
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
     text = ''.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) + '\n' for r in rows).encode('utf-8')
     if path.endswith('.gz'):
         # mtime 0 and no file name in the header: the same rows always give the same bytes (same sha256)
