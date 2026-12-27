@@ -26,7 +26,18 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 
   FlutterWindow window(project);
   Win32Window::Point origin(10, 10);
-  Win32Window::Size size(1280, 820);
+  // 1280x820 (logical), shrunk to fit the primary monitor's work area on small screens (e.g. 1024x768), so the
+  // window never starts partly off-screen.
+  unsigned int width = 1280, height = 820;
+  RECT work;
+  if (::SystemParametersInfoW(SPI_GETWORKAREA, 0, &work, 0)) {
+    const double scale = ::GetDpiForSystem() / 96.0;
+    const int avail_w = static_cast<int>((work.right - work.left) / scale) - 20;
+    const int avail_h = static_cast<int>((work.bottom - work.top) / scale) - 20;
+    if (avail_w > 400 && static_cast<unsigned int>(avail_w) < width) width = avail_w;
+    if (avail_h > 300 && static_cast<unsigned int>(avail_h) < height) height = avail_h;
+  }
+  Win32Window::Size size(width, height);
   if (!window.Create(L"Crimson Noir", origin, size)) {
     return EXIT_FAILURE;
   }
