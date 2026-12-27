@@ -134,13 +134,18 @@ void main() {
       expect(find.text('がっこう'), findsWidgets);
       expect(find.textContaining('gakk'), findsWidgets);
       expect(api.calls, 0, reason: 'offline: the entry page must not call the server');
-      expect(find.text('دریافت معنی فارسی'), findsOneWidget);
+      // with the bundled Persian glosses (dict_fa) the button offers the AI explanation instead
+      final gakkou = DictDb.instance.entry(DictDb.instance.searchJapanese('学校').first.id)!;
+      final hasFa = gakkou.hasOfflineFa;
+      final anyFa = gakkou.senses.any((s) => s.glossFa != null);
+      final faButton = find.text(hasFa ? 'توضیح فارسی هوش مصنوعی' : 'دریافت معنی فارسی');
+      expect(faButton, findsOneWidget);
       // pressing it offline gives a small notice, not an error page
-      await t.ensureVisible(find.text('دریافت معنی فارسی'));
-      await t.tap(find.text('دریافت معنی فارسی'));
+      await t.ensureVisible(faButton);
+      await t.tap(faButton);
       await frames(t, 5);
       expect(find.byKey(const Key('entry-net-note')), findsOneWidget);
-      expect(find.text('معانی (JMdict، انگلیسی)'), findsOneWidget);
+      expect(find.text(anyFa ? 'معانی (فارسی، با انگلیسی JMdict)' : 'معانی (JMdict، انگلیسی)'), findsOneWidget);
       await t.pumpWidget(const SizedBox());
       await t.pump(const Duration(seconds: 2));
     });
