@@ -24,20 +24,23 @@
   "euph": 8,
   "adult": 11
  },
- "proverb-ja": {},
+ "proverb-ja": {
+  "yoji": 109,
+  "kotowaza": 81
+ },
  "kinaye-fa": {},
  "proverb-fa": {},
  "ja_examples": {
-  "editor": 506,
-  "tatoeba": 223
+  "editor": 564,
+  "tatoeba": 355
  },
  "fa_finglish": {
   "wiktionary": 78,
   "editor": 70
  },
  "ja_reading_check": {
-  "kana": 276,
-  "jmdict+furigana": 442,
+  "kana": 277,
+  "jmdict+furigana": 631,
   "jmdict": 11
  },
  "ja_era": {
@@ -49,12 +52,16 @@
    "not given": 232,
    "given": 8
   },
-  "proverb-ja": {},
+  "proverb-ja": {
+   "none": 141,
+   "not given": 14,
+   "given": 35
+  },
   "kinaye-fa": {},
   "proverb-fa": {}
  },
- "furigana_words": 1813,
- "furigana_skipped_unverified": 41,
+ "furigana_words": 2558,
+ "furigana_skipped_unverified": 54,
  "furigana_skipped_words": [
   "かぎ回っ",
   "ぶっ飛ん",
@@ -64,7 +71,11 @@
   "ド下手",
   "ポン引き",
   "リア充",
+  "一姫",
+  "乗っ取っ",
   "乗り上げ",
+  "乗り出し",
+  "乗り越え",
   "付き合っ",
   "修",
   "勉",
@@ -77,9 +88,12 @@
   "太刀打ち",
   "存",
   "尻尾切り",
+  "巡り会え",
   "年齢的",
   "引っ込めろ",
   "微",
+  "思い立っ",
+  "成し遂げ",
   "既読スルー",
   "東京駅",
   "東大卒",
@@ -89,6 +103,11 @@
   "爆",
   "爆誕",
   "甲斐性",
-  "追い出さ"
+  "羹",
+  "船山",
+  "落ち着い",
+  "落とし入れよう",
+  "追い出さ",
+  "釣り好き"
  ]
 }

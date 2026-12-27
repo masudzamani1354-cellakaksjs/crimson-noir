@@ -24,11 +24,11 @@
   "generated": "2026-12-27"
  },
  "proverb-ja": {
-  "version": 1,
-  "sha256": "d863c6bacceeae78b151fa4a185ff1a731e80ef5e2385840e8bbb30a83901f1a",
-  "bytes": 1041,
-  "entries": 0,
-  "content": "1208db35de636246ce00ef91f4181ae7ddad121e48e8f8d329e2ee7392ee51a3",
+  "version": 2,
+  "sha256": "a569bfa66f9002c3c53dd5f7547a648e96e1e3fbb1d6ea28f6f4bd1046a4ecc7",
+  "bytes": 221625,
+  "entries": 190,
+  "content": "4e97ea21eb6ef0a8d667a3940c9dbfd3afe0cd265c9fefb2077d113976411f67",
   "generated": "2026-12-27"
  },
  "kinaye-fa": {

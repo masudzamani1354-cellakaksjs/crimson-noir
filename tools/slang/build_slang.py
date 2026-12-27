@@ -240,7 +240,8 @@ class Ctx:
         rforms = [x['r'] for x in e['reb']]
         kanji, reading, rcheck, spell = self.reading_of(e, s, head)
         is_v5u = any(p.startswith('v5u') for p in s['pos'])
-        romaji = reading_to_hepburn(spell.replace('・', ''), is_verb=is_v5u)
+        parts = [reading_to_hepburn(x, is_verb=is_v5u) for x in spell.replace('・', '').split('、')]
+        romaji = ' '.join(parts) if all(parts) else ''
         if not romaji:
             die(f'{head}: romaji conversion failed for {reading}')
         regs = [x for x in r['register'].split(',') if x]
