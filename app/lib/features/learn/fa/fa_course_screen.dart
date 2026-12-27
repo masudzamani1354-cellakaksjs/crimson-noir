@@ -22,9 +22,10 @@ import '../../voice/content.dart';
 import '../learn_pack.dart';
 import '../learn_widgets.dart';
 import 'fa_conjugator.dart';
+import 'fa_grammar_screen.dart';
 
 TextStyle faStyle(double size, {FontWeight weight = FontWeight.w700, Color? color}) =>
-    TextStyle(fontFamily: CN.faFont, fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.4);
+    TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.4);
 
 /// Persian text (RTL) + Latin + Japanese meaning + speaker.
 class FaLine extends StatelessWidget {
@@ -50,7 +51,7 @@ class FaLine extends StatelessWidget {
       );
 }
 
-Widget _jaPage({required String title, required Widget body, PreferredSizeWidget? bottom}) => Directionality(
+Widget jaPage({required String title, required Widget body, PreferredSizeWidget? bottom}) => Directionality(
       textDirection: TextDirection.ltr,
       child: Scaffold(
         appBar: AppBar(title: Text(title, style: JaText.style(size: 18, weight: FontWeight.w700)), actions: const [VoiceMenuButton()], bottom: bottom),
@@ -65,7 +66,7 @@ class FaAlphabetScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DefaultTabController(
         length: 3,
-        child: _jaPage(
+        child: jaPage(
           title: 'ペルシア文字',
           bottom: TabBar(indicatorColor: CN.primary, tabs: const [Tab(text: '32文字'), Tab(text: 'にている文字'), Tab(text: '同じ音の文字')]),
           body: PackBuilder(
@@ -129,7 +130,7 @@ class _FaLetterScreenState extends State<FaLetterScreen> {
     final forms = (l['forms'] as Map).cast<String, String>();
     const formJa = {'isolated': '単独', 'initial': '語頭', 'medial': '語中', 'final': '語末'};
     final word = (l['word'] as Map).cast<String, dynamic>();
-    return _jaPage(
+    return jaPage(
       title: '${l['ch']}（${l['name_latin']}）',
       body: ListView(padding: cnPagePadding(context, top: 10), children: [
         Row(children: [
@@ -397,7 +398,7 @@ class _SameSound extends StatelessWidget {
 class FaWritingScreen extends StatelessWidget {
   const FaWritingScreen({super.key});
   @override
-  Widget build(BuildContext context) => _jaPage(
+  Widget build(BuildContext context) => jaPage(
         title: '書き方のきまり',
         body: PackBuilder(
           revision: LearnPacks.revision,
@@ -445,19 +446,30 @@ class FaWritingScreen extends StatelessWidget {
 class FaTaarofScreen extends StatelessWidget {
   const FaTaarofScreen({super.key});
   @override
-  Widget build(BuildContext context) => _jaPage(
-        title: 'ていねいな言い方とタアーロフ',
-        body: PackBuilder(
-          revision: LearnPacks.revision,
-          load: () => LearnPacks.load('fa_course'),
-          builder: (context, pack) => ListView(padding: cnPagePadding(context, top: 10), children: [
-            RubyText('目上《めうえ》の人やはじめての人には「شما（ショマー）」と、動詞《どうし》の複数形《ふくすうけい》を使《つか》います。友達《ともだち》には「تو（トー）」。そして、よく使う決《き》まり文句《もんく》があります。', size: 13.5, color: CN.textDim),
-            for (final (i, t) in maps(pack['taarof']).indexed)
-              Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                FaLine(fa: t['fa'] as String, latin: t['latin'] as String, ja: t['ja'] as String),
-                Padding(padding: const EdgeInsets.fromLTRB(12, 2, 12, 0), child: RubyText('いつ：${t['when']}', size: 12.5, color: CN.textFaint)),
-              ]).stagger(i % 12),
+  Widget build(BuildContext context) => DefaultTabController(
+        length: 2,
+        child: jaPage(
+          title: 'ていねいな言い方とタアーロフ',
+          bottom: TabBar(tabs: [
+            Tab(key: const Key('taarof-tab-list'), child: Text('決まり文句', style: JaText.style(size: 14, weight: FontWeight.w700))),
+            Tab(key: const Key('taarof-tab-drill'), child: Text('場面の練習', style: JaText.style(size: 14, weight: FontWeight.w700))),
           ]),
+          body: PackBuilder(
+            revision: LearnPacks.revision,
+            load: () => LearnPacks.load('fa_course'),
+            builder: (context, pack) => TabBarView(children: [
+              ListView(padding: cnPagePadding(context, top: 10), children: [
+                RubyText('目上《めうえ》の人やはじめての人には「شما（ショマー）」と、動詞《どうし》の複数形《ふくすうけい》を使《つか》います。友達《ともだち》には「تو（トー）」。そして、よく使う決《き》まり文句《もんく》があります。', size: 13.5, color: CN.textDim),
+                for (final (i, t) in maps(pack['taarof']).indexed)
+                  Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    FaLine(fa: t['fa'] as String, latin: t['latin'] as String, ja: t['ja'] as String),
+                    Padding(padding: const EdgeInsets.fromLTRB(12, 2, 12, 0), child: RubyText('いつ：${t['when']}', size: 12.5, color: CN.textFaint)),
+                  ]).stagger(i % 12),
+                const RelatedSideLinks(ids: ['proverbs', 'kinaye']),
+              ]),
+              TaarofDrill(items: maps(pack['taarof_drill'])),
+            ]),
+          ),
         ),
       );
 }
@@ -473,7 +485,7 @@ class FaConjScreen extends StatefulWidget {
 class _FaConjScreenState extends State<FaConjScreen> {
   String _q = '';
   @override
-  Widget build(BuildContext context) => _jaPage(
+  Widget build(BuildContext context) => jaPage(
         title: 'ペルシア語の動詞',
         body: FutureBuilder<Map<String, dynamic>>(
           future: ContentStore.load('fa_verbs'),
@@ -517,7 +529,7 @@ class FaConjTableScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = FaConjugator(verb);
-    return _jaPage(
+    return jaPage(
       title: verb.inf,
       body: ListView(padding: cnPagePadding(context, top: 10), children: [
         for (final t in kFaTenses)

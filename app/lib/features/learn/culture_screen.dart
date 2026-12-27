@@ -113,6 +113,7 @@ class CultureTopicScreen extends StatelessWidget {
           child: Text('جمله‌های به‌دردبخور', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: CN.accentText)),
         ),
         for (final e in maps(t['ex_ja'])) LearnExample(e),
+        const RelatedSideLinks(ids: ['proverbs', 'kinaye']),
         SourcesCard(sources: maps(t['sources'])),
       ]),
     );
@@ -189,9 +190,8 @@ class CultureScreenJa extends StatelessWidget {
 }
 
 class _JaTile extends StatelessWidget {
-  const _JaTile({required this.glyph, required this.title, this.subtitle, this.badge, this.onTap});
+  const _JaTile({required this.glyph, required this.title, this.badge, this.onTap});
   final String glyph, title;
-  final String? subtitle;
   final Widget? badge;
   final VoidCallback? onTap;
   @override
@@ -212,7 +212,6 @@ class _JaTile extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [Flexible(child: RubyText(title, size: 15.5, weight: FontWeight.w700)), ?badge]),
-                if (subtitle != null) RubyText(subtitle!, size: 12.5, color: CN.textDim),
               ]),
             ),
             Icon(Icons.chevron_right_rounded, color: CN.textDim),
@@ -293,6 +292,7 @@ class CultureTopicScreenJa extends StatelessWidget {
             child: Text('使えるペルシア語', style: JaText.style(size: 16, weight: FontWeight.w800, color: CN.accentText)),
           ),
           for (final p in maps(t['ex_fa'])) FaPhraseCard(p: p),
+          const RelatedSideLinks(ids: ['proverbs', 'kinaye']),
           SourcesCard(sources: maps(t['sources']), ja: true),
         ]),
       ),

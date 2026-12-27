@@ -180,7 +180,7 @@ class CNTheme {
         elevation: 0,
         centerTitle: true,
         foregroundColor: CN.text,
-        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
+        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
       ),
       cardTheme: CardThemeData(
         color: CN.surface,
@@ -382,7 +382,7 @@ class CNTheme {
         surfaceTintColor: Colors.transparent,
         barrierColor: CN.bg.withValues(alpha: 0.72),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
+        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
         contentTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 14, color: CN.text, height: 1.7),
       ),
       bottomSheetTheme: BottomSheetThemeData(

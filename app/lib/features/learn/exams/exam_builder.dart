@@ -12,20 +12,31 @@
 //     faConj    — the right form of a verb for a person and tense
 //     faPhrase  — the Japanese meaning of a Persian phrase
 //     faWord    — which Persian name a Japanese name is
+//     faLetter  — letters: the name of a letter, its joined form (start / middle / end), look-alike letters (dots)
+//     faWriting — spelling: the right Persian spelling for a Latin reading + meaning (writing-rule examples:
+//                 harakat, long vowels, tashdid, silent و, final ه, ezafe, ZWNJ …)
+//     faGrammar — the grammar and preposition/را/که quizzes of the Persian course, by level
 // Everything is deterministic for a (level, stage) seed, so a stage is the same test each time and its best score
 // means something. Pure Dart; tested in test/learn_exams_test.dart.
 import 'dart:math';
 
+import '../../../core/mode/app_side.dart' show rubyBase;
 import '../fa/fa_conjugator.dart';
 import '../keigo_screen.dart' show buildKeigoDrill;
 import '../learn_widgets.dart' show maps;
 import '../particles_screen.dart' show buildParticleDrill;
 
-enum ExamKind { vocab, grammar, particle, keigo, reading, listening, faConj, faPhrase, faWord }
+enum ExamKind { vocab, grammar, particle, keigo, reading, listening, faConj, faPhrase, faWord, faLetter, faWriting, faGrammar }
 
 class ExamQ {
-  ExamQ({required this.kind, required this.stem, required this.options, required this.answer, this.focus, this.sub, this.explain, this.clipId, this.speak, this.example});
+  ExamQ({required this.kind, required this.stem, required this.options, required this.answer, this.focus, this.sub, this.explain, this.clipId, this.speak, this.example, this.faOptions = false, this.question});
   final ExamKind kind;
+
+  /// The options are Persian (right to left).
+  final bool faOptions;
+
+  /// A question line of its own (Japanese, may carry ruby markup) instead of the kind's fixed question.
+  final String? question;
 
   /// The sentence or word asked about (Japanese for the Persian side, Persian for the Japanese side).
   final String stem;
@@ -265,11 +276,91 @@ List<ExamQ> faWordQs(Map<String, dynamic> ency, Random rnd, int n) {
   ];
 }
 
-List<ExamQ> buildFaStage({required List<FaVerb> verbs, required Map<String, dynamic> culture, required Map<String, dynamic> ency, required int level, required int stage}) {
-  final rnd = Random(9000 + level * 100 + stage);
+const _formJa = {'initial': 'はじめ', 'medial': 'まん中《なか》', 'final': 'おわり'};
+
+/// Letter questions: name → letter, joined form, look-alike letters (which one has these dots).
+List<ExamQ> faLetterQs(Map<String, dynamic> course, Random rnd, int n) {
+  final ls = maps(course['letters']);
+  if (ls.length < 4) return const [];
+  final out = <ExamQ>[];
+  var guard = 0;
+  while (out.length < n && guard++ < n * 10) {
+    final l = ls[rnd.nextInt(ls.length)];
+    final forms = (l['forms'] as Map).cast<String, String>();
+    switch (rnd.nextInt(3)) {
+      case 0: // which letter is called …
+        final opts = _pick(rnd, l['ch'] as String, [for (final x in ls) x['ch'] as String], 4);
+        out.add(ExamQ(kind: ExamKind.faLetter, question: '「${l['name']}（${l['name_latin']}）」はどの文字《もじ》？', stem: '${l['name_latin']}', options: opts, answer: opts.indexOf(l['ch'] as String), faOptions: true, explain: '${l['ch']} = ${l['name_latin']}'));
+      case 1: // joined form
+        final keys = [for (final k in const ['initial', 'medial', 'final']) if (forms.containsKey(k)) k];
+        final k = keys[rnd.nextInt(keys.length)];
+        final right = forms[k]!;
+        final pool = [for (final x in ls) if (x['ch'] != l['ch']) ...(x['forms'] as Map).cast<String, String>().entries.where((e) => e.key == k).map((e) => e.value)];
+        final opts = _pick(rnd, right, pool, 4);
+        if (opts.length < 4) continue;
+        out.add(ExamQ(kind: ExamKind.faLetter, question: '「${l['ch']}」の${_formJa[k]}の形《かたち》は？', stem: l['ch'] as String, options: opts, answer: opts.indexOf(right), faOptions: true, explain: '${_formJa[k]}: $right  (${l['name_latin']})'));
+      default: // a look-alike group: pick the letter by its name among letters of the same shape
+        final same = [for (final x in ls) if (x['group'] == l['group']) x['ch'] as String];
+        if (same.length < 2) continue;
+        final opts = _pick(rnd, l['ch'] as String, [...same, for (final x in ls) x['ch'] as String], 4);
+        out.add(ExamQ(kind: ExamKind.faLetter, question: '点《てん》に気《き》をつけて：「${l['name_latin']}」の音《おと》の文字は？', stem: '${l['name_latin']}', options: opts, answer: opts.indexOf(l['ch'] as String), faOptions: true, explain: '${l['ch']} = ${l['name_latin']}'));
+    }
+  }
+  return out;
+}
+
+/// Spelling questions from the writing-rule examples: the Latin reading and meaning are given, the spelling asked.
+List<ExamQ> faWritingQs(Map<String, dynamic> course, Random rnd, int n) {
+  final exs = [for (final l in maps(course['lessons'])) for (final e in maps(l['ex'])) (l, e)];
+  if (exs.length < 4) return const [];
+  exs.shuffle(rnd);
+  final pool = [for (final (_, e) in exs) e['fa'] as String];
   return [
-    ...faConjQs(verbs, level, rnd, 5),
-    ...faPhraseQs(culture, rnd, 3),
-    ...faWordQs(ency, rnd, 2),
+    for (final (l, e) in exs.take(n))
+      () {
+        final opts = _pick(rnd, e['fa'] as String, pool, 4);
+        return ExamQ(
+          kind: ExamKind.faWriting,
+          question: '「${e['latin']}」（${e['ja']}）の正《ただ》しいつづりは？',
+          stem: e['latin'] as String,
+          options: opts,
+          answer: opts.indexOf(e['fa'] as String),
+          faOptions: true,
+          explain: '${e['fa']} — ${l['title']}',
+          speak: e['fa'] as String,
+        );
+      }(),
+  ];
+}
+
+/// Grammar quizzes of the course (grammar points + prepositions/را/که) of one level.
+List<ExamQ> faGrammarQs(Map<String, dynamic> course, int level, Random rnd, int n) {
+  final qs = [
+    for (final p in [...maps(course['grammar']), ...maps(course['preps'])])
+      if (p['level'] == level) for (final q in maps(p['quiz'])) q,
+  ]..shuffle(rnd);
+  return [
+    for (final q in qs.take(n))
+      () {
+        final raw = [for (final o in (q['options'] as List)) rubyBase(o as String)];
+        final right = raw[q['answer'] as int];
+        final opts = [...raw]..shuffle(rnd);
+        return ExamQ(kind: ExamKind.faGrammar, question: q['q'] as String, stem: '', options: opts, answer: opts.indexOf(right), faOptions: q['opt_fa'] == true, explain: q['explain'] as String?);
+      }(),
+  ];
+}
+
+List<ExamQ> buildFaStage({required List<FaVerb> verbs, required Map<String, dynamic> culture, required Map<String, dynamic> ency, required int level, required int stage, Map<String, dynamic>? course}) {
+  final rnd = Random(9000 + level * 100 + stage);
+  if (course == null) {
+    return [...faConjQs(verbs, level, rnd, 5), ...faPhraseQs(culture, rnd, 3), ...faWordQs(ency, rnd, 2)];
+  }
+  return [
+    ...faConjQs(verbs, level, rnd, 3),
+    ...faGrammarQs(course, level, rnd, 2),
+    ...faLetterQs(course, rnd, level == 0 ? 2 : 1),
+    ...faWritingQs(course, rnd, 1),
+    ...faPhraseQs(culture, rnd, level == 0 ? 1 : 2),
+    ...faWordQs(ency, rnd, 1),
   ];
 }

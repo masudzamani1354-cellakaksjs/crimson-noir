@@ -315,6 +315,9 @@ class _JaAcademy extends StatelessWidget {
               subtitle: plainRuby(f.subtitleJa),
               onTap: () => f.push ? context.push(f.route) : context.go(f.route),
             ).stagger(k + 1),
+          const SizedBox(height: 10),
+          // the Persian course (alphabet, writing, grammar, prepositions, taarof, culture, tests): this side only
+          LearnHubSectionJa(start: fs.length + 1),
         ],
       ),
     );

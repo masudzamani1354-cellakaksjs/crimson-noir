@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/theme.dart';
+import '../../../core/mode/app_side.dart';
 import '../../../audio/voice_service.dart';
 import '../../../audio/widgets/speak.dart';
 import '../../../audio/widgets/voice_picker.dart';
@@ -141,6 +142,7 @@ class ExamRunScreen extends StatefulWidget {
             verbs: [for (final v in maps(vs['verbs'])) FaVerb.fromJson(v)],
             culture: await LearnPacks.load('culture'),
             ency: await LearnPacks.load('ency'),
+            course: await LearnPacks.load('fa_course'),
             level: level,
             stage: stage,
           );
@@ -192,6 +194,9 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           ExamKind.faConj => '動詞',
           ExamKind.faPhrase => 'フレーズ',
           ExamKind.faWord => 'ことば',
+          ExamKind.faLetter => '文字',
+          ExamKind.faWriting => 'つづり',
+          ExamKind.faGrammar => '文法',
           _ => k.name,
         }
       : switch (k) {
@@ -254,6 +259,10 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
         ]);
       case ExamKind.faWord:
         return RubyText(q.stem, size: 21, weight: FontWeight.w800);
+      case ExamKind.faLetter:
+      case ExamKind.faWriting:
+      case ExamKind.faGrammar:
+        return RubyText(q.question ?? q.stem, size: 18, weight: FontWeight.w800);
       default:
         return Directionality(textDirection: TextDirection.ltr, child: Text(q.stem, style: JaText.style(size: 21, weight: FontWeight.w600)));
     }
@@ -262,6 +271,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
   bool _jaOptions(ExamQ q) => switch (q.kind) {
         ExamKind.vocab || ExamKind.grammar || ExamKind.particle || ExamKind.keigo => true,
         ExamKind.faPhrase => true,
+        ExamKind.faGrammar => !q.faOptions,
         _ => false,
       };
 
@@ -313,8 +323,9 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
               question: _question(q),
               options: q.options,
               answer: q.answer,
-              explain: q.explain,
+              explain: ja && q.explain != null ? plainRuby(q.explain!) : q.explain,
               jaOptions: _jaOptions(q),
+              rtlOptions: q.faOptions,
               onAnswer: (ok) => setState(() => _answers[_i] = ok),
             ),
             if (answered)

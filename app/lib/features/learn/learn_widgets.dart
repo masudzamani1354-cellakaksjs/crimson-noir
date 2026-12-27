@@ -3,7 +3,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
+import 'package:go_router/go_router.dart';
+
 import '../../app/theme.dart';
+import '../../core/mode/app_side.dart';
 import '../../audio/widgets/speak.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
@@ -117,7 +120,7 @@ class LearnTile extends StatelessWidget {
 
 /// Multiple-choice question with immediate feedback (theme colours). [onAnswer] gets whether it was right.
 class McqCard extends StatefulWidget {
-  const McqCard({super.key, required this.question, required this.options, required this.answer, this.explain, this.onAnswer, this.jaOptions = true, this.header, this.locked});
+  const McqCard({super.key, required this.question, required this.options, required this.answer, this.explain, this.onAnswer, this.jaOptions = true, this.header, this.locked, this.rtlOptions = false});
   final String question;
   final List<String> options;
   final int answer;
@@ -125,6 +128,9 @@ class McqCard extends StatefulWidget {
   final ValueChanged<bool>? onAnswer;
   final bool jaOptions;
   final Widget? header;
+
+  /// Persian options (right to left, Persian font first).
+  final bool rtlOptions;
 
   /// Controlled mode (exams): the picked index from outside; null = not answered.
   final int? locked;
@@ -149,7 +155,8 @@ class _McqCardState extends State<McqCard> {
       decoration: CN.card(),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (widget.header != null) widget.header!,
-        Text(widget.question, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: CN.text, fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], height: 1.5)),
+        if (widget.question.isNotEmpty)
+          Text(widget.question, style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: CN.text, fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], height: 1.5)),
         const SizedBox(height: 8),
         for (final (i, o) in widget.options.indexed)
           Padding(
@@ -175,7 +182,12 @@ class _McqCardState extends State<McqCard> {
                       setState(() => _picked = i);
                       widget.onAnswer?.call(i == widget.answer);
                     },
-              child: Text(o, style: widget.jaOptions ? JaText.style(size: 16, color: CN.text) : TextStyle(fontSize: 15, color: CN.text)),
+              child: widget.rtlOptions
+                  ? Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: SizedBox(width: double.infinity, child: Text(o, style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 16.5, fontWeight: FontWeight.w600, color: CN.text, height: 1.5))),
+                    )
+                  : Text(o, style: widget.jaOptions ? JaText.style(size: 16, color: CN.text) : TextStyle(fontSize: 15, color: CN.text)),
             ),
           ),
         if (picked != null && widget.explain != null && widget.explain!.isNotEmpty)
@@ -288,10 +300,30 @@ class RubyText extends StatelessWidget {
     final rs = (size * 0.5).clamp(9.0, 13.0);
     final ruby = TextStyle(fontFamily: CN.jaFont, fontSize: rs, height: 1.15, color: CN.accentText);
     final cells = <InlineSpan>[];
-    Widget cell(String b, String r) => Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(r, style: ruby, maxLines: 1, softWrap: false),
-          Text(b, style: base, textDirection: _jaChar.hasMatch(b) ? null : (RegExp(r'[\u0600-\u06ff]').hasMatch(b) ? TextDirection.rtl : TextDirection.ltr)),
-        ]);
+    final dir = Directionality.of(context);
+    final scaler = MediaQuery.textScalerOf(context);
+    double width(String s, TextStyle st) => (TextPainter(text: TextSpan(text: s, style: st), textDirection: dir, textScaler: scaler, maxLines: 1)..layout()).width;
+    final rubyH = (TextPainter(text: TextSpan(text: 'あ', style: ruby), textDirection: dir, textScaler: scaler)..layout()).height;
+    // Ruby sits centred over its base. A reading wider than its kanji may overhang the neighbours by up to half a
+    // ruby character on each side (as in Japanese typesetting, JIS X 4051) instead of pushing the line apart.
+    Widget cell(String b, String r) {
+      final baseText = Text(b, style: base, textDirection: _jaChar.hasMatch(b) ? null : (RegExp(r'[\u0600-\u06ff]').hasMatch(b) ? TextDirection.rtl : TextDirection.ltr));
+      if (r.isEmpty) return Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(height: rubyH), baseText]);
+      final bw = width(b, base), rw = width(r, ruby);
+      final w = rw - rs > bw ? rw - rs : bw;
+      return SizedBox(
+        width: w,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          SizedBox(
+            height: rubyH,
+            width: w,
+            child: OverflowBox(minWidth: 0, maxWidth: double.infinity, child: Text(r, style: ruby, maxLines: 1, softWrap: false)),
+          ),
+          baseText,
+        ]),
+      );
+    }
+
     void plainRun(String s) {
       final buf = StringBuffer();
       void flush() {
@@ -322,5 +354,36 @@ class RubyText extends StatelessWidget {
     }
     if (at < source.length) plainRun(source.substring(at));
     return Semantics(label: plain(source), excludeSemantics: true, child: Text.rich(TextSpan(children: cells)));
+  }
+}
+
+/// Links to sections that live elsewhere (e.g. the slang branch's «ضرب‌المثل» /proverbs and «کنایه» /kinaye):
+/// one button per feature id that is registered for the current side; nothing when none is (no duplicate content
+/// here, only the way there).
+class RelatedSideLinks extends StatelessWidget {
+  const RelatedSideLinks({super.key, required this.ids});
+  final List<String> ids;
+  @override
+  Widget build(BuildContext context) {
+    final side = AppSide.of(context);
+    final fs = [for (final id in ids) ?SideFeatures.byId(id)].where((f) => f.on(side)).toList();
+    if (fs.isEmpty) return const SizedBox.shrink();
+    final ja = side == AppSide.ja;
+    return Padding(
+      padding: const EdgeInsets.only(top: 14, bottom: 8),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(ja ? 'あわせて読む' : 'ادامه در بخش‌های دیگر', style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w800, color: CN.accentText)),
+        const SizedBox(height: 6),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          for (final f in fs)
+            ActionChip(
+              key: Key('related-${f.id}'),
+              avatar: Icon(f.icon ?? Icons.arrow_outward_rounded, size: 18, color: CN.accent),
+              label: Text(plainRuby(f.title(side)), style: ja ? JaText.style(size: 13.5, weight: FontWeight.w700) : const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+              onPressed: () => f.push ? context.push(f.route) : context.go(f.route),
+            ),
+        ]),
+      ]),
+    );
   }
 }

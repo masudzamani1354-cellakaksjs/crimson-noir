@@ -4,6 +4,7 @@
 // (translator, conversation, dictionary, flashcards…) are on both, and their screens follow the side.
 import 'package:flutter/material.dart';
 
+import '../../features/learn/learn_sides.dart' show learnSideFeatures;
 import 'app_side.dart';
 
 const _fa = {AppSide.fa};
@@ -205,4 +206,6 @@ void registerBuiltInSideFeatures() {
   if (_registered) return;
   _registered = true;
   SideFeatures.registerAll(builtInSideFeatures);
+  // Academy lessons and tests (features/learn): route ownership per side; listed by LearnHubSection(Ja).
+  SideFeatures.registerAll(learnSideFeatures());
 }

@@ -8,6 +8,7 @@ from jatok import render, ReadingCheck  # noqa
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUTDIR = ROOT / 'app/assets/content'
 DATE = '2026-12-27'
+DATE2 = '2026-12-28'  # fa_course v2: prepositions/را/که, grammar points, taarof drill
 
 
 def ex(chk, pair, where):
@@ -135,7 +136,25 @@ def fa_course(chk):
     lessons = [{'id': l['id'], 'mark': l['mark'], 'title': jtext(chk, l['title'], l['id']), 'text': jtext(chk, l['text'], l['id']),
                 'points': jtext(chk, l.get('points', []), l['id']), 'ex': [{'fa': f, 'latin': x, 'ja': jtext(chk, j, l['id'])} for f, x, j in l['ex']],
                 'updated': DATE} for l in w.LESSONS]
-    return {'version': 1, 'updated': DATE, 'sources': a.SOURCES, 'letters': letters,
+    g = importlib.import_module('src.fa_grammar')
+
+    def point(p):
+        w = p['id']
+        return {'id': w, 'level': p['level'], 'mark': p['mark'], 'title': jtext(chk, p['title'], w), 'text': jtext(chk, p['text'], w),
+                'points': jtext(chk, p.get('points', []), w),
+                'ex': [{'fa': f, 'latin': x, 'ja': jtext(chk, j, w)} for f, x, j in p['ex']],
+                'quiz': [{'q': jtext(chk, q, w), 'options': [jtext(chk, o, w) for o in opts], 'answer': ans, 'explain': jtext(chk, ex_, w),
+                          'opt_fa': any('\u0600' <= ch <= '\u06ff' for ch in opts[0])} for q, opts, ans, ex_ in p.get('quiz', [])],
+                'updated': p.get('updated', DATE2)}
+    for p in g.PREPS + g.GRAMMAR:
+        for q in p.get('quiz', []):
+            if not (0 <= q[2] < len(q[1])) or len(set(q[1])) != len(q[1]):
+                raise SystemExit(f"{p['id']}: bad quiz {q[0]}")
+    drill = [{'id': f'd{i}', 'situation': jtext(chk, s, 'drill'), 'options': [{'fa': f, 'latin': x} for f, x in opts], 'answer': ans,
+              'explain': jtext(chk, e, 'drill'), 'updated': DATE2} for i, (s, opts, ans, e) in enumerate(g.TAAROF_DRILL)]
+    srcs = a.SOURCES + [s for s in g.SOURCES if s not in a.SOURCES]
+    return {'version': 2, 'updated': DATE2, 'sources': srcs, 'letters': letters,
+            'preps': [point(p) for p in g.PREPS], 'grammar': [point(p) for p in g.GRAMMAR], 'taarof_drill': drill,
             'similar': [{'id': f's{i}', 'letters': x, 'ja': jtext(chk, y, 'similar')} for i, (x, y) in enumerate(a.SIMILAR)],
             'same_sound': [{'id': f'ss{i}', 'sound': s, 'letters': x, 'ja': jtext(chk, y, 'same')} for i, (s, x, y) in enumerate(a.SAME_SOUND)],
             'lessons': lessons,

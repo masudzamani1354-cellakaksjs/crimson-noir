@@ -12,7 +12,10 @@ import 'package:crimson_noir/app/themes/registry.dart';
 import 'package:crimson_noir/app/themes/theme_controller.dart';
 import 'package:crimson_noir/core/platform/desktop.dart';
 import 'package:crimson_noir/features/learn/learn_pack.dart';
+import 'package:crimson_noir/core/mode/app_side.dart';
+import 'package:crimson_noir/core/widgets/ja_text.dart';
 import 'package:crimson_noir/features/voice/content.dart';
+import 'package:crimson_noir/romaji/romaji_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -45,7 +48,7 @@ void main() {
     Directory(dir).createSync(recursive: true);
   });
 
-  Future<void> shot(WidgetTester t, String route, String name, {required bool desktop, Future<void> Function()? act}) async {
+  Future<void> shot(WidgetTester t, String route, String name, {required bool desktop, Future<void> Function()? act, AppSide? side}) async {
     final size = desktop ? const Size(1280, 800) : const Size(393, 851);
     final dpr = desktop ? 1.0 : 2.0;
     t.view.physicalSize = size * dpr;
@@ -57,6 +60,12 @@ void main() {
     ContentStore.clear();
     LearnPacks.clearForTests();
     await t.runAsync(() async => buildTestEnv());
+    // the real on-device romaji engine (buildTestEnv puts a placeholder converter in)
+    RomajiMemo.clear();
+    RomajiMemo.converter = RomajiEngine.instance.convert;
+    final s = side ?? (route.startsWith('/ja/') ? AppSide.ja : AppSide.fa);
+    AppSideController.I.debugSet(s);
+    addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
     await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: route)));
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1500)));
     await _frames(t, 25);
@@ -88,8 +97,11 @@ void main() {
     'ja_writing': '/ja/learn/writing',
     'ja_taarof': '/ja/learn/taarof',
     'ja_verbs': '/ja/learn/verbs',
+    'ja_preps': '/ja/learn/preps',
+    'ja_grammar': '/ja/learn/grammar',
   };
-  final palettes = [cnThemes.first, cnThemes.firstWhere((p) => p.id.contains('ocean'), orElse: () => cnThemes.last)];
+  // crimson_noir (phone + desktop), ocean and miku (phone)
+  final palettes = [cnThemes.first, cnThemes.firstWhere((p) => p.id.contains('ocean'), orElse: () => cnThemes.last), cnThemes.firstWhere((p) => p.id == 'miku', orElse: () => cnThemes[1])];
 
   for (final e in routes.entries) {
     for (final p in palettes) {
@@ -155,6 +167,38 @@ void main() {
           await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
           await _frames(t, 3);
         }
+      });
+    }, skip: !on);
+    testWidgets('academy hub fa $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/academy', 'fa_academy_hub_$m', desktop: false, side: AppSide.fa, act: () async {
+        await t.scrollUntilVisible(find.byKey(const Key('learn-keigo')), 400, scrollable: find.byType(Scrollable).first);
+      });
+    }, skip: !on);
+    testWidgets('academy hub ja $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/academy', 'ja_academy_hub_$m', desktop: false, side: AppSide.ja, act: () async {
+        await t.scrollUntilVisible(find.byKey(const Key('learnja-preps')), 300, scrollable: find.byType(Scrollable).first);
+      });
+    }, skip: !on);
+    testWidgets('academy hub ja desktop $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/academy', 'ja_academy_hub_${m}_desktop', desktop: true, side: AppSide.ja);
+    }, skip: !on);
+    testWidgets('open: taarof drill answered $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/ja/learn/taarof', 'ja_taarof_drill_$m', desktop: false, act: () async {
+        await tapKey(t, 'taarof-tab-drill');
+        await t.tap(find.descendant(of: find.byKey(const Key('taarofdrill-d0')), matching: find.textContaining('چقدر')));
+        await _frames(t, 10);
+      });
+    }, skip: !on);
+    testWidgets('open: preps quiz answered $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/ja/learn/preps', 'ja_preps_ra_quiz_$m', desktop: false, act: () async {
+        await t.scrollUntilVisible(find.byKey(const Key('faquiz-ra-0')), 400, scrollable: find.byType(Scrollable).first);
+        await t.tap(find.descendant(of: find.byKey(const Key('faquiz-ra-0')), matching: find.byKey(const ValueKey('mcq-1'))));
+        await _frames(t, 10);
       });
     }, skip: !on);
     testWidgets('open: culture taarof topic $m', (t) async {
