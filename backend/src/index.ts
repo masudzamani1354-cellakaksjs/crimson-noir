@@ -10,6 +10,7 @@ import { handleTtsNeural } from "./tts_neural";
 import { checkToken, handleSetup } from "./auth";
 import { handleDictionaryExplain } from "./dictionary";
 import { handleDictBatch } from "./dict_batch";
+import { verifyGithubOidc } from "./gh_oidc";
 import { handleHealth } from "./health";
 import { handleRouterConfig } from "./routercfg";
 import { handleReadings } from "./readings";
@@ -116,7 +117,16 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
     const keyP = token && path !== "/v1/router" && path !== "/v1/tts-neural" ? settle(kv.get(KV_KEYS.geminiKey)) : null;
     const modelsP = keyP ? settle(loadModels(kv)) : null;
     const bodyP = req.method === "POST" ? settle(readBody()) : null;
-    const authErr = await checkToken(kv, token, ip);
+    // The offline pre-translation workflow (dict-fa.yml) authenticates with a GitHub Actions OIDC token instead of
+    // the app token; it is accepted on /v1/dictionary/batch only (src/gh_oidc.ts).
+    const bearer = path === "/v1/dictionary/batch" ? (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim() : "";
+    let authErr;
+    if (bearer && !token) {
+      const why = await verifyGithubOidc(bearer, o.fetchFn ?? ((u, i) => fetch(u, i)));
+      authErr = why ? makeError("unauthorized", `github oidc: ${why}`) : null;
+    } else {
+      authErr = await checkToken(kv, token, ip);
+    }
     if (authErr) return json(errorBody(authErr, requestId), authErr.kind === "no_key" ? 503 : 401);
     if (rateLimited()) {
       const e = makeError("bad_request", "rate limited");

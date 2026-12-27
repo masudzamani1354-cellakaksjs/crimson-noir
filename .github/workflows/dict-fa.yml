@@ -1,6 +1,7 @@
 # Persian glosses for the common JMdict words («معنی فارسی واژه‌نامه»), translated offline through the Worker's
-# POST /v1/dictionary/batch (the Worker holds the Gemini key and runs the text model cascade; this workflow only
-# has the app access token CN_ACCESS_TOKEN and never sees a key).
+# POST /v1/dictionary/batch (the Worker holds the Gemini key and runs the text model cascade). No secret is needed:
+# the job sends a short-lived GitHub OIDC token (id-token: write, audience crimson-noir-dict-fa) that the Worker
+# verifies against GitHub's keys and accepts only from this repository's dict-fa.yml, only on that route.
 #
 # One job, shards run as parallel processes (the repo's artifact storage quota is full, so nothing is passed
 # between jobs as artifacts; state lives in the release).
@@ -25,6 +26,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write   # GitHub OIDC token: the Worker accepts it on /v1/dictionary/batch for this workflow only
 
 concurrency:
   group: dict-fa
@@ -69,8 +71,6 @@ jobs:
           gh release download "$TAG" -p dict_fa-latest.jsonl.gz -D work 2>/dev/null || echo "no previous translations"
           ls -la work
       - name: Translate (${{ env.SHARDS }} shards in parallel)
-        env:
-          CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
         run: |
           have=work/dict_fa-latest.jsonl.gz; [[ -f $have ]] || have=''
           pids=()

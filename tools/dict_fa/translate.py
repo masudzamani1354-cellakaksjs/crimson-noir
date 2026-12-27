@@ -5,8 +5,9 @@
         --out shard-0.jsonl --shard 0 --shards 3 --batch 80 --max-calls 110 --deadline-min 100
 
 The Worker holds the Gemini key and runs the text model cascade (gemini-3.1-flash-lite → gemini-3.5-flash-lite →
-gemma-4-26b-a4b-it → gemma-4-31b-it); this script never sees a key. The access token comes from the environment
-and is never printed.
+gemma-4-26b-a4b-it → gemma-4-31b-it); this script never sees a key. Auth: inside GitHub Actions (dict-fa.yml,
+permissions id-token: write) a short-lived GitHub OIDC token with audience crimson-noir-dict-fa, which the Worker
+accepts on this route only (backend/src/gh_oidc.ts); elsewhere the app token in CN_ACCESS_TOKEN. Never printed.
 
 Resumable: entries already in --have with the same English hash are skipped; every accepted entry is appended
 to --out (flushed per batch), so a run that stops (quota, deadline, crash) keeps what it got. Stops when the
@@ -29,11 +30,44 @@ from common import read_jsonl, validate  # noqa: E402
 DEFAULT_SERVER = 'https://crimson-noir-api.crimson-noir.workers.dev'
 
 
-def post(server: str, token: str, entries: list[dict], timeout: int = 200):
+OIDC_AUDIENCE = 'crimson-noir-dict-fa'
+
+
+class Auth:
+    """Request headers for the Worker: the app token, or a GitHub Actions OIDC token refreshed every 4 minutes."""
+
+    def __init__(self):
+        self.app_token = os.environ.get('CN_ACCESS_TOKEN', '')
+        self.oidc_url = os.environ.get('ACTIONS_ID_TOKEN_REQUEST_URL', '')
+        self.oidc_req = os.environ.get('ACTIONS_ID_TOKEN_REQUEST_TOKEN', '')
+        self._jwt, self._at = '', 0.0
+
+    @property
+    def available(self) -> bool:
+        return bool(self.app_token or (self.oidc_url and self.oidc_req))
+
+    def headers(self) -> dict:
+        if self.app_token:
+            return {'x-cn-token': self.app_token}
+        if not self._jwt or time.time() - self._at > 240:
+            sep = '&' if '?' in self.oidc_url else '?'
+            req = urllib.request.Request(f'{self.oidc_url}{sep}audience={OIDC_AUDIENCE}',
+                                         headers={'authorization': f'bearer {self.oidc_req}'})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                self._jwt = json.loads(r.read().decode('utf-8'))['value']
+            self._at = time.time()
+        return {'authorization': f'Bearer {self._jwt}'}
+
+
+def post(server: str, auth: 'Auth', entries: list[dict], timeout: int = 200):
     body = json.dumps({'entries': [{'id': e['id'], 'w': e['w'], 'r': e['r'], 'senses': e['s']} for e in entries]},
                       ensure_ascii=False).encode('utf-8')
+    try:
+        auth_headers = auth.headers()
+    except Exception as e:
+        return 0, {'error': {'kind': 'network', 'message_raw': f'oidc {type(e).__name__}'}}
     req = urllib.request.Request(f'{server}/v1/dictionary/batch', data=body, method='POST', headers={
-        'content-type': 'application/json', 'x-cn-token': token, 'user-agent': 'crimson-noir-dict-fa/1'})
+        'content-type': 'application/json', 'user-agent': 'crimson-noir-dict-fa/1', **auth_headers})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.status, json.loads(r.read().decode('utf-8'))
@@ -58,9 +92,9 @@ def main():
     ap.add_argument('--deadline-min', type=float, default=100)
     ap.add_argument('--server', default=os.environ.get('CN_SERVER', DEFAULT_SERVER))
     args = ap.parse_args()
-    token = os.environ.get('CN_ACCESS_TOKEN', '')
-    if not token:
-        sys.exit('CN_ACCESS_TOKEN is not set')
+    token = Auth()
+    if not token.available:
+        sys.exit('no credentials: run inside dict-fa.yml (id-token: write) or set CN_ACCESS_TOKEN')
 
     entries = read_jsonl(args.entries)
     have = {}

@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { cleanFa, faLineProblem, validateBatchAnswer } from "../src/dict_batch";
+import { resetOidcCache } from "../src/gh_oidc";
 import { handleRequest } from "../src/index";
 import { ctx, fakeGoogle, geminiBody, jsonResponse, makeEnv, noSleep, resetAll, userText } from "./helpers";
 
@@ -82,5 +83,59 @@ describe("dictionary batch validator", () => {
     const v = validateBatchAnswer(ENTRIES as any, { items: [{ id: 1358280, fa: ["خوردن", "گذران کردن با، زندگی کردن از"] }] });
     expect(v.items).toEqual([{ id: 1358280, fa: ["خوردن", "گذران کردن با، زندگی کردن از"] }]);
     expect(v.problems.map((p) => p.id).sort()).toEqual([1000001, 1467640]);
+  });
+});
+
+describe("GitHub Actions OIDC on /v1/dictionary/batch", () => {
+  const enc = (o: unknown) => btoa(JSON.stringify(o)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  async function keyPair() {
+    const kp = (await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"])) as CryptoKeyPair;
+    const jwk = (await crypto.subtle.exportKey("jwk", kp.publicKey)) as JsonWebKey;
+    return { kp, jwk: { ...jwk, kid: "k1" } };
+  }
+  async function sign(kp: CryptoKeyPair, claims: Record<string, unknown>) {
+    const h = enc({ alg: "RS256", kid: "k1", typ: "JWT" });
+    const p = enc(claims);
+    const sig = new Uint8Array(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", kp.privateKey, new TextEncoder().encode(`${h}.${p}`)));
+    return `${h}.${p}.${btoa(String.fromCharCode(...sig)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "")}`;
+  }
+  const good = () => ({
+    iss: "https://token.actions.githubusercontent.com",
+    aud: "crimson-noir-dict-fa",
+    repository: "masudzamani1354-cellakaksjs/crimson-noir",
+    job_workflow_ref: "masudzamani1354-cellakaksjs/crimson-noir/.github/workflows/dict-fa.yml@refs/heads/main",
+    exp: Math.floor(Date.now() / 1000) + 300,
+    nbf: Math.floor(Date.now() / 1000) - 5,
+  });
+
+  it("accepts this repo's dict-fa workflow token, only on the batch route; refuses others", async () => {
+    resetOidcCache();
+    const { kp, jwk } = await keyPair();
+    const env = makeEnv();
+    const g = fakeGoogle(() => jsonResponse(geminiBody({ items: [{ id: 1000001, fa: ["لوح فشرده"] }] })));
+    const fetchFn = async (url: string, init?: RequestInit) =>
+      url.startsWith("https://token.actions.githubusercontent.com/") ? jsonResponse({ keys: [jwk] }) : g.fetchFn(url, init);
+    await setup(env, fetchFn);
+    const post = async (path: string, jwt: string, body: unknown = { entries: [ENTRIES[2]] }) => {
+      const res = await handleRequest(new Request(BASE + path, { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${jwt}` }, body: JSON.stringify(body) }), env, ctx, { fetchFn, sleep: noSleep });
+      await Promise.all(ctx.pending.splice(0));
+      return { status: res.status, body: (await res.json()) as any };
+    };
+    const ok = await post("/v1/dictionary/batch", await sign(kp, good()));
+    expect(ok.status).toBe(200);
+    expect(ok.body.items).toEqual([{ id: 1000001, fa: ["لوح فشرده"] }]);
+    // same token on any other route: the app token is still required
+    expect((await post("/v1/translate", await sign(kp, good()), { text: "猫", direction: "ja-fa" })).status).toBe(401);
+    for (const bad of [
+      { ...good(), repository: "someone/else" },
+      { ...good(), job_workflow_ref: "masudzamani1354-cellakaksjs/crimson-noir/.github/workflows/build-apk.yml@refs/heads/main" },
+      { ...good(), aud: "other" },
+      { ...good(), exp: Math.floor(Date.now() / 1000) - 600 },
+    ]) {
+      const r = await post("/v1/dictionary/batch", await sign(kp, bad));
+      expect(r.status).toBe(401);
+    }
+    const other = await keyPair(); // signed by a key GitHub did not publish
+    expect((await post("/v1/dictionary/batch", await sign(other.kp, good()))).status).toBe(401);
   });
 });
