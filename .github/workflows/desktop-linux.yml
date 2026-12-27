@@ -88,7 +88,8 @@ jobs:
           unzip -q -o amal.zip && cp sqlite-amalgamation-3500200/sqlite3.c .
           cd "$GITHUB_WORKSPACE/app"
           grep -q '^hooks:' pubspec.yaml && { echo "::error::pubspec.yaml already has a hooks block"; exit 1; }
-          printf '\nhooks:\n  user_defines:\n    sqlite3:\n      source:\n        linux: source\n        default: sqlite3\n      path: ../.sqlite/sqlite3.c\n' >> pubspec.yaml
+          # glibc < 2.34 keeps dlopen/pthread in libdl/libpthread: link them explicitly
+          printf '\nhooks:\n  user_defines:\n    sqlite3:\n      source:\n        linux: source\n        default: sqlite3\n      path: ../.sqlite/sqlite3.c\n      additional_libraries: [dl, pthread, m]\n' >> pubspec.yaml
           tail -8 pubspec.yaml
 
       - name: Flutter pub get
