@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/mode/app_side.dart';
 import 'router.dart';
 import 'theme.dart';
 
@@ -24,12 +25,27 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
   void initState() {
     super.initState();
     ThemeController.I.addListener(_onTheme);
+    AppSideController.I.addListener(_onSide);
     applySystemBars();
+  }
+
+  /// Side switch (Settings «زبان من»): new locale + text direction, and every open page rebuilds so labels
+  /// read through tr() follow at once.
+  void _onSide() {
+    if (!mounted) return;
+    setState(() {});
+    void rebuild(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
   }
 
   @override
   void dispose() {
     ThemeController.I.removeListener(_onTheme);
+    AppSideController.I.removeListener(_onSide);
     super.dispose();
   }
 
@@ -49,7 +65,8 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
+    final side = AppSideController.I.value;
+    return AppSideScope(child: MaterialApp.router(
       title: 'Crimson Noir',
       debugShowCheckedModeBanner: false,
       theme: _theme,
@@ -57,8 +74,8 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
       themeMode: CN.isDark ? ThemeMode.dark : ThemeMode.light,
       themeAnimationDuration: const Duration(milliseconds: 300),
       themeAnimationCurve: Curves.easeOutCubic,
-      locale: const Locale('fa'),
-      supportedLocales: const [Locale('fa'), Locale('en')],
+      locale: side.locale,
+      supportedLocales: const [Locale('fa'), Locale('ja'), Locale('en')],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
@@ -66,10 +83,10 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
       ],
       routerConfig: _router,
       builder: (context, child) => Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: side.textDirection,
         child: ThemeSwapFade(child: child ?? const SizedBox()),
       ),
-    );
+    ));
   }
 }
 

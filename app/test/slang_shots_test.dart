@@ -5,6 +5,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:crimson_noir/app/theme.dart';
+import 'package:crimson_noir/core/mode/app_side.dart';
 import 'package:crimson_noir/features/slang/slang_screen.dart';
 import 'package:crimson_noir/features/slang/slang_store.dart';
 import 'package:flutter/material.dart';
@@ -75,7 +76,9 @@ void main() {
         Navigator.of(t.element(find.byKey(const Key('slang-detail')))).pop();
         await frames(t, 6);
         // Persian → Japanese direction, then the detail with furigana on the Japanese explanation
-        await t.tap(find.text('فارسی ・ ペルシア語'));
+        AppSideController.I.debugSet(AppSide.ja);
+        await t.pumpWidget(const SizedBox());
+        await t.pumpWidget(MaterialApp(theme: CNTheme.dark(), debugShowCheckedModeBanner: false, home: SlangScreen(store: store)));
         await frames(t, 10);
         await save(t, '${form}_${mode}_3_fa_list');
         await t.enterText(find.byKey(const Key('slang-search')), 'ナンパ');
@@ -85,6 +88,7 @@ void main() {
         await save(t, '${form}_${mode}_4_fa_detail');
         Navigator.of(t.element(find.byKey(const Key('slang-detail')))).pop();
         await frames(t, 6);
+        AppSideController.I.debugSet(AppSide.fa);
         // quiz
         await t.pumpWidget(MaterialApp(theme: CNTheme.dark(), debugShowCheckedModeBanner: false, home: SlangQuizScreen(pack: store.pack('slang-ja')!, category: 'youth', seed: 5)));
         await frames(t, 6);

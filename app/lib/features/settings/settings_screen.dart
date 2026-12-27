@@ -11,6 +11,8 @@ import '../../core/widgets/ja_text.dart';
 import '../translator/translator_screen.dart' show QueueSheet;
 import 'model_order_editor.dart';
 import '../../core/platform/desktop.dart';
+import '../../core/mode/app_side.dart';
+import 'side_picker.dart';
 
 const appVersion = '1.0.0';
 
@@ -134,9 +136,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: Text('انصراف', style: TextStyle(color: CN.textDim)),
+            child: Text(tr('انصراف', 'キャンセル'), style: TextStyle(color: CN.textDim)),
           ),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('تأیید')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('تأیید', 'OK'))),
         ],
       ),
     );
@@ -151,15 +153,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     var i = 0;
     return Scaffold(
-      appBar: AppBar(title: const Text('تنظیمات'), actions: const [NetIndicator(compact: true)]),
+      appBar: AppBar(title: Text(tr('تنظیمات', '設定')), actions: [NetIndicator(compact: true)]),
       body: ListenableBuilder(
         listenable: s,
         builder: (context, _) => ListView(
           padding: cnPagePadding(context, top: 8),
           children: [
             const ServerVersionBanner(),
+            // «زبان من / わたしの言葉»: the ONLY switch between the two sides (besides the first-run picker)
+            _Section(title: tr('زبان من', 'わたしの言葉'), icon: Icons.translate_rounded, children: const [SideSettingsTile()]),
             _Section(
-              title: 'ظاهر و تم',
+              title: tr('ظاهر و تم', '見た目とテーマ'),
               icon: Icons.palette_rounded,
               children: [
                 ListTile(
@@ -174,14 +178,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ],
                   ),
                   title: Text(CN.palette.name, textDirection: TextDirection.ltr, textAlign: TextAlign.right, style: const TextStyle(fontWeight: FontWeight.w700)),
-                  subtitle: Text(CN.isDark ? 'حالت تاریک' : 'حالت روشن', style: TextStyle(fontSize: 12, color: CN.textDim)),
+                  subtitle: Text(CN.isDark ? tr('حالت تاریک', 'ダークモード') : tr('حالت روشن', 'ライトモード'), style: TextStyle(fontSize: 12, color: CN.textDim)),
                   trailing: Icon(Icons.chevron_left_rounded, color: CN.textDim),
                   onTap: () => context.push('/appearance'),
                 ),
               ],
             ).stagger(i++),
             _Section(
-              title: 'اتصال به سرور',
+              title: tr('اتصال به سرور', 'サーバー接続'),
               icon: Icons.dns_rounded,
               children: [
                 TextField(
@@ -191,10 +195,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   keyboardType: TextInputType.url,
                   autocorrect: false,
                   decoration: InputDecoration(
-                    labelText: 'نشانی سرور (Worker)',
+                    labelText: tr('نشانی سرور (Worker)', 'サーバーのアドレス (Worker)'),
                     hintText: 'https://crimson-noir-api.xxx.workers.dev',
                     suffixIcon: IconButton(
-                      tooltip: 'ذخیره',
+                      tooltip: tr('ذخیره', '保存'),
                       onPressed: _saveUrl,
                       icon: Icon(Icons.save_outlined, color: CN.primary),
                     ),
@@ -210,17 +214,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   autocorrect: false,
                   enableSuggestions: false,
                   decoration: InputDecoration(
-                    labelText: 'توکن دسترسی',
+                    labelText: tr('توکن دسترسی', 'アクセストークン'),
                     suffixIcon: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          tooltip: _showToken ? 'پنهان' : 'نمایش',
+                          tooltip: _showToken ? tr('پنهان', '非表示') : tr('نمایش', '表示'),
                           onPressed: () => setState(() => _showToken = !_showToken),
                           icon: Icon(_showToken ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: CN.textDim),
                         ),
                         IconButton(
-                          tooltip: 'ذخیره',
+                          tooltip: tr('ذخیره', '保存'),
                           onPressed: _saveToken,
                           icon: Icon(Icons.save_outlined, color: CN.primary),
                         ),
@@ -247,7 +251,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         icon: _testing
                             ? const CNLoader(size: 12)
                             : const Icon(Icons.network_check_rounded, size: 18),
-                        label: const Text('آزمایش اتصال'),
+                        label: Text(tr('آزمایش اتصال', '接続テスト')),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -255,7 +259,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: FilledButton.icon(
                         onPressed: _openSetup,
                         icon: const Icon(Icons.key_rounded, size: 18),
-                        label: const Text('راه‌اندازی یک‌باره'),
+                        label: Text(tr('راه‌اندازی یک‌باره', 'かんたん初期設定')),
                       ),
                     ),
                   ],
@@ -272,7 +276,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ).stagger(i++),
             _Section(
-              title: 'پیشرفته',
+              title: tr('پیشرفته', 'くわしい設定'),
               icon: Icons.tune_rounded,
               children: [
                 Theme(
@@ -282,19 +286,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     tilePadding: EdgeInsets.zero,
                     childrenPadding: const EdgeInsets.only(bottom: 4),
                     leading: Icon(Icons.alt_route_rounded, color: CN.accent),
-                    title: const Text('ترتیب مدل‌های ترجمه (روی سرور)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+                    title: Text(tr('ترتیب مدل‌های ترجمه (روی سرور)', '翻訳モデルの順番（サーバー）'), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
                     children: const [ModelOrderEditor()],
                   ),
                 ),
               ],
             ).stagger(i++),
             _Section(
-              title: 'حس و حال',
+              title: tr('حس و حال', '雰囲気'),
               icon: Icons.auto_awesome_outlined,
               children: [
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('لرزش لمسی'),
+                  title: Text(tr('لرزش لمسی', 'タップの振動')),
                   value: s.haptics,
                   onChanged: (v) {
                     s.setHaptics(v);
@@ -303,21 +307,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 SwitchListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('پس‌زمینه‌ی متحرک صفحه‌ی خانه'),
-                  subtitle: Text('خاموش کردن، باتری کمتری مصرف می‌کند', style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                  title: Text(tr('پس‌زمینه‌ی متحرک صفحه‌ی خانه', 'ホームの動く背景')),
+                  subtitle: Text(tr('خاموش کردن، باتری کمتری مصرف می‌کند', 'オフにすると電池が長持ちします'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   value: s.richMotion,
                   onChanged: s.setRichMotion,
                 ),
               ],
             ).stagger(i++),
             _Section(
-              title: 'واژه‌نامه',
+              title: tr('واژه‌نامه', '辞書'),
               icon: Icons.menu_book_rounded,
               children: [
                 SwitchListTile(
                   key: const Key('dict-show-english'),
                   contentPadding: EdgeInsets.zero,
-                  title: const Text('نمایش معنی انگلیسی کنار فارسی'),
+                  title: Text(tr('نمایش معنی انگلیسی کنار فارسی', '英語の意味もいっしょに表示')),
                   subtitle: Text(
                     'معنی فارسی واژه‌ها ترجمه‌ی ماشینیِ معنی‌های انگلیسی JMdict است؛ واژه‌ای که هنوز فارسی ندارد همیشه انگلیسی نشان داده می‌شود.',
                     style: TextStyle(fontSize: 12, color: CN.textFaint),
@@ -328,7 +332,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               ],
             ).stagger(i++),
             _Section(
-              title: 'حافظه و داده‌ها',
+              title: tr('حافظه و داده‌ها', '保存データ'),
               icon: Icons.storage_rounded,
               children: [
                 FutureBuilder<int>(
@@ -336,7 +340,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   builder: (context, snap) => ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.cleaning_services_outlined),
-                    title: const Text('پاک کردن حافظه‌ی موقت'),
+                    title: Text(tr('پاک کردن حافظه‌ی موقت', '一時データを消す')),
                     subtitle: Text(
                       '${faDigits(snap.data ?? 0)} تحلیل جمله‌ی ذخیره‌شده + روماجی محاسبه‌شده',
                       style: TextStyle(fontSize: 12, color: CN.textFaint),
@@ -357,13 +361,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.movie_filter_rounded),
-                      title: const Text('انیمیشن شروع'),
+                      title: Text(tr('انیمیشن شروع', '起動アニメーション')),
                       subtitle: Padding(
                         padding: const EdgeInsets.only(top: 8),
                         child: SegmentedButton<String>(
                           key: const Key('intro-mode'),
                           showSelectedIcon: false,
-                          segments: const [ButtonSegment(value: 'full', label: Text('کامل')), ButtonSegment(value: 'short', label: Text('کوتاه')), ButtonSegment(value: 'off', label: Text('خاموش'))],
+                          segments: [ButtonSegment(value: 'full', label: Text(tr('کامل', 'フル'))), ButtonSegment(value: 'short', label: Text(tr('کوتاه', '短く'))), ButtonSegment(value: 'off', label: Text(tr('خاموش', 'オフ')))],
                           selected: {AppServices.I.settings.introMode},
                           onSelectionChanged: (v) => AppServices.I.settings.setIntroMode(v.first),
                         ),
@@ -373,14 +377,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       contentPadding: EdgeInsets.zero,
                       value: AppServices.I.settings.introSound,
                       onChanged: AppServices.I.settings.setIntroSound,
-                      title: const Text('صدای شمشیر در انیمیشن شروع'),
+                      title: Text(tr('صدای شمشیر در انیمیشن شروع', '起動アニメーションの効果音')),
                     ),
                   ]),
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.graphic_eq_rounded, color: CN.audio),
-                  title: const Text('صدا و مکالمه'),
+                  title: Text(tr('صدا و مکالمه', '声と会話')),
                   subtitle: Text('صداها، صدای جایگزین، موتور $onDeviceFa، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/voice'),
                 ),
@@ -388,14 +392,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   key: const Key('settings-packs'),
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.download_for_offline_rounded, color: CN.accent),
-                  title: const Text('بسته‌های دانلودی'),
+                  title: Text(tr('بسته‌های دانلودی', 'ダウンロード')),
                   subtitle: Text('محتوای اختیاری (مثل صدای آفلاین ژاپنی) فقط با انتخاب شما دانلود می‌شود', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/packs'),
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.delete_sweep_outlined),
-                  title: const Text('پاک کردن تاریخچه'),
+                  title: Text(tr('پاک کردن تاریخچه', '履歴を消す')),
                   subtitle: Text('علاقه‌مندی‌ها حفظ می‌شوند', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => _confirm('پاک کردن تاریخچه؟', 'همه‌ی ترجمه‌ها به‌جز علاقه‌مندی‌ها پاک می‌شوند.', () async {
                     final n = await AppServices.I.db.clearHistory();
@@ -407,7 +411,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   builder: (context, _) => ListTile(
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.pending_actions_outlined),
-                    title: const Text('صف ترجمه‌های آفلاین'),
+                    title: Text(tr('صف ترجمه‌های آفلاین', 'オフライン翻訳の待ち列')),
                     subtitle: Text(
                       '${faDigits(AppServices.I.queue.items.length)} مورد',
                       style: TextStyle(fontSize: 12, color: CN.textFaint),
@@ -421,10 +425,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.bug_report_outlined),
-                  title: const Text('پاک کردن گزارش خطاهای برنامه'),
+                  title: Text(tr('پاک کردن گزارش خطاهای برنامه', 'エラー記録を消す')),
                   onTap: () => _confirm('پاک کردن گزارش خطاها؟', 'فقط خطاهای ثبت‌شده روی گوشی پاک می‌شوند.', () async {
                     await AppServices.I.db.clearErrors();
-                    if (context.mounted) showCnSnack(context, 'پاک شد');
+                    if (context.mounted) showCnSnack(context, tr('پاک شد', '消しました'));
                   }),
                 ),
               ],
@@ -544,7 +548,7 @@ class _SetupSheetState extends State<_SetupSheet> {
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text('راه‌اندازی یک‌باره', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  Text(tr('راه‌اندازی یک‌باره', 'かんたん初期設定'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 6),
                   Text(
                     'کد راه‌اندازی (که هنگام نصب سرور تعیین شد) و کلید Gemini را وارد کنید. کلید فقط یک بار به سرور خودتان فرستاده می‌شود و روی گوشی ذخیره نمی‌شود؛ سرور یک توکن دسترسی برمی‌گرداند.',
@@ -555,7 +559,7 @@ class _SetupSheetState extends State<_SetupSheet> {
                     controller: _code,
                     textDirection: TextDirection.ltr,
                     autocorrect: false,
-                    decoration: const InputDecoration(labelText: 'کد راه‌اندازی', prefixIcon: Icon(Icons.pin_outlined)),
+                    decoration: InputDecoration(labelText: tr('کد راه‌اندازی', '初期設定コード'), prefixIcon: Icon(Icons.pin_outlined)),
                   ),
                   const SizedBox(height: 10),
                   TextField(
@@ -564,14 +568,14 @@ class _SetupSheetState extends State<_SetupSheet> {
                     textDirection: TextDirection.ltr,
                     autocorrect: false,
                     enableSuggestions: false,
-                    decoration: const InputDecoration(labelText: 'کلید Gemini API', prefixIcon: Icon(Icons.key_rounded)),
+                    decoration: InputDecoration(labelText: tr('کلید Gemini API', 'Gemini APIキー'), prefixIcon: Icon(Icons.key_rounded)),
                   ),
                   if (_err != null) ...[
                     const SizedBox(height: 10),
                     WarnNote(text: '${_err!.kind.titleFa}: ${_err!.displayFa}\n${_err!.displayFixFa}'),
                   ],
                   const SizedBox(height: 16),
-                  PulseButton(label: 'ثبت و دریافت توکن', icon: Icons.lock_open_rounded, loading: _busy, onPressed: _submit),
+                  PulseButton(label: tr('ثبت و دریافت توکن', '登録してトークンを受け取る'), icon: Icons.lock_open_rounded, loading: _busy, onPressed: _submit),
                 ],
               ),
       ),
@@ -597,7 +601,7 @@ class _About extends StatelessWidget {
       ),
     );
     return _Section(
-      title: 'درباره',
+      title: tr('درباره', 'このアプリについて'),
       icon: Icons.info_outline_rounded,
       children: [
         Wrap(
@@ -613,7 +617,7 @@ class _About extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        Text('مترجم و آموزش ژاپنی ⇄ فارسی', style: TextStyle(color: CN.textDim)),
+        Text(tr('مترجم و آموزش ژاپنی ⇄ فارسی', '日本語 ⇄ ペルシア語の翻訳と学習'), style: TextStyle(color: CN.textDim)),
         const SizedBox(height: 14),
         item(
           'KanjiVG',
@@ -624,17 +628,17 @@ class _About extends StatelessWidget {
           'داده‌های واژه‌نامه و کانجی متعلق به Electronic Dictionary Research and Development Group (EDRDG) است و طبق مجوز EDRDG (CC BY-SA 4.0) استفاده می‌شود. edrdg.org',
         ),
         item(
-          'معنی‌های فارسی واژه‌نامه',
+          tr('معنی‌های فارسی واژه‌نامه', '辞書のペルシア語の意味'),
           'معنی‌های فارسی را هوش مصنوعی از روی داده‌های JMdict ترجمه کرده و در برنامه با همین برچسب مشخص شده‌اند.',
         ),
-        item('ترجمه', 'ترجمه‌ها با مدل‌های Google Gemini/Gemma از طریق سرور شخصی شما انجام می‌شود.'),
-        item('قلم‌ها', 'Vazirmatn (صابر راستی‌کردار) و Noto Sans JP (Google)، هر دو تحت SIL Open Font License 1.1.'),
+        item(tr('ترجمه', '翻訳'), 'ترجمه‌ها با مدل‌های Google Gemini/Gemma از طریق سرور شخصی شما انجام می‌شود.'),
+        item(tr('قلم‌ها', 'フォント'), 'Vazirmatn (صابر راستی‌کردار) و Noto Sans JP (Google)، هر دو تحت SIL Open Font License 1.1.'),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             onPressed: () => showLicensePage(context: context, applicationName: 'Crimson Noir', applicationVersion: appVersion),
             icon: const Icon(Icons.gavel_rounded, size: 18),
-            label: const Text('همه‌ی مجوزها'),
+            label: Text(tr('همه‌ی مجوزها', 'すべてのライセンス')),
           ),
         ),
       ],

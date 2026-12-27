@@ -19,6 +19,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import '../core/mode/app_side.dart';
+
 import '../audio/voice_service.dart';
 import '../core/services.dart';
 import 'app.dart';
@@ -206,7 +208,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     } else {
       // the last intro frame dissolves over Home (snapshot cross-fade in the app shell)
       ThemeSwapFade.crossFadeHook?.call(SplashGate.crossFade, zoom: 0.12);
-      context.go(ThemeController.I.hasSelectedTheme ? '/' : '/theme-setup');
+      context.go(firstRunLocation());
     }
   }
 
@@ -472,3 +474,10 @@ class _Title extends StatelessWidget {
 
   static const _style = TextStyle(fontFamily: CN.faFont, fontFamilyFallback: [CN.jaFont], fontSize: 38, fontWeight: FontWeight.w800, letterSpacing: 1.5);
 }
+
+/// Where the app goes after the intro: the side picker on first run, then the theme picker, then Home.
+String firstRunLocation() => !AppSideController.I.chosen
+    ? '/side-setup'
+    : ThemeController.I.hasSelectedTheme
+        ? '/'
+        : '/theme-setup';

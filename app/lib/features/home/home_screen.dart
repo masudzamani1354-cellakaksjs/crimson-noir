@@ -8,36 +8,15 @@ import '../../core/storage/app_database.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ink_background.dart';
 import '../../core/widgets/ja_text.dart';
+import '../../core/mode/app_side.dart';
 
-class _Feature {
-  const _Feature(this.title, this.subtitle, this.route, {this.icon, this.glyph, this.push = false, this.hero});
-  final String title;
-  final String subtitle;
-  final String route;
-  final IconData? icon;
-  final String? glyph;
-  final bool push;
-  final String? hero;
-}
-
-const _features = [
-  _Feature('مکالمه', 'حرف زدن با ژاپنی‌ها، تایپ یا صدا', '/conversation', icon: Icons.record_voice_over_rounded, push: true),
-  _Feature('کتابچه‌ی سفر', '۲۵۶ جمله‌ی آماده، آفلاین', '/phrasebook', icon: Icons.luggage_rounded, push: true),
-  _Feature('دیالوگ و داستان', 'چند شخصیت، تخیلی با افکت', '/dialogues', icon: Icons.theater_comedy_rounded, push: true),
-  _Feature('گرامر ژاپنی', 'JLPT N5 تا N1', '/grammar', glyph: '文', push: true),
-  _Feature('جمله‌ی خودم', 'دستور زبان، تلفظ و تمرین', '/my-sentence', icon: Icons.school_rounded, push: true),
-  _Feature('اصطلاحات', 'عامیانه و فحش، ژاپنی و فارسی', '/slang', glyph: '俗', push: true),
-  _Feature('مانگا و داستان', 'دیالوگ، لحن، القاب', '/manga', icon: Icons.auto_stories_rounded, push: true, hero: 'feature-manga'),
-  _Feature('واژه‌نامه', 'کانجی، کانا، روماجی', '/dictionary', icon: Icons.menu_book_rounded),
-  _Feature('هیراگانا', 'ترتیب خطوط و تمرین', '/academy/hiragana', glyph: 'あ'),
-  _Feature('کاتاکانا', 'ترتیب خطوط و تمرین', '/academy/katakana', glyph: 'ア'),
-  _Feature('کانجی', 'معنی، خوانش، JLPT', '/academy/kanji', glyph: '漢'),
-  _Feature('تمرین نگارش', 'با انگشت بنویسید', '/academy/practice', glyph: '筆'),
-  _Feature('واژگان من', 'واژه‌های ذخیره‌شده', '/vocabulary', icon: Icons.bookmarks_rounded, push: true),
-  _Feature('علاقه‌مندی‌ها', 'ترجمه‌های نشان‌شده', '/favorites', icon: Icons.favorite_rounded, push: true),
-  _Feature('گزارش‌ها', 'وضعیت هوش مصنوعی', '/reports', icon: Icons.monitor_heart_rounded, push: true),
-  _Feature('صدا', 'صداها، حالت‌ها، افکت‌ها', '/voice', icon: Icons.graphic_eq_rounded, push: true),
-  _Feature('تنظیمات', 'سرور، توکن، حافظه', '/settings', icon: Icons.tune_rounded, push: true),
+/// Tips for the Japanese-speaker side (about Persian), in plain Japanese with furigana markup.
+const _tipsJa = [
+  'ペルシア語《ご》は右《みぎ》から左《ひだり》へ書《か》きます。でも数字《すうじ》は左《ひだり》から右《みぎ》です。',
+  'ペルシア語《ご》も日本語《にほんご》と同《おな》じく、動詞《どうし》が文《ぶん》の最後《さいご》に来《き》ます。',
+  'ふつうの文《ぶん》では、短《みじか》い母音《ぼいん》（a・e・o）は書《か》きません。読《よ》み方《かた》は言葉《ことば》ごとに覚《おぼ》えます。',
+  '「ありがとう」は「メルシー」(مرسی) とも「モタシャッケラム」(متشکرم) とも言《い》います。',
+  'ペルシア語《ご》には男性《だんせい》・女性《じょせい》の区別《くべつ》がありません。「او」は「彼《かれ》」にも「彼女《かのじょ》」にもなります。',
 ];
 
 const _tips = [
@@ -79,6 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   String get _greeting {
     final h = DateTime.now().hour;
+    if (isJaSide) return h >= 5 && h < 11 ? 'おはようございます' : (h >= 11 && h < 18 ? 'こんにちは' : 'こんばんは');
     if (h < 5) return 'شب بخیر';
     if (h < 12) return 'صبح بخیر';
     if (h < 17) return 'روز بخیر';
@@ -86,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return 'شب بخیر';
   }
 
-  void _open(_Feature f) {
+  void _open(SideFeature f) {
     if (f.push) {
       context.push(f.route);
     } else {
@@ -97,7 +77,10 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final s = AppServices.I.settings;
-    final tip = _tips[DateTime.now().difference(DateTime(2026)).inDays.abs() % _tips.length];
+    final side = AppSide.of(context);
+    final features = SideFeatures.forSide(side, SidePlace.home);
+    final tips = side == AppSide.ja ? _tipsJa : _tips;
+    final tip = plainRuby(tips[DateTime.now().difference(DateTime(2026)).inDays.abs() % tips.length]);
     var i = 0;
     return Scaffold(
       body: ListenableBuilder(
@@ -131,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const NetIndicator(compact: true),
                         IconButton(
-                          tooltip: 'تنظیمات',
+                          tooltip: trp('تنظیمات', '設定《せってい》'),
                           onPressed: () => context.push('/settings'),
                           icon: const Icon(Icons.settings_outlined),
                         ),
@@ -156,7 +139,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
-                                    'برای شروع، نشانی سرور و توکن (یا راه‌اندازی یک‌باره) را در تنظیمات وارد کنید.',
+                                    trp('برای شروع، نشانی سرور و توکن (یا راه‌اندازی یک‌باره) را در تنظیمات وارد کنید.',
+                                        'はじめに「設定《せってい》」でサーバーのアドレスとトークンを入《い》れてください。'),
                                     style: TextStyle(fontSize: 13.5),
                                   ),
                                 ),
@@ -176,7 +160,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             padding: const EdgeInsets.only(bottom: 12),
                             child: GoldNote(
                               icon: Icons.schedule_send_rounded,
-                              text: '${faDigits(n)} ترجمه در صف است و به‌محض اتصال به سرور خودکار انجام می‌شود.',
+                              text: tr('${faDigits(n)} ترجمه در صف است و به‌محض اتصال به سرور خودکار انجام می‌شود.',
+                                  plainRuby('翻訳《ほんやく》が$n件《けん》待《ま》っています。サーバーにつながると自動《じどう》で進《すす》みます。')),
                             ),
                           );
                         },
@@ -195,23 +180,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisSpacing: 12,
                       mainAxisExtent: 98 + MediaQuery.textScalerOf(context).scale(15) * 1.9 + MediaQuery.textScalerOf(context).scale(11.5) * 1.9,
                     ),
-                    itemCount: _features.length,
-                    itemBuilder: (context, k) => _FeatureTile(f: _features[k], tone: k % 3, onTap: () => _open(_features[k])).stagger(k + 2, stepMs: 55),
+                    itemCount: features.length,
+                    itemBuilder: (context, k) => _FeatureTile(key: Key('home-feature-${features[k].id}'), f: features[k], side: side, tone: k % 3, onTap: () => _open(features[k])).stagger(k + 2, stepMs: 55),
                   ),
                 ),
                 SliverPadding(
                   padding: cnPagePadding(context, top: 18),
                   sliver: SliverList.list(
                     children: [
-                      GoldNote(title: 'نکته‌ی امروز', text: tip).stagger(14),
+                      GoldNote(title: trp('نکته‌ی امروز', '今日《きょう》のヒント'), text: tip).stagger(14),
                       if (_recent.isNotEmpty) ...[
                         const SizedBox(height: 18),
                         Row(
                           children: [
-                            const Expanded(
-                              child: Text('ترجمه‌های اخیر', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                            Expanded(
+                              child: Text(trp('ترجمه‌های اخیر', '最近《さいきん》の翻訳《ほんやく》'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                             ),
-                            TextButton(onPressed: () => context.go('/history'), child: const Text('همه')),
+                            TextButton(onPressed: () => context.go('/history'), child: Text(tr('همه', 'すべて'))),
                           ],
                         ),
                         for (var k = 0; k < _recent.length; k++)
@@ -246,7 +231,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ],
                                     ),
                                   ),
-                                  Text(faTime(_recent[k].createdAt), style: TextStyle(fontSize: 11, color: CN.textFaint)),
+                                  Text(isJaSide ? _jaTime(_recent[k].createdAt) : faTime(_recent[k].createdAt), style: TextStyle(fontSize: 11, color: CN.textFaint)),
                                 ],
                               ),
                             ),
@@ -295,10 +280,12 @@ class _QuickTranslate extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text('ترجمه کن', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                Text(trp('ترجمه کن', '翻訳《ほんやく》する'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
                 Text(
-                  draft.trim().isEmpty ? 'ژاپنی ⇄ فارسی، با روماجی و تحلیل جمله' : 'پیش‌نویس: ${draft.replaceAll('\n', ' ')}',
+                  draft.trim().isEmpty
+                      ? trp('ژاپنی ⇄ فارسی، با روماجی و تحلیل جمله', '日本語《にほんご》 ⇄ ペルシア語《ご》・読《よ》み方《かた》と文《ぶん》の説明《せつめい》つき')
+                      : '${tr('پیش‌نویس', '下書き')}: ${draft.replaceAll('\n', ' ')}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(fontSize: 13, color: CN.textDim),
@@ -307,7 +294,7 @@ class _QuickTranslate extends StatelessWidget {
             ),
           ),
           Icon(
-            Icons.arrow_back_rounded,
+            isJaSide ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
             color: CN.primary,
           ).animate(onPlay: (c) => c.repeat(reverse: true)).moveX(begin: 0, end: -5, duration: 900.ms, curve: Curves.easeInOut),
         ],
@@ -317,8 +304,9 @@ class _QuickTranslate extends StatelessWidget {
 }
 
 class _FeatureTile extends StatelessWidget {
-  const _FeatureTile({required this.f, required this.onTap, this.tone = 0});
-  final _Feature f;
+  const _FeatureTile({super.key, required this.f, required this.side, required this.onTap, this.tone = 0});
+  final SideFeature f;
+  final AppSide side;
   final VoidCallback onTap;
   /// 0 primary, 1 secondary, 2 accent: tiles rotate through the theme's three colours (readable *Text variants).
   final int tone;
@@ -326,13 +314,14 @@ class _FeatureTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final fg = [CN.primaryText, CN.secondaryText, CN.accentText][tone % 3];
     final tint = [CN.primary, CN.secondary, CN.accent][tone % 3];
-    Widget visual = f.glyph != null
+    final glyph = f.glyph(side);
+    Widget visual = glyph != null
         ? Text(
-            f.glyph!,
+            glyph,
             style: JaText.style(size: 30, weight: FontWeight.w700, color: fg),
           )
         : Icon(f.icon, color: fg, size: 28);
-    if (f.hero != null) visual = Hero(tag: f.hero!, child: visual);
+    if (f.id == 'manga') visual = Hero(tag: 'feature-manga', child: visual);
     return PressableCard(
       onTap: onTap,
       padding: const EdgeInsets.all(14),
@@ -347,9 +336,9 @@ class _FeatureTile extends StatelessWidget {
             child: visual,
           ),
           const Spacer(),
-          Text(f.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          Text(plainRuby(f.title(side)), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
           Text(
-            f.subtitle,
+            plainRuby(f.subtitle(side)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 11.5, color: CN.textFaint),
@@ -358,4 +347,12 @@ class _FeatureTile extends StatelessWidget {
       ),
     );
   }
+}
+
+String _jaTime(DateTime t) {
+  final d = DateTime.now().difference(t);
+  if (d.inMinutes < 1) return 'いま';
+  if (d.inHours < 1) return '${d.inMinutes}分前';
+  if (d.inDays < 1) return '${d.inHours}時間前';
+  return '${t.month}/${t.day}';
 }

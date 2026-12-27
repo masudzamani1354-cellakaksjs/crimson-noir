@@ -8,22 +8,25 @@ import '../audio/voice_service.dart';
 import '../core/offline_queue.dart';
 import '../core/services.dart';
 import '../core/widgets/cn_widgets.dart';
+import '../core/mode/app_side.dart';
 import 'desktop_layout.dart';
 import 'theme.dart';
 
 class _NavItem {
-  const _NavItem(this.icon, this.activeIcon, this.label);
+  const _NavItem(this.icon, this.activeIcon, this.labelFa, this.labelJa);
   final IconData icon;
   final IconData activeIcon;
-  final String label;
+  final String labelFa, labelJa;
+  String get label => tr(labelFa, labelJa);
 }
 
+// The tabs are the same on both sides; what each tab shows follows the side (Academy = what this side learns).
 const _items = [
-  _NavItem(Icons.home_outlined, Icons.home_rounded, 'خانه'),
-  _NavItem(Icons.translate_outlined, Icons.translate_rounded, 'مترجم'),
-  _NavItem(Icons.draw_outlined, Icons.draw_rounded, 'آکادمی'),
-  _NavItem(Icons.menu_book_outlined, Icons.menu_book_rounded, 'واژه‌نامه'),
-  _NavItem(Icons.history_outlined, Icons.history_rounded, 'تاریخچه'),
+  _NavItem(Icons.home_outlined, Icons.home_rounded, 'خانه', 'ホーム'),
+  _NavItem(Icons.translate_outlined, Icons.translate_rounded, 'مترجم', 'ほんやく'),
+  _NavItem(Icons.draw_outlined, Icons.draw_rounded, 'آکادمی', 'まなぶ'),
+  _NavItem(Icons.menu_book_outlined, Icons.menu_book_rounded, 'واژه‌نامه', 'じしょ'),
+  _NavItem(Icons.history_outlined, Icons.history_rounded, 'تاریخچه', 'りれき'),
 ];
 
 class AppShell extends StatefulWidget {

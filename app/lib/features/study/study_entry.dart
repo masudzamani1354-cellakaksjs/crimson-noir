@@ -50,7 +50,7 @@ class _LearnToolsSectionState extends State<LearnToolsSection> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const Text('ابزارهای یادگیری', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
-                Text('ترجمه‌ی دوتکه، فوریگانا ساز، معنای عمیق، کارت‌های مرور، آزمایشگاه لحن، دی‌ان‌ای جمله · 日本語話者にも',
+                Text('ترجمه‌ی دوتکه، فوریگانا ساز، معنای عمیق، کارت‌های مرور، آزمایشگاه لحن، دی‌ان‌ای جمله',
                     style: TextStyle(fontSize: 12.5, color: CN.textDim)),
               ]),
             ),

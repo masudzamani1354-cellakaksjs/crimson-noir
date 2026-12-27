@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/desktop_layout.dart';
 import '../../app/theme.dart';
+import '../../core/mode/app_side.dart';
 import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/fa_speak.dart';
@@ -41,16 +42,20 @@ SpeakRequest slangJa(SlangEntry e, String text, String part) =>
 SpeakRequest slangFa(SlangEntry e, String text, String part) => SpeakRequest(text, lang: 'fa', key: 'slang:${e.id}:$part');
 
 class SlangScreen extends StatefulWidget {
-  const SlangScreen({super.key, this.store, this.initialPack = 'slang-ja'});
+  /// The pack follows the side («کشوهای جدا»): Persian speakers get the Japanese pack (slang-ja), Japanese speakers
+  /// the Persian pack (slang-fa). There is no switch on this screen; Settings «زبان من» changes the side.
+  const SlangScreen({super.key, this.store, this.initialPack});
   final SlangStore? store;
-  final String initialPack;
+  final String? initialPack;
+
+  static String packFor(AppSide side) => side == AppSide.ja ? 'slang-fa' : 'slang-ja';
   @override
   State<SlangScreen> createState() => _SlangScreenState();
 }
 
 class _SlangScreenState extends State<SlangScreen> {
   late final SlangStore _store = widget.store ?? SlangStore.instance;
-  late String _packName = widget.initialPack;
+  late final String _packName = widget.initialPack ?? SlangScreen.packFor(AppSideController.I.value);
   final _q = TextEditingController();
   String _query = '';
   String? _cat;
@@ -109,7 +114,7 @@ class _SlangScreenState extends State<SlangScreen> {
   void _announce(List<SlangUpdateResult> r) {
     final up = r.where((x) => x.updated).toList();
     if (up.isEmpty || !mounted) return;
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text('بسته‌ی اصطلاحات به‌روز شد (نسخه‌ی ${faDigits(up.first.version)}).')));
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(tr('بسته‌ی اصطلاحات به‌روز شد (نسخه‌ی ${faDigits(up.first.version)}).', 'スラング集を更新しました（バージョン${up.first.version}）。'))));
   }
 
   Future<void> _manualCheck() async {
@@ -118,10 +123,10 @@ class _SlangScreenState extends State<SlangScreen> {
     final up = r.where((x) => x.updated).toList();
     final err = r.map((x) => x.message).whereType<String>().toList();
     final msg = up.isNotEmpty
-        ? 'به‌روز شد: نسخه‌ی ${faDigits(up.first.version)}'
+        ? tr('به‌روز شد: نسخه‌ی ${faDigits(up.first.version)}', '更新しました：バージョン${up.first.version}')
         : err.isNotEmpty
             ? err.first
-            : 'بسته‌ها به‌روز هستند (نسخه‌ی ${faDigits(_pack?.version ?? 0)}).';
+            : tr('بسته‌ها به‌روز هستند (نسخه‌ی ${faDigits(_pack?.version ?? 0)}).', '最新です（バージョン${_pack?.version ?? 0}）。');
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(msg)));
   }
 
@@ -141,17 +146,6 @@ class _SlangScreenState extends State<SlangScreen> {
     });
   }
 
-  void _switchPack(String name) {
-    if (name == _packName) return;
-    setState(() {
-      _packName = name;
-      _cat = null;
-      _pack = _store.pack(name);
-      _refilter();
-    });
-    _load();
-  }
-
   bool get _ja => _packName == 'slang-ja';
 
   @override
@@ -159,11 +153,11 @@ class _SlangScreenState extends State<SlangScreen> {
     final p = _pack;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('اصطلاحات'),
+        title: Text(trp('اصطلاحات', 'ペルシア語《ご》のスラング')),
         actions: [
           IconButton(
             key: const Key('slang-fav-filter'),
-            tooltip: _onlyFav ? 'همه' : 'فقط نشان‌شده‌ها',
+            tooltip: _onlyFav ? tr('همه', 'すべて') : trp('فقط نشان‌شده‌ها', '印《しるし》だけ'),
             icon: AnimatedSwitcher(
               duration: CN.fast,
               transitionBuilder: (c, a) => ScaleTransition(scale: a, child: c),
@@ -176,7 +170,7 @@ class _SlangScreenState extends State<SlangScreen> {
           ),
           IconButton(
             key: const Key('slang-quiz'),
-            tooltip: 'آزمونک',
+            tooltip: tr('آزمونک', 'クイズ'),
             icon: const Icon(Icons.quiz_rounded),
             onPressed: p == null
                 ? null
@@ -186,16 +180,12 @@ class _SlangScreenState extends State<SlangScreen> {
             onSelected: (v) {
               if (v == 'update') _manualCheck();
             },
-            itemBuilder: (_) => const [PopupMenuItem(value: 'update', child: Text('بررسی به‌روزرسانی بسته‌ها'))],
+            itemBuilder: (_) => [PopupMenuItem(value: 'update', child: Text(trp('بررسی به‌روزرسانی بسته‌ها', '更新《こうしん》を確《たし》かめる')))],
           ),
         ],
       ),
       body: DesktopFrame(
         child: Column(children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
-            child: _DirectionSwitch(ja: _ja, onChanged: _switchPack),
-          ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 6, 16, 4),
             child: TextField(
@@ -205,7 +195,7 @@ class _SlangScreenState extends State<SlangScreen> {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search_rounded),
-                hintText: _ja ? 'جستجو: فارسی، کانا، کانجی یا روماجی' : 'جستجو: فارسی، فینگلیش یا ژاپنی',
+                hintText: _ja ? 'جستجو: فارسی، کانا، کانجی یا روماجی' : plainRuby('検索《けんさく》：ペルシア語《ご》・ローマ字《じ》・日本語《にほんご》'),
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
@@ -235,14 +225,16 @@ class _SlangScreenState extends State<SlangScreen> {
 
   Widget _body(SlangPack? p) {
     if (_error != null) {
-      return EmptyState(icon: Icons.error_outline_rounded, title: 'بسته‌ی اصطلاحات باز نشد', subtitle: '$_error', action: FilledButton(onPressed: _load, child: const Text('دوباره')));
+      return EmptyState(icon: Icons.error_outline_rounded, title: trp('بسته‌ی اصطلاحات باز نشد', 'スラング集を開《ひら》けませんでした'), subtitle: '$_error', action: FilledButton(onPressed: _load, child: Text(tr('دوباره', 'もう一度'))));
     }
     if (p == null) return const Center(child: CNLoader());
     if (_shown.isEmpty) {
       return EmptyState(
         icon: _onlyFav ? Icons.star_outline_rounded : Icons.search_off_rounded,
-        title: _onlyFav ? 'هنوز چیزی نشان نکرده‌اید' : 'چیزی پیدا نشد',
-        subtitle: _onlyFav ? 'روی ستاره‌ی هر اصطلاح بزنید.' : 'با کانا، روماجی، فینگلیش یا معنی فارسی هم می‌شود گشت.',
+        title: _onlyFav ? trp('هنوز چیزی نشان نکرده‌اید', 'まだ印《しるし》がありません') : trp('چیزی پیدا نشد', '見《み》つかりませんでした'),
+        subtitle: _onlyFav
+            ? trp('روی ستاره‌ی هر اصطلاح بزنید.', '言葉《ことば》の星《ほし》をタップしてください。')
+            : trp('با کانا، روماجی یا معنی فارسی هم می‌شود گشت.', 'ローマ字《じ》や日本語《にほんご》の意味《いみ》でも探《さが》せます。'),
       );
     }
     final wide = isWideLayout(context);
@@ -273,26 +265,6 @@ class _SlangScreenState extends State<SlangScreen> {
   }
 }
 
-class _DirectionSwitch extends StatelessWidget {
-  const _DirectionSwitch({required this.ja, required this.onChanged});
-  final bool ja;
-  final ValueChanged<String> onChanged;
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: double.infinity,
-    child: SegmentedButton<String>(
-      key: const Key('slang-direction'),
-      showSelectedIcon: false,
-      segments: const [
-        ButtonSegment(value: 'slang-ja', label: Text('ژاپنی برای فارسی‌زبان'), icon: Icon(Icons.translate_rounded, size: 18)),
-        ButtonSegment(value: 'slang-fa', label: Text('فارسی ・ ペルシア語'), icon: Icon(Icons.record_voice_over_rounded, size: 18)),
-      ],
-      selected: {ja ? 'slang-ja' : 'slang-fa'},
-      onSelectionChanged: (s) => onChanged(s.first),
-    ),
-  );
-}
-
 class _CategoryBar extends StatelessWidget {
   const _CategoryBar({required this.pack, required this.selected, required this.onSelect});
   final SlangPack pack;
@@ -301,8 +273,8 @@ class _CategoryBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <(String?, String, int)>[
-      (null, 'همه', pack.entries.length),
-      for (final c in pack.categories) (c.id, pack.lang == 'ja' ? c.fa : '${c.fa} · ${c.ja}', pack.count(c.id)),
+      (null, pack.lang == 'ja' ? 'همه' : 'すべて', pack.entries.length),
+      for (final c in pack.categories) (c.id, pack.lang == 'ja' ? c.fa : c.ja, pack.count(c.id)),
     ];
     return SizedBox(
       height: 48,
@@ -379,7 +351,7 @@ class _PackHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
+            Text(pack.lang == 'ja' ? '${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}' : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
             pack.noticeIsJa
                 ? RubyText(pack.notice, size: 12, color: CN.textDim)
                 : Text(pack.notice, style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
@@ -424,12 +396,12 @@ class _SlangTile extends StatelessWidget {
             ]),
           ),
           Column(mainAxisSize: MainAxisSize.min, children: [
-            SpeakButton(size: 36, tooltip: 'شنیدن', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
+            SpeakButton(size: 36, tooltip: ja ? 'شنیدن' : '聞く', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
             const SizedBox(height: 8),
             IconButton(
               key: Key('slang-star-${e.id}'),
               visualDensity: VisualDensity.compact,
-              tooltip: favorite ? 'برداشتن نشان' : 'نشان کردن',
+              tooltip: favorite ? tr('برداشتن نشان', '印を外す') : tr('نشان کردن', '印をつける'),
               onPressed: onFavorite,
               icon: AnimatedSwitcher(
                 duration: CN.fast,
@@ -480,7 +452,7 @@ class _RegisterRow extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
           decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.border)),
-          child: Text('لهجه‌ی ${entry.dialect.join('، ')}', style: TextStyle(fontSize: 11, color: CN.text, fontWeight: FontWeight.w600)),
+          child: Text(entry.lang == 'ja' ? 'لهجه‌ی ${entry.dialect.join('، ')}' : '${entry.dialect.join('・')}方言', style: TextStyle(fontSize: 11, color: CN.text, fontWeight: FontWeight.w600)),
         ),
     ]);
   }
@@ -549,7 +521,7 @@ class SlangDetail extends StatelessWidget {
                 Text(e.finglish, key: const Key('slang-finglish'), style: TextStyle(fontSize: 15, color: CN.textDim, fontWeight: FontWeight.w600)),
             ]),
           ),
-          SpeakButton(size: 48, tooltip: 'شنیدن واژه', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
+          SpeakButton(size: 48, tooltip: ja ? 'شنیدن واژه' : '言葉を聞く', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
         ]).animate().fadeIn(duration: 260.ms).slideY(begin: 0.08, end: 0, duration: 320.ms, curve: Curves.easeOutCubic),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 6, children: [
@@ -741,10 +713,10 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
     final ja = widget.pack.lang == 'ja';
     final cat = widget.category == null ? null : widget.pack.category(widget.category!);
     return Scaffold(
-      appBar: AppBar(title: Text(cat == null ? 'آزمونک اصطلاحات' : 'آزمونک: ${cat.fa}')),
+      appBar: AppBar(title: Text(ja ? (cat == null ? 'آزمونک اصطلاحات' : 'آزمونک: ${cat.fa}') : (cat == null ? 'スラング・クイズ' : 'クイズ：${cat.ja}'))),
       body: DesktopFrame(
         child: _qs.isEmpty
-            ? const EmptyState(icon: Icons.quiz_outlined, title: 'برای آزمونک واژه‌ی کافی نیست')
+            ? EmptyState(icon: Icons.quiz_outlined, title: ja ? 'برای آزمونک واژه‌ی کافی نیست' : 'クイズにできる言葉が足りません')
             : _i >= _qs.length
                 ? _result()
                 : AnimatedSwitcher(
@@ -765,9 +737,9 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
           .animate()
           .scale(begin: const Offset(0.6, 0.6), end: const Offset(1, 1), duration: 420.ms, curve: Curves.elasticOut),
       const SizedBox(height: 12),
-      Text('${faDigits(_score)} از ${faDigits(_qs.length)}', key: const Key('slang-quiz-score'), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: CN.text)),
+      Text(widget.pack.lang == 'ja' ? '${faDigits(_score)} از ${faDigits(_qs.length)}' : '$_score / ${_qs.length}', key: const Key('slang-quiz-score'), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: CN.text)),
       const SizedBox(height: 18),
-      FilledButton.icon(onPressed: () => setState(_new), icon: const Icon(Icons.refresh_rounded), label: const Text('دوباره')),
+      FilledButton.icon(onPressed: () => setState(_new), icon: const Icon(Icons.refresh_rounded), label: Text(tr('دوباره', 'もう一度'))),
     ]),
   );
 
@@ -812,7 +784,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
             style: TextStyle(fontSize: 13, color: CN.textDim, height: 1.5),
           ).animate().fadeIn(duration: 240.ms),
           const SizedBox(height: 12),
-          FilledButton(key: const Key('slang-quiz-next'), onPressed: _next, child: Text(_i + 1 < _qs.length ? 'بعدی' : 'نتیجه')),
+          FilledButton(key: const Key('slang-quiz-next'), onPressed: _next, child: Text(_i + 1 < _qs.length ? tr('بعدی', '次へ') : tr('نتیجه', '結果'))),
         ],
       ],
     );

@@ -8,6 +8,7 @@
 import 'dart:io';
 
 import 'package:crimson_noir/app/theme.dart';
+import 'package:crimson_noir/core/mode/app_side.dart';
 import 'package:crimson_noir/features/slang/slang_screen.dart';
 import 'package:crimson_noir/features/slang/slang_store.dart';
 import 'package:flutter/material.dart';
@@ -141,13 +142,19 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.tap(find.byKey(const Key('slang-fav-filter')));
     await tester.pump(const Duration(milliseconds: 300));
-    // Persian → Japanese direction
-    await tester.tap(find.text('فارسی ・ ペルシア語'));
+    // «کشوهای جدا»: no direction switch on the screen; the Japanese-speaker side shows only the Persian pack
+    expect(find.byKey(const Key('slang-direction')), findsNothing);
+    expect(find.text('خفن'), findsNothing);
+    AppSideController.I.debugSet(AppSide.ja);
+    addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(MaterialApp(theme: CNTheme.dark(), home: SlangScreen(store: store)));
     for (var i = 0; i < 6; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     expect(find.text('خفن'), findsWidgets);
     expect(find.text('khafan'), findsWidgets);
+    expect(find.text('ヤバい'), findsNothing, reason: 'Japanese pack never shows on the Japanese-speaker side');
     await tester.enterText(find.byKey(const Key('slang-search')), 'ナンパ');
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('مخ زدن'), findsOneWidget);

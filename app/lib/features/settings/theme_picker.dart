@@ -9,6 +9,7 @@ import '../../app/splash_screen.dart' show CNLogo;
 import '../../app/theme.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
+import '../../core/mode/app_side.dart';
 
 const _anim = Duration(milliseconds: 300);
 
@@ -438,9 +439,9 @@ class ThemeSetupScreen extends StatelessWidget {
               children: [
                 const Center(child: CNLogo(size: 64)),
                 const SizedBox(height: 8),
-                Text('رنگ‌های خودتان را انتخاب کنید', textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+                Text(tr('رنگ‌های خودتان را انتخاب کنید', '好きな色をえらんでください'), textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
                 const SizedBox(height: 4),
-                Text('بعداً هم از «تنظیمات ← ظاهر و تم» عوض می‌شود.', textAlign: TextAlign.center, style: TextStyle(color: CN.textDim, fontSize: 13)),
+                Text(tr('بعداً هم از «تنظیمات ← ظاهر و تم» عوض می‌شود.', 'あとで「設定 → 見た目とテーマ」から変えられます。'), textAlign: TextAlign.center, style: TextStyle(color: CN.textDim, fontSize: 13)),
                 const SizedBox(height: 16),
                 const ThemePickerPanel(),
               ],
@@ -458,7 +459,7 @@ class ThemeSetupScreen extends StatelessWidget {
                   await ThemeController.I.confirmFirstChoice();
                   if (context.mounted) context.go('/');
                 },
-                child: const Text('شروع', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                child: Text(tr('شروع', 'はじめる'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
               ),
             ),
           ),

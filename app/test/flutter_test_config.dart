@@ -3,9 +3,13 @@
 // (test/desktop_layout_test.dart sets debugHostOs = null).
 import 'dart:async';
 
+import 'package:crimson_noir/core/mode/app_side.dart';
 import 'package:crimson_noir/core/platform/desktop.dart';
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   debugHostOs = 'android';
+  // tests start on the Persian-speaker side with the first-run side picker already answered (app_side_test.dart
+  // covers the picker and the Japanese-speaker side)
+  AppSideController.I.debugSet(AppSide.fa, chosen: true);
   await testMain();
 }

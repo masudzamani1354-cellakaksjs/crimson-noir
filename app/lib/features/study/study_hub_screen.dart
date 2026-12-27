@@ -36,7 +36,6 @@ class StudyHubScreen extends StatelessWidget {
           body: ListView(
             padding: cnPagePadding(context, top: 8),
             children: [
-              const Center(child: LearnerSideSwitch()),
               const SizedBox(height: 12),
               enter(const SrsTodayCard(), 0),
               const SizedBox(height: 12),

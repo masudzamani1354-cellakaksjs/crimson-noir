@@ -8,6 +8,8 @@ import 'app/app.dart';
 import 'app/splash_screen.dart';
 import 'app/theme.dart';
 import 'core/services.dart';
+import 'core/mode/app_side.dart';
+import 'core/mode/side_features.dart';
 import 'core/platform/desktop.dart';
 import 'core/platform/selftest.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -24,6 +26,9 @@ Future<void> main() async {
   try {
     final prefs = await SharedPreferences.getInstance();
     ThemeController.I.restore(prefs);
+    // «کشوهای جدا»: which side (Persian speaker ↔ Japanese speaker) before the first frame
+    registerBuiltInSideFeatures();
+    await AppSideController.I.load(prefs);
     SplashGate.introMode = prefs.getString('intro_mode') ?? 'full';
     SplashGate.introSound = prefs.getBool('intro_sound') ?? false;
   } catch (_) {}

@@ -24,6 +24,8 @@ import '../features/voice/grammar_screen.dart';
 import '../features/voice/phrasebook_screen.dart';
 import '../features/voice/voice_settings_screen.dart';
 import '../features/settings/theme_picker.dart';
+import '../core/mode/app_side.dart';
+import '../features/settings/side_picker.dart';
 import 'desktop_layout.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
@@ -62,7 +64,12 @@ int? _id(GoRouterState s) => int.tryParse(s.pathParameters['id'] ?? '');
 GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
   navigatorKey: rootNavigatorKey,
   initialLocation: initialLocation,
+  // «کشوهای جدا»: a page that belongs only to the other side is never shown (deep link, old history entry,
+  // a side switch while it was open) — it falls back to Home of the current side.
+  refreshListenable: AppSideController.I,
+  redirect: (context, state) => SideFeatures.allowed(state.uri.path, AppSideController.I.value) ? null : '/',
   routes: [
+    GoRoute(path: '/side-setup', pageBuilder: (c, s) => NoTransitionPage(child: const SideSetupScreen())),
     GoRoute(
       path: '/splash',
       pageBuilder: (c, s) => NoTransitionPage(child: const SplashScreen()),

@@ -21,25 +21,6 @@ TextStyle langStyle(String lang, {double size = 17, FontWeight weight = FontWeig
     ? JaText.style(size: size, weight: weight).copyWith(color: color ?? CN.text, height: 1.7)
     : TextStyle(fontFamily: CN.faFont, fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.9);
 
-/// «فارسی‌زبان ← ژاپنی» / «ژاپنی‌زبان ← فارسی» segmented switch (app-wide).
-class LearnerSideSwitch extends StatelessWidget {
-  const LearnerSideSwitch({super.key});
-  @override
-  Widget build(BuildContext context) => ValueListenableBuilder<LearnerSide>(
-        valueListenable: LearnPrefs.side,
-        builder: (context, side, _) => SegmentedButton<LearnerSide>(
-          key: const Key('learner-side'),
-          showSelectedIcon: false,
-          segments: [
-            ButtonSegment(value: LearnerSide.fa, label: const Text('فارسی‌زبان ← ژاپنی', style: TextStyle(fontSize: 12))),
-            ButtonSegment(value: LearnerSide.ja, label: Text('日本語話者 → ペルシア語', style: JaText.style(size: 11.5))),
-          ],
-          selected: {side},
-          onSelectionChanged: (s) => LearnPrefs.setSide(s.first),
-        ),
-      );
-}
-
 /// Multi-line input with a «بررسی» button; detects Japanese vs Persian.
 class LearnInputCard extends StatefulWidget {
   const LearnInputCard({super.key, required this.onSubmit, this.initial = '', this.hint, this.maxChars = 400, this.minLines = 2, this.busy = false, this.actionLabel});

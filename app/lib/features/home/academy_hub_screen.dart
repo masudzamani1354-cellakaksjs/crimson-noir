@@ -8,6 +8,7 @@ import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
+import '../../core/mode/app_side.dart';
 import '../../core/off_main.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
@@ -30,6 +31,9 @@ class AcademyHubScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // «کشوهای جدا»: the Japanese-speaker side has its own Academy (what it learns: Persian); nothing of the
+    // Japanese-learning sections below shows there.
+    if (AppSide.of(context) == AppSide.ja) return const _JaAcademy();
     var i = 0;
     return Scaffold(
       appBar: AppBar(title: const Text('آکادمی'), actions: const [VoiceMenuButton(), NetIndicator(compact: true)]),
@@ -277,8 +281,40 @@ class _HubCard extends StatelessWidget {
             ],
           ]),
         ),
-        if (sample != null) SpeakButton(request: sample!, size: 38, tooltip: 'شنیدن نمونه') else Icon(Icons.chevron_left_rounded, color: CN.textDim),
+        if (sample != null) SpeakButton(request: sample!, size: 38, tooltip: 'شنیدن نمونه') else Icon(isJaSide ? Icons.chevron_right_rounded : Icons.chevron_left_rounded, color: CN.textDim),
       ]),
     ),
   );
+}
+
+/// Academy of the Japanese-speaker side: the features registered for AppSide.ja in the academy place.
+class _JaAcademy extends StatelessWidget {
+  const _JaAcademy();
+  @override
+  Widget build(BuildContext context) {
+    final fs = SideFeatures.forSide(AppSide.ja, SidePlace.academy);
+    return Scaffold(
+      key: const Key('academy-ja'),
+      appBar: AppBar(title: Text(plainRuby('ペルシア語《ご》を学《まな》ぶ')), actions: const [VoiceMenuButton(), NetIndicator(compact: true)]),
+      body: ListView(
+        padding: cnPagePadding(context, top: 8),
+        children: [
+          _SectionHeader(
+            key: const Key('academy-section-fa'),
+            icon: Icons.school_rounded,
+            title: plainRuby('ペルシア語《ご》'),
+            subtitle: plainRuby('説明《せつめい》はぜんぶ日本語《にほんご》です'),
+          ).stagger(0),
+          for (final (k, f) in fs.indexed)
+            _HubCard(
+              key: Key('academy-ja-${f.id}'),
+              glyph: f.glyph(AppSide.ja) ?? 'ف',
+              title: plainRuby(f.titleJa),
+              subtitle: plainRuby(f.subtitleJa),
+              onTap: () => f.push ? context.push(f.route) : context.go(f.route),
+            ).stagger(k + 1),
+        ],
+      ),
+    );
+  }
 }

@@ -12,11 +12,11 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 import '../../core/api/api_client.dart';
 import '../../core/api/api_errors.dart';
+import '../../core/mode/app_side.dart';
 import '../../core/off_main.dart';
 import '../../core/services.dart';
 
@@ -32,26 +32,28 @@ extension LearnerSideX on LearnerSide {
   String get labelJa => this == LearnerSide.fa ? 'ペルシア語話者 → 日本語' : '日本語話者 → ペルシア語';
 }
 
-/// App-wide learner side (prefs `learn.side`), shared by every learning tool.
+/// Learner side of the learning tools = the app side («کشوهای جدا», core/mode/app_side.dart). The tools have no
+/// switch of their own; this notifier only mirrors [AppSideController] so existing tool code keeps reading
+/// `LearnPrefs.side`.
 class LearnPrefs {
   LearnPrefs._();
-  static final ValueNotifier<LearnerSide> side = ValueNotifier(LearnerSide.fa);
-  static bool _loaded = false;
+  static final ValueNotifier<LearnerSide> side = ValueNotifier(_fromApp());
+  static bool _hooked = false;
+
+  static LearnerSide _fromApp() => AppSideController.I.value == AppSide.ja ? LearnerSide.ja : LearnerSide.fa;
 
   static Future<void> load() async {
-    if (_loaded) return;
-    _loaded = true;
-    try {
-      final p = await SharedPreferences.getInstance();
-      side.value = p.getString('learn.side') == 'ja' ? LearnerSide.ja : LearnerSide.fa;
-    } catch (_) {}
+    if (!_hooked) {
+      _hooked = true;
+      AppSideController.I.addListener(() => side.value = _fromApp());
+    }
+    side.value = _fromApp();
   }
 
+  /// Changes the whole app's side (only Settings and the first-run picker call this).
   static Future<void> setSide(LearnerSide s) async {
     side.value = s;
-    try {
-      await (await SharedPreferences.getInstance()).setString('learn.side', s.name);
-    } catch (_) {}
+    await AppSideController.I.set(s == LearnerSide.ja ? AppSide.ja : AppSide.fa);
   }
 }
 
