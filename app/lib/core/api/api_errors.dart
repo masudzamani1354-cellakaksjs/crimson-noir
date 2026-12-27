@@ -120,8 +120,11 @@ enum ApiErrorKind {
 }
 
 class ApiException implements Exception {
-  ApiException(this.kind, {this.httpStatus, this.messageFa, this.fixFa, this.messageRaw, this.endpoint});
+  ApiException(this.kind, {this.httpStatus, this.messageFa, this.fixFa, this.messageRaw, this.endpoint, this.resetAt});
   final ApiErrorKind kind;
+
+  /// When the server says today's free quota of every online model comes back (quota_exhausted, reset_at).
+  final DateTime? resetAt;
   final int? httpStatus;
   final String? messageFa;
   final String? fixFa;
@@ -190,9 +193,12 @@ ApiException classifyResponse(int? status, dynamic data, {String? endpoint}) {
   String? messageFa;
   String? fixFa;
   String? messageRaw;
+  DateTime? resetAt;
   if (data is Map) {
     final err = data['error'];
     if (err is Map) {
+      final ra = err['reset_at'];
+      if (ra is num && ra > 0) resetAt = DateTime.fromMillisecondsSinceEpoch(ra.toInt(), isUtc: true);
       kindCode = err['kind']?.toString();
       messageFa = err['message_fa']?.toString();
       fixFa = err['fix_fa']?.toString();
@@ -215,7 +221,7 @@ ApiException classifyResponse(int? status, dynamic data, {String? endpoint}) {
   if (kindCode != null) {
     final k = ApiErrorKind.fromCode(kindCode);
     if (k != ApiErrorKind.unknown || kindCode == 'unknown') {
-      return ApiException(k, httpStatus: status, messageFa: messageFa, fixFa: fixFa, messageRaw: messageRaw, endpoint: endpoint);
+      return ApiException(k, httpStatus: status, messageFa: messageFa, fixFa: fixFa, messageRaw: messageRaw, endpoint: endpoint, resetAt: resetAt);
     }
   }
   // No structured body from our Worker.
