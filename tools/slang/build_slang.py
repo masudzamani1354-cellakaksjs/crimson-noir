@@ -42,7 +42,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'data'))
 from hepburn import is_kana, reading_to_hepburn  # noqa: E402
-from furigana import load_furigana, boundary_readings  # noqa: E402
+import functools  # noqa: E402
+import furigana as _furigana  # noqa: E402
+# JmdictFurigana is large: load it once and share it (Rubifier, readings check, romaji boundaries)
+load_furigana = _furigana.load_furigana = functools.lru_cache(maxsize=None)(_furigana.load_furigana)
+boundary_readings = _furigana.boundary_readings
 sys.path.insert(0, HERE)
 from ruby import Rubifier  # noqa: E402
 
