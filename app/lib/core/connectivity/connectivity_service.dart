@@ -99,7 +99,13 @@ class ConnectivityService extends ChangeNotifier {
       _deviceOnline = true;
     }
     notifyListeners();
-    _sub = _changes!.listen(_onDeviceChange, onError: (Object _) {}); // no NetworkManager (some Linux desktops): keep the last state
+    // Linux: connectivity_plus asks NetworkManager over D-Bus when the stream is first listened to, from an async
+    // callback whose failure (no NetworkManager: minimal desktops, containers, CI) is not delivered to the stream but
+    // thrown as an uncaught error. Listening inside a guarded zone catches it; the server ping still tells online
+    // from offline.
+    runZonedGuarded(() {
+      _sub = _changes!.listen(_onDeviceChange, onError: (Object _) {});
+    }, (e, _) => debugPrint('connectivity: device network state unavailable ($e); relying on the server ping'));
     _timer = Timer.periodic(pingInterval, (_) => checkServer());
     unawaited(checkServer());
   }
