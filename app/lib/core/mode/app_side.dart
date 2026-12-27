@@ -112,6 +112,9 @@ TextDirection textDirOf(String s) {
   return AppSideController.I.value.textDirection;
 }
 
+/// The "go on / open" chevron for the current side: ‹ on the Persian (RTL) side, › on the Japanese (LTR) side.
+IconData get forwardChevron => AppSideController.I.value == AppSide.ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded;
+
 String tr(String fa, String ja) => AppSideController.I.value == AppSide.ja ? ja : fa;
 
 bool get isJaSide => AppSideController.I.value == AppSide.ja;

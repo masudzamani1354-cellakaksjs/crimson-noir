@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../core/mode/app_side.dart';
 import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
@@ -82,7 +83,7 @@ class _PointTile extends StatelessWidget {
               child: Text('به‌زودی', style: TextStyle(color: CN.accent, fontSize: 12, fontWeight: FontWeight.w700)),
             )
           else
-            Icon(Icons.chevron_left_rounded, color: CN.text.withValues(alpha: 0.5)),
+            Icon(forwardChevron, color: CN.text.withValues(alpha: 0.5)),
         ]),
       ),
     );

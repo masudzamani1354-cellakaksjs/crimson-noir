@@ -526,7 +526,7 @@ class _QueueBanner extends StatelessWidget {
                     style: const TextStyle(fontSize: 13),
                   ),
                 ),
-                Icon(Icons.chevron_left_rounded, color: CN.textDim),
+                Icon(forwardChevron, color: CN.textDim),
               ],
             ),
           ),

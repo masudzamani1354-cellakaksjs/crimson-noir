@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../../core/mode/app_side.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'learn_core.dart';
@@ -84,7 +85,7 @@ class _ToolCard extends StatelessWidget {
               Text(L.t(tool.subFa, tool.subJa), style: TextStyle(fontSize: 12, color: CN.textDim)),
             ]),
           ),
-          Icon(Icons.chevron_left_rounded, color: CN.textDim),
+          Icon(forwardChevron, color: CN.textDim),
         ]),
       );
 }

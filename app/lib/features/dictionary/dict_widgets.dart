@@ -8,7 +8,6 @@ import '../../core/widgets/ja_text.dart';
 import 'dict_db.dart';
 import 'user_store.dart';
 import '../../core/mode/app_side.dart';
-import '../../core/widgets/ruby_label.dart';
 
 /// Persian labels for the JMdict codes users see most. Unknown codes fall back to JMdict's English.
 const Map<String, String> posFa = {
@@ -381,7 +380,7 @@ class MachineTranslationBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: CN.textDim.withValues(alpha: 0.45)),
       ),
-      child: RubyLabel(tr('ترجمه‌ی ماشینی', '機械翻訳《きかいほんやく》'), style: TextStyle(fontSize: 10, height: 1.4, color: CN.textDim, fontWeight: FontWeight.w600)),
+      child: Text(tr('ترجمه‌ی ماشینی', '機械翻訳'), style: TextStyle(fontSize: 10, height: 1.4, color: CN.textDim, fontWeight: FontWeight.w600)),
     );
   }
 }

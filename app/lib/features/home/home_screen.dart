@@ -145,7 +145,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     style: TextStyle(fontSize: 13.5),
                                   ),
                                 ),
-                                Icon(Icons.chevron_left_rounded, color: CN.accent),
+                                Icon(forwardChevron, color: CN.accent),
                               ],
                             ),
                           ).stagger(i++),

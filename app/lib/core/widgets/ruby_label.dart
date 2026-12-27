@@ -41,17 +41,22 @@ class RubyLabel extends StatelessWidget {
     // per character (Japanese wraps anywhere); a Latin word or a number stays one cell.
     // The cell is as wide as its base text; a reading wider than its kanji overhangs both sides (as printed ruby
     // does) instead of pushing the next characters away.
-    Widget cell(String b, String? r) {
+    // [lead]: the first piece of the label. Its reading may not overhang the label's start (it would be clipped at
+    // the edge, «ｯかもの»), so it starts at the kanji's start edge instead of being centred.
+    Widget cell(String b, String? r, {bool lead = false}) {
       final base = Padding(padding: EdgeInsets.only(top: rh), child: Text(b, style: line, maxLines: 1, softWrap: false));
       if (r == null) return base;
       return Stack(clipBehavior: Clip.none, children: [
         base,
         Positioned(
           top: 0,
-          left: -rs * 4,
+          left: lead ? 0 : -rs * 4,
           right: -rs * 4,
           height: rh,
-          child: Center(child: Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false, overflow: TextOverflow.visible)),
+          child: Align(
+            alignment: lead ? Alignment.centerLeft : Alignment.center,
+            child: Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
+          ),
         ),
       ]);
     }
@@ -66,7 +71,7 @@ class RubyLabel extends StatelessWidget {
     var at = 0;
     for (final m in _rubyRe.allMatches(markup)) {
       if (m.start > at) plainRun(markup.substring(at, m.start));
-      spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(m[1]!, m[2])));
+      spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(m[1]!, m[2], lead: m.start == 0)));
       at = m.end;
     }
     if (at < markup.length) plainRun(markup.substring(at));
