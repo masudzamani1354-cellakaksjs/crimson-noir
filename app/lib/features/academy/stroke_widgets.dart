@@ -407,6 +407,10 @@ class PracticeCanvas extends StatefulWidget {
 class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProviderStateMixin {
   List<Offset>? _active;
   int? _pointer;
+
+  /// Bumped on every pointer move: only the live-stroke layer listens, so drawing does not rebuild the widget or
+  /// repaint the guide, the template and the finished strokes (their own layer) on every move.
+  final ValueNotifier<int> _live = ValueNotifier(0);
   late final AnimationController _pulse = AnimationController(vsync: this, duration: const Duration(milliseconds: 1400));
 
   @override
@@ -422,6 +426,7 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
     if (!widget.enabled && _active != null) {
       _active = null;
       _pointer = null;
+      _live.value++;
     }
   }
 
@@ -437,6 +442,7 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
   @override
   void dispose() {
     _pulse.dispose();
+    _live.dispose();
     super.dispose();
   }
 
@@ -445,13 +451,17 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
     // a mouse draws with the left button only: a right-click (context menu) or middle-click is not a stroke
     if (e.kind == PointerDeviceKind.mouse && (e.buttons & kPrimaryMouseButton) == 0) return;
     _pointer = e.pointer;
-    setState(() => _active = [e.localPosition]);
+    _active = [e.localPosition];
+    _live.value++;
   }
 
   void _move(PointerMoveEvent e) {
     final a = _active;
     if (e.pointer != _pointer || a == null) return;
-    if ((e.localPosition - a.last).distance >= 1.0) setState(() => a.add(e.localPosition));
+    if ((e.localPosition - a.last).distance >= 1.0) {
+      a.add(e.localPosition);
+      _live.value++;
+    }
   }
 
   void _up(PointerEvent e) {
@@ -459,6 +469,7 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
     final a = _active;
     _pointer = null;
     _active = null;
+    _live.value++;
     if (a == null || !widget.enabled) {
       setState(() {});
       return;
@@ -497,19 +508,30 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
                 onPointerMove: _move,
                 onPointerUp: _up,
                 onPointerCancel: _up,
-                child: RepaintBoundary(
-                  child: CustomPaint(
-                    key: const Key('practice-paint'),
-                    size: Size.square(side),
-                    painter: _PracticePainter(
-                      template: widget.template,
-                      strokes: widget.strokes,
-                      active: _active == null ? null : List.of(_active!),
-                      ghost: widget.showGhost,
-                      report: widget.report,
-                      anim: _pulse,
+                child: Stack(
+                  children: [
+                    // guide + template + finished strokes: repainted only when they change (or the weak-stroke blink runs)
+                    RepaintBoundary(
+                      child: CustomPaint(
+                        size: Size.square(side),
+                        painter: _PracticePainter(
+                          template: widget.template,
+                          strokes: widget.strokes,
+                          ghost: widget.showGhost,
+                          report: widget.report,
+                          anim: _pulse,
+                        ),
+                      ),
                     ),
-                  ),
+                    // the stroke being drawn: its own layer, repainted on every pointer move
+                    RepaintBoundary(
+                      child: CustomPaint(
+                        key: const Key('practice-paint'),
+                        size: Size.square(side),
+                        painter: _LiveStrokePainter(this),
+                      ),
+                    ),
+                  ],
                 ),
               ),
               ),
@@ -616,28 +638,65 @@ class _PracticePainter extends CustomPainter {
       drawStroke(strokes[i], color);
     }
     final a = active;
-    if (a != null && a.isNotEmpty) {
-      // live stroke: a soft crimson glow under bright ink, repainted on every pointer move
-      final glow = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeCap = StrokeCap.round
-        ..strokeJoin = StrokeJoin.round
-        ..strokeWidth = ink.strokeWidth * 2.2
-        ..color = CN.primary.withValues(alpha: 0.35)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
-      if (a.length > 1) {
-        final gp = Path()..moveTo(a.first.dx, a.first.dy);
-        for (final p in a.skip(1)) {
-          gp.lineTo(p.dx, p.dy);
-        }
-        canvas.drawPath(gp, glow);
-      }
-      drawStroke(a, CN.text);
-    }
+    if (a != null && a.isNotEmpty) paintLiveStroke(canvas, size, a);
   }
 
   @override
   bool shouldRepaint(covariant _PracticePainter old) => true;
+}
+
+/// The stroke under the finger: a soft crimson glow under bright ink.
+void paintLiveStroke(Canvas canvas, Size size, List<Offset> a) {
+  final w = size.width * 0.045;
+  final glow = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..strokeWidth = w * 2.2
+    ..color = CN.primary.withValues(alpha: 0.35)
+    ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+  if (a.length > 1) {
+    final gp = Path()..moveTo(a.first.dx, a.first.dy);
+    for (final p in a.skip(1)) {
+      gp.lineTo(p.dx, p.dy);
+    }
+    canvas.drawPath(gp, glow);
+  }
+  final ink = Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round
+    ..strokeJoin = StrokeJoin.round
+    ..strokeWidth = w
+    ..color = CN.text;
+  if (a.length < 2) {
+    canvas.drawCircle(a.first, w / 2, Paint()..color = CN.text);
+    return;
+  }
+  final path = Path()..moveTo(a.first.dx, a.first.dy);
+  for (var i = 1; i < a.length - 1; i++) {
+    final mid = Offset.lerp(a[i], a[i + 1], 0.5)!;
+    path.quadraticBezierTo(a[i].dx, a[i].dy, mid.dx, mid.dy);
+  }
+  path.lineTo(a.last.dx, a.last.dy);
+  canvas.drawPath(path, ink);
+}
+
+/// Paints only [_PracticeCanvasState._active], repainted by its [_PracticeCanvasState._live] ticks.
+class _LiveStrokePainter extends CustomPainter {
+  _LiveStrokePainter(this.state) : super(repaint: state._live);
+  final _PracticeCanvasState state;
+
+  /// The stroke being drawn right now (null between strokes); tests read it mid-stroke.
+  List<Offset>? get active => state._active;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final a = state._active;
+    if (a != null && a.isNotEmpty) paintLiveStroke(canvas, size, a);
+  }
+
+  @override
+  bool shouldRepaint(covariant _LiveStrokePainter old) => old.state != state;
 }
 
 /// A static glyph rendering from stroke data (crisp at any size), optional stroke numbers.
