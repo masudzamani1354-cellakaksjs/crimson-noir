@@ -10,7 +10,10 @@ import 'package:crimson_noir/app/themes/registry.dart';
 import 'package:crimson_noir/app/themes/theme_controller.dart';
 import 'package:crimson_noir/features/learn/conj/conjugation_screen.dart';
 import 'package:crimson_noir/features/learn/conj/ja_conjugator.dart';
+import 'package:crimson_noir/core/widgets/cn_widgets.dart';
+import 'package:crimson_noir/features/learn/culture_screen.dart';
 import 'package:crimson_noir/features/learn/keigo_screen.dart';
+import 'package:crimson_noir/features/learn/learn_sides.dart';
 import 'package:crimson_noir/features/learn/learn_pack.dart';
 import 'package:crimson_noir/features/learn/learn_routes.dart';
 import 'package:crimson_noir/features/learn/particles_screen.dart';
@@ -149,6 +152,81 @@ void main() {
     });
   });
 
+  group('culture bridge + encyclopedia', () {
+    final allowedEv = {'unproven', 'contradicted', 'partial', 'unsourced'};
+    test('culture: every topic has both sides, Japanese examples, Persian phrases, sources', () {
+      final p = readPack('culture');
+      expectSources(p, 'culture');
+      final ts = (p['topics'] as List).cast<Map>();
+      expect(ts.length, greaterThanOrEqualTo(9));
+      for (final t in ts) {
+        for (final k in ['title_fa', 'iran_fa', 'japan_fa', 'compare_fa', 'title_ja', 'iran_ja', 'compare_ja']) {
+          expect((t[k] as String).trim(), isNotEmpty, reason: '${t['id']} $k');
+        }
+        expect(t['iran_ja'], isNot(contains('{')), reason: 'ruby converted to 《》');
+        for (final e in (t['ex_ja'] as List).cast<Map>()) {
+          expectJaExample(e, t['id'] as String);
+        }
+        for (final e in (t['ex_fa'] as List).cast<Map>()) {
+          expect(e['fa'], matches(RegExp(r'[\u0600-\u06FF]')));
+          expect((e['latin'] as String).trim(), isNotEmpty);
+        }
+        expect((t['sources'] as List), isNotEmpty);
+        for (final s in (t['sources'] as List).cast<Map>()) {
+          expect(s['url'], startsWith('http'));
+        }
+      }
+    });
+
+    test('encyclopedia: sources per entry, beliefs labelled, no usage/dosing fields, Iran entries in Japanese', () {
+      final p = readPack('ency');
+      final items = (p['items'] as List).cast<Map>();
+      expect(items.length, greaterThanOrEqualTo(25));
+      for (final e in items) {
+        expect((e['sources'] as List), isNotEmpty, reason: '${e['id']}');
+        for (final k in e.keys) {
+          expect(k, isNot(anyOf(contains('usage'), contains('dose'), contains('howto'), contains('recipe'))), reason: '${e['id']} $k');
+        }
+        if (e['origin'] == 'ir') expect((e['ja'] as String).trim(), isNotEmpty, reason: '${e['id']} Japanese text');
+        for (final b in (e['beliefs'] as List).cast<Map>()) {
+          expect(allowedEv, contains(b['evidence']), reason: '${e['id']}');
+          expect(b['kind'], isA<String>());
+        }
+      }
+      final cats = {for (final e in items) e['cat']};
+      expect(cats, containsAll(['food', 'sweet', 'drink', 'remedy', 'smoke']));
+    });
+
+    test('عنبر نسارا: what it is, harm per the Tobacco Control Secretariat, nitrate claim only as an unsourced belief', () {
+      final e = (readPack('ency')['items'] as List).cast<Map>().firstWhere((e) => e['id'] == 'anbarnesa');
+      expect(e['fa'], contains('خرِ ماده'));
+      expect(e['fa'], contains('دخانیات (تنباکو) نیست'));
+      expect(e['risk_fa'], contains('ستاد کنترل دخانیات'));
+      expect(e['fa'], isNot(contains('نیترات')));
+      final nitrate = (e['beliefs'] as List).cast<Map>().where((b) => (b['fa'] as String).contains('نیترات')).toList();
+      expect(nitrate, hasLength(1));
+      expect(nitrate.single['evidence'], 'unsourced');
+      expect((e['sources'] as List).length, greaterThanOrEqualTo(4));
+    });
+
+    test('Japanese side shows only Iran entries; every shown belief has Japanese text', () {
+      final p = readPack('ency');
+      expect(encyItems(p, ja: true).every((e) => e['origin'] == 'ir'), isTrue);
+      expect(encyItems(p, ja: false).length, greaterThan(encyItems(p, ja: true).length));
+      for (final (_, b) in encyBeliefs(p, ja: true)) {
+        expect((b['ja'] as String).trim(), isNotEmpty);
+      }
+    });
+
+    test('side registry: each route is on exactly one side; ja routes under /ja/', () {
+      for (final f in kLearnSideFeatures) {
+        expect(f.route.startsWith('/ja/'), f.side == 'ja', reason: f.id);
+        if (f.ready) expect(kLearnScreens.containsKey(f.route), isTrue, reason: f.id);
+        if (f.twin != null) expect(kLearnSideFeatures.any((x) => x.id == f.twin || x.twin == f.id), isTrue, reason: f.id);
+      }
+    });
+  });
+
   group('server updates', () {
     test('merge keeps old entries, replaces by id, marks new/changed', () {
       final bundled = {
@@ -256,6 +334,30 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(find.textContaining('من دانشجو هستم', findRichText: true), findsWidgets);
+    });
+
+    testWidgets('encyclopedia (fa): open عنبر نسارا, risks and beliefs shown apart; beliefs tab', (tester) async {
+      await pumpScreen(tester, const EncyclopediaScreen(), const Size(420, 3000));
+      await tester.enterText(find.byType(TextField).first, 'عنبر');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('ency-anbarnesa')));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('خطرها'), findsOneWidget);
+      expect(find.textContaining('باورها'), findsWidgets);
+      expect(find.byType(BeliefCard), findsNWidgets(2));
+    });
+
+    testWidgets('culture (ja side): Japanese UI, a topic shows Persian phrases', (tester) async {
+      await pumpScreen(tester, const CultureScreenJa(), const Size(420, 2400));
+      expect(find.text('使えるペルシア語'), findsNothing);
+      await tester.tap(find.byType(PressableCard).at(1));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.text('使えるペルシア語'), findsOneWidget);
+      expect(find.byType(FaPhraseCard), findsWidgets);
     });
 
     testWidgets('conjugator: a word opens its full table', (tester) async {

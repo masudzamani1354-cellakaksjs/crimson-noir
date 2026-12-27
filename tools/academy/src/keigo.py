@@ -1,7 +1,7 @@
 # Keigo (敬語) section. Classification follows 文化審議会答申「敬語の指針」(2007, 文化庁), which splits keigo into five:
 # 尊敬語, 謙譲語Ⅰ, 謙譲語Ⅱ(丁重語), 丁寧語, 美化語. Plain Persian for teenagers.
 SOURCES = [
-    {'title': '敬語の指針（文化審議会答申, 2007）— 文化庁', 'url': 'https://www.bunka.go.jp/seisaku/bunkashingikai/sokai/sokai_6/pdf/keigo_tosin.pdf'},
+    {'title': '敬語の指針（文化審議会答申, 2007）— 文化庁', 'url': 'https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf'},
     {'title': '敬語 — ウィキペディア', 'url': 'https://ja.wikipedia.org/wiki/%E6%95%AC%E8%AA%9E'},
     {'title': 'Honorific speech in Japanese — Wikipedia', 'url': 'https://en.wikipedia.org/wiki/Honorific_speech_in_Japanese'},
 ]

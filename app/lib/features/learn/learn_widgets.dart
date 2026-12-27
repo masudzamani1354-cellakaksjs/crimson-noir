@@ -262,7 +262,8 @@ class SourcesCard extends StatelessWidget {
   }
 }
 
-/// Japanese with readings in the notation 漢字{かんじ}: each kanji run gets its reading above it (ruby).
+/// Japanese with readings in the notation 漢字《かんじ》 (packs) or 漢字{かんじ} (authoring): each kanji run gets its
+/// reading above it (ruby).
 /// Used for the Japanese-speaker side's own UI text (やさしい日本語 with furigana on the harder kanji).
 class RubyText extends StatelessWidget {
   const RubyText(this.source, {super.key, this.size = 15, this.color, this.weight = FontWeight.w500});
@@ -271,7 +272,7 @@ class RubyText extends StatelessWidget {
   final Color? color;
   final FontWeight weight;
 
-  static final _re = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々〆ヵヶ]+)\{([^}]*)\}');
+  static final _re = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々〆ヵヶ]+)(?:\{([^}]*)\}|《([^》]*)》)');
 
   /// The text without readings (for search, semantics, copy).
   static String plain(String s) => s.replaceAllMapped(_re, (m) => m[1]!);
@@ -279,7 +280,7 @@ class RubyText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = JaText.style(size: size, weight: weight, color: color ?? CN.text).copyWith(height: 1.5);
-    if (!source.contains('{')) return Text(source, style: base);
+    if (!source.contains('{') && !source.contains('《')) return Text(source, style: base);
     final ruby = TextStyle(fontFamily: CN.jaFont, fontSize: (size * 0.5).clamp(9.0, 13.0), height: 1.1, color: CN.accentText);
     final spans = <InlineSpan>[];
     var at = 0;
@@ -289,7 +290,7 @@ class RubyText extends StatelessWidget {
         alignment: PlaceholderAlignment.baseline,
         baseline: TextBaseline.alphabetic,
         child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(m[2]!, style: ruby, maxLines: 1, softWrap: false),
+          Text(m[2] ?? m[3] ?? '', style: ruby, maxLines: 1, softWrap: false),
           Text(m[1]!, style: base),
         ]),
       ));

@@ -2,7 +2,7 @@
 """Builds the Academy lesson packs from tools/academy/src/*.py into app/assets/content/*.json:
 renders every example (display text, kana, exact romaji, tokens; jatok.py) and checks every kanji reading against
 JmdictFurigana. Usage: build_lessons.py <JmdictFurigana.json> [pack ...]   (CI: data/.cache)"""
-import importlib, json, pathlib, sys
+import importlib, json, pathlib, re, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from jatok import render, ReadingCheck  # noqa
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -60,7 +60,62 @@ def keigo(chk):
             'mistakes': [{'title': a, 'text': b} for a, b in m.MISTAKES]}
 
 
-PACKS = {'particles': particles, 'verbs': verbs, 'keigo': keigo}
+RUBY = re.compile(r'([\u3400-\u9fff\uf900-\ufaff々〆ヵヶ]+)\{([^}]*)\}')
+
+
+def jtext(chk, s, where):
+    """Japanese UI text with hand-written readings 漢字{かんじ}: every pair checked against JmdictFurigana, then
+    written as ruby markup 漢字《かんじ》 (core/mode/app_side.dart, RubyText)."""
+    if s is None:
+        return None
+    if isinstance(s, list):
+        return [jtext(chk, x, where) for x in s]
+    for run, reading in RUBY.findall(s):
+        if not chk.ok(run, reading):
+            chk.bad.append(f'{where}: {run}{{{reading}}}')
+    return RUBY.sub(lambda m: f'{m[1]}《{m[2]}》', s)
+
+
+def culture(chk):
+    m = importlib.import_module('src.culture')
+    topics = []
+    for t in m.TOPICS:
+        w = t['id']
+        topics.append({
+            'id': w, 'glyph': t['glyph'], 'icon': t['icon'], 'updated': t.get('updated', DATE),
+            'title_fa': t['title_fa'], 'iran_fa': t['iran_fa'], 'japan_fa': t['japan_fa'], 'compare_fa': t['compare_fa'], 'tips_fa': t['tips_fa'],
+            'title_ja': jtext(chk, t['title_ja'], w), 'iran_ja': jtext(chk, t['iran_ja'], w), 'compare_ja': jtext(chk, t['compare_ja'], w),
+            'tips_ja': jtext(chk, t['tips_ja'], w),
+            'ex_ja': [ex(chk, e, w) for e in t['ex_ja']],
+            'ex_fa': [{'fa': a, 'latin': b, 'ja': jtext(chk, c, w)} for a, b, c in t['ex_fa']],
+            'sources': [m.SRC[k] for k in t['sources']],
+        })
+    return {'version': 1, 'updated': DATE, 'sources': list(m.SRC.values()), 'topics': topics}
+
+
+def ency(chk):
+    m = importlib.import_module('src.ency')
+    items = []
+    for e in m.E:
+        w = e['id']
+        it = {k: v for k, v in e.items() if v not in ('', None, [])}
+        it.pop('beliefs', None)
+        for k in list(it):
+            if k == 'ja' or k.endswith('_ja'):
+                it[k] = jtext(chk, it[k], w)
+        it['beliefs'] = [{'kind': b['kind'], 'fa': b['fa'], 'ja': jtext(chk, b['ja'], w) if b.get('ja') else None, 'evidence': b['ev']} for b in e.get('beliefs', [])]
+        it['updated'] = e.get('updated', DATE)
+        if not it.get('sources'):
+            raise SystemExit(f'{w}: no sources')
+        if e['origin'] == 'ir' and not e.get('ja'):
+            raise SystemExit(f'{w}: Iran entry needs Japanese text (Japanese-speaker side)')
+        items.append(it)
+    lab = lambda d: [{'id': k, 'fa': a, 'ja': jtext(chk, b, k)} for k, (a, b) in d.items()]
+    return {'version': 1, 'updated': DATE, 'sources': [x for it in items for x in it['sources']][:0] or [{'title': 'Per-entry sources (see each entry)', 'url': 'https://en.wikipedia.org/wiki/Iranian_cuisine'}],
+            'cats': lab(m.CATS), 'belief_kinds': lab(m.BELIEF_KIND), 'evidence': lab(m.EVIDENCE), 'items': items}
+
+
+PACKS = {'particles': particles, 'verbs': verbs, 'keigo': keigo, 'culture': culture, 'ency': ency}
 
 if __name__ == '__main__':
     chk = ReadingCheck(sys.argv[1])
