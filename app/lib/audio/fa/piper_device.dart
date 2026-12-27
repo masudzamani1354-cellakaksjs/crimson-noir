@@ -17,6 +17,7 @@ import 'package:sherpa_onnx/sherpa_onnx.dart' as so;
 
 import '../engines/voicevox_device.dart' show VoicevoxDevice;
 import 'fa_voices.dart';
+import '../../core/platform/desktop.dart';
 
 /// The espeak-ng-data files Piper needs for Persian (everything else in the archive is other languages).
 bool keepEspeakFile(String rel) {
@@ -133,7 +134,7 @@ class PiperDevice {
   Future<Uint8List> synth(String text, PiperVoice v, {double speed = 1.0}) async {
     if (synthOverride != null) return synthOverride!(text, v, speed);
     if (!await installed(v)) {
-      throw StateError('صدای آفلاین فارسی «${v.nameFa}» روی گوشی نیست؛ از «بسته‌های دانلودی» دانلودش کنید.');
+      throw StateError('صدای آفلاین فارسی «${v.nameFa}» $onDeviceFa نیست؛ از «بسته‌های دانلودی» دانلودش کنید.');
     }
     await _start();
     final r = await root();

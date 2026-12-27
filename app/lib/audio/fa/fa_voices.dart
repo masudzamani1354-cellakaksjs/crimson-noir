@@ -13,6 +13,7 @@
 // tempo vs. the neutral read; tools/fa_voice/EVIDENCE.md). No emotion is imitated with pitch/speed effects.
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../core/platform/desktop.dart';
 
 enum FaEngine { auto, piper, edge, gemini }
 
@@ -20,7 +21,7 @@ extension FaEngineX on FaEngine {
   String get id => name;
   String get fa => switch (this) {
         FaEngine.auto => 'خودکار (آفلاین اگر دانلود شده، وگرنه Edge)',
-        FaEngine.piper => 'Piper روی گوشی (آفلاین، نامحدود)',
+        FaEngine.piper => 'Piper $onDeviceFa (آفلاین، نامحدود)',
         FaEngine.edge => 'Edge آنلاین (رایگان)',
         FaEngine.gemini => 'Gemini آنلاین با احساس (سهمیهٔ روزانهٔ کم)',
       };

@@ -13,6 +13,7 @@ import 'engines/voicevox_device.dart';
 import 'fa/fa_voices.dart';
 import 'fa/piper_device.dart';
 import 'irodori_pack.dart';
+import '../core/platform/desktop.dart';
 
 enum PackFileKind { openJtalkDict, vvm, mecariModel, irodoriPack, piperFa }
 
@@ -109,7 +110,7 @@ const irodoriPackId = 'irodori-dialogues';
 DownloadPack piperPack(PiperVoice v) => DownloadPack(
       id: v.packId,
       titleFa: 'صدای آفلاین فارسی: ${v.nameFa}',
-      descFa: 'Piper روی گوشی، رایگان و بی‌محدودیت، بدون اینترنت. ${v.noteFa}. فقط لحن عادی (این مدل‌ها حالت احساسی ندارند). مجوز: ${v.licenseFa}. موتور: sherpa-onnx با espeak-ng.',
+      descFa: 'Piper $onDeviceFa، رایگان و بی‌محدودیت، بدون اینترنت. ${v.noteFa}. فقط لحن عادی (این مدل‌ها حالت احساسی ندارند). مجوز: ${v.licenseFa}. موتور: sherpa-onnx با espeak-ng.',
       icon: Icons.record_voice_over_outlined,
       files: [PackFile(kind: PackFileKind.piperFa, name: v.id, url: v.url, bytes: v.bytes, sha256: v.sha256)],
     );
