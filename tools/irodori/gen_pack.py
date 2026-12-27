@@ -32,6 +32,7 @@ alignment, not an estimate); the app's karaoke reads them like the VOICEVOX clip
 Usage:
   python3 tools/irodori/gen_pack.py --set dialogues --out build/irodori [--shard 0/4] [--limit N]
   python3 tools/irodori/gen_pack.py --merge build/irodori/shard-*/ --out build/irodori/pack
+CI: .github/workflows/irodori-pack.yml (push irodori-pilot/** = 3-line pilot; push irodori-full/** = all lines, 4 shards).
 Outputs: <out>/clips/<id>.ogg (Opus in Ogg), <out>/index.json ({id: {file, moras, ms, slot, voice, input, asr}}),
 <out>/stats.json + stats.md (exact / near / failed, per pass).
 """
