@@ -283,6 +283,10 @@ class _PracticeState extends State<_Practice> {
             : 'خط ${faDigits(_strokes.length + 1)} از ${faDigits(t.strokes.length)} را بکشید');
     _onScreen = TickerMode.valuesOf(context).enabled && (ModalRoute.of(context)?.isCurrent ?? true);
     WidgetsBinding.instance.addPostFrameCallback((_) => _excludeGestures());
+    // The reading row (romaji + «تلفظ» + its own play button) shows when the screen is tall enough; then the
+    // header leaves out its romaji (and, for kana, its play button) so the same romaji/play is not shown twice.
+    final showSoundRow = MediaQuery.sizeOf(context).height >= 720;
+    final kanaItem = isKana(_queue.join());
     return Padding(
       padding: EdgeInsets.fromLTRB(16 + gest.left, 4, 16 + gest.right, bottom),
       child: Column(
@@ -309,7 +313,7 @@ class _PracticeState extends State<_Practice> {
                 ),
               ),
               const SizedBox(width: 10),
-              if (isKana(_queue.join()))
+              if (kanaItem && !showSoundRow)
                 Flexible(
                   child: Text(
                     kanaRomaji(_queue.join()),
@@ -320,7 +324,8 @@ class _PracticeState extends State<_Practice> {
                   ),
                 ),
               // the item's sound is always one tap away, even on small phones where the reading row is hidden
-              PronounceButton(key: const Key('practice-play'), text: _sound().$1 ?? '', clipId: _sound().$2, size: 40),
+              if (!(kanaItem && showSoundRow))
+                PronounceButton(key: const Key('practice-play'), text: _sound().$1 ?? '', clipId: _sound().$2, size: 40),
               const Spacer(),
               Text('${faDigits(t.strokes.length)} خط', style: TextStyle(color: CN.textDim)),
               IconButton(
@@ -332,7 +337,7 @@ class _PracticeState extends State<_Practice> {
             ],
           ),
           // romaji + Persian letters + every KANJIDIC2 reading, when the screen has room (the canvas comes first)
-          if (MediaQuery.sizeOf(context).height >= 720) _pronunciation(),
+          if (showSoundRow) _pronunciation(),
           if (_queue.length > 1)
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,

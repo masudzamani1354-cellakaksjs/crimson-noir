@@ -1,6 +1,6 @@
 # Desktop (Windows / Linux) — branch status
 
-Branch `wip/desktop`, not merged to main. Workflow `.github/workflows/build-desktop.yml`
+Branch `wip/desktop`, merged into main 2026-12-27 (via merge/desktop-into-main). Workflow `.github/workflows/build-desktop.yml`
 (push trigger on `wip/desktop` / `wip/desktop-*` — remove those branch entries when merging; only main publishes to the Release).
 
 ## Latest green run: 52065498583 on 3561764 (2026-12-27)
@@ -29,6 +29,6 @@ with `SHA256SUMS-desktop-<os>.txt`.
   in `core/platform/desktop.dart`); settings token note names the platform's store instead of the phone Keystore.
 
 ## Open / minor
-- Packs screen descriptions (packs.dart) still say «روی گوشی» on desktop — left for after the irodori merge (same file).
-- Stroke practice at 1280 px wide shows the romaji/«تلفظ» row twice (header + second row); 988 px (Windows) shows it once.
+- (fixed at merge into main) Packs screen descriptions now use `onDeviceFa` («روی دستگاه» off Android).
+- (fixed at merge into main) Stroke practice: when the reading row (romaji + «تلفظ» + play) is shown (height >= 720), the header leaves out its kana romaji and play button, so they are no longer shown twice.
 - Linux release first-launch shot at 6 s is the empty dark window before the intro's first frame.
