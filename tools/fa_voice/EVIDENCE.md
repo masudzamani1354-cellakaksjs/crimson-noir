@@ -32,3 +32,9 @@ sherpa-onnx 2.x removed espeak-ng (#4055): Piper needs 1.13.8 (last with espeak-
 - Measurements were taken in the Hark sandbox on 2026-12-27 by the fa-voice work session; the WAVs and feat.py were scratch files and are not kept in the repo.
 - What follows from them in the app: Edge (Dilara/Farid) is the free, unlimited default; Piper fa_IR through sherpa-onnx 1.13.8 is the offline voice; Gemini TTS is used only when the user picks a real emotion, cached 30 days, and its free-tier quota (10/day, 3/min) is shown to the user instead of a substitute voice.
 - On Android the app carries two ONNX Runtimes side by side: VOICEVOX's (`libvoicevox_onnxruntime.so`, 1.17.3, renamed by build-apk) and sherpa-onnx's (`libonnxruntime.so`). See `.github/workflows/branch-check.yml` (job `apk-arm64`), which checks for duplicate .so names in the APK and reports both versions.
+
+## Two ONNX Runtimes in one APK (branch-check run 52057845417, arm64 release build, 2026-12-27)
+- `lib/arm64-v8a/`: `libonnxruntime.so` (sherpa-onnx 1.13.8, symbol version VERS_1.28.2, 22.2 MB) and `libvoicevox_onnxruntime.so` (VOICEVOX 1.17.3, VERS_1.17.3, 15.3 MB). Different file names → no Gradle "2 files found" merge conflict; no `pickFirst` needed and none added (a pickFirst would silently drop one runtime).
+- Links: `libsherpa-onnx-c-api.so` NEEDs `libonnxruntime.so`; `libvoicevox_core.so` does not link an ORT at all (it dlopens `libvoicevox_onnxruntime.so` by name). Distinct symbol versions mean `OrtGetApiBase` from each library cannot bind to the other's.
+- Not yet checked on a phone: both engines speaking in one session (no Android device/emulator in CI with these arm64 libs).
+- Side effect: sherpa_onnx also packages armeabi-v7a and x86_64 libs even with `--target-platform android-arm64` (APK 178.8 MB); build-apk's split-per-ABI arm64 APK is what users get.
