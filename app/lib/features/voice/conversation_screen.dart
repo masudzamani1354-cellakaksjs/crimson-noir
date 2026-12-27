@@ -38,6 +38,8 @@ import '../../core/widgets/cn_widgets.dart';
 import '../dictionary/dictionary_screen.dart';
 import 'conversation_logic.dart';
 import 'conversation_store.dart';
+import '../../core/mode/app_side.dart';
+import 'conversation_words.dart';
 
 /// One message of the conversation (kept for older callers; the screen works on [ConvTurn]).
 typedef Turn = ConvTurn;
@@ -269,7 +271,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
     if (_busy || pieces.isEmpty) return;
     if (api == null) {
       // was a silent no-op (a dead send button) when the server is not set up
-      setState(() => _notice = _Notice('سرور تنظیم نشده یا سرویس مکالمه در دسترس نیست. آدرس سرور را در «تنظیمات» وارد کنید.'));
+      setState(() => _notice = _Notice(tr('سرور تنظیم نشده یا سرویس مکالمه در دسترس نیست. آدرس سرور را در «تنظیمات» وارد کنید.', 'サーバーが設定されていないか、会話が使えません。「設定」でサーバーのアドレスを入れてください。')));
       return;
     }
     setState(() {
@@ -280,8 +282,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
       _progress = pieces.length > 1 ? faDigits('بخش ۱ از ${pieces.length}') : null;
     });
     _toBottom();
-    final from = mine ? (_english ? 'en' : 'fa') : 'ja';
-    final to = mine ? 'ja' : (_english ? 'en' : 'fa');
+    final from = mine ? _myLang : _theirLang;
+    final to = mine ? _theirLang : _myLang;
     if (stt != 'typed') unawaited(VoiceService.maybe?.prefs.count(stt == 'gemini' ? 'stt_gemini' : 'stt_device'));
     final parts = <Map<String, dynamic>>[];
     ConvTurn? turn;
@@ -398,12 +400,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('مکالمه'),
+        title: Text(tr('مکالمه', '会話')),
         actions: [
           const VoiceMenuButton(),
           IconButton(
             key: const Key('conv-layout'),
-            tooltip: _split ? 'حالت چت' : 'حالت روبه‌رو',
+            tooltip: _split ? tr('حالت چت', 'チャット') : tr('حالت روبه‌رو', '向かい合わせ'),
             icon: Icon(_split ? Icons.chat_rounded : Icons.splitscreen_rounded),
             onPressed: () {
               setState(() => _split = !_split);
@@ -424,12 +426,12 @@ class _ConversationScreenState extends State<ConversationScreen> {
               if (v == 'sessions') _showSessions();
             },
             itemBuilder: (_) => [
-              const PopupMenuItem(key: Key('conv-new'), value: 'new', child: Text('گفتگوی تازه')),
-              const PopupMenuItem(key: Key('conv-sessions'), value: 'sessions', child: Text('گفتگوهای ذخیره‌شده…')),
+              PopupMenuItem(key: Key('conv-new'), value: 'new', child: Text(tr('گفتگوی تازه', '新しい会話'))),
+              PopupMenuItem(key: Key('conv-sessions'), value: 'sessions', child: Text(tr('گفتگوهای ذخیره‌شده…', '保存した会話…'))),
               CheckedPopupMenuItem(key: const Key('conv-flip'), value: 'flip', checked: _flip, child: const Text('نیمه‌ی ژاپنی وارونه (روبه‌رو)')),
               CheckedPopupMenuItem(value: 'en', checked: _english, child: const Text('زبان من: انگلیسی')),
-              CheckedPopupMenuItem(value: 'auto', checked: _autoSpeak, child: const Text('پخش خودکار ژاپنی')),
-              const PopupMenuItem(key: Key('conv-clear'), value: 'clear', child: Text('پاک کردن این گفتگو')),
+              CheckedPopupMenuItem(value: 'auto', checked: _autoSpeak, child: Text(tr('پخش خودکار ژاپنی', 'ペルシア語を自動で読む'))),
+              PopupMenuItem(key: Key('conv-clear'), value: 'clear', child: Text(tr('پاک کردن این گفتگو', 'この会話を消す'))),
             ],
           ),
         ],
@@ -464,19 +466,23 @@ class _ConversationScreenState extends State<ConversationScreen> {
             key: const Key('conv-retry'),
             onPressed: _busy ? null : () => _send(mine: _retry!.mine, stt: _retry!.stt, pieces: _retry!.pieces),
             icon: const Icon(Icons.refresh_rounded),
-            label: const Text('ارسال دوباره'),
+            label: Text(tr('ارسال دوباره', 'もう一度送る')),
           ),
         if (n.offline && n.query != null)
           TextButton.icon(
             key: const Key('conv-offline-dict'),
             onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DictionaryScreen(initialQuery: n.query))),
             icon: const Icon(Icons.menu_book_rounded),
-            label: const Text('واژه‌نامه‌ی آفلاین'),
+            label: Text(tr('واژه‌نامه‌ی آفلاین', 'オフライン辞書')),
           ),
-        TextButton(onPressed: () => setState(() => _notice = null), child: const Text('بستن')),
+        TextButton(onPressed: () => setState(() => _notice = null), child: Text(tr('بستن', '閉じる'))),
       ]),
     ]),
   );
+
+  /// «کشوهای جدا»: on the Japanese-speaker side «me» speaks Japanese and the other person Persian.
+  String get _myLang => isJaSide ? 'ja' : (_english ? 'en' : 'fa');
+  String get _theirLang => isJaSide ? 'fa' : 'ja';
 
   void _sendMine(String t, String stt) => _sendText(true, t, stt);
   void _sendThem(String t, String stt) => _sendText(false, t, stt);
@@ -498,7 +504,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   if (_busy && _pendingMine == false) const _Thinking(mine: false),
                 ]),
               ),
-              _InputBar(lang: 'ja', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendThem, onAudio: (b) => _sendAudio(false, b)),
+              _InputBar(lang: _theirLang, busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendThem, onAudio: (b) => _sendAudio(false, b)),
             ]),
           ),
         ),
@@ -512,7 +518,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
               if (_busy && _pendingMine == true) const _Thinking(mine: true),
             ]),
           ),
-          _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendMine, onAudio: (b) => _sendAudio(true, b)),
+          _InputBar(lang: _myLang, busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendMine, onAudio: (b) => _sendAudio(true, b)),
         ]),
       ),
     ]);
@@ -572,13 +578,15 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 i--;
               }
               if (empty) {
-                return const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. برای جمله‌ی طرف ژاپنی، دکمه‌ی 🇯🇵 را بزنید.\n$_honest');
+                return isJaSide
+                      ? const _Hint(ja: '日本語で書くか話してください。相手のペルシア語は 🇮🇷 のボタンで入れます。言葉をタップすると辞書が開きます。', fa: '')
+                      : const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. برای جمله‌ی طرف ژاپنی، دکمه‌ی 🇯🇵 را بزنید. روی هر واژه‌ی ژاپنی بزنید تا معنی‌اش بیاید.\n$_honest');
               }
               if (i >= turns.length) {
                 return Padding(
                   key: const Key('conv-older'),
                   padding: const EdgeInsets.all(10),
-                  child: Text('پیام‌های قدیمی‌تر…', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: CN.textDim)),
+                  child: Text(tr('پیام‌های قدیمی‌تر…', '前のメッセージ…'), textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: CN.textDim)),
                 );
               }
               final t = turns[turns.length - 1 - i];
@@ -591,8 +599,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
           ),
         ),
       ),
-      _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendMine, onAudio: (b) => _sendAudio(true, b)),
-      _InputBar(lang: 'ja', busy: _busy, compact: true, speech: _speech, geminiFallback: _geminiFallback, onText: _sendThem, onAudio: (b) => _sendAudio(false, b)),
+      _InputBar(lang: _myLang, busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendMine, onAudio: (b) => _sendAudio(true, b)),
+      _InputBar(lang: _theirLang, busy: _busy, compact: true, speech: _speech, geminiFallback: _geminiFallback, onText: _sendThem, onAudio: (b) => _sendAudio(false, b)),
     ]);
   }
 
@@ -609,9 +617,14 @@ class _ConversationScreenState extends State<ConversationScreen> {
         border: Border.all(color: (t.mine ? CN.primary : CN.audio).withValues(alpha: 0.35)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(t.mine ? 'شما گفتید: ${t.transcript}' : '相手: ${t.transcript}', style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.6))),
+        Text(t.mine ? '${tr('شما گفتید', 'あなた')}: ${t.transcript}' : '${tr('طرف مقابل', '相手')}: ${t.transcript}', style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.6))),
         const SizedBox(height: 6),
         KaraokeBlock(japanese: t.ja, persian: t.fa, segmentsJa: segJa, segmentsFa: segFa),
+        // dictionary inside the conversation: the words this side learns are tappable (conversation_words.dart)
+        if (isJaSide)
+          ConvWordStrip(key: Key('conv-words-${t.id}'), text: t.fa, lang: 'fa')
+        else
+          ConvWordStrip(key: Key('conv-words-${t.id}'), text: t.ja, lang: 'ja'),
         if (t.fa.isNotEmpty) Align(alignment: AlignmentDirectional.centerStart, child: FaSpeakButton(t.fa, size: 26)),
         if (_english && t.en.isNotEmpty) Text(t.en, style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.6)), textDirection: TextDirection.ltr),
         for (final n in ((t.data['notes_fa'] as List?) ?? const [])) GoldNote(text: n as String),
@@ -624,7 +637,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
             icon: _variantsLoading.contains(t.id)
                 ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: CN.audio))
                 : Icon(Icons.theater_comedy_rounded, color: CN.audio),
-            label: Text(t.variants.isEmpty ? 'حالت‌های دیگه' : 'حالت‌های دیگه (${t.variants.length})'),
+            label: Text(t.variants.isEmpty ? tr('حالت‌های دیگه', 'ほかの言い方') : 'حالت‌های دیگه (${t.variants.length})'),
           ),
         ),
       ]),
@@ -643,8 +656,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
     try {
       final pieces = splitForConverse(t.transcript, max: pieceChars);
       final j = await _converseCached(api, {
-        'from': t.mine ? (_english ? 'en' : 'fa') : 'ja',
-        'to': t.mine ? 'ja' : (_english ? 'en' : 'fa'),
+        'from': t.mine ? _myLang : _theirLang,
+        'to': t.mine ? _theirLang : _myLang,
         'want_variants': true,
         'text': pieces.isEmpty ? t.transcript : pieces.first,
         'stt': 'typed',
@@ -680,7 +693,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
         child: ListView(
           padding: EdgeInsets.fromLTRB(16, 16, 16, sheetBottomInset(ctx)),
           children: [
-            const Text('همین جمله با لحن‌های دیگر', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            Text(tr('همین جمله با لحن‌های دیگر', '同じ文をほかの言い方で'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 8),
             for (final v in t.variants)
               Container(
@@ -734,8 +747,8 @@ class _SessionsSheetState extends State<_SessionsSheet> {
         if (i == 0) {
           return ListTile(
             leading: Icon(Icons.add_comment_rounded, color: CN.audio),
-            title: const Text('گفتگوی تازه', style: TextStyle(fontWeight: FontWeight.w800)),
-            subtitle: Text(_list.isEmpty ? 'هنوز گفتگویی ذخیره نشده است.' : 'گفتگوها روی همین گوشی ذخیره می‌شوند.'),
+            title: Text(tr('گفتگوی تازه', '新しい会話'), style: TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: Text(_list.isEmpty ? tr('هنوز گفتگویی ذخیره نشده است.', '保存した会話はまだありません。') : tr('گفتگوها روی همین گوشی ذخیره می‌شوند.', '会話はこの端末に保存されます。')),
             onTap: widget.onNew,
           );
         }
@@ -744,11 +757,11 @@ class _SessionsSheetState extends State<_SessionsSheet> {
         return ListTile(
           key: Key('conv-session-${s.id}'),
           selected: s.id == widget.current,
-          title: Text(s.title.isEmpty ? 'گفتگوی بی‌نام' : s.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+          title: Text(s.title.isEmpty ? tr('گفتگوی بی‌نام', '名前のない会話') : s.title, maxLines: 1, overflow: TextOverflow.ellipsis),
           subtitle: Text(faDigits('${s.turnCount} پیام · ${d.year}/${d.month}/${d.day} ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}')),
           onTap: () => widget.onOpen(s),
           trailing: IconButton(
-            tooltip: 'حذف',
+            tooltip: tr('حذف', '削除'),
             icon: const Icon(Icons.delete_outline_rounded),
             onPressed: () async {
               await widget.onDelete(s);
@@ -801,7 +814,7 @@ class _Thinking extends StatelessWidget {
     child: Row(mainAxisSize: MainAxisSize.min, children: [
       const CNLoader(size: 12),
       const SizedBox(width: 8),
-      Text(mine ? 'در حال ترجمه…' : '翻訳中…', style: TextStyle(fontSize: 12.5, color: CN.textDim)),
+      Text(mine ? tr('در حال ترجمه…', '翻訳中…') : '翻訳中…', style: TextStyle(fontSize: 12.5, color: CN.textDim)),
     ]),
   ).stagger(0, stepMs: 0);
 }
@@ -814,7 +827,7 @@ class _Hint extends StatelessWidget {
     padding: const EdgeInsets.all(12),
     child: Column(children: [
       if (ja.isNotEmpty) Text(ja, style: const TextStyle(fontFamily: CN.jaFont, fontSize: 20), textDirection: TextDirection.ltr),
-      Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.rtl, children: [Flexible(child: Text(fa, textAlign: TextAlign.center, style: TextStyle(color: CN.text.withValues(alpha: 0.6)))), FaSpeakButton(fa, size: 26)]),
+      if (fa.isNotEmpty) Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.rtl, children: [Flexible(child: Text(fa, textAlign: TextAlign.center, style: TextStyle(color: CN.text.withValues(alpha: 0.6)))), FaSpeakButton(fa, size: 26)]),
     ]),
   );
 }
@@ -885,7 +898,7 @@ class _InputBarState extends State<_InputBar> {
         if (widget.geminiFallback) return _recordForGemini();
         _showHint();
       case SttOutcome.noPermission:
-        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('اجازه‌ی میکروفون داده نشده است.')));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('اجازه‌ی میکروفون داده نشده است.', 'マイクの許可がありません。'))));
       case SttOutcome.error:
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('تشخیص گفتار گوشی خطا داد (${r.error ?? ''}). دوباره بگویید یا بنویسید.')));
       case SttOutcome.cancelled:
@@ -897,9 +910,9 @@ class _InputBarState extends State<_InputBar> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('تشخیص گفتار در دسترس نیست'),
+        title: Text(tr('تشخیص گفتار در دسترس نیست', '音声認識が使えません')),
         content: Text(sttInstallHintFa(widget.lang), key: const Key('stt-hint')),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('باشه'))],
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('باشه', 'OK')))],
       ),
     );
   }
@@ -920,7 +933,7 @@ class _InputBarState extends State<_InputBar> {
       return;
     }
     if (!await rec.hasPermission()) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('اجازه‌ی میکروفون داده نشده است.')));
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('اجازه‌ی میکروفون داده نشده است.', 'マイクの許可がありません。'))));
       return;
     }
     final path = p.join((await getTemporaryDirectory()).path, 'cn_mic_${widget.lang}.wav');
@@ -940,7 +953,8 @@ class _InputBarState extends State<_InputBar> {
     return Padding(
       padding: EdgeInsets.fromLTRB(10, 6, 10, widget.compact ? 6 : 10),
       child: Row(children: [
-        if (ja) const Padding(padding: EdgeInsetsDirectional.only(end: 6), child: Text('🇯🇵', style: TextStyle(fontSize: 20))),
+        if (widget.lang == (isJaSide ? 'fa' : 'ja'))
+          Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Text(isJaSide ? '🇮🇷' : '🇯🇵', style: const TextStyle(fontSize: 20))),
         Expanded(
           child: Directionality(
             textDirection: ja || widget.lang == 'en' ? TextDirection.ltr : TextDirection.rtl,
@@ -953,7 +967,7 @@ class _InputBarState extends State<_InputBar> {
               style: TextStyle(fontFamily: ja ? CN.jaFont : CN.faFont),
               decoration: InputDecoration(
                 isDense: true,
-                hintText: ja ? '日本語で入力…' : (widget.lang == 'en' ? 'Type in English…' : 'به فارسی بنویسید…'),
+                hintText: ja ? '日本語で入力…' : (widget.lang == 'en' ? 'Type in English…' : tr('به فارسی بنویسید…', '日本語で書いてください…')),
               ),
               onSubmitted: (v) {
                 if (v.trim().isEmpty) return;
@@ -967,14 +981,14 @@ class _InputBarState extends State<_InputBar> {
         IconButton.filled(
           key: Key('mic-${widget.lang}'),
           style: IconButton.styleFrom(backgroundColor: _recording || _listening ? CN.primary : CN.audio, foregroundColor: _recording || _listening ? CN.onPrimary : CN.onAudio, minimumSize: const Size(48, 48)),
-          tooltip: _recording || _listening ? 'پایان' : 'گفتن',
+          tooltip: _recording || _listening ? tr('پایان', '終わり') : tr('گفتن', '話す'),
           onPressed: widget.busy ? null : _mic,
           icon: Icon(_recording || _listening ? Icons.stop_rounded : Icons.mic_rounded),
         ),
         const SizedBox(width: 4),
         IconButton.filled(
           style: IconButton.styleFrom(backgroundColor: CN.primary, minimumSize: const Size(48, 48)),
-          tooltip: 'ترجمه',
+          tooltip: tr('ترجمه', '翻訳'),
           onPressed: widget.busy
               ? null
               : () {
