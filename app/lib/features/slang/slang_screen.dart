@@ -280,6 +280,12 @@ class _SlangScreenState extends State<SlangScreen> {
   }
 }
 
+/// A label in the slang screens: Japanese with ruby markup is drawn by [RubyText] (kanji stay tight, readings
+/// above); anything else (Persian, plain Japanese) is a plain Text.
+Widget slangLabel(String t, {Key? key, double size = 13, FontWeight? weight, Color? color}) => rubyPieces(t).any((p) => p.$2 != null)
+    ? RubyText(t, key: key, size: size, weight: weight, color: color)
+    : Text(t, key: key, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.5));
+
 /// Entrance (fade + rise) for the first screenful of a list, delayed by its index. Unlike flutter_animate's delay
 /// (an uncancellable Future), the delay is a Timer that is cancelled when the tile goes away, so a fast scroll or
 /// leaving the screen never leaves a timer behind. Plain under reduced motion.
@@ -561,7 +567,7 @@ class SlangDetail extends StatelessWidget {
     final cat = pack.category(e.cat);
     Widget label(String t) => Padding(
       padding: const EdgeInsets.only(top: 14, bottom: 6),
-      child: RubyLabel(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
+      child: slangLabel(t, size: 12.5, weight: FontWeight.w800, color: CN.accentText),
     );
     Widget jaText(String t, {double size = 16}) => Text(t, style: JaText.style(size: size, color: CN.text));
     // Persian content is always laid out right-to-left (punctuation at the right end) even inside the Japanese side's LTR UI
@@ -672,11 +678,11 @@ class _EquivBox extends StatelessWidget {
     final title = ja ? (proverb ? 'مثل همسان در فارسی' : 'کنایه‌ی همسان در فارسی') : (proverb ? '近《ちか》い日本語《にほんご》のことわざ' : '近《ちか》い日本語《にほんご》の言《い》い方《かた》');
     Widget body;
     if (q == null) {
-      body = RubyLabel(ja ? 'معادلی که در منابع ما ثبت شده باشد پیدا نشد.' : '出典《しゅってん》で確《たし》かめられた日本語《にほんご》の表現《ひょうげん》は見《み》つかりませんでした。',
-          style: TextStyle(fontSize: 13, color: CN.textDim, height: 1.5));
+      body = slangLabel(ja ? 'معادلی که در منابع ما ثبت شده باشد پیدا نشد.' : '出典《しゅってん》で確《たし》かめられた日本語《にほんご》の表現《ひょうげん》は見《み》つかりませんでした。',
+          size: 13, color: CN.textDim);
     } else if (q.none) {
-      body = RubyLabel(ja ? 'در فارسی مثل دقیقاً همسانی ندارد.' : '日本語《にほんご》にぴったりの表現《ひょうげん》はありません。', key: const Key('slang-equiv-none'),
-          style: TextStyle(fontSize: 13.5, color: CN.textDim, height: 1.5));
+      body = slangLabel(ja ? 'در فارسی مثل دقیقاً همسانی ندارد.' : '日本語《にほんご》にぴったりの表現《ひょうげん》はありません。', key: const Key('slang-equiv-none'),
+          size: 13.5, color: CN.textDim);
     } else if (ja) {
       body = Row(children: [
         Expanded(child: Text(q.text, key: const Key('slang-equiv'), textDirection: TextDirection.rtl, style: TextStyle(fontSize: 16, color: CN.text, height: 1.6, fontWeight: FontWeight.w700))),
@@ -697,7 +703,7 @@ class _EquivBox extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.only(top: 14, bottom: 6),
-        child: RubyLabel(title, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
+        child: slangLabel(title, size: 12.5, weight: FontWeight.w800, color: CN.accentText),
       ),
       Container(
         width: double.infinity,
@@ -708,11 +714,12 @@ class _EquivBox extends StatelessWidget {
       if (q != null && !q.none && q.src.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 4),
-          child: RubyLabel(
+          child: slangLabel(
             ja
                 ? (q.src == 'wq' ? 'این مثل در ویکی‌گفتاورد (ضرب‌المثل‌های فارسی) ثبت شده.' : 'این مثل در ویکی‌واژه‌ی انگلیسی ثبت شده.')
                 : '出典《しゅってん》: ${q.src}',
-            style: TextStyle(fontSize: 11, color: CN.textFaint),
+            size: 11,
+            color: CN.textFaint,
           ),
         ),
     ]);
@@ -734,13 +741,14 @@ String eraBasisFa(SlangEntry e) => e.isDated
 /// Japanese text with small furigana above the harder kanji (markup «口説《くど》く», see slang_model.dart). Text
 /// without markup is a plain Text, so long lists stay cheap.
 class RubyText extends StatelessWidget {
-  const RubyText(this.markup, {super.key, this.size = 16, this.color});
+  const RubyText(this.markup, {super.key, this.size = 16, this.color, this.weight});
   final String markup;
   final double size;
   final Color? color;
+  final FontWeight? weight;
   @override
   Widget build(BuildContext context) {
-    final base = JaText.style(size: size, color: color ?? CN.text).copyWith(height: 1.3);
+    final base = JaText.style(size: size, color: color ?? CN.text, weight: weight ?? FontWeight.w500).copyWith(height: 1.3);
     final pieces = rubyPieces(markup);
     if (pieces.every((p) => p.$2 == null)) return Text(markup, style: base);
     final rs = (size * 0.5).clamp(9.0, 13.0);
