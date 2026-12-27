@@ -148,7 +148,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
               subtitle: Text(_shipped == null
                   ? '…'
                   : _shipped!
-                      ? 'هر جمله‌ای، بدون اینترنت و بی‌محدودیت. ${_installed.length} مدل صدا $onDeviceFa؛ همه‌ی صداهایشان در «انتخاب صدا» (آیکن بلندگو در هر صفحه) هستند.'
+                      ? 'هر جمله‌ای، بدون اینترنت و بی‌محدودیت. ${faDigits(_installed.length)} مدل صدا $onDeviceFa؛ همه‌ی صداهایشان در «انتخاب صدا» (آیکن بلندگو در هر صفحه) هستند.'
                       : 'این نسخه‌ی برنامه موتور $onDeviceFa را ندارد.'),
             ),
             if (_shipped == true) ...[
