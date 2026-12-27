@@ -15,3 +15,4 @@ dl.doctor_visit.01
 dl.siblings_fight.04
 dl.story_fox.00
 dl.fx_dragon_cave.02
+# run: push this file to irodori-fix/<n>
