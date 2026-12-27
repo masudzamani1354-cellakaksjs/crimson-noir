@@ -230,7 +230,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onSubmitted: (_) => _saveToken(),
                 ),
                 const SizedBox(height: 6),
-                Text('توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+                Text(
+                    switch (hostOs) {
+                      'android' => 'توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.',
+                      'windows' => 'توکن در حافظه‌ی امن ویندوز، فقط برای همین کاربر، نگه داشته می‌شود.',
+                      'linux' => 'توکن در کیف کلید سیستم (Secret Service) نگه داشته می‌شود؛ اگر نباشد، در فایلی که فقط همین کاربر می‌خواند.',
+                      _ => 'توکن روی همین دستگاه نگه داشته می‌شود.',
+                    },
+                    style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
                 const SizedBox(height: 12),
                 Row(
                   children: [

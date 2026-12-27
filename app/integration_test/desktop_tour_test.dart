@@ -50,7 +50,7 @@ Future<void> _wait(WidgetTester t, int ms) async {
 
 int _n = 0;
 Future<void> _shot(WidgetTester t, String name) async {
-  await _wait(t, 1500);
+  await _wait(t, 1500 * _slow); // Xvfb shows a frame late: give the screen time to catch up
   final base = '${(++_n).toString().padLeft(2, '0')}_${_os}_$name';
   // 1) the OS screen (shows the real window, title bar included)
   final screen = p.join(_dir.path, '$base.png');
@@ -217,7 +217,7 @@ void main() {
     await _shot(t, 'dictionary');
     await _go(t, '/');
     _router.push('/settings');
-    await _wait(t, 1500 * _slow);
+    await _wait(t, 3000 * _slow);
     await _shot(t, 'settings');
     _router.pop();
     _router.push('/voice');
