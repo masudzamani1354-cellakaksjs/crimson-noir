@@ -164,9 +164,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
       _retry = null;
     });
     _toBottom();
-    try {
-      await (await SharedPreferences.getInstance()).setInt(_kSession, s.id);
-    } catch (_) {}
+    // remembered for the next start; never awaited (a sending message must not wait on preferences)
+    unawaited(SharedPreferences.getInstance().then((p) => p.setInt(_kSession, s.id)).then((_) {}, onError: (Object _) {}));
   }
 
   Future<ConvSession> _ensureSession(String firstText) async {

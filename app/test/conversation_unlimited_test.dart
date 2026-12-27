@@ -346,6 +346,7 @@ void main() {
       await _frames(t, 3);
       expect(built.evaluate().length, lessThanOrEqualTo(30));
       expect(find.textContaining('پیام شماره‌ی 4999', findRichText: true), findsNothing, reason: 'scrolled far back');
+      await _frames(t, 10); // let the entrance animations of the last built messages finish
     });
 
     testWidgets('long text → several requests into ONE message; memory fold sent and its summary reused', (t) async {
