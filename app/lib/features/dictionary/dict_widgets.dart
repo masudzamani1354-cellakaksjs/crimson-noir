@@ -370,6 +370,8 @@ class MachineTranslationBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // No fill: the text tier sits directly on the card, where every theme guarantees AA contrast for it.
+    // Theme.of registers a dependency, so this const widget repaints in the new colours on a theme switch.
+    Theme.of(context);
     return Container(
       key: const Key('mt-badge'),
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
