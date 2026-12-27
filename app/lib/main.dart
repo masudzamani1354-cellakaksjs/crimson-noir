@@ -9,6 +9,7 @@ import 'app/splash_screen.dart';
 import 'app/theme.dart';
 import 'core/services.dart';
 import 'core/platform/desktop.dart';
+import 'core/platform/selftest.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'romaji/romaji_engine.dart';
 import 'features/readings/mecari/mecari_static.dart';
@@ -17,6 +18,8 @@ import 'features/readings/mecari/mecari_widgets.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   DesktopPlatform.init(); // Windows / Linux: SQLite via FFI (no-op on phones)
+  // CI smoke test of a packaged desktop build (only when CN_SELFTEST is set; see selftest.dart)
+  if (DesktopSelfTest.enabled) await DesktopSelfTest.prepare();
   // restore the saved theme before the first frame, so even the splash is themed
   try {
     final prefs = await SharedPreferences.getInstance();
@@ -42,4 +45,5 @@ Future<void> main() async {
     unawaited(RomajiEngine.instance.warmUp().catchError((Object _) {}));
   });
   runApp(const CrimsonNoirApp());
+  DesktopSelfTest.start();
 }

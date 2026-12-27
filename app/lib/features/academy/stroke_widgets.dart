@@ -442,6 +442,8 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
 
   void _down(PointerDownEvent e) {
     if (!widget.enabled || _pointer != null) return; // one finger draws; a second one is ignored
+    // a mouse draws with the left button only: a right-click (context menu) or middle-click is not a stroke
+    if (e.kind == PointerDeviceKind.mouse && (e.buttons & kPrimaryMouseButton) == 0) return;
     _pointer = e.pointer;
     setState(() => _active = [e.localPosition]);
   }
@@ -486,7 +488,10 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
                     (_) {},
                   ),
               },
-              child: Listener(
+              child: MouseRegion(
+                // desktop: a precise cross-hair while the canvas takes strokes
+                cursor: widget.enabled ? SystemMouseCursors.precise : MouseCursor.defer,
+                child: Listener(
                 behavior: HitTestBehavior.opaque,
                 onPointerDown: _down,
                 onPointerMove: _move,
@@ -506,6 +511,7 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
                     ),
                   ),
                 ),
+              ),
               ),
             ),
           ),

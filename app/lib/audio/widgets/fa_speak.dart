@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import '../../core/platform/desktop.dart' show piperPlatformSupported;
 import '../fa/fa_voices.dart';
 import '../fa/piper_device.dart';
 import '../packs.dart';
@@ -75,7 +76,7 @@ class FaVoiceSheet extends StatelessWidget {
                   Text('هر جمله فقط با یک موتور خوانده می‌شود و اسم موتور زیر دکمه می‌آید. اگر موتور انتخاب‌شده کار نکند، خطا را می‌بینید و صدای دیگری جایش پخش نمی‌شود.', style: dim),
                   const SizedBox(height: 12),
                   Text('موتور', style: title),
-                  for (final e in FaEngine.values)
+                  for (final e in FaEngine.values.where((e) => e != FaEngine.piper || piperPlatformSupported))
                     RadioListTile<FaEngine>(
                       key: Key('fa-engine-${e.name}'),
                       dense: true,
@@ -85,8 +86,9 @@ class FaVoiceSheet extends StatelessWidget {
                       onChanged: (v) => prefs.engine = v!,
                       title: Text(e.fa, style: const TextStyle(fontSize: 14)),
                     ),
-                  const Divider(),
-                  Text('آفلاین (Piper)', style: title),
+                  if (piperPlatformSupported) const Divider(),
+                  if (piperPlatformSupported) Text('آفلاین (Piper)', style: title),
+                  if (piperPlatformSupported)
                   for (final v in kPiperFaVoices)
                     ListTile(
                       dense: true,

@@ -100,7 +100,8 @@ final List<DownloadPack> kDownloadPacks = [
       ),
     ],
   ),
-  for (final v in kPiperFaVoices) piperPack(v),
+  if (piperPlatformSupported)
+    for (final v in kPiperFaVoices) piperPack(v),
 ];
 
 /// Irodori-TTS clips of the dialogue lines (generated offline; the model cannot run on a phone).
