@@ -1,41 +1,87 @@
 {
- "ja": {
-  "youth": 113,
-  "school": 52,
-  "net": 108,
-  "colloq": 38,
-  "regional": 36,
-  "insult": 80,
-  "sexual": 62
+ "slang-ja": {
+  "youth": 164,
+  "school": 54,
+  "net": 175,
+  "colloq": 81,
+  "regional": 38,
+  "insult": 122,
+  "sexual": 105
  },
- "fa": {
-  "youth": 24,
-  "street": 5,
-  "colloquial": 44,
-  "insult": 40,
-  "sexual": 35
+ "slang-fa": {
+  "youth": 42,
+  "street": 30,
+  "colloquial": 128,
+  "insult": 66,
+  "sexual": 46
+ },
+ "kinaye-ja": {
+  "animal": 35,
+  "body": 80,
+  "feeling": 14,
+  "situation": 53,
+  "people": 39,
+  "euph": 8,
+  "adult": 11
+ },
+ "proverb-ja": {
+  "yoji": 109,
+  "kotowaza": 81
+ },
+ "kinaye-fa": {
+  "people": 55,
+  "situation": 32,
+  "body": 18,
+  "euph": 5,
+  "feeling": 5
+ },
+ "proverb-fa": {
+  "everyday": 103,
+  "rude": 5,
+  "classic": 38
  },
  "ja_examples": {
-  "editor": 389,
-  "tatoeba": 100
+  "editor": 807,
+  "tatoeba": 362
  },
  "fa_finglish": {
-  "wiktionary": 78,
-  "editor": 70
+  "wiktionary": 160,
+  "editor": 152
  },
  "ja_reading_check": {
-  "kana": 271,
-  "jmdict+furigana": 210,
-  "jmdict": 8
+  "kana": 405,
+  "jmdict+furigana": 746,
+  "jmdict": 18
  },
  "ja_era": {
-  "current": 487,
-  "dated": 2
+  "current": 731,
+  "dated": 8
  },
- "furigana_words": 1020,
- "furigana_skipped_unverified": 38,
+ "equivalents": {
+  "kinaye-ja": {
+   "not given": 232,
+   "given": 8
+  },
+  "proverb-ja": {
+   "none": 140,
+   "not given": 14,
+   "given": 36
+  },
+  "kinaye-fa": {
+   "not given": 99,
+   "given": 16
+  },
+  "proverb-fa": {
+   "given": 59,
+   "not given": 87
+  }
+ },
+ "furigana_words": 4883,
+ "furigana_skipped_unverified": 100,
  "furigana_skipped_words": [
   "かぎ回っ",
+  "つり合わ",
+  "ひっくり返っ",
   "ぶっ飛ん",
   "アドレス帳",
   "サ終",
@@ -43,28 +89,64 @@
   "ド下手",
   "ポン引き",
   "リア充",
+  "一姫",
+  "下品",
+  "乗っ取っ",
+  "乗り上げ",
+  "乗り出し",
+  "乗り越え",
   "付き合っ",
   "修",
+  "出し合っ",
+  "出羽守",
   "勉",
+  "勝ち進ん",
   "卒アル",
   "即レス",
   "去",
   "可愛い",
   "呼び出さ",
+  "太",
   "太刀打ち",
+  "好き合っ",
   "存",
+  "完コピ",
+  "尻尾切り",
+  "巡り会え",
   "年齢的",
+  "引き受けろ",
   "引っ込めろ",
   "微",
+  "心深い",
+  "思い出し",
+  "思い立っ",
+  "成し遂げ",
+  "押し返し",
   "既読スルー",
+  "昼行灯",
   "東京駅",
   "東大卒",
   "枠取り",
+  "毒ヘビ",
   "渋谷",
   "激",
   "爆",
   "爆誕",
+  "現ナマ",
   "甲斐性",
-  "追い出さ"
+  "白袴",
+  "知り合っ",
+  "紺屋",
+  "羹",
+  "聞き流し",
+  "腐女",
+  "船山",
+  "茶代（チップ）",
+  "落ち着い",
+  "落とし入れよう",
+  "身バレ",
+  "追い出さ",
+  "釣り好き",
+  "麝香（じゃこう）"
  ]
 }

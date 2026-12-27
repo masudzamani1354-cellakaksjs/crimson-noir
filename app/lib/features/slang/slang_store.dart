@@ -36,8 +36,13 @@ class SlangStore extends ChangeNotifier {
         _supportDir = supportDir ?? getApplicationSupportDirectory,
         _baseUrl = baseUrl;
 
-  static const packs = ['slang-ja', 'slang-fa'];
-  static const _assets = {'slang-ja': 'assets/content/slang_ja.json', 'slang-fa': 'assets/content/slang_fa.json'};
+  /// Every pack: three sections («اصطلاحات» slang, «کنایه» idioms, «ضرب‌المثل» proverbs) × two sides (-ja = Japanese
+  /// to learn, explained in Persian; -fa = Persian to learn, explained in Japanese). One file per section and side,
+  /// so a screen parses only the pack it shows.
+  static const sections = ['slang', 'kinaye', 'proverb'];
+  static const packs = ['slang-ja', 'slang-fa', 'kinaye-ja', 'kinaye-fa', 'proverb-ja', 'proverb-fa'];
+  static String assetOf(String name) => 'assets/content/${name.replaceAll('-', '_')}.json';
+  static final _assets = {for (final n in packs) n: assetOf(n)};
   static const favKey = 'slang.favorites';
   static const lastCheckKey = 'slang.lastCheck';
 

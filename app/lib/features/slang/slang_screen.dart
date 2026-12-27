@@ -45,18 +45,31 @@ SpeakRequest slangFa(SlangEntry e, String text, String part) => SpeakRequest(tex
 class SlangScreen extends StatefulWidget {
   /// The pack follows the side («کشوهای جدا»): Persian speakers get the Japanese pack (slang-ja), Japanese speakers
   /// the Persian pack (slang-fa). There is no switch on this screen; Settings «زبان من» changes the side.
-  const SlangScreen({super.key, this.store, this.initialPack});
+  const SlangScreen({super.key, this.store, this.initialPack, this.section = 'slang'});
   final SlangStore? store;
   final String? initialPack;
 
-  static String packFor(AppSide side) => side == AppSide.ja ? 'slang-fa' : 'slang-ja';
+  /// 'slang' («اصطلاحات»), 'kinaye' («کنایه») or 'proverb' («ضرب‌المثل»): same screen, one pack per section and side.
+  final String section;
+
+  static String packFor(AppSide side, [String section = 'slang']) => '$section-${side == AppSide.ja ? 'fa' : 'ja'}';
+
+  /// Title of a section for a side (ruby markup on the Japanese side).
+  static String titleFor(String section, AppSide side) => switch ((section, side)) {
+    ('kinaye', AppSide.fa) => 'کنایه‌های ژاپنی',
+    ('kinaye', AppSide.ja) => 'ペルシア語《ご》の慣用句《かんようく》',
+    ('proverb', AppSide.fa) => 'ضرب‌المثل‌های ژاپنی',
+    ('proverb', AppSide.ja) => 'ペルシア語《ご》のことわざ',
+    (_, AppSide.fa) => 'اصطلاحات',
+    (_, AppSide.ja) => 'ペルシア語《ご》のスラング',
+  };
   @override
   State<SlangScreen> createState() => _SlangScreenState();
 }
 
 class _SlangScreenState extends State<SlangScreen> {
   late final SlangStore _store = widget.store ?? SlangStore.instance;
-  late final String _packName = widget.initialPack ?? SlangScreen.packFor(AppSideController.I.value);
+  late final String _packName = widget.initialPack ?? SlangScreen.packFor(AppSideController.I.value, widget.section);
   final _q = TextEditingController();
   String _query = '';
   String? _cat;
@@ -147,14 +160,15 @@ class _SlangScreenState extends State<SlangScreen> {
     });
   }
 
-  bool get _ja => _packName == 'slang-ja';
+  /// True for a Japanese pack (Persian-speaker side): Japanese headwords, Persian UI.
+  bool get _ja => _packName.endsWith('-ja');
 
   @override
   Widget build(BuildContext context) {
     final p = _pack;
     return Scaffold(
       appBar: AppBar(
-        title: RubyLabel(tr('اصطلاحات', 'ペルシア語《ご》のスラング')),
+        title: RubyLabel(SlangScreen.titleFor(_packName.split('-').first, _ja ? AppSide.fa : AppSide.ja)),
         actions: [
           IconButton(
             key: const Key('slang-fav-filter'),
@@ -196,7 +210,7 @@ class _SlangScreenState extends State<SlangScreen> {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search_rounded),
-                hintText: _ja ? tr('جستجو: فارسی، کانا، کانجی یا روماجی', 'さがす：ペルシア語・かな・漢字・ローマ字') : plainRuby('検索《けんさく》：ペルシア語《ご》・ローマ字《じ》・日本語《にほんご》'),
+                hintText: _ja ? tr('جستجو: فارسی، کانا، کانجی یا روماجی', 'さがす：ペルシア語・かな・漢字・ローマ字') : 'さがす：ペルシア語・ローマ字・日本語',
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
@@ -260,10 +274,64 @@ class _SlangScreenState extends State<SlangScreen> {
           onTap: () => showSlangDetail(context, e, pack: p, wide: wide),
         );
         // entrance animation only for the first screenful (long lists never wait for animations)
-        return i <= 10 ? tile.stagger(i, stepMs: 35) : tile;
+        return i <= 10 ? _StaggerIn(index: i, child: tile) : tile;
       },
     );
   }
+}
+
+/// A label in the slang screens: Japanese with ruby markup is drawn by [RubyText] (kanji stay tight, readings
+/// above); anything else (Persian, plain Japanese) is a plain Text.
+Widget slangLabel(String t, {Key? key, double size = 13, FontWeight? weight, Color? color}) => rubyPieces(t).any((p) => p.$2 != null)
+    ? RubyText(t, key: key, size: size, weight: weight, color: color)
+    : Text(t, key: key, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.5));
+
+/// Entrance (fade + rise) for the first screenful of a list, delayed by its index. Unlike flutter_animate's delay
+/// (an uncancellable Future), the delay is a Timer that is cancelled when the tile goes away, so a fast scroll or
+/// leaving the screen never leaves a timer behind. Plain under reduced motion.
+class _StaggerIn extends StatefulWidget {
+  const _StaggerIn({required this.index, required this.child});
+  final int index;
+  final Widget child;
+  @override
+  State<_StaggerIn> createState() => _StaggerInState();
+}
+
+class _StaggerInState extends State<_StaggerIn> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
+  late final Animation<double> _fade = CurvedAnimation(parent: _c, curve: const Interval(0, 420 / 520, curve: Curves.easeOutCubic));
+  late final Animation<Offset> _rise = Tween(begin: const Offset(0, 0.18), end: Offset.zero).animate(CurvedAnimation(parent: _c, curve: Curves.easeOutCubic));
+  Timer? _delay;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (CN.reduceMotion(context)) {
+      _c.value = 1;
+      return;
+    }
+    final ms = math.min(widget.index * 35, 420);
+    if (ms == 0) {
+      _c.forward();
+    } else {
+      _delay = Timer(Duration(milliseconds: ms), () {
+        if (mounted) _c.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _delay?.cancel();
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(opacity: _fade, child: SlideTransition(position: _rise, child: widget.child));
 }
 
 class _CategoryBar extends StatelessWidget {
@@ -385,12 +453,12 @@ class _SlangTile extends StatelessWidget {
               Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 ja
                     ? Text(e.word, key: const Key('slang-word'), style: JaText.style(size: 20, weight: FontWeight.w800, color: CN.text))
-                    : Text(e.word, key: const Key('slang-word'), style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: CN.text)),
+                    : Text(e.word, key: const Key('slang-word'), textDirection: TextDirection.rtl, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: CN.text)),
                 if (sub.isNotEmpty) Text(sub, style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w600)),
               ]),
               const SizedBox(height: 4),
               ja
-                  ? Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 14, color: CN.text, height: 1.45))
+                  ? Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 14, color: CN.text, height: 1.45))
                   : Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: JaText.style(size: 13.5, color: CN.text)),
               const SizedBox(height: 6),
               _RegisterRow(entry: e, ja: ja),
@@ -499,10 +567,11 @@ class SlangDetail extends StatelessWidget {
     final cat = pack.category(e.cat);
     Widget label(String t) => Padding(
       padding: const EdgeInsets.only(top: 14, bottom: 6),
-      child: Text(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
+      child: slangLabel(t, size: 12.5, weight: FontWeight.w800, color: CN.accentText),
     );
     Widget jaText(String t, {double size = 16}) => Text(t, style: JaText.style(size: size, color: CN.text));
-    Widget faText(String t, {double size = 15}) => Text(t, style: TextStyle(fontSize: size, color: CN.text, height: 1.6));
+    // Persian content is always laid out right-to-left (punctuation at the right end) even inside the Japanese side's LTR UI
+    Widget faText(String t, {double size = 15}) => Text(t, textDirection: TextDirection.rtl, style: TextStyle(fontSize: size, color: CN.text, height: 1.6));
     return ListView(
       key: const Key('slang-detail'),
       controller: controller,
@@ -513,7 +582,7 @@ class SlangDetail extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               ja
                   ? Text(e.word, style: JaText.style(size: 32, weight: FontWeight.w800, color: CN.text))
-                  : Text(e.word, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: CN.text)),
+                  : Text(e.word, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: CN.text)),
               const SizedBox(height: 2),
               if (ja) ...[
                 if (e.reading != e.word) Text(e.reading, key: const Key('slang-reading'), style: JaText.style(size: 15, color: CN.textDim)),
@@ -526,7 +595,7 @@ class SlangDetail extends StatelessWidget {
         ]).animate().fadeIn(duration: 260.ms).slideY(begin: 0.08, end: 0, duration: 320.ms, curve: Curves.easeOutCubic),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 6, children: [
-          if (cat != null) TagChip(ja ? cat.fa : '${cat.ja} · ${cat.fa}', color: CN.textDim, icon: Icons.folder_open_rounded),
+          if (cat != null) TagChip(ja ? cat.fa : cat.ja, key: const Key('slang-detail-cat'), color: CN.textDim, icon: Icons.folder_open_rounded),
           TagChip(
             e.isDated ? (ja ? tr('قدیمی (${e.era == 'obsolete' ? 'منسوخ' : 'کم‌کاربرد'})', '古い（${e.era == 'obsolete' ? '使われなくなった' : 'あまり使わない'}）') : '古い') : (ja ? tr('هنوز رایج', '今も使う') : '現役'),
             color: CN.textDim,
@@ -534,11 +603,21 @@ class SlangDetail extends StatelessWidget {
           ),
         ]),
         _RegisterRow(entry: e, ja: ja).animate().fadeIn(delay: 60.ms, duration: 260.ms),
-        label(ja ? tr('معنی', '意味') : '意味'),
+        if (e.literal.isNotEmpty) ...[
+          label(ja ? tr('معنی کلمه‌به‌کلمه', '言葉どおりの意味') : '言葉《ことば》どおりの意味《いみ》'),
+          Container(
+            key: const Key('slang-literal'),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(12), border: Border.all(color: CN.border)),
+            child: ja ? faText('«${e.literal}»', size: 15) : RubyText(e.literalRuby.isEmpty ? e.literal : e.literalRuby, size: 15, color: CN.textDim),
+          ),
+        ],
+        label(e.literal.isNotEmpty ? (ja ? tr('معنی واقعی', '本当の意味') : '本当《ほんとう》の意味《いみ》') : (ja ? tr('معنی', '意味') : '意味')),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: ja ? faText(e.meaning, size: 16) : RubyText(e.meaningRuby.isEmpty ? e.meaning : e.meaningRuby, size: 16)),
           if (ja) FaSpeakButton(e.meaning, size: 30) else SpeakButton(size: 30, request: () => slangJa(e, e.meaning, 'm')),
         ]),
+        if (e.section != 'slang') _EquivBox(entry: e, ja: ja),
         if (e.glossEn.isNotEmpty) Text('EN: ${e.glossEn.join('; ')}', style: TextStyle(fontSize: 12, color: CN.textFaint)),
         label(ja ? tr('مثال', '例') : '例文'),
         Container(
@@ -585,6 +664,68 @@ class SlangDetail extends StatelessWidget {
   }
 }
 
+/// The closest expression in the learner's own language: a Persian proverb/idiom for a Japanese entry, a Japanese
+/// one (JMdict text + verified reading) for a Persian entry, or a plain «there is none».
+class _EquivBox extends StatelessWidget {
+  const _EquivBox({required this.entry, required this.ja});
+  final SlangEntry entry;
+  final bool ja;
+  @override
+  Widget build(BuildContext context) {
+    final q = entry.equiv;
+    final proverb = entry.section == 'proverb';
+    if (q == null && !proverb) return const SizedBox.shrink();
+    final title = ja ? (proverb ? 'مثل همسان در فارسی' : 'کنایه‌ی همسان در فارسی') : (proverb ? '近《ちか》い日本語《にほんご》のことわざ' : '近《ちか》い日本語《にほんご》の言《い》い方《かた》');
+    Widget body;
+    if (q == null) {
+      body = slangLabel(ja ? 'معادلی که در منابع ما ثبت شده باشد پیدا نشد.' : '出典《しゅってん》で確《たし》かめられた日本語《にほんご》の表現《ひょうげん》は見《み》つかりませんでした。',
+          size: 13, color: CN.textDim);
+    } else if (q.none) {
+      body = slangLabel(ja ? 'در فارسی مثل دقیقاً همسانی ندارد.' : '日本語《にほんご》にぴったりの表現《ひょうげん》はありません。', key: const Key('slang-equiv-none'),
+          size: 13.5, color: CN.textDim);
+    } else if (ja) {
+      body = Row(children: [
+        Expanded(child: Text(q.text, key: const Key('slang-equiv'), textDirection: TextDirection.rtl, style: TextStyle(fontSize: 16, color: CN.text, height: 1.6, fontWeight: FontWeight.w700))),
+        FaSpeakButton(q.text, size: 30),
+      ]);
+    } else {
+      body = Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(q.text, key: const Key('slang-equiv'), style: JaText.style(size: 18, weight: FontWeight.w700, color: CN.text)),
+            if (q.reading.isNotEmpty && q.reading != q.text) Text(q.reading, style: JaText.style(size: 13, color: CN.textDim)),
+            if (q.glossEn.isNotEmpty) Text('EN: ${q.glossEn.join('; ')}', style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+          ]),
+        ),
+        SpeakButton(size: 30, request: () => slangJa(entry, q.reading.isNotEmpty ? q.reading : q.text, 'eq')),
+      ]);
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 14, bottom: 6),
+        child: slangLabel(title, size: 12.5, weight: FontWeight.w800, color: CN.accentText),
+      ),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(14), border: Border.all(color: CN.border)),
+        child: body,
+      ),
+      if (q != null && !q.none && q.src.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: slangLabel(
+            ja
+                ? (q.src == 'wq' ? 'این مثل در ویکی‌گفتاورد (ضرب‌المثل‌های فارسی) ثبت شده.' : 'این مثل در ویکی‌واژه‌ی انگلیسی ثبت شده.')
+                : '出典《しゅってん》: ${q.src}',
+            size: 11,
+            color: CN.textFaint,
+          ),
+        ),
+    ]);
+  }
+}
+
 /// Plain-words note on where the reading comes from.
 String readingCheckFa(String code) => switch (code) {
   'jmdict+furigana' => tr('خوانش از واژه‌نامه‌ی ژاپنی JMdict است و یک بار دیگر هم چک شده.', '読みは日本語の辞書 JMdict からで、もう一度確かめてあります。'),
@@ -600,25 +741,60 @@ String eraBasisFa(SlangEntry e) => e.isDated
 /// Japanese text with small furigana above the harder kanji (markup «口説《くど》く», see slang_model.dart). Text
 /// without markup is a plain Text, so long lists stay cheap.
 class RubyText extends StatelessWidget {
-  const RubyText(this.markup, {super.key, this.size = 16, this.color});
+  const RubyText(this.markup, {super.key, this.size = 16, this.color, this.weight});
   final String markup;
   final double size;
   final Color? color;
+  final FontWeight? weight;
   @override
   Widget build(BuildContext context) {
-    final base = JaText.style(size: size, color: color ?? CN.text).copyWith(height: 1.3);
+    final base = JaText.style(size: size, color: color ?? CN.text, weight: weight ?? FontWeight.w500).copyWith(height: 1.3);
     final pieces = rubyPieces(markup);
     if (pieces.every((p) => p.$2 == null)) return Text(markup, style: base);
     final rs = (size * 0.5).clamp(9.0, 13.0);
     final rubyStyle = JaText.style(size: rs, color: CN.accentText).copyWith(height: 1.0);
     final rh = rs * 1.15;
-    // every character is a cell (empty ruby line or its reading) so the line keeps one baseline, as FuriganaText
-    Widget cell(String b, String? r) => Column(mainAxisSize: MainAxisSize.min, children: [
-      SizedBox(height: rh, child: r == null ? null : Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false)),
-      Text(b, style: base),
-    ]);
+    final scaler = MediaQuery.textScalerOf(context);
+    double widthOf(String t, TextStyle st) {
+      final tp = TextPainter(text: TextSpan(text: t, style: st), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout();
+      final w = tp.width;
+      tp.dispose();
+      return w;
+    }
+
+    // Every character is a cell (empty ruby line or its reading) so the line keeps one baseline, as FuriganaText.
+    // A cell is exactly as wide as its base text: the reading sits centred above it and may overhang its
+    // neighbours by up to half a character on each side (shrunk to fit beyond that), so the kanji of a word
+    // never drift apart («言葉», not «言 葉»).
+    Widget cell(String b, String? r) {
+      if (r == null) {
+        return Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(height: rh), Text(b, style: base)]);
+      }
+      final bw = widthOf(b, base);
+      final maxRuby = bw + size * scaler.scale(1);
+      final rw = widthOf(r, rubyStyle);
+      Widget ruby = Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false);
+      if (rw > maxRuby) ruby = SizedBox(width: maxRuby, child: FittedBox(fit: BoxFit.scaleDown, child: ruby));
+      return SizedBox(
+        width: bw,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          SizedBox(height: rh, width: bw, child: OverflowBox(minWidth: 0, maxWidth: maxRuby, child: Center(child: ruby))),
+          Text(b, style: base, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
+        ]),
+      );
+    }
+
+    // neighbouring readings of one word («無《む》修《しゅう》正《せい》») become one cell, so the word never splits
+    final merged = <(String, String?)>[];
+    for (final p in pieces) {
+      if (p.$2 != null && merged.isNotEmpty && merged.last.$2 != null) {
+        merged[merged.length - 1] = ('${merged.last.$1}${p.$1}', '${merged.last.$2}${p.$2}');
+      } else {
+        merged.add(p);
+      }
+    }
     final spans = <InlineSpan>[];
-    for (final (b, r) in pieces) {
+    for (final (b, r) in merged) {
       if (r == null) {
         for (final ch in b.characters) {
           spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(ch, null)));

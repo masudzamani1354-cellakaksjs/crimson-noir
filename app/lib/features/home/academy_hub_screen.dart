@@ -98,6 +98,22 @@ class AcademyHubScreen extends StatelessWidget {
                   onTap: () => context.push('/slang'),
                 ).stagger(i + 3),
                 _HubCard(
+                  key: const Key('academy-kinaye'),
+                  glyph: '慣',
+                  title: 'کنایه',
+                  subtitle: 'کنایه‌ها و اصطلاح‌های ژاپنی: معنی کلمه‌به‌کلمه، معنی واقعی، مثال',
+                  audio: 'با صدا · آزمونک · بدون سانسور',
+                  onTap: () => context.push('/kinaye'),
+                ).stagger(i + 3),
+                _HubCard(
+                  key: const Key('academy-proverbs'),
+                  glyph: '諺',
+                  title: 'ضرب‌المثل',
+                  subtitle: 'ضرب‌المثل و چهارکانجی ژاپنی، با مثل همسان فارسی اگر واقعاً باشد',
+                  audio: 'با صدا · آزمونک',
+                  onTap: () => context.push('/proverbs'),
+                ).stagger(i + 3),
+                _HubCard(
                   key: const Key('academy-my-sentence'),
                   glyph: '私',
                   title: 'جمله‌ی خودم',

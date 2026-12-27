@@ -1,14 +1,50 @@
 {
  "slang-ja": {
-  "version": 1,
-  "sha256": "0054b9f8df25bc02b490b2652e6c794f1dc633519ba564d55e40a2f4e7d48a23",
-  "bytes": 463004,
-  "entries": 489
+  "version": 2,
+  "sha256": "0e7607f25d0655329cc5c467f6b7ef0de86034bc39c7e2da265986c79207473f",
+  "bytes": 697383,
+  "entries": 739,
+  "content": "0c32e4196bc4596241f1bb3a241bd36e0fff44c3d0e3c0b6a9b354e3077f7e95",
+  "generated": "2026-12-27"
  },
  "slang-fa": {
+  "version": 2,
+  "sha256": "eb11158955d061a6a2e935b3068054c07442320ab05e3eee636f50ffbfa45b49",
+  "bytes": 202844,
+  "entries": 312,
+  "content": "6c149f9c828e0992764c7f3b4a62966a49b2ccd5aff6c6c5735d1428a810e101",
+  "generated": "2026-12-27"
+ },
+ "kinaye-ja": {
   "version": 1,
-  "sha256": "10be4a1685622d4be7a844f3ca2bbc902d808d3a7157f134d8c392766c50b998",
-  "bytes": 94674,
-  "entries": 148
+  "sha256": "ea0aa20c7bc7f2be628ca1e86095d55fd29647f42b445277f8edc36ec4d6d6a0",
+  "bytes": 253518,
+  "entries": 240,
+  "content": "b0920fce2517e40d4a8a39e6bddb150e75e716d158117a2ccc5de7ae5762f84a",
+  "generated": "2026-12-27"
+ },
+ "proverb-ja": {
+  "version": 2,
+  "sha256": "9c567b9d432d5765fb078b0b7e8cc327f4bb800b7894b4fd54af368842650037",
+  "bytes": 221687,
+  "entries": 190,
+  "content": "8c2571a60313f53110fe4697a7744589c38caa45aaf0f1314da52fa8ffa80ef1",
+  "generated": "2026-12-27"
+ },
+ "kinaye-fa": {
+  "version": 1,
+  "sha256": "b5025baee74a64b75b70f8d7affc9d3f7c3030c2011b928d961c20fa68d65785",
+  "bytes": 119599,
+  "entries": 115,
+  "content": "02a92fb887d04f957e0581614b13c2ba36695be24767d43124bb5d677059c736",
+  "generated": "2026-12-27"
+ },
+ "proverb-fa": {
+  "version": 1,
+  "sha256": "1e4d1ef1cbca67bd4d5b4d4d0e25fb13d044e3345317d6aeaaccc78f5e64a819",
+  "bytes": 180446,
+  "entries": 146,
+  "content": "96b1c51cdf877da7d6c20bc693e286d3681ed267f2ae79af2d16033e830d0669",
+  "generated": "2026-12-27"
  }
 }

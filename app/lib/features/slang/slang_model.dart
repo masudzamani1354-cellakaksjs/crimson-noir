@@ -50,7 +50,20 @@ class SlangEntry {
     this.keys = const [],
     this.meaningRuby = '',
     this.exJaRuby = '',
+    this.section = 'slang',
+    this.literal = '',
+    this.literalRuby = '',
+    this.equiv,
   });
+
+  /// 'slang' («اصطلاحات»), 'kinaye' («کنایه»: idioms / indirect expressions) or 'proverb' («ضرب‌المثل»).
+  final String section;
+
+  /// Word-for-word meaning (kinaye / proverb): Persian for a Japanese headword, Japanese for a Persian one.
+  final String literal, literalRuby;
+
+  /// The closest expression in the learner's own language (kinaye / proverb), or null when the pack gives none.
+  final SlangEquiv? equiv;
 
   final String id;
 
@@ -95,11 +108,33 @@ class SlangEntry {
   /// the Japanese explanation (slang-fa) and the Japanese example sentence (both packs).
   final String meaningRuby, exJaRuby;
 
-  bool get isAdult => cat == 'sexual' || register.contains('sexual');
+  bool get isAdult => cat == 'sexual' || cat == 'adult' || register.contains('sexual');
   bool get isDated => era != 'current';
 
   /// The text a Japanese voice should say for the headword: its verified kana reading (never a guess from kanji).
   String get spokenWord => lang == 'ja' ? (reading.isNotEmpty ? reading : word) : word;
+}
+
+/// The equivalent of an idiom / proverb in the other language. [none] = the pack states that no real equivalent
+/// exists. For a Japanese equivalent [reading] is the JMdict reading (never guessed).
+class SlangEquiv {
+  const SlangEquiv({this.none = false, this.text = '', this.reading = '', this.src = '', this.glossEn = const []});
+  final bool none;
+  final String text, reading, src;
+  final List<String> glossEn;
+
+  static SlangEquiv? fromJson(Object? j) {
+    if (j is! Map) return null;
+    if (j['none'] == true) return const SlangEquiv(none: true);
+    final t = j['text'];
+    if (t is! String || t.trim().isEmpty) return null;
+    return SlangEquiv(
+      text: t,
+      reading: j['reading'] as String? ?? '',
+      src: j['src'] as String? ?? '',
+      glossEn: [for (final g in (j['gloss_en'] as List? ?? const [])) if (g is String) g],
+    );
+  }
 }
 
 class SlangPack {
@@ -114,8 +149,12 @@ class SlangPack {
     required this.entries,
     this.generated = '',
     this.noticeIsJa = false,
+    this.section = 'slang',
   });
   final bool noticeIsJa;
+
+  /// 'slang' | 'kinaye' | 'proverb' (see [SlangEntry.section]).
+  final String section;
   final String name;
   final int version;
   final String lang;
@@ -160,7 +199,13 @@ class SlangPack {
       final romaji = e['romaji'] as String? ?? '';
       final finglish = e['finglish'] as String? ?? '';
       final alts = strs(e['alts']);
+      final literal = e['literal'] as String? ?? '';
+      final equiv = SlangEquiv.fromJson(e['equiv']);
       entries.add(SlangEntry(
+        section: j['section'] as String? ?? 'slang',
+        literal: literal,
+        literalRuby: e['literal_ruby'] as String? ?? '',
+        equiv: equiv,
         id: e['id'] as String,
         lang: lang,
         cat: e['cat'] as String,
@@ -189,7 +234,8 @@ class SlangPack {
           reading: reading,
           romaji: romaji,
           finglish: finglish,
-          meaning: meaning,
+          // the literal meaning and the equivalent are found like the meaning (rank 3), never as the headword
+          meaning: [meaning, literal, if (equiv != null) ...[equiv.text, equiv.reading]].where((x) => x.isNotEmpty).join(' '),
           alts: alts,
           glossEn: strs(e['gloss_en']),
         ),
@@ -203,6 +249,7 @@ class SlangPack {
       titleJa: j['title_ja'] as String? ?? '',
       notice: (j['notice_fa'] ?? j['notice_ja'] ?? '') as String,
       noticeIsJa: j['notice_fa'] == null,
+      section: j['section'] as String? ?? 'slang',
       generated: j['generated'] as String? ?? '',
       categories: [
         for (final c in j['categories'] as List) SlangCategory((c as Map)['id'] as String, c['fa'] as String, c['ja'] as String),
@@ -221,6 +268,8 @@ List<String> validatePack(Map<String, dynamic> j) {
   if (lang != 'ja' && lang != 'fa') out.add('lang must be ja or fa');
   if (j['pack'] is! String || (j['pack'] as String).isEmpty) out.add('pack name missing');
   if (j['version'] is! num || (j['version'] as num) < 1) out.add('version missing');
+  final section = j['section'] ?? 'slang';
+  if (!const {'slang', 'kinaye', 'proverb'}.contains(section)) out.add('unknown section $section');
   final cats = <String>{
     for (final c in (j['categories'] as List? ?? const [])) if (c is Map && c['id'] is String && c['fa'] is String && c['ja'] is String) c['id'] as String,
   };
@@ -256,6 +305,20 @@ List<String> validatePack(Map<String, dynamic> j) {
     if (ex is! Map || !str(ex['ja']) || !str(ex['fa']) || !str(ex['src'])) out.add('$w: example (ja + fa + source) missing');
     if (ex is Map && ex['ja_ruby'] is String && stripRuby(ex['ja_ruby'] as String) != ex['ja']) out.add('$w: example furigana does not match the text');
     if (e['ja_ruby'] is String && stripRuby(e['ja_ruby'] as String) != e['ja']) out.add('$w: explanation furigana does not match the text');
+    if (section != 'slang') {
+      if (!str(e['literal'])) out.add('$w: literal meaning missing');
+      if (e['literal_ruby'] is String && stripRuby(e['literal_ruby'] as String) != e['literal']) out.add('$w: literal furigana does not match the text');
+      final eq = e['equiv'];
+      if (eq != null) {
+        if (eq is! Map) {
+          out.add('$w: equivalent is not an object');
+        } else if (eq['none'] != true) {
+          if (!str(eq['text'])) out.add('$w: equivalent text missing');
+          // a Japanese equivalent carries its verified JMdict reading
+          if (lang == 'fa' && !str(eq['reading'])) out.add('$w: Japanese equivalent without a reading');
+        }
+      }
+    }
     final srcs = e['sources'];
     if (srcs is! List || srcs.isEmpty || srcs.any((s) => s is! Map || !str(s['name']))) out.add('$w: source missing');
     final reg = e['register'];
@@ -266,7 +329,7 @@ List<String> validatePack(Map<String, dynamic> j) {
     if (cat == 'youth' || cat == 'school') {
       if (regs.contains('sexual') || voice == 'adult_neutral') out.add('$w: youth/school entry with an adult voice or sexual register (age rule)');
     }
-    if ((cat == 'sexual' || regs.contains('sexual')) && voice != 'adult_neutral') out.add('$w: adult entry must use the neutral adult voice');
+    if ((cat == 'sexual' || cat == 'adult' || regs.contains('sexual')) && voice != 'adult_neutral') out.add('$w: adult entry must use the neutral adult voice');
   }
   return out;
 }
