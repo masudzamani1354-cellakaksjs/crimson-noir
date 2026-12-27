@@ -206,8 +206,9 @@ void main() {
       FaVoicePrefs.instance = null;
     });
 
-    Future<void> settle() async {
-      for (var i = 0; i < 60 && (vs.state.value.loading || vs.state.value.playing); i++) {
+    // [ticks] × 10 ms at most; long texts play several pieces back to back (each piece really waits its length).
+    Future<void> settle({int ticks = 60}) async {
+      for (var i = 0; i < ticks && (vs.state.value.loading || vs.state.value.playing); i++) {
         await Future<void>.delayed(const Duration(milliseconds: 10));
       }
     }
@@ -283,7 +284,13 @@ void main() {
       };
       final long = List.filled(6, 'این یک جملهٔ نسبتاً بلند فارسی برای آزمایش است.').join(' ');
       await vs.speak(SpeakRequest(long, lang: 'fa', key: 'k6'));
-      await settle();
+      // 6 pieces × 0.3 s of audio: wait until every piece was made and the last one finished (CI run 52057094708
+      // timed out after the 2nd piece with the default 0.6 s budget).
+      final want = normalizeFaForTts(long);
+      for (var i = 0; i < 1000 && got.join().length < want.length; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      await settle(ticks: 500);
       expect(got.length, greaterThan(1));
       expect(got.join(), normalizeFaForTts(long));
       expect(faEngineLog, ['piper']);
