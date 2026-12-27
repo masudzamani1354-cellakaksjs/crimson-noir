@@ -1,5 +1,5 @@
 {
- "ja": {
+ "slang-ja": {
   "youth": 113,
   "school": 52,
   "net": 108,
@@ -8,32 +8,53 @@
   "insult": 80,
   "sexual": 62
  },
- "fa": {
+ "slang-fa": {
   "youth": 24,
   "street": 5,
   "colloquial": 44,
   "insult": 40,
   "sexual": 35
  },
+ "kinaye-ja": {
+  "animal": 35,
+  "body": 80,
+  "feeling": 14,
+  "situation": 53,
+  "people": 39,
+  "euph": 8,
+  "adult": 11
+ },
+ "proverb-ja": {},
+ "kinaye-fa": {},
+ "proverb-fa": {},
  "ja_examples": {
-  "editor": 389,
-  "tatoeba": 100
+  "editor": 506,
+  "tatoeba": 223
  },
  "fa_finglish": {
   "wiktionary": 78,
   "editor": 70
  },
  "ja_reading_check": {
-  "kana": 271,
-  "jmdict+furigana": 210,
-  "jmdict": 8
+  "kana": 276,
+  "jmdict+furigana": 442,
+  "jmdict": 11
  },
  "ja_era": {
   "current": 487,
   "dated": 2
  },
- "furigana_words": 1020,
- "furigana_skipped_unverified": 38,
+ "equivalents": {
+  "kinaye-ja": {
+   "not given": 232,
+   "given": 8
+  },
+  "proverb-ja": {},
+  "kinaye-fa": {},
+  "proverb-fa": {}
+ },
+ "furigana_words": 1813,
+ "furigana_skipped_unverified": 41,
  "furigana_skipped_words": [
   "かぎ回っ",
   "ぶっ飛ん",
@@ -43,9 +64,11 @@
   "ド下手",
   "ポン引き",
   "リア充",
+  "乗り上げ",
   "付き合っ",
   "修",
   "勉",
+  "勝ち進ん",
   "卒アル",
   "即レス",
   "去",
@@ -53,6 +76,7 @@
   "呼び出さ",
   "太刀打ち",
   "存",
+  "尻尾切り",
   "年齢的",
   "引っ込めろ",
   "微",
