@@ -1,0 +1,55 @@
+# Screenshots of the dictionary with the Persian glosses (phone + desktop size, light + dark), rendered by
+# app/test/dict_fa_shots_test.dart with the real dict.sqlite.gz. The PNGs are pushed to branch ci/dict-fa-shots
+# (the repo's artifact storage quota is full). Start: push a ref to dictfa-shots/** or workflow_dispatch.
+name: dict-fa-shots
+
+on:
+  push:
+    branches: ['dictfa-shots/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Cache source data
+        uses: actions/cache/restore@v4
+        with:
+          path: data/.cache
+          key: cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-none
+          restore-keys: |
+            cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-
+            cn-data-
+      - name: Build offline data (with the pinned Persian glosses)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash data/build_assets.sh
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+      - name: Screenshots
+        working-directory: app
+        env:
+          CN_SCREENSHOTS: '1'
+          CN_SHOTS_DIR: ${{ github.workspace }}/dict_fa_shots
+        run: flutter test test/dict_fa_shots_test.dart --reporter expanded
+      - name: Push to ci/dict-fa-shots
+        if: always()
+        run: |
+          ls -la dict_fa_shots || exit 0
+          cd dict_fa_shots
+          git init -q -b ci/dict-fa-shots
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "dict-fa shots from ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/dict-fa-shots
