@@ -320,7 +320,12 @@ def run(args) -> None:
             gen_s = time.time() - t0
             wav = out / "clips" / f"{it['id']}.wav"
             save_wav(str(wav), res.audio, res.sample_rate)
-            segs, _ = asr.transcribe(str(wav), language="ja", beam_size=5, word_timestamps=True, condition_on_previous_text=False)
+            # Whisper gets the samples directly (16 kHz mono float32): faster-whisper's own file decoding breaks
+            # with the PyAV version Irodori's environment resolves (open() metadata_errors)
+            import torchaudio.functional as AF
+            mono = res.audio.detach().float().cpu().reshape(1, -1)
+            pcm16k = AF.resample(mono, res.sample_rate, 16000).reshape(-1).numpy()
+            segs, _ = asr.transcribe(pcm16k, language="ja", beam_size=5, word_timestamps=True, condition_on_previous_text=False)
             segs = list(segs)
             heard = "".join(s.text for s in segs)
             words = [(w.word, w.start, w.end) for s in segs for w in (s.words or [])]
