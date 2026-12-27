@@ -207,7 +207,7 @@ Future<void> _pressCheck(WidgetTester t) async {
 }
 
 Future<void> _strokeTour(WidgetTester t) async {
-  _phaseStart('transitions');
+  _phaseStart('transition_to_practice');
   await _go(t, '/academy/practice?char=%E3%81%82');
   await _phaseEnd(t);
   if (!await _waitFor(t, find.byKey(const Key('practice-paint')))) {
@@ -218,6 +218,20 @@ Future<void> _strokeTour(WidgetTester t) async {
   final tpl = _canvas().template.polylines;
   proof('stroke practice あ: template ${tpl.length} strokes');
   await _shot(t, 'stroke_practice'); // before (empty canvas)
+
+  // hover (the test mouse's first use: added here, removed after): the precise cursor, no stroke
+  {
+    final c = t.getCenter(find.byKey(const Key('practice-paint')));
+    final hover = await t.createGesture(kind: PointerDeviceKind.mouse);
+    await hover.addPointer(location: c - const Offset(40, 40));
+    await hover.moveTo(c);
+    await _wait(t, 300);
+    final cursor = RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1); // a test mouse is device 1 (TestPointer)
+    _check(cursor == SystemMouseCursors.precise, 'mouse hover over the canvas shows the precise cursor (got $cursor)');
+    _check(_canvas().strokes.isEmpty, 'hover draws nothing');
+    await hover.removePointer();
+    await _wait(t, 200);
+  }
 
   // stroke-order demo animation (mid-animation frame + timing)
   final demo = find.byKey(const Key('practice-demo'));
@@ -235,15 +249,6 @@ Future<void> _strokeTour(WidgetTester t) async {
 
   final paint = find.byKey(const Key('practice-paint'));
   final center = t.getCenter(paint);
-  // hover: the precise cursor, no stroke
-  final hover = await t.createGesture(kind: PointerDeviceKind.mouse);
-  await hover.addPointer(location: center - const Offset(40, 40));
-  await hover.moveTo(center);
-  await _wait(t, 300);
-  final cursor = RendererBinding.instance.mouseTracker.debugDeviceActiveCursor(1); // a test mouse is device 1 (TestPointer)
-  _check(cursor == SystemMouseCursors.precise, 'mouse hover over the canvas shows the precise cursor (got $cursor)');
-  _check(_canvas().strokes.isEmpty, 'hover draws nothing');
-  await hover.removePointer();
   // right-click drag: no stroke
   final rc = await t.startGesture(center, kind: PointerDeviceKind.mouse, buttons: kSecondaryMouseButton);
   await rc.moveTo(center + const Offset(60, 30));
@@ -289,7 +294,7 @@ Future<void> _themeTour(WidgetTester t) async {
   const themes = [('miku', false), ('santoor', true), ('sunny', false), ('crimson_noir', true)];
   var first = true;
   for (final (id, dark) in themes) {
-    _phaseStart('theme_switch');
+    _phaseStart('theme_switch_$id');
     await ThemeController.I.setDark(dark);
     await ThemeController.I.select(id);
     if (first) {
@@ -324,7 +329,7 @@ void main() {
     // engines first (downloads), so the voice screen can show a real test
     final vv = VoicevoxDevice.instance;
     proof('voicevox shipped=${await vv.shipped()} world=${await vv.worldShipped()}');
-    try {
+    if (await vv.shipped()) try {
       if (!await vv.dictInstalled()) await vv.downloadDict((_) {});
       if (!(await vv.installedModels()).contains('0.vvm')) {
         await vv.download('0.vvm', 'https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/{vvm}', (_) {});
@@ -342,7 +347,7 @@ void main() {
     } catch (e) {
       proof('voicevox tts FAILED: $e (lastError ${vv.lastError})');
     }
-    try {
+    if (await MecariDevice.instance.shipped()) try {
       final md = MecariDevice.instance;
       if (!await md.store.installed()) await md.store.download((_) {});
       md.reset();
@@ -369,14 +374,14 @@ void main() {
     await _shot(t, 'home');
     await _translate(t, 'سلام! امروز هوا خیلی خوبه، بریم بیرون قدم بزنیم؟', 'translator_fa_to_ja');
     await _translate(t, '今日はとてもいい天気ですね。散歩に行きませんか？', 'translator_ja_to_fa');
-    _phaseStart('transitions');
+    _phaseStart('transition_to_academy');
     _router.go('/academy');
     await _wait(t, 120);
     await _frame(t, 'page_transition'); // mid-transition (fade + rise, 380 ms)
     await _wait(t, 1080 * _slow);
     await _phaseEnd(t);
     await _shot(t, 'academy');
-    _phaseStart('transitions');
+    _phaseStart('transition_to_hiragana');
     await _go(t, '/academy/hiragana');
     await _phaseEnd(t);
     await _shot(t, 'academy_hiragana');
