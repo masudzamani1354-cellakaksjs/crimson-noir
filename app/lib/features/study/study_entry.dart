@@ -8,7 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'learn_core.dart';
-import 'learn_routes.dart';
+import 'study_routes.dart';
 import 'review_reminder.dart';
 import 'srs.dart';
 
@@ -41,7 +41,7 @@ class _LearnToolsSectionState extends State<LearnToolsSection> {
         padding: const EdgeInsets.only(bottom: 12),
         child: PressableCard(
           key: const Key('academy-learn-tools'),
-          onTap: () => context.push('/learn'),
+          onTap: () => context.push('/study'),
           border: CN.accent.withValues(alpha: 0.4),
           child: Row(children: [
             Icon(Icons.auto_awesome_rounded, color: CN.accentText, size: 30),
@@ -69,7 +69,7 @@ class SentenceLearnActions extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    void go(String tool, String text, {String? ctx}) => unawaited(context.push(learnPath(tool, text, context: ctx)));
+    void go(String tool, String text, {String? ctx}) => unawaited(context.push(studyPath(tool, text, context: ctx)));
     return Wrap(spacing: 8, runSpacing: 8, children: [
       ActionChip(key: const Key('act-deep'), avatar: Icon(Icons.psychology_alt_rounded, size: 18, color: CN.accentText), label: Text(L.t('معنای عمیق', '深い意味')), onPressed: () => go('deep', sentence, ctx: paragraph)),
       ActionChip(key: const Key('act-dna'), avatar: Icon(Icons.account_tree_rounded, size: 18, color: CN.accentText), label: Text(L.t('دی‌ان‌ای جمله', '文のDNA')), onPressed: () => go('dna', sentence, ctx: paragraph)),

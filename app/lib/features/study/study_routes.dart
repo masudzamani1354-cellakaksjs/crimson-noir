@@ -1,19 +1,19 @@
-// Routes of the learning tools: /learn (hub), /learn/<tool>?text=…&context=…, /learn/review[?all=1], /learn/cards.
+// Routes of the learning tools: /study (hub), /study/<tool>?text=…&context=…, /study/review[?all=1], /study/cards.
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import 'deep_meaning.dart';
 import 'furigana_tool.dart';
-import 'learn_hub_screen.dart';
+import 'study_hub_screen.dart';
 import 'sentence_dna.dart';
 import 'split_translation.dart';
 import 'srs_review_screen.dart';
 import 'tone_lab.dart';
 
-GoRoute learnRoute(GlobalKey<NavigatorState> root, Page<void> Function(GoRouterState s, Widget child) page) => GoRoute(
+GoRoute studyRoute(GlobalKey<NavigatorState> root, Page<void> Function(GoRouterState s, Widget child) page) => GoRoute(
       parentNavigatorKey: root,
-      path: '/learn',
-      pageBuilder: (c, s) => page(s, const LearnHubScreen()),
+      path: '/study',
+      pageBuilder: (c, s) => page(s, const StudyHubScreen()),
       routes: [
         GoRoute(
           parentNavigatorKey: root,
@@ -29,7 +29,7 @@ GoRoute learnRoute(GlobalKey<NavigatorState> root, Page<void> Function(GoRouterS
               'dna' => SentenceDnaScreen(initialText: text, contextText: ctx),
               'review' => SrsReviewScreen(practiceAll: s.uri.queryParameters['all'] == '1'),
               'cards' => const SrsCardsScreen(),
-              _ => const LearnHubScreen(),
+              _ => const StudyHubScreen(),
             };
             return page(s, w);
           },
@@ -38,5 +38,5 @@ GoRoute learnRoute(GlobalKey<NavigatorState> root, Page<void> Function(GoRouterS
     );
 
 /// Path of a tool opened on [text] (sentence actions of a translation).
-String learnPath(String tool, String text, {String? context}) =>
-    Uri(path: '/learn/$tool', queryParameters: {'text': text, if (context != null && context.isNotEmpty && context != text) 'context': context}).toString();
+String studyPath(String tool, String text, {String? context}) =>
+    Uri(path: '/study/$tool', queryParameters: {'text': text, if (context != null && context.isNotEmpty && context != text) 'context': context}).toString();

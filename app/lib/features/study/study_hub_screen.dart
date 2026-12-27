@@ -25,8 +25,8 @@ const kLearnTools = [
   LearnTool('dna', '核', 'دی‌ان‌ای جمله', '文のDNA', 'همه‌ی تکه‌ها، ساخت فعل، معنای پنهان و درخت جمله', 'すべての部品、動詞の組み立て、隠れた意味、文の木'),
 ];
 
-class LearnHubScreen extends StatelessWidget {
-  const LearnHubScreen({super.key});
+class StudyHubScreen extends StatelessWidget {
+  const StudyHubScreen({super.key});
 
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<LearnerSide>(
@@ -59,7 +59,7 @@ class _ToolCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PressableCard(
         key: Key('learn-tool-${tool.id}'),
-        onTap: () => context.push(tool.id == 'cards' ? '/learn/review' : '/learn/${tool.id}'),
+        onTap: () => context.push(tool.id == 'cards' ? '/study/review' : '/study/${tool.id}'),
         child: Row(children: [
           Container(
             width: 56,
@@ -151,11 +151,11 @@ class _SrsTodayCardState extends State<SrsTodayCard> {
             Wrap(spacing: 8, runSpacing: 8, children: [
               FilledButton.icon(
                 key: const Key('srs-review'),
-                onPressed: () => context.push(due == 0 ? '/learn/review?all=1' : '/learn/review'),
+                onPressed: () => context.push(due == 0 ? '/study/review?all=1' : '/study/review'),
                 icon: const Icon(Icons.style_rounded, size: 18),
                 label: Text(due == 0 ? L.t('تمرین آزاد', '自由練習') : L.t('شروع مرور', '復習を始める')),
               ),
-              OutlinedButton.icon(onPressed: () => context.push('/learn/cards'), icon: const Icon(Icons.list_alt_rounded, size: 18), label: Text(L.t('همه‌ی کارت‌ها', 'すべてのカード'))),
+              OutlinedButton.icon(onPressed: () => context.push('/study/cards'), icon: const Icon(Icons.list_alt_rounded, size: 18), label: Text(L.t('همه‌ی کارت‌ها', 'すべてのカード'))),
             ]),
             const SizedBox(height: 4),
             SwitchListTile(

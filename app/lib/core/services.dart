@@ -7,7 +7,7 @@ import '../audio/engines/voicevox_device.dart';
 import '../audio/irodori_pack.dart';
 import '../audio/voice_service.dart';
 import '../features/academy/stroke_widgets.dart';
-import '../features/learn/learn_entry.dart';
+import '../features/study/study_entry.dart';
 import '../features/readings/mecari/mecari_device.dart';
 import '../features/readings/mecari/mecari_static.dart';
 import '../features/readings/reading_resolver.dart';

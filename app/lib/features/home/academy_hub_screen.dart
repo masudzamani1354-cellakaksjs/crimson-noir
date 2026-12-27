@@ -11,7 +11,7 @@ import '../../audio/widgets/voice_picker.dart';
 import '../../core/off_main.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
-import '../learn/learn_entry.dart';
+import '../study/study_entry.dart';
 import '../voice/content.dart';
 
 /// The Academy tab (feedback 2026-12-25, item 8): two clearly labelled sections.

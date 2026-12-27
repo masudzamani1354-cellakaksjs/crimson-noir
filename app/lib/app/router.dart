@@ -8,7 +8,7 @@ import '../features/favorites/favorites_screen.dart';
 import '../features/history/history_screen.dart';
 import '../features/home/academy_hub_screen.dart';
 import '../features/home/home_screen.dart';
-import '../features/learn/learn_routes.dart';
+import '../features/study/study_routes.dart';
 import '../features/manga/manga_screen.dart';
 import '../features/packs/packs_screen.dart';
 import '../features/reports/reports_screen.dart';
@@ -161,7 +161,7 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/voice', pageBuilder: (c, s) => _fadePage(s, const VoiceSettingsScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/theme-setup', pageBuilder: (c, s) => _fadePage(s, const ThemeSetupScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/appearance', pageBuilder: (c, s) => _fadePage(s, const AppearanceScreen())),
-    learnRoute(rootNavigatorKey, _fadePage),
+    studyRoute(rootNavigatorKey, _fadePage),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/credits', pageBuilder: (c, s) => _fadePage(s, const CreditsScreen())),
   ],
 );

@@ -11,8 +11,8 @@ import '../../romaji/romaji_engine.dart';
 import 'analysis_controller.dart';
 import 'copy_export.dart';
 import '../readings/mecari/mecari_widgets.dart';
-import '../learn/learn_entry.dart';
-import '../learn/learn_widgets.dart' show FlashcardToggle;
+import '../study/study_entry.dart';
+import '../study/learn_widgets.dart' show FlashcardToggle;
 
 /// One aligned pair of Japanese / Persian text (a chunk or a paragraph).
 class AlignedPair {
