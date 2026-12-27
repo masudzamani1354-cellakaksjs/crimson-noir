@@ -16,7 +16,6 @@ import 'package:crimson_noir/audio/engines/voicevox_ffi.dart';
 import 'package:crimson_noir/audio/voice_catalog.dart';
 import 'package:crimson_noir/audio/voice_prefs.dart';
 import 'package:crimson_noir/audio/voice_service.dart';
-import 'package:crimson_noir/audio/widgets/speak.dart';
 import 'package:crimson_noir/core/api/api_client.dart';
 import 'package:crimson_noir/core/widgets/ja_text.dart';
 import 'package:crimson_noir/features/academy/stroke_widgets.dart';

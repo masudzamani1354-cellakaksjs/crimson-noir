@@ -108,7 +108,7 @@ void main() {
     String tgz(Map<String, String> files) {
       final a = Archive();
       files.forEach((n, c) => a.addFile(ArchiveFile(n, c.length, utf8.encode(c))));
-      final f = File(p.join(tmp.path, 'dic.tar.gz'))..writeAsBytesSync(GZipEncoder().encode(TarEncoder().encode(a))!);
+      final f = File(p.join(tmp.path, 'dic.tar.gz'))..writeAsBytesSync(GZipEncoder().encode(TarEncoder().encode(a)));
       return f.path;
     }
 
