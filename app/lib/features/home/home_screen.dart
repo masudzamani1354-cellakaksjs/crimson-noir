@@ -59,11 +59,11 @@ class _HomeScreenState extends State<HomeScreen> {
   String get _greeting {
     final h = DateTime.now().hour;
     if (isJaSide) return h >= 5 && h < 11 ? 'おはようございます' : (h >= 11 && h < 18 ? 'こんにちは' : 'こんばんは');
-    if (h < 5) return 'شب بخیر';
-    if (h < 12) return 'صبح بخیر';
-    if (h < 17) return 'روز بخیر';
-    if (h < 20) return 'عصر بخیر';
-    return 'شب بخیر';
+    if (h < 5) return tr('شب بخیر', 'こんばんは');
+    if (h < 12) return tr('صبح بخیر', 'おはようございます');
+    if (h < 17) return tr('روز بخیر', 'こんにちは');
+    if (h < 20) return tr('عصر بخیر', 'こんにちは');
+    return tr('شب بخیر', 'こんばんは');
   }
 
   void _open(SideFeature f) {

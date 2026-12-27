@@ -1,0 +1,158 @@
+// Japanese-speaker side: every screen it can reach is in plain Japanese (translator, dictionary, voice, reports,
+// packs, settings, study tools…). Persian may appear only as the thing being learned (a Persian voice's name with
+// its katakana, a Persian sample sentence, the harakat glyph), never as UI. The Persian side is unchanged.
+// Furigana: only ruby markup 漢字《かな》 with a kana reading (tools/ui_ja/check_ruby.py checks each pair against
+// JmdictFurigana).
+import 'package:crimson_noir/app/app.dart';
+import 'package:crimson_noir/app/router.dart';
+import 'package:crimson_noir/audio/dsp/effects.dart';
+import 'package:crimson_noir/audio/fa/fa_voices.dart';
+import 'package:crimson_noir/audio/packs.dart';
+import 'package:crimson_noir/audio/voice_models.dart';
+import 'package:crimson_noir/core/api/api_errors.dart';
+import 'package:crimson_noir/core/mode/app_side.dart';
+import 'package:crimson_noir/core/mode/ja_catalog.dart';
+import 'package:crimson_noir/features/dictionary/dict_widgets.dart';
+import 'package:crimson_noir/features/study/learn_core.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers.dart';
+
+final _fa = RegExp(r'[\u0600-\u06ff]');
+final _kana = RegExp(r'[\u3040-\u30ff]');
+final _ruby = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々]+)《([^》]+)》');
+
+Future<void> _frames(WidgetTester t, [int n = 15]) async {
+  for (var i = 0; i < n; i++) {
+    await t.pump(const Duration(milliseconds: 100));
+  }
+}
+
+Future<void> _boot(WidgetTester t, String location, AppSide side) async {
+  t.view.physicalSize = const Size(1080, 2400);
+  t.view.devicePixelRatio = 2.5;
+  addTearDown(t.view.reset);
+  AppSideController.I.debugSet(side);
+  LearnPrefs.side.value = side == AppSide.ja ? LearnerSide.ja : LearnerSide.fa;
+  addTearDown(() {
+    AppSideController.I.debugSet(AppSide.fa);
+    LearnPrefs.side.value = LearnerSide.fa;
+  });
+  await t.runAsync(() async => buildTestEnv());
+  await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: location)));
+  await _frames(t);
+}
+
+/// Every string drawn on screen.
+List<String> _texts(WidgetTester t) {
+  final out = <String>[];
+  for (final w in t.allWidgets) {
+    if (w is Text) {
+      out.add(w.data ?? w.textSpan?.toPlainText() ?? '');
+    } else if (w is RichText) {
+      out.add(w.text.toPlainText());
+    } else if (w is EditableText) {
+      // typed text is the user's, not UI
+    }
+  }
+  return out;
+}
+
+/// Persian that is allowed on the Japanese side: learning content, always next to Japanese (a voice name with its
+/// katakana, a Persian example inside a Japanese sentence), or the one-letter harakat glyph.
+bool _allowed(String s) => _kana.hasMatch(s) || RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(s);
+
+void main() {
+  group('tables (loc / catalog)', () {
+    test('loc follows the side; unknown labels pass through', () {
+      AppSideController.I.debugSet(AppSide.ja);
+      addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
+      expect(loc('اسم'), '名詞');
+      expect(loc('no such label'), 'no such label');
+      AppSideController.I.debugSet(AppSide.fa);
+      expect(loc('اسم'), 'اسم');
+    });
+
+    test('every catalog entry is Japanese; Persian only as a name next to its katakana; readings are kana', () {
+      for (final e in kJaCatalog.entries) {
+        expect(_fa.hasMatch(e.value) && !_kana.hasMatch(e.value), isFalse, reason: '${e.key} → ${e.value}');
+        for (final m in _ruby.allMatches(e.value)) {
+          expect(RegExp(r'^[\u3040-\u309f\u30fc]+$').hasMatch(m[2]!), isTrue, reason: 'reading must be hiragana: ${m[0]}');
+        }
+      }
+    });
+
+    test('error kinds, effects, dictionary tags, voices and packs speak Japanese on the Japanese side', () {
+      AppSideController.I.debugSet(AppSide.ja);
+      addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
+      for (final k in ApiErrorKind.values) {
+        for (final s in [k.titleFa, k.reasonFa, k.fixFa]) {
+          expect(_fa.hasMatch(s), isFalse, reason: '${k.code}: $s');
+        }
+      }
+      // a Persian message from the server is replaced by the kind's own Japanese text
+      final e = ApiException(ApiErrorKind.timeout, messageFa: 'پاسخ دیر رسید');
+      expect(_fa.hasMatch(e.displayFa), isFalse);
+      for (final fx in kVoiceEffects) {
+        expect(_fa.hasMatch(fx.fa), isFalse, reason: fx.id);
+      }
+      for (final g in kEffectGroupsFa.values) {
+        expect(_fa.hasMatch(loc(g)), isFalse, reason: g);
+      }
+      expect(posLabel('n', const {}), '名詞');
+      for (final code in posFa.keys) {
+        expect(_fa.hasMatch(posLabel(code, const {})), isFalse, reason: code);
+      }
+      for (final code in miscFa.keys) {
+        expect(_fa.hasMatch(loc(miscFa[code]!.$1)), isFalse, reason: code);
+      }
+      // VOICEVOX's own style names
+      expect(styleNameFa('ささやき'), 'ささやき');
+      for (final v in kPiperFaVoices) {
+        expect(_kana.hasMatch(v.nameFa), isTrue, reason: 'Persian name + katakana: ${v.nameFa}');
+        expect(_fa.hasMatch(v.noteFa), isFalse);
+      }
+      for (final p in kDownloadPacks) {
+        expect(_fa.hasMatch(p.titleFa), isFalse, reason: p.id);
+        expect(_fa.hasMatch(p.descFa), isFalse, reason: p.id);
+      }
+    });
+
+    test('the Persian side is unchanged', () {
+      AppSideController.I.debugSet(AppSide.fa);
+      expect(ApiErrorKind.offline.titleFa, 'اینترنت قطع است');
+      expect(posLabel('n', const {}), 'اسم');
+      expect(styleNameFa('ささやき'), 'نجوا');
+      expect(kVoiceEffects.first.fa, 'بدون افکت');
+    });
+  });
+
+  group('screens on the Japanese side', () {
+    for (final route in ['/translator', '/dictionary', '/settings', '/packs', '/reports', '/voice', '/study', '/vocabulary', '/history', '/favorites', '/study/furigana', '/study/cards']) {
+      testWidgets('$route has no Persian UI text', (t) async {
+        await _boot(t, route, AppSide.ja);
+        final bad = _texts(t).where((s) => _fa.hasMatch(s) && !_allowed(s)).toSet();
+        expect(bad, isEmpty, reason: 'Persian on the Japanese side at $route:\n${bad.join('\n')}');
+        expect(t.takeException(), isNull);
+      });
+    }
+
+    testWidgets('study hub: the furigana card is the Persian harakat generator on the Japanese side', (t) async {
+      await _boot(t, '/study', AppSide.ja);
+      expect(find.text('ペルシア語の母音記号（ハラカート）'), findsWidgets);
+      expect(find.text('فوریگانا ساز'), findsNothing);
+    });
+
+    testWidgets('harakat tool (Japanese side): Persian-text tool, intro in Japanese', (t) async {
+      await _boot(t, '/study/furigana', AppSide.ja);
+      expect(find.text('ペルシア語の母音記号（ハラカート）'), findsOneWidget);
+      expect(find.byKey(const Key('furi-intro')), findsOneWidget);
+    });
+
+    testWidgets('furigana tool (Persian side) keeps its Persian title', (t) async {
+      await _boot(t, '/study/furigana', AppSide.fa);
+      expect(find.text('فوریگانا ساز'), findsOneWidget);
+    });
+  });
+}

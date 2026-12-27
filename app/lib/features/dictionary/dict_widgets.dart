@@ -7,6 +7,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'dict_db.dart';
 import 'user_store.dart';
+import '../../core/mode/app_side.dart';
 
 /// Persian labels for the JMdict codes users see most. Unknown codes fall back to JMdict's English.
 const Map<String, String> posFa = {
@@ -60,9 +61,9 @@ const Map<String, String> posFa = {
 };
 
 String posLabel(String code, Map<String, String> en) {
-  if (posFa.containsKey(code)) return posFa[code]!;
-  if (code.startsWith('v5')) return 'فعل گروه ۱ (godan)';
-  if (code.startsWith('v2') || code.startsWith('v4')) return 'فعل کهن';
+  if (posFa.containsKey(code)) return loc(posFa[code]!);
+  if (code.startsWith('v5')) return tr('فعل گروه ۱ (godan)', '五段動詞');
+  if (code.startsWith('v2') || code.startsWith('v4')) return tr('فعل کهن', '古い動詞');
   return en[code] ?? code;
 }
 
@@ -134,11 +135,11 @@ class MiscChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final m = miscFa[code];
-    return TagChip(m?.$1 ?? en ?? code, color: toneColor(m?.$2 ?? 0));
+    return TagChip(m != null ? loc(m.$1) : (en ?? code), color: toneColor(m?.$2 ?? 0));
   }
 }
 
-String jlptLabel(int level) => 'سطح \u2066JLPT N$level\u2069';
+String jlptLabel(int level) => tr('سطح \u2066JLPT N$level\u2069', 'JLPT N$level');
 
 /// Label for the kanji Persian meanings (AI translation of KANJIDIC2's English).
 const kanjiFaSourceLabel = 'ترجمه هوش مصنوعی از KANJIDIC2';
@@ -166,7 +167,7 @@ class KanjiMeanings extends StatelessWidget {
   }
 
   Widget _compact() {
-    final fa = kanjiMeaningsPreview(kanji.meaningsFa, maxFa ?? 3, '، ');
+    final fa = kanjiMeaningsPreview(kanji.meaningsFa, maxFa ?? 3, tr('، ', '、'));
     final en = kanjiMeaningsPreview(kanji.meanings, 3, kanji.meaningsFa.isEmpty ? ', ' : ' · ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -260,7 +261,7 @@ class KanjiMeanings extends StatelessWidget {
               children: [
                 Icon(Icons.auto_awesome_rounded, size: 12, color: CN.accent.withValues(alpha: 0.8)),
                 const SizedBox(width: 4),
-                Text(kanjiFaSourceLabel, style: TextStyle(fontSize: 10.5, color: CN.accent.withValues(alpha: 0.8))),
+                Text(loc(kanjiFaSourceLabel), style: TextStyle(fontSize: 10.5, color: CN.accent.withValues(alpha: 0.8))),
               ],
             ),
           ),
@@ -298,7 +299,7 @@ class _DictGateState extends State<DictGate> {
     try {
       _user = await UserStore.open();
     } catch (e) {
-      DictDb.instance.error = 'پایگاه دادهٔ واژه‌های من باز نشد: $e';
+      DictDb.instance.error = tr('پایگاه دادهٔ واژه‌های من باز نشد: $e', 'わたしの単語のデータが開けませんでした：$e');
       return false;
     }
     return true;
@@ -313,17 +314,17 @@ class _DictGateState extends State<DictGate> {
         if (snap.connectionState != ConnectionState.done) return const _Preparing();
         if (snap.data == true && _user != null) return widget.builder(context, db, _user!);
         if (db.status.value == DictStatus.missing) {
-          return const EmptyState(
+          return EmptyState(
             icon: Icons.inventory_2_outlined,
-            title: 'دادهٔ واژه‌نامهٔ آفلاین در این نسخه نیست',
-            subtitle: 'این نسخه بدون فایل dict.sqlite ساخته شده است. نسخهٔ ساخته‌شده در GitHub Actions (build-apk) آن را دارد.',
+            title: tr('دادهٔ واژه‌نامهٔ آفلاین در این نسخه نیست', 'このアプリにはオフライン辞書のデータが入っていません'),
+            subtitle: tr('این نسخه بدون فایل dict.sqlite ساخته شده است. نسخهٔ ساخته‌شده در GitHub Actions (build-apk) آن را دارد.', 'このアプリは dict.sqlite なしで作られました。GitHub Actions（build-apk）で作ったものには入っています。'),
           );
         }
         return EmptyState(
           icon: Icons.error_outline_rounded,
-          title: 'باز کردن واژه‌نامه ناموفق بود',
-          subtitle: db.error ?? 'خطای ناشناخته',
-          action: FilledButton(onPressed: () => setState(() => _f = _load()), child: const Text('تلاش دوباره')),
+          title: tr('باز کردن واژه‌نامه ناموفق بود', '辞書を開けませんでした'),
+          subtitle: db.error ?? tr('خطای ناشناخته', '原因不明のエラー'),
+          action: FilledButton(onPressed: () => setState(() => _f = _load()), child: Text(tr('تلاش دوباره', 'もう一度'))),
         );
       },
     );
@@ -346,9 +347,9 @@ class _Preparing extends StatelessWidget {
               .scaleXY(begin: 0.92, end: 1.06, duration: 900.ms, curve: Curves.easeInOut)
               .fade(begin: 0.6, end: 1),
           const SizedBox(height: 16),
-          const Text('در حال آماده‌سازی واژه‌نامهٔ آفلاین…', style: TextStyle(fontWeight: FontWeight.w700)),
+          Text(tr('در حال آماده‌سازی واژه‌نامهٔ آفلاین…', 'オフライン辞書を準備しています…'), style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
-          Text('فقط بار اول چند ثانیه طول می‌کشد.', style: TextStyle(fontSize: 12, color: CN.textDim)),
+          Text(tr('فقط بار اول چند ثانیه طول می‌کشد.', '時間がかかるのは最初だけです。'), style: TextStyle(fontSize: 12, color: CN.textDim)),
           const SizedBox(height: 18),
           SizedBox(
             width: 160,
@@ -379,7 +380,7 @@ class MachineTranslationBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(6),
         border: Border.all(color: CN.textDim.withValues(alpha: 0.45)),
       ),
-      child: Text('ترجمه‌ی ماشینی', style: TextStyle(fontSize: 10, height: 1.4, color: CN.textDim, fontWeight: FontWeight.w600)),
+      child: Text(trp('ترجمه‌ی ماشینی', '機械翻訳《きかいほんやく》'), style: TextStyle(fontSize: 10, height: 1.4, color: CN.textDim, fontWeight: FontWeight.w600)),
     );
   }
 }
@@ -515,7 +516,7 @@ class EntryTile extends StatelessWidget {
                     spacing: 6,
                     runSpacing: 4,
                     children: [
-                      if (e.common) TagChip('رایج', color: CN.accent, icon: Icons.star_rounded),
+                      if (e.common) TagChip(tr('رایج', 'よく使う'), color: CN.accent, icon: Icons.star_rounded),
                       if (e.jlpt != null) TagChip(jlptLabel(e.jlpt!), color: CN.primary),
                     ],
                   ),
@@ -539,7 +540,7 @@ class FavoriteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return IconButton(
-      tooltip: on ? 'حذف از واژه‌های ذخیره‌شده' : 'ذخیره در واژه‌های من',
+      tooltip: on ? tr('حذف از واژه‌های ذخیره‌شده', '保存した単語から外す') : tr('ذخیره در واژه‌های من', 'わたしの単語に保存'),
       onPressed: () => onChanged(!on),
       icon: AnimatedSwitcher(
         duration: const Duration(milliseconds: 320),
@@ -614,9 +615,9 @@ class _CollectionsSheetState extends State<_CollectionsSheet> {
             ),
           ),
           const SizedBox(height: 14),
-          const Text('مجموعه‌های من', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+          Text(tr('مجموعه‌های من', 'わたしの単語帳'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
           const SizedBox(height: 10),
-          if (cols.isEmpty) Text('هنوز مجموعه‌ای نساخته‌اید.', style: TextStyle(color: CN.textDim)),
+          if (cols.isEmpty) Text(tr('هنوز مجموعه‌ای نساخته‌اید.', '単語帳はまだありません。'), style: TextStyle(color: CN.textDim)),
           ConstrainedBox(
             constraints: const BoxConstraints(maxHeight: 300),
             child: ListView(
@@ -628,7 +629,7 @@ class _CollectionsSheetState extends State<_CollectionsSheet> {
                     activeColor: CN.primary,
                     contentPadding: EdgeInsets.zero,
                     title: Text(c.name),
-                    subtitle: Text('${faDigits(c.count)} واژه', style: TextStyle(color: CN.textDim, fontSize: 12)),
+                    subtitle: Text(tr('${faDigits(c.count)} واژه', '${c.count} 語'), style: TextStyle(color: CN.textDim, fontSize: 12)),
                     onChanged: (v) => setState(() => widget.store.setInCollection(c.id, widget.entryId, v ?? false)),
                   ),
               ],
@@ -640,12 +641,12 @@ class _CollectionsSheetState extends State<_CollectionsSheet> {
               Expanded(
                 child: TextField(
                   controller: _name,
-                  decoration: const InputDecoration(hintText: 'نام مجموعهٔ تازه (مثلاً: واژه‌های مانگا)'),
+                  decoration: InputDecoration(hintText: tr('نام مجموعهٔ تازه (مثلاً: واژه‌های مانگا)', '新しい単語帳の名前（例：旅行の言葉）')),
                   onSubmitted: (_) => _create(),
                 ),
               ),
               const SizedBox(width: 8),
-              FilledButton(onPressed: _create, child: const Text('ساخت')),
+              FilledButton(onPressed: _create, child: Text(tr('ساخت', '形'))),
             ],
           ),
         ],

@@ -14,23 +14,32 @@
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../core/platform/desktop.dart';
+import '../../core/mode/app_side.dart';
 
 enum FaEngine { auto, piper, edge, gemini }
 
 extension FaEngineX on FaEngine {
   String get id => name;
   String get fa => switch (this) {
-        FaEngine.auto => 'خودکار (آفلاین اگر دانلود شده، وگرنه Edge)',
-        FaEngine.piper => 'Piper $onDeviceFa (آفلاین، نامحدود)',
-        FaEngine.edge => 'Edge آنلاین (رایگان)',
-        FaEngine.gemini => 'Gemini آنلاین با احساس (سهمیهٔ روزانهٔ کم)',
+        FaEngine.auto => tr('خودکار (آفلاین اگر دانلود شده، وگرنه Edge)', '自動（ダウンロードしてあればオフライン、なければ Edge）'),
+        FaEngine.piper => trp('Piper $onDeviceFa (آفلاین، نامحدود)', '端末《たんまつ》の Piper（オフライン・無制限）'),
+        FaEngine.edge => tr('Edge آنلاین (رایگان)', 'Edge オンライン（無料）'),
+        FaEngine.gemini => tr('Gemini آنلاین با احساس (سهمیهٔ روزانهٔ کم)', 'Gemini オンライン・気持ちつき（1日の回数は少なめ）'),
       };
 }
 
 class PiperVoice {
-  const PiperVoice({required this.id, required this.nameFa, required this.gender, required this.archive, required this.model, required this.bytes, required this.sha256, required this.licenseFa, required this.noteFa});
+  const PiperVoice({required this.id, required String nameFa, required this.gender, required this.archive, required this.model, required this.bytes, required this.sha256, required String licenseFa, required String noteFa})
+      : _nameFa = nameFa,
+        _licenseFa = licenseFa,
+        _noteFa = noteFa;
   final String id;
-  final String nameFa;
+  final String _nameFa, _licenseFa, _noteFa;
+
+  /// Texts in the side's language (the Japanese side keeps the Persian name and adds it in katakana).
+  String get nameFa => loc(_nameFa);
+  String get licenseFa => loc(_licenseFa);
+  String get noteFa => loc(_noteFa);
   final String gender; // 'm' | 'f'
   /// sherpa-onnx release archive (tar.bz2) with the model, tokens.txt and espeak-ng-data.
   final String archive;
@@ -38,8 +47,6 @@ class PiperVoice {
   final String model;
   final int bytes;
   final String sha256;
-  final String licenseFa;
-  final String noteFa;
   String get url => 'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$archive.tar.bz2';
   String get packId => 'voice-offline-fa-$id';
 }
@@ -90,9 +97,12 @@ PiperVoice? piperVoiceById(String? id) {
 }
 
 class FaOnlineVoice {
-  const FaOnlineVoice(this.id, this.nameFa, this.gender);
+  const FaOnlineVoice(this.id, this._nameFa, this.gender);
   final String id;
-  final String nameFa;
+  final String _nameFa;
+
+  /// The Persian name stays (it is the voice's name); the Japanese-speaker side adds it in katakana.
+  String get nameFa => loc(_nameFa);
   final String gender;
 }
 

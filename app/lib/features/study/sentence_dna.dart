@@ -12,6 +12,7 @@ import 'ja_readings.dart';
 import 'learn_core.dart';
 import 'learn_widgets.dart';
 import 'srs.dart';
+import '../../core/mode/app_side.dart';
 
 class SentenceDnaScreen extends StatefulWidget {
   const SentenceDnaScreen({super.key, this.initialText = '', this.contextText});
@@ -325,7 +326,7 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
           ),
           if (jss(v['auxiliaries']).isNotEmpty) ...[
             const SizedBox(height: 6),
-            InfoRow(L.t('کمکی‌ها', '補助'), jss(v['auxiliaries']).join('، '), lang: _lang),
+            InfoRow(L.t('کمکی‌ها', '補助'), jss(v['auxiliaries']).join(tr('، ', '、')), lang: _lang),
           ],
           if (js(v['summary']).isNotEmpty) Directionality(textDirection: dirOf(l1), child: Text(js(v['summary']), style: langStyle(l1, size: 13.5, color: CN.textDim))),
         ]),

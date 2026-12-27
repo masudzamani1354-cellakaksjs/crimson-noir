@@ -5,6 +5,7 @@ import '../../core/api/api_errors.dart';
 import '../../core/models/models.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
+import '../../core/mode/app_side.dart';
 
 /// Settings → advanced: edit the server's model order (GET/PUT /v1/router).
 /// Each model can be switched on/off and dragged; the server tries them top to bottom.
@@ -86,7 +87,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
 
   Future<void> _save({bool reset = false}) async {
     if (!reset && !_hasHighQuota) {
-      showCnSnack(context, 'دست‌کم یک مدل پرسهمیه (مثل 3.1 Flash-Lite) باید روشن بماند', icon: Icons.error_outline, color: CN.primary);
+      showCnSnack(context, tr('دست‌کم یک مدل پرسهمیه (مثل 3.1 Flash-Lite) باید روشن بماند', '回数の多いモデル（3.1 Flash-Lite など）を少なくとも一つオンにしておいてください'), icon: Icons.error_outline, color: CN.primary);
       return;
     }
     setState(() => _saving = true);
@@ -98,7 +99,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
         _order = [...cfg.order];
         _dirty = false;
       });
-      showCnSnack(context, reset ? 'ترتیب پیش‌فرض برگشت' : 'ترتیب مدل‌ها روی سرور ذخیره شد');
+      showCnSnack(context, reset ? tr('ترتیب پیش‌فرض برگشت', 'もとの順番にもどしました') : tr('ترتیب مدل‌ها روی سرور ذخیره شد', 'モデルの順番をサーバーに保存しました'));
     } on ApiException catch (e) {
       if (mounted) showCnSnack(context, '${e.kind.titleFa}: ${e.displayFa}', icon: Icons.error_outline, color: CN.primary);
     } finally {
@@ -113,8 +114,8 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          'سرور مدل‌ها را از بالا به پایین امتحان می‌کند؛ اگر مدلی سهمیه‌اش تمام شد یا شلوغ بود، سراغ بعدی می‌رود. '
-          'مدل‌های «کم‌سهمیه» فقط حدود ۲۰ ترجمه در روز دارند و فعلاً خیلی کندند (۵۰ تا ۹۰ ثانیه)، برای همین پیش‌فرض خاموش‌اند.',
+          trp('سرور مدل‌ها را از بالا به پایین امتحان می‌کند؛ اگر مدلی سهمیه‌اش تمام شد یا شلوغ بود، سراغ بعدی می‌رود. '
+          'مدل‌های «کم‌سهمیه» فقط حدود ۲۰ ترجمه در روز دارند و فعلاً خیلی کندند (۵۰ تا ۹۰ ثانیه)، برای همین پیش‌فرض خاموش‌اند.', 'サーバーはモデルを上から順に試します。回数の上限に来たり混んでいたりすると、次のモデルに進みます。「回数が少ない」モデルは1日 約20回しか使えず、今はとても遅《おそ》い（50〜90秒）ので、最初はオフです。'),
           style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.7),
         ),
         const SizedBox(height: 10),
@@ -125,7 +126,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
               key: const Key('router-load'),
               onPressed: _load,
               icon: const Icon(Icons.download_rounded, size: 18),
-              label: const Text('دریافت ترتیب فعلی از سرور'),
+              label: Text(tr('دریافت ترتیب فعلی از سرور', '今の順番をサーバーから取っています')),
             ),
           ),
         if (_loading) const SkeletonCard(lines: 3, title: false),
@@ -133,7 +134,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
           WarnNote(text: '${_error!.kind.titleFa}: ${_error!.displayFixFa}'),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: TextButton(onPressed: _load, child: const Text('دوباره')),
+            child: TextButton(onPressed: _load, child: Text(tr('دوباره', 'もう一度'))),
           ),
         ],
         if (cfg != null && !_loading) ...[
@@ -156,20 +157,20 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
                   icon: _saving
                       ? const CNLoader(size: 12)
                       : const Icon(Icons.save_rounded, size: 18),
-                  label: const Text('ذخیره روی سرور'),
+                  label: Text(tr('ذخیره روی سرور', 'サーバーに保存')),
                 ),
               ),
               const SizedBox(width: 10),
               OutlinedButton(
                 onPressed: _saving ? null : () => _save(reset: true),
-                child: const Text('پیش‌فرض'),
+                child: Text(tr('پیش‌فرض', 'もとにもどす')),
               ),
             ],
           ),
           if (cfg.custom && !_dirty)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text('ترتیب سفارشی فعال است.', style: TextStyle(fontSize: 11.5, color: CN.accent)),
+              child: Text(tr('ترتیب سفارشی فعال است.', '自分で決めた順番を使っています。'), style: TextStyle(fontSize: 11.5, color: CN.accent)),
             ),
         ],
       ],
@@ -183,8 +184,8 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
     final label = info?.labelFa ?? modelLabelFa(id);
     final limit = info?.estLimit;
     final sub = <String>[
-      if (st != null) 'امروز ${st.quota.usageFa}' else if (limit != null) 'سقف روزانه حدود ${faDigits(limit)}',
-      if (info?.scarce ?? false) 'کم‌سهمیه و کند',
+      if (st != null) tr('امروز ${st.quota.usageFa}', '今日 ${st.quota.usageFa}') else if (limit != null) tr('سقف روزانه حدود ${faDigits(limit)}', '1日の上限 約 ${limit}'),
+      if (info?.scarce ?? false) trp('کم‌سهمیه و کند', '回数が少なく遅《おそ》い'),
     ].join(' · ');
     return Container(
       key: ValueKey('router-row-$id'),

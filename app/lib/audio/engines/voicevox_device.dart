@@ -22,6 +22,7 @@ import '../../core/platform/desktop.dart';
 import '../dsp/wav.dart';
 import 'voicevox_ffi.dart';
 import 'world_morph.dart';
+import '../../core/mode/app_side.dart';
 
 class VoicevoxDevice {
   VoicevoxDevice._();
@@ -84,7 +85,7 @@ class VoicevoxDevice {
   }
 
   Future<void> _unpack() async {
-    if (!await dictInstalled()) throw StateError('واژه‌نامه‌ی تلفظ (Open JTalk) هنوز دانلود نشده است');
+    if (!await dictInstalled()) throw StateError(tr('واژه‌نامه‌ی تلفظ (Open JTalk) هنوز دانلود نشده است', '発音の辞書（Open JTalk）がまだダウンロードされていません'));
   }
 
   String _dictDir(String root) {
@@ -305,7 +306,7 @@ class VoicevoxDevice {
       hasher.close();
       if (expectSha != null && expectSha.isNotEmpty && digestOut.value.toString() != expectSha.toLowerCase()) {
         out.deleteSync();
-        throw const FileSystemException('SHA256 فایل دانلودشده درست نیست (فایل خراب یا ناقص است)');
+        throw FileSystemException(tr('SHA256 فایل دانلودشده درست نیست (فایل خراب یا ناقص است)', 'ダウンロードしたファイルの SHA256 が合いません（ファイルがこわれているか、足りません）'));
       }
     } finally {
       client.close(force: true);
@@ -387,7 +388,7 @@ void unpackDictArchive(String archivePath, String dictPath) {
   for (final f in tar.files) {
     if (!f.isFile) continue;
     final target = safeArchivePath(root, f.name);
-    if (target == null) throw FileSystemException('مسیر نامعتبر در بایگانی واژه‌نامه', f.name);
+    if (target == null) throw FileSystemException(tr('مسیر نامعتبر در بایگانی واژه‌نامه', '辞書のアーカイブの中に正しくないパスがあります'), f.name);
     final out = File(target);
     out.parent.createSync(recursive: true);
     out.writeAsBytesSync(f.content as List<int>);

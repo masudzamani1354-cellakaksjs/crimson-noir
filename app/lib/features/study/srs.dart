@@ -13,6 +13,7 @@ import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/sqlite3.dart';
+import '../../core/mode/app_side.dart';
 
 /// Answer grades (the four buttons). Values are SM-2 quality scores.
 enum SrsGrade { again, hard, good, easy }
@@ -69,12 +70,12 @@ class Sm2 {
   static String preview(Sm2State s, SrsGrade g, {bool ja = false}) {
     final now = DateTime(2000);
     final d = schedule(s, g, now).due.difference(now);
-    if (d.inMinutes < 60) return ja ? '${d.inMinutes}分' : '${_fa(d.inMinutes)} دقیقه';
-    if (d.inHours < 24) return ja ? '${d.inHours}時間' : '${_fa(d.inHours)} ساعت';
+    if (d.inMinutes < 60) return ja ? '${d.inMinutes}分' : tr('${_fa(d.inMinutes)} دقیقه', '${d.inMinutes} 分');
+    if (d.inHours < 24) return ja ? '${d.inHours}時間' : tr('${_fa(d.inHours)} ساعت', '${d.inHours} 時間');
     final days = (d.inMinutes / 1440).round();
-    if (days < 60) return ja ? '$days日' : '${_fa(days)} روز';
+    if (days < 60) return ja ? '$days日' : tr('${_fa(days)} روز', '${days} 日');
     final months = (days / 30).round();
-    return ja ? '$monthsか月' : '${_fa(months)} ماه';
+    return ja ? '$monthsか月' : tr('${_fa(months)} ماه', '${months} か月');
   }
 
   static String _fa(int n) => n.toString().replaceAllMapped(RegExp(r'\d'), (m) => '۰۱۲۳۴۵۶۷۸۹'[int.parse(m[0]!)]);

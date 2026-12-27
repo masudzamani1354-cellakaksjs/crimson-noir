@@ -9,6 +9,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../manga/manga_screen.dart';
 import '../translator/translator_controller.dart';
 import 'result_view.dart';
+import '../../core/mode/app_side.dart';
 
 /// Full view of one stored translation (sections A–F). Works offline.
 class TranslationDetailsScreen extends StatefulWidget {
@@ -31,14 +32,14 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: const Text('حذف این ترجمه؟'),
-        content: const Text('این مورد از تاریخچه (و علاقه‌مندی‌ها) پاک می‌شود.'),
+        title: Text(trp('حذف این ترجمه؟', 'この訳を削除《さくじょ》しますか？')),
+        content: Text(trp('این مورد از تاریخچه (و علاقه‌مندی‌ها) پاک می‌شود.', '履歴《りれき》（とお気に入り）から消えます。')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
-            child: Text('انصراف', style: TextStyle(color: CN.textDim)),
+            child: Text(tr('انصراف', 'キャンセル'), style: TextStyle(color: CN.textDim)),
           ),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(trp('حذف', '削除《さくじょ》'))),
         ],
       ),
     );
@@ -46,7 +47,7 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
     Haptics.medium();
     await AppServices.I.db.deleteHistory(e.id);
     if (mounted) {
-      showCnSnack(context, 'حذف شد', icon: Icons.delete_outline_rounded);
+      showCnSnack(context, trp('حذف شد', '削除《さくじょ》しました'), icon: Icons.delete_outline_rounded);
       context.pop();
     }
   }
@@ -67,7 +68,7 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('جزئیات ترجمه'),
+        title: Text(tr('جزئیات ترجمه', '訳のくわしい内容')),
         actions: [
           const VoiceMenuButton(),
           FutureBuilder<HistoryEntry?>(
@@ -77,8 +78,8 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
                 : Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      IconButton(tooltip: 'باز کردن در مترجم', onPressed: () => _reuse(s.data!), icon: const Icon(Icons.edit_note_rounded)),
-                      IconButton(tooltip: 'حذف', onPressed: () => _delete(s.data!), icon: const Icon(Icons.delete_outline_rounded)),
+                      IconButton(tooltip: trp('باز کردن در مترجم', '翻訳《ほんやく》画面で開く'), onPressed: () => _reuse(s.data!), icon: const Icon(Icons.edit_note_rounded)),
+                      IconButton(tooltip: trp('حذف', '削除《さくじょ》'), onPressed: () => _delete(s.data!), icon: const Icon(Icons.delete_outline_rounded)),
                     ],
                   ),
           ),
@@ -95,9 +96,9 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
           if (e == null) {
             return EmptyState(
               icon: Icons.search_off_rounded,
-              title: 'این ترجمه پیدا نشد',
-              subtitle: 'ممکن است حذف شده باشد.',
-              action: FilledButton(onPressed: () => setState(() => _f = _load()), child: const Text('دوباره بارگذاری')),
+              title: tr('این ترجمه پیدا نشد', 'この訳が見つかりません'),
+              subtitle: trp('ممکن است حذف شده باشد.', '削除《さくじょ》されたかもしれません。'),
+              action: FilledButton(onPressed: () => setState(() => _f = _load()), child: Text(tr('دوباره بارگذاری', '読みこみ直す'))),
             );
           }
           final r = e.result;

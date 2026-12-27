@@ -3,6 +3,7 @@
 // exactly as the server sent them (no masking, SPEC §3).
 import 'package:crimson_noir/audio/speech_input.dart';
 import 'package:crimson_noir/core/api/api_client.dart';
+import 'package:crimson_noir/core/mode/app_side.dart';
 import 'package:crimson_noir/features/voice/conversation_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -111,5 +112,36 @@ void main() {
     expect(find.byType(Animate), findsNothing);
     await _frames(tester, 3);
     expect(find.textContaining('くそったれ', findRichText: true), findsWidgets);
+  });
+
+  testWidgets('Japanese side, face-to-face: the other half is the Persian speaker\'s and shows MY message in Persian', (tester) async {
+    AppSideController.I.debugSet(AppSide.ja);
+    addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
+    await tester.pumpWidget(_app(ConversationScreen(api: _Api(), speech: _NoSpeech(), geminiFallback: false)));
+    await _frames(tester, 5);
+    await tester.tap(find.byKey(const Key('conv-layout')));
+    await _frames(tester, 5);
+    expect(find.byKey(const Key('fa-half')), findsOneWidget, reason: 'partner half = Persian speaker');
+    expect(find.byKey(const Key('ja-half')), findsNothing);
+    expect(find.byKey(const ValueKey('hint-fa')), findsOneWidget, reason: 'the Persian speaker reads a Persian hint');
+    expect(find.textContaining('به فارسی بنویسید'), findsOneWidget);
+    expect(find.textContaining('日本語で書くか話してください'), findsOneWidget, reason: 'my half is in Japanese');
+
+    await tester.enterText(find.byType(TextField).last, 'ふざけるな');
+    await tester.tap(find.byTooltip('翻訳').last);
+    await _frames(tester, 10);
+    final big = find.descendant(of: find.byKey(const Key('fa-half')), matching: find.byKey(const Key('big-fa')));
+    expect(big, findsOneWidget, reason: 'my Japanese message appears big in Persian on the partner half');
+    expect(find.descendant(of: big, matching: find.text(_Api.fa)), findsOneWidget, reason: 'unmasked Persian, word for word');
+  });
+
+  testWidgets('Persian side keeps the Japanese half (ja-half) with the Japanese hint', (tester) async {
+    await tester.pumpWidget(_app(ConversationScreen(api: _Api(), speech: _NoSpeech(), geminiFallback: false)));
+    await _frames(tester, 5);
+    await tester.tap(find.byKey(const Key('conv-layout')));
+    await _frames(tester, 5);
+    expect(find.byKey(const Key('ja-half')), findsOneWidget);
+    expect(find.byKey(const ValueKey('hint-ja')), findsOneWidget);
+    expect(find.byKey(const Key('fa-half')), findsNothing);
   });
 }

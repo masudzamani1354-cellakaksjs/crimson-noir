@@ -10,12 +10,14 @@ import '../fa/piper_device.dart';
 import '../packs.dart';
 import '../voice_service.dart';
 import 'speak.dart';
+import '../../core/mode/app_side.dart';
 
 class FaSpeakButton extends StatelessWidget {
-  const FaSpeakButton(this.text, {super.key, this.size = 30, this.tooltip = 'خواندن فارسی'});
+  const FaSpeakButton(this.text, {super.key, this.size = 30, String? tooltip}) : _tooltip = tooltip;
   final String text;
   final double size;
-  final String tooltip;
+  final String? _tooltip;
+  String get tooltip => _tooltip ?? tr('خواندن فارسی', 'ペルシア語を読む');
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +62,7 @@ class FaVoiceSheet extends StatelessWidget {
         final dim = TextStyle(fontSize: 12, color: CN.textDim, height: 1.6);
         Widget preview(FaEngine e, String voice, {String emotion = 'neutral'}) => SpeakButton(
               size: 30,
-              tooltip: 'شنیدن نمونه',
+              tooltip: tr('شنیدن نمونه', '見本を聞く'),
               request: () => SpeakRequest(_sample, lang: 'fa', key: 'fa-preview:${e.name}:$voice:$emotion', fa: FaSpec(e, voice: voice, emotion: emotion)),
             );
         return Directionality(
@@ -71,11 +73,11 @@ class FaVoiceSheet extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text('صدای فارسی', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.text)),
+                  Text(tr('صدای فارسی', 'ペルシア語の声'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.text)),
                   const SizedBox(height: 6),
-                  Text('هر جمله فقط با یک موتور خوانده می‌شود و اسم موتور زیر دکمه می‌آید. اگر موتور انتخاب‌شده کار نکند، خطا را می‌بینید و صدای دیگری جایش پخش نمی‌شود.', style: dim),
+                  Text(tr('هر جمله فقط با یک موتور خوانده می‌شود و اسم موتور زیر دکمه می‌آید. اگر موتور انتخاب‌شده کار نکند، خطا را می‌بینید و صدای دیگری جایش پخش نمی‌شود.', '一つの文は一つのエンジンだけで読み、エンジンの名前をボタンの下に出します。えらんだエンジンが動かないときはエラーを出し、代わりに別の声で流すことはしません。'), style: dim),
                   const SizedBox(height: 12),
-                  Text('موتور', style: title),
+                  Text(tr('موتور', 'エンジン'), style: title),
                   for (final e in FaEngine.values.where((e) => e != FaEngine.piper || piperPlatformSupported))
                     RadioListTile<FaEngine>(
                       key: Key('fa-engine-${e.name}'),
@@ -87,7 +89,7 @@ class FaVoiceSheet extends StatelessWidget {
                       title: Text(e.fa, style: const TextStyle(fontSize: 14)),
                     ),
                   if (piperPlatformSupported) const Divider(),
-                  if (piperPlatformSupported) Text('آفلاین (Piper)', style: title),
+                  if (piperPlatformSupported) Text(tr('آفلاین (Piper)', 'オフライン（Piper）'), style: title),
                   if (piperPlatformSupported)
                   for (final v in kPiperFaVoices)
                     ListTile(
@@ -95,21 +97,21 @@ class FaVoiceSheet extends StatelessWidget {
                       contentPadding: EdgeInsets.zero,
                       leading: Radio<String>(value: v.id, groupValue: prefs.piperVoice, onChanged: (x) => prefs.piperVoice = x!),
                       title: Text(v.nameFa),
-                      subtitle: Text(piperInstalled.contains(v.id) ? '${v.noteFa} · دانلود شده' : '${v.noteFa} · دانلود نشده (${(v.bytes / 1e6).round()} مگابایت)', style: dim),
+                      subtitle: Text(piperInstalled.contains(v.id) ? tr('${v.noteFa} · دانلود شده', '${v.noteFa}・ダウンロードずみ') : tr('${v.noteFa} · دانلود نشده (${(v.bytes / 1e6).round()} مگابایت)', '${v.noteFa}・未ダウンロード（${(v.bytes / 1e6).round()} MB）'), style: dim),
                       trailing: piperInstalled.contains(v.id)
                           ? preview(FaEngine.piper, v.id)
                           : TextButton(
                               onPressed: () {
                                 final pack = packById(v.packId);
                                 if (pack != null) PackManager.instance.install(pack).catchError((_) {});
-                                ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text('دانلود «${v.nameFa}» شروع شد (بسته‌های دانلودی).')));
+                                ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(tr('دانلود «${v.nameFa}» شروع شد (بسته‌های دانلودی).', '「${v.nameFa}」のダウンロードを始めました（ダウンロード画面）。'))));
                               },
-                              child: const Text('دانلود'),
+                              child: Text(tr('دانلود', 'ダウンロード')),
                             ),
                     ),
                   const Divider(),
-                  Text('آنلاین رایگان (Edge)', style: title),
-                  Text('بدون حالت احساسی: سرویس رایگان Edge برای فارسی سبک صدا ندارد.', style: dim),
+                  Text(tr('آنلاین رایگان (Edge)', 'オンライン・無料（Edge）'), style: title),
+                  Text(tr('بدون حالت احساسی: سرویس رایگان Edge برای فارسی سبک صدا ندارد.', '気持ちの表現はなし：無料の Edge にはペルシア語の話し方のスタイルがありません。'), style: dim),
                   for (final v in kEdgeFaVoices)
                     ListTile(
                       dense: true,
@@ -119,8 +121,8 @@ class FaVoiceSheet extends StatelessWidget {
                       trailing: preview(FaEngine.edge, v.id),
                     ),
                   const Divider(),
-                  Text('با احساس (Gemini آنلاین)', style: title),
-                  Text('تنها منبعی که در فارسی واقعاً با احساس می‌خواند. سهمیهٔ رایگانش در روز محدود است (نامحدود نیست)؛ هر جمله‌ای که یک بار ساخته شود روی گوشی و سرور می‌ماند و بار دوم سهمیه مصرف نمی‌کند. با انتخاب یک حالت، همان جمله با Gemini خوانده می‌شود.', style: dim),
+                  Text(tr('با احساس (Gemini آنلاین)', '気持ちをこめて（Gemini・オンライン）'), style: title),
+                  Text(trp('تنها منبعی که در فارسی واقعاً با احساس می‌خواند. سهمیهٔ رایگانش در روز محدود است (نامحدود نیست)؛ هر جمله‌ای که یک بار ساخته شود روی گوشی و سرور می‌ماند و بار دوم سهمیه مصرف نمی‌کند. با انتخاب یک حالت، همان جمله با Gemini خوانده می‌شود.', 'ペルシア語を本当に気持ちをこめて読めるのはこれだけです。無料で使える回数は1日ごとに決まっています（無制限ではありません）。一度作った文は端末《たんまつ》とサーバーに残るので、2回目からは回数を使いません。気持ちをえらぶと、その文を Gemini で読みます。'), style: dim),
                   for (final v in kGeminiFaVoices)
                     ListTile(
                       dense: true,
@@ -135,7 +137,7 @@ class FaVoiceSheet extends StatelessWidget {
                       for (final e in ['neutral', ...kFaEmotionStyle.keys])
                         ChoiceChip(
                           key: Key('fa-emotion-$e'),
-                          label: Text(kFaEmotionFa[e] ?? e),
+                          label: Text(loc(kFaEmotionFa[e] ?? e)),
                           selected: prefs.emotion == e,
                           // tap the selected one again → back to normal
                           onSelected: (_) => prefs.emotion = prefs.emotion == e ? 'neutral' : e,
@@ -145,7 +147,7 @@ class FaVoiceSheet extends StatelessWidget {
                   if (prefs.emotion != 'neutral') ...[
                     const SizedBox(height: 8),
                     Row(children: [
-                      Expanded(child: Text('نمونهٔ حالت «${kFaEmotionFa[prefs.emotion]}»', style: dim)),
+                      Expanded(child: Text(tr('نمونهٔ حالت «${kFaEmotionFa[prefs.emotion]}»', '気持ち「${loc(kFaEmotionFa[prefs.emotion] ?? '')}」の見本'), style: dim)),
                       preview(FaEngine.gemini, prefs.geminiVoice, emotion: prefs.emotion),
                     ]),
                   ],

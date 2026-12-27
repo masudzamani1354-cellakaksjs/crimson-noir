@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 
 import 'conversation_store.dart';
+import '../../core/mode/app_side.dart';
 
 // ───────────────────────── window ─────────────────────────
 
@@ -416,11 +417,11 @@ String faClock(DateTime at, {DateTime? now}) {
   final n = (now ?? DateTime.now()).toLocal();
   final hh = l.hour.toString().padLeft(2, '0'), mm = l.minute.toString().padLeft(2, '0');
   final today = l.year == n.year && l.month == n.month && l.day == n.day;
-  return _faDigits('ساعت $hh:$mm ${today ? 'امروز' : 'فردا'}');
+  return _faDigits(tr('ساعت $hh:$mm ${today ? 'امروز' : 'فردا'}', '${today ? '今日' : '明日'} $hh:$mm'));
 }
 
 /// The honest notice when every online model is out of today's free quota.
 String quotaNoticeFa(DateTime resetAt, {DateTime? now}) =>
-    'سهمیه‌ی رایگان امروزِ همه‌ی مدل‌های آنلاین (Gemini و Gemma) تمام شده است؛ حدود ${faClock(resetAt, now: now)} (به وقت گوشی شما) دوباره باز می‌شود. '
+    trp('سهمیه‌ی رایگان امروزِ همه‌ی مدل‌های آنلاین (Gemini و Gemma) تمام شده است؛ حدود ${faClock(resetAt, now: now)} (به وقت گوشی شما) دوباره باز می‌شود. '
     'تا آن موقع ترجمه‌ی تازه‌ی آنلاین ممکن نیست. آنچه همین حالا بدون اینترنت و بدون سهمیه کار می‌کند: جمله‌هایی که قبلاً ترجمه شده‌اند از حافظه‌ی گوشی، '
-    'جستجوی واژه در واژه‌نامه‌ی آفلاین، و پخش صدای جمله‌های قبلی (ژاپنی با VOICEVOX روی دستگاه، فارسی با Piper اگر بسته‌اش نصب باشد).';
+    'جستجوی واژه در واژه‌نامه‌ی آفلاین، و پخش صدای جمله‌های قبلی (ژاپنی با VOICEVOX روی دستگاه، فارسی با Piper اگر بسته‌اش نصب باشد).', 'オンラインのモデル（Gemini と Gemma）の今日の無料回数が全部終わりました。${jaClock(resetAt)}ごろ（端末《たんまつ》の時刻）にまた使えます。それまで新しいオンライン翻訳《ほんやく》はできません。今インターネットも回数も使わずにできること：前に訳した文（端末《たんまつ》の記録）、オフライン辞書で単語をさがす、前の文の声を聞く（日本語は端末《たんまつ》の VOICEVOX、ペルシア語はパックがあれば Piper）。');

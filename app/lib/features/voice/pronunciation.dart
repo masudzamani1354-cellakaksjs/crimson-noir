@@ -15,6 +15,7 @@ import '../../audio/voice_models.dart';
 import '../../audio/voice_service.dart';
 import '../../core/models/models.dart';
 import '../../romaji/romaji_engine.dart';
+import '../../core/mode/app_side.dart';
 
 // ───────────────────────────── pitch accent / devoicing (VOICEVOX AudioQuery) ─────────────────────────────
 
@@ -40,9 +41,9 @@ class PitchPhrase {
 
   /// Persian name of the accent type.
   String get typeFa {
-    if (accent <= 1 && moras.length > 1) return 'سرافت (atamadaka): بالا روی مورای اول، بعد پایین';
-    if (accent >= moras.length) return 'بدون افت در این گروه (هیبان یا اوداکا): پایین ← بالا تا آخر';
-    return 'میان‌افت (nakadaka): افت بعد از مورای ${_faNum(accent)}';
+    if (accent <= 1 && moras.length > 1) return trp('سرافت (atamadaka): بالا روی مورای اول، بعد پایین', '頭高（atamadaka）：最初の拍《はく》が高く、あとは低い');
+    if (accent >= moras.length) return trp('بدون افت در این گروه (هیبان یا اوداکا): پایین ← بالا تا آخر', 'このグループでは下がらない（平板か尾高《おだか》）：低 → 高のまま最後まで');
+    return trp('میان‌افت (nakadaka): افت بعد از مورای ${_faNum(accent)}', '中高（nakadaka）：${accent} 拍《はく》目のあとで下がる');
   }
 }
 
@@ -79,13 +80,13 @@ List<PitchPhrase> parseAudioQuery(Map<String, dynamic> q) {
 typedef AudioQueryLoader = Future<(Map<String, dynamic>?, String?)> Function(String japanese);
 
 Future<(Map<String, dynamic>?, String?)> deviceAudioQuery(String ja) async {
-  const need = 'الگوی زیروبمی و واکه‌های بی‌واک را موتور صدای روی گوشی (VOICEVOX) می‌دهد.';
+  final need = trp('الگوی زیروبمی و واکه‌های بی‌واک را موتور صدای روی گوشی (VOICEVOX) می‌دهد.', '音の高さと無声化した母音は、端末《たんまつ》の音声エンジン（VOICEVOX）が出します。');
   try {
     final dev = VoicevoxDevice.instance;
-    if (!await dev.shipped()) return (null, '$need این نسخه‌ی برنامه موتور روی گوشی را ندارد.');
+    if (!await dev.shipped()) return (null, trp('$need این نسخه‌ی برنامه موتور روی گوشی را ندارد.', '$need このアプリには端末《たんまつ》のエンジンがありません。'));
     final inst = await dev.installedModels();
     if (!await dev.dictInstalled() || inst.isEmpty) {
-      return (null, '$need بسته‌ی «صدای آفلاین ژاپنی» را از «تنظیمات ← صدا ← بسته‌های دانلودی» دانلود کنید.');
+      return (null, tr('$need بسته‌ی «صدای آفلاین ژاپنی» را از «تنظیمات ← صدا ← بسته‌های دانلودی» دانلود کنید.', '$need「設定 → 声 → ダウンロード」から「日本語のオフライン音声」のパックを入れてください。'));
     }
     String? vvm;
     int? style;
@@ -100,12 +101,12 @@ Future<(Map<String, dynamic>?, String?)> deviceAudioQuery(String ja) async {
     }
     if (vvm == null) {
       final voices = await VoiceModels.voices(inst, modelsDir: await dev.modelsDir());
-      if (voices.isEmpty) return (null, '$need هیچ مدل صدایی روی گوشی پیدا نشد.');
+      if (voices.isEmpty) return (null, trp('$need هیچ مدل صدایی روی گوشی پیدا نشد.', '$need 端末《たんまつ》に音声モデルが見つかりません。'));
       (vvm, style) = (voices.first.vvm, voices.first.style);
     }
     return (await dev.audioQuery(ja, style!, vvm), null);
   } catch (e) {
-    return (null, 'موتور صدای روی گوشی برای الگوی زیروبمی خطا داد: $e');
+    return (null, trp('موتور صدای روی گوشی برای الگوی زیروبمی خطا داد: $e', '端末《たんまつ》の音声エンジンが音の高さでエラーになりました：$e'));
   }
 }
 
@@ -216,19 +217,19 @@ List<SpeechRule> speechRules(RomajiResult r) {
     if (t.uncertain || t.surface.trim().isEmpty || t.reading == null) continue;
     final ro = t.romaji;
     if (t.pos == '助詞') {
-      if (t.surface == 'は' && ro == 'wa') add(SpeechRule('particle', 'は', 'wa', '«は» این‌جا حرف اضافه (نشانه‌ی موضوع) است و «wa» خوانده می‌شود، نه «ha».'));
-      if (t.surface == 'へ' && ro == 'e') add(SpeechRule('particle', 'へ', 'e', '«へ» این‌جا حرف اضافه (جهت) است و «e» خوانده می‌شود، نه «he».'));
-      if (t.surface == 'を' && ro == 'o') add(SpeechRule('particle', 'を', 'o', '«を» (نشانه‌ی مفعول) «o» خوانده می‌شود.'));
+      if (t.surface == 'は' && ro == 'wa') add(SpeechRule('particle', 'は', 'wa', tr('«は» این‌جا حرف اضافه (نشانه‌ی موضوع) است و «wa» خوانده می‌شود، نه «ha».', 'ここの「は」は助詞（話題の印）なので「wa」と読みます。「ha」ではありません。')));
+      if (t.surface == 'へ' && ro == 'e') add(SpeechRule('particle', 'へ', 'e', tr('«へ» این‌جا حرف اضافه (جهت) است و «e» خوانده می‌شود، نه «he».', 'ここの「へ」は助詞（方向）なので「e」と読みます。「he」ではありません。')));
+      if (t.surface == 'を' && ro == 'o') add(SpeechRule('particle', 'を', 'o', tr('«を» (نشانه‌ی مفعول) «o» خوانده می‌شود.', '「を」（目的語の印）は「o」と読みます。')));
     }
     final longs = ro.split('').where(_macron.containsKey).toSet();
     if (longs.isNotEmpty) {
-      add(SpeechRule('long', t.surface, ro, 'واکه‌ی کشیده: ${longs.map((v) => '«$v» = ${_macron[v]}${_macron[v]}').join('، ')} — دو مورا کشیده بگویید؛ کوتاه گفتنش معنی را عوض می‌کند.'));
+      add(SpeechRule('long', t.surface, ro, trp('واکه‌ی کشیده: ${longs.map((v) => '«$v» = ${_macron[v]}${_macron[v]}').join('، ')} — دو مورا کشیده بگویید؛ کوتاه گفتنش معنی را عوض می‌کند.', 'のばす音：${longs.map((v) => '「$v」= ${_macron[v]}${_macron[v]}').join('、')} — 2拍《はく》分のばして言います。短く言うと意味が変わります。')));
     }
     if (t.surface.contains('っ') || t.surface.contains('ッ')) {
-      add(SpeechRule('sokuon', t.surface, ro, '«っ» کوچک: یک مکث کوتاه به اندازه‌ی یک مورا؛ همخوان بعدی دوتایی نوشته می‌شود.'));
+      add(SpeechRule('sokuon', t.surface, ro, trp('«っ» کوچک: یک مکث کوتاه به اندازه‌ی یک مورا؛ همخوان بعدی دوتایی نوشته می‌شود.', '小さい「っ」：1拍《はく》分の短い間です。次の子音を二つ重ねて書きます。')));
     }
     if (t.surface.contains('ん') || t.surface.contains('ン')) {
-      add(SpeechRule('n', t.surface, ro, '«ん» یک مورای کامل است (به اندازه‌ی یک هجا کشیده می‌شود)، نه فقط یک «n» گذرا.'));
+      add(SpeechRule('n', t.surface, ro, trp('«ん» یک مورای کامل است (به اندازه‌ی یک هجا کشیده می‌شود)، نه فقط یک «n» گذرا.', '「ん」はまるごと1拍《はく》です（1音分のばします）。さっと言う「n」ではありません。')));
     }
   }
   return out;
@@ -240,11 +241,11 @@ enum WordClass { particle, ending, verbAdj, noun, other }
 
 extension WordClassFa on WordClass {
   String get fa => switch (this) {
-    WordClass.particle => 'حرف اضافه',
-    WordClass.ending => 'پایانه / فعل کمکی',
-    WordClass.verbAdj => 'فعل / صفت',
-    WordClass.noun => 'اسم',
-    WordClass.other => 'دیگر',
+    WordClass.particle => tr('حرف اضافه', '助詞'),
+    WordClass.ending => trp('پایانه / فعل کمکی', '語尾《ごび》・助動詞'),
+    WordClass.verbAdj => tr('فعل / صفت', '動詞・形容詞'),
+    WordClass.noun => tr('اسم', '名詞'),
+    WordClass.other => tr('دیگر', 'その他'),
   };
   Color get color => switch (this) {
     WordClass.particle => CN.accent,

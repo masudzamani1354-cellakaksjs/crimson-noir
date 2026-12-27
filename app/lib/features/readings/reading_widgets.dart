@@ -12,6 +12,7 @@ import '../../romaji/romaji_engine.dart';
 import '../dictionary/user_store.dart';
 import 'reading_resolver.dart';
 import 'reading_senses.dart';
+import '../../core/mode/app_side.dart';
 
 /// The candidates of one ambiguous word, inline in the romaji line.
 class ReadingChoices extends StatelessWidget {
@@ -59,7 +60,7 @@ class ReadingChoices extends StatelessWidget {
       children.add(w);
     }
     return Semantics(
-      label: 'چند خوانش: ${cands.map((c) => c.romaji).join('، ')}',
+      label: tr('چند خوانش: ${cands.map((c) => c.romaji).join('، ')}', '読みが複数：${cands.map((c) => c.romaji).join('、')}'),
       child: Opacity(
         opacity: pending ? 0.7 : 1,
         child: Container(
@@ -78,9 +79,9 @@ class ReadingChoices extends StatelessWidget {
 }
 
 String confidenceFa(String c) => switch (c) {
-  'high' => 'اطمینان زیاد',
-  'medium' => 'اطمینان متوسط',
-  _ => 'اطمینان کم',
+  'high' => tr('اطمینان زیاد', '確かさ：高'),
+  'medium' => tr('اطمینان متوسط', '確かさ：中'),
+  _ => tr('اطمینان کم', '確かさ：低'),
 };
 
 /// Opens the meanings sheet for [token], starting on candidate [index].
@@ -158,7 +159,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
                     .fadeIn(duration: 250.ms)
                     .slideY(begin: 0.2),
                 const SizedBox(height: 4),
-                Text('این واژه ${_cands.length} خوانش دارد؛ هر خوانش معنی خودش را دارد.', style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.7))),
+                Text(trp('این واژه ${_cands.length} خوانش دارد؛ هر خوانش معنی خودش را دارد.', 'この言葉には読みが ${_cands.length} 通りあり、それぞれ意味が違《ちが》います。'), style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.7))),
                 const SizedBox(height: 12),
                 Directionality(
                   textDirection: TextDirection.ltr,
@@ -189,12 +190,12 @@ class _ReadingSheetState extends State<ReadingSheet> {
                 if (widget.choice != null && chosen >= 0)
                   GoldNote(
                     icon: Icons.auto_awesome_rounded,
-                    title: 'انتخاب از روی متن (هوش مصنوعی) · ${confidenceFa(widget.choice!.confidence)}',
-                    text: widget.choice!.reasonFa.isEmpty ? 'خوانش «${_cands[chosen].romaji}» با این جمله جور است.' : widget.choice!.reasonFa,
+                    title: tr('انتخاب از روی متن (هوش مصنوعی) · ${confidenceFa(widget.choice!.confidence)}', '文から選んだ読み（AI）・${confidenceFa(widget.choice!.confidence)}'),
+                    text: widget.choice!.reasonFa.isEmpty ? tr('خوانش «${_cands[chosen].romaji}» با این جمله جور است.', 'この文には読み「${_cands[chosen].romaji}」が合います。') : widget.choice!.reasonFa,
                   ).animate().fadeIn(duration: 300.ms),
                 if (widget.choice == null)
                   Text(
-                    'هنوز خوانشی از روی متن انتخاب نشده (آفلاین یا بی‌پاسخ)؛ همهٔ خوانش‌ها نشان داده می‌شوند.',
+                    tr('هنوز خوانشی از روی متن انتخاب نشده (آفلاین یا بی‌پاسخ)؛ همهٔ خوانش‌ها نشان داده می‌شوند.', '文からまだ読みを選べていません（オフラインか返事なし）。読みを全部出しています。'),
                     style: TextStyle(fontSize: 12, color: CN.accent.withValues(alpha: 0.85)),
                   ),
                 if (same) ...[
@@ -207,7 +208,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
                       children: [
                         Icon(Icons.done_all_rounded, color: CN.accent, size: 18),
                         SizedBox(width: 8),
-                        Text('همه یک معنی دارند', style: TextStyle(color: CN.accent, fontWeight: FontWeight.w700)),
+                        Text(tr('همه یک معنی دارند', 'どれも同じ意味'), style: TextStyle(color: CN.accent, fontWeight: FontWeight.w700)),
                       ],
                     ),
                   ).animate().fadeIn().scaleXY(begin: 0.95),
@@ -222,7 +223,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
                   child: KeyedSubtree(key: ValueKey(_sel), child: _meanings(_sel, senses)),
                 ),
                 const SizedBox(height: 14),
-                Text('منبع معنی‌ها: JMdict (EDRDG). معنی‌های فارسی ترجمهٔ هوش مصنوعی‌اند.', style: TextStyle(fontSize: 11, color: CN.text.withValues(alpha: 0.5))),
+                Text(tr('منبع معنی‌ها: JMdict (EDRDG). معنی‌های فارسی ترجمهٔ هوش مصنوعی‌اند.', '意味の出典：JMdict（EDRDG）。ペルシア語の意味はAIの訳です。'), style: TextStyle(fontSize: 11, color: CN.text.withValues(alpha: 0.5))),
               ],
             ),
           ),
@@ -240,7 +241,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
       children: [
         Row(
           children: [
-            Text('معنی‌های ', style: TextStyle(color: CN.text.withValues(alpha: 0.8))),
+            Text(tr('معنی‌های ', '意味：'), style: TextStyle(color: CN.text.withValues(alpha: 0.8))),
             Directionality(textDirection: TextDirection.ltr, child: Text(c.romaji, style: TextStyle(fontWeight: FontWeight.w700, color: CN.accent))),
             const SizedBox(width: 6),
             Text('(${c.lemma})', style: JaText.style(size: 13, color: CN.text.withValues(alpha: 0.7))),
@@ -256,7 +257,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TagChip('فارسی · هوش مصنوعی', color: CN.primary, icon: Icons.auto_awesome_rounded),
+                TagChip(tr('فارسی · هوش مصنوعی', 'ペルシア語・AI'), color: CN.primary, icon: Icons.auto_awesome_rounded),
                 const SizedBox(height: 6),
                 Text(gloss, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               ],
@@ -266,7 +267,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
           const Padding(padding: EdgeInsets.all(12), child: Center(child: CNLoader()))
         else if (list == null || list.isEmpty)
           Text(
-            gloss == null ? 'معنی این خوانش در فرهنگ آفلاین پیدا نشد (فرهنگ هنوز آماده نیست یا این خوانش در آن نیست).' : 'معنی‌های انگلیسی این خوانش در فرهنگ آفلاین پیدا نشد.',
+            gloss == null ? tr('معنی این خوانش در فرهنگ آفلاین پیدا نشد (فرهنگ هنوز آماده نیست یا این خوانش در آن نیست).', 'この読みの意味はオフライン辞書にありませんでした（辞書の準備がまだか、この読みが入っていません）。') : tr('معنی‌های انگلیسی این خوانش در فرهنگ آفلاین پیدا نشد.', 'この読みの英語の意味はオフライン辞書にありませんでした。'),
             style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.7)),
           )
         else
@@ -295,8 +296,8 @@ class _ReadingSheetState extends State<ReadingSheet> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (fa != null && fa.isNotEmpty) ...[
-                  Text(fa.join('، '), style: const TextStyle(fontSize: 14.5, height: 1.6)),
-                  Text('ترجمهٔ هوش مصنوعی', style: TextStyle(fontSize: 10.5, color: CN.primaryText.withValues(alpha: 0.85))),
+                  Text(fa.join(tr('، ', '、')), style: const TextStyle(fontSize: 14.5, height: 1.6)),
+                  Text(tr('ترجمهٔ هوش مصنوعی', 'AIの訳'), style: TextStyle(fontSize: 10.5, color: CN.primaryText.withValues(alpha: 0.85))),
                 ] else
                   Directionality(
                     textDirection: TextDirection.ltr,
@@ -433,13 +434,13 @@ class _AmbiguousRomajiLineState extends State<AmbiguousRomajiLine> {
             padding: const EdgeInsets.only(top: 2),
             child: Text(
               anyChosen
-                  ? 'واژه‌های طلایی چند خوانش دارند؛ خوانش پررنگ را هوش مصنوعی از روی متن انتخاب کرده. روی هر خوانش بزنید تا معنی‌اش را ببینید.'
-                  : 'واژه‌های طلایی چند خوانش دارند و هیچ‌کدام حدس زده نشده؛ روی هر خوانش بزنید تا معنی‌اش را ببینید.',
+                  ? tr('واژه‌های طلایی چند خوانش دارند؛ خوانش پررنگ را هوش مصنوعی از روی متن انتخاب کرده. روی هر خوانش بزنید تا معنی‌اش را ببینید.', '金色の言葉は読みが複数あります。太字の読みはAIが文から選んだものです。読みをタップすると意味が出ます。')
+                  : tr('واژه‌های طلایی چند خوانش دارند و هیچ‌کدام حدس زده نشده؛ روی هر خوانش بزنید تا معنی‌اش را ببینید.', '金色の言葉は読みが複数あり、どれも推測していません。読みをタップすると意味が出ます。'),
               style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.85)),
             ),
           ),
         if (widget.showLegend && widget.result.hasUncertain)
-          Text('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', style: TextStyle(fontSize: 11, color: CN.primaryText.withValues(alpha: 0.85))),
+          Text(tr('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', '赤い部分は読みが決まっていません。推測はしていません。'), style: TextStyle(fontSize: 11, color: CN.primaryText.withValues(alpha: 0.85))),
       ],
     );
   }

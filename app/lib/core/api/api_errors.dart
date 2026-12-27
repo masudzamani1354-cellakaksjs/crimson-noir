@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 
+import '../mode/app_side.dart';
+
 /// Error kinds shared with the backend (see ARCHITECTURE.md "Error kinds").
 enum ApiErrorKind {
   offline(
@@ -97,11 +99,16 @@ enum ApiErrorKind {
   cancelled('cancelled', 'لغو شد', 'درخواست لغو شد.', ''),
   unknown('unknown', 'خطای ناشناخته', 'خطای پیش‌بینی‌نشده‌ای رخ داد.', 'دوباره امتحان کنید. جزئیات در گزارش‌ها ثبت شده است.');
 
-  const ApiErrorKind(this.code, this.titleFa, this.reasonFa, this.fixFa);
+  const ApiErrorKind(this.code, this._titleFa, this._reasonFa, this._fixFa);
   final String code;
-  final String titleFa;
-  final String reasonFa;
-  final String fixFa;
+  final String _titleFa;
+  final String _reasonFa;
+  final String _fixFa;
+
+  /// Texts in the side's language (Persian, or plain Japanese on the Japanese-speaker side).
+  String get titleFa => loc(_titleFa);
+  String get reasonFa => loc(_reasonFa);
+  String get fixFa => loc(_fixFa);
 
   static ApiErrorKind fromCode(String? code) {
     if (code == null) return ApiErrorKind.unknown;
@@ -131,11 +138,12 @@ class ApiException implements Exception {
   final String? messageRaw;
   final String? endpoint;
 
-  String get displayFa => (messageFa != null && messageFa!.trim().isNotEmpty) ? messageFa! : kind.reasonFa;
+  /// The server writes its messages in Persian; the Japanese-speaker side shows the kind's own Japanese text.
+  String get displayFa => (!isJaSide && messageFa != null && messageFa!.trim().isNotEmpty) ? messageFa! : kind.reasonFa;
   /// One line for an inline error: «عنوان: توضیح».
   String get summaryFa => '${kind.titleFa}: $displayFa';
 
-  String get displayFixFa => (fixFa != null && fixFa!.trim().isNotEmpty) ? fixFa! : kind.fixFa;
+  String get displayFixFa => (!isJaSide && fixFa != null && fixFa!.trim().isNotEmpty) ? fixFa! : kind.fixFa;
 
   @override
   String toString() => 'ApiException(${kind.code}, http=$httpStatus, $messageRaw)';

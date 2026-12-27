@@ -14,6 +14,7 @@ import 'fa/fa_voices.dart';
 import 'fa/piper_device.dart';
 import 'irodori_pack.dart';
 import '../core/platform/desktop.dart';
+import '../core/mode/app_side.dart';
 
 enum PackFileKind { openJtalkDict, vvm, mecariModel, irodoriPack, piperFa }
 
@@ -27,13 +28,19 @@ class PackFile {
 }
 
 class DownloadPack {
-  const DownloadPack({required this.id, required this.titleFa, required this.descFa, required this.files, this.icon});
+  const DownloadPack({required this.id, required String titleFa, required String descFa, required this.files, this.icon, this.titleJa, this.descJa})
+      : _titleFa = titleFa,
+        _descFa = descFa;
   final String id;
 
   /// Card icon (default: the voice icon).
   final IconData? icon;
-  final String titleFa;
-  final String descFa;
+  final String _titleFa, _descFa;
+
+  /// Plain-Japanese texts for the Japanese-speaker side (ruby 《》 rendered as 漢字（かな）).
+  final String? titleJa, descJa;
+  String get titleFa => isJaSide && titleJa != null ? plainRuby(titleJa!) : _titleFa;
+  String get descFa => isJaSide && descJa != null ? plainRuby(descJa!) : _descFa;
   final List<PackFile> files;
   int get bytes => files.fold(0, (a, f) => a + f.bytes);
 }
@@ -45,6 +52,8 @@ final List<DownloadPack> kDownloadPacks = [
   DownloadPack(
     id: voicePackId,
     titleFa: 'صدای آفلاین ژاپنی',
+    titleJa: '日本語のオフライン音声',
+    descJa: '端末《たんまつ》で動く VOICEVOX：発音の辞書 Open JTalk と、音声モデル 0.vvm・15.vvm（6人・20スタイル：四国めたん、ずんだもん、春日部つむぎ、雨晴はう、青山龍星、小夜/SAYO）。どんな文でもインターネットなしで読めます。ほかのモデルは「設定 → 声 → 音声モデル」から。ダウンロードした声は全部「声をえらぶ」に出ます。',
     descFa: 'موتور VOICEVOX $onDeviceFa: واژه‌نامه‌ی تلفظ Open JTalk + دو مدل صدای 0.vvm و 15.vvm با ۶ شخصیت و ۲۰ سبک (四国めたん، ずんだもん، 春日部つむぎ، 雨晴はう، 青山龍星، 小夜/SAYO). هر جمله‌ای، بدون اینترنت. مدل‌های بیشتر: «تنظیمات ← صدا ← مدل‌های صدا»؛ همه‌ی صداهای دانلودشده در «انتخاب صدا» می‌آیند.',
     files: [
       PackFile(
@@ -73,6 +82,8 @@ final List<DownloadPack> kDownloadPacks = [
   DownloadPack(
     id: mecariPackId,
     titleFa: 'خوانش و آکسان آفلاین (Mecari)',
+    titleJa: 'オフラインの読みとアクセント（Mecari）',
+    descJa: 'Google Mecari の公式モデル（readings_pitch、models-20261223、Apache-2.0）：訳した文や自分の文など、自由な文の漢字のふりがなと音の高さ（アクセント）を、端末《たんまつ》でインターネットなしで出します。アプリの中のレッスンや会話は、これがなくても読みがついています。',
     descFa: 'مدل رسمی Google Mecari (readings_pitch، انتشار models-20261223، مجوز Apache-2.0): فوریگانای کانجی‌ها و الگوی زیر و بمی (آکسان) برای متن‌های آزاد مثل نتیجه‌ی ترجمه و «جمله‌ی خودم»، $onDeviceFa و بدون اینترنت. درس‌ها و گفت‌وگوهای داخل برنامه بدون این دانلود هم خوانش دارند.',
     icon: Icons.translate_rounded,
     files: [
@@ -88,6 +99,8 @@ final List<DownloadPack> kDownloadPacks = [
   DownloadPack(
     id: irodoriPackId,
     titleFa: 'گفت‌وگوها با Irodori',
+    titleJa: 'Irodori で会話',
+    descJa: 'Irodori-TTS v5-Small（MIT ライセンス）の声で、用意された会話の文を、文ごとの気持ちをこめて読みます（使うのはモデルが公式に用意した設定だけ：声と話し方の説明＋気持ちのラベル）。11.9億パラメーターのモデルは端末《たんまつ》では動かないので、音声は前もって作ってあります。どの文も Whisper で聞き取りを確かめ、聞き取りにくいものやこわれたものは外しました。自由な文はこれまでどおり VOICEVOX で読みます。入れたあとは「設定 → 声」か、声をえらぶ画面のエンジン「Irodori」から。',
     descFa: 'صدای Irodori-TTS v5-Small (مجوز MIT) برای جمله‌های گفت‌وگوهای آماده، با حالت احساسی هر جمله (فقط کنترل‌های مستند خود مدل: توضیح صدا و سبک + برچسب حالت). این مدل ۱٫۱۹ میلیارد پارامتری $onDeviceFa اجرا نمی‌شود، پس کلیپ‌ها از قبل ساخته شده‌اند: خوانش هر جمله با Whisper بررسی شده و کلیپ‌های نامفهوم یا خراب کنار گذاشته شده‌اند. متن آزاد همچنان با VOICEVOX خوانده می‌شود. بعد از نصب: «تنظیمات ← صدا» یا موتور «Irodori» در انتخاب صدا.',
     icon: Icons.record_voice_over_rounded,
     files: [
@@ -111,6 +124,8 @@ const irodoriPackId = 'irodori-dialogues';
 DownloadPack piperPack(PiperVoice v) => DownloadPack(
       id: v.packId,
       titleFa: 'صدای آفلاین فارسی: ${v.nameFa}',
+      titleJa: 'ペルシア語のオフライン音声：${v.nameFa}',
+      descJa: '端末《たんまつ》で動く Piper。無料で回数の制限なし、インターネットもいりません。${v.noteFa}。ふつうの話し方だけです（このモデルには気持ちの表現がありません）。ライセンス：${v.licenseFa}。エンジン：sherpa-onnx と espeak-ng。',
       descFa: 'Piper $onDeviceFa، رایگان و بی‌محدودیت، بدون اینترنت. ${v.noteFa}. فقط لحن عادی (این مدل‌ها حالت احساسی ندارند). مجوز: ${v.licenseFa}. موتور: sherpa-onnx با espeak-ng.',
       icon: Icons.record_voice_over_outlined,
       files: [PackFile(kind: PackFileKind.piperFa, name: v.id, url: v.url, bytes: v.bytes, sha256: v.sha256)],

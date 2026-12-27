@@ -39,6 +39,7 @@ import 'voice_descriptions.dart';
 import 'voice_models.dart';
 import 'voice_policy.dart';
 import 'voice_prefs.dart';
+import '../core/mode/app_side.dart';
 
 part 'fa/fa_speak_part.dart';
 
@@ -456,7 +457,7 @@ class VoiceService extends ChangeNotifier {
     if (r.lang == 'fa') return _speakFa(r);
     if (_persian.hasMatch(r.text)) {
       // Persian is text-only by the user's rule.
-      state.value = Playback(key: r.key, error: 'متن فارسی خوانده نمی‌شود.');
+      state.value = Playback(key: r.key, error: tr('متن فارسی خوانده نمی‌شود.', 'ペルシア語の文は読みません。'));
       return;
     }
     if (state.value.key == r.key && state.value.loading) return; // never start the same item twice
@@ -489,10 +490,10 @@ class VoiceService extends ChangeNotifier {
         return;
       }
       _notice = lib.isEmpty
-          ? 'بسته‌ی Irodori نصب نیست («تنظیمات ← بسته‌های دانلودی»)؛ این جمله با موتور همیشگی خوانده شد.'
+          ? tr('بسته‌ی Irodori نصب نیست («تنظیمات ← بسته‌های دانلودی»)؛ این جمله با موتور همیشگی خوانده شد.', 'Irodori のパックが入っていません（「設定 → ダウンロード」）。この文はいつものエンジンで読みました。')
           : r.clipId == null
-              ? 'Irodori فقط جمله‌های آماده‌ی گفت‌وگوها را دارد (متن آزاد روی گوشی ساخته نمی‌شود)؛ این جمله با موتور همیشگی خوانده شد.'
-              : 'برای این جمله کلیپ Irodori نیست (در بررسی کیفیت کنار گذاشته شده یا جزو گفت‌وگوها نیست)؛ با موتور همیشگی خوانده شد.';
+              ? trp('Irodori فقط جمله‌های آماده‌ی گفت‌وگوها را دارد (متن آزاد روی گوشی ساخته نمی‌شود)؛ این جمله با موتور همیشگی خوانده شد.', 'Irodori にあるのは用意された会話の文だけです（自由な文は端末《たんまつ》では作れません）。この文はいつものエンジンで読みました。')
+              : tr('برای این جمله کلیپ Irodori نیست (در بررسی کیفیت کنار گذاشته شده یا جزو گفت‌وگوها نیست)؛ با موتور همیشگی خوانده شد.', 'この文には Irodori の音声がありません（品質チェックで外したか、会話に入っていない文です）。いつものエンジンで読みました。');
       if (engine == VoiceEngine.irodori) engine = VoiceEngine.auto;
     }
 
@@ -619,7 +620,7 @@ class VoiceService extends ChangeNotifier {
         errors.add('phone: $e');
       }
     }
-    state.value = Playback(key: r.key, error: errors.isEmpty ? 'هیچ صدایی در دسترس نیست (صدای جایگزین خاموش است).' : 'پخش نشد: ${errors.join(' · ')}');
+    state.value = Playback(key: r.key, error: errors.isEmpty ? tr('هیچ صدایی در دسترس نیست (صدای جایگزین خاموش است).', '使える声がありません（代わりの声はオフです）。') : tr('پخش نشد: ${errors.join(' · ')}', '再生できませんでした：${errors.join('・')}'));
   }
 
   /// One piece of a long text. With [only] null, made by the first engine that answers, in the same order as
@@ -726,7 +727,7 @@ class VoiceService extends ChangeNotifier {
           piece = await make(i + 1); // one retry, same engine
         } catch (e) {
           if (gen != _gen) return true;
-          state.value = Playback(key: r.key, engine: first.engine, error: 'پخش از «${chunks[i + 1]}» به بعد با ${_engineFa(first.engine)} ممکن نشد: $e');
+          state.value = Playback(key: r.key, engine: first.engine, error: tr('پخش از «${chunks[i + 1]}» به بعد با ${_engineFa(first.engine)} ممکن نشد: $e', '「${chunks[i + 1]}」から先は ${_engineFa(first.engine)} で再生できませんでした：$e'));
           return true;
         }
       }
@@ -787,13 +788,13 @@ class VoiceService extends ChangeNotifier {
   /// reported in Persian ([VoiceModelMissing]); another voice never stands in.
   Future<VvResult> _vvDevice(String text, VoiceSlot slot, String emotion, double rate) async {
     _deviceShipped ??= await VoicevoxDevice.instance.shipped();
-    if (_deviceShipped != true) throw StateError('این نسخه موتور روی گوشی ندارد');
+    if (_deviceShipped != true) throw StateError(trp('این نسخه موتور روی گوشی ندارد', 'このアプリには端末《たんまつ》のエンジンがありません'));
     final installed = await VoicevoxDevice.instance.installedModels();
     final n = slot.emotion('neutral');
     final e = realStyleFor(slot, emotion);
     if (!installed.contains(e.vvm)) {
-      final styleFa = emotion == 'neutral' || e == n ? '' : ' (حالت «${catalog.emotionsFa[emotion] ?? emotion}»)';
-      throw VoiceModelMissing('مدل صدای ${slot.speaker}$styleFa روی گوشی نیست؛ از «بسته‌های دانلودی» دانلودش کنید. صدای دیگری جایش پخش نمی‌شود.');
+      final styleFa = emotion == 'neutral' || e == n ? '' : tr(' (حالت «${catalog.emotionsFa[emotion] ?? emotion}»)', '（気持ち「${catalog.emotionsFa[emotion] ?? emotion}」）');
+      throw VoiceModelMissing(trp('مدل صدای ${slot.speaker}$styleFa روی گوشی نیست؛ از «بسته‌های دانلودی» دانلودش کنید. صدای دیگری جایش پخش نمی‌شود.', '${slot.speaker}$styleFa の音声モデルが端末《たんまつ》にありません。「ダウンロード」から入れてください。代わりに別の声で流すことはしません。'));
     }
     // the character's own base prosody (the slot's voice design), the same for every style
     final prosody = VvProsody(speed: n.speed * rate, pitch: n.pitch, intonation: n.intonation, volume: n.volume, pause: n.pause);
@@ -804,19 +805,19 @@ class VoiceService extends ChangeNotifier {
   /// catalog's full presets on a plain voice), its DSP is added in [_playWav].
   Future<VvResult> _vvPack(String text, PackVoice v, String emotion, double rate) async {
     _deviceShipped ??= await VoicevoxDevice.instance.shipped();
-    if (_deviceShipped != true) throw StateError('این نسخه موتور روی گوشی ندارد');
+    if (_deviceShipped != true) throw StateError(trp('این نسخه موتور روی گوشی ندارد', 'このアプリには端末《たんまつ》のエンジンがありません'));
     final installed = await VoicevoxDevice.instance.installedModels();
-    if (!installed.contains(v.vvm)) throw VoiceModelMissing('مدل ${v.speaker} (${v.styleName}) روی گوشی نیست');
+    if (!installed.contains(v.vvm)) throw VoiceModelMissing(trp('مدل ${v.speaker} (${v.styleName}) روی گوشی نیست', '${v.speaker}（${v.styleName}）のモデルが端末《たんまつ》にありません'));
     return _cachedTts(text, v.style, v.vvm, VvProsody(speed: rate));
   }
 
   /// «ترکیب دو حالت»: both styles from one AudioQuery, morphed with WORLD on the phone (disk-cached like [_cachedTts]).
   Future<VvResult> _vvMix(String text, PackVoice v, PackMix m, String emotion, double rate) async {
     _deviceShipped ??= await VoicevoxDevice.instance.shipped();
-    if (_deviceShipped != true) throw StateError('این نسخه موتور روی گوشی ندارد');
+    if (_deviceShipped != true) throw StateError(trp('این نسخه موتور روی گوشی ندارد', 'このアプリには端末《たんまつ》のエンジンがありません'));
     final installed = await VoicevoxDevice.instance.installedModels();
-    if (!installed.contains(v.vvm)) throw StateError('مدل ${v.vvm} روی گوشی نیست');
-    if (!installed.contains(m.voice.vvm)) throw StateError('مدل ${m.voice.vvm} روی گوشی نیست');
+    if (!installed.contains(v.vvm)) throw StateError(trp('مدل ${v.vvm} روی گوشی نیست', 'モデル ${v.vvm} が端末《たんまつ》にありません'));
+    if (!installed.contains(m.voice.vvm)) throw StateError(trp('مدل ${m.voice.vvm} روی گوشی نیست', 'モデル ${m.voice.vvm} が端末《たんまつ》にありません'));
     final pr = VvProsody(speed: rate);
     final disk = await _diskCache();
     final plan = await readingPlan(text);
@@ -882,7 +883,7 @@ class VoiceService extends ChangeNotifier {
     final j = await api!.tts({'text': text, 'voice': slot.geminiVoice ?? 'ja-jp-assistant-4', 'style': _geminiStyle[emotion] ?? '', 'model': model, 'lang': lang});
     final bytes = base64Decode(j['audio_b64'] as String);
     // a provider that silently left words out is not cached, and the caller falls back to a full engine
-    if (looksTruncated(text, decodeWavDurationMs(bytes))) throw StateError('صدای آنلاین بخشی از متن را نخواند');
+    if (looksTruncated(text, decodeWavDurationMs(bytes))) throw StateError(tr('صدای آنلاین بخشی از متن را نخواند', 'オンラインの声が文の一部を読みませんでした'));
     memCache.put('gemini:$key', CachedAudio(bytes, const []));
     unawaited(f.writeAsBytes(bytes).then((_) => _pruneOnline(dir), onError: (_) {}));
     return bytes;
@@ -898,7 +899,7 @@ class VoiceService extends ChangeNotifier {
     final j = await (api! as NeuralVoiceApi).ttsNeural({'text': text, 'voice': voice, 'rate': ((rate - 1) * 100).round()});
     final bytes = base64Decode(j['audio_b64'] as String);
     // MP3 at 48 kbit/s: a reply far too short for the text means words were dropped → fall back, never cache it
-    if (looksTruncated(text, bytes.length * 8 ~/ 48)) throw StateError('صدای آنلاین بخشی از متن را نخواند');
+    if (looksTruncated(text, bytes.length * 8 ~/ 48)) throw StateError(tr('صدای آنلاین بخشی از متن را نخواند', 'オンラインの声が文の一部を読みませんでした'));
     memCache.put(key, CachedAudio(bytes, const []));
     unawaited(() async {
       try {
@@ -1007,7 +1008,7 @@ class VoiceService extends ChangeNotifier {
 
   Future<void> _phone(int gen, SpeakRequest r, double rate, {required bool fallback}) async {
     // Linux has no flutter_tts implementation (no system speech engine API); say so instead of a plugin error.
-    if (_tts == null && hostOs == 'linux') throw StateError('لینوکس موتور گفتار سیستمی ندارد');
+    if (_tts == null && hostOs == 'linux') throw StateError(tr('لینوکس موتور گفتار سیستمی ندارد', 'Linux にはシステムの読み上げがありません'));
     final t = _tts ??= FlutterTts();
     await t.setLanguage(r.lang == 'en' ? 'en-US' : 'ja-JP');
     await t.setSpeechRate(0.5 * rate);
@@ -1027,7 +1028,7 @@ class VoiceService extends ChangeNotifier {
     state.value = Playback(key: r.key, loading: false, playing: true, engine: 'phone', fallback: fallback || _notice != null, notice: _notice);
     _markFirstSound('phone');
     final res = await t.speak(r.text);
-    if (res != 1 && res != null && res != true) throw StateError('TTS گوشی پاسخ نداد');
+    if (res != 1 && res != null && res != true) throw StateError(trp('TTS گوشی پاسخ نداد', '端末《たんまつ》の読み上げが応答しませんでした'));
   }
 
   @override

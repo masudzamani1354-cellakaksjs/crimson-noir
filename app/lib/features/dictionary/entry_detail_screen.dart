@@ -14,6 +14,7 @@ import 'dict_db.dart';
 import 'dict_widgets.dart';
 import '../../audio/widgets/fa_speak.dart';
 import 'user_store.dart';
+import '../../core/mode/app_side.dart';
 
 class EntryDetailScreen extends StatelessWidget {
   const EntryDetailScreen({super.key, required this.entryId});
@@ -22,11 +23,11 @@ class EntryDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('جزئیات واژه'), actions: const [VoiceMenuButton()]),
+      appBar: AppBar(title: Text(tr('جزئیات واژه', '単語のくわしい内容')), actions: const [VoiceMenuButton()]),
       body: DictGate(
         builder: (context, db, user) {
           final e = db.entry(entryId);
-          if (e == null) return const EmptyState(icon: Icons.help_outline, title: 'این واژه در واژه‌نامه نیست');
+          if (e == null) return EmptyState(icon: Icons.help_outline, title: tr('این واژه در واژه‌نامه نیست', 'この単語は辞書にありません'));
           return _EntryBody(entry: e, db: db, user: user);
         },
       ),
@@ -90,8 +91,8 @@ class _EntryBodyState extends State<_EntryBody> {
       if (mounted) {
         setState(
           () => _faError = offline
-              ? 'آفلاین هستید؛ معنی فارسی هوش مصنوعی بعداً با اینترنت گرفته می‌شود.'
-              : 'معنی فارسی هوش مصنوعی گرفته نشد (اتصال یا سرور).',
+              ? tr('آفلاین هستید؛ معنی فارسی هوش مصنوعی بعداً با اینترنت گرفته می‌شود.', 'オフラインです。ペルシア語の意味（AI）はインターネットにつながってから取ります。')
+              : tr('معنی فارسی هوش مصنوعی گرفته نشد (اتصال یا سرور).', 'ペルシア語の意味（AI）を取れませんでした（接続かサーバー）。'),
         );
       }
     } finally {
@@ -167,11 +168,11 @@ class _EntryBodyState extends State<_EntryBody> {
                         onChanged: (v) {
                           Haptics.medium();
                           widget.user.setFavorite(e.id, v);
-                          showCnSnack(context, v ? 'به واژه‌های من اضافه شد' : 'از واژه‌های من حذف شد');
+                          showCnSnack(context, v ? tr('به واژه‌های من اضافه شد', 'わたしの単語に追加しました') : tr('از واژه‌های من حذف شد', 'わたしの単語から外しました'));
                         },
                       ),
                       IconButton(
-                        tooltip: 'افزودن به مجموعه',
+                        tooltip: tr('افزودن به مجموعه', '単語帳に追加'),
                         icon: Icon(Icons.playlist_add_rounded, color: CN.textDim),
                         onPressed: () => showCollectionsSheet(context, widget.user, e.id),
                       ),
@@ -184,7 +185,7 @@ class _EntryBodyState extends State<_EntryBody> {
                 spacing: 6,
                 runSpacing: 6,
                 children: [
-                  if (e.common) TagChip('رایج', color: CN.accent, icon: Icons.star_rounded),
+                  if (e.common) TagChip(tr('رایج', 'よく使う'), color: CN.accent, icon: Icons.star_rounded),
                   if (e.jlpt != null) TagChip(jlptLabel(e.jlpt!), color: CN.primary),
                   for (final m in allMisc) MiscChip(m, en: tags[m]),
                 ],
@@ -194,8 +195,8 @@ class _EntryBodyState extends State<_EntryBody> {
                 spacing: 8,
                 runSpacing: 8,
                 children: [
-                  CopyButton(text: e.headword, label: 'واژه', compact: true),
-                  if (e.romaji != null) CopyButton(text: e.romaji!, label: 'روماجی', compact: true),
+                  CopyButton(text: e.headword, label: tr('واژه', '単語'), compact: true),
+                  if (e.romaji != null) CopyButton(text: e.romaji!, label: tr('روماجی', 'ローマ字'), compact: true),
                 ],
               ),
             ],
@@ -214,18 +215,18 @@ class _EntryBodyState extends State<_EntryBody> {
                 children: [
                   Icon(Icons.auto_awesome_rounded, color: CN.accent, size: 18),
                   const SizedBox(width: 8),
-                  const Expanded(
-                    child: Text('معنی فارسی', style: TextStyle(fontWeight: FontWeight.w800)),
+                  Expanded(
+                    child: Text(tr('معنی فارسی', 'ペルシア語の意味'), style: TextStyle(fontWeight: FontWeight.w800)),
                   ),
                   if (_fa != null)
                     IconButton(
-                      tooltip: 'دریافت دوباره',
+                      tooltip: tr('دریافت دوباره', '取り直す'),
                       icon: Icon(Icons.refresh_rounded, size: 20, color: CN.textDim),
                       onPressed: _loadingFa ? null : _fetchPersian,
                     ),
                 ],
               ),
-              Text('ترجمه هوش مصنوعی از JMdict', style: TextStyle(fontSize: 11.5, color: CN.accent.withValues(alpha: 0.85))),
+              Text(tr('ترجمه هوش مصنوعی از JMdict', 'JMdict からのAI訳'), style: TextStyle(fontSize: 11.5, color: CN.accent.withValues(alpha: 0.85))),
               const SizedBox(height: 10),
               if (_loadingFa) const SkeletonCard(lines: 3, title: false),
               if (!_loadingFa && _fa != null) ...[
@@ -246,7 +247,7 @@ class _EntryBodyState extends State<_EntryBody> {
                         ),
                         Expanded(
                           child: Text(
-                            ((s['meanings_fa'] as List?) ?? const []).join('، '),
+                            ((s['meanings_fa'] as List?) ?? const []).join(tr('، ', '、')),
                             style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w600),
                           ),
                         ),
@@ -269,7 +270,7 @@ class _EntryBodyState extends State<_EntryBody> {
                     TextButton(
                       style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                       onPressed: _fetchPersian,
-                      child: const Text('تلاش دوباره'),
+                      child: Text(tr('تلاش دوباره', 'もう一度')),
                     ),
                   ],
                 ),
@@ -277,7 +278,7 @@ class _EntryBodyState extends State<_EntryBody> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Text(
-                    'معنی فارسی هر کاربرد در بخش «معانی» پایین آمده (ترجمه‌ی ماشینی، بدون اینترنت). برای خلاصه، یادداشت کاربرد و ترجمه‌ی نمونه‌جمله‌ها:',
+                    trp('معنی فارسی هر کاربرد در بخش «معانی» پایین آمده (ترجمه‌ی ماشینی، بدون اینترنت). برای خلاصه، یادداشت کاربرد و ترجمه‌ی نمونه‌جمله‌ها:', '使い方ごとのペルシア語の意味は、下の「意味」にあります（機械翻訳《きかいほんやく》・インターネットなし）。まとめ・使い方のメモ・例文の訳はこちら：'),
                     style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.6),
                   ),
                 ),
@@ -287,7 +288,7 @@ class _EntryBodyState extends State<_EntryBody> {
                   child: OutlinedButton.icon(
                     onPressed: AppServices.isReady ? _fetchPersian : null,
                     icon: const Icon(Icons.translate_rounded, size: 18),
-                    label: Text(e.hasOfflineFa ? 'توضیح فارسی هوش مصنوعی' : 'دریافت معنی فارسی'),
+                    label: Text(e.hasOfflineFa ? tr('توضیح فارسی هوش مصنوعی', 'ペルシア語の説明（AI）') : tr('دریافت معنی فارسی', 'ペルシア語の意味を取る')),
                   ),
                 ),
             ],
@@ -297,8 +298,8 @@ class _EntryBodyState extends State<_EntryBody> {
 
         // ---------------------------------------------------------------- senses (JMdict)
         CollapsibleSection(
-          title: e.senses.any((s) => s.glossFa != null) || _faSenses.isNotEmpty ? 'معانی (فارسی، با انگلیسی JMdict)' : 'معانی (JMdict، انگلیسی)',
-          letter: e.senses.any((s) => s.glossFa != null) || _faSenses.isNotEmpty ? 'فا' : 'EN',
+          title: e.senses.any((s) => s.glossFa != null) || _faSenses.isNotEmpty ? tr('معانی (فارسی، با انگلیسی JMdict)', '意味（ペルシア語・JMdict の英語つき）') : tr('معانی (JMdict، انگلیسی)', '意味（JMdict・英語）'),
+          letter: e.senses.any((s) => s.glossFa != null) || _faSenses.isNotEmpty ? tr('فا', 'ペ') : 'EN',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [for (final s in e.senses) _SenseView(sense: s, tags: tags, fa: _faFor(s.ord), db: widget.db)],
@@ -311,7 +312,7 @@ class _EntryBodyState extends State<_EntryBody> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: CollapsibleSection(
-              title: 'شکل‌های نوشتاری و خوانش‌ها',
+              title: tr('شکل‌های نوشتاری و خوانش‌ها', '書き方と読み'),
               initiallyExpanded: false,
               child: Wrap(
                 spacing: 8,
@@ -329,10 +330,10 @@ class _EntryBodyState extends State<_EntryBody> {
                           if (f.romaji != null) Text(f.romaji!, style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
                           for (final inf in f.info)
                             Text(
-                              formInfoFa[inf] ?? tags[inf] ?? inf,
+                              formInfoFa[inf] != null ? loc(formInfoFa[inf]!) : (tags[inf] ?? inf),
                               style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.9)),
                             ),
-                          if (f.common) Text('رایج', style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.9))),
+                          if (f.common) Text(tr('رایج', 'よく使う'), style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.9))),
                         ],
                       ),
                     ),
@@ -346,18 +347,18 @@ class _EntryBodyState extends State<_EntryBody> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: CollapsibleSection(
-              title: 'هم‌معنی / مرتبط و متضاد',
+              title: tr('هم‌معنی / مرتبط و متضاد', '同じ意味・関係のある言葉と反対の言葉'),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   if (xrefs.isNotEmpty) ...[
-                    Text('مرتبط یا هم‌معنی (ارجاع JMdict)', style: TextStyle(fontSize: 12, color: CN.textDim)),
+                    Text(tr('مرتبط یا هم‌معنی (ارجاع JMdict)', '関係のある言葉・同じ意味の言葉（JMdict の参照）'), style: TextStyle(fontSize: 12, color: CN.textDim)),
                     const SizedBox(height: 6),
                     _RefChips(refs: xrefs, db: widget.db, color: CN.text),
                   ],
                   if (ants.isNotEmpty) ...[
                     const SizedBox(height: 10),
-                    Text('متضاد', style: TextStyle(fontSize: 12, color: CN.textDim)),
+                    Text(tr('متضاد', '反対の言葉'), style: TextStyle(fontSize: 12, color: CN.textDim)),
                     const SizedBox(height: 6),
                     _RefChips(refs: ants, db: widget.db, color: CN.primary),
                   ],
@@ -371,7 +372,7 @@ class _EntryBodyState extends State<_EntryBody> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: CollapsibleSection(
-              title: 'نمونه‌جمله‌ها (Tatoeba)',
+              title: tr('نمونه‌جمله‌ها (Tatoeba)', '例文（Tatoeba）'),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -407,7 +408,7 @@ class _EntryBodyState extends State<_EntryBody> {
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
             child: CollapsibleSection(
-              title: 'کانجی‌های این واژه',
+              title: tr('کانجی‌های این واژه', 'この単語の漢字'),
               accent: CN.accent,
               child: Wrap(
                 spacing: 10,
@@ -427,7 +428,7 @@ class _EntryBodyState extends State<_EntryBody> {
         // ---------------------------------------------------------------- compounds
         if (compounds.isNotEmpty)
           CollapsibleSection(
-            title: 'ترکیب‌ها و عبارت‌های رایج',
+            title: tr('ترکیب‌ها و عبارت‌های رایج', 'よく使う組み合わせと言い方'),
             initiallyExpanded: false,
             child: Column(
               children: [
@@ -443,7 +444,7 @@ class _EntryBodyState extends State<_EntryBody> {
           ).stagger(i++),
         const SizedBox(height: 12),
         Text(
-          'منبع: JMdict (EDRDG, CC BY-SA 4.0) · شناسه ${e.id}',
+          tr('منبع: JMdict (EDRDG, CC BY-SA 4.0) · شناسه ${e.id}', '出典：JMdict（EDRDG, CC BY-SA 4.0）・ID ${e.id}'),
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 11, color: CN.textFaint),
         ),
@@ -489,7 +490,7 @@ class _SenseView extends StatelessWidget {
                     for (final p in s.pos) TagChip(posLabel(p, tags), color: CN.textDim),
                     for (final m in s.misc) MiscChip(m, en: tags[m]),
                     for (final f in s.field) TagChip(tags[f] ?? f, color: CN.textDim),
-                    for (final d in s.dial) TagChip('گویش: ${tags[d] ?? d}', color: CN.accent),
+                    for (final d in s.dial) TagChip(tr('گویش: ${tags[d] ?? d}', '方言：${tags[d] ?? d}'), color: CN.accent),
                   ],
                 ),
                 const SizedBox(height: 4),
@@ -497,7 +498,7 @@ class _SenseView extends StatelessWidget {
                 Builder(
                   builder: (context) {
                     final ai = (fa?['meanings_fa'] as List?)?.whereType<String>().toList() ?? const <String>[];
-                    final faLine = s.glossFa ?? (ai.isEmpty ? null : ai.join('، '));
+                    final faLine = s.glossFa ?? (ai.isEmpty ? null : ai.join(tr('، ', '、')));
                     return FaEnGloss(
                       key: Key('sense-${s.ord}'),
                       fa: faLine,
@@ -524,7 +525,7 @@ class _SenseView extends StatelessWidget {
                   ),
                 if (s.lsource.isNotEmpty)
                   Text(
-                    'ریشهٔ وام‌واژه: ${s.lsource.map((l) => l.replaceFirst(':', ' · ')).join('، ')}',
+                    tr('ریشهٔ وام‌واژه: ${s.lsource.map((l) => l.replaceFirst(':', ' · ')).join('، ')}', '外来語のもと：${s.lsource.map((l) => l.replaceFirst(':', '・')).join('、')}'),
                     style: TextStyle(fontSize: 12, color: CN.textDim),
                   ),
               ],
@@ -588,7 +589,7 @@ class _KanjiChip extends StatelessWidget {
               Directionality(
                 textDirection: TextDirection.rtl,
                 child: Text(
-                  kanjiMeaningsPreview(info!.meaningsFa, 2, '، '),
+                  kanjiMeaningsPreview(info!.meaningsFa, 2, tr('، ', '、')),
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -607,7 +608,7 @@ class _KanjiChip extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 2),
-            Text('تمرین نوشتن ←', style: TextStyle(fontSize: 11, color: CN.primaryText)),
+            Text(tr('تمرین نوشتن ←', '書く練習 →'), style: TextStyle(fontSize: 11, color: CN.primaryText)),
           ],
         ),
       ),

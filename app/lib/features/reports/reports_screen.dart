@@ -11,6 +11,7 @@ import '../../core/models/models.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/server_banner.dart';
+import '../../core/mode/app_side.dart';
 
 enum Overall { ok, degraded, down, unknown }
 
@@ -120,9 +121,9 @@ class _ReportsScreenState extends State<ReportsScreen> {
     showCnSnack(
       context,
       switch (_c.overall) {
-        Overall.ok => 'همه‌چیز سالم است',
-        Overall.degraded => 'کار می‌کند ولی با اختلال',
-        _ => 'مشکل پیدا شد؛ علت در بالا آمده است',
+        Overall.ok => tr('همه‌چیز سالم است', 'すべて正常です'),
+        Overall.degraded => tr('کار می‌کند ولی با اختلال', '動いていますが、不調があります'),
+        _ => tr('مشکل پیدا شد؛ علت در بالا آمده است', '問題が見つかりました。原因は上にあります'),
       },
       icon: _c.overall == Overall.ok ? Icons.check_circle_outline : Icons.error_outline,
       color: _c.overall == Overall.ok ? CN.accent : CN.primary,
@@ -132,7 +133,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('گزارش وضعیت'), actions: const [NetIndicator(compact: true)]),
+      appBar: AppBar(title: Text(tr('گزارش وضعیت', '状態レポート')), actions: const [NetIndicator(compact: true)]),
       body: ListenableBuilder(
         listenable: _c,
         builder: (context, _) {
@@ -148,7 +149,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                 const SizedBox(height: 10),
                 Center(
                   child: Text(
-                    _c.checkedAt == null ? 'در حال بررسی…' : 'آخرین بررسی: ${faTime(_c.checkedAt!)}',
+                    _c.checkedAt == null ? tr('در حال بررسی…', '確認中…') : tr('آخرین بررسی: ${faTime(_c.checkedAt!)}', '最後の確認：${jaClock(_c.checkedAt!)}'),
                     style: TextStyle(fontSize: 12, color: CN.textFaint),
                   ),
                 ),
@@ -162,13 +163,13 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   icon: _c.running
                       ? CNLoader(size: 14, color: CN.text)
                       : const Icon(Icons.bolt_rounded),
-                  label: Text(_c.running ? 'در حال آزمایش…' : 'آزمایش اکنون'),
+                  label: Text(_c.running ? tr('در حال آزمایش…', 'テスト中…') : tr('آزمایش اکنون', '今テストする')),
                 ).stagger(i++),
                 const SizedBox(height: 20),
                 if (_c.health != null) ...[
                   _QuotaCard(h: _c.health!).stagger(i++),
                   const SizedBox(height: 14),
-                  _sectionTitle('وضعیت هر مدل (به ترتیب مسیریابی)'),
+                  _sectionTitle(tr('وضعیت هر مدل (به ترتیب مسیریابی)', 'モデルごとの状態（使う順）')),
                   for (final p in _c.health!.providers)
                     Padding(
                       padding: const EdgeInsets.only(bottom: 10),
@@ -176,12 +177,12 @@ class _ReportsScreenState extends State<ReportsScreen> {
                     ),
                   const SizedBox(height: 6),
                 ],
-                _sectionTitle('صدا'),
+                _sectionTitle(tr('صدا', '声')),
                 VoiceReportCard(server: _c.health?.voice ?? const {}, local: VoiceService.maybe?.prefs.countsToday ?? const {}).stagger(i++),
                 const SizedBox(height: 14),
                 Row(
                   children: [
-                    Expanded(child: _sectionTitle('آخرین خطاها')),
+                    Expanded(child: _sectionTitle(tr('آخرین خطاها', '最近のエラー'))),
                     Flexible(
                       child: TextButton(
                         key: const Key('clear-errors'),
@@ -189,7 +190,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                           await AppServices.I.db.clearErrors();
                           await _c.run();
                         },
-                        child: const Text('پاک کردن خطاهای برنامه', maxLines: 1, overflow: TextOverflow.ellipsis),
+                        child: Text(tr('پاک کردن خطاهای برنامه', 'アプリのエラーを消す'), maxLines: 1, overflow: TextOverflow.ellipsis),
                       ),
                     ),
                   ],
@@ -198,7 +199,7 @@ class _ReportsScreenState extends State<ReportsScreen> {
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                     child: Text(
-                      'خطایی ثبت نشده است.',
+                      tr('خطایی ثبت نشده است.', 'エラーは記録されていません。'),
                       textAlign: TextAlign.center,
                       style: TextStyle(color: CN.textDim),
                     ),
@@ -226,12 +227,12 @@ class _StatusOrb extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (color, icon, title, sub) = running && overall == Overall.unknown
-        ? (CN.textDim, Icons.sync_rounded, 'در حال بررسی', 'اتصال، سرور و مدل‌ها')
+        ? (CN.textDim, Icons.sync_rounded, tr('در حال بررسی', '確認中'), tr('اتصال، سرور و مدل‌ها', '接続・サーバー・モデル'))
         : switch (overall) {
-            Overall.ok => (CN.accent, Icons.check_rounded, 'هوش مصنوعی کار می‌کند', 'همه‌ی مسیرها سالم‌اند'),
-            Overall.degraded => (CN.accent, Icons.priority_high_rounded, 'کار می‌کند، با اختلال', 'برخی مدل‌ها در دسترس نیستند'),
-            Overall.down => (CN.primary, Icons.close_rounded, 'از کار افتاده', 'علت اصلی در زیر آمده است'),
-            Overall.unknown => (CN.textDim, Icons.help_outline_rounded, 'نامشخص', ''),
+            Overall.ok => (CN.accent, Icons.check_rounded, tr('هوش مصنوعی کار می‌کند', 'AIは動いています'), tr('همه‌ی مسیرها سالم‌اند', 'すべての経路が正常です')),
+            Overall.degraded => (CN.accent, Icons.priority_high_rounded, tr('کار می‌کند، با اختلال', '動いていますが、不調があります'), tr('برخی مدل‌ها در دسترس نیستند', '使えないモデルがあります')),
+            Overall.down => (CN.primary, Icons.close_rounded, tr('از کار افتاده', '止まっています'), tr('علت اصلی در زیر آمده است', '主な原因は下にあります')),
+            Overall.unknown => (CN.textDim, Icons.help_outline_rounded, tr('نامشخص', '不明'), ''),
           };
     return Column(
       children: [
@@ -332,9 +333,9 @@ class _Chain extends StatelessWidget {
       decoration: CN.card(),
       child: Row(
         children: [
-          step('دستگاه', Icons.smartphone_rounded, c.device, c.device == StepState.fail ? 'آفلاین' : null),
+          step(trp('دستگاه', '端末《たんまつ》'), Icons.smartphone_rounded, c.device, c.device == StepState.fail ? tr('آفلاین', 'オフライン') : null),
           link(c.device),
-          step('سرور', Icons.dns_rounded, c.server, c.ping?.latencyMs != null ? '${faDigits(c.ping!.latencyMs!)} ms${c.ping!.version != null ? ' · v${c.ping!.version}' : ''}' : null),
+          step(tr('سرور', 'サーバー'), Icons.dns_rounded, c.server, c.ping?.latencyMs != null ? '${faDigits(c.ping!.latencyMs!)} ms${c.ping!.version != null ? ' · v${c.ping!.version}' : ''}' : null),
           link(c.server),
           step('Gemini', Icons.auto_awesome_rounded, c.ai, null),
         ],
@@ -355,7 +356,7 @@ class _ReasonCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('علت اصلی', style: TextStyle(fontSize: 12, color: CN.textFaint)),
+          Text(tr('علت اصلی', '主な原因'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
           const SizedBox(height: 2),
           Text(
             k.titleFa,
@@ -364,14 +365,14 @@ class _ReasonCard extends StatelessWidget {
           const SizedBox(height: 6),
           Text(error.displayFa, style: const TextStyle(height: 1.8)),
           const SizedBox(height: 8),
-          GoldNote(title: 'راه‌حل', text: error.displayFixFa, icon: Icons.build_circle_outlined),
+          GoldNote(title: tr('راه‌حل', '直し方'), text: error.displayFixFa, icon: Icons.build_circle_outlined),
           if (k == ApiErrorKind.unauthorized || k == ApiErrorKind.noKey || k == ApiErrorKind.notConfigured || k == ApiErrorKind.invalidKey)
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 onPressed: () => context.push('/settings'),
                 icon: const Icon(Icons.settings_outlined, size: 18),
-                label: const Text('رفتن به تنظیمات'),
+                label: Text(tr('رفتن به تنظیمات', '設定へ')),
               ),
             ),
         ],
@@ -399,11 +400,11 @@ class _QuotaCard extends StatelessWidget {
             children: [
               Icon(Icons.data_usage_rounded, color: CN.accent, size: 20),
               const SizedBox(width: 8),
-              const Expanded(
-                child: Text('مصرف امروز', style: TextStyle(fontWeight: FontWeight.w800)),
+              Expanded(
+                child: Text(tr('مصرف امروز', '今日の使用量'), style: TextStyle(fontWeight: FontWeight.w800)),
               ),
               Text(
-                limit == null ? '${faDigits(used)} درخواست' : '${faDigits(used)} از ~${faDigits(limit)}',
+                limit == null ? tr('${faDigits(used)} درخواست', '${used} 回') : tr('${faDigits(used)} از ~${faDigits(limit)}', '${used} / 約 ${limit}'),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ],
@@ -426,7 +427,7 @@ class _QuotaCard extends StatelessWidget {
           ],
           const SizedBox(height: 6),
           Text(
-            'روز سهمیه با نیمه‌شب آمریکا (حدود ۱۱:۳۰ صبح تهران) عوض می‌شود. «حد» تخمینی است.',
+            tr('روز سهمیه با نیمه‌شب آمریکا (حدود ۱۱:۳۰ صبح تهران) عوض می‌شود. «حد» تخمینی است.', '回数の上限はアメリカの真夜中（日本時間で午後5時ごろ）に新しくなります。「上限」は目安です。'),
             style: TextStyle(fontSize: 11.5, color: CN.textFaint),
           ),
         ],
@@ -489,16 +490,16 @@ class _ProviderCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              TagChip(p.ok ? 'سالم' : (kind?.titleFa ?? 'خطا'), color: color),
+              TagChip(p.ok ? tr('سالم', '正常') : (kind?.titleFa ?? tr('خطا', 'エラー')), color: color),
             ],
           ),
           const SizedBox(height: 6),
           Row(
             children: [
-              if (p.latencyMs != null) Text('تأخیر: ${faDigits(p.latencyMs!)} ms', style: TextStyle(fontSize: 12, color: CN.textDim)),
+              if (p.latencyMs != null) Text(tr('تأخیر: ${faDigits(p.latencyMs!)} ms', '応答時間：${p.latencyMs!} ms'), style: TextStyle(fontSize: 12, color: CN.textDim)),
               const Spacer(),
               Text(
-                'امروز: ${p.quota.usageFa}',
+                tr('امروز: ${p.quota.usageFa}', '今日：${p.quota.usageFa}'),
                 style: TextStyle(fontSize: 12, color: CN.textDim),
               ),
             ],
@@ -507,7 +508,7 @@ class _ProviderCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                'سهمیه‌ی این مدل کم است (حدود ${faDigits(limit ?? 20)} در روز)؛ برای هدر نرفتن، زنده آزمایش نمی‌شود.',
+                tr('سهمیه‌ی این مدل کم است (حدود ${faDigits(limit ?? 20)} در روز)؛ برای هدر نرفتن، زنده آزمایش نمی‌شود.', 'このモデルは回数が少ないので（1日 約 ${limit ?? 20} 回）、むだにしないよう実際のテストはしません。'),
                 style: TextStyle(fontSize: 11.5, color: CN.textFaint),
               ),
             ),
@@ -551,7 +552,7 @@ class _ErrorTile extends StatelessWidget {
             subtitle: Text(
               [
                 faTime(e.time),
-                e.source == 'server' ? 'سرور' : 'برنامه',
+                e.source == 'server' ? tr('سرور', 'サーバー') : tr('برنامه', 'アプリ'),
                 ?e.model,
                 if (e.httpStatus != null) 'HTTP ${e.httpStatus}',
               ].join(' · '),
@@ -562,7 +563,7 @@ class _ErrorTile extends StatelessWidget {
             children: [
               Text(k.reasonFa, style: const TextStyle(fontSize: 13)),
               const SizedBox(height: 4),
-              if (k.fixFa.isNotEmpty) Text('راه‌حل: ${k.fixFa}', style: TextStyle(fontSize: 12.5, color: CN.accent.withValues(alpha: 0.9))),
+              if (k.fixFa.isNotEmpty) Text(tr('راه‌حل: ${k.fixFa}', '直し方：${k.fixFa}'), style: TextStyle(fontSize: 12.5, color: CN.accent.withValues(alpha: 0.9))),
               if (e.message != null && e.message!.isNotEmpty) ...[
                 const SizedBox(height: 4),
                 Text(
@@ -594,11 +595,11 @@ class VoiceReportCard extends StatelessWidget {
     final stt = (server['stt_today'] as Map?)?.cast<String, dynamic>() ?? const {};
     final engines = ((server['engines'] as List?) ?? const []).whereType<Map>().map((m) => m.cast<String, dynamic>()).toList();
     final played = <(String, int)>[
-      ('کلیپ آماده', local['clip'] ?? 0),
-      ('VOICEVOX روی گوشی', local['voicevox'] ?? 0),
-      ('Gemini آنلاین', local['gemini'] ?? 0),
-      ('صدای گوشی', local['phone'] ?? 0),
-      ('صدای جایگزین', local['fallback'] ?? 0),
+      (tr('کلیپ آماده', '録音ずみ'), local['clip'] ?? 0),
+      (trp('VOICEVOX روی گوشی', '端末《たんまつ》の VOICEVOX'), local['voicevox'] ?? 0),
+      (tr('Gemini آنلاین', 'Gemini オンライン'), local['gemini'] ?? 0),
+      (trp('صدای گوشی', '端末《たんまつ》の声'), local['phone'] ?? 0),
+      (tr('صدای جایگزین', '代わりの声'), local['fallback'] ?? 0),
     ];
     return Container(
       key: const Key('voice-report'),
@@ -610,24 +611,24 @@ class VoiceReportCard extends StatelessWidget {
           Row(children: [
             Icon(Icons.graphic_eq_rounded, color: CN.accent, size: 20),
             SizedBox(width: 8),
-            Expanded(child: Text('صدا و گفتار امروز', style: TextStyle(fontWeight: FontWeight.w800))),
+            Expanded(child: Text(tr('صدا و گفتار امروز', '今日の声と音声認識'), style: TextStyle(fontWeight: FontWeight.w800))),
           ]),
           const SizedBox(height: 10),
           Wrap(spacing: 6, runSpacing: 6, children: [for (final (l, c) in played) TagChip('$l  ${faDigits(c)}')]),
           const SizedBox(height: 12),
-          const Text('ورودی صوتی در «مکالمه»', style: TextStyle(fontWeight: FontWeight.w700)),
+          Text(tr('ورودی صوتی در «مکالمه»', '「会話」の音声入力'), style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           Wrap(spacing: 6, runSpacing: 6, children: [
-            TagChip('تشخیص گفتار گوشی  ${faDigits(n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0))}', color: CN.accent),
-            TagChip('Gemini (پشتیبان)  ${faDigits(n(stt['gemini']) > 0 ? n(stt['gemini']) : (local['stt_gemini'] ?? 0))}'),
-            TagChip('نوشتاری  ${faDigits(n(stt['typed']))}'),
+            TagChip(trp('تشخیص گفتار گوشی  ${faDigits(n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0))}', '端末《たんまつ》の音声認識  ${n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0)}'), color: CN.accent),
+            TagChip(tr('Gemini (پشتیبان)  ${faDigits(n(stt['gemini']) > 0 ? n(stt['gemini']) : (local['stt_gemini'] ?? 0))}', 'Gemini（予備）  ${n(stt['gemini']) > 0 ? n(stt['gemini']) : (local['stt_gemini'] ?? 0)}')),
+            TagChip(tr('نوشتاری  ${faDigits(n(stt['typed']))}', '文字入力  ${n(stt['typed'])}')),
           ]),
           const SizedBox(height: 6),
-          Text('صدا روی خود گوشی به متن تبدیل می‌شود و فقط متن برای ترجمه می‌رود؛ هر پیام یک درخواست ترجمه حساب می‌شود.',
+          Text(trp('صدا روی خود گوشی به متن تبدیل می‌شود و فقط متن برای ترجمه می‌رود؛ هر پیام یک درخواست ترجمه حساب می‌شود.', '声は端末《たんまつ》の中で文字にして、文字だけを翻訳《ほんやく》に送ります。メッセージ1通が翻訳《ほんやく》1回分です。'),
               style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
           if (engines.isNotEmpty) ...[
             const SizedBox(height: 12),
-            const Text('صداهای آنلاین Gemini', style: TextStyle(fontWeight: FontWeight.w700)),
+            Text(tr('صداهای آنلاین Gemini', 'Gemini のオンラインの声'), style: TextStyle(fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             for (final e in engines)
               Padding(
@@ -637,10 +638,10 @@ class VoiceReportCard extends StatelessWidget {
                       size: 16, color: e['quota_exhausted'] == true ? CN.primary : CN.accent),
                   const SizedBox(width: 6),
                   Expanded(child: Text('${e['model']}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 12.5))),
-                  Text('${faDigits(n(e['ok_today']))} موفق · ${faDigits(n(e['errors_today']))} خطا', style: const TextStyle(fontSize: 12)),
+                  Text(tr('${faDigits(n(e['ok_today']))} موفق · ${faDigits(n(e['errors_today']))} خطا', '成功 ${n(e['ok_today'])}・エラー ${n(e['errors_today'])}'), style: const TextStyle(fontSize: 12)),
                 ]),
               ),
-            Text('درخواست صدا: ${faDigits(n(server['tts_requests_today']))} · مکالمه: ${faDigits(n(server['converse_requests_today']))}',
+            Text(tr('درخواست صدا: ${faDigits(n(server['tts_requests_today']))} · مکالمه: ${faDigits(n(server['converse_requests_today']))}', '声のリクエスト：${n(server['tts_requests_today'])}・会話：${n(server['converse_requests_today'])}'),
                 style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
           ],
           if (server['note_fa'] is String) ...[

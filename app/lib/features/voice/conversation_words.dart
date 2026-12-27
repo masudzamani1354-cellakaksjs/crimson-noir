@@ -334,7 +334,7 @@ class _WordCardState extends State<WordCard> {
         if (_ja && i.reading == null)
           Padding(
             padding: const EdgeInsets.only(top: 6),
-            child: Text('خوانش مطمئن پیدا نشد؛ حدس زده نمی‌شود.', style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+            child: Text(tr('خوانش مطمئن پیدا نشد؛ حدس زده نمی‌شود.', '確かな読みが見つかりません。推測はしません。'), style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
           ),
         const SizedBox(height: 14),
         Row(children: [

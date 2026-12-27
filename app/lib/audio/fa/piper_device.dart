@@ -18,6 +18,7 @@ import 'package:sherpa_onnx/sherpa_onnx.dart' as so;
 import '../engines/voicevox_device.dart' show VoicevoxDevice;
 import 'fa_voices.dart';
 import '../../core/platform/desktop.dart';
+import '../../core/mode/app_side.dart';
 
 /// The espeak-ng-data files Piper needs for Persian (everything else in the archive is other languages).
 bool keepEspeakFile(String rel) {
@@ -134,7 +135,7 @@ class PiperDevice {
   Future<Uint8List> synth(String text, PiperVoice v, {double speed = 1.0}) async {
     if (synthOverride != null) return synthOverride!(text, v, speed);
     if (!await installed(v)) {
-      throw StateError('صدای آفلاین فارسی «${v.nameFa}» $onDeviceFa نیست؛ از «بسته‌های دانلودی» دانلودش کنید.');
+      throw StateError(trp('صدای آفلاین فارسی «${v.nameFa}» $onDeviceFa نیست؛ از «بسته‌های دانلودی» دانلودش کنید.', 'ペルシア語のオフラインの声「${v.nameFa}」が端末《たんまつ》にありません。「ダウンロード」から入れてください。'));
     }
     await _start();
     final r = await root();
@@ -176,7 +177,7 @@ void unpackPiperArchive(String archivePath, String root, PiperVoice v) {
     } catch (_) {}
   }
   final model = File(p.join(root, v.id, 'model.onnx'));
-  if (!model.existsSync() || model.lengthSync() < 1000000) throw StateError('بستهٔ صدای ${v.nameFa} ناقص است');
+  if (!model.existsSync() || model.lengthSync() < 1000000) throw StateError(tr('بستهٔ صدای ${v.nameFa} ناقص است', '${v.nameFa} の声のパックが不完全です'));
   File(p.join(root, v.id, '.ok')).writeAsStringSync(v.sha256);
 }
 

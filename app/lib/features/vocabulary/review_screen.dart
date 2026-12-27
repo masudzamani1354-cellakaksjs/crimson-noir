@@ -11,6 +11,7 @@ import '../dictionary/dict_db.dart';
 import '../dictionary/dict_widgets.dart';
 import '../dictionary/user_store.dart';
 import '../academy/pronounce.dart';
+import '../../core/mode/app_side.dart';
 
 /// Flash-card review (Leitner boxes), offline. Front: the word. Back: reading, romaji, meanings.
 class ReviewScreen extends StatelessWidget {
@@ -21,7 +22,7 @@ class ReviewScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('مرور واژه‌ها')),
+      appBar: AppBar(title: Text(tr('مرور واژه‌ها', '単語の復習'))),
       body: DictGate(
         builder: (context, db, user) => _Review(db: db, user: user, collectionId: collectionId, practiceAll: practiceAll),
       ),
@@ -65,10 +66,10 @@ class _ReviewState extends State<_Review> {
   @override
   Widget build(BuildContext context) {
     if (_cards.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.task_alt_rounded,
-        title: 'کارتی برای مرور نیست',
-        subtitle: 'واژه‌های تازه ذخیره کنید یا بعداً برگردید.',
+        title: tr('کارتی برای مرور نیست', '復習するカードはありません'),
+        subtitle: tr('واژه‌های تازه ذخیره کنید یا بعداً برگردید.', '新しい単語を保存するか、またあとで来てください。'),
       );
     }
     if (_i >= _cards.length) {
@@ -82,11 +83,11 @@ class _ReviewState extends State<_Review> {
               color: CN.accent,
             ).animate().scale(duration: 600.ms, curve: Curves.elasticOut).then().shimmer(duration: 1200.ms, color: CN.text),
             const SizedBox(height: 14),
-            const Text('مرور تمام شد!', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+            Text(tr('مرور تمام شد!', '復習おわり！'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
-            Text('بلد بودید: ${faDigits(_knew)} · دوباره: ${faDigits(_missed)}', style: TextStyle(color: CN.textDim)),
+            Text(tr('بلد بودید: ${faDigits(_knew)} · دوباره: ${faDigits(_missed)}', '覚えていた：${_knew}・もう一度：${_missed}'), style: TextStyle(color: CN.textDim)),
             const SizedBox(height: 18),
-            FilledButton(onPressed: () => Navigator.of(context).pop(), child: const Text('بازگشت')),
+            FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('بازگشت', 'もどる'))),
           ],
         ),
       );
@@ -112,7 +113,7 @@ class _ReviewState extends State<_Review> {
           ),
           const SizedBox(height: 6),
           Text(
-            '${faDigits(_i + 1)} / ${faDigits(_cards.length)} · جعبهٔ ${faDigits(card.box)}',
+            tr('${faDigits(_i + 1)} / ${faDigits(_cards.length)} · جعبهٔ ${faDigits(card.box)}', '${_i + 1} / ${_cards.length}・箱 ${card.box}'),
             style: TextStyle(fontSize: 12, color: CN.textDim),
           ),
           const SizedBox(height: 14),
@@ -156,7 +157,7 @@ class _ReviewState extends State<_Review> {
                     child: FilledButton.icon(
                       onPressed: () => setState(() => _flipped = true),
                       icon: const Icon(Icons.flip_rounded),
-                      label: const Text('نمایش پاسخ'),
+                      label: Text(tr('نمایش پاسخ', '答えを見る')),
                     ),
                   )
                 : Row(
@@ -170,7 +171,7 @@ class _ReviewState extends State<_Review> {
                           ),
                           onPressed: () => _answer(false),
                           icon: const Icon(Icons.replay_rounded),
-                          label: const Text('بلد نبودم'),
+                          label: Text(tr('بلد نبودم', '覚えていなかった')),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -178,7 +179,7 @@ class _ReviewState extends State<_Review> {
                         child: FilledButton.icon(
                           onPressed: () => _answer(true),
                           icon: const Icon(Icons.check_rounded),
-                          label: const Text('بلد بودم'),
+                          label: Text(tr('بلد بودم', '覚えていた')),
                         ),
                       ),
                     ],
@@ -199,7 +200,7 @@ class _ReviewState extends State<_Review> {
       ),
       const SizedBox(height: 18),
       Text(
-        'معنی و خوانش را به یاد بیاورید، بعد کارت را برگردانید',
+        tr('معنی و خوانش را به یاد بیاورید، بعد کارت را برگردانید', '意味と読みを思い出してから、カードをめくってください'),
         textAlign: TextAlign.center,
         style: TextStyle(color: CN.textDim, fontSize: 13),
       ),
@@ -236,7 +237,7 @@ class _ReviewState extends State<_Review> {
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
           ),
           Text(
-            'ترجمه هوش مصنوعی از JMdict',
+            tr('ترجمه هوش مصنوعی از JMdict', 'JMdict からのAI訳'),
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.85)),
           ),

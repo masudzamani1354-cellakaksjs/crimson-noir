@@ -19,6 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/off_main.dart';
 import 'slang_model.dart';
+import '../../core/mode/app_side.dart';
 
 typedef SlangFetch = Future<(int status, Uint8List body)> Function(Uri url);
 
@@ -135,7 +136,7 @@ class SlangStore extends ChangeNotifier {
   /// happened (offline, no server set, up to date, updated to version N).
   Future<List<SlangUpdateResult>> checkForUpdates({bool force = false}) async {
     final base = _server();
-    if (base == null) return const [SlangUpdateResult(false, 0, message: 'نشانی سرور در تنظیمات نیست.')];
+    if (base == null) return [SlangUpdateResult(false, 0, message: tr('نشانی سرور در تنظیمات نیست.', '設定にサーバーのアドレスがありません。'))];
     final sp = await SharedPreferences.getInstance();
     final last = sp.getInt(lastCheckKey) ?? 0;
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -152,21 +153,21 @@ class SlangStore extends ChangeNotifier {
     try {
       final current = await load(name);
       final (ms, mb) = await _get(Uri.parse('$base/v1/packs/$name/meta'));
-      if (ms == 404) return SlangUpdateResult(false, current.version, message: 'بسته روی سرور نیست.');
-      if (ms != 200) return SlangUpdateResult(false, current.version, message: 'خطای سرور ($ms)');
+      if (ms == 404) return SlangUpdateResult(false, current.version, message: tr('بسته روی سرور نیست.', 'パックがサーバーにありません。'));
+      if (ms != 200) return SlangUpdateResult(false, current.version, message: tr('خطای سرور ($ms)', 'サーバーのエラー（$ms）'));
       final meta = jsonDecode(utf8.decode(mb)) as Map<String, dynamic>;
       final v = (meta['version'] as num?)?.toInt() ?? 0;
       final sha = (meta['sha256'] as String? ?? '').toLowerCase();
       if (v <= current.version) return SlangUpdateResult(false, current.version);
       final (bs, body) = await _get(Uri.parse('$base/v1/packs/$name'));
-      if (bs != 200) return SlangUpdateResult(false, current.version, message: 'دانلود نشد ($bs)');
+      if (bs != 200) return SlangUpdateResult(false, current.version, message: tr('دانلود نشد ($bs)', 'ダウンロードできませんでした（$bs）'));
       if (sha.isEmpty || sha256.convert(body).toString() != sha) {
-        return SlangUpdateResult(false, current.version, message: 'SHA-256 بسته‌ی دانلودی درست نیست؛ نصب نشد.');
+        return SlangUpdateResult(false, current.version, message: tr('SHA-256 بسته‌ی دانلودی درست نیست؛ نصب نشد.', 'ダウンロードしたパックの SHA-256 が合いません。入れていません。'));
       }
       final raw = utf8.decode(body);
       final next = await OffMain.run(() => SlangPack.parse(raw), debugName: 'cn-slang-parse');
       if (next.name != name || next.version != v) {
-        return SlangUpdateResult(false, current.version, message: 'بسته‌ی دانلودی با اطلاعات سرور جور نیست.');
+        return SlangUpdateResult(false, current.version, message: tr('بسته‌ی دانلودی با اطلاعات سرور جور نیست.', 'ダウンロードしたパックがサーバーの情報と合いません。'));
       }
       final dir = await _dir();
       if (!dir.existsSync()) dir.createSync(recursive: true);
@@ -178,9 +179,9 @@ class SlangStore extends ChangeNotifier {
       notifyListeners();
       return SlangUpdateResult(true, v);
     } on FormatException catch (e) {
-      return SlangUpdateResult(false, _packs[name]?.version ?? 0, message: 'بسته‌ی سرور معتبر نیست: ${e.message}');
+      return SlangUpdateResult(false, _packs[name]?.version ?? 0, message: tr('بسته‌ی سرور معتبر نیست: ${e.message}', 'サーバーのパックが正しくありません：${e.message}'));
     } catch (e) {
-      return SlangUpdateResult(false, _packs[name]?.version ?? 0, message: 'اتصال به سرور برقرار نشد.');
+      return SlangUpdateResult(false, _packs[name]?.version ?? 0, message: tr('اتصال به سرور برقرار نشد.', 'サーバーにつながりませんでした。'));
     }
   }
 

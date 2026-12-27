@@ -11,6 +11,7 @@ import '../core/offline_queue.dart';
 import '../core/platform/desktop.dart';
 import '../core/widgets/cn_widgets.dart';
 import 'theme.dart';
+import '../core/mode/app_side.dart';
 
 /// Windows at least this wide (logical px) get the side rail.
 const double kWideBreakpoint = 900;
@@ -130,7 +131,8 @@ class SideRail extends StatelessWidget {
               padding: EdgeInsets.symmetric(vertical: compact ? 6 : 12, horizontal: 8),
               child: Divider(height: 1, color: CN.line),
             ),
-            for (final e in railMore)
+            // only this side's pages (the manga page is the Persian side's)
+            for (final e in railMore.where((e) => e.route == null || SideFeatures.allowed(e.route!, AppSide.of(context))))
               _RailTile(
                 entry: e,
                 selected: false,
@@ -159,7 +161,7 @@ class _RailTile extends StatelessWidget {
     final tile = Semantics(
       selected: selected,
       button: true,
-      label: entry.label,
+      label: loc(entry.label),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 2),
         child: Material(
@@ -181,7 +183,7 @@ class _RailTile extends StatelessWidget {
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      entry.label,
+                      loc(entry.label),
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(
                         fontSize: dense ? 13.5 : 14.5,

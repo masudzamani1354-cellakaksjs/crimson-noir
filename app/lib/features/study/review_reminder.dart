@@ -11,6 +11,7 @@ import 'package:flutter/widgets.dart';
 
 import 'learn_core.dart';
 import 'srs.dart';
+import '../../core/mode/app_side.dart';
 
 class ReviewReminder with WidgetsBindingObserver {
   ReviewReminder._();
@@ -67,8 +68,8 @@ class ReviewReminder with WidgetsBindingObserver {
     try {
       await _ch.invokeMethod('schedule', {
         'at': at.millisecondsSinceEpoch,
-        'title': ja ? '復習の時間です' : 'وقت مرور واژه‌ها',
-        'body': ja ? '$n 枚のカードが復習を待っています' : '${_fa(n)} کارت منتظر مرور است',
+        'title': ja ? '復習の時間です' : tr('وقت مرور واژه‌ها', '単語の復習の時間です'),
+        'body': ja ? '$n 枚のカードが復習を待っています' : tr('${_fa(n)} کارت منتظر مرور است', '${n} 枚のカードが復習を待っています'),
       });
     } catch (_) {}
   }

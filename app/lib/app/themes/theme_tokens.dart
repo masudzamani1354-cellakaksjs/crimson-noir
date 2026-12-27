@@ -4,14 +4,15 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import '../../core/mode/app_side.dart';
 
 enum ThemeCategory { normal, special, minimal }
 
 extension ThemeCategoryFa on ThemeCategory {
   String get labelFa => switch (this) {
-    ThemeCategory.normal => 'عادی',
-    ThemeCategory.special => 'ویژه',
-    ThemeCategory.minimal => 'مینیمال',
+    ThemeCategory.normal => tr('عادی', 'ふつう'),
+    ThemeCategory.special => tr('ویژه', 'とくべつ'),
+    ThemeCategory.minimal => tr('مینیمال', 'ミニマル'),
   };
 }
 

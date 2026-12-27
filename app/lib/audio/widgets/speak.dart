@@ -14,6 +14,7 @@ import '../../features/readings/mecari/mecari_device.dart';
 import '../../features/readings/mecari/mecari_models.dart';
 import '../../features/readings/mecari/mecari_widgets.dart';
 import '../../core/platform/desktop.dart';
+import '../../core/mode/app_side.dart';
 
 /// Voice colours, all from the ACTIVE theme (CN tokens): the speaker uses the theme's audio colour (turquoise in
 /// Crimson Noir), the karaoke highlight the theme accent, the picker outline the readable accent text colour.
@@ -31,10 +32,11 @@ class VoiceColors {
 
 /// The animated turquoise speaker. Tap = play / stop; long-press = choose voice, emotion and effect.
 class SpeakButton extends StatefulWidget {
-  const SpeakButton({super.key, required this.request, this.size = 40, this.tooltip = 'پخش صدا'});
+  const SpeakButton({super.key, required this.request, this.size = 40, String? tooltip}) : _tooltip = tooltip;
   final SpeakRequest Function() request;
   final double size;
-  final String tooltip;
+  final String? _tooltip;
+  String get tooltip => _tooltip ?? tr('پخش صدا', '声を聞く');
 
   @override
   State<SpeakButton> createState() => _SpeakButtonState();
@@ -103,7 +105,7 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
                           Positioned(
                             bottom: -widget.size * 0.28,
                             child: IgnorePointer(
-                              child: Text('خطای صدا', key: const Key('voice-error-label'), maxLines: 1, style: TextStyle(fontSize: 9, color: CN.errorText, fontWeight: FontWeight.w700)),
+                              child: Text(tr('خطای صدا', '声のエラー'), key: const Key('voice-error-label'), maxLines: 1, style: TextStyle(fontSize: 9, color: CN.errorText, fontWeight: FontWeight.w700)),
                             ),
                           ),
                         if (active)
@@ -181,9 +183,9 @@ class AudioControls extends StatelessWidget {
           crossAxisAlignment: WrapCrossAlignment.center,
           runSpacing: 6,
           children: [
-            chip(Icons.replay_rounded, 'تکرار', false, vs.repeat),
-            chip(Icons.all_inclusive_rounded, 'حلقه', vs.prefs.loop, () => vs.prefs.setLoop(!vs.prefs.loop)),
-            chip(Icons.slow_motion_video_rounded, 'آهسته', vs.prefs.slow, () => vs.prefs.setSlow(!vs.prefs.slow)),
+            chip(Icons.replay_rounded, tr('تکرار', 'くり返し'), false, vs.repeat),
+            chip(Icons.all_inclusive_rounded, tr('حلقه', 'ループ'), vs.prefs.loop, () => vs.prefs.setLoop(!vs.prefs.loop)),
+            chip(Icons.slow_motion_video_rounded, tr('آهسته', 'ゆっくり'), vs.prefs.slow, () => vs.prefs.setSlow(!vs.prefs.slow)),
             if (pb.fallback) const FallbackBadge(),
             if (pb.error != null)
               Padding(
@@ -203,7 +205,7 @@ class FallbackBadge extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
     decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(10), border: Border.all(color: CN.accent.withValues(alpha: 0.6))),
-    child: Text('صدای جایگزین', style: TextStyle(fontSize: 11.5, color: CN.accentText, fontWeight: FontWeight.w700)),
+    child: Text(tr('صدای جایگزین', '代わりの声'), style: TextStyle(fontSize: 11.5, color: CN.accentText, fontWeight: FontWeight.w700)),
   );
 }
 
@@ -380,16 +382,16 @@ class _MecariJa extends StatelessWidget {
 /// With [fallback], the engine is standing in for the chosen voice («جایگزین»).
 String engineLabelFa(String engine, {bool fallback = false}) {
   final l = switch (engine) {
-    'clip' => 'صدای ضبط‌شده',
+    'clip' => tr('صدای ضبط‌شده', '録音ずみの声'),
     'voicevox' => 'VOICEVOX $onDeviceFa',
-    'edge' => 'آنلاین (Edge)',
-    'gemini' => 'آنلاین (Gemini)',
+    'edge' => tr('آنلاین (Edge)', 'オンライン（Edge）'),
+    'gemini' => tr('آنلاین (Gemini)', 'オンライン（Gemini）'),
     'piper' => 'Piper $onDeviceFa',
-    'phone' => 'صدای $deviceFa',
+    'phone' => trp('صدای $deviceFa', '端末《たんまつ》の声'),
     'irodori' => 'Irodori',
     _ => engine,
   };
-  return fallback ? '$l · جایگزین' : l;
+  return fallback ? tr('$l · جایگزین', '$l・代わり') : l;
 }
 
 /// Rebuilds [builder] only when [select] of the voice playback state changes (== on the selected value).

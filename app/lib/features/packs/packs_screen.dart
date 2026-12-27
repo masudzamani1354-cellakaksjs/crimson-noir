@@ -10,8 +10,9 @@ import '../../app/theme.dart';
 import '../../audio/packs.dart';
 import '../../core/connectivity/connectivity_service.dart' show guardedConnectivity;
 import '../../core/widgets/cn_widgets.dart';
+import '../../core/mode/app_side.dart';
 
-String faMb(int bytes) => '${faDigits((bytes / (1024 * 1024)).toStringAsFixed(1)).replaceAll('.', '٫')} مگابایت';
+String faMb(int bytes) => tr('${faDigits((bytes / (1024 * 1024)).toStringAsFixed(1)).replaceAll('.', '٫')} مگابایت', '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB');
 
 /// True when the phone is on mobile data (not Wi-Fi/ethernet). Unknown → false.
 Future<bool> onMobileData() async {
@@ -31,11 +32,11 @@ Future<bool> confirmPackDownload(BuildContext context, int bytes, {Future<bool> 
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AlertDialog(
-      title: const Text('دانلود با اینترنت همراه'),
-      content: Text('حجم دانلود ${faMb(bytes)} است و از بسته‌ی اینترنت همراه شما کم می‌شود. ادامه می‌دهید؟'),
+      title: Text(tr('دانلود با اینترنت همراه', 'モバイルデータでダウンロード')),
+      content: Text(tr('حجم دانلود ${faMb(bytes)} است و از بسته‌ی اینترنت همراه شما کم می‌شود. ادامه می‌دهید؟', 'ダウンロードは ${jaMb(bytes)} で、モバイルデータを使います。続けますか？')),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('بعداً با Wi‑Fi')),
-        FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('دانلود')),
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('بعداً با Wi‑Fi', 'あとで Wi‑Fi で'))),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('دانلود', 'ダウンロード'))),
       ],
     ),
   );
@@ -61,7 +62,7 @@ class _PacksScreenState extends State<PacksScreen> {
   }
 
   void _err(Object e) {
-    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('دانلود نشد: $e')));
+    if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('دانلود نشد: $e', 'ダウンロードできませんでした：$e'))));
   }
 
   Future<void> _install(DownloadPack p) async {
@@ -77,18 +78,18 @@ class _PacksScreenState extends State<PacksScreen> {
     final bytes = _m.pending.fold(0, (a, p) => a + p.bytes);
     if (!await confirmPackDownload(context, bytes, mobileCheck: widget.mobileCheck)) return;
     final failed = await _m.installAll();
-    if (failed.isNotEmpty) _err(failed.map((p) => p.titleFa).join('، '));
+    if (failed.isNotEmpty) _err(failed.map((p) => p.titleFa).join(tr('، ', '、')));
   }
 
   Future<void> _remove(DownloadPack p) async {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text('حذف «${p.titleFa}»؟'),
-        content: Text('${faMb(p.bytes)} آزاد می‌شود. هر وقت خواستید دوباره دانلود کنید.'),
+        title: Text(trp('حذف «${p.titleFa}»؟', '「${p.titleFa}」を削除《さくじょ》しますか？')),
+        content: Text(tr('${faMb(p.bytes)} آزاد می‌شود. هر وقت خواستید دوباره دانلود کنید.', '${jaMb(p.bytes)} 空きます。いつでもまたダウンロードできます。')),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('انصراف')),
-          FilledButton(style: FilledButton.styleFrom(backgroundColor: CN.primary), onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('انصراف', 'キャンセル'))),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: CN.primary), onPressed: () => Navigator.pop(c, true), child: Text(trp('حذف', '削除《さくじょ》'))),
         ],
       ),
     );
@@ -98,7 +99,7 @@ class _PacksScreenState extends State<PacksScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('بسته‌های دانلودی')),
+      appBar: AppBar(title: Text(tr('بسته‌های دانلودی', 'ダウンロード'))),
       body: ListenableBuilder(
         listenable: _m,
         builder: (context, _) {
@@ -108,20 +109,20 @@ class _PacksScreenState extends State<PacksScreen> {
           return ListView(
             padding: cnPagePadding(context, top: 8),
             children: [
-              const GoldNote(text: 'این محتواها داخل برنامه نیستند و فقط وقتی خودتان بخواهید دانلود می‌شوند. هر بسته کامل دانلود و با SHA256 بررسی می‌شود.'),
+              GoldNote(text: tr('این محتواها داخل برنامه نیستند و فقط وقتی خودتان بخواهید دانلود می‌شوند. هر بسته کامل دانلود و با SHA256 بررسی می‌شود.', 'ここにあるものはアプリに入っていません。自分でえらんだときだけダウンロードします。パックは全部ダウンロードしてから SHA256 で確かめます。')),
               const SizedBox(height: 12),
               FilledButton.icon(
                 key: const Key('packs-download-all'),
                 style: FilledButton.styleFrom(backgroundColor: CN.primary, foregroundColor: CN.text, minimumSize: const Size.fromHeight(48)),
                 onPressed: !_m.loaded || pending.isEmpty || _m.anyDownloading ? null : _installAll,
                 icon: const Icon(Icons.download_for_offline_rounded),
-                label: Text(pending.isEmpty && _m.loaded ? 'همه‌ی بسته‌ها نصب شده‌اند' : 'دانلود همه (${faMb(pendingBytes)})'),
+                label: Text(pending.isEmpty && _m.loaded ? tr('همه‌ی بسته‌ها نصب شده‌اند', 'パックは全部入っています') : tr('دانلود همه (${faMb(pendingBytes)})', '全部ダウンロード（${jaMb(pendingBytes)}）')),
               ),
               if (combined != null) ...[
                 const SizedBox(height: 8),
                 LinearProgressIndicator(key: const Key('packs-combined-progress'), value: combined, color: CN.accent, backgroundColor: CN.surface),
                 const SizedBox(height: 4),
-                Text('در حال دانلود: ${faDigits((combined * 100).floor())}٪', style: TextStyle(color: CN.accent)),
+                Text(tr('در حال دانلود: ${faDigits((combined * 100).floor())}٪', 'ダウンロード中：${(combined * 100).floor()}%'), style: TextStyle(color: CN.accent)),
               ],
               const SizedBox(height: 12),
               for (final p in _m.packs) _PackCard(pack: p, m: _m, onInstall: () => _install(p), onRemove: () => _remove(p)),
@@ -144,9 +145,9 @@ class _PackCard extends StatelessWidget {
     final st = m.state(pack);
     final pct = faDigits((m.progress(pack) * 100).floor());
     final (label, color) = switch (st) {
-      PackState.notInstalled => (m.loaded ? 'دانلود نشده' : '…', CN.text.withValues(alpha: 0.6)),
-      PackState.downloading => ('در حال دانلود $pct٪', CN.accent),
-      PackState.installed => ('نصب شده', CN.audio),
+      PackState.notInstalled => (m.loaded ? tr('دانلود نشده', '未ダウンロード') : '…', CN.text.withValues(alpha: 0.6)),
+      PackState.downloading => (tr('در حال دانلود $pct٪', 'ダウンロード中 $pct%'), CN.accent),
+      PackState.installed => (tr('نصب شده', '入っています'), CN.audio),
     };
     return Card(
       key: Key('pack-${pack.id}'),
@@ -176,7 +177,7 @@ class _PackCard extends StatelessWidget {
                 style: FilledButton.styleFrom(backgroundColor: CN.audio, foregroundColor: CN.onAudio),
                 onPressed: onInstall,
                 icon: const Icon(Icons.download_rounded),
-                label: const Text('دانلود'),
+                label: Text(tr('دانلود', 'ダウンロード')),
               ),
             if (st == PackState.installed)
               OutlinedButton.icon(
@@ -184,10 +185,10 @@ class _PackCard extends StatelessWidget {
                 style: OutlinedButton.styleFrom(foregroundColor: CN.primary),
                 onPressed: onRemove,
                 icon: const Icon(Icons.delete_outline_rounded),
-                label: const Text('حذف'),
+                label: Text(trp('حذف', '削除《さくじょ》')),
               ),
           ]),
-          if (m.errors[pack.id] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text('خطا: ${m.errors[pack.id]}', style: TextStyle(color: CN.primaryText, fontSize: 12))),
+          if (m.errors[pack.id] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(tr('خطا: ${m.errors[pack.id]}', 'エラー：${m.errors[pack.id]}'), style: TextStyle(color: CN.primaryText, fontSize: 12))),
         ]),
       ),
     );

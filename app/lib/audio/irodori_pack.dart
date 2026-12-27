@@ -17,6 +17,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import 'engines/voicevox_device.dart';
+import '../core/mode/app_side.dart';
 
 /// The published pack (release packs-irodori-v1 asset irodori-dialogues.tar, also in KV pack:irodori-dialogues).
 class IrodoriPackFile {
@@ -74,14 +75,14 @@ class IrodoriStore {
 
   String _url() {
     final b = (_baseUrl ?? serverUrl)?.call().trim() ?? '';
-    if (b.isEmpty) throw const FileSystemException('نشانی سرور در تنظیمات نیست؛ بسته‌ی Irodori از سرور برنامه دانلود می‌شود.');
+    if (b.isEmpty) throw FileSystemException(tr('نشانی سرور در تنظیمات نیست؛ بسته‌ی Irodori از سرور برنامه دانلود می‌شود.', '設定にサーバーのアドレスがありません。Irodori のパックはアプリのサーバーからダウンロードします。'));
     return '${b.replaceAll(RegExp(r'/+$'), '')}${IrodoriPackFile.path}';
   }
 
   /// Downloads (SHA-256 checked) and unpacks. [fetch] is a test seam with the same contract as
   /// [VoicevoxDevice.fetchVerified].
   Future<void> download(void Function(double) progress, {Future<void> Function(String url, File out, String sha, void Function(double) progress)? fetch}) async {
-    if (_sha.isEmpty) throw const FileSystemException('بسته‌ی Irodori هنوز منتشر نشده است.');
+    if (_sha.isEmpty) throw FileSystemException(tr('بسته‌ی Irodori هنوز منتشر نشده است.', 'Irodori のパックはまだ公開されていません。'));
     final dir = await packDir();
     final base = dir.parent;
     if (!base.existsSync()) base.createSync(recursive: true);
@@ -105,7 +106,7 @@ class IrodoriStore {
         n++;
       }
       if (!File(p.join(staging.path, 'index.json')).existsSync() || n < 2) {
-        throw const FileSystemException('بسته‌ی Irodori کامل نیست (index.json ندارد).');
+        throw FileSystemException(tr('بسته‌ی Irodori کامل نیست (index.json ندارد).', 'Irodori のパックが不完全です（index.json がありません）。'));
       }
       File(p.join(staging.path, '.installed')).writeAsStringSync(_sha);
       if (dir.existsSync()) dir.deleteSync(recursive: true);

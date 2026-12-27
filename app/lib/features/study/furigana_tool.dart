@@ -26,6 +26,7 @@ import '../readings/mecari/mecari_device.dart';
 import '../readings/mecari/mecari_models.dart';
 import 'learn_core.dart';
 import 'learn_widgets.dart';
+import '../../core/mode/app_side.dart';
 
 /// One word of the text with its reading for ruby.
 class FuriToken {
@@ -285,12 +286,16 @@ class _FuriganaToolScreenState extends State<FuriganaToolScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final fa = detectLang(_text) == 'fa';
+    // separate drawers: the Persian side gets the furigana generator (Japanese text), the Japanese side its twin, the
+    // Persian harakat + Finglish generator (Persian text). The other language's text gets a one-line note.
+    final jaSide = L.ja;
+    final lang = detectLang(_text);
+    final wrongLang = _text.isNotEmpty && lang != null && lang != (jaSide ? 'fa' : 'ja');
     final all = [for (final l in _lines) ...l];
     final unknown = all.where((t) => t.unknown).length;
     final ambiguous = all.where((t) => t.ambiguous).length;
     return Scaffold(
-      appBar: AppBar(title: Text(L.t('فوریگانا ساز / حرکت‌گذاری', 'ふりがな・ペルシア語母音記号'))),
+      appBar: AppBar(title: Text(L.t('فوریگانا ساز', 'ペルシア語の母音記号（ハラカート）'))),
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
@@ -300,16 +305,23 @@ class _FuriganaToolScreenState extends State<FuriganaToolScreen> {
             minLines: 3,
             busy: _busy,
             actionLabel: L.t('ساختن', '作成'),
-            hint: L.t('متن ژاپنی (برای فوریگانا) یا فارسی (برای فینگلیش)', '日本語（ふりがな）またはペルシア語（フィングリッシュ）'),
+            hint: L.t('متن ژاپنی', 'ペルシア語の文'),
             onSubmit: _go,
           ),
           const SizedBox(height: 12),
           if (_text.isEmpty)
             GoldNote(
+              key: const Key('furi-intro'),
               text: L.t('فوریگانا روی دستگاه و بدون اینترنت ساخته می‌شود و هیچ خوانشی حدس زده نمی‌شود: واژه‌ی چندخوانشی با رنگ جدا علامت می‌خورد.',
-                  'ふりがなは端末内でオフライン生成。読みは推測せず、複数の読みがある語は色分けして示します。'),
+                  'ペルシア語の文に母音記号（ـَ ـِ ـُ）とローマ字読みをつけます。どちらも文字と照らして確かめ、合わないものは出しません。読みがはっきりしない言葉には母音記号をつけません。最初だけインターネットが必要です。'),
             )
-          else if (fa)
+          else if (wrongLang)
+            WarnNote(
+              key: const Key('furi-wrong-lang'),
+              text: plainRuby(L.t('این ابزار برای متن ژاپنی است. برای ترجمه‌ی متن فارسی از «مترجم» استفاده کنید.',
+                  'この道具はペルシア語の文に使います。日本語の文を訳すときは「翻訳《ほんやく》」を使ってください。')),
+            )
+          else if (jaSide)
             _PersianFinglish(text: _text)
           else ...[
             _modeBar(),
@@ -590,7 +602,7 @@ class _PersianFinglishState extends State<_PersianFinglish> {
             ),
           GoldNote(
             text: L.t(
-              'فینگلیش و حرکت‌ها با حروفِ همان واژه بررسی شده‌اند؛ ${rejected > 0 ? '${faDigits(rejected)} فینگلیش که جور نبود نشان داده نمی‌شود. ' : ''}حرکت فقط وقتی گذاشته می‌شود که با فینگلیش هم‌خوان باشد. بار اول اینترنت لازم است؛ بعد روی دستگاه می‌ماند.',
+              trp('فینگلیش و حرکت‌ها با حروفِ همان واژه بررسی شده‌اند؛ ${rejected > 0 ? '${faDigits(rejected)} فینگلیش که جور نبود نشان داده نمی‌شود. ' : ''}حرکت فقط وقتی گذاشته می‌شود که با فینگلیش هم‌خوان باشد. بار اول اینترنت لازم است؛ بعد روی دستگاه می‌ماند.', 'ローマ字読みと母音記号は、その言葉の文字と照らして確かめています。${rejected > 0 ? '合わなかったローマ字読み ${rejected} 個は出していません。' : ''}母音記号は、ローマ字読みと合うときだけつけます。最初だけインターネットが必要で、そのあとは端末《たんまつ》に残ります。'),
               'フィングリッシュと母音記号は各語の文字と照合済み${rejected > 0 ? '（不一致 $rejected 件は非表示）' : ''}。母音記号はフィングリッシュと一致する場合のみ付けます。初回のみネット接続が必要で、その後は端末に保存されます。',
             ),
           ),

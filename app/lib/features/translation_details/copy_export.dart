@@ -13,6 +13,7 @@ import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'result_view.dart' show alignedPairs;
+import '../../core/mode/app_side.dart';
 
 const rlm = '\u200F';
 const lrm = '\u200E';
@@ -41,11 +42,11 @@ class CopyParts {
 
   /// «متن + روماجی» style summary for the snackbar.
   String labelFa() => [
-    if (japanese) 'ژاپنی',
-    if (persian) 'فارسی',
-    if (romaji) 'روماجی',
-    if (grammar) 'دستور',
-    if (variants) 'گونه‌ها',
+    if (japanese) tr('ژاپنی', '日本語'),
+    if (persian) tr('فارسی', 'ペルシア語'),
+    if (romaji) tr('روماجی', 'ローマ字'),
+    if (grammar) tr('دستور', '文法'),
+    if (variants) tr('گونه‌ها', '言いかえ'),
   ].join(' + ');
 
   static const prefsAll = 'copy_parts_all';
@@ -179,7 +180,7 @@ Future<List<String>> _variantLines(TranslationResult r, List<CopySegment> segs, 
   final lines = <String>[];
   final lit = r.translationLiteral?.trim();
   if (whole && lit != null && lit.isNotEmpty) {
-    lines.add('$rlm• ترجمهٔ تحت‌اللفظی:');
+    lines.add(tr('$rlm• ترجمهٔ تحت‌اللفظی:', '$rlm• 直訳：'));
     lines.add(_faLine(lit));
   }
   for (final s in segs) {
@@ -207,23 +208,23 @@ Future<String> buildCopyAll(TranslationResult r, CopyParts parts, {RomajiFn? rom
   // the source language first
   final order = r.isFaToJa ? ['fa', 'ja', 'romaji'] : ['ja', 'romaji', 'fa'];
   for (final o in order) {
-    if (o == 'ja' && parts.japanese && ja.isNotEmpty) blocks.add('${_head('متن ژاپنی')}\n${_jaLine(ja)}');
-    if (o == 'fa' && parts.persian && fa.isNotEmpty) blocks.add('${_head(r.isFaToJa ? 'متن فارسی' : 'ترجمهٔ فارسی')}\n${_faLine(fa)}');
+    if (o == 'ja' && parts.japanese && ja.isNotEmpty) blocks.add(tr('${_head('متن ژاپنی')}\n${_jaLine(ja)}', '${_head('日本語の文')}\n${_jaLine(ja)}'));
+    if (o == 'fa' && parts.persian && fa.isNotEmpty) blocks.add(tr('${_head(r.isFaToJa ? 'متن فارسی' : 'ترجمهٔ فارسی')}\n${_faLine(fa)}', '${_head(r.isFaToJa ? 'ペルシア語の文' : 'ペルシア語訳')}\n${_faLine(fa)}'));
     if (o == 'romaji' && parts.romaji && ja.isNotEmpty) {
       final paras = <String>[];
       for (final p in splitParagraphs(ja)) {
         paras.add(_jaLine(await romaji(p)));
       }
-      blocks.add('${_head('روماجی')}\n${paras.join('\n')}');
+      blocks.add(tr('${_head('روماجی')}\n${paras.join('\n')}', '${_head('ローマ字')}\n${paras.join('\n')}'));
     }
   }
   if (parts.grammar) {
     final g = await _grammarLines(r, segs, analysis, whole: true);
-    if (g.isNotEmpty) blocks.add('${_head('دستور و تحلیل')}\n${g.join('\n')}');
+    if (g.isNotEmpty) blocks.add(tr('${_head('دستور و تحلیل')}\n${g.join('\n')}', '${_head('文法と説明')}\n${g.join('\n')}'));
   }
   if (parts.variants) {
     final v = await _variantLines(r, segs, analysis, whole: true);
-    if (v.isNotEmpty) blocks.add('${_head('گونه‌ها')}\n${v.join('\n')}');
+    if (v.isNotEmpty) blocks.add(tr('${_head('گونه‌ها')}\n${v.join('\n')}', '${_head('言いかえ')}\n${v.join('\n')}'));
   }
   return blocks.join('\n\n');
 }
@@ -236,12 +237,12 @@ Future<String> buildCopySection(TranslationResult r, Set<int> selected, CopyPart
   final blocks = <String>[];
   final pairPersianDone = <int>{};
   for (final s in segs) {
-    final b = <String>['$rlm— جملهٔ ${faDigits(s.index + 1)} —'];
+    final b = <String>[tr('$rlm— جملهٔ ${faDigits(s.index + 1)} —', '$rlm— 文 ${s.index + 1} —')];
     final faFirst = r.isFaToJa;
     String? faText;
     if (parts.persian && s.persian.isNotEmpty) {
       if (s.persianIsPairLevel) {
-        if (pairPersianDone.add(s.pair)) faText = '$rlm(ترجمهٔ کل بند)\n${_faLine(s.persian)}';
+        if (pairPersianDone.add(s.pair)) faText = tr('$rlm(ترجمهٔ کل بند)\n${_faLine(s.persian)}', '$rlm（段落全体の訳）\n${_faLine(s.persian)}');
       } else {
         faText = _faLine(s.persian);
       }
@@ -285,7 +286,7 @@ class CopyActionsBar extends StatelessWidget {
       Expanded(
         child: _CopyPill(
           key: const Key('copy-all'),
-          label: 'کپی کل',
+          label: tr('کپی کل', '全部コピー'),
           icon: Icons.copy_all_rounded,
           background: CN.copyAll,
           foreground: CN.onCopyAll,
@@ -296,7 +297,7 @@ class CopyActionsBar extends StatelessWidget {
       Expanded(
         child: _CopyPill(
           key: const Key('copy-section'),
-          label: 'کپی بخش',
+          label: tr('کپی بخش', '一部をコピー'),
           icon: Icons.content_cut_rounded,
           background: CN.copySection,
           foreground: CN.onCopySection,
@@ -428,12 +429,12 @@ class _CopySheetState extends State<_CopySheet> {
     await CopyParts.save(key, _parts);
     final text = widget.section ? await buildCopySection(widget.result, _sel, _parts) : await buildCopyAll(widget.result, _parts);
     final what = widget.section
-        ? '${faDigits(_sel.length)} جمله، ${_parts.labelFa()} کپی شد'
-        : 'کل ترجمه (${_parts.labelFa()}) کپی شد';
+        ? tr('${faDigits(_sel.length)} جمله، ${_parts.labelFa()} کپی شد', '${_sel.length} 文の${_parts.labelFa()}をコピーしました')
+        : tr('کل ترجمه (${_parts.labelFa()}) کپی شد', '訳全体（${_parts.labelFa()}）をコピーしました');
     if (!mounted) return;
     Navigator.of(context).pop();
     if (text.trim().isEmpty) {
-      if (widget.outer.mounted) showCnSnack(widget.outer, 'چیزی برای کپی پیدا نشد', icon: Icons.info_outline_rounded, color: CN.primary);
+      if (widget.outer.mounted) showCnSnack(widget.outer, tr('چیزی برای کپی پیدا نشد', 'コピーするものがありません'), icon: Icons.info_outline_rounded, color: CN.primary);
       return;
     }
     if (widget.outer.mounted) await _copyAndTell(widget.outer, text, what);
@@ -471,43 +472,43 @@ class _CopySheetState extends State<_CopySheet> {
               children: [
                 Icon(widget.section ? Icons.content_cut_rounded : Icons.copy_all_rounded, color: accent),
                 const SizedBox(width: 8),
-                Text(widget.section ? 'کپی بخش' : 'کپی کل', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                Text(widget.section ? tr('کپی بخش', '一部をコピー') : tr('کپی کل', '全部コピー'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
               ],
             ),
             const SizedBox(height: 6),
-            Text('چه چیزهایی کپی شود؟', style: TextStyle(color: CN.textDim, fontSize: 13)),
-            _check('japanese', 'متن ژاپنی', _parts.japanese, (v) => _parts = _parts.copyWith(japanese: v)),
-            _check('persian', r.isFaToJa ? 'متن فارسی' : 'ترجمهٔ فارسی', _parts.persian, (v) => _parts = _parts.copyWith(persian: v)),
-            _check('romaji', 'روماجی', _parts.romaji, (v) => _parts = _parts.copyWith(romaji: v)),
-            _check('grammar', 'دستور و تحلیل', _parts.grammar, (v) => _parts = _parts.copyWith(grammar: v),
-                sub: 'یادداشت‌ها و تحلیل واژه‌به‌واژهٔ جمله‌هایی که باز کرده‌اید'),
-            _check('variants', 'گونه‌ها', _parts.variants, (v) => _parts = _parts.copyWith(variants: v),
-                sub: 'ترجمهٔ تحت‌اللفظی و جایگزین‌ها (اگر ساخته شده باشند)'),
+            Text(tr('چه چیزهایی کپی شود؟', '何をコピーしますか？'), style: TextStyle(color: CN.textDim, fontSize: 13)),
+            _check('japanese', tr('متن ژاپنی', '日本語の文'), _parts.japanese, (v) => _parts = _parts.copyWith(japanese: v)),
+            _check('persian', r.isFaToJa ? tr('متن فارسی', 'ペルシア語の文') : tr('ترجمهٔ فارسی', 'ペルシア語訳'), _parts.persian, (v) => _parts = _parts.copyWith(persian: v)),
+            _check('romaji', tr('روماجی', 'ローマ字'), _parts.romaji, (v) => _parts = _parts.copyWith(romaji: v)),
+            _check('grammar', tr('دستور و تحلیل', '文法と説明'), _parts.grammar, (v) => _parts = _parts.copyWith(grammar: v),
+                sub: tr('یادداشت‌ها و تحلیل واژه‌به‌واژهٔ جمله‌هایی که باز کرده‌اید', '開いた文のメモと単語ごとの説明')),
+            _check('variants', tr('گونه‌ها', '言いかえ'), _parts.variants, (v) => _parts = _parts.copyWith(variants: v),
+                sub: tr('ترجمهٔ تحت‌اللفظی و جایگزین‌ها (اگر ساخته شده باشند)', '直訳と言いかえ（作ってあれば）')),
             if (widget.section) ...[
               const SizedBox(height: 10),
               Row(
                 children: [
-                  Expanded(child: Text('کدام جمله‌ها؟', style: TextStyle(color: CN.textDim, fontSize: 13))),
+                  Expanded(child: Text(tr('کدام جمله‌ها؟', 'どの文？'), style: TextStyle(color: CN.textDim, fontSize: 13))),
                   TextButton(
                     key: const Key('copy-select-all'),
                     onPressed: () => _range(0, _segs.length - 1),
-                    child: const Text('همه'),
+                    child: Text(tr('همه', '全部')),
                   ),
                   TextButton(
                     key: const Key('copy-select-none'),
                     onPressed: () => setState(() => _sel = {}),
-                    child: const Text('هیچ'),
+                    child: Text(tr('هیچ', 'なし')),
                   ),
                 ],
               ),
               if (_segs.length > 1)
                 Row(
                   children: [
-                    const Text('از', style: TextStyle(fontSize: 13)),
+                    Text(tr('از', 'から'), style: TextStyle(fontSize: 13)),
                     const SizedBox(width: 6),
                     _numDrop('copy-from', _from, (v) => _range(v, v > _to ? v : _to)),
                     const SizedBox(width: 12),
-                    const Text('تا', style: TextStyle(fontSize: 13)),
+                    Text(tr('تا', 'まで'), style: TextStyle(fontSize: 13)),
                     const SizedBox(width: 6),
                     _numDrop('copy-to', _to, (v) => _range(v < _from ? v : _from, v)),
                   ],
@@ -529,7 +530,7 @@ class _CopySheetState extends State<_CopySheet> {
                 style: FilledButton.styleFrom(backgroundColor: accent, foregroundColor: onAccent),
                 onPressed: _busy || _parts.isEmpty || (widget.section && _sel.isEmpty) ? null : _copy,
                 icon: _busy ? CNLoader(size: 12, color: onAccent) : const Icon(Icons.copy_rounded),
-                label: Text(widget.section ? 'کپی ${faDigits(_sel.length)} جمله' : 'کپی'),
+                label: Text(widget.section ? tr('کپی ${faDigits(_sel.length)} جمله', '${_sel.length} 文をコピー') : tr('کپی', 'コピー')),
               ),
             ),
           ],

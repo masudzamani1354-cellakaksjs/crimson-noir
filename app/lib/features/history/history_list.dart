@@ -8,6 +8,7 @@ import '../../core/services.dart';
 import '../../core/storage/app_database.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
+import '../../core/mode/app_side.dart';
 
 /// Searchable list of stored translations (works fully offline).
 class HistoryList extends StatefulWidget {
@@ -48,13 +49,13 @@ class _HistoryListState extends State<HistoryList> {
       await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: const Text('حذف این ترجمه؟'),
+          title: Text(trp('حذف این ترجمه؟', 'この訳を削除《さくじょ》しますか？')),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(c, false),
-              child: Text('انصراف', style: TextStyle(color: CN.textDim)),
+              child: Text(tr('انصراف', 'キャンセル'), style: TextStyle(color: CN.textDim)),
             ),
-            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('حذف')),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(trp('حذف', '削除《さくじょ》'))),
           ],
         ),
       ) ??
@@ -75,7 +76,7 @@ class _HistoryListState extends State<HistoryList> {
               setState(() {});
             },
             decoration: InputDecoration(
-              hintText: 'جست‌وجو در متن و ترجمه…',
+              hintText: tr('جست‌وجو در متن و ترجمه…', '文と訳の中をさがす…'),
               prefixIcon: Icon(Icons.search_rounded, color: CN.textDim),
               suffixIcon: _q.text.isEmpty
                   ? null
@@ -98,8 +99,8 @@ class _HistoryListState extends State<HistoryList> {
                 )
               : items.isEmpty
               ? (_q.text.isNotEmpty
-                    ? const EmptyState(icon: Icons.search_off_rounded, title: 'چیزی پیدا نشد')
-                    : widget.empty ?? const EmptyState(icon: Icons.history_rounded, title: 'هنوز ترجمه‌ای ندارید'))
+                    ? EmptyState(icon: Icons.search_off_rounded, title: tr('چیزی پیدا نشد', '見つかりませんでした'))
+                    : widget.empty ?? EmptyState(icon: Icons.history_rounded, title: tr('هنوز ترجمه‌ای ندارید', 'まだ訳がありません')))
               : RefreshIndicator(
                   color: CN.primary,
                   onRefresh: _load,
@@ -159,7 +160,7 @@ class _HistoryCard extends StatelessWidget {
                   const SizedBox(width: 6),
                   Expanded(
                     child: Text(
-                      faJa ? 'فارسی → ژاپنی' : 'ژاپنی → فارسی',
+                      faJa ? tr('فارسی → ژاپنی', 'ペルシア語 → 日本語') : tr('ژاپنی → فارسی', '日本語 → ペルシア語'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 11.5, color: CN.textDim),
@@ -194,7 +195,7 @@ class _FavButton extends StatelessWidget {
   final HistoryEntry e;
   @override
   Widget build(BuildContext context) => IconButton(
-    tooltip: e.favorite ? 'حذف از علاقه‌مندی‌ها' : 'افزودن به علاقه‌مندی‌ها',
+    tooltip: e.favorite ? tr('حذف از علاقه‌مندی‌ها', 'お気に入りから外す') : tr('افزودن به علاقه‌مندی‌ها', 'お気に入りに追加'),
     onPressed: () {
       Haptics.light();
       AppServices.I.db.setFavorite(e.id, !e.favorite);

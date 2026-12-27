@@ -13,6 +13,7 @@ import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import '../core/platform/desktop.dart';
+import '../core/mode/app_side.dart';
 
 /// Locale ids the app asks the recognizer for.
 const Map<String, String> sttLocales = {'ja': 'ja_JP', 'fa': 'fa_IR', 'en': 'en_US'};
@@ -20,25 +21,25 @@ const Map<String, String> sttLocales = {'ja': 'ja_JP', 'fa': 'fa_IR', 'en': 'en_
 /// Short Persian help shown when the phone cannot recognize a language (most often Japanese).
 String sttInstallHintFa(String lang) {
   final name = switch (lang) {
-    'ja' => 'ژاپنی (日本語)',
-    'en' => 'انگلیسی',
-    _ => 'فارسی',
+    'ja' => tr('ژاپنی (日本語)', '日本語'),
+    'en' => tr('انگلیسی', '英語'),
+    _ => tr('فارسی', 'ペルシア語'),
   };
   if (hostOs == 'windows') {
-    return 'ویندوز برای $name تشخیص گفتار ندارد. برای نصب:\n'
+    return tr('ویندوز برای $name تشخیص گفتار ندارد. برای نصب:\n'
         '۱) Settings ← Time & language ← Language & region ← زبان را اضافه کنید.\n'
         '۲) در Language options همان زبان، «Speech» را نصب کنید.\n'
-        'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)';
+        'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)', 'Windows に $name の音声認識がありません。入れ方：\n1) Settings → Time & language → Language & region → 言語を追加します。\n2) その言語の Language options で「Speech」を入れます。\nそれまでは文字で書いてください。（声の設定で「Gemini で声を文字にする」をオンにすることもできます。）');
   }
   if (hostOs == 'linux') {
-    return 'لینوکس تشخیص گفتار سیستمی ندارد؛ بنویسید، یا در تنظیمات صدا «تبدیل صدا با Gemini» را روشن کنید '
-        '(صدای ضبط‌شده فقط در آن حالت فرستاده می‌شود).';
+    return tr('لینوکس تشخیص گفتار سیستمی ندارد؛ بنویسید، یا در تنظیمات صدا «تبدیل صدا با Gemini» را روشن کنید '
+        '(صدای ضبط‌شده فقط در آن حالت فرستاده می‌شود).', 'Linux にはシステムの音声認識がありません。文字で書くか、声の設定で「Gemini で声を文字にする」をオンにしてください（録音を送るのはそのときだけです）。');
   }
-  return 'گوشی شما برای $name تشخیص گفتار ندارد. برای نصب بسته‌ی آفلاین:\n'
+  return trp('گوشی شما برای $name تشخیص گفتار ندارد. برای نصب بسته‌ی آفلاین:\n'
       '۱) برنامه‌ی Google یا Gboard را به‌روز کنید.\n'
       '۲) تنظیمات گوشی ← سیستم ← زبان‌ها و ورودی ← صفحه‌کلید روی صفحه ← Gboard ← تایپ صوتی.\n'
       '۳) «تشخیص گفتار آفلاین» (Offline speech recognition) ← «همه» ← $name را دانلود کنید.\n'
-      'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)';
+      'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)', 'このスマホには $name の音声認識がありません。オフライン用のデータの入れ方：\n1) Google アプリか Gboard を新しくします。\n2) 端末《たんまつ》の設定 → システム → 言語と入力 → 画面キーボード → Gboard → 音声入力。\n3)「オフラインの音声認識」→「すべて」→ $name をダウンロードします。\nそれまでは文字で書いてください。（声の設定で「Gemini で声を文字にする」をオンにすることもできます。）');
 }
 
 enum SttOutcome { text, cancelled, unavailable, noPermission, error }

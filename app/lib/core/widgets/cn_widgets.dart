@@ -9,6 +9,7 @@ import '../../app/theme.dart';
 import '../api/api_errors.dart';
 import '../connectivity/connectivity_service.dart';
 import '../services.dart';
+import '../mode/app_side.dart';
 
 extension Stagger on Widget {
   /// Staggered entrance: fade + rise (no scale, so tap targets keep their size), delayed by [index] (capped at 420 ms so long
@@ -81,7 +82,7 @@ class _CNLoaderState extends State<CNLoader> with SingleTickerProviderStateMixin
     final s = widget.size;
     final colors = widget.color != null ? [widget.color!, widget.color!, widget.color!] : (CN.spectrum != null ? [CN.spectrum![0], CN.spectrum![2], CN.spectrum![4]] : [CN.primary, CN.accent, CN.text]);
     return Semantics(
-      label: 'در حال بارگذاری',
+      label: tr('در حال بارگذاری', '読みこみ中'),
       child: RepaintBoundary(
         child: SizedBox(
           width: s * 2.6,
@@ -152,14 +153,14 @@ class _CopyButtonState extends State<CopyButton> {
 
   Future<void> _copy() async {
     if (widget.text.trim().isEmpty) {
-      showCnSnack(context, 'چیزی برای کپی نیست', icon: Icons.info_outline);
+      showCnSnack(context, tr('چیزی برای کپی نیست', 'コピーするものがありません'), icon: Icons.info_outline);
       return;
     }
     await Clipboard.setData(ClipboardData(text: widget.text));
     Haptics.light();
     if (!mounted) return;
     setState(() => _done = true);
-    showCnSnack(context, '${widget.label} کپی شد');
+    showCnSnack(context, tr('${widget.label} کپی شد', '${widget.label}をコピーしました'));
     await Future<void>.delayed(const Duration(milliseconds: 1600));
     if (mounted) setState(() => _done = false);
   }
@@ -180,7 +181,7 @@ class _CopyButtonState extends State<CopyButton> {
       ),
     );
     return Tooltip(
-      message: 'کپی ${widget.label}',
+      message: tr('کپی ${widget.label}', '${widget.label}をコピー'),
       child: InkWell(
         borderRadius: BorderRadius.circular(10),
         onTap: _copy,
@@ -452,7 +453,7 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                         CNLoader(size: 14, color: CN.onPrimary),
                         SizedBox(width: 12),
                         Text(
-                          'در حال ترجمه…',
+                          trp('در حال ترجمه…', '翻訳《ほんやく》中…'),
                           style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: CN.onPrimary),
                         ),
                       ],
@@ -558,7 +559,7 @@ class NetIndicator extends StatelessWidget {
         }
         return Semantics(
           button: true,
-          label: 'وضعیت اتصال: ${c.labelFa}',
+          label: tr('وضعیت اتصال: ${c.labelFa}', '接続の状態：${c.labelFa}'),
           child: InkWell(
             borderRadius: BorderRadius.circular(20),
             onTap: () {
@@ -656,12 +657,12 @@ class ErrorPanel extends StatelessWidget {
                 FilledButton.icon(
                   onPressed: onRetry,
                   icon: const Icon(Icons.refresh_rounded, size: 18),
-                  label: const Text('تلاش دوباره'),
+                  label: Text(tr('تلاش دوباره', 'もう一度')),
                 ),
               OutlinedButton.icon(
                 onPressed: () => context.push('/reports'),
                 icon: const Icon(Icons.monitor_heart_outlined, size: 18),
-                label: const Text('گزارش‌ها'),
+                label: Text(tr('گزارش‌ها', 'レポート')),
               ),
               if (k == ApiErrorKind.unauthorized ||
                   k == ApiErrorKind.noKey ||
@@ -670,7 +671,7 @@ class ErrorPanel extends StatelessWidget {
                 OutlinedButton.icon(
                   onPressed: () => context.push('/settings'),
                   icon: const Icon(Icons.settings_outlined, size: 18),
-                  label: const Text('تنظیمات'),
+                  label: Text(tr('تنظیمات', '設定')),
                 ),
             ],
           ),
@@ -873,12 +874,12 @@ String faTime(DateTime t) {
   final hh = t.hour.toString().padLeft(2, '0');
   final mm = t.minute.toString().padLeft(2, '0');
   final diff = now.difference(t);
-  if (diff.inSeconds < 60 && !diff.isNegative) return 'همین حالا';
-  if (diff.inMinutes < 60 && !diff.isNegative) return '${faDigits(diff.inMinutes)} دقیقه پیش';
+  if (diff.inSeconds < 60 && !diff.isNegative) return tr('همین حالا', 'たった今');
+  if (diff.inMinutes < 60 && !diff.isNegative) return tr('${faDigits(diff.inMinutes)} دقیقه پیش', '${diff.inMinutes} 分前');
   final sameDay = now.year == t.year && now.month == t.month && now.day == t.day;
-  if (sameDay) return 'امروز ${faDigits('$hh:$mm')}';
+  if (sameDay) return tr('امروز ${faDigits('$hh:$mm')}', '今日 $hh:$mm');
   final y = now.subtract(const Duration(days: 1));
-  if (y.year == t.year && y.month == t.month && y.day == t.day) return 'دیروز ${faDigits('$hh:$mm')}';
+  if (y.year == t.year && y.month == t.month && y.day == t.day) return tr('دیروز ${faDigits('$hh:$mm')}', '昨日 $hh:$mm');
   return faDigits('${t.year}/${t.month.toString().padLeft(2, '0')}/${t.day.toString().padLeft(2, '0')} $hh:$mm');
 }
 

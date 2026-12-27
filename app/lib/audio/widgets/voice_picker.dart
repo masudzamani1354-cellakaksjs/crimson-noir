@@ -23,6 +23,7 @@ import '../voice_prefs.dart';
 import '../voice_service.dart';
 import 'speak.dart';
 import '../../core/platform/desktop.dart';
+import '../../core/mode/app_side.dart';
 
 /// Preview of a catalog voice: its emotion's sentence, played from the bundled clip of exactly that slot × emotion when
 /// there is no effect (offline, the real voice), otherwise synthesised through the normal engine chain. It always
@@ -114,7 +115,7 @@ class VoiceMenuButton extends StatefulWidget {
     try {
       return vs.catalog.slot(vs.prefs.selection.slot).speaker;
     } catch (_) {
-      return 'صدا';
+      return tr('صدا', '声');
     }
   }
 
@@ -176,10 +177,10 @@ class _VoiceMenuButtonState extends State<VoiceMenuButton> with SingleTickerProv
         final iconOnly = screenW < _VoiceMenuButtonState.iconOnlyBelow;
         final chip = Semantics(
           button: true,
-          label: 'انتخاب صدا: $name',
+          label: tr('انتخاب صدا: $name', '声をえらぶ：$name'),
           child: Tooltip(
             key: _tip,
-            message: _hint ? 'صدا را اینجا انتخاب کنید ($name)' : 'انتخاب صدا (برای همهٔ صفحه‌ها): $name',
+            message: _hint ? tr('صدا را اینجا انتخاب کنید ($name)', 'ここで声をえらぶ（$name）') : tr('انتخاب صدا (برای همهٔ صفحه‌ها): $name', '声をえらぶ（全部の画面）：$name'),
             triggerMode: TooltipTriggerMode.longPress,
             child: InkWell(
               key: const Key('voice-menu'),
@@ -291,7 +292,7 @@ class _VoicePickerState extends State<VoicePicker> {
 
         final neural = service.prefs.neuralVoice;
         final summary = [
-          if (neural != null) '${VoiceDescriptions.cached.edge[neural]?.fa ?? neural} (آنلاین)' else pack?.labelFa ?? cat.slotLabelFa(slot),
+          if (neural != null) tr('${VoiceDescriptions.cached.edge[neural]?.fa ?? neural} (آنلاین)', '${VoiceDescriptions.cached.edge[neural]?.fa ?? neural}（オンライン）') else pack?.labelFa ?? cat.slotLabelFa(slot),
           cat.emotionsFa[sel.emotion] ?? sel.emotion,
           if (sel.effect != 'none') effectById(sel.effect)?.fa ?? sel.effect,
         ].join(' / ');
@@ -303,8 +304,8 @@ class _VoicePickerState extends State<VoicePicker> {
               if (!widget.embedded)
                 Center(child: Container(width: 40, height: 5, margin: const EdgeInsets.only(bottom: 12), decoration: BoxDecoration(color: CN.text.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(3)))),
               Row(children: [
-                Expanded(child: Text('انتخاب صدا', style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
-                Text('برای همه‌ی صفحه‌ها', style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+                Expanded(child: Text(tr('انتخاب صدا', '声をえらぶ'), style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
+                Text(tr('برای همه‌ی صفحه‌ها', '全部の画面で使う'), style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
               ]),
               const SizedBox(height: 8),
               _Glass(
@@ -316,7 +317,7 @@ class _VoicePickerState extends State<VoicePicker> {
               Padding(
                 padding: const EdgeInsets.only(top: 6, bottom: 4),
                 child: Text(
-                  pack != null ? 'صدای $onDeviceFa (VOICEVOX:${pack.speaker}) — هر جمله روی خود $deviceFa ساخته می‌شود.' : 'شخصیت: ${slot.speaker} — ${slot.credit}',
+                  pack != null ? trp('صدای $onDeviceFa (VOICEVOX:${pack.speaker}) — هر جمله روی خود $deviceFa ساخته می‌شود.', '端末《たんまつ》の声（VOICEVOX：${pack.speaker}）— 文はどれも端末《たんまつ》の中で作ります。') : tr('شخصیت: ${slot.speaker} — ${slot.credit}', 'キャラクター：${slot.speaker} — ${slot.credit}'),
                   style: TextStyle(fontSize: 11.5, color: CN.textFaint),
                 ),
               ),
@@ -326,7 +327,7 @@ class _VoicePickerState extends State<VoicePicker> {
                 future: _installed,
                 builder: (context, snap) => _packSection(context, snap.data, pack, sel, cat),
               ),
-              _Section(title: 'صداهای آماده (جنسیت)', rows: [
+              _Section(title: tr('صداهای آماده (جنسیت)', '用意された声（性別）'), rows: [
                 for (final g in const ['f', 'm'])
                   _Row(
                     label: VoiceCatalog.gendersFa[g]!,
@@ -343,7 +344,7 @@ class _VoicePickerState extends State<VoicePicker> {
                     preview: () => previewRequest(cat, sel.copyWith(slot: s.id), 'preview:${s.id}'),
                   ),
               ]),
-              _Section(title: 'سن و رنگ صدا', rows: [
+              _Section(title: trp('سن و رنگ صدا', '年齢《ねんれい》と声の感じ'), rows: [
                 for (final a in cat.agesFa.entries)
                   if (cat.find(slot.gender, a.key) != null)
                     _Row(
@@ -357,19 +358,19 @@ class _VoicePickerState extends State<VoicePicker> {
               // only the speaker's REAL VOICEVOX styles (no imitation with speed/pitch); a downloaded voice is
               // already one real style, chosen above. Tapping the selected style goes back to normal.
               if (pack == null)
-                _Section(title: 'حالت / سبک گفتار', rows: [
+                _Section(title: tr('حالت / سبک گفتار', '気持ち・話し方'), rows: [
                   for (final e in cat.emotionsFa.entries)
                     if (realStyleEmotions(slot).contains(e.key))
                       _Row(
                         label: e.value,
-                        subtitle: e.key == 'neutral' ? 'سبک عادی شخصیت' : 'سبک واقعی VOICEVOX این شخصیت',
+                        subtitle: e.key == 'neutral' ? tr('سبک عادی شخصیت', 'キャラクターのふつうの話し方') : tr('سبک واقعی VOICEVOX این شخصیت', 'このキャラクターの VOICEVOX の本当のスタイル'),
                         selected: sel.emotion == e.key,
                         onTap: () => set(sel.copyWith(emotion: sel.emotion == e.key ? 'neutral' : e.key)),
                         preview: () => previewRequest(cat, sel.copyWith(emotion: e.key), 'preview:e${e.key}'),
                       ),
                 ]),
               for (final g in kEffectGroupsFa.entries)
-                _Section(title: g.key == 'mood' ? 'افکت' : 'افکت · ${g.value}', rows: [
+                _Section(title: g.key == 'mood' ? tr('افکت', 'エフェクト') : tr('افکت · ${g.value}', 'エフェクト・${loc(g.value)}'), rows: [
                   for (final fx in kVoiceEffects.where((x) => x.group == g.key))
                     _Row(
                       label: fx.fa,
@@ -378,7 +379,7 @@ class _VoicePickerState extends State<VoicePicker> {
                       preview: () => pack != null ? packPreviewRequest(cat, pack, sel.copyWith(effect: fx.id)) : previewRequest(cat, sel.copyWith(effect: fx.id), 'preview:x${fx.id}'),
                     ),
                 ]),
-              _Section(title: 'موتور صدای آماده‌ی «${slot.speaker}»', rows: [
+              _Section(title: tr('موتور صدای آماده‌ی «${slot.speaker}»', '「${slot.speaker}」の用意された声のエンジン'), rows: [
                 for (final e in VoiceEngine.values)
                   _Row(
                     label: e.fa,
@@ -388,7 +389,7 @@ class _VoicePickerState extends State<VoicePicker> {
               ]),
               const SizedBox(height: 8),
               Text(
-                'افکت‌ها روی خودِ $deviceFa و رایگان ساخته می‌شوند. با صدای دانلودشده، جمله‌های آماده هم با همان صدا $onDeviceFa ساخته و ذخیره می‌شوند؛ صدای آماده‌ی جمله‌های ثابت فقط برای صداهای آماده پخش می‌شود.',
+                trp('افکت‌ها روی خودِ $deviceFa و رایگان ساخته می‌شوند. با صدای دانلودشده، جمله‌های آماده هم با همان صدا $onDeviceFa ساخته و ذخیره می‌شوند؛ صدای آماده‌ی جمله‌های ثابت فقط برای صداهای آماده پخش می‌شود.', 'エフェクトは端末《たんまつ》の中で無料で作ります。ダウンロードした声なら、用意された文もその声で端末《たんまつ》の中で作って保存します。決まった文の録音ずみの声は、用意された声のときだけ流れます。'),
                 style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.7),
               ),
             ],
@@ -407,7 +408,7 @@ class _VoicePickerState extends State<VoicePicker> {
           child: Row(children: [
             Icon(Icons.download_for_offline_rounded, color: CN.audio),
             const SizedBox(width: 10),
-            const Expanded(child: Text('صداهای بیشتر: مدل‌های صدای VOICEVOX را از «تنظیمات ← صدا» دانلود کنید تا اینجا با پیش‌نمایش دیده شوند.', style: TextStyle(fontSize: 12.5, height: 1.7))),
+            Expanded(child: Text(tr('صداهای بیشتر: مدل‌های صدای VOICEVOX را از «تنظیمات ← صدا» دانلود کنید تا اینجا با پیش‌نمایش دیده شوند.', 'もっと声がほしいときは、「設定 → 声」で VOICEVOX の音声モデルをダウンロードすると、ここで試し聞きできます。'), style: TextStyle(fontSize: 12.5, height: 1.7))),
           ]),
         ),
       );
@@ -438,7 +439,7 @@ class _VoicePickerState extends State<VoicePicker> {
               ]),
             ),
           ),
-          SpeakButton(request: () => packPreviewRequest(cat, v, sel), size: 30, tooltip: 'پیش‌نمایش'),
+          SpeakButton(request: () => packPreviewRequest(cat, v, sel), size: 30, tooltip: tr('پیش‌نمایش', '試し聞き')),
         ]),
       );
     }
@@ -446,12 +447,12 @@ class _VoicePickerState extends State<VoicePicker> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
-        child: Text('صداهای دانلودشده $onDeviceFa (${faCount(voices.length)} صدا)', style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
+        child: Text(trp('صداهای دانلودشده $onDeviceFa (${faCount(voices.length)} صدا)', '端末《たんまつ》にダウンロードした声（${voices.length} 種類）'), style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
       ),
       _Glass(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           if (rec.isNotEmpty) ...[
-            Text('پیشنهادی: طبیعی و تمیز', style: TextStyle(fontSize: 12, color: CN.accentText, fontWeight: FontWeight.w700)),
+            Text(tr('پیشنهادی: طبیعی و تمیز', 'おすすめ：自然でクリア'), style: TextStyle(fontSize: 12, color: CN.accentText, fontWeight: FontWeight.w700)),
             const SizedBox(height: 6),
             Wrap(spacing: 8, runSpacing: 8, children: [for (final v in rec) chip(v, showSpeaker: true)]),
             const SizedBox(height: 12),
@@ -470,7 +471,7 @@ class _VoicePickerState extends State<VoicePicker> {
               child: TextButton.icon(
                 onPressed: () => service.prefs.setPackVoice(null),
                 icon: const Icon(Icons.undo_rounded),
-                label: const Text('برگشت به صدای آماده'),
+                label: Text(tr('برگشت به صدای آماده', '用意された声にもどす')),
               ),
             ),
         ]),
@@ -490,13 +491,13 @@ extension on _VoicePickerState {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
-        child: Text('صداهای طبیعی‌تر', style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
+        child: Text(tr('صداهای طبیعی‌تر', 'もっと自然な声'), style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
       ),
       _Glass(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Text(
-            'آنلاین و رایگان، ولی غیررسمی (صداهای عصبی Microsoft Edge از راه سرور برنامه). ممکن است هر وقت از کار بیفتد؛ '
-            'در آن صورت برنامه خودش با صدای دیگری همان متن را کامل می‌خواند.',
+            tr('آنلاین و رایگان، ولی غیررسمی (صداهای عصبی Microsoft Edge از راه سرور برنامه). ممکن است هر وقت از کار بیفتد؛ '
+            'در آن صورت برنامه خودش با صدای دیگری همان متن را کامل می‌خواند.', 'オンラインで無料。ただし非公式です（Microsoft Edge のニューラル音声を、アプリのサーバー経由で使います）。いつ使えなくなるかわかりません。そのときはアプリが別の声で同じ文を最後まで読みます。'),
             key: const Key('neural-note'),
             style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.7),
           ),
@@ -529,12 +530,12 @@ extension on _VoicePickerState {
                     key: Key('neural-preview-$id'),
                     request: () => SpeakRequest(service.catalog.previewJa['neutral'] ?? 'これは日本語の練習です。', key: 'preview:neural:$id', neural: id),
                     size: 40,
-                    tooltip: 'پیش‌نمایش',
+                    tooltip: tr('پیش‌نمایش', '試し聞き'),
                   ),
                 ]),
               ),
             ),
-          if (!online) Text('برای این صداها اتصال به سرور برنامه لازم است.', style: TextStyle(fontSize: 11.5, color: CN.textDim)),
+          if (!online) Text(tr('برای این صداها اتصال به سرور برنامه لازم است.', 'この声を使うには、アプリのサーバーへの接続が必要です。'), style: TextStyle(fontSize: 11.5, color: CN.textDim)),
         ]),
       ),
     ]);
@@ -617,7 +618,7 @@ class _Row extends StatelessWidget {
             ]),
           ),
           if (selected) Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Icon(Icons.check_rounded, color: VoiceColors.pickerOutline, size: 20)),
-          if (preview != null) SpeakButton(request: preview!, size: 34, tooltip: 'پیش‌نمایش'),
+          if (preview != null) SpeakButton(request: preview!, size: 34, tooltip: tr('پیش‌نمایش', '試し聞き')),
         ]),
       ),
     ),
@@ -681,9 +682,9 @@ class _StyleMixSectionState extends State<StyleMixSection> {
           key: const Key('style-mix'),
           padding: const EdgeInsets.only(top: 6, bottom: 6),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('ترکیب دو حالت «${cur.speaker}»', style: TextStyle(fontSize: 12.5, color: CN.accentText, fontWeight: FontWeight.w700)),
+            Text(tr('ترکیب دو حالت «${cur.speaker}»', '「${cur.speaker}」の二つの気持ちを混ぜる'), style: TextStyle(fontSize: 12.5, color: CN.accentText, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text('حالت دوم همین گوینده با حالت فعلی (${cur.styleFa}) روی خود $deviceFa ترکیب می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.6)),
+            Text(trp('حالت دوم همین گوینده با حالت فعلی (${cur.styleFa}) روی خود $deviceFa ترکیب می‌شود.', '同じ話し手の別の気持ちを、今の気持ち（${cur.styleFa}）と端末《たんまつ》の中で混ぜます。'), style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.6)),
             const SizedBox(height: 6),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final v in options)
@@ -707,7 +708,7 @@ class _StyleMixSectionState extends State<StyleMixSection> {
                     min: 0.1,
                     max: 0.9,
                     divisions: 8,
-                    label: '${faCount((rate * 100).round())}٪ ${mix.voice.styleFa}',
+                    label: tr('${faCount((rate * 100).round())}٪ ${mix.voice.styleFa}', '${(rate * 100).round()}% ${mix.voice.styleFa}'),
                     onChanged: (r) => setState(() => _drag = r),
                     onChangeEnd: (r) async {
                       await prefs.setPackMix(PackMix(mix.voice, r));
@@ -718,9 +719,9 @@ class _StyleMixSectionState extends State<StyleMixSection> {
                 Text(mix.voice.styleFa, style: const TextStyle(fontSize: 12)),
               ]),
               Row(children: [
-                Expanded(child: Text('${faCount((rate * 100).round())}٪ «${mix.voice.styleFa}»', style: TextStyle(fontSize: 11.5, color: CN.textDim))),
-                SpeakButton(request: () => packPreviewRequest(widget.service.catalog, cur, widget.sel), size: 30, tooltip: 'پیش‌نمایش ترکیب'),
-                TextButton(key: const Key('mix-off'), onPressed: () => prefs.setPackMix(null), child: const Text('بدون ترکیب')),
+                Expanded(child: Text(tr('${faCount((rate * 100).round())}٪ «${mix.voice.styleFa}»', '${(rate * 100).round()}%「${mix.voice.styleFa}」'), style: TextStyle(fontSize: 11.5, color: CN.textDim))),
+                SpeakButton(request: () => packPreviewRequest(widget.service.catalog, cur, widget.sel), size: 30, tooltip: tr('پیش‌نمایش ترکیب', '混ぜた声を試し聞き')),
+                TextButton(key: const Key('mix-off'), onPressed: () => prefs.setPackMix(null), child: Text(tr('بدون ترکیب', '混ぜない'))),
               ]),
             ],
           ]),

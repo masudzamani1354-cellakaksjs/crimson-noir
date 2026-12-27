@@ -40,10 +40,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   String? _validateUrl(String u) {
     final t = u.trim();
-    if (t.isEmpty) return 'نشانی خالی است';
+    if (t.isEmpty) return tr('نشانی خالی است', 'アドレスが空です');
     final uri = Uri.tryParse(t);
     if (uri == null || !(uri.scheme == 'https' || uri.scheme == 'http') || uri.host.isEmpty) {
-      return 'نشانی باید با https:// شروع شود، مثل https://crimson-noir-api.example.workers.dev';
+      return tr('نشانی باید با https:// شروع شود، مثل https://crimson-noir-api.example.workers.dev', 'アドレスは https:// で始めてください。例：https://crimson-noir-api.example.workers.dev');
     }
     return null;
   }
@@ -57,20 +57,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Haptics.light();
     await s.setBaseUrl(_url.text);
     _url.text = s.baseUrl;
-    if (mounted) showCnSnack(context, 'نشانی سرور ذخیره شد');
+    if (mounted) showCnSnack(context, tr('نشانی سرور ذخیره شد', 'サーバーのアドレスを保存しました'));
   }
 
   Future<void> _saveToken() async {
     Haptics.light();
     await s.setToken(_token.text);
     if (mounted) {
-      showCnSnack(context, _token.text.trim().isEmpty ? 'توکن حذف شد' : 'توکن در حافظه‌ی امن ذخیره شد', icon: Icons.lock_outline);
+      showCnSnack(context, _token.text.trim().isEmpty ? trp('توکن حذف شد', 'トークンを削除《さくじょ》しました') : tr('توکن در حافظه‌ی امن ذخیره شد', 'トークンを安全な場所に保存しました'), icon: Icons.lock_outline);
     }
   }
 
   Future<void> _test() async {
     if (s.baseUrl.isEmpty) {
-      showCnSnack(context, 'اول نشانی سرور را ذخیره کنید', icon: Icons.info_outline);
+      showCnSnack(context, tr('اول نشانی سرور را ذخیره کنید', '先にサーバーのアドレスを保存してください'), icon: Icons.info_outline);
       return;
     }
     setState(() {
@@ -80,14 +80,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Haptics.tap();
     try {
       final p = await AppServices.I.api.ping();
-      String msg = 'سرور پاسخ داد (${faDigits(p.latencyMs ?? 0)} ms، نسخه ${p.version ?? '?'}).';
+      String msg = tr('سرور پاسخ داد (${faDigits(p.latencyMs ?? 0)} ms، نسخه ${p.version ?? '?'}).', 'サーバーが応答しました（${p.latencyMs ?? 0} ms・バージョン ${p.version ?? '?'}）。');
       var ok = true;
       try {
         final h = await AppServices.I.api.health();
-        msg += h.overall == 'ok' ? ' توکن درست است و هوش مصنوعی آماده است.' : ' توکن درست است؛ وضعیت مدل‌ها: ${h.overall}.';
+        msg += h.overall == 'ok' ? tr(' توکن درست است و هوش مصنوعی آماده است.', ' トークンは正しく、AIの準備もできています。') : tr(' توکن درست است؛ وضعیت مدل‌ها: ${h.overall}.', ' トークンは正しいです。モデルの状態：${h.overall}。');
       } on ApiException catch (e) {
         ok = false;
-        msg += ' اما: ${e.kind.titleFa} — ${e.displayFixFa}';
+        msg += tr(' اما: ${e.kind.titleFa} — ${e.displayFixFa}', ' ただし：${e.kind.titleFa} — ${e.displayFixFa}');
       }
       _testOk = ok;
       _testResult = msg;
@@ -106,7 +106,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (s.baseUrl.isEmpty) {
       final err = _validateUrl(_url.text);
       if (err != null) {
-        showCnSnack(context, 'اول نشانی سرور را وارد و ذخیره کنید', icon: Icons.info_outline);
+        showCnSnack(context, tr('اول نشانی سرور را وارد و ذخیره کنید', '先にサーバーのアドレスを入れて保存してください'), icon: Icons.info_outline);
         return;
       }
       await s.setBaseUrl(_url.text);
@@ -123,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (token != null && mounted) {
       _token.text = token;
       setState(() {});
-      showCnSnack(context, 'راه‌اندازی کامل شد؛ توکن ذخیره شد', icon: Icons.verified_rounded);
+      showCnSnack(context, tr('راه‌اندازی کامل شد؛ توکن ذخیره شد', '設定が終わりました。トークンを保存しました'), icon: Icons.verified_rounded);
     }
   }
 
@@ -236,10 +236,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 const SizedBox(height: 6),
                 Text(
                     switch (hostOs) {
-                      'android' => 'توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.',
-                      'windows' => 'توکن در حافظه‌ی امن ویندوز، فقط برای همین کاربر، نگه داشته می‌شود.',
-                      'linux' => 'توکن در کیف کلید سیستم (Secret Service) نگه داشته می‌شود؛ اگر نباشد، در فایلی که فقط همین کاربر می‌خواند.',
-                      _ => 'توکن روی همین دستگاه نگه داشته می‌شود.',
+                      'android' => tr('توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.', 'トークンはスマホの安全な保管場所（Keystore）に入れます。'),
+                      'windows' => tr('توکن در حافظه‌ی امن ویندوز، فقط برای همین کاربر، نگه داشته می‌شود.', 'トークンは Windows の安全な保管場所に、このユーザー専用で入れます。'),
+                      'linux' => tr('توکن در کیف کلید سیستم (Secret Service) نگه داشته می‌شود؛ اگر نباشد، در فایلی که فقط همین کاربر می‌خواند.', 'トークンはシステムのキーリング（Secret Service）に入れます。ない場合は、このユーザーだけが読めるファイルに入れます。'),
+                      _ => trp('توکن روی همین دستگاه نگه داشته می‌شود.', 'トークンはこの端末《たんまつ》に入れます。'),
                     },
                     style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
                 const SizedBox(height: 12),
@@ -323,7 +323,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   title: Text(tr('نمایش معنی انگلیسی کنار فارسی', '英語の意味もいっしょに表示')),
                   subtitle: Text(
-                    'معنی فارسی واژه‌ها ترجمه‌ی ماشینیِ معنی‌های انگلیسی JMdict است؛ واژه‌ای که هنوز فارسی ندارد همیشه انگلیسی نشان داده می‌شود.',
+                    trp('معنی فارسی واژه‌ها ترجمه‌ی ماشینیِ معنی‌های انگلیسی JMdict است؛ واژه‌ای که هنوز فارسی ندارد همیشه انگلیسی نشان داده می‌شود.', '単語のペルシア語の意味は、JMdict の英語の意味を機械翻訳《きかいほんやく》したものです。まだペルシア語がない単語は英語で出します。'),
                     style: TextStyle(fontSize: 12, color: CN.textFaint),
                   ),
                   value: s.dictShowEnglish,
@@ -342,14 +342,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     leading: const Icon(Icons.cleaning_services_outlined),
                     title: Text(tr('پاک کردن حافظه‌ی موقت', '一時データを消す')),
                     subtitle: Text(
-                      '${faDigits(snap.data ?? 0)} تحلیل جمله‌ی ذخیره‌شده + روماجی محاسبه‌شده',
+                      tr('${faDigits(snap.data ?? 0)} تحلیل جمله‌ی ذخیره‌شده + روماجی محاسبه‌شده', '保存した文の説明 ${snap.data ?? 0} 件＋計算したローマ字'),
                       style: TextStyle(fontSize: 12, color: CN.textFaint),
                     ),
                     onTap: () =>
-                        _confirm('پاک کردن حافظه‌ی موقت؟', 'تحلیل‌های ذخیره‌شده پاک می‌شوند؛ تاریخچه و علاقه‌مندی‌ها می‌مانند.', () async {
+                        _confirm(tr('پاک کردن حافظه‌ی موقت؟', '一時データを消しますか？'), trp('تحلیل‌های ذخیره‌شده پاک می‌شوند؛ تاریخچه و علاقه‌مندی‌ها می‌مانند.', '保存した説明が消えます。履歴《りれき》とお気に入りは残ります。'), () async {
                           await AppServices.I.db.clearAnalysisCache();
                           RomajiMemo.clear();
-                          if (context.mounted) showCnSnack(context, 'حافظه‌ی موقت پاک شد');
+                          if (context.mounted) showCnSnack(context, tr('حافظه‌ی موقت پاک شد', '一時データを消しました'));
                         }),
                   ),
                 ),
@@ -385,7 +385,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.graphic_eq_rounded, color: CN.audio),
                   title: Text(tr('صدا و مکالمه', '声と会話')),
-                  subtitle: Text('صداها، صدای جایگزین، موتور $onDeviceFa، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                  subtitle: Text(trp('صداها، صدای جایگزین، موتور $onDeviceFa، اعتبار صداها', '声・代わりの声・端末《たんまつ》のエンジン・声のクレジット'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/voice'),
                 ),
                 ListTile(
@@ -393,17 +393,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.download_for_offline_rounded, color: CN.accent),
                   title: Text(tr('بسته‌های دانلودی', 'ダウンロード')),
-                  subtitle: Text('محتوای اختیاری (مثل صدای آفلاین ژاپنی) فقط با انتخاب شما دانلود می‌شود', style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                  subtitle: Text(tr('محتوای اختیاری (مثل صدای آفلاین ژاپنی) فقط با انتخاب شما دانلود می‌شود', '追加の内容（日本語のオフライン音声など）は、えらんだときだけダウンロードします'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/packs'),
                 ),
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.delete_sweep_outlined),
                   title: Text(tr('پاک کردن تاریخچه', '履歴を消す')),
-                  subtitle: Text('علاقه‌مندی‌ها حفظ می‌شوند', style: TextStyle(fontSize: 12, color: CN.textFaint)),
-                  onTap: () => _confirm('پاک کردن تاریخچه؟', 'همه‌ی ترجمه‌ها به‌جز علاقه‌مندی‌ها پاک می‌شوند.', () async {
+                  subtitle: Text(tr('علاقه‌مندی‌ها حفظ می‌شوند', 'お気に入りは残ります'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                  onTap: () => _confirm(trp('پاک کردن تاریخچه؟', '履歴《りれき》を消しますか？'), tr('همه‌ی ترجمه‌ها به‌جز علاقه‌مندی‌ها پاک می‌شوند.', 'お気に入り以外の訳が全部消えます。'), () async {
                     final n = await AppServices.I.db.clearHistory();
-                    if (context.mounted) showCnSnack(context, '${faDigits(n)} مورد پاک شد');
+                    if (context.mounted) showCnSnack(context, tr('${faDigits(n)} مورد پاک شد', '${n} 件消しました'));
                   }),
                 ),
                 ListenableBuilder(
@@ -413,7 +413,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     leading: const Icon(Icons.pending_actions_outlined),
                     title: Text(tr('صف ترجمه‌های آفلاین', 'オフライン翻訳の待ち列')),
                     subtitle: Text(
-                      '${faDigits(AppServices.I.queue.items.length)} مورد',
+                      tr('${faDigits(AppServices.I.queue.items.length)} مورد', '${AppServices.I.queue.items.length} 件'),
                       style: TextStyle(fontSize: 12, color: CN.textFaint),
                     ),
                     onTap: () => showModalBottomSheet<void>(
@@ -426,7 +426,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.bug_report_outlined),
                   title: Text(tr('پاک کردن گزارش خطاهای برنامه', 'エラー記録を消す')),
-                  onTap: () => _confirm('پاک کردن گزارش خطاها؟', 'فقط خطاهای ثبت‌شده روی گوشی پاک می‌شوند.', () async {
+                  onTap: () => _confirm(tr('پاک کردن گزارش خطاها؟', 'エラーの記録を消しますか？'), trp('فقط خطاهای ثبت‌شده روی گوشی پاک می‌شوند.', '端末《たんまつ》に記録したエラーだけが消えます。'), () async {
                     await AppServices.I.db.clearErrors();
                     if (context.mounted) showCnSnack(context, tr('پاک شد', '消しました'));
                   }),
@@ -539,7 +539,7 @@ class _SetupSheetState extends State<_SetupSheet> {
                   const SizedBox(height: 20),
                   Icon(Icons.verified_rounded, color: CN.accent, size: 84).animate().scale(curve: Curves.elasticOut, duration: 900.ms),
                   const SizedBox(height: 12),
-                  const Text('راه‌اندازی انجام شد', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  Text(tr('راه‌اندازی انجام شد', '設定が終わりました'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 30),
                 ],
               )
@@ -551,7 +551,7 @@ class _SetupSheetState extends State<_SetupSheet> {
                   Text(tr('راه‌اندازی یک‌باره', 'かんたん初期設定'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 6),
                   Text(
-                    'کد راه‌اندازی (که هنگام نصب سرور تعیین شد) و کلید Gemini را وارد کنید. کلید فقط یک بار به سرور خودتان فرستاده می‌شود و روی گوشی ذخیره نمی‌شود؛ سرور یک توکن دسترسی برمی‌گرداند.',
+                    tr('کد راه‌اندازی (که هنگام نصب سرور تعیین شد) و کلید Gemini را وارد کنید. کلید فقط یک بار به سرور خودتان فرستاده می‌شود و روی گوشی ذخیره نمی‌شود؛ سرور یک توکن دسترسی برمی‌گرداند.', '設定コード（サーバーを入れたときに決めたもの）と Gemini のキーを入れてください。キーは自分のサーバーに一度だけ送り、スマホには保存しません。サーバーがアクセストークンを返します。'),
                     style: TextStyle(fontSize: 13, color: CN.textDim, height: 1.8),
                   ),
                   const SizedBox(height: 14),
@@ -613,7 +613,7 @@ class _About extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.primaryText),
             ),
             const SizedBox(width: 8),
-            Text('نسخه‌ی ${faDigits(appVersion)}', style: TextStyle(color: CN.textDim)),
+            Text(tr('نسخه‌ی ${faDigits(appVersion)}', 'バージョン ${appVersion}'), style: TextStyle(color: CN.textDim)),
           ],
         ),
         const SizedBox(height: 4),
@@ -621,18 +621,18 @@ class _About extends StatelessWidget {
         const SizedBox(height: 14),
         item(
           'KanjiVG',
-          'داده‌های ترتیب خطوط: KanjiVG، اثر Ulrich Apel و همکاران، تحت مجوز Creative Commons Attribution-Share Alike 3.0 (CC BY-SA 3.0). kanjivg.tagaini.net',
+          tr('داده‌های ترتیب خطوط: KanjiVG، اثر Ulrich Apel و همکاران، تحت مجوز Creative Commons Attribution-Share Alike 3.0 (CC BY-SA 3.0). kanjivg.tagaini.net', '書き順のデータ：KanjiVG（Ulrich Apel ほか）、Creative Commons Attribution-Share Alike 3.0（CC BY-SA 3.0）。kanjivg.tagaini.net'),
         ),
         item(
-          'JMdict و KANJIDIC2',
-          'داده‌های واژه‌نامه و کانجی متعلق به Electronic Dictionary Research and Development Group (EDRDG) است و طبق مجوز EDRDG (CC BY-SA 4.0) استفاده می‌شود. edrdg.org',
+          tr('JMdict و KANJIDIC2', 'JMdict と KANJIDIC2'),
+          tr('داده‌های واژه‌نامه و کانجی متعلق به Electronic Dictionary Research and Development Group (EDRDG) است و طبق مجوز EDRDG (CC BY-SA 4.0) استفاده می‌شود. edrdg.org', '辞書と漢字のデータは Electronic Dictionary Research and Development Group（EDRDG）のもので、EDRDG のライセンス（CC BY-SA 4.0）に従って使っています。edrdg.org'),
         ),
         item(
           tr('معنی‌های فارسی واژه‌نامه', '辞書のペルシア語の意味'),
-          'معنی‌های فارسی را هوش مصنوعی از روی داده‌های JMdict ترجمه کرده و در برنامه با همین برچسب مشخص شده‌اند.',
+          tr('معنی‌های فارسی را هوش مصنوعی از روی داده‌های JMdict ترجمه کرده و در برنامه با همین برچسب مشخص شده‌اند.', 'ペルシア語の意味は、AIが JMdict のデータから訳したもので、アプリの中でもその印をつけています。'),
         ),
-        item(tr('ترجمه', '翻訳'), 'ترجمه‌ها با مدل‌های Google Gemini/Gemma از طریق سرور شخصی شما انجام می‌شود.'),
-        item(tr('قلم‌ها', 'フォント'), 'Vazirmatn (صابر راستی‌کردار) و Noto Sans JP (Google)، هر دو تحت SIL Open Font License 1.1.'),
+        item(tr('ترجمه', '翻訳'), trp('ترجمه‌ها با مدل‌های Google Gemini/Gemma از طریق سرور شخصی شما انجام می‌شود.', '翻訳《ほんやく》は Google Gemini/Gemma のモデルで、自分のサーバーを通して行います。')),
+        item(tr('قلم‌ها', 'フォント'), tr('Vazirmatn (صابر راستی‌کردار) و Noto Sans JP (Google)، هر دو تحت SIL Open Font License 1.1.', 'Vazirmatn（Saber Rastikerdar）と Noto Sans JP（Google）。どちらも SIL Open Font License 1.1。')),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(

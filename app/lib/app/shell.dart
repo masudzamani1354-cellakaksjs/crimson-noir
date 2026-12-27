@@ -69,11 +69,11 @@ class _AppShellState extends State<AppShell> {
               children: [
                 Icon(Icons.cloud_done_rounded, color: CN.accent, size: 20),
                 SizedBox(width: 10),
-                Expanded(child: Text('اتصال برقرار شد؛ ترجمه‌ی در صف آماده است.')),
+                Expanded(child: Text(trp('اتصال برقرار شد؛ ترجمه‌ی در صف آماده است.', 'つながりました。翻訳《ほんやく》待ちの文の準備ができています。'))),
               ],
             ),
             action: SnackBarAction(
-              label: 'نمایش',
+              label: tr('نمایش', '見る'),
               textColor: CN.primary,
               onPressed: () => context.go('/history/item/${c.historyId}'),
             ),

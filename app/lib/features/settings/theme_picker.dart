@@ -83,8 +83,8 @@ class _DarkSwitch extends StatelessWidget {
         transitionBuilder: (w, a) => RotationTransition(turns: Tween<double>(begin: 0.6, end: 1).animate(a), child: FadeTransition(opacity: a, child: w)),
         child: Icon(value ? Icons.dark_mode_rounded : Icons.light_mode_rounded, key: ValueKey(value), color: CN.accentText),
       ),
-      title: const Text('حالت تاریک', style: TextStyle(fontWeight: FontWeight.w700)),
-      subtitle: Text(value ? 'روشن است' : 'خاموش است', style: TextStyle(color: CN.textDim, fontSize: 12.5)),
+      title: Text(tr('حالت تاریک', 'ダークモード'), style: TextStyle(fontWeight: FontWeight.w700)),
+      subtitle: Text(value ? tr('روشن است', 'オン') : tr('خاموش است', 'オフ'), style: TextStyle(color: CN.textDim, fontSize: 12.5)),
       ),
     ),
   );
@@ -313,7 +313,7 @@ class ThemePreview extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(CN.palette.name, textDirection: TextDirection.ltr, style: TextStyle(fontWeight: FontWeight.w800, color: CN.onPrimary, fontSize: 15)),
-                      Text('پیش‌نمایش زنده', style: TextStyle(color: CN.onPrimary.withValues(alpha: 0.85), fontSize: 11.5)),
+                      Text(tr('پیش‌نمایش زنده', 'その場で見る'), style: TextStyle(color: CN.onPrimary.withValues(alpha: 0.85), fontSize: 11.5)),
                     ],
                   ),
                 ),
@@ -342,7 +342,7 @@ class ThemePreview extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 4),
-                  Text('گربه دوست دارم. — neko ga suki desu', style: TextStyle(color: CN.textDim, fontSize: 12.5)),
+                  Text(tr('گربه دوست دارم. — neko ga suki desu', 'ネコが好きです。— گربه دوست دارم'), style: TextStyle(color: CN.textDim, fontSize: 12.5)),
                   const SizedBox(height: 10),
                   const _PreviewProgress(),
                   const SizedBox(height: 10),
@@ -354,7 +354,7 @@ class ThemePreview extends StatelessWidget {
                           child: FilledButton(
                             onPressed: () {},
                             style: FilledButton.styleFrom(backgroundColor: CN.primary, foregroundColor: CN.onPrimary, padding: EdgeInsets.zero),
-                            child: const Text('ترجمه کن'),
+                            child: Text(trp('ترجمه کن', '翻訳《ほんやく》する')),
                           ),
                         ),
                       ),
@@ -365,7 +365,7 @@ class ThemePreview extends StatelessWidget {
                           child: OutlinedButton(
                             onPressed: () {},
                             style: OutlinedButton.styleFrom(foregroundColor: CN.secondaryText, side: BorderSide(color: CN.secondaryText), padding: EdgeInsets.zero),
-                            child: const Text('ذخیره'),
+                            child: Text(tr('ذخیره', '保存')),
                           ),
                         ),
                       ),
@@ -474,7 +474,7 @@ class AppearanceScreen extends StatelessWidget {
   const AppearanceScreen({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('ظاهر و تم')),
+    appBar: AppBar(title: Text(tr('ظاهر و تم', '見た目とテーマ'))),
     body: ListView(
       padding: EdgeInsets.fromLTRB(16, 8, 16, cnBottomInset(context)),
       children: const [ThemePickerPanel()],

@@ -11,6 +11,7 @@ import 'learn_core.dart';
 import 'study_routes.dart';
 import 'review_reminder.dart';
 import 'srs.dart';
+import '../../core/mode/app_side.dart';
 
 Future<void> initLearning() async {
   try {
@@ -48,13 +49,13 @@ class _LearnToolsSectionState extends State<LearnToolsSection> {
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const Text('ابزارهای یادگیری', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                Text(tr('ابزارهای یادگیری', '学習ツール'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
-                Text('ترجمه‌ی دوتکه، فوریگانا ساز، معنای عمیق، کارت‌های مرور، آزمایشگاه لحن، دی‌ان‌ای جمله',
+                Text(tr('ترجمه‌ی دوتکه، فوریگانا ساز، معنای عمیق، کارت‌های مرور، آزمایشگاه لحن، دی‌ان‌ای جمله', '二つに分けた訳・ふりがな・深い意味・復習カード・話し方ラボ・文のDNA'),
                     style: TextStyle(fontSize: 12.5, color: CN.textDim)),
               ]),
             ),
-            if ((_due ?? 0) > 0) TagChip('${faDigits(_due!)} مرور', color: CN.primaryText, icon: Icons.style_rounded),
+            if ((_due ?? 0) > 0) TagChip(tr('${faDigits(_due!)} مرور', '復習 ${_due!}'), color: CN.primaryText, icon: Icons.style_rounded),
           ]),
         ),
       );

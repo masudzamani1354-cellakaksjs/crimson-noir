@@ -15,6 +15,7 @@ import '../../core/storage/app_database.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../translation_details/result_view.dart';
 import 'translator_controller.dart';
+import '../../core/mode/app_side.dart';
 
 
 class TranslatorScreen extends StatelessWidget {
@@ -33,12 +34,12 @@ class TranslatorScreen extends StatelessWidget {
               child: Icon(Icons.translate_rounded, color: CN.primary, size: 22),
             ),
             const SizedBox(width: 8),
-            const Text('مترجم'),
+            Text(trp('مترجم', '翻訳《ほんやく》')),
           ],
         ),
         actions: [
           IconButton(
-            tooltip: 'حالت مانگا و داستان',
+            tooltip: tr('حالت مانگا و داستان', 'マンガ・物語モード'),
             onPressed: () => context.push('/manga'),
             icon: const Icon(Icons.auto_stories_outlined),
           ),
@@ -93,7 +94,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     final t = c.result?.translationNatural?.trim() ?? '';
     if (t.isEmpty) return;
     Clipboard.setData(ClipboardData(text: t));
-    showCnSnack(context, 'ترجمه کپی شد');
+    showCnSnack(context, tr('ترجمه کپی شد', '訳文をコピーしました'));
   }
 
   Map<ShortcutActivator, VoidCallback> get _desktopKeys => {
@@ -150,7 +151,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     final d = await Clipboard.getData(Clipboard.kTextPlain);
     final t = d?.text;
     if (t == null || t.isEmpty) {
-      if (mounted) showCnSnack(context, 'کلیپ‌بورد خالی است', icon: Icons.info_outline);
+      if (mounted) showCnSnack(context, tr('کلیپ‌بورد خالی است', 'クリップボードが空です'), icon: Icons.info_outline);
       return;
     }
     Haptics.tap();
@@ -161,7 +162,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     // desktop: keep keyboard focus on the page, so Ctrl+C copies the translation
     isDesktop ? _pageFocus.requestFocus() : _focus.unfocus();
     if (c.input.text.trim().isEmpty) {
-      showCnSnack(context, 'اول متنی بنویسید یا بچسبانید', icon: Icons.edit_note_rounded);
+      showCnSnack(context, trp('اول متنی بنویسید یا بچسبانید', '先に文を書くか、貼《は》り付けてください'), icon: Icons.edit_note_rounded);
       return;
     }
     c.translate();
@@ -218,7 +219,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                             color: CN.text,
                           ),
                           decoration: InputDecoration(
-                            hintText: widget.hint ?? 'متن ژاپنی یا فارسی را اینجا بنویسید یا بچسبانید…',
+                            hintText: widget.hint ?? trp('متن ژاپنی یا فارسی را اینجا بنویسید یا بچسبانید…', '日本語かペルシア語の文をここに書くか、貼《は》り付けてください…'),
                             filled: false,
                             border: InputBorder.none,
                             enabledBorder: InputBorder.none,
@@ -232,12 +233,12 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                         child: Row(
                           children: [
                             IconButton(
-                              tooltip: 'چسباندن',
+                              tooltip: trp('چسباندن', '貼《は》り付け'),
                               onPressed: _paste,
                               icon: Icon(Icons.content_paste_rounded, color: CN.textDim, size: 20),
                             ),
                             IconButton(
-                              tooltip: 'پاک کردن',
+                              tooltip: tr('پاک کردن', '消す'),
                               onPressed: text.isEmpty
                                   ? null
                                   : () {
@@ -248,7 +249,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                             ),
                             if (c.result != null)
                               IconButton(
-                                tooltip: 'جابه‌جایی: ترجمه را به‌عنوان ورودی بگذار',
+                                tooltip: trp('جابه‌جایی: ترجمه را به‌عنوان ورودی بگذار', '入れ替《か》え：訳文を入力にする'),
                                 onPressed: () {
                                   Haptics.light();
                                   c.swap();
@@ -257,7 +258,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                               ),
                             Expanded(
                               child: Text(
-                                '${faDigits(text.characters.length)} نویسه · ${faDigits(words)} واژه',
+                                tr('${faDigits(text.characters.length)} نویسه · ${faDigits(words)} واژه', '${text.characters.length} 文字・${words} 語'),
                                 textAlign: TextAlign.end,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -276,7 +277,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                 const SizedBox(height: 16),
                 PulseButton(
                   key: const Key('translate-button'),
-                  label: 'ترجمه کن',
+                  label: trp('ترجمه کن', '翻訳《ほんやく》する'),
                   loading: c.isLoading,
                   onPressed: text.trim().isEmpty ? null : _translate,
                 ).stagger(i++),
@@ -289,11 +290,11 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                         Text(
                           c.startedAt == null
                               ? ''
-                              : '${faDigits(DateTime.now().difference(c.startedAt!).inSeconds)} ثانیه'
-                                    '${text.length > 1500 ? ' · متن بلند بخش‌به‌بخش ترجمه می‌شود' : ''}',
+                              : tr('${faDigits(DateTime.now().difference(c.startedAt!).inSeconds)} ثانیه'
+                                    '${text.length > 1500 ? ' · متن بلند بخش‌به‌بخش ترجمه می‌شود' : ''}', '${DateTime.now().difference(c.startedAt!).inSeconds} 秒${text.length > 1500 ? '・長い文は少しずつ訳します' : ''}'),
                           style: TextStyle(fontSize: 12, color: CN.textFaint),
                         ),
-                        TextButton(onPressed: c.cancel, child: const Text('لغو')),
+                        TextButton(onPressed: c.cancel, child: Text(tr('لغو', '中止'))),
                       ],
                     ),
                   ),
@@ -325,10 +326,10 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     child: SegmentedButton<TranslateDirection>(
       key: const Key('direction-selector'),
       showSelectedIcon: false,
-      segments: const [
-        ButtonSegment(value: TranslateDirection.auto, label: Text('خودکار'), icon: Icon(Icons.auto_awesome_rounded, size: 16)),
-        ButtonSegment(value: TranslateDirection.jaFa, label: Text('ژاپنی→فارسی')),
-        ButtonSegment(value: TranslateDirection.faJa, label: Text('فارسی→ژاپنی')),
+      segments: [
+        ButtonSegment(value: TranslateDirection.auto, label: Text(tr('خودکار', '自動')), icon: Icon(Icons.auto_awesome_rounded, size: 16)),
+        ButtonSegment(value: TranslateDirection.jaFa, label: Text(tr('ژاپنی→فارسی', '日本語→ペルシア語'))),
+        ButtonSegment(value: TranslateDirection.faJa, label: Text(tr('فارسی→ژاپنی', 'ペルシア語→日本語'))),
       ],
       selected: {c.direction},
       onSelectionChanged: (s) {
@@ -355,13 +356,13 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                   children: [
                     Icon(Icons.record_voice_over_outlined, size: 18, color: CN.textDim),
                     const SizedBox(width: 8),
-                    const Expanded(child: Text('لحن ژاپنی', style: TextStyle(fontSize: 14))),
+                    Expanded(child: Text(tr('لحن ژاپنی', '日本語の話し方'), style: TextStyle(fontSize: 14))),
                     SegmentedButton<String>(
                       key: const Key('register-toggle'),
                       showSelectedIcon: false,
-                      segments: const [
-                        ButtonSegment(value: 'formal', label: Text('رسمی')),
-                        ButtonSegment(value: 'casual', label: Text('خودمانی')),
+                      segments: [
+                        ButtonSegment(value: 'formal', label: Text(tr('رسمی', 'ていねい'))),
+                        ButtonSegment(value: 'casual', label: Text(tr('خودمانی', 'くだけた'))),
                       ],
                       selected: {c.register},
                       onSelectionChanged: (s) {
@@ -377,7 +378,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
               contentPadding: EdgeInsets.zero,
               dense: true,
               secondary: Icon(Icons.format_list_numbered_rtl_rounded, size: 18, color: CN.textDim),
-              title: const Text('ترجمه‌ی تحت‌اللفظی هم بده', style: TextStyle(fontSize: 14)),
+              title: Text(tr('ترجمه‌ی تحت‌اللفظی هم بده', '直訳も出す'), style: TextStyle(fontSize: 14)),
               value: c.wantLiteral,
               onChanged: (v) {
                 Haptics.tap();
@@ -420,9 +421,9 @@ class _TranslatorBodyState extends State<TranslatorBody> {
           key: const ValueKey('idle'),
           padding: const EdgeInsets.only(top: 8),
           child: GoldNote(
-            title: 'نکته',
+            title: tr('نکته', 'ヒント'),
             text:
-                'متن‌های بلند خودکار ترجمه و روماجی‌دار می‌شوند. برای تحلیل واژه‌به‌واژه و جایگزین‌ها، بعد از ترجمه روی هر جمله‌ی ژاپنی بزنید.',
+                tr('متن‌های بلند خودکار ترجمه و روماجی‌دار می‌شوند. برای تحلیل واژه‌به‌واژه و جایگزین‌ها، بعد از ترجمه روی هر جمله‌ی ژاپنی بزنید.', '長い文も自動で訳して、ローマ字をつけます。単語ごとの説明や言いかえを見るには、訳したあとで日本語の文をタップしてください。'),
           ),
         );
     }
@@ -451,7 +452,7 @@ class _QueuedCard extends StatelessWidget {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  'در صف ترجمه',
+                  trp('در صف ترجمه', '翻訳《ほんやく》待ち'),
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.accent),
                 ),
               ),
@@ -475,13 +476,13 @@ class _QueuedCard extends StatelessWidget {
                   if (ok) {
                     await svc.queue.processAll();
                   } else if (context.mounted) {
-                    showCnSnack(context, 'هنوز به سرور دسترسی نیست', icon: Icons.cloud_off_rounded, color: CN.primary);
+                    showCnSnack(context, tr('هنوز به سرور دسترسی نیست', 'まだサーバーにつながりません'), icon: Icons.cloud_off_rounded, color: CN.primary);
                   }
                 },
                 icon: const Icon(Icons.refresh_rounded, size: 18),
-                label: const Text('بررسی اتصال و ارسال'),
+                label: Text(tr('بررسی اتصال و ارسال', '接続を確かめて送る')),
               ),
-              OutlinedButton(onPressed: () => context.push('/reports'), child: const Text('چرا؟')),
+              OutlinedButton(onPressed: () => context.push('/reports'), child: Text(tr('چرا؟', 'なぜ？'))),
             ],
           ),
         ],
@@ -518,8 +519,8 @@ class _QueueBanner extends StatelessWidget {
                 Expanded(
                   child: Text(
                     [
-                      if (n > 0) '${faDigits(n)} ترجمه در صف؛ پس از اتصال خودکار ارسال می‌شود',
-                      if (f > 0) '${faDigits(f)} مورد ناموفق',
+                      if (n > 0) trp('${faDigits(n)} ترجمه در صف؛ پس از اتصال خودکار ارسال می‌شود', '翻訳《ほんやく》待ち ${n} 件。つながったら自動で送ります'),
+                      if (f > 0) tr('${faDigits(f)} مورد ناموفق', '失敗 ${f} 件'),
                     ].join(' · '),
                     style: const TextStyle(fontSize: 13),
                   ),
@@ -551,8 +552,8 @@ class QueueSheet extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Expanded(
-                    child: Text('صف ترجمه‌ها', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                  Expanded(
+                    child: Text(trp('صف ترجمه‌ها', '翻訳《ほんやく》待ちの一覧'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                   ),
                   TextButton.icon(
                     onPressed: q.items.isEmpty || q.isRunning
@@ -563,11 +564,11 @@ class QueueSheet extends StatelessWidget {
                             if (ok) {
                               await q.processAll();
                             } else if (context.mounted) {
-                              showCnSnack(context, 'هنوز به سرور دسترسی نیست', icon: Icons.cloud_off_rounded, color: CN.primary);
+                              showCnSnack(context, tr('هنوز به سرور دسترسی نیست', 'まだサーバーにつながりません'), icon: Icons.cloud_off_rounded, color: CN.primary);
                             }
                           },
                     icon: const Icon(Icons.send_rounded, size: 18),
-                    label: const Text('ارسال اکنون'),
+                    label: Text(tr('ارسال اکنون', '今すぐ送る')),
                   ),
                 ],
               ),
@@ -575,7 +576,7 @@ class QueueSheet extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.all(24),
                   child: Text(
-                    'صف خالی است.',
+                    tr('صف خالی است.', '待っているものはありません。'),
                     textAlign: TextAlign.center,
                     style: TextStyle(color: CN.textDim),
                   ),
@@ -600,12 +601,12 @@ class QueueSheet extends StatelessWidget {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             IconButton(
-                              tooltip: 'تلاش دوباره',
+                              tooltip: tr('تلاش دوباره', 'もう一度'),
                               onPressed: () => q.retry(it.id),
                               icon: const Icon(Icons.refresh_rounded, size: 20),
                             ),
                             IconButton(
-                              tooltip: 'حذف از صف',
+                              tooltip: tr('حذف از صف', '一覧から消す'),
                               onPressed: () {
                                 Haptics.tap();
                                 q.remove(it.id);

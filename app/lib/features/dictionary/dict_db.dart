@@ -16,6 +16,7 @@ import '../../core/off_main.dart';
 import '../../romaji/kana_hepburn.dart';
 import '../../romaji/romaji_engine.dart';
 import 'user_store.dart' show normalizePersian, persianJoined, faSqlNorm, faSqlJoined;
+import '../../core/mode/app_side.dart';
 
 // ---------------------------------------------------------------------------------------------
 // Models
@@ -202,24 +203,24 @@ DictSearchResult dictSearch(DictDb db, String q, {List<int> cachedFaIds = const 
   if (DictDb.hasPersian(q)) {
     final fa = normalizePersian(q);
     final offline = db.searchPersian(q);
-    if (offline.isNotEmpty) sections.add((title: 'از معنی فارسی واژه‌نامه (ترجمه‌ی ماشینی)', items: offline, note: null));
+    if (offline.isNotEmpty) sections.add((title: trp('از معنی فارسی واژه‌نامه (ترجمه‌ی ماشینی)', '辞書のペルシア語の意味から（機械翻訳《きかいほんやく》）'), items: offline, note: null));
     final seen = {for (final e in offline) e.id};
     final cached = db.summaries(cachedFaIds).where((e) => seen.add(e.id)).toList();
-    if (cached.isNotEmpty) sections.add((title: 'از معنی‌های فارسی ذخیره‌شده', items: cached, note: null));
+    if (cached.isNotEmpty) sections.add((title: tr('از معنی‌های فارسی ذخیره‌شده', '保存したペルシア語の意味から'), items: cached, note: null));
     final viaReadings = db.searchCandidates(readingLemmas).where((e) => seen.add(e.id)).toList();
-    if (viaReadings.isNotEmpty) sections.add((title: 'از معنی خوانش‌ها', items: viaReadings, note: null));
+    if (viaReadings.isNotEmpty) sections.add((title: tr('از معنی خوانش‌ها', '読みの意味から'), items: viaReadings, note: null));
     kanji = db.searchKanji(fa, limit: 40);
     final single = db.searchCandidates([for (final k in kanji.take(12)) k.literal]).where((e) => seen.add(e.id)).toList();
-    if (single.isNotEmpty) sections.add((title: 'واژه‌های تک‌کانجی با این معنی', items: single, note: null));
+    if (single.isNotEmpty) sections.add((title: tr('واژه‌های تک‌کانجی با این معنی', 'この意味の一字の漢字の言葉'), items: single, note: null));
   } else if (DictDb.hasJapanese(q)) {
-    sections.add((title: 'ژاپنی', items: db.searchJapanese(q), note: null));
+    sections.add((title: tr('ژاپنی', '日本語'), items: db.searchJapanese(q), note: null));
   } else {
     final ro = db.searchRomaji(q);
-    if (ro.isNotEmpty) sections.add((title: 'از روماجی', items: ro, note: romajiToHiragana(q)));
+    if (ro.isNotEmpty) sections.add((title: tr('از روماجی', 'ローマ字から'), items: ro, note: romajiToHiragana(q)));
     final en = db.searchEnglish(q);
     final seen = {for (final e in ro) e.id};
     final enOnly = en.where((e) => !seen.contains(e.id)).toList();
-    if (enOnly.isNotEmpty) sections.add((title: 'از معنی انگلیسی', items: enOnly, note: null));
+    if (enOnly.isNotEmpty) sections.add((title: tr('از معنی انگلیسی', '英語の意味から'), items: enOnly, note: null));
   }
   return (sections: sections, kanji: kanji);
 }

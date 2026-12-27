@@ -4,15 +4,19 @@
 import 'dart:typed_data';
 
 import 'dsp.dart';
+import '../../core/mode/app_side.dart';
 
 class VoiceEffect {
-  const VoiceEffect(this.id, this.fa, this.group, this.run, {this.timeScale = 1.0});
+  const VoiceEffect(this.id, this._fa, this.group, this.run, {this.timeScale = 1.0});
   final String id;
 
   /// How much longer the speech part becomes (time stretch, stutter repeats); karaoke mora timings are
   /// multiplied by it so the highlight stays on the word being heard. Reverb tails do not count.
   final double timeScale;
-  final String fa;
+  final String _fa;
+
+  /// Name in the side's language.
+  String get fa => loc(_fa);
 
   /// 'tech' | 'space' | 'creature' | 'magic' | 'mood'
   final String group;

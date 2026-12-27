@@ -195,7 +195,7 @@ class _SlangScreenState extends State<SlangScreen> {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search_rounded),
-                hintText: _ja ? 'جستجو: فارسی، کانا، کانجی یا روماجی' : plainRuby('検索《けんさく》：ペルシア語《ご》・ローマ字《じ》・日本語《にほんご》'),
+                hintText: _ja ? tr('جستجو: فارسی، کانا، کانجی یا روماجی', 'さがす：ペルシア語・かな・漢字・ローマ字') : plainRuby('検索《けんさく》：ペルシア語《ご》・ローマ字《じ》・日本語《にほんご》'),
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
@@ -273,7 +273,7 @@ class _CategoryBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = <(String?, String, int)>[
-      (null, pack.lang == 'ja' ? 'همه' : 'すべて', pack.entries.length),
+      (null, pack.lang == 'ja' ? tr('همه', '全部') : 'すべて', pack.entries.length),
       for (final c in pack.categories) (c.id, pack.lang == 'ja' ? c.fa : c.ja, pack.count(c.id)),
     ];
     return SizedBox(
@@ -351,7 +351,7 @@ class _PackHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(pack.lang == 'ja' ? '${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}' : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
+            Text(pack.lang == 'ja' ? tr('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', '${pack.entries.length} 個中 ${shown} 個・バージョン ${pack.version}') : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
             pack.noticeIsJa
                 ? RubyText(pack.notice, size: 12, color: CN.textDim)
                 : Text(pack.notice, style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
@@ -396,7 +396,7 @@ class _SlangTile extends StatelessWidget {
             ]),
           ),
           Column(mainAxisSize: MainAxisSize.min, children: [
-            SpeakButton(size: 36, tooltip: ja ? 'شنیدن' : '聞く', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
+            SpeakButton(size: 36, tooltip: ja ? tr('شنیدن', '聞く') : '聞く', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
             const SizedBox(height: 8),
             IconButton(
               key: Key('slang-star-${e.id}'),
@@ -446,13 +446,13 @@ class _RegisterRow extends StatelessWidget {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
           decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.border)),
-          child: Text(ja ? 'قدیمی' : '古い', style: TextStyle(fontSize: 11, color: CN.textDim, fontWeight: FontWeight.w600)),
+          child: Text(ja ? tr('قدیمی', '古い言い方') : '古い', style: TextStyle(fontSize: 11, color: CN.textDim, fontWeight: FontWeight.w600)),
         ),
       if (entry.dialect.isNotEmpty)
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
           decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.border)),
-          child: Text(entry.lang == 'ja' ? 'لهجه‌ی ${entry.dialect.join('، ')}' : '${entry.dialect.join('・')}方言', style: TextStyle(fontSize: 11, color: CN.text, fontWeight: FontWeight.w600)),
+          child: Text(entry.lang == 'ja' ? tr('لهجه‌ی ${entry.dialect.join('، ')}', '${entry.dialect.join('、')}の方言') : '${entry.dialect.join('・')}方言', style: TextStyle(fontSize: 11, color: CN.text, fontWeight: FontWeight.w600)),
         ),
     ]);
   }
@@ -521,25 +521,25 @@ class SlangDetail extends StatelessWidget {
                 Text(e.finglish, key: const Key('slang-finglish'), style: TextStyle(fontSize: 15, color: CN.textDim, fontWeight: FontWeight.w600)),
             ]),
           ),
-          SpeakButton(size: 48, tooltip: ja ? 'شنیدن واژه' : '言葉を聞く', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
+          SpeakButton(size: 48, tooltip: ja ? tr('شنیدن واژه', '言葉を聞く') : '言葉を聞く', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
         ]).animate().fadeIn(duration: 260.ms).slideY(begin: 0.08, end: 0, duration: 320.ms, curve: Curves.easeOutCubic),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 6, children: [
           if (cat != null) TagChip(ja ? cat.fa : '${cat.ja} · ${cat.fa}', color: CN.textDim, icon: Icons.folder_open_rounded),
           TagChip(
-            e.isDated ? (ja ? 'قدیمی (${e.era == 'obsolete' ? 'منسوخ' : 'کم‌کاربرد'})' : '古い') : (ja ? 'هنوز رایج' : '現役'),
+            e.isDated ? (ja ? tr('قدیمی (${e.era == 'obsolete' ? 'منسوخ' : 'کم‌کاربرد'})', '古い（${e.era == 'obsolete' ? '使われなくなった' : 'あまり使わない'}）') : '古い') : (ja ? tr('هنوز رایج', '今も使う') : '現役'),
             color: CN.textDim,
             icon: e.isDated ? Icons.history_rounded : Icons.check_circle_outline_rounded,
           ),
         ]),
         _RegisterRow(entry: e, ja: ja).animate().fadeIn(delay: 60.ms, duration: 260.ms),
-        label(ja ? 'معنی' : '意味'),
+        label(ja ? tr('معنی', '意味') : '意味'),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: ja ? faText(e.meaning, size: 16) : RubyText(e.meaningRuby.isEmpty ? e.meaning : e.meaningRuby, size: 16)),
           if (ja) FaSpeakButton(e.meaning, size: 30) else SpeakButton(size: 30, request: () => slangJa(e, e.meaning, 'm')),
         ]),
         if (e.glossEn.isNotEmpty) Text('EN: ${e.glossEn.join('; ')}', style: TextStyle(fontSize: 12, color: CN.textFaint)),
-        label(ja ? 'مثال' : '例文'),
+        label(ja ? tr('مثال', '例') : '例文'),
         Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(14), border: Border.all(color: CN.border)),
@@ -556,17 +556,17 @@ class SlangDetail extends StatelessWidget {
             const SizedBox(height: 6),
             Text(
               e.exSrc.startsWith('tatoeba:')
-                  ? (ja ? 'مثال از Tatoeba (جمله‌ی ${e.exSrc.substring(8)})، CC BY 2.0 FR' : '例文: Tatoeba #${e.exSrc.substring(8)} (CC BY 2.0 FR)')
-                  : (ja ? 'مثال نوشته‌شده برای کریمسون نوآر' : '例文: Crimson Noir 作成'),
+                  ? (ja ? tr('مثال از Tatoeba (جمله‌ی ${e.exSrc.substring(8)})، CC BY 2.0 FR', '例文：Tatoeba（文 ${e.exSrc.substring(8)}）、CC BY 2.0 FR') : '例文: Tatoeba #${e.exSrc.substring(8)} (CC BY 2.0 FR)')
+                  : (ja ? tr('مثال نوشته‌شده برای کریمسون نوآر', 'Crimson Noir のために書いた例文') : '例文: Crimson Noir 作成'),
               style: TextStyle(fontSize: 11, color: CN.textFaint),
             ),
           ]),
         ).animate().fadeIn(delay: 90.ms, duration: 300.ms),
         if (e.alts.isNotEmpty) ...[
-          label(ja ? 'شکل‌های دیگر' : '別の書き方'),
+          label(ja ? tr('شکل‌های دیگر', 'ほかの形') : '別の書き方'),
           Wrap(spacing: 8, runSpacing: 4, children: [for (final a in e.alts) ja ? jaText(a, size: 14) : faText(a, size: 14)]),
         ],
-        label(ja ? 'منبع' : '出典'),
+        label(ja ? tr('منبع', '出典') : '出典'),
         for (final s in e.sources)
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
@@ -577,7 +577,7 @@ class SlangDetail extends StatelessWidget {
           ),
         if (ja && e.readingCheck.isNotEmpty) Text(readingCheckFa(e.readingCheck), style: TextStyle(fontSize: 11, color: CN.textFaint)),
         if (!ja && e.finglishBasis.isNotEmpty)
-          Text(e.finglishBasis == 'wiktionary' ? 'فینگلیش همان تلفظی است که ویکی‌واژه نوشته.' : 'فینگلیش طبق تلفظ روزمره‌ی تهرانی است.', style: TextStyle(fontSize: 11, color: CN.textFaint)),
+          Text(e.finglishBasis == 'wiktionary' ? tr('فینگلیش همان تلفظی است که ویکی‌واژه نوشته.', 'ローマ字読みは Wiktionary に書かれた発音のままです。') : tr('فینگلیش طبق تلفظ روزمره‌ی تهرانی است.', 'ローマ字読みは、テヘランのふだんの発音に合わせています。'), style: TextStyle(fontSize: 11, color: CN.textFaint)),
         if (ja && e.eraBasis.isNotEmpty) Text(eraBasisFa(e), style: TextStyle(fontSize: 11, color: CN.textFaint)),
       ],
     );
@@ -586,15 +586,15 @@ class SlangDetail extends StatelessWidget {
 
 /// Plain-words note on where the reading comes from.
 String readingCheckFa(String code) => switch (code) {
-  'jmdict+furigana' => 'خوانش از واژه‌نامه‌ی ژاپنی JMdict است و یک بار دیگر هم چک شده.',
-  'kana' => 'این واژه با کانا نوشته شده؛ همان‌طور که نوشته شده خوانده می‌شود.',
-  _ => 'خوانش از واژه‌نامه‌ی ژاپنی JMdict است.',
+  'jmdict+furigana' => tr('خوانش از واژه‌نامه‌ی ژاپنی JMdict است و یک بار دیگر هم چک شده.', '読みは日本語の辞書 JMdict からで、もう一度確かめてあります。'),
+  'kana' => tr('این واژه با کانا نوشته شده؛ همان‌طور که نوشته شده خوانده می‌شود.', 'この言葉はかなで書かれているので、書いてあるとおりに読みます。'),
+  _ => tr('خوانش از واژه‌نامه‌ی ژاپنی JMdict است.', '読みは日本語の辞書 JMdict からです。'),
 };
 
 /// Plain-words note on whether the word is still used.
 String eraBasisFa(SlangEntry e) => e.isDated
-    ? 'واژه‌نامه‌ی JMdict این را قدیمی می‌داند؛ امروز کم شنیده می‌شود.'
-    : 'واژه‌نامه‌ی JMdict آن را قدیمی ندانسته؛ یعنی هنوز به کار می‌رود.';
+    ? tr('واژه‌نامه‌ی JMdict این را قدیمی می‌داند؛ امروز کم شنیده می‌شود.', 'JMdict ではこれは古い言葉です。今はあまり聞きません。')
+    : tr('واژه‌نامه‌ی JMdict آن را قدیمی ندانسته؛ یعنی هنوز به کار می‌رود.', 'JMdict では古い言葉とされていません。今も使われています。');
 
 /// Japanese text with small furigana above the harder kanji (markup «口説《くど》く», see slang_model.dart). Text
 /// without markup is a plain Text, so long lists stay cheap.
@@ -713,10 +713,10 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
     final ja = widget.pack.lang == 'ja';
     final cat = widget.category == null ? null : widget.pack.category(widget.category!);
     return Scaffold(
-      appBar: AppBar(title: Text(ja ? (cat == null ? 'آزمونک اصطلاحات' : 'آزمونک: ${cat.fa}') : (cat == null ? 'スラング・クイズ' : 'クイズ：${cat.ja}'))),
+      appBar: AppBar(title: Text(ja ? (cat == null ? tr('آزمونک اصطلاحات', 'スラングのクイズ') : tr('آزمونک: ${cat.fa}', 'クイズ：${cat.fa}')) : (cat == null ? 'スラング・クイズ' : 'クイズ：${cat.ja}'))),
       body: DesktopFrame(
         child: _qs.isEmpty
-            ? EmptyState(icon: Icons.quiz_outlined, title: ja ? 'برای آزمونک واژه‌ی کافی نیست' : 'クイズにできる言葉が足りません')
+            ? EmptyState(icon: Icons.quiz_outlined, title: ja ? tr('برای آزمونک واژه‌ی کافی نیست', 'クイズに使える言葉が足りません') : 'クイズにできる言葉が足りません')
             : _i >= _qs.length
                 ? _result()
                 : AnimatedSwitcher(
@@ -737,7 +737,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
           .animate()
           .scale(begin: const Offset(0.6, 0.6), end: const Offset(1, 1), duration: 420.ms, curve: Curves.elasticOut),
       const SizedBox(height: 12),
-      Text(widget.pack.lang == 'ja' ? '${faDigits(_score)} از ${faDigits(_qs.length)}' : '$_score / ${_qs.length}', key: const Key('slang-quiz-score'), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: CN.text)),
+      Text(widget.pack.lang == 'ja' ? tr('${faDigits(_score)} از ${faDigits(_qs.length)}', '${_qs.length} 問中 ${_score} 問') : '$_score / ${_qs.length}', key: const Key('slang-quiz-score'), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: CN.text)),
       const SizedBox(height: 18),
       FilledButton.icon(onPressed: () => setState(_new), icon: const Icon(Icons.refresh_rounded), label: Text(tr('دوباره', 'もう一度'))),
     ]),
@@ -755,7 +755,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
       children: [
         LinearProgressIndicator(value: (_i + 1) / _qs.length, color: CN.primary, backgroundColor: CN.surfaceHigh, minHeight: 6, borderRadius: BorderRadius.circular(4)),
         const SizedBox(height: 18),
-        Text(promptIsHead ? (ja ? 'معنی این اصطلاح چیست؟' : 'この言葉の意味は？') : (ja ? 'کدام اصطلاح این معنی را دارد؟' : 'この意味の言葉はどれ？'),
+        Text(promptIsHead ? (ja ? tr('معنی این اصطلاح چیست؟', 'この言い方の意味は？') : 'この言葉の意味は？') : (ja ? tr('کدام اصطلاح این معنی را دارد؟', 'この意味の言い方はどれ？') : 'この意味の言葉はどれ？'),
             style: TextStyle(fontSize: 14, color: CN.textDim, fontWeight: FontWeight.w700)),
         const SizedBox(height: 10),
         Container(

@@ -6,6 +6,7 @@
 // Nothing here invents a reading: a token Mecari gave no reading stays null and is drawn without ruby, and a
 // phrase whose accent is unknown is drawn without a pitch line.
 import 'dart:convert';
+import '../../../core/mode/app_side.dart';
 
 /// One word (Mecari short unit) with its reading.
 class MecariToken {
@@ -155,11 +156,11 @@ List<bool> pitchPattern(int moraCount, int nucleus) {
 
 /// Persian name of an accent pattern (for screen readers and the legend).
 String pitchNameFa(int moraCount, int nucleus) {
-  if (nucleus < 0) return 'آکسان نامعلوم';
-  if (nucleus == 0) return 'هموار (هِیبان): بدون افت';
-  if (nucleus == 1) return 'افت بعد از هجای اول (آتاماداکا)';
-  if (nucleus >= moraCount) return 'افت بعد از هجای آخر (اوداکا)';
-  return 'افت بعد از هجای $nucleus (ناکاداکا)';
+  if (nucleus < 0) return tr('آکسان نامعلوم', 'アクセント不明');
+  if (nucleus == 0) return tr('هموار (هِیبان): بدون افت', '平板：下がらない');
+  if (nucleus == 1) return trp('افت بعد از هجای اول (آتاماداکا)', '頭高：最初の拍《はく》のあとで下がる');
+  if (nucleus >= moraCount) return trp('افت بعد از هجای آخر (اوداکا)', '尾高《おだか》：最後の拍《はく》のあとで下がる');
+  return trp('افت بعد از هجای $nucleus (ناکاداکا)', '中高：$nucleus 拍《はく》目のあとで下がる');
 }
 
 // ------------------------------------------------------------------------------------------------- furigana

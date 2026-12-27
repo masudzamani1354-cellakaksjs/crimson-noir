@@ -100,9 +100,9 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
               child: ListView(padding: const EdgeInsets.fromLTRB(20, 32, 20, 24), shrinkWrap: true, children: [
                 Image.asset('assets/brand/logo.png', height: 72, errorBuilder: (_, _, _) => const SizedBox(height: 72)),
                 const SizedBox(height: 16),
-                const Directionality(
+                Directionality(
                   textDirection: TextDirection.rtl,
-                  child: Text('زبان شما کدام است؟', textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+                  child: Text(tr('زبان شما کدام است؟', 'あなたの言葉はどちらですか？'), textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
                 ),
                 const SizedBox(height: 4),
                 const Center(child: RubyText('あなたの言葉《ことば》は？', size: 18)),
@@ -118,13 +118,13 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
                           if (!context.mounted) return;
                           context.go(ThemeController.I.hasSelectedTheme ? '/' : '/theme-setup');
                         },
-                  child: Text(_pick == AppSide.ja ? 'はじめる' : 'شروع', style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                  child: Text(_pick == AppSide.ja ? 'はじめる' : tr('شروع', 'はじめる'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 ),
                 const SizedBox(height: 12),
                 Directionality(
                   textDirection: _pick == AppSide.ja ? TextDirection.ltr : TextDirection.rtl,
                   child: Text(
-                    _pick == AppSide.ja ? plainRuby('あとで「設定《せってい》」から変《か》えられます。') : 'بعداً از «تنظیمات» عوض می‌شود.',
+                    _pick == AppSide.ja ? plainRuby('あとで「設定《せってい》」から変《か》えられます。') : tr('بعداً از «تنظیمات» عوض می‌شود.', 'あとで「設定」から変えられます。'),
                     textAlign: TextAlign.center,
                     style: TextStyle(fontSize: 12.5, color: CN.textFaint),
                   ),

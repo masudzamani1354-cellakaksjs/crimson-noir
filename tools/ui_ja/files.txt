@@ -1,0 +1,13 @@
+features/translator/translator_screen.dart features/translator/translator_controller.dart
+features/translation_details/result_view.dart features/translation_details/copy_export.dart features/translation_details/translation_details_screen.dart
+features/readings/reading_widgets.dart features/readings/mecari/mecari_widgets.dart features/readings/mecari/mecari_models.dart
+features/dictionary/dict_widgets.dart features/dictionary/dictionary_screen.dart features/dictionary/entry_detail_screen.dart features/dictionary/dict_db.dart
+features/voice/voice_settings_screen.dart audio/widgets/voice_picker.dart audio/voice_service.dart audio/widgets/speak.dart audio/widgets/fa_speak.dart audio/fa/fa_speak_part.dart audio/speech_input.dart audio/voice_models.dart audio/voice_prefs.dart audio/dsp/effects.dart audio/fa/fa_voices.dart audio/packs.dart audio/irodori_pack.dart audio/fa/piper_device.dart audio/engines/voicevox_device.dart features/voice/pronunciation.dart
+features/reports/reports_screen.dart features/packs/packs_screen.dart
+features/settings/settings_screen.dart features/settings/model_order_editor.dart features/settings/theme_picker.dart features/settings/side_picker.dart app/themes/palettes_spec.dart
+features/study/study_hub_screen.dart features/study/study_entry.dart features/study/furigana_tool.dart features/study/sentence_dna.dart features/study/split_translation.dart features/study/deep_meaning.dart features/study/tone_lab.dart features/study/learn_widgets.dart features/study/srs_review_screen.dart features/study/srs.dart features/study/review_reminder.dart
+features/vocabulary/vocabulary_screen.dart features/vocabulary/review_screen.dart
+features/history/history_screen.dart features/history/history_list.dart features/favorites/favorites_screen.dart
+features/voice/conversation_screen.dart features/voice/conversation_words.dart features/voice/conversation_logic.dart
+features/home/home_screen.dart features/home/academy_hub_screen.dart app/shell.dart app/desktop_layout.dart core/widgets/cn_widgets.dart core/api/api_errors.dart core/connectivity/connectivity_service.dart core/widgets/server_banner.dart
+features/slang/slang_screen.dart features/slang/slang_model.dart features/slang/slang_store.dart

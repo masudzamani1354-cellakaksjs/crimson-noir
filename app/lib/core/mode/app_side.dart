@@ -22,6 +22,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'ja_catalog.dart';
 import 'side_features.dart' show registerBuiltInSideFeatures;
 
 enum AppSide {
@@ -117,6 +118,17 @@ String rubyBase(String s) => s.replaceAllMapped(_ruby, (m) => m[1]!);
 
 /// [tr] for strings that may carry ruby markup, rendered as plain text.
 String trp(String fa, String ja) => plainRuby(tr(fa, ja));
+
+/// A Persian label kept in a const table (part-of-speech names, effect names, error texts…), shown in plain
+/// Japanese on the Japanese-speaker side (kJaCatalog, ruby rendered as 漢字（かな）). Unknown labels pass through.
+String loc(String fa) => isJaSide ? plainRuby(kJaCatalog[fa] ?? fa) : fa;
+
+/// [loc] keeping ruby markup (for RubyText).
+String locRuby(String fa) => isJaSide ? (kJaCatalog[fa] ?? fa) : fa;
+
+/// Sizes and clock times in the Japanese-side strings (Latin digits).
+String jaMb(num bytes) => '${(bytes / 1048576).toStringAsFixed(1)} MB';
+String jaClock(DateTime d) => '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
 
 /// Where a feature shows up.
 enum SidePlace { home, academy, nav }

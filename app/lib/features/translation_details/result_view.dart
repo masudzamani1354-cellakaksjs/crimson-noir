@@ -13,6 +13,7 @@ import 'copy_export.dart';
 import '../readings/mecari/mecari_widgets.dart';
 import '../study/study_entry.dart';
 import '../study/learn_widgets.dart' show FlashcardToggle;
+import '../../core/mode/app_side.dart';
 
 /// One aligned pair of Japanese / Persian text (a chunk or a paragraph).
 class AlignedPair {
@@ -105,7 +106,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
     setState(() => _favorite = v);
     showCnSnack(
       context,
-      v ? 'به علاقه‌مندی‌ها اضافه شد' : 'از علاقه‌مندی‌ها حذف شد',
+      v ? tr('به علاقه‌مندی‌ها اضافه شد', 'お気に入りに追加しました') : tr('از علاقه‌مندی‌ها حذف شد', 'お気に入りから外しました'),
       icon: v ? Icons.favorite_rounded : Icons.favorite_border_rounded,
       color: CN.primary,
     );
@@ -145,23 +146,23 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       // A — original
       CollapsibleSection(
         letter: 'A',
-        title: 'متن اصلی',
-        subtitle: sourceIsJa ? 'ژاپنی، بدون تغییر' : 'فارسی، بدون تغییر',
+        title: tr('متن اصلی', '元の文'),
+        subtitle: sourceIsJa ? tr('ژاپنی، بدون تغییر', '日本語（そのまま）') : tr('فارسی، بدون تغییر', 'ペルシア語（そのまま）'),
         initiallyExpanded: false,
-        actions: [CopyButton(text: r.sourceText, label: 'متن اصلی', compact: true)],
+        actions: [CopyButton(text: r.sourceText, label: tr('متن اصلی', '元の文'), compact: true)],
         child: sourceIsJa ? JaText(r.sourceText, size: 17) : FaText(r.sourceText),
       ),
       // B + D — Japanese with romaji directly underneath
       CollapsibleSection(
         letter: 'B',
-        title: 'متن ژاپنی و روماجی',
-        subtitle: r.isFaToJa ? 'ژاپنیِ ساخته‌شده؛ روماجی روی دستگاه محاسبه می‌شود' : 'روماجی (هپبرن) زیر هر بند',
+        title: tr('متن ژاپنی و روماجی', '日本語とローマ字'),
+        subtitle: r.isFaToJa ? trp('ژاپنیِ ساخته‌شده؛ روماجی روی دستگاه محاسبه می‌شود', '作られた日本語。ローマ字は端末《たんまつ》で計算します') : tr('روماجی (هپبرن) زیر هر بند', '各段落の下にローマ字（ヘボン式）'),
         actions: [
-          CopyButton(text: japanese, label: 'ژاپنی', compact: true),
+          CopyButton(text: japanese, label: tr('ژاپنی', '日本語'), compact: true),
           _RomajiCopy(japanese: japanese),
         ],
         child: japanese.trim().isEmpty
-            ? Text('متن ژاپنی در پاسخ نیامد.', style: TextStyle(color: CN.textDim))
+            ? Text(tr('متن ژاپنی در پاسخ نیامد.', '返事に日本語の文がありませんでした。'), style: TextStyle(color: CN.textDim))
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -181,19 +182,19 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       if (japanese.trim().isNotEmpty)
         CollapsibleSection(
           key: const Key('section-mecari'),
-          title: 'فوریگانا و آکسان',
-          subtitle: 'خوانش کانجی‌ها و الگوی زیر و بمی (Mecari، روی گوشی)',
+          title: tr('فوریگانا و آکسان', 'ふりがなとアクセント'),
+          subtitle: trp('خوانش کانجی‌ها و الگوی زیر و بمی (Mecari، روی گوشی)', '漢字の読みと音の高さ（Mecari・端末《たんまつ》で）'),
           child: MecariTextView(japanese),
         ),
       // C — Persian
       CollapsibleSection(
         letter: 'C',
-        title: r.isFaToJa ? 'معنی فارسی (متن مبدأ)' : 'ترجمه‌ی فارسی',
-        actions: [CopyButton(text: r.isFaToJa ? r.sourceText : (r.translationNatural ?? ''), label: 'ترجمه', compact: true)],
+        title: r.isFaToJa ? tr('معنی فارسی (متن مبدأ)', 'ペルシア語の意味（元の文）') : tr('ترجمه‌ی فارسی', 'ペルシア語訳'),
+        actions: [CopyButton(text: r.isFaToJa ? r.sourceText : (r.translationNatural ?? ''), label: tr('ترجمه', '訳'), compact: true)],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _label('ترجمه‌ی روان', CN.primary),
+            _label(tr('ترجمه‌ی روان', '自然な訳'), CN.primary),
             InkReveal(
               key: const Key('translation-reveal'),
               delay: const Duration(milliseconds: 250),
@@ -204,8 +205,8 @@ class _TranslationResultViewState extends State<TranslationResultView> {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(child: _label('ترجمه‌ی تحت‌اللفظی', CN.accent)),
-                  CopyButton(text: r.translationLiteral!, label: 'تحت‌اللفظی', compact: true),
+                  Expanded(child: _label(tr('ترجمه‌ی تحت‌اللفظی', '直訳'), CN.accent)),
+                  CopyButton(text: r.translationLiteral!, label: tr('تحت‌اللفظی', '直訳'), compact: true),
                 ],
               ),
               FaText(r.translationLiteral!, size: 15, color: CN.text.withValues(alpha: 0.85)),
@@ -216,8 +217,8 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       // D — paragraph by paragraph (tap a sentence)
       CollapsibleSection(
         letter: 'D',
-        title: 'بند به بند',
-        subtitle: 'برای تحلیل واژه‌به‌واژه، روی یک جمله‌ی ژاپنی بزنید',
+        title: tr('بند به بند', '段落ごと'),
+        subtitle: tr('برای تحلیل واژه‌به‌واژه، روی یک جمله‌ی ژاپنی بزنید', '単語ごとに見るには、日本語の文をタップしてください'),
         initiallyExpanded: pairs.length > 1 || sourceIsJa,
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (final p in pairs) _pairTile(p)]),
       ),
@@ -226,8 +227,8 @@ class _TranslationResultViewState extends State<TranslationResultView> {
         key: _eKey,
         child: CollapsibleSection(
           letter: 'E',
-          title: 'تحلیل واژه‌به‌واژه',
-          subtitle: 'با لمس یک جمله، فقط همان جمله تحلیل می‌شود',
+          title: tr('تحلیل واژه‌به‌واژه', '単語ごとの説明'),
+          subtitle: tr('با لمس یک جمله، فقط همان جمله تحلیل می‌شود', 'タップした文だけを説明します'),
           expanded: _eOpen,
           onToggle: (v) => setState(() => _eOpen = v),
           child: ListenableBuilder(listenable: _analysis, builder: (context, _) => _wordSection(japanese)),
@@ -236,8 +237,8 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       // F — alternatives
       CollapsibleSection(
         letter: 'F',
-        title: 'جایگزین‌ها و سبک‌ها',
-        subtitle: 'رسمی، خودمانی، ادبی، عامیانه و …',
+        title: tr('جایگزین‌ها و سبک‌ها', '言いかえと話し方'),
+        subtitle: trp('رسمی، خودمانی، ادبی، عامیانه و …', 'ていねい・くだけた・文学的・俗語《ぞくご》など'),
         accent: CN.accent,
         expanded: _fOpen,
         onToggle: (v) => setState(() => _fOpen = v),
@@ -260,7 +261,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
   );
 
   Widget _header(TranslationResult r) {
-    final dirLabel = r.isFaToJa ? 'فارسی → ژاپنی' : 'ژاپنی → فارسی';
+    final dirLabel = r.isFaToJa ? tr('فارسی → ژاپنی', 'ペルシア語 → 日本語') : tr('ژاپنی → فارسی', '日本語 → ペルシア語');
     return Row(
       children: [
         Expanded(
@@ -269,17 +270,17 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             runSpacing: 6,
             children: [
               TagChip(dirLabel, color: CN.primary, icon: Icons.swap_horiz_rounded),
-              if (r.direction == 'auto' || r.detected != null) TagChip('تشخیص: ${r.detected == 'fa' ? 'فارسی' : 'ژاپنی'}'),
-              if (r.chunks.length > 1) TagChip('${faDigits(r.chunks.length)} بخش'),
-              if (r.cached) TagChip('از حافظه‌ی سرور', icon: Icons.bolt_rounded, color: CN.accent),
-              if (r.modelsLabelFa != null) TagChip('مدل: ${r.modelsLabelFa}', icon: Icons.memory_rounded, color: CN.accent),
+              if (r.direction == 'auto' || r.detected != null) TagChip(tr('تشخیص: ${r.detected == 'fa' ? 'فارسی' : 'ژاپنی'}', '判定：${r.detected == 'fa' ? 'ペルシア語' : '日本語'}')),
+              if (r.chunks.length > 1) TagChip(tr('${faDigits(r.chunks.length)} بخش', '${r.chunks.length} 部分')),
+              if (r.cached) TagChip(tr('از حافظه‌ی سرور', 'サーバーの記録から'), icon: Icons.bolt_rounded, color: CN.accent),
+              if (r.modelsLabelFa != null) TagChip(tr('مدل: ${r.modelsLabelFa}', 'モデル：${r.modelsLabelFa}'), icon: Icons.memory_rounded, color: CN.accent),
               ?widget.headerExtra,
             ],
           ),
         ),
         if (widget.historyId != null)
           IconButton(
-            tooltip: 'علاقه‌مندی',
+            tooltip: tr('علاقه‌مندی', 'お気に入り'),
             onPressed: _toggleFav,
             icon: AnimatedSwitcher(
               duration: CN.medium,
@@ -296,7 +297,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           ),
         if (widget.showOpenDetails && widget.historyId != null)
           IconButton(
-            tooltip: 'نمای کامل',
+            tooltip: tr('نمای کامل', '全体を見る'),
             onPressed: () => context.push('/translator/details/${widget.historyId}'),
             icon: Icon(Icons.open_in_full_rounded, color: CN.text),
           ),
@@ -310,8 +311,8 @@ class _TranslationResultViewState extends State<TranslationResultView> {
   Widget _notices(TranslationResult r) {
     final ratio = r.qa.lengthRatio;
     return CollapsibleSection(
-      title: 'نکات دقت و کنترل کیفیت',
-      subtitle: 'عدم‌قطعیت‌ها و هشدارها، صادقانه',
+      title: tr('نکات دقت و کنترل کیفیت', '正確さと品質のチェック'),
+      subtitle: tr('عدم‌قطعیت‌ها و هشدارها، صادقانه', 'あいまいな点と注意を正直に'),
       accent: CN.accent,
       initiallyExpanded: r.qa.warningsFa.isNotEmpty || r.failedChunks > 0 || r.uncertainty.isNotEmpty,
       actions: [
@@ -329,13 +330,13 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: WarnNote(
-                text: '${faDigits(r.failedChunks)} بخش از متن ترجمه نشد. این بخش‌ها حذف نشده‌اند و در «بند به بند» با علامت قرمز مشخص‌اند.',
+                text: tr('${faDigits(r.failedChunks)} بخش از متن ترجمه نشد. این بخش‌ها حذف نشده‌اند و در «بند به بند» با علامت قرمز مشخص‌اند.', '${r.failedChunks} 部分が訳せませんでした。消してはいません。「段落ごと」に赤い印で出ています。'),
               ),
             ),
           if (!r.qa.allChunksReturned && r.failedChunks == 0)
-            const Padding(
+            Padding(
               padding: EdgeInsets.only(bottom: 8),
-              child: WarnNote(text: 'کنترل کیفیت: همه‌ی بخش‌ها کامل برنگشتند.'),
+              child: WarnNote(text: tr('کنترل کیفیت: همه‌ی بخش‌ها کامل برنگشتند.', '品質チェック：一部がきちんと返ってきませんでした。')),
             ),
           for (final w in r.qa.warningsFa)
             Padding(
@@ -346,7 +347,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             Padding(
               padding: const EdgeInsets.only(bottom: 8),
               child: Text(
-                'نسبت طول ترجمه به متن: ${faDigits(ratio.toStringAsFixed(2))}',
+                tr('نسبت طول ترجمه به متن: ${faDigits(ratio.toStringAsFixed(2))}', '元の文に対する訳文の長さ：${ratio.toStringAsFixed(2)}'),
                 style: TextStyle(fontSize: 12, color: CN.textFaint),
               ),
             ),
@@ -368,7 +369,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
                         Icon(Icons.help_outline_rounded, color: CN.accent, size: 18),
                         const SizedBox(width: 6),
                         Text(
-                          'عبارت مبهم: ',
+                          tr('عبارت مبهم: ', 'あいまいな言葉：'),
                           style: TextStyle(color: CN.accent, fontWeight: FontWeight.w700, fontSize: 13),
                         ),
                         Expanded(
@@ -398,10 +399,10 @@ class _TranslationResultViewState extends State<TranslationResultView> {
                         ],
                       ),
                     if (u.chosen != null && !u.possibleMeaningsFa.contains(u.chosen))
-                      Text('انتخاب‌شده: ${u.chosen}', style: const TextStyle(fontSize: 13.5)),
+                      Text(tr('انتخاب‌شده: ${u.chosen}', '選んだもの：${u.chosen}'), style: const TextStyle(fontSize: 13.5)),
                     if (u.reasonFa != null) ...[
                       const SizedBox(height: 4),
-                      Text('چرا: ${u.reasonFa}', style: TextStyle(fontSize: 12.5, color: CN.textDim)),
+                      Text(tr('چرا: ${u.reasonFa}', '理由：${u.reasonFa}'), style: TextStyle(fontSize: 12.5, color: CN.textDim)),
                     ],
                   ],
                 ),
@@ -409,7 +410,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             ),
           if (r.allNotes.isNotEmpty) ...[
             const SizedBox(height: 2),
-            GoldNote(title: 'یادداشت‌های مترجم', text: r.allNotes.map((n) => '• $n').join('\n')),
+            GoldNote(title: trp('یادداشت‌های مترجم', '翻訳《ほんやく》者のメモ'), text: r.allNotes.map((n) => '• $n').join('\n')),
           ],
         ],
       ),
@@ -432,17 +433,17 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           Row(
             children: [
               Text(
-                'بند ${faDigits(p.index + 1)}',
+                tr('بند ${faDigits(p.index + 1)}', '段落 ${p.index + 1}'),
                 style: TextStyle(fontSize: 11.5, color: CN.textFaint, fontWeight: FontWeight.w700),
               ),
               const Spacer(),
               if (p.japanese.isNotEmpty) _RomajiCopy(japanese: p.japanese, compact: true),
               const SizedBox(width: 4),
-              CopyButton(text: p.persian, label: 'ترجمه‌ی بند', compact: true),
+              CopyButton(text: p.persian, label: tr('ترجمه‌ی بند', '段落の訳'), compact: true),
             ],
           ),
           const SizedBox(height: 6),
-          if (p.failed) const WarnNote(text: 'این بخش پس از چند تلاش ترجمه نشد؛ متن اصلی‌اش در زیر حفظ شده است.'),
+          if (p.failed) WarnNote(text: tr('این بخش پس از چند تلاش ترجمه نشد؛ متن اصلی‌اش در زیر حفظ شده است.', '何度か試しても、この部分は訳せませんでした。元の文は下に残してあります。')),
           for (final s in sentences)
             _SentenceTile(sentence: s, selected: _analysis.sentence == s, onTap: () => _pickSentence(s, p.japanese)),
           if (p.persian.trim().isNotEmpty) ...[
@@ -452,7 +453,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           ],
           if (p.literal != null && p.literal!.trim().isNotEmpty) ...[
             const SizedBox(height: 4),
-            Text('تحت‌اللفظی:', style: TextStyle(fontSize: 11.5, color: CN.accent.withValues(alpha: 0.9))),
+            Text(tr('تحت‌اللفظی:', '直訳：'), style: TextStyle(fontSize: 11.5, color: CN.accent.withValues(alpha: 0.9))),
             FaText(p.literal!, size: 14, color: CN.textDim),
           ],
           if (p.notes.isNotEmpty) ...[const SizedBox(height: 6), GoldNote(text: p.notes.join('\n'))],
@@ -468,7 +469,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text('یک جمله را برای تحلیل انتخاب کنید:', style: TextStyle(color: CN.textDim, fontSize: 13)),
+          Text(tr('یک جمله را برای تحلیل انتخاب کنید:', '説明する文を一つ選んでください：'), style: TextStyle(color: CN.textDim, fontSize: 13)),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -511,15 +512,15 @@ class _TranslationResultViewState extends State<TranslationResultView> {
   Widget _altSection() {
     final a = _analysis;
     if (a.sentence == null) {
-      return Text('جایگزین‌ها پس از انتخاب یک جمله (بخش D یا E) نمایش داده می‌شوند.', style: TextStyle(color: CN.textDim, fontSize: 13));
+      return Text(tr('جایگزین‌ها پس از انتخاب یک جمله (بخش D یا E) نمایش داده می‌شوند.', '言いかえは、文を一つ選ぶと出てきます（D か E）。'), style: TextStyle(color: CN.textDim, fontSize: 13));
     }
     if (a.loading) return const Column(children: [SkeletonCard(lines: 3), SizedBox(height: 8), SkeletonCard(lines: 3)]);
     if (a.error != null) {
-      return Text('به‌دلیل خطا، جایگزین‌ها دریافت نشد (بخش E را ببینید).', style: TextStyle(color: CN.textDim));
+      return Text(tr('به‌دلیل خطا، جایگزین‌ها دریافت نشد (بخش E را ببینید).', 'エラーのため言いかえを取れませんでした（E を見てください）。'), style: TextStyle(color: CN.textDim));
     }
     final r = a.result;
     if (r == null) return const SizedBox.shrink();
-    if (r.alternatives.isEmpty) return Text('جایگزینی برگردانده نشد.', style: TextStyle(color: CN.textDim));
+    if (r.alternatives.isEmpty) return Text(tr('جایگزینی برگردانده نشد.', '言いかえは返ってきませんでした。'), style: TextStyle(color: CN.textDim));
     var i = 0;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -528,7 +529,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: GoldNote(
-              title: 'احترام و القاب',
+              title: tr('احترام و القاب', '敬語と呼び方'),
               text: r.honorificsFa.map((e) => '• $e').join('\n'),
               icon: Icons.workspace_premium_outlined,
             ),
@@ -574,7 +575,7 @@ class _RomajiCopy extends StatelessWidget {
   @override
   Widget build(BuildContext context) => FutureBuilder<String>(
     future: fullRomaji(japanese),
-    builder: (context, s) => CopyButton(text: s.data ?? '', label: 'روماجی', compact: compact),
+    builder: (context, s) => CopyButton(text: s.data ?? '', label: tr('روماجی', 'ローマ字'), compact: compact),
   );
 }
 
@@ -661,13 +662,13 @@ class _WordTableState extends State<_WordTable> {
           children: [
             Row(
               children: [
-                if (widget.fromCache) TagChip('از حافظه‌ی دستگاه', icon: Icons.offline_bolt_outlined, color: CN.accent),
+                if (widget.fromCache) TagChip(trp('از حافظه‌ی دستگاه', '端末《たんまつ》の記録から'), icon: Icons.offline_bolt_outlined, color: CN.accent),
                 const Spacer(),
                 SegmentedButton<bool>(
                   showSelectedIcon: false,
-                  segments: const [
-                    ButtonSegment(value: false, icon: Icon(Icons.view_agenda_outlined, size: 16), label: Text('کارت')),
-                    ButtonSegment(value: true, icon: Icon(Icons.table_rows_outlined, size: 16), label: Text('جدول')),
+                  segments: [
+                    ButtonSegment(value: false, icon: Icon(Icons.view_agenda_outlined, size: 16), label: Text(tr('کارت', 'カード'))),
+                    ButtonSegment(value: true, icon: Icon(Icons.table_rows_outlined, size: 16), label: Text(tr('جدول', '表'))),
                   ],
                   selected: {_table},
                   onSelectionChanged: (s) {
@@ -676,14 +677,14 @@ class _WordTableState extends State<_WordTable> {
                   },
                 ),
                 IconButton(
-                  tooltip: 'تحلیل دوباره',
+                  tooltip: tr('تحلیل دوباره', 'もう一度説明する'),
                   onPressed: widget.onRefresh,
                   icon: Icon(Icons.refresh_rounded, color: CN.textDim),
                 ),
               ],
             ),
             const SizedBox(height: 8),
-            if (words.isEmpty) Text('واژه‌ای برنگشت.', style: TextStyle(color: CN.textDim)),
+            if (words.isEmpty) Text(tr('واژه‌ای برنگشت.', '単語が返ってきませんでした。'), style: TextStyle(color: CN.textDim)),
             AnimatedSwitcher(
               duration: CN.medium,
               child: _table
@@ -698,11 +699,11 @@ class _WordTableState extends State<_WordTable> {
             ),
             if (widget.result.uncertaintyFa.isNotEmpty) ...[
               const SizedBox(height: 8),
-              GoldNote(title: 'نکات عدم‌قطعیت', text: widget.result.uncertaintyFa.map((e) => '• $e').join('\n'), icon: Icons.help_outline),
+              GoldNote(title: tr('نکات عدم‌قطعیت', 'はっきりしない点'), text: widget.result.uncertaintyFa.map((e) => '• $e').join('\n'), icon: Icons.help_outline),
             ],
             const SizedBox(height: 6),
             Text(
-              'روماجی با تحلیلگر روی دستگاه محاسبه می‌شود؛ پیشنهاد مدل فقط وقتی با آن یکی نیست، جداگانه نشان داده می‌شود.',
+              trp('روماجی با تحلیلگر روی دستگاه محاسبه می‌شود؛ پیشنهاد مدل فقط وقتی با آن یکی نیست، جداگانه نشان داده می‌شود.', 'ローマ字は端末《たんまつ》の解析《かいせき》で計算します。モデルの案は、それと違《ちが》うときだけ別に出します。'),
               style: TextStyle(fontSize: 11, color: CN.textFaint),
             ),
           ],
@@ -722,14 +723,14 @@ class _WordTableState extends State<_WordTable> {
         dataRowMaxHeight: 96,
         columnSpacing: 18,
         columns: [
-          DataColumn(label: Text('واژه', style: h)),
-          DataColumn(label: Text('خوانش', style: h)),
-          DataColumn(label: Text('روماجی', style: h)),
-          DataColumn(label: Text('معنی', style: h)),
-          DataColumn(label: Text('نقش دستوری', style: h)),
-          DataColumn(label: Text('ساخت', style: h)),
-          DataColumn(label: Text('کاربرد', style: h)),
-          DataColumn(label: Text('رسمیت', style: h)),
+          DataColumn(label: Text(tr('واژه', '単語'), style: h)),
+          DataColumn(label: Text(tr('خوانش', '読み'), style: h)),
+          DataColumn(label: Text(tr('روماجی', 'ローマ字'), style: h)),
+          DataColumn(label: Text(tr('معنی', '意味'), style: h)),
+          DataColumn(label: Text(tr('نقش دستوری', '品詞'), style: h)),
+          DataColumn(label: Text(tr('ساخت', '形'), style: h)),
+          DataColumn(label: Text(tr('کاربرد', '使い方'), style: h)),
+          DataColumn(label: Text(tr('رسمیت', 'ていねいさ'), style: h)),
         ],
         rows: [
           for (var i = 0; i < words.length; i++)
@@ -779,10 +780,10 @@ class _RomajiCell extends StatelessWidget {
               : base,
         ),
         if (w.uncertain)
-          Text(w.model != null ? 'پیشنهاد مدل، تأییدنشده' : 'خوانش نامشخص', style: TextStyle(fontSize: 10, color: CN.primaryText))
+          Text(w.model != null ? tr('پیشنهاد مدل، تأییدنشده', 'モデルの案（未確認）') : tr('خوانش نامشخص', '読みが不明'), style: TextStyle(fontSize: 10, color: CN.primaryText))
         else if (w.agree == false)
           Text(
-            'مدل: ${w.model}',
+            tr('مدل: ${w.model}', 'モデル：${w.model}'),
             textDirection: TextDirection.ltr,
             style: TextStyle(fontSize: 10.5, color: CN.accent),
           ),
@@ -854,15 +855,15 @@ class _WordCard extends StatelessWidget {
               padding: const EdgeInsets.only(top: 4),
               child: Row(
                 children: [
-                  Text('ریشه: ', style: TextStyle(fontSize: 12.5, color: CN.textFaint)),
+                  Text(tr('ریشه: ', '元の形：'), style: TextStyle(fontSize: 12.5, color: CN.textFaint)),
                   Text(w.lemma!, style: JaText.style(size: 13)),
                 ],
               ),
             ),
-          row('معنی', w.meaningFa),
-          row('نقش دستوری', w.grammarRoleFa),
-          row('ساخت', w.formationFa),
-          row('کاربرد', w.usageFa),
+          row(tr('معنی', '意味'), w.meaningFa),
+          row(tr('نقش دستوری', '品詞'), w.grammarRoleFa),
+          row(tr('ساخت', '形'), w.formationFa),
+          row(tr('کاربرد', '使い方'), w.usageFa),
         ],
       ),
     );
@@ -890,11 +891,11 @@ class _AltCard extends StatelessWidget {
           Row(
             children: [
               TagChip(alt.styleLabel, color: best ? CN.accent : CN.primary),
-              if (best) ...[const SizedBox(width: 6), TagChip('طبیعی‌ترین', icon: Icons.star_rounded, color: CN.accent)],
+              if (best) ...[const SizedBox(width: 6), TagChip(tr('طبیعی‌ترین', 'いちばん自然'), icon: Icons.star_rounded, color: CN.accent)],
               const Spacer(),
               if (alt.frequency != null) Text(alt.frequencyLabel, style: TextStyle(fontSize: 11.5, color: CN.textDim)),
               const SizedBox(width: 6),
-              CopyButton(text: alt.japanese, label: 'ژاپنی', compact: true),
+              CopyButton(text: alt.japanese, label: tr('ژاپنی', '日本語'), compact: true),
             ],
           ),
           const SizedBox(height: 8),

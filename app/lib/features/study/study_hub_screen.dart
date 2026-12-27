@@ -12,13 +12,18 @@ import 'review_reminder.dart';
 import 'srs.dart';
 
 class LearnTool {
-  const LearnTool(this.id, this.glyph, this.fa, this.ja, this.subFa, this.subJa);
-  final String id, glyph, fa, ja, subFa, subJa;
+  const LearnTool(this.id, this.glyphFa, this.fa, this.ja, this.subFa, this.subJa, {this.glyphJa});
+  final String id, glyphFa, fa, ja, subFa, subJa;
+
+  /// The Japanese-speaker side's glyph when the twin tool differs (furigana ↔ Persian harakat).
+  final String? glyphJa;
+  String get glyph => LearnPrefs.side.value == LearnerSide.ja ? (glyphJa ?? glyphFa) : glyphFa;
 }
 
 const kLearnTools = [
   LearnTool('split', '対', 'ترجمه‌ی دوتکه', '対訳ビュー', 'جمله‌به‌جمله کنار ترجمه؛ هر واژه با معادلش روشن می‌شود', '一文ずつ並べて、単語と訳語を対応表示'),
-  LearnTool('furigana', 'ふ', 'فوریگانا / حرکت‌گذاری', 'ふりがな／母音記号', 'هیراگانا بالای کانجی (آفلاین)؛ برای فارسی: فینگلیش و حرکت‌گذاری بررسی‌شده', '漢字にふりがな（オフライン）、ペルシア語にフィングリッシュと母音記号'),
+  // twins: furigana (Persian side, reads Japanese) ↔ Persian harakat + Finglish (Japanese side, reads Persian)
+  LearnTool('furigana', 'ふ', 'فوریگانا ساز', 'ペルシア語の母音記号（ハラカート）', 'هیراگانا بالای کانجی، روی گوشی و بدون اینترنت؛ هیچ خوانشی حدس زده نمی‌شود', 'ペルシア語の文に、確かめた母音記号とローマ字読みをつけます', glyphJa: 'اَ'),
   LearnTool('deep', '深', 'معنای عمیق', '深い意味', 'چرا این‌طور می‌گویند، چه حسی دارد، کجا اشتباه فهمیده می‌شود', 'なぜそう言うのか、ニュアンス、誤解しやすい点'),
   LearnTool('cards', '札', 'کارت‌های مرور', '単語カード', 'واژه‌های لمس‌شده خودکار کارت می‌شوند؛ مرور با SM-2', 'タップした単語が自動でカードに。SM-2で復習'),
   LearnTool('tone', '調', 'آزمایشگاه لحن', 'トーンラボ', 'یک جمله در لحن‌های رسمی، عاشقانه، سرد، بی‌ادب، ادبی و…', '同じ文をいろいろな文体で'),

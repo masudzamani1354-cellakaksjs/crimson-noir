@@ -8,6 +8,7 @@ import 'package:archive/archive_io.dart';
 import 'package:flutter/services.dart';
 
 import 'voice_policy.dart';
+import '../core/mode/app_side.dart';
 
 /// One on-device voice: a style of a speaker inside a downloaded model.
 class PackVoice {
@@ -72,7 +73,8 @@ const Map<String, String> kStyleFa = {
   'ロリ': 'بچگانه', '第二形態': 'فرم دوم', 'つぼみ': 'غنچه',
 };
 
-String styleNameFa(String ja) => kStyleFa[ja] ?? ja;
+/// The Japanese-speaker side shows VOICEVOX's own style name.
+String styleNameFa(String ja) => isJaSide ? ja : (kStyleFa[ja] ?? ja);
 
 /// Natural, clean, adult voices offered first (and marked «پیشنهادی»): calm 冥鳴ひまり, clear 九州そら, neutral
 /// 四国めたん, warm 青山龍星, light 剣崎雌雄, the narrator 雀松朱司. Ids as `vvm#style`.

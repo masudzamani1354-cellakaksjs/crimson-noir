@@ -10,6 +10,7 @@ import '../dictionary/dict_widgets.dart';
 import '../dictionary/entry_detail_screen.dart';
 import '../dictionary/user_store.dart';
 import 'review_screen.dart';
+import '../../core/mode/app_side.dart';
 
 /// Saved words, personal collections and spaced review — all offline.
 class VocabularyScreen extends StatelessWidget {
@@ -21,14 +22,14 @@ class VocabularyScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('واژگان من'),
+          title: Text(tr('واژگان من', 'わたしの単語')),
           bottom: TabBar(
             indicatorColor: CN.primary,
             labelColor: CN.text,
             labelStyle: TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w800),
             tabs: [
-              Tab(text: 'واژه‌های ذخیره‌شده'),
-              Tab(text: 'مجموعه‌ها'),
+              Tab(text: tr('واژه‌های ذخیره‌شده', '保存した単語')),
+              Tab(text: tr('مجموعه‌ها', '単語帳')),
             ],
           ),
         ),
@@ -74,12 +75,12 @@ class _ReviewBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  due > 0 ? '${faDigits(due)} کارت برای مرور آماده است' : 'فعلاً کارتی برای مرور نیست',
+                  due > 0 ? tr('${faDigits(due)} کارت برای مرور آماده است', '復習できるカードが ${due} 枚あります') : tr('فعلاً کارتی برای مرور نیست', '今は復習するカードはありません'),
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
                 if (collectionId == null)
                   Text(
-                    'تسلط: ${faDigits(stats.mastered)} از ${faDigits(stats.total)} واژه',
+                    tr('تسلط: ${faDigits(stats.mastered)} از ${faDigits(stats.total)} واژه', '覚えた単語：${stats.total} 語中 ${stats.mastered} 語'),
                     style: TextStyle(fontSize: 12, color: CN.textDim),
                   ),
               ],
@@ -89,7 +90,7 @@ class _ReviewBanner extends StatelessWidget {
             onPressed: total == 0
                 ? null
                 : () => Navigator.of(context).push(cnRoute(ReviewScreen(collectionId: collectionId, practiceAll: due == 0))),
-            child: Text(due > 0 ? 'مرور' : 'تمرین آزاد'),
+            child: Text(due > 0 ? tr('مرور', '復習') : tr('تمرین آزاد', '自由に練習')),
           ),
         ],
       ),
@@ -108,10 +109,10 @@ class _WordList extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = db.summaries(ids);
     if (items.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.favorite_border_rounded,
-        title: 'هنوز واژه‌ای ذخیره نکرده‌اید',
-        subtitle: 'در واژه‌نامه روی ♥ بزنید تا واژه اینجا بیاید و در مرور روزانه شرکت کند.',
+        title: tr('هنوز واژه‌ای ذخیره نکرده‌اید', 'まだ単語を保存していません'),
+        subtitle: tr('در واژه‌نامه روی ♥ بزنید تا واژه اینجا بیاید و در مرور روزانه شرکت کند.', '辞書で ♥ をタップすると、単語がここに入り、毎日の復習に出てきます。'),
       );
     }
     return ListView(
@@ -144,7 +145,7 @@ class _WordList extends StatelessWidget {
               persian: user.persianGloss(items[i].id),
               onTap: () => Navigator.of(context).push(cnRoute(EntryDetailScreen(entryId: items[i].id))),
               trailing: IconButton(
-                tooltip: 'مجموعه‌ها',
+                tooltip: tr('مجموعه‌ها', '単語帳'),
                 icon: Icon(Icons.playlist_add_rounded, color: CN.textDim),
                 onPressed: () => showCollectionsSheet(context, user, items[i].id),
               ),
@@ -166,15 +167,15 @@ class _Collections extends StatelessWidget {
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: CN.surface,
-        title: const Text('نام مجموعه'),
+        title: Text(tr('نام مجموعه', '単語帳の名前')),
         content: TextField(
           controller: c,
           autofocus: true,
-          decoration: const InputDecoration(hintText: 'مثلاً: واژه‌های انیمه'),
+          decoration: InputDecoration(hintText: tr('مثلاً: واژه‌های انیمه', '例：アニメの言葉')),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: const Text('انصراف')),
-          FilledButton(onPressed: () => Navigator.pop(context, c.text.trim()), child: const Text('ذخیره')),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('انصراف', 'キャンセル'))),
+          FilledButton(onPressed: () => Navigator.pop(context, c.text.trim()), child: Text(tr('ذخیره', '保存'))),
         ],
       ),
     );
@@ -192,14 +193,14 @@ class _Collections extends StatelessWidget {
             if (n != null && n.isNotEmpty) user.createCollection(n);
           },
           icon: const Icon(Icons.add_rounded),
-          label: const Text('مجموعهٔ تازه'),
+          label: Text(tr('مجموعهٔ تازه', '新しい単語帳')),
         ),
         const SizedBox(height: 12),
         if (cols.isEmpty)
-          const EmptyState(
+          EmptyState(
             icon: Icons.collections_bookmark_outlined,
-            title: 'مجموعه‌ای ندارید',
-            subtitle: 'واژه‌ها را بر اساس موضوع دسته‌بندی کنید: مانگا، کار، سفر…',
+            title: tr('مجموعه‌ای ندارید', '単語帳はありません'),
+            subtitle: tr('واژه‌ها را بر اساس موضوع دسته‌بندی کنید: مانگا، کار، سفر…', '単語をテーマごとに分けましょう：マンガ、仕事、旅行…'),
           ),
         for (var i = 0; i < cols.length; i++)
           Padding(
@@ -225,7 +226,7 @@ class _Collections extends StatelessWidget {
                       children: [
                         Text(cols[i].name, style: const TextStyle(fontWeight: FontWeight.w800)),
                         Text(
-                          '${faDigits(cols[i].count)} واژه · ${faDigits(user.dueCount(collectionId: cols[i].id))} برای مرور',
+                          tr('${faDigits(cols[i].count)} واژه · ${faDigits(user.dueCount(collectionId: cols[i].id))} برای مرور', '${cols[i].count} 語・復習 ${user.dueCount(collectionId: cols[i].id)}'),
                           style: TextStyle(fontSize: 12, color: CN.textDim),
                         ),
                       ],
@@ -241,9 +242,9 @@ class _Collections extends StatelessWidget {
                         user.deleteCollection(cols[i].id);
                       }
                     },
-                    itemBuilder: (_) => const [
-                      PopupMenuItem(value: 'rename', child: Text('تغییر نام')),
-                      PopupMenuItem(value: 'delete', child: Text('حذف مجموعه')),
+                    itemBuilder: (_) => [
+                      PopupMenuItem(value: 'rename', child: Text(tr('تغییر نام', '名前を変える'))),
+                      PopupMenuItem(value: 'delete', child: Text(trp('حذف مجموعه', '単語帳を削除《さくじょ》'))),
                     ],
                   ),
                 ],
@@ -268,9 +269,9 @@ class _CollectionScreen extends StatelessWidget {
       builder: (context, _) {
         final c = user.collections().where((x) => x.id == collectionId).firstOrNull;
         return Scaffold(
-          appBar: AppBar(title: Text(c?.name ?? 'مجموعه')),
+          appBar: AppBar(title: Text(c?.name ?? tr('مجموعه', '単語帳'))),
           body: c == null
-              ? const EmptyState(icon: Icons.delete_outline, title: 'این مجموعه حذف شده است')
+              ? EmptyState(icon: Icons.delete_outline, title: trp('این مجموعه حذف شده است', 'この単語帳は削除《さくじょ》されました'))
               : _WordList(db: db, user: user, ids: user.collectionItems(collectionId), collectionId: collectionId),
         );
       },

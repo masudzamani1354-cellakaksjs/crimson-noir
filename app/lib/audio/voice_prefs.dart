@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'voice_models.dart';
 import 'voice_policy.dart';
+import '../core/mode/app_side.dart';
 
 /// Engine a character speaks with. `auto` = bundled clip → on-device VOICEVOX → Gemini (if chosen) → phone.
 /// (Stored by index: append new engines at the end.)
@@ -13,12 +14,12 @@ enum VoiceEngine { auto, voicevox, gemini, geminiLite, phone, irodori }
 
 extension VoiceEngineX on VoiceEngine {
   String get fa => switch (this) {
-    VoiceEngine.auto => 'خودکار (بهترین در دسترس)',
-    VoiceEngine.voicevox => 'VOICEVOX روی گوشی',
-    VoiceEngine.gemini => 'Gemini 3.8 Flash TTS (آنلاین)',
-    VoiceEngine.geminiLite => 'Gemini 3.8 Flash-Lite TTS (آنلاین)',
-    VoiceEngine.phone => 'صدای گوشی',
-    VoiceEngine.irodori => 'Irodori (کلیپ‌های آماده‌ی گفت‌وگوها؛ متن آزاد با موتور همیشگی)',
+    VoiceEngine.auto => tr('خودکار (بهترین در دسترس)', '自動（使える中でいちばん良いもの）'),
+    VoiceEngine.voicevox => trp('VOICEVOX روی گوشی', '端末《たんまつ》の VOICEVOX'),
+    VoiceEngine.gemini => tr('Gemini 3.8 Flash TTS (آنلاین)', 'Gemini 3.8 Flash TTS（オンライン）'),
+    VoiceEngine.geminiLite => tr('Gemini 3.8 Flash-Lite TTS (آنلاین)', 'Gemini 3.8 Flash-Lite TTS（オンライン）'),
+    VoiceEngine.phone => trp('صدای گوشی', '端末《たんまつ》の声'),
+    VoiceEngine.irodori => tr('Irodori (کلیپ‌های آماده‌ی گفت‌وگوها؛ متن آزاد با موتور همیشگی)', 'Irodori（会話の録音ずみ音声。自由な文はいつものエンジン）'),
   };
   String? get geminiModel => switch (this) {
     VoiceEngine.gemini => 'gemini-3.8-flash-tts',

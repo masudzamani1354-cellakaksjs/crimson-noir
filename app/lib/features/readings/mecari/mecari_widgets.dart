@@ -18,6 +18,7 @@ import '../../../core/widgets/cn_widgets.dart';
 import '../../../core/widgets/ja_text.dart';
 import 'mecari_device.dart';
 import 'mecari_models.dart';
+import '../../../core/mode/app_side.dart';
 
 const kMecariCreditFa = 'خوانش و آکسان: Google Mecari (Apache-2.0)';
 
@@ -97,7 +98,7 @@ class FuriganaText extends StatelessWidget {
     }
     if (cursor < text.length) plain(text.substring(cursor));
     return Semantics(
-      label: labels.isEmpty ? text : '$text — ${labels.join('، ')}',
+      label: labels.isEmpty ? text : tr('$text — ${labels.join('، ')}', '$text — ${labels.join('、')}'),
       excludeSemantics: true,
       child: Directionality(textDirection: TextDirection.ltr, child: Text.rich(TextSpan(children: spans), textAlign: TextAlign.left)),
     );
@@ -231,18 +232,18 @@ class MecariToggles extends StatelessWidget {
           Wrap(spacing: 8, runSpacing: 6, children: [
             FilterChip(
               key: const Key('mecari-toggle-furigana'),
-              label: const Text('فوریگانا'),
+              label: Text(tr('فوریگانا', 'ふりがな')),
               selected: MecariPrefs.furigana.value,
               onSelected: (v) => MecariPrefs.set(showFurigana: v),
             ),
             FilterChip(
               key: const Key('mecari-toggle-pitch'),
-              label: const Text('آکسان زیر و بمی'),
+              label: Text(tr('آکسان زیر و بمی', '音の高さ（アクセント）')),
               selected: MecariPrefs.pitch.value,
               onSelected: (v) => MecariPrefs.set(showPitch: v),
             ),
           ]),
-          if (credit) Padding(padding: const EdgeInsets.only(top: 4), child: Text(kMecariCreditFa, style: TextStyle(fontSize: 11, color: CN.textFaint))),
+          if (credit) Padding(padding: const EdgeInsets.only(top: 4), child: Text(loc(kMecariCreditFa), style: TextStyle(fontSize: 11, color: CN.textFaint))),
         ],
       ),
     );
@@ -356,9 +357,9 @@ class _MecariTextViewState extends State<MecariTextView> {
     final why = _why;
     if (why != null) {
       final msg = switch (why) {
-        MecariUnavailable.notShipped => 'موتور خوانش و آکسان (Mecari) در این نسخه‌ی برنامه یا روی این گوشی در دسترس نیست (فقط اندروید arm64).',
-        MecariUnavailable.noModel => 'برای فوریگانا و آکسانِ متن آزاد، مدل Mecari (${(MecariModelFile.bytes / 1048576).toStringAsFixed(1)} مگابایت) را از «بسته‌های دانلودی» دانلود کنید. بدون آن، اینجا چیزی حدسی نشان داده نمی‌شود.',
-        MecariUnavailable.failed => 'موتور Mecari اجرا نشد؛ خوانش این متن نشان داده نمی‌شود.',
+        MecariUnavailable.notShipped => trp('موتور خوانش و آکسان (Mecari) در این نسخه‌ی برنامه یا روی این گوشی در دسترس نیست (فقط اندروید arm64).', '読みとアクセントの仕組み（Mecari）は、このアプリかこの端末《たんまつ》では使えません（Android arm64 だけ）。'),
+        MecariUnavailable.noModel => tr('برای فوریگانا و آکسانِ متن آزاد، مدل Mecari (${(MecariModelFile.bytes / 1048576).toStringAsFixed(1)} مگابایت) را از «بسته‌های دانلودی» دانلود کنید. بدون آن، اینجا چیزی حدسی نشان داده نمی‌شود.', '自由な文にふりがなとアクセントをつけるには、Mecari のモデル（${(MecariModelFile.bytes / 1048576).toStringAsFixed(1)} MB）を「ダウンロード」から入れてください。入れるまで、ここに推測は出しません。'),
+        MecariUnavailable.failed => tr('موتور Mecari اجرا نشد؛ خوانش این متن نشان داده نمی‌شود.', 'Mecari が動きませんでした。この文の読みは出せません。'),
       };
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(msg, key: Key('mecari-unavailable-${why.name}'), style: TextStyle(fontSize: 13, color: CN.textDim)),
@@ -369,7 +370,7 @@ class _MecariTextViewState extends State<MecariTextView> {
               key: const Key('mecari-open-packs'),
               onPressed: () => unawaited(GoRouter.maybeOf(context)?.push('/packs')),
               icon: const Icon(Icons.download_rounded),
-              label: const Text('بسته‌های دانلودی'),
+              label: Text(tr('بسته‌های دانلودی', 'ダウンロード')),
             ),
           ),
       ]);

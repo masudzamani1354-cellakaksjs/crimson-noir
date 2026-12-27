@@ -57,7 +57,7 @@ extension FaSpeech on VoiceService {
     final rate = prefs.slow ? 0.72 : 1.0;
     final text = normalizeFaForTts(r.text);
     if (text.isEmpty) {
-      state.value = Playback(key: r.key, error: 'متنی برای خواندن نیست.');
+      state.value = Playback(key: r.key, error: tr('متنی برای خواندن نیست.', '読む文がありません。'));
       return;
     }
     final pieces = text.length >= faChunkMinChars ? splitFaSentences(text) : [text];
@@ -78,7 +78,7 @@ extension FaSpeech on VoiceService {
         a = await next;
       } catch (e) {
         if (gen != _gen) return;
-        final what = i == 0 ? '' : 'پخش از «${pieces[i].trim()}» به بعد: ';
+        final what = i == 0 ? '' : tr('پخش از «${pieces[i].trim()}» به بعد: ', '「${pieces[i].trim()}」から先：');
         state.value = Playback(key: r.key, engine: id, error: '$what${_faError(engine, e)}');
         return;
       }
@@ -93,8 +93,8 @@ extension FaSpeech on VoiceService {
 
   String _faError(FaEngine e, Object err) {
     final m = err is ApiException ? err.displayFa : err is StateError ? err.message : '$err';
-    final name = switch (e) { FaEngine.piper => 'Piper (آفلاین)', FaEngine.edge => 'Edge', FaEngine.gemini => 'Gemini', _ => '' };
-    return 'صدای فارسی $name: $m — صدای دیگری جایش پخش نشد.';
+    final name = switch (e) { FaEngine.piper => tr('Piper (آفلاین)', 'Piper（オフライン）'), FaEngine.edge => 'Edge', FaEngine.gemini => 'Gemini', _ => '' };
+    return tr('صدای فارسی $name: $m — صدای دیگری جایش پخش نشد.', 'ペルシア語の声 $name：$m — 代わりに別の声で流すことはしませんでした。');
   }
 
   Future<_Piece> _faPiece(String text, FaEngine engine, String voice, String emotion, double rate, PiperVoice piper) async {
@@ -129,14 +129,14 @@ extension FaSpeech on VoiceService {
 
   Future<Uint8List> _faEdge(String text, String voice, double rate) async {
     final Object? a = api;
-    if (a is! NeuralVoiceApi) throw StateError('سرور برنامه تنظیم نشده است.');
+    if (a is! NeuralVoiceApi) throw StateError(tr('سرور برنامه تنظیم نشده است.', 'アプリのサーバーが設定されていません。'));
     final j = await a.ttsNeural({'text': text, 'voice': voice, 'rate': ((rate - 1) * 100).round()});
     return base64Decode(j['audio_b64'] as String);
   }
 
   Future<Uint8List> _faGemini(String text, String voice, String emotion) async {
     final a = api;
-    if (a == null) throw StateError('سرور برنامه تنظیم نشده است.');
+    if (a == null) throw StateError(tr('سرور برنامه تنظیم نشده است.', 'アプリのサーバーが設定されていません。'));
     final j = await a.tts({'text': text, 'voice': voice, 'style': kFaEmotionStyle[emotion] ?? '', 'model': kFaGeminiModel, 'lang': 'fa'});
     return base64Decode(j['audio_b64'] as String);
   }

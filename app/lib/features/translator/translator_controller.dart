@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/models/models.dart';
 import '../../core/services.dart';
+import '../../core/mode/app_side.dart';
 
 enum TranslateState { idle, loading, done, error, queued }
 
@@ -194,10 +195,10 @@ class TranslatorController extends ChangeNotifier {
     _state = TranslateState.queued;
     _error = ApiException(why);
     _queuedMessage = why == ApiErrorKind.offline
-        ? 'اینترنت قطع است. متن شما ذخیره شد و در صف ترجمه قرار گرفت؛ به‌محض وصل شدن، خودکار ترجمه می‌شود.'
+        ? trp('اینترنت قطع است. متن شما ذخیره شد و در صف ترجمه قرار گرفت؛ به‌محض وصل شدن، خودکار ترجمه می‌شود.', 'インターネットが切れています。文は保存して翻訳《ほんやく》待ちに入れました。つながったらすぐ自動で訳します。')
         : why == ApiErrorKind.timeout
-        ? 'پاسخ سرور دیر رسید. درخواست در صف ماند و به‌محض برقراری اتصال پایدار دوباره ارسال می‌شود.'
-        : 'سرور در دسترس نیست (احتمالاً فیلترشکن خاموش است یا قطع شده). متن شما در صف ماند و پس از اتصال خودکار ترجمه می‌شود.';
+        ? trp('پاسخ سرور دیر رسید. درخواست در صف ماند و به‌محض برقراری اتصال پایدار دوباره ارسال می‌شود.', 'サーバーの返事がおそれました。翻訳《ほんやく》待ちに残して、接続が安定したらもう一度送ります。')
+        : trp('سرور در دسترس نیست (احتمالاً فیلترشکن خاموش است یا قطع شده). متن شما در صف ماند و پس از اتصال خودکار ترجمه می‌شود.', 'サーバーにつながりません（VPNが切れているかもしれません）。文は翻訳《ほんやく》待ちに残して、つながったら自動で訳します。');
     Haptics.medium();
     notifyListeners();
   }

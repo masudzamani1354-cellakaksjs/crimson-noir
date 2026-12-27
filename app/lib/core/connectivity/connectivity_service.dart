@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 
 import '../api/api_errors.dart';
 import '../server_version.dart';
+import '../mode/app_side.dart';
 
 enum ServerReach { unknown, checking, ok, unreachable }
 
@@ -77,13 +78,13 @@ class ConnectivityService extends ChangeNotifier {
   String get labelFa {
     switch (level) {
       case NetLevel.offline:
-        return 'آفلاین';
+        return tr('آفلاین', 'オフライン');
       case NetLevel.unreachable:
-        return 'سرور در دسترس نیست';
+        return tr('سرور در دسترس نیست', 'サーバーにつながりません');
       case NetLevel.checking:
-        return 'در حال بررسی';
+        return tr('در حال بررسی', '確認中');
       case NetLevel.online:
-        return 'متصل';
+        return tr('متصل', '接続中');
     }
   }
 

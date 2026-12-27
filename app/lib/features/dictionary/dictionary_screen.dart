@@ -18,6 +18,7 @@ import 'dict_db.dart';
 import 'dict_widgets.dart';
 import 'entry_detail_screen.dart';
 import 'user_store.dart';
+import '../../core/mode/app_side.dart';
 
 /// Offline dictionary: search by kanji, kana, romaji, English, or Persian (Persian goes through the
 /// backend to get Japanese candidates, which are then looked up locally).
@@ -31,9 +32,9 @@ class DictionaryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('واژه‌نامه'),
+        title: Text(tr('واژه‌نامه', '辞書')),
         actions: [
-          IconButton(tooltip: 'واژگان من', icon: const Icon(Icons.bookmarks_outlined), onPressed: () => context.push('/vocabulary')),
+          IconButton(tooltip: tr('واژگان من', 'わたしの単語'), icon: const Icon(Icons.bookmarks_outlined), onPressed: () => context.push('/vocabulary')),
           const NetIndicator(compact: true),
         ],
       ),
@@ -159,8 +160,8 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
   Future<void> _searchPersianAi(String q, int id) async {
     if (!_serverUsable) {
       setState(() => _netNote = AppServices.isReady && !AppServices.I.connectivity.deviceOnline
-          ? 'آفلاین هستید؛ فقط نتایج واژه‌نامهٔ روی گوشی نشان داده شد.'
-          : 'سرور در دسترس نیست (شاید فیلتر است)؛ فقط نتایج آفلاین نشان داده شد.');
+          ? trp('آفلاین هستید؛ فقط نتایج واژه‌نامهٔ روی گوشی نشان داده شد.', 'オフラインです。端末《たんまつ》の辞書の結果だけを出しました。')
+          : tr('سرور در دسترس نیست (شاید فیلتر است)؛ فقط نتایج آفلاین نشان داده شد.', 'サーバーにつながりません（ブロックされているかもしれません）。オフラインの結果だけを出しました。'));
       return;
     }
     setState(() => _busy = true);
@@ -180,14 +181,14 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
       if (id != _searchId || !mounted) return;
       setState(() {
         _aiJapanese = ja;
-        _sections = [_Section('پیشنهادهای ژاپنی (هوش مصنوعی)', found), ..._sections];
+        _sections = [_Section(tr('پیشنهادهای ژاپنی (هوش مصنوعی)', '日本語の候補（AI）'), found), ..._sections];
       });
     } catch (e) {
       // Network extras fail quietly: the offline results stay, with one small notice.
       if (mounted && id == _searchId) {
         setState(() => _netNote = e is ApiException && e.kind == ApiErrorKind.offline
-            ? 'آفلاین هستید؛ فقط نتایج واژه‌نامهٔ روی گوشی نشان داده شد.'
-            : 'جست‌وجوی هوش مصنوعی انجام نشد (اتصال/سرور)؛ نتایج آفلاین نشان داده شد.');
+            ? trp('آفلاین هستید؛ فقط نتایج واژه‌نامهٔ روی گوشی نشان داده شد.', 'オフラインです。端末《たんまつ》の辞書の結果だけを出しました。')
+            : trp('جست‌وجوی هوش مصنوعی انجام نشد (اتصال/سرور)؛ نتایج آفلاین نشان داده شد.', 'AI検索《けんさく》《けんさく》ができませんでした（接続かサーバー）。オフラインの結果を出しました。'));
       }
     } finally {
       if (mounted && id == _searchId) setState(() => _busy = false);
@@ -218,7 +219,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
               textInputAction: TextInputAction.search,
               style: JaText.style(size: 18),
               decoration: InputDecoration(
-                hintText: 'کانجی، کانا، روماجی، انگلیسی یا فارسی…',
+                hintText: tr('کانجی، کانا، روماجی، انگلیسی یا فارسی…', '漢字・かな・ローマ字・英語・ペルシア語…'),
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: text.isEmpty
                     ? null
@@ -246,7 +247,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
                   style: TextButton.styleFrom(minimumSize: const Size(0, 48)),
                   onPressed: () => _search(_q.text, askAi: true),
                   icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-                  label: const Text('معادل ژاپنی با هوش مصنوعی (آنلاین)'),
+                  label: Text(tr('معادل ژاپنی با هوش مصنوعی (آنلاین)', 'AIで日本語の言い方をさがす（オンライン）')),
                 ),
               ),
             ).animate().fadeIn(duration: 260.ms),
@@ -279,7 +280,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('کانجی با این معنی · ${faDigits(_kanji.length)}', style: TextStyle(fontWeight: FontWeight.w800, color: CN.primaryText)),
+                  Text(tr('کانجی با این معنی · ${faDigits(_kanji.length)}', 'この意味の漢字・${_kanji.length}'), style: TextStyle(fontWeight: FontWeight.w800, color: CN.primaryText)),
                   const SizedBox(height: 8),
                   Wrap(
                     spacing: 8,
@@ -306,7 +307,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('معادل پیشنهادی هوش مصنوعی', style: TextStyle(fontSize: 12, color: CN.accent.withValues(alpha: 0.9))),
+                    Text(tr('معادل پیشنهادی هوش مصنوعی', 'AIが出した言い方'), style: TextStyle(fontSize: 12, color: CN.accent.withValues(alpha: 0.9))),
                     const SizedBox(height: 6),
                     JaWithRomaji(_aiJapanese!, jaSize: 20, romajiSize: 14),
                   ],
@@ -319,13 +320,13 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
             child: _Home(user: widget.user, db: widget.db, onOpen: _open),
           ),
         if (text.isNotEmpty && !_busy && _sections.every((s) => s.items.isEmpty) && _kanji.isEmpty)
-          const SliverToBoxAdapter(
+          SliverToBoxAdapter(
             child: Padding(
               padding: EdgeInsets.only(top: 40),
               child: EmptyState(
                 icon: Icons.search_off_rounded,
-                title: 'چیزی پیدا نشد',
-                subtitle: 'املای دیگری یا شکل ساده‌تر واژه را امتحان کنید.',
+                title: tr('چیزی پیدا نشد', '見つかりませんでした'),
+                subtitle: tr('املای دیگری یا شکل ساده‌تر واژه را امتحان کنید.', '別の書き方か、もっと簡単な形でさがしてみてください。'),
               ),
             ),
           ),
@@ -444,11 +445,11 @@ class _Home extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${faDigits(db.meta('jmdict_entries') ?? '')} واژه، بدون اینترنت',
+                        tr('${faDigits(db.meta('jmdict_entries') ?? '')} واژه، بدون اینترنت', '${db.meta('jmdict_entries') ?? ''} 語・インターネットなしで使えます'),
                         style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15),
                       ),
                       const SizedBox(height: 4),
-                      Text('JMdict و KANJIDIC2؛ معنی فارسی با هوش مصنوعی و برچسب‌دار.', style: TextStyle(fontSize: 12, color: CN.textDim)),
+                      Text(tr('JMdict و KANJIDIC2؛ معنی فارسی با هوش مصنوعی و برچسب‌دار.', 'JMdict と KANJIDIC2。ペルシア語の意味はAIの訳で、印がついています。'), style: TextStyle(fontSize: 12, color: CN.textDim)),
                     ],
                   ),
                 ),
@@ -467,7 +468,7 @@ class _Home extends StatelessWidget {
                       const SizedBox(width: 10),
                       Expanded(
                         child: Text(
-                          'واژه‌های من: ${faDigits(user.favorites().length)}',
+                          tr('واژه‌های من: ${faDigits(user.favorites().length)}', 'わたしの単語：${user.favorites().length}'),
                           style: const TextStyle(fontWeight: FontWeight.w700),
                         ),
                       ),
@@ -485,7 +486,7 @@ class _Home extends StatelessWidget {
                       Icon(Icons.style_rounded, color: due > 0 ? CN.accent : CN.textDim),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text('مرور امروز: ${faDigits(due)}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                        child: Text(tr('مرور امروز: ${faDigits(due)}', '今日の復習：${due}'), style: const TextStyle(fontWeight: FontWeight.w700)),
                       ),
                     ],
                   ),
@@ -494,15 +495,15 @@ class _Home extends StatelessWidget {
             ],
           ).stagger(1),
           const SizedBox(height: 14),
-          const GoldNote(
-            title: 'راهنمای جست‌وجو',
+          GoldNote(
+            title: tr('راهنمای جست‌وجو', 'さがし方'),
             text:
-                'کانجی یا کانا (食べる، たべる)، روماجی (taberu یا tōkyō)، معنی انگلیسی (to eat) یا فارسی (خوردن). '
-                'فارسی بدون اینترنت در معنی کانجی‌ها و معنی‌های ذخیره‌شده جست‌وجو می‌شود؛ معادل‌یابی با هوش مصنوعی آنلاین است.',
+                tr('کانجی یا کانا (食べる، たべる)، روماجی (taberu یا tōkyō)، معنی انگلیسی (to eat) یا فارسی (خوردن). '
+                'فارسی بدون اینترنت در معنی کانجی‌ها و معنی‌های ذخیره‌شده جست‌وجو می‌شود؛ معادل‌یابی با هوش مصنوعی آنلاین است.', '漢字・かな（食べる、たべる）、ローマ字（taberu、tōkyō）、英語の意味（to eat）、ペルシア語（خوردن）でさがせます。ペルシア語は、インターネットなしでも漢字の意味と保存した意味からさがします。言い方さがしはAI（オンライン）です。'),
           ).stagger(2),
           if (fav.isNotEmpty) ...[
             const SizedBox(height: 18),
-            const Text('آخرین واژه‌های ذخیره‌شده', style: TextStyle(fontWeight: FontWeight.w800)).stagger(3),
+            Text(tr('آخرین واژه‌های ذخیره‌شده', '最近保存した単語'), style: TextStyle(fontWeight: FontWeight.w800)).stagger(3),
             const SizedBox(height: 10),
             for (var i = 0; i < fav.length; i++)
               EntryTile(entry: fav[i], index: i, persian: user.persianGloss(fav[i].id), onTap: () => onOpen(fav[i])),
