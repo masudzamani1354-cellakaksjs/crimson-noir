@@ -164,6 +164,7 @@ jobs:
           tar -C "$(dirname $B)" -czf dist/crimson-noir-linux-x64.tar.gz --transform 's,^bundle,crimson-noir,' bundle
           bash tools/desktop/appimage.sh $B dist/crimson-noir-linux-x64.AppImage || echo "::warning::AppImage packaging failed; the tar.gz is complete."
           (cd dist && sha256sum * > SHA256SUMS-desktop-linux.txt && cat SHA256SUMS-desktop-linux.txt)
+          ls -la dist
           { echo "## Linux desktop"; echo '```'; ls -la dist; cat dist/SHA256SUMS-desktop-linux.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Release build starts in a desktop session (first-launch screenshot)
@@ -324,6 +325,7 @@ jobs:
           "$iscc" "//DAppVersion=$ver" "//DSourceDir=$(cygpath -w "$PWD/$R")" "//DOutDir=$(cygpath -w "$PWD/dist")" tools/desktop/crimson-noir.iss \
             || echo "::warning::Installer build failed; the zip is complete."
           (cd dist && sha256sum * > SHA256SUMS-desktop-windows.txt && cat SHA256SUMS-desktop-windows.txt)
+          ls -la dist
           { echo "## Windows desktop"; echo '```'; ls -la dist; cat dist/SHA256SUMS-desktop-windows.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Release build starts (first-launch screenshot)

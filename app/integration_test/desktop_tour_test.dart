@@ -98,6 +98,13 @@ Future<void> _translate(WidgetTester t, String text, String name) async {
   final input = find.byKey(const Key('translator-input'));
   await t.enterText(input, text);
   await _wait(t, 400);
+  // the second enterText on a live desktop app can leave the old text: set the field's controller directly then
+  final field = t.widget<TextField>(find.descendant(of: input, matching: find.byType(TextField), matchRoot: true).first);
+  if (field.controller != null && field.controller!.text != text) {
+    field.controller!.text = text;
+    await _wait(t, 400);
+  }
+  proof('translator input now: ${field.controller?.text == text ? 'the tour text' : 'NOT the tour text'}');
   await t.tap(find.byKey(const Key('translate-button')));
   // the real server answers (or the real error appears); wait for it
   for (var i = 0; i < 60; i++) {
@@ -190,7 +197,7 @@ void main() {
     if (testBtn.evaluate().isNotEmpty) {
       await t.ensureVisible(testBtn);
       await t.tap(testBtn);
-      for (var i = 0; i < 40 && find.textContaining('در حال آزمایش').evaluate().isNotEmpty; i++) {
+      for (var i = 0; i < 80 && find.textContaining('کار می‌کند').evaluate().isEmpty; i++) {
         await _wait(t, 500);
       }
       final ok = find.textContaining('کار می‌کند');

@@ -18,8 +18,27 @@ abstract class SecretStore {
 class SecureSecretStore implements SecretStore {
   const SecureSecretStore();
   static const _s = FlutterSecureStorage();
+  /// Linux: flutter_secure_storage goes through libsecret, and with no Secret Service on the session bus (no
+  /// gnome-keyring / KWallet, e.g. a bare window manager or a CI desktop) the plugin throws a C++ LibsecretError
+  /// that aborts the whole app before Dart can catch it. So the keyring is used only when the bus has an owner for
+  /// org.freedesktop.secrets; otherwise secrets live in the user-only file store.
+  static Future<bool>? _keyring;
+  static Future<bool> _keyringUsable() => _keyring ??= () async {
+        if (hostOs != 'linux') return true;
+        try {
+          final r = await Process.run('dbus-send', [
+            '--session', '--print-reply', '--dest=org.freedesktop.DBus', '/org/freedesktop/DBus',
+            'org.freedesktop.DBus.NameHasOwner', 'string:org.freedesktop.secrets',
+          ]).timeout(const Duration(seconds: 3));
+          return r.exitCode == 0 && '${r.stdout}'.contains('boolean true');
+        } catch (_) {
+          return false;
+        }
+      }();
+
   @override
   Future<String?> read(String key) async {
+    if (!await _keyringUsable()) return DesktopFileSecrets.read(key);
     try {
       final v = await _s.read(key: key);
       if (v != null || !isDesktop) return v;
@@ -31,6 +50,7 @@ class SecureSecretStore implements SecretStore {
 
   @override
   Future<void> write(String key, String? value) async {
+    if (!await _keyringUsable()) return DesktopFileSecrets.write(key, value);
     try {
       if (value == null || value.isEmpty) {
         await _s.delete(key: key);
