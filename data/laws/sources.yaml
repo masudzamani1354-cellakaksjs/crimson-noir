@@ -520,3 +520,24 @@ egov_koku:
   publisher: "e-Gov 法令検索"
   official: true
   checked: 2026-12-27
+mfa_berlin_driving:
+  kind: page
+  url: https://berlin.mfa.gov.ir/portal/GeneralCategoryServices/13081
+  title: {fa: "سفارت ایران در برلین: شرایط رانندگی با گواهی‌نامه‌ی خارجی در ایران", ja: "在ベルリン・イラン大使館：外国免許でのイランでの運転条件"}
+  publisher: "وزارت امور خارجه"
+  official: true
+  checked: 2026-12-27
+tasnim_idp:
+  kind: page
+  url: https://www.tasnimnews.ir/fa/news/1405/07/22/3723020
+  title: {fa: "تسنیم: گواهی‌نامه‌ی بین‌المللی تا ۶ ماه پس از ورود اعتبار دارد (معاون پلیس راهور، مهر ۱۴۰۵)", ja: "タスニーム通信：国際免許は入国後6か月有効（交通警察副長官、2026年10月）"}
+  publisher: "خبرگزاری تسنیم"
+  official: false
+  checked: 2026-12-27
+booking_ir_exit:
+  kind: page
+  url: https://www.booking.ir/articles/currency-gold-goods-export-limits-155122
+  title: {fa: "قوانین خروج ارز و طلا توسط مسافران در سال ۱۴۰۵ (براساس بخشنامه‌ی سازمان هواپیمایی)", ja: "2026年の旅行者による外貨・金の持ち出し規則（民間航空庁通達に基づく解説）"}
+  publisher: "booking.ir"
+  official: false
+  checked: 2026-12-27
