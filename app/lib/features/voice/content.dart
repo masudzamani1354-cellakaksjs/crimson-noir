@@ -1,18 +1,27 @@
 // Bundled voice content: phrasebook, dialogues and the JLPT grammar course (assets/content/*.json, built by
 // data/voice/build_content.py; romaji in them comes from the app's own engine at build time).
-import 'dart:convert';
-
 import 'package:flutter/services.dart';
 
 import '../../audio/karaoke.dart';
+import '../../core/off_main.dart';
 import '../../audio/widgets/speak.dart';
 
 class ContentStore {
   static final Map<String, Future<Map<String, dynamic>>> _cache = {};
   static AssetBundle bundle = rootBundle;
 
-  static Future<Map<String, dynamic>> load(String name) =>
-      _cache.putIfAbsent(name, () async => jsonDecode(await bundle.loadString('assets/content/$name.json')) as Map<String, dynamic>);
+  /// One load per file however many screens ask at once; the (up to MB-sized) JSON is decoded off the UI thread,
+  /// and a failed load is not cached, so the next open tries again (audit 2026-12-27).
+  static Future<Map<String, dynamic>> load(String name) => _cache.putIfAbsent(name, () {
+        final f = () async {
+          final raw = await bundle.loadString('assets/content/$name.json', cache: false);
+          return (await OffMain.decodeJson(raw)) as Map<String, dynamic>;
+        }();
+        f.then((_) {}, onError: (Object _) {
+          _cache.remove(name);
+        });
+        return f;
+      });
 
   static void clear() => _cache.clear();
 }
