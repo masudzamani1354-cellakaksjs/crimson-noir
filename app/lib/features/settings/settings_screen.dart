@@ -10,6 +10,7 @@ import '../../core/widgets/server_banner.dart';
 import '../../core/widgets/ja_text.dart';
 import '../translator/translator_screen.dart' show QueueSheet;
 import 'model_order_editor.dart';
+import '../../core/platform/desktop.dart';
 
 const appVersion = '1.0.0';
 
@@ -229,7 +230,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onSubmitted: (_) => _saveToken(),
                 ),
                 const SizedBox(height: 6),
-                Text('توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+                Text(
+                    switch (hostOs) {
+                      'android' => 'توکن در حافظه‌ی امن گوشی (Keystore) نگه داشته می‌شود.',
+                      'windows' => 'توکن در حافظه‌ی امن ویندوز، فقط برای همین کاربر، نگه داشته می‌شود.',
+                      'linux' => 'توکن در کیف کلید سیستم (Secret Service) نگه داشته می‌شود؛ اگر نباشد، در فایلی که فقط همین کاربر می‌خواند.',
+                      _ => 'توکن روی همین دستگاه نگه داشته می‌شود.',
+                    },
+                    style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
                 const SizedBox(height: 12),
                 Row(
                   children: [
@@ -356,7 +364,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.graphic_eq_rounded, color: CN.audio),
                   title: const Text('صدا و مکالمه'),
-                  subtitle: Text('صداها، صدای جایگزین، موتور روی گوشی، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                  subtitle: Text('صداها، صدای جایگزین، موتور $onDeviceFa، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/voice'),
                 ),
                 ListTile(

@@ -9,6 +9,7 @@ import '../../audio/widgets/voice_picker.dart';
 import '../../app/theme.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/models/models.dart';
+import '../../core/platform/desktop.dart';
 import '../../core/services.dart';
 import '../../core/storage/app_database.dart';
 import '../../core/widgets/cn_widgets.dart';
@@ -63,6 +64,7 @@ class TranslatorBody extends StatefulWidget {
 
 class _TranslatorBodyState extends State<TranslatorBody> {
   final _focus = FocusNode();
+  final _pageFocus = FocusNode(debugLabel: 'translator-page');
   Timer? _ticker;
 
   TranslatorController get c => widget.controller;
@@ -72,7 +74,35 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     super.initState();
     _lastState = c.state;
     c.addListener(_onChange);
+    if (isDesktop) _focus.onKeyEvent = _onInputKey;
   }
+
+  /// Desktop: Enter translates, Shift+Enter is a new line (an IME composition keeps its own Enter).
+  KeyEventResult _onInputKey(FocusNode node, KeyEvent e) {
+    if (e is! KeyDownEvent || e.logicalKey != LogicalKeyboardKey.enter && e.logicalKey != LogicalKeyboardKey.numpadEnter) {
+      return KeyEventResult.ignored;
+    }
+    final kb = HardwareKeyboard.instance;
+    if (kb.isShiftPressed || kb.isAltPressed || c.input.value.composing.isValid) return KeyEventResult.ignored;
+    _translate();
+    return KeyEventResult.handled;
+  }
+
+  /// Desktop: copies the whole translation (Ctrl+C when the text box is not focused, Ctrl+Shift+C anywhere).
+  void _copyTranslation() {
+    final t = c.result?.translationNatural?.trim() ?? '';
+    if (t.isEmpty) return;
+    Clipboard.setData(ClipboardData(text: t));
+    showCnSnack(context, 'ترجمه کپی شد');
+  }
+
+  Map<ShortcutActivator, VoidCallback> get _desktopKeys => {
+    const SingleActivator(LogicalKeyboardKey.enter, control: true): _translate,
+    const SingleActivator(LogicalKeyboardKey.keyC, control: true, shift: true): _copyTranslation,
+    const SingleActivator(LogicalKeyboardKey.keyC, control: true): () {
+      if (!_focus.hasFocus) _copyTranslation();
+    },
+  };
 
   final _resultKey = GlobalKey();
   final _scroll = ScrollController();
@@ -111,6 +141,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     c.removeListener(_onChange);
     _ticker?.cancel();
     _focus.dispose();
+    _pageFocus.dispose();
     _scroll.dispose();
     super.dispose();
   }
@@ -127,7 +158,8 @@ class _TranslatorBodyState extends State<TranslatorBody> {
   }
 
   void _translate() {
-    _focus.unfocus();
+    // desktop: keep keyboard focus on the page, so Ctrl+C copies the translation
+    isDesktop ? _pageFocus.requestFocus() : _focus.unfocus();
     if (c.input.text.trim().isEmpty) {
       showCnSnack(context, 'اول متنی بنویسید یا بچسبانید', icon: Icons.edit_note_rounded);
       return;
@@ -144,11 +176,13 @@ class _TranslatorBodyState extends State<TranslatorBody> {
         final words = text.trim().isEmpty ? 0 : text.trim().split(RegExp(r'\s+')).length;
         final isJa = text.isNotEmpty && !TranslatorController.looksPersian(text);
         var i = 0;
+        Widget page(Widget child) =>
+            isDesktop ? CallbackShortcuts(bindings: _desktopKeys, child: Focus(focusNode: _pageFocus, child: child)) : child;
         return Align(
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 760),
-            child: ListView(
+            child: page(ListView(
               controller: _scroll,
               padding: cnPagePadding(context),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -279,7 +313,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                   child: _resultArea(),
                 ),
               ],
-            ),
+            )),
           ),
         );
       },

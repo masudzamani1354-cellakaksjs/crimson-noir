@@ -29,6 +29,10 @@ typedef _InfoN = Int32 Function(Pointer<Void>, Pointer<Pointer<Utf8>>, Pointer<S
 typedef _InfoD = int Function(Pointer<Void>, Pointer<Pointer<Utf8>>, Pointer<Size>, Pointer<Pointer<Utf8>>);
 typedef _AnalyzeN = Int32 Function(Pointer<Void>, Pointer<Utf8>, Size, Int32, Pointer<Pointer<Utf8>>, Pointer<Size>, Pointer<Pointer<Utf8>>);
 typedef _AnalyzeD = int Function(Pointer<Void>, Pointer<Utf8>, int, int, Pointer<Pointer<Utf8>>, Pointer<Size>, Pointer<Pointer<Utf8>>);
+typedef _CreateN = Int32 Function(Pointer<Uint8>, Size, Uint64, Pointer<Pointer<Void>>, Pointer<Pointer<Utf8>>);
+typedef _CreateD = int Function(Pointer<Uint8>, int, int, Pointer<Pointer<Void>>, Pointer<Pointer<Utf8>>);
+typedef _AnalyzeJsonN = Int32 Function(Pointer<Void>, Pointer<Utf8>, Size, Pointer<Pointer<Utf8>>, Pointer<Size>, Pointer<Pointer<Utf8>>);
+typedef _AnalyzeJsonD = int Function(Pointer<Void>, Pointer<Utf8>, int, Pointer<Pointer<Utf8>>, Pointer<Size>, Pointer<Pointer<Utf8>>);
 typedef _FreeN = Void Function(Pointer<Void>);
 typedef _FreeD = void Function(Pointer<Void>);
 
@@ -46,12 +50,18 @@ const int _kOutputJson = 0;
 const int _kCreateNoCopy = 1;
 
 class MecariFfi {
+  // The ABI v1 base calls (mecari_engine_create / mecari_engine_analyze_json) are used when the library lacks the
+  // minor-version additions (create_ex, analyze): the prebuilt desktop libraries (uMecari v0.1.0-preview.2) are
+  // built from a pymecari commit without them. The header documents MECARI_OUTPUT_JSON as exactly the
+  // analyze_json output, and create_ex with flags 0 as exactly create.
   MecariFfi._(DynamicLibrary lib)
       : abiVersion = lib.lookupFunction<_U32N, _U32D>('mecari_capi_abi_version')(),
-        _createEx = lib.lookupFunction<_CreateExN, _CreateExD>('mecari_engine_create_ex'),
+        _createEx = lib.providesSymbol('mecari_engine_create_ex') ? lib.lookupFunction<_CreateExN, _CreateExD>('mecari_engine_create_ex') : null,
+        _create = lib.lookupFunction<_CreateN, _CreateD>('mecari_engine_create'),
         _destroy = lib.lookupFunction<_DestroyN, _DestroyD>('mecari_engine_destroy'),
         _info = lib.lookupFunction<_InfoN, _InfoD>('mecari_engine_info_json'),
-        _analyze = lib.lookupFunction<_AnalyzeN, _AnalyzeD>('mecari_engine_analyze'),
+        _analyze = lib.providesSymbol('mecari_engine_analyze') ? lib.lookupFunction<_AnalyzeN, _AnalyzeD>('mecari_engine_analyze') : null,
+        _analyzeJson = lib.lookupFunction<_AnalyzeJsonN, _AnalyzeJsonD>('mecari_engine_analyze_json'),
         _free = lib.lookupFunction<_FreeN, _FreeD>('mecari_free') {
     if (abiVersion != 1) throw MecariException('open', -1, 'C ABI version $abiVersion (expected 1)');
   }
@@ -60,10 +70,12 @@ class MecariFfi {
   factory MecariFfi.open([String path = 'libmecari_capi.so']) => MecariFfi._(DynamicLibrary.open(path));
 
   final int abiVersion;
-  final _CreateExD _createEx;
+  final _CreateExD? _createEx;
+  final _CreateD _create;
   final _DestroyD _destroy;
   final _InfoD _info;
-  final _AnalyzeD _analyze;
+  final _AnalyzeD? _analyze;
+  final _AnalyzeJsonD _analyzeJson;
   final _FreeD _free;
 
   String _takeErr(Pointer<Pointer<Utf8>> err) {
@@ -78,7 +90,7 @@ class MecariFfi {
   MecariEngine load(String modelPath) {
     final file = File(modelPath);
     final len = file.lengthSync();
-    final mapped = _MappedFile.tryMap(modelPath, len);
+    final mapped = _createEx == null ? null : _MappedFile.tryMap(modelPath, len); // in-place use needs create_ex
     Pointer<Uint8> data;
     var flags = 0;
     if (mapped != null) {
@@ -92,7 +104,8 @@ class MecariFfi {
     final out = calloc<Pointer<Void>>();
     final err = calloc<Pointer<Utf8>>();
     try {
-      final rc = _createEx(data, len, 0, flags, out, err);
+      final cx = _createEx;
+      final rc = cx != null ? cx(data, len, 0, flags, out, err) : _create(data, len, 0, out, err);
       if (rc != 0) {
         final msg = _takeErr(err);
         mapped?.unmap();
@@ -143,7 +156,8 @@ class MecariEngine {
     final p = malloc<Uint8>(bytes.isEmpty ? 1 : bytes.length);
     p.asTypedList(bytes.length).setAll(0, bytes);
     try {
-      return _call('analyze', (o, l, e) => _ffi._analyze(_ptr, p.cast(), bytes.length, _kOutputJson, o, l, e));
+      final a = _ffi._analyze;
+      return _call('analyze', (o, l, e) => a != null ? a(_ptr, p.cast(), bytes.length, _kOutputJson, o, l, e) : _ffi._analyzeJson(_ptr, p.cast(), bytes.length, o, l, e));
     } finally {
       malloc.free(p);
     }

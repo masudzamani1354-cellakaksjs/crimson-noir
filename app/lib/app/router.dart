@@ -22,16 +22,34 @@ import '../features/voice/grammar_screen.dart';
 import '../features/voice/phrasebook_screen.dart';
 import '../features/voice/voice_settings_screen.dart';
 import '../features/settings/theme_picker.dart';
+import 'desktop_layout.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
 import 'theme.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
+/// The tabs' navigators, kept alive like StatefulShellRoute.indexedStack, with heroes switched off in the hidden
+/// tabs: Home and the translator both carry a 'feature-translator' hero, and once both tabs were open any pushed
+/// page (settings, voice, packs) found two heroes with the same tag.
+Widget _branchStack(BuildContext context, StatefulNavigationShell shell, List<Widget> children) => IndexedStack(
+      index: shell.currentIndex,
+      children: [
+        for (var i = 0; i < children.length; i++)
+          HeroMode(
+            enabled: i == shell.currentIndex,
+            child: Offstage(
+              offstage: i != shell.currentIndex,
+              child: TickerMode(enabled: i == shell.currentIndex, child: children[i]),
+            ),
+          ),
+      ],
+    );
+
 /// Smooth fade-through + slight rise for pushed pages.
 CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) => CustomTransitionPage<void>(
   key: state.pageKey,
-  child: child,
+  child: DesktopFrame(child: child), // wide windows: centred at a readable width (no change on phones)
   transitionDuration: const Duration(milliseconds: 380),
   reverseTransitionDuration: const Duration(milliseconds: 280),
   transitionsBuilder: cnPageTransition,
@@ -47,8 +65,9 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
       path: '/splash',
       pageBuilder: (c, s) => NoTransitionPage(child: const SplashScreen()),
     ),
-    StatefulShellRoute.indexedStack(
+    StatefulShellRoute(
       builder: (context, state, shell) => AppShell(shell: shell),
+      navigatorContainerBuilder: _branchStack,
       branches: [
         StatefulShellBranch(
           routes: [GoRoute(path: '/', pageBuilder: (c, s) => _fadePage(s, const HomeScreen()))],

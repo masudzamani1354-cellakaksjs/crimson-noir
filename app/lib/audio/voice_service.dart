@@ -19,6 +19,7 @@ import '../core/api/api_errors.dart';
 import '../core/device_tier.dart';
 import '../core/memory_guard.dart';
 import '../core/off_main.dart';
+import '../core/platform/desktop.dart';
 import 'audio_cache.dart';
 import '../features/readings/mecari/mecari_device.dart' show Mecari;
 import '../features/readings/mecari/mecari_models.dart';
@@ -27,6 +28,7 @@ import 'fa/fa_voices.dart';
 import 'fa/piper_device.dart';
 import 'dsp/effects.dart';
 import 'irodori_pack.dart';
+import 'dsp/ogg_opus.dart';
 import 'dsp/wav.dart';
 import 'engines/voicevox_device.dart';
 import 'engines/voicevox_ffi.dart';
@@ -916,8 +918,9 @@ class VoiceService extends ChangeNotifier {
     state.value = Playback(key: r.key, loading: true, moras: c.moras, durMs: c.ms, engine: engine, fallback: fallback || _notice != null, notice: _notice);
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
+    final src = await clipSource(c.asset);
     _markFirstSound(engine);
-    await player.play(AssetSource(c.asset));
+    await player.play(src);
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
 
@@ -956,6 +959,20 @@ class VoiceService extends ChangeNotifier {
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
 
+  /// A bundled clip (Ogg Opus) as something the player opens. Windows: decoded to WAV first (Media Foundation
+  /// cannot be relied on for Ogg Opus), cached in the temp folder; elsewhere the asset itself.
+  static Future<Source> clipSource(String asset) async {
+    if (hostOs != 'windows' || !asset.endsWith('.ogg')) return AssetSource(asset);
+    final f = File(p.join((await getTemporaryDirectory()).path, 'cn_clips', '${asset.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_')}.wav'));
+    if (!f.existsSync()) {
+      final data = await rootBundle.load('assets/$asset');
+      final wav = await compute(_oggToWav, (data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), NativeLibs.path('opus')));
+      f.parent.createSync(recursive: true);
+      await f.writeAsBytes(wav, flush: true);
+    }
+    return DeviceFileSource(f.path);
+  }
+
   void _markFirstSound(String engine) {
     final sw = _ttfs;
     if (sw == null || lastTtfsMs != null) return;
@@ -981,6 +998,8 @@ class VoiceService extends ChangeNotifier {
   }
 
   Future<void> _phone(int gen, SpeakRequest r, double rate, {required bool fallback}) async {
+    // Linux has no flutter_tts implementation (no system speech engine API); say so instead of a plugin error.
+    if (_tts == null && hostOs == 'linux') throw StateError('لینوکس موتور گفتار سیستمی ندارد');
     final t = _tts ??= FlutterTts();
     await t.setLanguage(r.lang == 'en' ? 'en-US' : 'ja-JP');
     await t.setSpeechRate(0.5 * rate);
@@ -1068,6 +1087,8 @@ List<String> splitSpeechChunks(String text, {int minChars = 4}) {
   }
   return out;
 }
+
+Uint8List _oggToWav((Uint8List, String) a) => OggOpusDecoder.open(a.$2).toWav(a.$1);
 
 Uint8List _applyChain((Uint8List, List<String>) a) {
   final pcm = decodeWav(a.$1);

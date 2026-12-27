@@ -5,6 +5,8 @@ import 'package:flutter/foundation.dart';
 import 'package:path/path.dart' as p;
 import 'package:sqflite/sqflite.dart';
 
+import '../platform/desktop.dart';
+
 import '../models/models.dart';
 
 /// One saved translation (history row). Favorites are history rows with favorite = true.
@@ -85,7 +87,7 @@ class AppDatabase {
 
   static Future<AppDatabase> open({DatabaseFactory? factory, String? path}) async {
     final f = factory ?? databaseFactory;
-    final dbPath = path ?? p.join(await f.getDatabasesPath(), 'crimson_noir.db');
+    final dbPath = path ?? p.join(await DesktopPlatform.databasesDir() ?? await f.getDatabasesPath(), 'crimson_noir.db');
     final db = await f.openDatabase(
       dbPath,
       options: OpenDatabaseOptions(version: _version, onCreate: (db, v) => _create(db)),

@@ -305,7 +305,9 @@ class DictDb {
         // drop older versions
         for (final f in dir.listSync().whereType<File>()) {
           final n = f.uri.pathSegments.last;
-          if (n.startsWith('dict-') && n.endsWith('.sqlite') && f.path != file.path) {
+          // compare names, not paths: on Windows listSync() gives '\\' separators while file.path has '/', so
+          // comparing paths deleted the file that had just been extracted (SqliteException 14 on first open)
+          if (n.startsWith('dict-') && n.endsWith('.sqlite') && n != 'dict-$version.sqlite') {
             try {
               f.deleteSync();
             } catch (_) {}

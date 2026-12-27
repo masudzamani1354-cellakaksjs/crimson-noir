@@ -12,6 +12,8 @@ import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
+import '../core/platform/desktop.dart';
+
 /// Locale ids the app asks the recognizer for.
 const Map<String, String> sttLocales = {'ja': 'ja_JP', 'fa': 'fa_IR', 'en': 'en_US'};
 
@@ -22,6 +24,16 @@ String sttInstallHintFa(String lang) {
     'en' => 'انگلیسی',
     _ => 'فارسی',
   };
+  if (hostOs == 'windows') {
+    return 'ویندوز برای $name تشخیص گفتار ندارد. برای نصب:\n'
+        '۱) Settings ← Time & language ← Language & region ← زبان را اضافه کنید.\n'
+        '۲) در Language options همان زبان، «Speech» را نصب کنید.\n'
+        'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)';
+  }
+  if (hostOs == 'linux') {
+    return 'لینوکس تشخیص گفتار سیستمی ندارد؛ بنویسید، یا در تنظیمات صدا «تبدیل صدا با Gemini» را روشن کنید '
+        '(صدای ضبط‌شده فقط در آن حالت فرستاده می‌شود).';
+  }
   return 'گوشی شما برای $name تشخیص گفتار ندارد. برای نصب بسته‌ی آفلاین:\n'
       '۱) برنامه‌ی Google یا Gboard را به‌روز کنید.\n'
       '۲) تنظیمات گوشی ← سیستم ← زبان‌ها و ورودی ← صفحه‌کلید روی صفحه ← Gboard ← تایپ صوتی.\n'
@@ -72,7 +84,13 @@ class DeviceSpeechInput implements SpeechInput {
       debugPrint('stt init: $e');
       _ready = false;
     }
-    if (!_ready) _permissionDenied = !(await _stt.hasPermission);
+    if (!_ready) {
+      try {
+        _permissionDenied = !(await _stt.hasPermission);
+      } catch (_) {
+        _permissionDenied = false; // no recognizer plugin on this platform (Linux)
+      }
+    }
     return _ready;
   }
 

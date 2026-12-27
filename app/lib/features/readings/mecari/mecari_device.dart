@@ -19,6 +19,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../../audio/engines/voicevox_device.dart' show VoicevoxDevice;
 import '../../../core/off_main.dart';
+import '../../../core/platform/desktop.dart';
 import 'mecari_ffi.dart';
 import 'mecari_models.dart';
 import 'mecari_static.dart';
@@ -179,7 +180,7 @@ class MecariDevice {
   /// True when this build carries the engine and runs on Android.
   Future<bool> shipped() async {
     if (shippedCheck != null) return shippedCheck!();
-    if (!Platform.isAndroid) return false;
+    if (!nativeEnginesPlatform) return false;
     try {
       final m = await AssetManifest.loadFromAssetBundle(rootBundle);
       return m.listAssets().contains(engineAsset);
@@ -208,7 +209,7 @@ class MecariDevice {
   Future<MecariEngineRunner> _start() => _runner ??= () async {
         try {
           final path = await store.modelPath();
-          return await (runnerFactory ?? (m) async => _IsolateRunner.start('libmecari_capi.so', m))(path);
+          return await (runnerFactory ?? (m) async => _IsolateRunner.start(NativeLibs.path('mecari_capi'), m))(path);
         } catch (e) {
           lastError = '$e';
           _runner = null;

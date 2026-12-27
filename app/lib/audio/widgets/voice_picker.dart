@@ -22,6 +22,7 @@ import '../voice_policy.dart';
 import '../voice_prefs.dart';
 import '../voice_service.dart';
 import 'speak.dart';
+import '../../core/platform/desktop.dart';
 
 /// Preview of a catalog voice: its emotion's sentence, played from the bundled clip of exactly that slot × emotion when
 /// there is no effect (offline, the real voice), otherwise synthesised through the normal engine chain. It always
@@ -315,7 +316,7 @@ class _VoicePickerState extends State<VoicePicker> {
               Padding(
                 padding: const EdgeInsets.only(top: 6, bottom: 4),
                 child: Text(
-                  pack != null ? 'صدای روی گوشی (VOICEVOX:${pack.speaker}) — هر جمله روی خود گوشی ساخته می‌شود.' : 'شخصیت: ${slot.speaker} — ${slot.credit}',
+                  pack != null ? 'صدای $onDeviceFa (VOICEVOX:${pack.speaker}) — هر جمله روی خود $deviceFa ساخته می‌شود.' : 'شخصیت: ${slot.speaker} — ${slot.credit}',
                   style: TextStyle(fontSize: 11.5, color: CN.textFaint),
                 ),
               ),
@@ -387,7 +388,7 @@ class _VoicePickerState extends State<VoicePicker> {
               ]),
               const SizedBox(height: 8),
               Text(
-                'افکت‌ها روی خودِ گوشی و رایگان ساخته می‌شوند. با صدای دانلودشده، جمله‌های آماده هم با همان صدا روی گوشی ساخته و ذخیره می‌شوند؛ صدای آماده‌ی جمله‌های ثابت فقط برای صداهای آماده پخش می‌شود.',
+                'افکت‌ها روی خودِ $deviceFa و رایگان ساخته می‌شوند. با صدای دانلودشده، جمله‌های آماده هم با همان صدا $onDeviceFa ساخته و ذخیره می‌شوند؛ صدای آماده‌ی جمله‌های ثابت فقط برای صداهای آماده پخش می‌شود.',
                 style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.7),
               ),
             ],
@@ -445,7 +446,7 @@ class _VoicePickerState extends State<VoicePicker> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
-        child: Text('صداهای دانلودشده روی گوشی (${faCount(voices.length)} صدا)', style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
+        child: Text('صداهای دانلودشده $onDeviceFa (${faCount(voices.length)} صدا)', style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
       ),
       _Glass(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -682,7 +683,7 @@ class _StyleMixSectionState extends State<StyleMixSection> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('ترکیب دو حالت «${cur.speaker}»', style: TextStyle(fontSize: 12.5, color: CN.accentText, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text('حالت دوم همین گوینده با حالت فعلی (${cur.styleFa}) روی خود گوشی ترکیب می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.6)),
+            Text('حالت دوم همین گوینده با حالت فعلی (${cur.styleFa}) روی خود $deviceFa ترکیب می‌شود.', style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.6)),
             const SizedBox(height: 6),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final v in options)

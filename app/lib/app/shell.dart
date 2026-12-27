@@ -8,6 +8,7 @@ import '../audio/voice_service.dart';
 import '../core/offline_queue.dart';
 import '../core/services.dart';
 import '../core/widgets/cn_widgets.dart';
+import 'desktop_layout.dart';
 import 'theme.dart';
 
 class _NavItem {
@@ -46,11 +47,13 @@ class _AppShellState extends State<AppShell> {
     _shownNotice = id;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(duration: const Duration(seconds: 5), content: Text(n)));
   }
+  late final _keys = DesktopKeys(onTab: _go, router: () => GoRouter.of(context));
 
   @override
   void initState() {
     super.initState();
     _voiceState = VoiceService.maybe?.state?..addListener(_onVoice);
+    _keys.attach();
     if (AppServices.isReady) {
       _sub = AppServices.I.queue.completed.listen((c) {
         if (!mounted) return;
@@ -80,6 +83,7 @@ class _AppShellState extends State<AppShell> {
   @override
   void dispose() {
     _voiceState?.removeListener(_onVoice);
+    _keys.detach();
     _sub?.cancel();
     super.dispose();
   }
@@ -91,6 +95,22 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    if (isWideLayout(context)) {
+      // desktop / wide window: side rail + the tab's page (no floating bottom bar, so no bottom inset for it)
+      return Scaffold(
+        body: Row(
+          children: [
+            SideRail(
+              tabs: [for (final it in _items) RailEntry(it.icon, it.activeIcon, it.label)],
+              index: widget.shell.currentIndex,
+              onTab: _go,
+              queue: AppServices.isReady ? AppServices.I.queue : null,
+            ),
+            Expanded(child: widget.shell),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       extendBody: true,
       body: FloatingNavScope(child: widget.shell),
