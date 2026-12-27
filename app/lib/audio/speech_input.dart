@@ -6,12 +6,13 @@
 // preferOffline: the first attempt asks for on-device recognition; when the phone has no offline pack for the
 // language, the same recognizer is used in its normal (online) mode.
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:speech_to_text/speech_recognition_error.dart';
 import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
+
+import '../core/platform/desktop.dart';
 
 /// Locale ids the app asks the recognizer for.
 const Map<String, String> sttLocales = {'ja': 'ja_JP', 'fa': 'fa_IR', 'en': 'en_US'};
@@ -23,13 +24,13 @@ String sttInstallHintFa(String lang) {
     'en' => 'انگلیسی',
     _ => 'فارسی',
   };
-  if (!kIsWeb && Platform.isWindows) {
+  if (hostOs == 'windows') {
     return 'ویندوز برای $name تشخیص گفتار ندارد. برای نصب:\n'
         '۱) Settings ← Time & language ← Language & region ← زبان را اضافه کنید.\n'
         '۲) در Language options همان زبان، «Speech» را نصب کنید.\n'
         'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)';
   }
-  if (!kIsWeb && Platform.isLinux) {
+  if (hostOs == 'linux') {
     return 'لینوکس تشخیص گفتار سیستمی ندارد؛ بنویسید، یا در تنظیمات صدا «تبدیل صدا با Gemini» را روشن کنید '
         '(صدای ضبط‌شده فقط در آن حالت فرستاده می‌شود).';
   }

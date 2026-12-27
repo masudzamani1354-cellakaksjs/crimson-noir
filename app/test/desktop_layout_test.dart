@@ -30,6 +30,7 @@ Future<TestEnv> bootAt(WidgetTester tester, String location, Size size) async {
 }
 
 void main() {
+  debugHostOs = null; // the real host (flutter_test_config.dart makes the other tests Android)
   setUp(TranslatorController.resetShared);
 
   testWidgets('wide window: side rail, no floating bar, page width capped', (tester) async {

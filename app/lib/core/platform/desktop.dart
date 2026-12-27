@@ -14,10 +14,18 @@ import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart' as sq;
 import 'package:sqflite_common_ffi/sqflite_ffi.dart' as sqffi;
 
-bool get isDesktop => !kIsWeb && (Platform.isWindows || Platform.isLinux || Platform.isMacOS);
+/// Overrides the OS the app's platform choices follow, for tests only: the unit tests describe the phone app but run
+/// on a Linux/Windows host, so test/flutter_test_config.dart sets 'android'; the desktop tests set the real host back.
+@visibleForTesting
+String? debugHostOs;
+
+/// 'android', 'linux', 'windows', … (Platform.operatingSystem), or 'web'.
+String get hostOs => debugHostOs ?? (kIsWeb ? 'web' : Platform.operatingSystem);
+
+bool get isDesktop => const {'windows', 'linux', 'macos'}.contains(hostOs);
 
 /// True on the platforms whose builds carry the native engines (VOICEVOX, Mecari, WORLD) when CI added them.
-bool get nativeEnginesPlatform => !kIsWeb && (Platform.isAndroid || Platform.isLinux || Platform.isWindows);
+bool get nativeEnginesPlatform => const {'android', 'linux', 'windows'}.contains(hostOs);
 
 class NativeLibs {
   NativeLibs._();

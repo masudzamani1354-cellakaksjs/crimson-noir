@@ -851,7 +851,7 @@ class VoiceService extends ChangeNotifier {
   /// A bundled clip (Ogg Opus) as something the player opens. Windows: decoded to WAV first (Media Foundation
   /// cannot be relied on for Ogg Opus), cached in the temp folder; elsewhere the asset itself.
   static Future<Source> clipSource(String asset) async {
-    if (kIsWeb || !Platform.isWindows || !asset.endsWith('.ogg')) return AssetSource(asset);
+    if (hostOs != 'windows' || !asset.endsWith('.ogg')) return AssetSource(asset);
     final f = File(p.join((await getTemporaryDirectory()).path, 'cn_clips', '${asset.replaceAll(RegExp(r'[^A-Za-z0-9._-]'), '_')}.wav'));
     if (!f.existsSync()) {
       final data = await rootBundle.load('assets/$asset');
@@ -888,7 +888,7 @@ class VoiceService extends ChangeNotifier {
 
   Future<void> _phone(int gen, SpeakRequest r, double rate, {required bool fallback}) async {
     // Linux has no flutter_tts implementation (no system speech engine API); say so instead of a plugin error.
-    if (_tts == null && !kIsWeb && Platform.isLinux) throw StateError('لینوکس موتور گفتار سیستمی ندارد');
+    if (_tts == null && hostOs == 'linux') throw StateError('لینوکس موتور گفتار سیستمی ندارد');
     final t = _tts ??= FlutterTts();
     await t.setLanguage(r.lang == 'en' ? 'en-US' : 'ja-JP');
     await t.setSpeechRate(0.5 * rate);

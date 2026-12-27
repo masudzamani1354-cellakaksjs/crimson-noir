@@ -1,7 +1,6 @@
 // Settings → صدا: the voice picker, phone-voice fallback (ON by default), the experimental on-device VOICEVOX
 // engine with its downloadable voice models, and the credits screen.
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
@@ -15,6 +14,7 @@ import '../../audio/voice_descriptions.dart';
 import '../../audio/voice_models.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/voice_picker.dart';
+import '../../core/platform/desktop.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../packs/packs_screen.dart';
 
@@ -272,4 +272,4 @@ class CreditsScreen extends StatelessWidget {
 }
 
 /// Linux builds have no system TTS plugin (flutter_tts supports Android, iOS, macOS, Windows, web).
-bool get _noSystemTts => !kIsWeb && Platform.isLinux;
+bool get _noSystemTts => hostOs == 'linux';
