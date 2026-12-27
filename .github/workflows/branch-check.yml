@@ -73,6 +73,19 @@ jobs:
         run: |
           set -o pipefail
           flutter test --reporter expanded 2>&1 | tee /tmp/test.log
+      # «اصطلاحات» screenshots (phone + desktop, dark + light) for review; slang branches only.
+      - name: Slang screenshots
+        if: always() && contains(github.ref, 'slang')
+        working-directory: app
+        run: CN_SCREENSHOTS=1 CN_SHOTS_DIR=build/slang_shots flutter test test/slang_shots_test.dart
+      - name: Upload slang screenshots
+        if: always() && contains(github.ref, 'slang')
+        uses: actions/upload-artifact@v4
+        with:
+          name: slang-shots
+          path: app/build/slang_shots/*.png
+          retention-days: 3
+          if-no-files-found: warn
       - name: Test summary
         if: always()
         run: |
