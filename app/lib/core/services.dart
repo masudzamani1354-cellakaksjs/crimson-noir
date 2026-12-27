@@ -1,14 +1,22 @@
 import 'dart:async';
 
+import 'package:flutter/painting.dart';
 import 'package:flutter/services.dart';
 
+import '../audio/engines/voicevox_device.dart';
 import '../audio/voice_service.dart';
+import '../features/academy/stroke_widgets.dart';
+import '../features/readings/mecari/mecari_device.dart';
+import '../features/readings/mecari/mecari_static.dart';
 import '../features/readings/reading_resolver.dart';
 import 'api/api_client.dart';
 import 'connectivity/connectivity_service.dart';
+import 'device_tier.dart';
+import 'memory_guard.dart';
 import 'offline_queue.dart';
 import 'storage/app_database.dart';
 import 'storage/settings_store.dart';
+import 'widgets/ja_text.dart';
 
 /// Tiny service container, created once in main() before runApp.
 class AppServices {
@@ -31,6 +39,9 @@ class AppServices {
   static set instance(AppServices s) => _instance = s;
 
   static Future<AppServices> init() async {
+    // how much this phone can take (RAM, Android version): sizes caches, engine threads, start-up warm-up
+    await DeviceTier.load();
+    _installMemoryGuard();
     final settings = await SettingsStore.load();
     final db = await AppDatabase.open();
     final connectivity = ConnectivityService();
@@ -81,6 +92,18 @@ class AppServices {
     settings.addListener(() => unawaited(connectivity.checkServer()));
     return s;
   }
+}
+
+/// Caches dropped when Android signals memory pressure (onTrimMemory). Each one is rebuilt on demand.
+void _installMemoryGuard() {
+  MemoryGuard.I
+    ..register('romaji-memo', RomajiMemo.clear)
+    ..register('kanji-outlines', StrokeTemplate.clearCache)
+    ..register('mecari-static', () => MecariStatic.instanceOrNull?.trim())
+    ..register('mecari-device', MecariDevice.instance.trim)
+    ..register('voicevox-models', () => unawaited(VoicevoxDevice.instance.trimModels(keep: 1)))
+    ..register('image-cache', () => PaintingBinding.instance.imageCache.clear())
+    ..install();
 }
 
 /// Haptic feedback that respects the user's setting.

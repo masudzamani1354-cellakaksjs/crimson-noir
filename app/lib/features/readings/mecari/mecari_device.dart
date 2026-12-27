@@ -18,6 +18,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../../audio/engines/voicevox_device.dart' show VoicevoxDevice;
+import '../../../core/off_main.dart';
 import 'mecari_ffi.dart';
 import 'mecari_models.dart';
 import 'mecari_static.dart';
@@ -222,17 +223,25 @@ class MecariDevice {
     final hit = _cache.remove(t);
     if (hit != null) return _cache[t] = hit;
     if (await unavailable() != null) return null;
-    try {
-      final json = await (await _start()).analyzeJson(t);
-      final a = MecariAnalysis.fromCapiJson(t, json);
-      _cache[t] = a;
-      if (_cache.length > _cacheMax) _cache.remove(_cache.keys.first);
-      return a;
-    } catch (e) {
-      lastError = '$e';
-      return null;
-    }
+    // the same line asked by several widgets at once (romaji line, karaoke, pitch view) → one engine call
+    return _inFlight(t, () async {
+      try {
+        final json = await (await _start()).analyzeJson(t);
+        final a = MecariAnalysis.fromCapiJson(t, json);
+        _cache[t] = a;
+        if (_cache.length > _cacheMax) _cache.remove(_cache.keys.first);
+        return a;
+      } catch (e) {
+        lastError = '$e';
+        return null;
+      }
+    });
   }
+
+  final SingleFlight<String, MecariAnalysis?> _inFlight = SingleFlight();
+
+  /// Memory pressure: drop the analysis cache (re-analysed on demand).
+  void trim() => _cache.clear();
 }
 
 /// One place to ask: bundled content first (exact text), then the on-device engine for free text.
