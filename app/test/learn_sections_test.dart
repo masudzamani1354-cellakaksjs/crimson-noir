@@ -12,6 +12,7 @@ import 'package:crimson_noir/features/learn/conj/conjugation_screen.dart';
 import 'package:crimson_noir/features/learn/conj/ja_conjugator.dart';
 import 'package:crimson_noir/core/widgets/cn_widgets.dart';
 import 'package:crimson_noir/features/learn/culture_screen.dart';
+import 'package:crimson_noir/features/learn/fa/fa_course_screen.dart';
 import 'package:crimson_noir/features/learn/keigo_screen.dart';
 import 'package:crimson_noir/features/learn/learn_sides.dart';
 import 'package:crimson_noir/features/learn/learn_pack.dart';
@@ -221,9 +222,40 @@ void main() {
     test('side registry: each route is on exactly one side; ja routes under /ja/', () {
       for (final f in kLearnSideFeatures) {
         expect(f.route.startsWith('/ja/'), f.side == 'ja', reason: f.id);
-        if (f.ready) expect(kLearnScreens.containsKey(f.route), isTrue, reason: f.id);
+        if (f.ready && f.route.contains('/learn/')) expect(kLearnScreens.containsKey(f.route), isTrue, reason: f.id);
         if (f.twin != null) expect(kLearnSideFeatures.any((x) => x.id == f.twin || x.twin == f.id), isTrue, reason: f.id);
       }
+    });
+  });
+
+  group('Persian course (Japanese-speaker side)', () {
+    test('32 letters with forms, sound, a word, outlines (body before dots); writing lessons; taarof', () {
+      final p = readPack('fa_course');
+      expectSources(p, 'fa_course');
+      final ls = (p['letters'] as List).cast<Map>();
+      expect(ls.length, 32);
+      expect([for (final l in ls) l['ch']].join(), 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی');
+      for (final l in ls) {
+        final f = (l['forms'] as Map);
+        expect(f.containsKey('initial'), l['joins'], reason: '${l['ch']}');
+        final st = (l['strokes'] as List).cast<Map>();
+        expect(st, isNotEmpty);
+        final firstDot = st.indexWhere((s) => s['dot'] == true);
+        if (firstDot >= 0) expect(st.skip(firstDot).every((s) => s['dot'] == true), isTrue, reason: '${l['ch']} dots last');
+        for (final s in st) {
+          final path = parseGlyphPath(s['d'] as String);
+          final b = path.getBounds();
+          expect(b.left, greaterThanOrEqualTo(-1));
+          expect(b.right, lessThanOrEqualTo(1001));
+        }
+        expect(((l['word'] as Map)['latin'] as String).trim(), isNotEmpty);
+      }
+      expect({for (final l in ls) if ((l['strokes'] as List).any((s) => (s as Map)['dot'] == true)) l['ch']}, containsAll(['ب', 'پ', 'ت', 'ث', 'ج', 'چ', 'خ', 'ش', 'ن']));
+      final ids = {for (final l in (p['lessons'] as List).cast<Map>()) l['id']};
+      expect(ids, containsAll(['harakat', 'long', 'initial', 'sokun', 'tashdid', 'tanvin', 'hamza', 'silentvav', 'finalh', 'ezafe', 'zwnj', 'numbers', 'punct']));
+      final zw = (p['lessons'] as List).cast<Map>().firstWhere((l) => l['id'] == 'zwnj');
+      expect((zw['ex'] as List).cast<Map>().every((e) => (e['fa'] as String).contains('\u200c')), isTrue, reason: 'ZWNJ examples really contain ZWNJ');
+      expect((p['taarof'] as List).length, greaterThanOrEqualTo(10));
     });
   });
 
@@ -298,12 +330,17 @@ void main() {
       LearnPacks.clearForTests();
     });
 
-    Future<void> pumpScreen(WidgetTester tester, Widget w, Size size) async {
+    Future<void> pumpScreen(WidgetTester tester, Widget w, Size size, {bool fresh = false}) async {
+      if (fresh) {
+        // a pack future cached by an earlier test belongs to that test's zone: load again inside this one
+        ContentStore.clear();
+        LearnPacks.clearForTests();
+      }
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(MaterialApp(theme: CNTheme.dark(), home: Directionality(textDirection: TextDirection.rtl, child: w)));
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+      await tester.runAsync(() => Future<void>.delayed(Duration(milliseconds: fresh ? 1200 : 400)));
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
@@ -328,7 +365,7 @@ void main() {
     }
 
     testWidgets('particles: open a particle and play the drill', (tester) async {
-      await pumpScreen(tester, const ParticlesScreen(), const Size(390, 1400));
+      await pumpScreen(tester, const ParticlesScreen(), const Size(390, 1400), fresh: true);
       await tester.tap(find.textContaining('موضوع جمله').first);
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
@@ -337,7 +374,7 @@ void main() {
     });
 
     testWidgets('encyclopedia (fa): open عنبر نسارا, risks and beliefs shown apart; beliefs tab', (tester) async {
-      await pumpScreen(tester, const EncyclopediaScreen(), const Size(420, 3000));
+      await pumpScreen(tester, const EncyclopediaScreen(), const Size(420, 3000), fresh: true);
       await tester.enterText(find.byType(TextField).first, 'عنبر');
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byKey(const Key('ency-anbarnesa')));
@@ -350,7 +387,7 @@ void main() {
     });
 
     testWidgets('culture (ja side): Japanese UI, a topic shows Persian phrases', (tester) async {
-      await pumpScreen(tester, const CultureScreenJa(), const Size(420, 2400));
+      await pumpScreen(tester, const CultureScreenJa(), const Size(420, 2400), fresh: true);
       expect(find.text('使えるペルシア語'), findsNothing);
       await tester.tap(find.byType(PressableCard).at(1));
       for (var i = 0; i < 10; i++) {

@@ -9,6 +9,7 @@ import 'package:crimson_noir/audio/voice_service.dart';
 import 'package:crimson_noir/audio/widgets/speak.dart';
 import 'package:crimson_noir/audio/widgets/voice_picker.dart' show faCount;
 import 'package:crimson_noir/features/home/academy_hub_screen.dart';
+import 'package:crimson_noir/features/learn/learn_hub_section.dart';
 import 'package:crimson_noir/features/learn/learn_routes.dart';
 import 'package:crimson_noir/features/voice/content.dart';
 import 'package:flutter/material.dart';
@@ -124,7 +125,8 @@ void main() {
   });
 
   testWidgets('the «درس‌ها و آزمون‌ها» cards open their sections', (tester) async {
-    for (final route in kLearnScreens.keys) {
+    // the Persian-side hub lists its own entries only (never /ja/... routes of the Japanese-speaker side)
+    for (final route in [for (final e in kLearnHubEntries) if (kLearnScreens.containsKey(e.route)) e.route]) {
       opened.clear();
       await pump(tester);
       final key = Key('learn-${route.split('/').last}');

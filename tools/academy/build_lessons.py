@@ -115,7 +115,34 @@ def ency(chk):
             'cats': lab(m.CATS), 'belief_kinds': lab(m.BELIEF_KIND), 'evidence': lab(m.EVIDENCE), 'items': items}
 
 
-PACKS = {'particles': particles, 'verbs': verbs, 'keigo': keigo, 'culture': culture, 'ency': ency}
+def fa_course(chk):
+    """Persian course for Japanese speakers: alphabet (+ writing-animation outlines), writing rules, taarof."""
+    from fontTools.ttLib import TTFont
+    import fa_glyphs
+    a = importlib.import_module('src.fa_alphabet')
+    w = importlib.import_module('src.fa_writing')
+    font = TTFont(str(fa_glyphs.FONT))
+    zwj = '\u200d'
+    letters = []
+    for i, (ch, name, name_l, joins, sound, (word, word_l, word_ja), group) in enumerate(a.L):
+        forms = {'isolated': ch, 'final': zwj + ch}
+        if joins:
+            forms.update(initial=ch + zwj, medial=zwj + ch + zwj)
+        letters.append({'id': f'l{i:02d}', 'ch': ch, 'name': name, 'name_latin': name_l, 'joins': joins, 'group': group,
+                        'sound': jtext(chk, sound, ch), 'forms': forms,
+                        'word': {'fa': word, 'latin': word_l, 'ja': jtext(chk, word_ja, ch)},
+                        'strokes': fa_glyphs.glyph(ch, font), 'updated': DATE})
+    lessons = [{'id': l['id'], 'mark': l['mark'], 'title': jtext(chk, l['title'], l['id']), 'text': jtext(chk, l['text'], l['id']),
+                'points': jtext(chk, l.get('points', []), l['id']), 'ex': [{'fa': f, 'latin': x, 'ja': jtext(chk, j, l['id'])} for f, x, j in l['ex']],
+                'updated': DATE} for l in w.LESSONS]
+    return {'version': 1, 'updated': DATE, 'sources': a.SOURCES, 'letters': letters,
+            'similar': [{'id': f's{i}', 'letters': x, 'ja': jtext(chk, y, 'similar')} for i, (x, y) in enumerate(a.SIMILAR)],
+            'same_sound': [{'id': f'ss{i}', 'sound': s, 'letters': x, 'ja': jtext(chk, y, 'same')} for i, (s, x, y) in enumerate(a.SAME_SOUND)],
+            'lessons': lessons,
+            'taarof': [{'id': f't{i}', 'fa': f, 'latin': x, 'ja': jtext(chk, j, 'taarof'), 'when': jtext(chk, wh, 'taarof'), 'updated': DATE} for i, (f, x, j, wh) in enumerate(w.TAAROF)]}
+
+
+PACKS = {'particles': particles, 'verbs': verbs, 'keigo': keigo, 'culture': culture, 'ency': ency, 'fa_course': fa_course}
 
 if __name__ == '__main__':
     chk = ReadingCheck(sys.argv[1])
