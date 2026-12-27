@@ -53,6 +53,8 @@ def clean_fa(s: str) -> str:
     s = HARAKAT.sub('', s).replace('\u0640', '')
     s = re.sub(r'\s+', ' ', s).strip()
     s = re.sub(r'^(?:\d+[.)]\s+|[-–—•*]\s*)', '', s)
+    s = re.sub(r'\s*[;؛]\s*', '، ', s)
+    s = re.sub(r'\s*,\s*(?=[\u0600-\u06FF])', '، ', s)
     s = s.replace(' \u200c', ' ').replace('\u200c ', ' ')
     return s.strip(' .،؛;,:')
 

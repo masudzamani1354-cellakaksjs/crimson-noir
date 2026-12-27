@@ -20,7 +20,7 @@ on:
     inputs:
       shards: { description: 'parallel shards', default: '3' }
       calls_per_shard: { description: 'max model calls per shard (free tier: keep the total well under ~1000/day)', default: '100' }
-      batch: { description: 'entries per call', default: '80' }
+      batch: { description: 'entries per call', default: '60' }
   push:
     branches: ['dictfa-run/**']   # push a ref here to start a run from a branch (pilot / manual)
 
@@ -36,7 +36,7 @@ env:
   TAG: dict-fa-data
   SHARDS: ${{ inputs.shards || (startsWith(github.ref, 'refs/heads/dictfa-run/pilot') && '1') || '3' }}
   CALLS: ${{ inputs.calls_per_shard || (startsWith(github.ref, 'refs/heads/dictfa-run/pilot') && '3') || '100' }}
-  BATCH: ${{ inputs.batch || '80' }}
+  BATCH: ${{ inputs.batch || '60' }}
 
 jobs:
   translate:

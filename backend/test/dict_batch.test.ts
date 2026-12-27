@@ -139,3 +139,11 @@ describe("GitHub Actions OIDC on /v1/dictionary/batch", () => {
     expect((await post("/v1/dictionary/batch", await sign(other.kp, good()))).status).toBe(401);
   });
 });
+
+describe("separators inside a sense", () => {
+  it("normalises ; ؛ and Latin commas between Persian equivalents to «، »", () => {
+    expect(cleanFa("او; وی")).toBe("او، وی");
+    expect(cleanFa("مهم؛ باارزش؛ جدی")).toBe("مهم، باارزش، جدی");
+    expect(cleanFa("مادر, مامان")).toBe("مادر، مامان");
+  });
+});

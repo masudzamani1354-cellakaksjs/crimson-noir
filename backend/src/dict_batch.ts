@@ -56,6 +56,7 @@ export function cleanFa(s: string): string {
     .replace(/\s+/g, " ")
     .trim();
   t = t.replace(/^(?:\d+[.)]\s+|[-–—•*]\s*)/u, ""); // "1. " / "- " list prefixes
+  t = t.replace(/\s*[;؛]\s*/gu, "، ").replace(/\s*,\s*(?=[\u0600-\u06FF])/gu, "، "); // one separator inside a sense: «، »
   return t.replace(/^[\s.،؛;,:]+|[\s.،؛;,:]+$/gu, "").trim();
 }
 
