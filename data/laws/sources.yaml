@@ -471,3 +471,18 @@ qav_labor:
   publisher: "سامانه ملی قوانین و مقررات"
   official: true
   checked: 2026-12-27
+govonline_cannabis:
+  kind: page
+  url: https://www.gov-online.go.jp/article/202412/entry-6856.html
+  title: {fa: "پرتال دولت ژاپن: حشیش ممنوع است؛ تغییرات قانون", ja: "政府広報オンライン：大麻の所持・譲渡、使用、栽培は禁止！法改正の内容"}
+  publisher: "内閣府 政府広報室"
+  official: true
+  checked: 2026-12-27
+egov_taima_old:
+  kind: page
+  static: true
+  url: https://laws.e-gov.go.jp/law/323AC0000000124/20231213_505AC0000000084
+  title: {fa: "متن قدیمی «قانون کنترل حشیش» (大麻取締法) پیش از دسامبر ۲۰۲۴", ja: "大麻取締法（2023年12月13日時点の条文）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
