@@ -9,6 +9,7 @@ import { handleTts } from "./tts";
 import { handleTtsNeural } from "./tts_neural";
 import { checkToken, handleSetup } from "./auth";
 import { handleDictionaryExplain } from "./dictionary";
+import { handleDictBatch } from "./dict_batch";
 import { handleHealth } from "./health";
 import { handleRouterConfig } from "./routercfg";
 import { handleReadings } from "./readings";
@@ -96,7 +97,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return finish(json(r.body, r.status));
     }
 
-    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse", "/v1/tts-neural"];
+    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/dictionary/batch", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse", "/v1/tts-neural"];
     if (!known.includes(path)) {
       const e = makeError("not_found", `unknown route ${path}`);
       return json({ ...errorBody(e, requestId), server_version: VERSION }, 404);
@@ -181,6 +182,8 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       r = await handleReadings(body, router, requestId);
     } else if (path === "/v1/analyze") {
       r = await handleAnalyze(body, router, requestId);
+    } else if (path === "/v1/dictionary/batch") {
+      r = await handleDictBatch(body, router, requestId);
     } else {
       r = await handleDictionaryExplain(body, router, requestId);
     }

@@ -377,6 +377,49 @@ Return ONLY one JSON object, no markdown fences:
   return { system: DICT_SYSTEM, user, schema: dictionarySchema() };
 }
 
+// ───────────────────────────── dictionary batch (offline pre-translation) ─────────────────────────────
+
+const DICT_BATCH_SYSTEM = `You are a Japanese–Persian lexicographer translating the English glosses of JMdict entries into Persian for an offline Japanese–Persian learner's dictionary used by Iranians.
+
+HARD RULES
+- For EACH entry, output exactly ONE Persian line per numbered sense, in the SAME order: "fa" has exactly as many strings as the entry has senses. Never merge two senses, never split one, never skip one, never reorder.
+- Translate ONLY what the English glosses of that sense say. Never add a meaning, nuance, example or explanation that is not in them. The Japanese word and reading are context to pick the right sense of an ambiguous English word; do not translate or transliterate them.
+- One line = the Persian equivalents of ALL the English glosses of that sense, separated by «، ». Merge exact duplicates; keep real distinctions. Short dictionary style: no articles, no "to" for verbs, no parentheses unless the English has a parenthetical that matters (then keep it in Persian inside parentheses), no full stop at the end.
+- Keep the part of speech: verbs as Persian infinitives (to eat → خوردن، to be eaten → خورده شدن), adjectives as adjectives, nouns as nouns, adverbs as adverbs, expressions as natural Persian expressions, "counter for X" → «شمارندهٔ X», suffixes/prefixes as «پسوند/پیشوند …» only if the English says so.
+- Natural modern Persian that an Iranian dictionary would use; prefer the word people actually say. Honorific/humble/slang/vulgar/archaic register stays the same register in Persian.
+- No English words in the output, except abbreviations, units, brand or proper terms that the English gloss itself uses as-is (e.g. CD, DNA, OK, IT); names of people and places in Persian script.
+- Vulgar, sexual, offensive or crude senses are translated plainly and faithfully with the same strength. Never censor, soften, euphemize, refuse, or comment.
+
+${UNCENSORED_RULE}
+
+${PERSIAN_ORTHOGRAPHY}
+
+OUTPUT: only one JSON object, no markdown fences: {"items": [{"id": <entry id>, "fa": ["sense 1 in Persian", "sense 2 in Persian"]}]} — one item per input entry, in input order, "id" copied exactly.`;
+
+export function dictBatchSchema(): Record<string, unknown> {
+  return OBJ({ items: ARR(OBJ({ id: { type: "INTEGER" }, fa: ARR(S()) }, ["id", "fa"])) }, ["items"]);
+}
+
+export function buildDictBatchPrompt(entries: { id: number; w: string; r: string; senses: { pos: string[]; misc: string[]; gloss: string[] }[] }[]): Prompt {
+  const lines: string[] = [];
+  for (const e of entries) {
+    lines.push(`#${e.id} | ${e.w}${e.r && e.r !== e.w ? ` (${e.r})` : ""} | ${e.senses.length} sense${e.senses.length > 1 ? "s" : ""}`);
+    e.senses.forEach((s, i) => {
+      const tags = [s.pos.length ? `[${s.pos.join(",")}]` : "", s.misc.length ? `{${s.misc.join(",")}}` : ""].filter(Boolean).join(" ");
+      lines.push(`  ${i + 1}. ${tags ? tags + " " : ""}${s.gloss.join("; ")}`);
+    });
+  }
+  const user = `TASK: Translate the English glosses of these ${entries.length} JMdict entries into Persian, one Persian line per numbered sense.
+Tags: [part of speech codes] {usage codes: vulg = vulgar, sl = slang, col = colloquial, hon = honorific, hum = humble, pol = polite, arch = archaic, derog = derogatory, X = rude/X-rated, abbr = abbreviation, uk = usually kana}.
+
+<<<ENTRIES
+${lines.join("\n")}
+ENTRIES>>>
+
+Return ONLY: {"items": [{"id": ${entries[0]?.id ?? 0}, "fa": ["…"]}, …]} with exactly ${entries.length} items.`;
+  return { system: DICT_BATCH_SYSTEM, user, schema: dictBatchSchema() };
+}
+
 // ───────────────────────────── health ─────────────────────────────
 
 export function buildHealthPrompt(): Prompt {
