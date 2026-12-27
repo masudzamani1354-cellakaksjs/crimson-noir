@@ -130,7 +130,7 @@ class ClipLibrary {
         /* an index may be missing in a partial build */
       }
     }
-    final parsed = await OffMain.run(() => _parseClipIndexes(raws), debugName: 'cn-clips');
+    final parsed = await _parseClipIndexesInBackground(raws);
     _m.addAll(parsed);
     _loaded = true;
   }
@@ -138,6 +138,9 @@ class ClipLibrary {
   ClipInfo? operator [](String id) => _m[id];
   int get length => _m.length;
 }
+
+Future<Map<String, ClipInfo>> _parseClipIndexesInBackground(List<String> raws) =>
+    OffMain.run(() => _parseClipIndexes(raws), debugName: 'cn-clips');
 
 Map<String, ClipInfo> _parseClipIndexes(List<String> raws) {
   final out = <String, ClipInfo>{};
@@ -787,7 +790,7 @@ class VoiceService extends ChangeNotifier {
   static const onlineCacheMaxFiles = 300, onlineCacheMaxBytes = 40 << 20;
   void _pruneOnline(Directory dir) {
     if (_onlineWrites++ % 20 == 0) {
-      unawaited(OffMain.run(() => pruneAudioDir(dir, maxFiles: onlineCacheMaxFiles, maxBytes: onlineCacheMaxBytes), debugName: 'cn-prune'));
+      unawaited(pruneAudioDirInBackground(dir, maxFiles: onlineCacheMaxFiles, maxBytes: onlineCacheMaxBytes));
     }
   }
 

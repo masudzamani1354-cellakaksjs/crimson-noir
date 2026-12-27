@@ -91,14 +91,15 @@ class DiskAudioCache {
   }
 
   /// [prune] on a background isolate (a stat per file in a folder of hundreds).
-  Future<int> pruneInBackground() {
-    final d = dir, mf = maxFiles, mb = maxBytes;
-    return OffMain.run(() => pruneAudioDir(d, maxFiles: mf, maxBytes: mb), debugName: 'cn-prune');
-  }
+  Future<int> pruneInBackground() => pruneAudioDirInBackground(dir, maxFiles: maxFiles, maxBytes: maxBytes);
 
   /// Removes the oldest cached files beyond the limits. Only files named <sha1>.wav/.json in [dir] are touched.
   void prune() => pruneAudioDir(dir, maxFiles: maxFiles, maxBytes: maxBytes);
 }
+
+/// [pruneAudioDir] on a background isolate (top-level, so the isolate closure holds only these values).
+Future<int> pruneAudioDirInBackground(Directory dir, {required int maxFiles, required int maxBytes}) =>
+    OffMain.run(() => pruneAudioDir(dir, maxFiles: maxFiles, maxBytes: maxBytes), debugName: 'cn-prune');
 
 /// Caps a cache folder of <sha1>.wav/.json/.mp3 files (the on-device «vv/», online Gemini «tts/» and Edge
 /// «edge/» caches) at [maxFiles] / [maxBytes], deleting the oldest first. One stat per file (no stat inside

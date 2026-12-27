@@ -6,6 +6,7 @@
 // added by CI (build-apk.yml), which also writes assets/voicevox/engine.txt; a build without it simply
 // reports the engine as unavailable.
 import 'dart:async';
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
@@ -16,6 +17,8 @@ import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/device_tier.dart';
+import '../../core/off_main.dart';
 import '../dsp/wav.dart';
 import 'voicevox_ffi.dart';
 import 'world_morph.dart';
@@ -72,16 +75,11 @@ class VoicevoxDevice {
     final tmp = File(p.join(root, 'open_jtalk_dic.tar.gz.part'));
     tmp.parent.createSync(recursive: true);
     await fetchVerified(dictUrl, tmp, dictSha256, (x) => progress(x * 0.9));
-    final tar = TarDecoder().decodeBytes(GZipDecoder().decodeBytes(tmp.readAsBytesSync()));
-    if (dictDir.existsSync()) dictDir.deleteSync(recursive: true);
-    for (final f in tar.files) {
-      if (!f.isFile) continue;
-      final out = File(p.join(dictDir.path, f.name));
-      out.parent.createSync(recursive: true);
-      out.writeAsBytesSync(f.content as List<int>);
-    }
-    tmp.deleteSync();
-    File(p.join(dictDir.path, '.ok')).writeAsStringSync(dictSha256);
+    // ~100 MB of gunzip + untar: on a background isolate (it froze the UI for seconds on slow phones)
+    final tmpPath = tmp.path, dictPath = dictDir.path;
+    await unpackDictArchiveInBackground(tmpPath, dictPath);
+    await tmp.delete();
+    await File(p.join(dictDir.path, '.ok')).writeAsString(dictSha256);
     progress(1);
   }
 
@@ -100,7 +98,8 @@ class VoicevoxDevice {
   Future<void> start() => _starting ??= _start();
 
   /// ONNX Runtime threads for this phone: half the cores, at most 4 (8-core Galaxy A17 → 4; VOICEVOX CORE's own
-  /// default is half the physical cores). The old fixed 2 left the big cores idle.
+  /// default is half the physical cores). The old fixed 2 left the big cores idle. Low-tier phones (DeviceTier)
+  /// use 2 so the UI keeps a core.
   static int engineThreads(int cores) => (cores ~/ 2).clamp(1, 4);
 
   /// Sends [msg] (id first) and waits; a timeout drops the pending entry (no leak) and throws.
@@ -132,7 +131,7 @@ class VoicevoxDevice {
         final m = msg as List;
         _pending.remove(m[0] as int)?.complete(m[1]);
       });
-      await Isolate.spawn(_worker, [ready.sendPort, replies.sendPort, 'libvoicevox_core.so', 'libvoicevox_onnxruntime.so', _dictDir(root), engineThreads(Platform.numberOfProcessors)]);
+      await Isolate.spawn(_worker, [ready.sendPort, replies.sendPort, 'libvoicevox_core.so', 'libvoicevox_onnxruntime.so', _dictDir(root), DeviceTier.I.engineThreads, maxLoadedModels]);
       final first = await ready.first;
       if (first is String) throw StateError(first);
       _port = first as SendPort;
@@ -146,8 +145,37 @@ class VoicevoxDevice {
   /// True once the engine isolate runs (Open JTalk + ONNX runtime loaded).
   bool get engineWarm => _port != null;
 
-  final Set<String> _warmModels = {};
+  /// Mirror of the engine isolate's model LRU (VoicevoxCore.loadModel keeps at most [maxLoadedModels] loaded and
+  /// unloads the least recently used), so [modelWarm] never claims a model the engine has already dropped.
+  final LinkedHashSet<String> _warmModels = LinkedHashSet();
   final Set<String> _warmStyles = {};
+
+  /// Models kept loaded at once: 3, or 2 on low-RAM phones (DeviceTier).
+  int get maxLoadedModels => DeviceTier.I.maxLoadedVoiceModels;
+
+  void _touch(String vvm) {
+    _warmModels
+      ..remove(vvm)
+      ..add(vvm);
+    while (_warmModels.length > maxLoadedModels) {
+      final old = _warmModels.first;
+      _warmModels.remove(old);
+      _warmStyles.removeWhere((k) => k.startsWith('$old#'));
+    }
+  }
+
+  /// Memory pressure: unload all models but the most recently used one (they reload on demand).
+  Future<void> trimModels({int keep = 1}) async {
+    if (_port == null) return;
+    try {
+      await _call([_next++, 'trim', keep], const Duration(seconds: 10));
+      while (_warmModels.length > keep) {
+        final old = _warmModels.first;
+        _warmModels.remove(old);
+        _warmStyles.removeWhere((k) => k.startsWith('$old#'));
+      }
+    } catch (_) {}
+  }
 
   /// True once [vvm] has been loaded into the engine (the first synthesis with it no longer pays the load).
   bool modelWarm(String vvm) => _warmModels.contains(vvm);
@@ -161,7 +189,7 @@ class VoicevoxDevice {
     final path = p.join(await modelsDir(), vvm);
     final r = await _call([_next++, path, 'load', ?style], const Duration(seconds: 90));
     if (r is String && r != 'ok') throw VoicevoxException('load', -1, r);
-    _warmModels.add(vvm);
+    _touch(vvm);
     if (style != null) _warmStyles.add('$vvm#$style');
   }
 
@@ -171,7 +199,7 @@ class VoicevoxDevice {
     final r = await _call([_next++, p.join(await modelsDir(), vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause],
         const Duration(seconds: 60));
     if (r is String) throw VoicevoxException('tts', -1, r);
-    _warmModels.add(vvm);
+    _touch(vvm);
     return _result(r as List);
   }
 
@@ -198,9 +226,8 @@ class VoicevoxDevice {
     final r = await _call([_next++, p.join(dir, vvm), text, style, prosody.speed, prosody.pitch, prosody.intonation, prosody.volume, prosody.pause, 'mix', p.join(dir, vvm2), style2, rate],
         const Duration(seconds: 90));
     if (r is String) throw VoicevoxException('mix', -1, r);
-    _warmModels
-      ..add(vvm)
-      ..add(vvm2);
+    _touch(vvm);
+    _touch(vvm2); // same order as the engine's loads (A, then B)
     return _result(r as List);
   }
 
@@ -300,6 +327,7 @@ void _worker(List<Object?> args) {
   VoicevoxCore core;
   try {
     core = VoicevoxCore.open(corePath: args[2] as String, onnxruntimePath: args[3] as String, dictDir: args[4] as String, threads: args.length > 5 ? args[5] as int : 2);
+    if (args.length > 6) core.maxLoaded = args[6] as int;
   } catch (e) {
     ready.send('$e');
     return;
@@ -311,6 +339,11 @@ void _worker(List<Object?> args) {
     final m = msg as List;
     final id = m[0] as int;
     try {
+      if (m.length == 3 && m[1] == 'trim') {
+        core.trimTo(m[2] as int);
+        replies.send([id, 'ok']);
+        return;
+      }
       core.loadModel(m[1] as String);
       if ((m.length == 3 || m.length == 4) && m[2] == 'load') {
         if (m.length == 4) core.tts('あ', m[3] as int); // first-run warm-up of this style's session
@@ -340,4 +373,34 @@ void _worker(List<Object?> args) {
       replies.send([id, '$e']);
     }
   });
+}
+
+/// Unpacks the Open JTalk dictionary archive at [archivePath] (.tar.gz) into [dictPath] (replaced). Entries whose
+/// path would land outside [dictPath] ("../", absolute paths) are refused: a tampered archive cannot write
+/// anywhere else in the app's storage. Runs on a background isolate.
+void unpackDictArchive(String archivePath, String dictPath) {
+  final tar = TarDecoder().decodeBytes(GZipDecoder().decodeBytes(File(archivePath).readAsBytesSync()));
+  final dictDir = Directory(dictPath);
+  if (dictDir.existsSync()) dictDir.deleteSync(recursive: true);
+  final root = p.normalize(p.absolute(dictPath));
+  for (final f in tar.files) {
+    if (!f.isFile) continue;
+    final target = safeArchivePath(root, f.name);
+    if (target == null) throw FileSystemException('مسیر نامعتبر در بایگانی واژه‌نامه', f.name);
+    final out = File(target);
+    out.parent.createSync(recursive: true);
+    out.writeAsBytesSync(f.content as List<int>);
+  }
+}
+
+/// [unpackDictArchive] on a background isolate. A top-level function, so the closure sent to the isolate holds
+/// only the two paths (a closure made inside a VoicevoxDevice method could drag the instance along).
+Future<void> unpackDictArchiveInBackground(String archivePath, String dictPath) =>
+    OffMain.run(() => unpackDictArchive(archivePath, dictPath), debugName: 'cn-ojt-unpack');
+
+/// The absolute path of archive entry [name] under [root], or null when it would escape [root].
+String? safeArchivePath(String root, String name) {
+  if (name.isEmpty || p.isAbsolute(name) || name.contains('\\')) return null;
+  final target = p.normalize(p.join(root, name));
+  return p.isWithin(root, target) ? target : null;
 }
