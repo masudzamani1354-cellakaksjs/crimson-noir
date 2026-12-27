@@ -2,6 +2,8 @@
 # POST /v1/dictionary/batch (the Worker holds the Gemini key and runs the text model cascade; this workflow only
 # has the app access token CN_ACCESS_TOKEN and never sees a key).
 #
+# One job, shards run as parallel processes (the repo's artifact storage quota is full, so nothing is passed
+# between jobs as artifacts; state lives in the release).
 # Resumable: the current translations live in release `dict-fa-data` as dict_fa-latest.jsonl.gz. Each run picks the
 # entries still missing (or whose English changed), translates a capped number of batches per shard, merges, and
 # publishes dict_fa-latest.jsonl.gz plus a pinned copy dict_fa-r<run>.jsonl.gz. A run stopped by the daily free
@@ -35,11 +37,9 @@ env:
   BATCH: ${{ inputs.batch || '80' }}
 
 jobs:
-  plan:
+  translate:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
-    outputs:
-      shards: ${{ steps.m.outputs.shards }}
+    timeout-minutes: 170
     steps:
       - uses: actions/checkout@v4
       - name: Cache source data
@@ -53,86 +53,51 @@ jobs:
       - name: Fetch JMdict + JLPT lists
         env:
           CN_FETCH_ONLY: '1'
-          GH_TOKEN: ${{ github.token }}
         run: |
-          rm -f data/dict_fa.lock.json   # the plan needs only the sources, not the current pinned pack
+          rm -f data/dict_fa.lock.json   # only the sources are needed here, not the current pinned pack
           bash data/build_assets.sh
+      - name: Validator tests
+        run: python3 -m unittest tools/dict_fa/test_dict_fa.py
       - name: Select entries
         run: mkdir -p work && python3 tools/dict_fa/select_entries.py --cache data/.cache --out work/entries.jsonl.gz
       - name: Current translations (release)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          mkdir -p work
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Persian dictionary glosses (data)" \
             --notes "Machine-translated Persian glosses of the common JMdict entries (tools/dict_fa, workflow dict-fa.yml). CC BY-SA 4.0, derived from JMdict (EDRDG)." --prerelease
           gh release download "$TAG" -p dict_fa-latest.jsonl.gz -D work 2>/dev/null || echo "no previous translations"
           ls -la work
-      - name: Shards
-        id: m
-        run: python3 -c "import json,os; print('shards=' + json.dumps(list(range(int(os.environ['SHARDS'])))))" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dictfa-plan
-          path: work/
-          retention-days: 3
-
-  translate:
-    needs: plan
-    runs-on: ubuntu-latest
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ${{ fromJson(needs.plan.outputs.shards) }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: dictfa-plan
-          path: work
-      - name: Translate (shard ${{ matrix.shard }})
+      - name: Translate (${{ env.SHARDS }} shards in parallel)
         env:
           CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
         run: |
           have=work/dict_fa-latest.jsonl.gz; [[ -f $have ]] || have=''
-          python3 tools/dict_fa/translate.py --entries work/entries.jsonl.gz ${have:+--have $have} \
-            --out work/shard-${{ matrix.shard }}.jsonl --shard ${{ matrix.shard }} --shards "$SHARDS" \
-            --batch "$BATCH" --max-calls "$CALLS" --deadline-min 130
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dictfa-shard-${{ matrix.shard }}
-          path: work/shard-*
-          retention-days: 7
-
-  merge:
-    needs: [plan, translate]
-    if: always() && needs.plan.result == 'success'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: dictfa-plan
-          path: work
-      - uses: actions/download-artifact@v4
-        continue-on-error: true
-        with:
-          pattern: dictfa-shard-*
-          path: work/shards
-          merge-multiple: true
+          pids=()
+          for ((k = 0; k < SHARDS; k++)); do
+            python3 tools/dict_fa/translate.py --entries work/entries.jsonl.gz ${have:+--have $have} \
+              --out work/shard-$k.jsonl --shard $k --shards "$SHARDS" --batch "$BATCH" --max-calls "$CALLS" \
+              --deadline-min 140 > work/shard-$k.log 2>&1 &
+            pids+=($!)
+            sleep 7   # stagger the first calls (per-minute limits)
+          done
+          rc=0; for p in "${pids[@]}"; do wait "$p" || rc=1; done
+          for ((k = 0; k < SHARDS; k++)); do echo "--- shard $k"; tail -n 25 work/shard-$k.log; done
+          exit 0   # partial results are kept either way; the merge step validates them
       - name: Merge + validate
+        if: always()
         run: |
           prev=work/dict_fa-latest.jsonl.gz; [[ -f $prev ]] || prev=''
           python3 tools/dict_fa/merge.py --entries work/entries.jsonl.gz ${prev:+--prev $prev} \
-            --shards work/shards/shard-*.jsonl --out work/dict_fa.jsonl.gz --stats work/stats.json
-          { echo '## Persian dictionary glosses'; echo '```json'; cat work/stats.json; for f in work/shards/*.stats.json; do echo; cat "$f"; done; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            --shards work/shard-*.jsonl --out work/dict_fa.jsonl.gz --stats work/stats.json
+          { echo '## Persian dictionary glosses'; echo '```json'; cat work/stats.json; for f in work/shard-*.stats.json; do echo; cat "$f"; done; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           python3 - <<'PY'
           import gzip, json, random
           rows = [json.loads(l) for l in gzip.open('work/dict_fa.jsonl.gz', 'rt', encoding='utf-8')]
-          ents = {json.loads(l)['id']: json.loads(l) for l in gzip.open('work/entries.jsonl.gz', 'rt', encoding='utf-8')}
+          ents = {}
+          for l in gzip.open('work/entries.jsonl.gz', 'rt', encoding='utf-8'):
+              e = json.loads(l)
+              ents[e['id']] = e
           random.seed(7)
           with open('work/sample.md', 'w') as f:
               for r in random.sample(rows, min(25, len(rows))):
@@ -144,6 +109,7 @@ jobs:
           cat work/sample.md >> "$GITHUB_STEP_SUMMARY"
       - name: Publish
         id: pub
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -154,7 +120,8 @@ jobs:
           cp work/dict_fa.jsonl.gz "work/$asset"
           cp work/dict_fa.jsonl.gz work/dict_fa-latest.jsonl.gz
           cp work/stats.json "work/dict_fa-r${GITHUB_RUN_NUMBER}.stats.json"
-          gh release upload "$TAG" "work/$asset" "work/dict_fa-r${GITHUB_RUN_NUMBER}.stats.json" work/sample.md --clobber
+          cp work/sample.md "work/dict_fa-r${GITHUB_RUN_NUMBER}.sample.md"
+          gh release upload "$TAG" "work/$asset" "work/dict_fa-r${GITHUB_RUN_NUMBER}.stats.json" "work/dict_fa-r${GITHUB_RUN_NUMBER}.sample.md" --clobber
           gh release upload "$TAG" work/dict_fa-latest.jsonl.gz --clobber
           python3 - "$asset" <<'PY'
           import json, sys
@@ -165,16 +132,8 @@ jobs:
           PY
           cat work/dict_fa.lock.json
           echo "changed=true" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dictfa-result
-          path: |
-            work/dict_fa.lock.json
-            work/stats.json
-            work/sample.md
-          retention-days: 14
       - name: Pin on main
-        if: steps.pub.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        if: always() && steps.pub.outputs.changed == 'true' && github.ref == 'refs/heads/main'
         run: |
           cp work/dict_fa.lock.json data/dict_fa.lock.json
           git config user.name "github-actions[bot]"
