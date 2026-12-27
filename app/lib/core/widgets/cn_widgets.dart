@@ -706,11 +706,11 @@ class GoldNote extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               if (title != null)
-                Text(
+                RubyLabel(
                   title!,
                   style: TextStyle(color: CN.accent, fontWeight: FontWeight.w700, fontSize: 13),
                 ),
-              Text(text, style: TextStyle(color: CN.text.withValues(alpha: 0.9), fontSize: 13, height: 1.7)),
+              RubyLabel(text, style: TextStyle(color: CN.text.withValues(alpha: 0.9), fontSize: 13, height: 1.7)),
             ],
           ),
         ),
@@ -737,7 +737,7 @@ class WarnNote extends StatelessWidget {
       children: [
         Icon(icon, color: CN.primary, size: 18),
         const SizedBox(width: 8),
-        Expanded(child: Text(text, style: const TextStyle(fontSize: 13, height: 1.7))),
+        Expanded(child: RubyLabel(text, style: const TextStyle(fontSize: 13, height: 1.7))),
       ],
     ),
   );

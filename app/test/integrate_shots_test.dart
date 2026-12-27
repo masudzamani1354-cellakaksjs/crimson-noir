@@ -204,6 +204,9 @@ void main() {
           }
           await save(t, 'dict-fa', '${tg}_3_conversation_word_card');
           expect(t.takeException(), isNull);
+          // one-time background timers (first dictionary open) finish before the tree is torn down
+          await t.pumpWidget(const SizedBox());
+          await t.pump(const Duration(minutes: 2));
         }, skip: !on);
 
         testWidgets('ideas $tg', (t) async {

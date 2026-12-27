@@ -81,7 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final side = AppSide.of(context);
     final features = SideFeatures.forSide(side, SidePlace.home);
     final tips = side == AppSide.ja ? _tipsJa : _tips;
-    final tip = plainRuby(tips[DateTime.now().difference(DateTime(2026)).inDays.abs() % tips.length]);
+    final tip = (tips[DateTime.now().difference(DateTime(2026)).inDays.abs() % tips.length]);
     var i = 0;
     return Scaffold(
       body: ListenableBuilder(
@@ -162,7 +162,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: GoldNote(
                               icon: Icons.schedule_send_rounded,
                               text: tr('${faDigits(n)} ترجمه در صف است و به‌محض اتصال به سرور خودکار انجام می‌شود.',
-                                  plainRuby('翻訳《ほんやく》が$n件《けん》待《ま》っています。サーバーにつながると自動《じどう》で進《すす》みます。')),
+                                  '翻訳《ほんやく》が$n件《けん》待《ま》っています。サーバーにつながると自動《じどう》で進《すす》みます。'),
                             ),
                           );
                         },
@@ -189,7 +189,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   padding: cnPagePadding(context, top: 18),
                   sliver: SliverList.list(
                     children: [
-                      GoldNote(title: trp('نکته‌ی امروز', '今日《きょう》のヒント'), text: tip).stagger(14),
+                      GoldNote(title: tr('نکته‌ی امروز', '今日《きょう》のヒント'), text: tip).stagger(14),
                       if (_recent.isNotEmpty) ...[
                         const SizedBox(height: 18),
                         Row(
@@ -283,9 +283,9 @@ class _QuickTranslate extends StatelessWidget {
               children: [
                 RubyLabel(tr('ترجمه کن', '翻訳《ほんやく》する'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
-                Text(
+                RubyLabel(
                   draft.trim().isEmpty
-                      ? trp('ژاپنی ⇄ فارسی، با روماجی و تحلیل جمله', '日本語《にほんご》 ⇄ ペルシア語《ご》・読《よ》み方《かた》と文《ぶん》の説明《せつめい》つき')
+                      ? tr('ژاپنی ⇄ فارسی، با روماجی و تحلیل جمله', '日本語《にほんご》 ⇄ ペルシア語《ご》・読《よ》み方《かた》と文《ぶん》の説明《せつめい》つき')
                       : '${tr('پیش‌نویس', '下書き')}: ${draft.replaceAll('\n', ' ')}',
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
