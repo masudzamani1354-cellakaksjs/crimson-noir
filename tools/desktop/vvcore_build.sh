@@ -26,7 +26,7 @@ rustup show active-toolchain || rustup toolchain install "$(cat rust-toolchain)"
 sed -i '/^\[workspace.package\]/,/^\[/ s/^version = "0.0.0"/version = "'"$TAG"'"/' Cargo.toml
 grep -A2 '^\[workspace.package\]' Cargo.toml
 VVCORE_BUILD_DOWNLOAD_AND_COPY_ORT=0 cargo build -p voicevox_core_c_api --features load-onnxruntime --profile c-api
-f="$(find target -path '*c-api*' -name libvoicevox_core.so | head -1)"
+f="$(find target -path '*c-api*' -name libvoicevox_core.so -print -quit)"
 mkdir -p "$(dirname "$out")"
 cp "$f" "$out"
 ls -la "$out"; sha256sum "$out"

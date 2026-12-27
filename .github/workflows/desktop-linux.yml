@@ -49,7 +49,7 @@ jobs:
             zstd tar gzip jq
           python3 -m pip install --quiet 'cmake>=3.27,<4'
           hash -r
-          cmake --version | head -1; clang --version | head -1; ldd --version | head -1
+          cmake --version; clang --version; ldd --version
           git config --global --add safe.directory '*'
 
       - uses: actions/checkout@v4
