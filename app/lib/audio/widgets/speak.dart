@@ -13,6 +13,7 @@ import '../voice_service.dart';
 import '../../features/readings/mecari/mecari_device.dart';
 import '../../features/readings/mecari/mecari_models.dart';
 import '../../features/readings/mecari/mecari_widgets.dart';
+import '../../core/platform/desktop.dart';
 
 /// Voice colours, all from the ACTIVE theme (CN tokens): the speaker uses the theme's audio colour (turquoise in
 /// Crimson Noir), the karaoke highlight the theme accent, the picker outline the readable accent text colour.
@@ -380,10 +381,10 @@ class _MecariJa extends StatelessWidget {
 String engineLabelFa(String engine, {bool fallback = false}) {
   final l = switch (engine) {
     'clip' => 'صدای ضبط‌شده',
-    'voicevox' => 'VOICEVOX روی گوشی',
+    'voicevox' => 'VOICEVOX $onDeviceFa',
     'edge' => 'آنلاین (Edge)',
     'gemini' => 'آنلاین (Gemini)',
-    'phone' => 'صدای گوشی',
+    'phone' => 'صدای $deviceFa',
     _ => engine,
   };
   return fallback ? '$l · جایگزین' : l;

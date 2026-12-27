@@ -50,7 +50,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text('بسته‌ی «${pack.titleFa}» لازم است'),
-        content: Text('برای روشن کردن موتور روی گوشی باید این بسته (${faMb(pack.bytes)}) یک بار دانلود شود.'),
+        content: Text('برای روشن کردن موتور $onDeviceFa باید این بسته (${faMb(pack.bytes)}) یک بار دانلود شود.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('بعداً')),
           FilledButton(style: FilledButton.styleFrom(backgroundColor: CN.audio, foregroundColor: CN.onAudio), onPressed: () => Navigator.pop(c, true), child: const Text('دانلود')),
@@ -97,7 +97,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
       final dev = VoicevoxDevice.instance;
       final voices = await VoiceModels.voices(await dev.installedModels(), modelsDir: await dev.modelsDir());
       if (voices.isEmpty) {
-        setState(() => _testResult = 'هیچ مدل صدایی روی گوشی نیست؛ اول یکی از «مدل‌های صدا» را دانلود کنید.');
+        setState(() => _testResult = 'هیچ مدل صدایی $onDeviceFa نیست؛ اول یکی از «مدل‌های صدا» را دانلود کنید.');
         return;
       }
       final v = voices.first;
@@ -128,28 +128,28 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             SwitchListTile(
               value: vs.prefs.phoneFallback && !_noSystemTts,
               onChanged: _noSystemTts ? null : vs.prefs.setPhoneFallback,
-              title: const Text('صدای جایگزین (صدای گوشی)'),
+              title: Text('صدای جایگزین (صدای $deviceFa)'),
               subtitle: Text(_noSystemTts
                   ? 'روی لینوکس موتور گفتار سیستمی در دسترس برنامه نیست؛ VOICEVOX روی همین کامپیوتر و صداهای آنلاین کار می‌کنند.'
-                  : 'وقتی سهمیه تمام شود یا موتوری خطا بدهد، با صدای خود گوشی خوانده شود (با نشان «صدای جایگزین»).'),
+                  : 'وقتی سهمیه تمام شود یا موتوری خطا بدهد، با صدای خود $deviceFa خوانده شود (با نشان «صدای جایگزین»).'),
             ),
             SwitchListTile(
               key: const Key('stt-gemini-fallback'),
               value: vs.prefs.sttGeminiFallback,
               onChanged: vs.prefs.setSttGeminiFallback,
               title: const Text('تبدیل صدا به متن با Gemini (پشتیبان)'),
-              subtitle: const Text('در «مکالمه» صدا با تشخیص گفتار خود گوشی به متن تبدیل می‌شود و فقط متن فرستاده می‌شود. '
-                  'این گزینه فقط وقتی گوشی برای آن زبان تشخیص گفتار ندارد، صدای ضبط‌شده را برای Gemini می‌فرستد (پیش‌فرض: خاموش).'),
+              subtitle: Text('در «مکالمه» صدا با تشخیص گفتار خود $deviceFa به متن تبدیل می‌شود و فقط متن فرستاده می‌شود. '
+                  'این گزینه فقط وقتی $deviceFa برای آن زبان تشخیص گفتار ندارد، صدای ضبط‌شده را برای Gemini می‌فرستد (پیش‌فرض: خاموش).'),
             ),
             SwitchListTile(
               value: vs.prefs.onDevice,
               onChanged: _shipped == true ? (v) => _setOnDevice(vs, v) : null,
-              title: const Text('موتور VOICEVOX روی گوشی'),
+              title: Text('موتور VOICEVOX $onDeviceFa'),
               subtitle: Text(_shipped == null
                   ? '…'
                   : _shipped!
-                      ? 'هر جمله‌ای، بدون اینترنت و بی‌محدودیت. ${_installed.length} مدل صدا روی گوشی؛ همه‌ی صداهایشان در «انتخاب صدا» (آیکن بلندگو در هر صفحه) هستند.'
-                      : 'این نسخه‌ی برنامه موتور روی گوشی را ندارد.'),
+                      ? 'هر جمله‌ای، بدون اینترنت و بی‌محدودیت. ${_installed.length} مدل صدا $onDeviceFa؛ همه‌ی صداهایشان در «انتخاب صدا» (آیکن بلندگو در هر صفحه) هستند.'
+                      : 'این نسخه‌ی برنامه موتور $onDeviceFa را ندارد.'),
             ),
             if (_shipped == true) ...[
               Align(alignment: AlignmentDirectional.centerStart, child: OutlinedButton.icon(onPressed: _test, icon: const Icon(Icons.science_rounded), label: const Text('آزمایش موتور'))),
@@ -263,7 +263,7 @@ class CreditsScreen extends StatelessWidget {
           const ListTile(dense: true, title: Text('VOICEVOX CORE 0.17.1 · ONNX Runtime (VOICEVOX build) · Open JTalk dictionary'), subtitle: Text('https://voicevox.hiroshiba.jp — MIT / modified BSD; voice models under each character\'s terms')),
           const ListTile(dense: true, title: Text('Gemini TTS (اختیاری، آنلاین)'), subtitle: Text('gemini-3.8-flash-tts · gemini-3.8-flash-lite-tts')),
           const ListTile(dense: true, title: Text('فهرست گرامر JLPT'), subtitle: Text('JLPTsensei.com (فهرست نکات N5–N1)')),
-          const ListTile(dense: true, title: Text('افکت‌ها'), subtitle: Text('پردازش صدای خود برنامه (Dart DSP)، روی گوشی و رایگان')),
+          ListTile(dense: true, title: const Text('افکت‌ها'), subtitle: Text('پردازش صدای خود برنامه (Dart DSP)، $onDeviceFa و رایگان')),
           const ListTile(dense: true, title: Text('آیدل مجازی'), subtitle: Text('صدای VOICEVOX:冥鳴ひまり (پخته و آرام)؛ هیچ صدای هاتسونه میکو یا شبیه‌سازی آن استفاده نشده است.')),
         ],
       ),

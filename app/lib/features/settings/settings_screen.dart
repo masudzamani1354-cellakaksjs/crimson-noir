@@ -10,6 +10,7 @@ import '../../core/widgets/server_banner.dart';
 import '../../core/widgets/ja_text.dart';
 import '../translator/translator_screen.dart' show QueueSheet;
 import 'model_order_editor.dart';
+import '../../core/platform/desktop.dart';
 
 const appVersion = '1.0.0';
 
@@ -356,7 +357,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.graphic_eq_rounded, color: CN.audio),
                   title: const Text('صدا و مکالمه'),
-                  subtitle: Text('صداها، صدای جایگزین، موتور روی گوشی، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                  subtitle: Text('صداها، صدای جایگزین، موتور $onDeviceFa، اعتبار صداها', style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/voice'),
                 ),
                 ListTile(

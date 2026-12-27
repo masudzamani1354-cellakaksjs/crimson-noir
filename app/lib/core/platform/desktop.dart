@@ -24,6 +24,13 @@ String get hostOs => debugHostOs ?? (kIsWeb ? 'web' : Platform.operatingSystem);
 
 bool get isDesktop => const {'windows', 'linux', 'macos'}.contains(hostOs);
 
+/// The device in user-facing Persian: «گوشی» on Android, «دستگاه» on desktop (Windows/Linux), so desktop screens don't
+/// say "on the phone".
+String get deviceFa => hostOs == 'android' ? 'گوشی' : 'دستگاه';
+
+/// «روی گوشی» on Android, «روی دستگاه» elsewhere.
+String get onDeviceFa => 'روی $deviceFa';
+
 /// True on the platforms whose builds carry the native engines (VOICEVOX, Mecari, WORLD) when CI added them.
 bool get nativeEnginesPlatform => const {'android', 'linux', 'windows'}.contains(hostOs);
 
