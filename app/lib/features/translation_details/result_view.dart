@@ -11,6 +11,8 @@ import '../../romaji/romaji_engine.dart';
 import 'analysis_controller.dart';
 import 'copy_export.dart';
 import '../readings/mecari/mecari_widgets.dart';
+import '../learn/learn_entry.dart';
+import '../learn/learn_widgets.dart' show FlashcardToggle;
 
 /// One aligned pair of Japanese / Persian text (a chunk or a paragraph).
 class AlignedPair {
@@ -490,6 +492,9 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12)),
           child: JaWithRomaji(a.sentence!, jaSize: 17, romajiSize: 14),
         ),
+        const SizedBox(height: 8),
+        // learning tools on this sentence: deep meaning, sentence DNA, tone lab, split translation, furigana
+        SentenceLearnActions(sentence: a.sentence!, paragraph: japanese, fullText: widget.result.sourceText),
         const SizedBox(height: 10),
         if (a.loading) ...[
           const SkeletonCard(lines: 3),
@@ -838,6 +843,9 @@ class _WordCard extends StatelessWidget {
                   ),
                 ),
                 if (w.formality != null) TagChip(w.formality!, color: CN.accent),
+                // flashcard (SM-2); the reading on the card is computed on the device, not taken from here
+                if ((w.meaningFa ?? '').trim().isNotEmpty)
+                  FlashcardToggle(lang: 'ja', front: w.surface, meaning: w.meaningFa!, source: 'analysis'),
               ],
             ),
           ),

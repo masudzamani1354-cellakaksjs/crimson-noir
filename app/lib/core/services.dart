@@ -7,6 +7,7 @@ import '../audio/engines/voicevox_device.dart';
 import '../audio/irodori_pack.dart';
 import '../audio/voice_service.dart';
 import '../features/academy/stroke_widgets.dart';
+import '../features/learn/learn_entry.dart';
 import '../features/readings/mecari/mecari_device.dart';
 import '../features/readings/mecari/mecari_static.dart';
 import '../features/readings/reading_resolver.dart';
@@ -85,6 +86,8 @@ class AppServices {
     } catch (_) {
       /* without voices the speaker buttons hide themselves */
     }
+    // learning tools: learner side, flashcard settings, review reminder (no new permission)
+    await initLearning();
     final queue = TranslationQueue(db: db, api: api, connectivity: connectivity);
     final s = AppServices(settings: settings, db: db, connectivity: connectivity, api: api, queue: queue);
     _instance = s;

@@ -11,6 +11,7 @@ import '../../audio/widgets/voice_picker.dart';
 import '../../core/off_main.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
+import '../learn/learn_entry.dart';
 import '../voice/content.dart';
 
 /// The Academy tab (feedback 2026-12-25, item 8): two clearly labelled sections.
@@ -94,6 +95,9 @@ class AcademyHubScreen extends StatelessWidget {
               ]);
             },
           ),
+          const SizedBox(height: 10),
+          // learning tools (split translation, furigana, deep meaning, flashcards, tone lab, sentence DNA)
+          const LearnToolsSection(),
           const SizedBox(height: 4),
           const GoldNote(text: 'داده‌های ترتیب خطوط از KanjiVG است و بدون اینترنت کار می‌کند. صدای مثال‌ها همراه برنامه است؛ صدای انتخابی شما (آیکن بلندگو) برای همه‌ی بخش‌ها به کار می‌رود.'),
         ],
