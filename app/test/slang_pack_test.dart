@@ -41,8 +41,8 @@ void main() {
     test('both bundled packs are valid (no missing reading / romaji / Finglish / source)', () {
       expect(validatePack(jaJson), isEmpty);
       expect(validatePack(faJson), isEmpty);
-      expect(ja.entries.length, greaterThanOrEqualTo(400));
-      expect(fa.entries.length, greaterThanOrEqualTo(120));
+      expect(ja.entries.length, greaterThanOrEqualTo(700));
+      expect(fa.entries.length, greaterThanOrEqualTo(300));
     });
 
     test('every Japanese entry: kana reading, Hepburn romaji, Persian meaning, JMdict source, example', () {
@@ -63,7 +63,7 @@ void main() {
       for (final e in fa.entries) {
         expect(e.finglish, matches(RegExp(r"^[a-z' \-]+$")), reason: e.word);
         expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.meaning), isTrue, reason: '${e.word}: Japanese explanation');
-        expect(e.sources.first.url, startsWith('https://en.wiktionary.org/wiki/'));
+        expect(e.sources.first.url, anyOf(startsWith('https://en.wiktionary.org/wiki/'), startsWith('https://fa.wiktionary.org/wiki/')));
         expect(RegExp(r'[\u0600-\u06ff]').hasMatch(e.exWord), isTrue);
         expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.exGloss), isTrue);
       }

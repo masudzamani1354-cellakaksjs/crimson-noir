@@ -45,18 +45,31 @@ SpeakRequest slangFa(SlangEntry e, String text, String part) => SpeakRequest(tex
 class SlangScreen extends StatefulWidget {
   /// The pack follows the side («کشوهای جدا»): Persian speakers get the Japanese pack (slang-ja), Japanese speakers
   /// the Persian pack (slang-fa). There is no switch on this screen; Settings «زبان من» changes the side.
-  const SlangScreen({super.key, this.store, this.initialPack});
+  const SlangScreen({super.key, this.store, this.initialPack, this.section = 'slang'});
   final SlangStore? store;
   final String? initialPack;
 
-  static String packFor(AppSide side) => side == AppSide.ja ? 'slang-fa' : 'slang-ja';
+  /// 'slang' («اصطلاحات»), 'kinaye' («کنایه») or 'proverb' («ضرب‌المثل»): same screen, one pack per section and side.
+  final String section;
+
+  static String packFor(AppSide side, [String section = 'slang']) => '$section-${side == AppSide.ja ? 'fa' : 'ja'}';
+
+  /// Title of a section for a side (ruby markup on the Japanese side).
+  static String titleFor(String section, AppSide side) => switch ((section, side)) {
+    ('kinaye', AppSide.fa) => 'کنایه‌های ژاپنی',
+    ('kinaye', AppSide.ja) => 'ペルシア語《ご》の慣用句《かんようく》',
+    ('proverb', AppSide.fa) => 'ضرب‌المثل‌های ژاپنی',
+    ('proverb', AppSide.ja) => 'ペルシア語《ご》のことわざ',
+    (_, AppSide.fa) => 'اصطلاحات',
+    (_, AppSide.ja) => 'ペルシア語《ご》のスラング',
+  };
   @override
   State<SlangScreen> createState() => _SlangScreenState();
 }
 
 class _SlangScreenState extends State<SlangScreen> {
   late final SlangStore _store = widget.store ?? SlangStore.instance;
-  late final String _packName = widget.initialPack ?? SlangScreen.packFor(AppSideController.I.value);
+  late final String _packName = widget.initialPack ?? SlangScreen.packFor(AppSideController.I.value, widget.section);
   final _q = TextEditingController();
   String _query = '';
   String? _cat;
@@ -147,14 +160,15 @@ class _SlangScreenState extends State<SlangScreen> {
     });
   }
 
-  bool get _ja => _packName == 'slang-ja';
+  /// True for a Japanese pack (Persian-speaker side): Japanese headwords, Persian UI.
+  bool get _ja => _packName.endsWith('-ja');
 
   @override
   Widget build(BuildContext context) {
     final p = _pack;
     return Scaffold(
       appBar: AppBar(
-        title: RubyLabel(tr('اصطلاحات', 'ペルシア語《ご》のスラング')),
+        title: RubyLabel(SlangScreen.titleFor(_packName.split('-').first, _ja ? AppSide.fa : AppSide.ja)),
         actions: [
           IconButton(
             key: const Key('slang-fav-filter'),
@@ -534,11 +548,21 @@ class SlangDetail extends StatelessWidget {
           ),
         ]),
         _RegisterRow(entry: e, ja: ja).animate().fadeIn(delay: 60.ms, duration: 260.ms),
-        label(ja ? tr('معنی', '意味') : '意味'),
+        if (e.literal.isNotEmpty) ...[
+          label(ja ? tr('معنی کلمه‌به‌کلمه', '言葉どおりの意味') : plainRuby('言葉《ことば》どおりの意味《いみ》')),
+          Container(
+            key: const Key('slang-literal'),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(12), border: Border.all(color: CN.border)),
+            child: ja ? faText('«${e.literal}»', size: 15) : RubyText(e.literalRuby.isEmpty ? e.literal : e.literalRuby, size: 15, color: CN.textDim),
+          ),
+        ],
+        label(e.literal.isNotEmpty ? (ja ? tr('معنی واقعی', '本当の意味') : plainRuby('本当《ほんとう》の意味《いみ》')) : (ja ? tr('معنی', '意味') : '意味')),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: ja ? faText(e.meaning, size: 16) : RubyText(e.meaningRuby.isEmpty ? e.meaning : e.meaningRuby, size: 16)),
           if (ja) FaSpeakButton(e.meaning, size: 30) else SpeakButton(size: 30, request: () => slangJa(e, e.meaning, 'm')),
         ]),
+        if (e.section != 'slang') _EquivBox(entry: e, ja: ja),
         if (e.glossEn.isNotEmpty) Text('EN: ${e.glossEn.join('; ')}', style: TextStyle(fontSize: 12, color: CN.textFaint)),
         label(ja ? tr('مثال', '例') : '例文'),
         Container(
@@ -582,6 +606,67 @@ class SlangDetail extends StatelessWidget {
         if (ja && e.eraBasis.isNotEmpty) Text(eraBasisFa(e), style: TextStyle(fontSize: 11, color: CN.textFaint)),
       ],
     );
+  }
+}
+
+/// The closest expression in the learner's own language: a Persian proverb/idiom for a Japanese entry, a Japanese
+/// one (JMdict text + verified reading) for a Persian entry, or a plain «there is none».
+class _EquivBox extends StatelessWidget {
+  const _EquivBox({required this.entry, required this.ja});
+  final SlangEntry entry;
+  final bool ja;
+  @override
+  Widget build(BuildContext context) {
+    final q = entry.equiv;
+    final proverb = entry.section == 'proverb';
+    if (q == null && !proverb) return const SizedBox.shrink();
+    final title = ja ? (proverb ? 'مثل همسان در فارسی' : 'کنایه‌ی همسان در فارسی') : plainRuby(proverb ? '近《ちか》い日本語《にほんご》のことわざ' : '近《ちか》い日本語《にほんご》の言《い》い方《かた》');
+    Widget body;
+    if (q == null) {
+      body = Text(ja ? 'معادلی که در منابع ما ثبت شده باشد پیدا نشد.' : plainRuby('出典《しゅってん》で確《たし》かめられた日本語《にほんご》の表現《ひょうげん》は見《み》つかりませんでした。'),
+          style: TextStyle(fontSize: 13, color: CN.textDim, height: 1.5));
+    } else if (q.none) {
+      body = Text(ja ? 'در فارسی مثل دقیقاً همسانی ندارد.' : plainRuby('日本語《にほんご》にぴったりの表現《ひょうげん》はありません。'), key: const Key('slang-equiv-none'),
+          style: TextStyle(fontSize: 13.5, color: CN.textDim, height: 1.5));
+    } else if (ja) {
+      body = Row(children: [
+        Expanded(child: Text(q.text, key: const Key('slang-equiv'), style: TextStyle(fontSize: 16, color: CN.text, height: 1.6, fontWeight: FontWeight.w700))),
+        FaSpeakButton(q.text, size: 30),
+      ]);
+    } else {
+      body = Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(q.text, key: const Key('slang-equiv'), style: JaText.style(size: 18, weight: FontWeight.w700, color: CN.text)),
+            if (q.reading.isNotEmpty && q.reading != q.text) Text(q.reading, style: JaText.style(size: 13, color: CN.textDim)),
+            if (q.glossEn.isNotEmpty) Text('EN: ${q.glossEn.join('; ')}', style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+          ]),
+        ),
+        SpeakButton(size: 30, request: () => slangJa(entry, q.reading.isNotEmpty ? q.reading : q.text, 'eq')),
+      ]);
+    }
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.only(top: 14, bottom: 6),
+        child: Text(title, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
+      ),
+      Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(14), border: Border.all(color: CN.border)),
+        child: body,
+      ),
+      if (q != null && !q.none && q.src.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 4),
+          child: Text(
+            ja
+                ? (q.src == 'wq' ? 'این مثل در ویکی‌گفتاورد (ضرب‌المثل‌های فارسی) ثبت شده.' : 'این مثل در ویکی‌واژه‌ی انگلیسی ثبت شده.')
+                : '${plainRuby('出典《しゅってん》')}: ${q.src}',
+            style: TextStyle(fontSize: 11, color: CN.textFaint),
+          ),
+        ),
+    ]);
   }
 }
 

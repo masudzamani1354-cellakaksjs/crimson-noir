@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../../backend"
 NS_ID=$(grep -A2 'binding *= *"CN_KV"' wrangler.toml | sed -n 's/.*id *= *"\([^"]*\)".*/\1/p' | head -1)
 [ -n "$NS_ID" ] || { echo "KV namespace id not found in wrangler.toml" >&2; exit 1; }
-for name in slang-ja slang-fa; do
+for name in slang-ja slang-fa kinaye-ja kinaye-fa proverb-ja proverb-fa; do
   f="../app/assets/content/${name/-/_}.json"
   ver=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['version'])" "$f")
   sha=$(sha256sum "$f" | cut -d' ' -f1)
