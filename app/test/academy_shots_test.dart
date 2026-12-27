@@ -1,0 +1,158 @@
+// Screenshots of every new Academy screen, BOTH sides (Persian-speaker /learn/..., Japanese-speaker /ja/learn/...),
+// rendered with the real fonts in two palettes, light and dark, at phone and desktop sizes; plus a few opened
+// sub-pages (an encyclopedia entry with its beliefs, a culture topic, a letter with its writing animation, a test
+// question). Skipped unless CN_SCREENSHOTS=1. Output: CN_SHOTS_DIR (default build/academy_shots).
+//   CN_SCREENSHOTS=1 CN_SHOTS_DIR=/workspace/work/shots/academy flutter test test/academy_shots_test.dart
+import 'dart:io';
+import 'dart:ui' as ui;
+
+import 'package:crimson_noir/app/router.dart';
+import 'package:crimson_noir/app/app.dart';
+import 'package:crimson_noir/app/themes/registry.dart';
+import 'package:crimson_noir/app/themes/theme_controller.dart';
+import 'package:crimson_noir/core/platform/desktop.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'helpers.dart';
+
+Future<void> _loadFont(String family, List<String> files) async {
+  final l = FontLoader(family);
+  for (final f in files) {
+    l.addFont(Future.value(ByteData.sublistView(File(f).readAsBytesSync())));
+  }
+  await l.load();
+}
+
+Future<void> _frames(WidgetTester t, [int n = 12]) async {
+  for (var i = 0; i < n; i++) {
+    await t.pump(const Duration(milliseconds: 100));
+  }
+}
+
+void main() {
+  final on = Platform.environment['CN_SCREENSHOTS'] == '1';
+  final dir = Platform.environment['CN_SHOTS_DIR'] ?? 'build/academy_shots';
+
+  setUpAll(() async {
+    if (!on) return;
+    await _loadFont('Vazirmatn', ['assets/fonts/Vazirmatn-Regular.ttf', 'assets/fonts/Vazirmatn-Medium.ttf', 'assets/fonts/Vazirmatn-Bold.ttf']);
+    await _loadFont('NotoSansJP', ['assets/fonts/NotoSansJP-Regular.ttf', 'assets/fonts/NotoSansJP-Bold.ttf']);
+    await _loadFont('MaterialIcons', ['${Platform.environment['FLUTTER_ROOT'] ?? '/workspace/tools/flutter'}/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf']);
+    Directory(dir).createSync(recursive: true);
+  });
+
+  Future<void> shot(WidgetTester t, String route, String name, {required bool desktop, Future<void> Function()? act}) async {
+    final size = desktop ? const Size(1280, 800) : const Size(393, 851);
+    final dpr = desktop ? 1.0 : 2.0;
+    t.view.physicalSize = size * dpr;
+    t.view.devicePixelRatio = dpr;
+    addTearDown(t.view.reset);
+    debugHostOs = desktop ? 'linux' : 'android';
+    addTearDown(() => debugHostOs = 'android');
+    await t.runAsync(() async => buildTestEnv());
+    await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: route)));
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1500)));
+    await _frames(t, 25);
+    if (act != null) {
+      await act();
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
+      await _frames(t, 30);
+    }
+    final img = await captureImage(find.byType(MaterialApp).evaluate().first);
+    await t.runAsync(() async {
+      final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+      File('$dir/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+    });
+    await t.pumpWidget(const SizedBox());
+    await _frames(t, 5);
+  }
+
+  const routes = {
+    'fa_particles': '/learn/particles',
+    'fa_verbs': '/learn/verbs',
+    'fa_keigo': '/learn/keigo',
+    'fa_culture': '/learn/culture',
+    'fa_ency': '/learn/ency',
+    'fa_exams': '/learn/exams',
+    'ja_culture': '/ja/learn/culture',
+    'ja_ency': '/ja/learn/ency',
+    'ja_exams': '/ja/learn/exams',
+    'ja_alphabet': '/ja/learn/alphabet',
+    'ja_writing': '/ja/learn/writing',
+    'ja_taarof': '/ja/learn/taarof',
+    'ja_verbs': '/ja/learn/verbs',
+  };
+  final palettes = [cnThemes.first, cnThemes.firstWhere((p) => p.id.contains('ocean'), orElse: () => cnThemes.last)];
+
+  for (final e in routes.entries) {
+    for (final p in palettes) {
+      for (final dark in [true, false]) {
+        for (final desktop in [false, true]) {
+          if (desktop && p != palettes.first) continue; // desktop: first palette, light + dark
+          testWidgets('${e.key} ${p.id} ${dark ? 'dark' : 'light'} ${desktop ? 'desktop' : 'phone'}', (t) async {
+            ThemeController.I.debugReset(palette: p, dark: dark);
+            await shot(t, e.value, '${e.key}__${p.id}_${dark ? 'dark' : 'light'}_${desktop ? 'desktop' : 'phone'}', desktop: desktop);
+            ThemeController.I.debugReset();
+          }, skip: !on);
+        }
+      }
+    }
+  }
+
+  Future<void> tapKey(WidgetTester t, String k) async {
+    await t.tap(find.byKey(Key(k)).first);
+    await _frames(t, 20);
+  }
+
+  for (final dark in [true, false]) {
+    final m = dark ? 'dark' : 'light';
+    testWidgets('open: anbarnesa entry $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/learn/ency', 'fa_ency_anbarnesa_$m', desktop: false, act: () async {
+        await t.enterText(find.byType(TextField).first, 'عنبر');
+        await _frames(t, 5);
+        await tapKey(t, 'ency-anbarnesa');
+      });
+    }, skip: !on);
+    testWidgets('open: beliefs tab $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/learn/ency', 'fa_ency_beliefs_$m', desktop: false, act: () => tapKey(t, 'ency-beliefs-tab'));
+    }, skip: !on);
+    testWidgets('open: ja ency anbarnesa $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/ja/learn/ency', 'ja_ency_anbarnesa_$m', desktop: false, act: () async {
+        await t.scrollUntilVisible(find.byKey(const Key('ency-anbarnesa')), 300, scrollable: find.byType(Scrollable).first);
+        await tapKey(t, 'ency-anbarnesa');
+      });
+    }, skip: !on);
+    testWidgets('open: letter ش $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/ja/learn/alphabet', 'ja_letter_shin_$m', desktop: false, act: () => tapKey(t, 'faletter-15'));
+    }, skip: !on);
+    testWidgets('open: N5 stage 1 $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/learn/exams', 'fa_exam_N5_stage1_$m', desktop: false, act: () async {
+        await tapKey(t, 'stage-N5-0');
+        await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
+        await _frames(t, 10);
+      });
+    }, skip: !on);
+    testWidgets('open: Persian test stage $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/ja/learn/exams', 'ja_fatest_stage1_$m', desktop: false, act: () async {
+        await tapKey(t, 'fastage-0-0');
+        await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 1)));
+        await _frames(t, 10);
+      });
+    }, skip: !on);
+    testWidgets('open: culture taarof topic $m', (t) async {
+      ThemeController.I.debugReset(dark: dark);
+      await shot(t, '/learn/culture', 'fa_culture_taarof_$m', desktop: false, act: () async {
+        await t.tap(find.textContaining('تعارف ایرانی').first);
+        await _frames(t, 20);
+      });
+    }, skip: !on);
+  }
+}

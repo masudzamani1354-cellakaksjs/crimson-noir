@@ -1,4 +1,4 @@
-// Academy content packs (particles, keigo, culture bridge, encyclopedia, proverbs, exams, Persian course…):
+// Academy content packs (particles, verbs, keigo, culture, ency, fa_course — KV keys academy-<name with - for _>):
 // bundled JSON (assets/content/<name>.json) + an update from the server (GET /v1/packs/academy-<name>, a KV entry
 // uploaded with wrangler; public and read-only, like the Irodori pack). The update is merged into the bundled pack
 // entry by entry (same id → replaced, new id → added), so old entries stay and new or changed ones are shown with a
@@ -58,7 +58,7 @@ class LearnPacks {
     _lastCheck[name] = DateTime.now();
     try {
       final c = (client ?? HttpClient.new)()..connectionTimeout = const Duration(seconds: 8);
-      final req = await c.getUrl(Uri.parse('${base.replaceAll(RegExp(r'/+$'), '')}/v1/packs/academy-$name'));
+      final req = await c.getUrl(Uri.parse('${base.replaceAll(RegExp(r'/+$'), '')}/v1/packs/academy-${name.replaceAll('_', '-')}'));
       final res = await req.close().timeout(const Duration(seconds: 20));
       if (res.statusCode != 200) {
         await res.drain<void>();
