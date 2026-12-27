@@ -103,10 +103,15 @@ void main() {
   testWidgets('category, search, favourite, detail and Persian direction', (tester) async {
     await pump(tester);
     // category: regional
+    final catScroll = find.descendant(of: find.byKey(const Key('slang-categories')), matching: find.byType(Scrollable));
+    await tester.scrollUntilVisible(find.byKey(const Key('slang-cat-regional')), 150, scrollable: catScroll);
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.byKey(const Key('slang-cat-regional')));
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('ちゃう'), findsOneWidget);
     expect(find.text('ヤバい'), findsNothing);
+    await tester.scrollUntilVisible(find.byKey(const Key('slang-cat-all')), -150, scrollable: catScroll);
+    await tester.pump(const Duration(milliseconds: 100));
     await tester.tap(find.byKey(const Key('slang-cat-all')));
     await tester.pump(const Duration(milliseconds: 300));
     // search by romaji without macron
@@ -168,7 +173,10 @@ void main() {
       await tester.tap(find.byKey(const Key('slang-choice-0')));
       await tester.pump(const Duration(milliseconds: 400));
       await tester.tap(find.byKey(const Key('slang-quiz-next')));
-      await tester.pump(const Duration(milliseconds: 500));
+      // AnimatedSwitcher drops the old question one frame after its fade ends
+      for (var k = 0; k < 4; k++) {
+        await tester.pump(const Duration(milliseconds: 200));
+      }
     }
     expect(find.byKey(const Key('slang-quiz-score')), findsOneWidget);
     expect(tester.takeException(), isNull);
