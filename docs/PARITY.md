@@ -53,11 +53,11 @@ This file lists each pair and what is still missing. State: branch `merge/integr
 
 | # | Where | Why | Fix |
 |---|---|---|---|
-| D1 | Dictionary entry: AI summary / usage notes / example translations | the server's `explain_word` answers in Persian | needs a `learner: ja` answer from the server (Japanese explanation of the Japanese word is not useful; better: Persian headwords, see G-dict below) |
-| D2 | Translator details: notes, uncertainty reasons, word analysis meanings | server fields `*_fa` (`reasonFa`, `notes_fa`, word `meaning`) are Persian | server should answer in the learner's language (as `/v1/learn` already does) |
-| D3 | Conversation: `notes_fa` / `warnings_fa` under a message | server writes them in Persian | same as D2 |
+| D1 | Dictionary entry: AI summary / usage notes / warnings | **done 2026-12-28**: the app sends `explain_lang: "ja"` on the Japanese side; the server writes summary/pos/misc/usage notes/warnings in Japanese, Persian meanings stay Persian (`label_ja`); an answer cached on the other side shows only its meanings | live once the backend from merge/integrate is deployed; G-dict (Persian headwords) still open |
+| D2 | Translator details: notes, uncertainty reasons, word analysis meanings | **done 2026-12-28**: `/v1/translate` and `/v1/analyze` take `explain_lang: "ja"` (alias `learner`); notes, `reason_fa`, `possible_meanings_fa`, `chosen`, analysis fields and the server's QA warnings are Japanese; separate server + device caches | fidelity check of notes (`noteContradicts`) only understands Persian notes, so Japanese notes are not checked for false claims |
+| D3 | Conversation: `notes_fa` / `warnings_fa` under a message | **done 2026-12-28**: `/v1/converse` with `explain_lang: "ja"`: notes and warnings Japanese, roles swapped in the prompt (user = Japanese speaker, partner = Persian speaker), separate cache key | — |
 | D4 | Download-pack titles/descriptions (`titleFa`/`descFa`) | pack metadata has only Persian | add `titleJa`/`descJa` to the pack list |
-| D5 | Model names/status from the server (`modelsLabelFa`, `usageFa`) | server text | small: format on the device |
+| D5 | Model names/status from the server (`modelsLabelFa`, `usageFa`) | digits: **done 2026-12-28** (`faDigits` follows the side; ASCII on the Japanese side everywhere, `faDigitsAlways` for Persian numerals as content); model labels are product names | the server's `provider.label_fa` is not used on the Japanese side |
 
 G-dict: a Persian-headword dictionary (Persian word → pronunciation, harakat, Japanese meaning) is the real twin of
 the JMdict dictionary for the Japanese side; today the Japanese side looks Persian words up through the Persian glosses

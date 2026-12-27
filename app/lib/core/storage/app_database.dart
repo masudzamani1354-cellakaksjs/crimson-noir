@@ -7,6 +7,7 @@ import 'package:sqflite/sqflite.dart';
 
 import '../platform/desktop.dart';
 
+import '../mode/app_side.dart';
 import '../models/models.dart';
 
 /// One saved translation (history row). Favorites are history rows with favorite = true.
@@ -226,8 +227,9 @@ class AppDatabase {
   }
 
   // ---------------- analysis cache ----------------
+  /// The Japanese side's analyses are explained in Japanese, so they are cached apart (Persian-side keys unchanged).
   static String analysisKey(String sentence, String? context) =>
-      sha256.convert(utf8.encode('$sentence\u0000${context ?? ''}')).toString();
+      sha256.convert(utf8.encode('${isJaSide ? 'ja\u0000' : ''}$sentence\u0000${context ?? ''}')).toString();
 
   Future<AnalysisResult?> cachedAnalysis(String sentence, {String? context}) async {
     final rows = await db.query('analysis_cache', where: 'key = ?', whereArgs: [analysisKey(sentence, context)], limit: 1);

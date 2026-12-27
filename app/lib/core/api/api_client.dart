@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:dio/dio.dart';
 
+import '../mode/app_side.dart';
 import '../models/models.dart';
 import 'api_errors.dart';
 
@@ -213,6 +214,10 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
     return HealthReport.fromJson(j);
   }
 
+  /// Japanese-speaker side: the server writes its explanations (notes, reasons, analysis, dictionary notes,
+  /// conversation notes, warnings) in Japanese. Persian side: nothing is sent, the server answers in Persian.
+  Map<String, dynamic> get _explainLang => isJaSide ? const {'explain_lang': 'ja'} : const {};
+
   @override
   Future<TranslationResult> translate(TranslateRequest req, {CancelToken? cancelToken}) async {
     var extras = const <String, dynamic>{};
@@ -224,7 +229,7 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
     final j = await _request(
       'POST',
       '/v1/translate',
-      body: {...req.toJson(), ...extras},
+      body: {...req.toJson(), ...extras, ..._explainLang},
       receiveTimeout: receiveTimeoutFor(req.text),
       cancelToken: cancelToken,
       // A long text that timed out is retried once only, to save quota.
@@ -249,7 +254,7 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
     final j = await _request(
       'POST',
       '/v1/analyze',
-      body: {'sentence': sentence, if (context != null && context.isNotEmpty) 'context': context},
+      body: {'sentence': sentence, if (context != null && context.isNotEmpty) 'context': context, ..._explainLang},
       receiveTimeout: const Duration(seconds: 90),
       cancelToken: cancelToken,
     );
@@ -262,7 +267,7 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
       'POST',
       '/v1/dictionary/explain',
       receiveTimeout: const Duration(seconds: 60),
-      body: {'word': word, if (reading != null && reading.isNotEmpty) 'reading': reading, 'entry': ?entry},
+      body: {'word': word, if (reading != null && reading.isNotEmpty) 'reading': reading, 'entry': ?entry, ..._explainLang},
     );
   }
 
@@ -301,7 +306,7 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
 
   @override
   Future<Map<String, dynamic>> converse(Map<String, dynamic> body) =>
-      _request('POST', '/v1/converse', body: body, receiveTimeout: const Duration(seconds: 90), retries: 1);
+      _request('POST', '/v1/converse', body: {...body, ..._explainLang}, receiveTimeout: const Duration(seconds: 90), retries: 1);
 
   @override
   Future<String> setup({required String setupCode, required String geminiKey}) async {

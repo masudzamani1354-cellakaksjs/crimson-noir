@@ -74,6 +74,8 @@ class _EntryBodyState extends State<_EntryBody> {
     super.dispose();
   }
 
+  bool get _faExplainedForThisSide => (_fa?['explain_lang'] == 'ja') == isJaSide;
+
   Future<void> _fetchPersian() async {
     if (!AppServices.isReady || _loadingFa) return;
     setState(() {
@@ -230,10 +232,15 @@ class _EntryBodyState extends State<_EntryBody> {
               const SizedBox(height: 10),
               if (_loadingFa) const SkeletonCard(lines: 3, title: false),
               if (!_loadingFa && _fa != null) ...[
-                if ((_fa!['summary_fa'] as String?)?.isNotEmpty ?? false)
+                // The summary and warnings are written in the explanation language the answer says (explain_lang "ja" on the
+                // Japanese side); an answer cached on the other side keeps only its Persian meanings here.
+                if (_faExplainedForThisSide && ((_fa!['summary_fa'] as String?)?.isNotEmpty ?? false))
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: Text(_fa!['summary_fa'] as String, style: const TextStyle(fontSize: 15, height: 1.7))), FaSpeakButton(_fa!['summary_fa'] as String)]),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Expanded(child: Text(_fa!['summary_fa'] as String, style: const TextStyle(fontSize: 15, height: 1.7))),
+                      if (_fa!['explain_lang'] != 'ja') FaSpeakButton(_fa!['summary_fa'] as String),
+                    ]),
                   ),
                 for (final s in _faSenses)
                   Padding(
@@ -254,6 +261,7 @@ class _EntryBodyState extends State<_EntryBody> {
                       ],
                     ),
                   ),
+                if (_faExplainedForThisSide)
                 for (final w in ((_fa!['warnings_fa'] as List?) ?? const []))
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
