@@ -40,6 +40,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from hepburn import fold_romaji, is_kana, reading_to_hepburn  # noqa: E402
 from furigana import boundary_readings  # noqa: E402
 
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'dict_fa'))
+from common import normalize_search, read_jsonl as read_fa_jsonl, senses_hash, validate as validate_fa  # noqa: E402
+
 COMMON_PRI = {'news1', 'ichi1', 'spec1', 'spec2', 'gai1'}
 SCHEMA_VERSION = 1
 
@@ -81,6 +84,7 @@ CREATE TABLE sense(
   stagk TEXT,
   stagr TEXT,
   lsource TEXT,                    -- loanword source language:word
+  gloss_fa TEXT,                   -- Persian line for this sense (machine translation of the English, tools/dict_fa) or NULL
   PRIMARY KEY(entry_id, ord)
 ) WITHOUT ROWID;
 -- Tatoeba example sentences attached by JMdict to a sense
@@ -99,7 +103,11 @@ CREATE INDEX example_entry ON example(entry_id);
 -- a trigram FTS index for it was measured at +15 MB and dropped.
 CREATE VIRTUAL TABLE gloss_fts USING fts5(gloss, content='', columnsize=0, tokenize='unicode61 remove_diacritics 2');
 CREATE VIRTUAL TABLE romaji_fts USING fts5(romaji, content='', columnsize=0, detail=none, tokenize='unicode61 remove_diacritics 2');
--- AI Persian meanings for JMdict words are cached in the app's user database, not here (this file is read-only).
+-- Persian glosses of the common words (sense.gloss_fa) come from the pinned release asset in data/dict_fa.lock.json
+-- (machine translation, tools/dict_fa). fa_gloss holds every Persian line of an entry, normalised like the app's
+-- normalizePersian (ZWNJ -> space, Arabic yeh/kaf -> Persian, no harakat/tatweel), for Persian search.
+CREATE TABLE fa_gloss(entry_id INTEGER PRIMARY KEY, norm TEXT NOT NULL);
+-- AI Persian meanings fetched on demand for the other words are cached in the app's user database.
 -- Kanji Persian meanings (meanings_fa) come from the committed data/kanji_fa.json (data/gen_kanji_fa.py).
 CREATE TABLE kanji(
   literal TEXT PRIMARY KEY,
@@ -365,6 +373,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--cache', required=True)
     ap.add_argument('--out', required=True)
+    ap.add_argument('--dict-fa', default=os.environ.get('CN_DICT_FA', ''),
+                    help='dict_fa.jsonl.gz with Persian glosses (default: $CN_DICT_FA)')
     args = ap.parse_args()
     t0 = time.time()
     out = args.out
@@ -387,6 +397,11 @@ def main():
         boundaries = {}
     log(f'{len(boundaries)} readings with morpheme boundaries')
 
+    dict_fa = {}
+    if args.dict_fa:
+        dict_fa = {r['id']: r for r in read_fa_jsonl(args.dict_fa)}
+        log(f'{len(dict_fa)} entries with Persian glosses from {os.path.basename(args.dict_fa)}')
+    fa_rows, fa_used, fa_stale = [], 0, 0
     entry_rows, form_rows, sense_rows, ex_rows = [], [], [], []
     gloss_fts, romaji_fts = [], []
     heads = []
@@ -422,12 +437,22 @@ def main():
         entry_rows.append((seq, common, rank, jlpt.get(seq)))
         heads.append((seq, kanji0))
         glosses = []
+        fa = None
+        fr = dict_fa.get(seq)
+        if fr is not None:
+            # used only while the English is the one that was translated and the row is still valid
+            if fr['h'] == senses_hash(e['senses']) and not validate_fa({'s': e['senses']}, fr['fa']):
+                fa = fr['fa']
+                fa_used += 1
+                fa_rows.append((seq, normalize_search(' ؛ '.join(fa))))
+            else:
+                fa_stale += 1
         for si, s in enumerate(e['senses']):
             sense_rows.append((seq, si, ','.join(s['pos']) or None, ','.join(s['misc']) or None,
                                ','.join(s['field']) or None, ','.join(s['dial']) or None, s['info'] or None,
                                '; '.join(s['gloss']), '|'.join(s['xref']) or None, '|'.join(s['ant']) or None,
                                '|'.join(s['stagk']) or None, '|'.join(s['stagr']) or None,
-                               '|'.join(s['lsource']) or None))
+                               '|'.join(s['lsource']) or None, fa[si] if fa else None))
             glosses.extend(s['gloss'])
             for ex in s['examples']:
                 ex_rows.append((seq, si, ex['text'], ex['ja'], ex['en'], ex['src']))
@@ -436,7 +461,9 @@ def main():
 
     db.executemany('INSERT INTO entry VALUES(?,?,?,?)', entry_rows)
     db.executemany('INSERT INTO form VALUES(?,?,?,?,?,?,?,?)', form_rows)
-    db.executemany('INSERT INTO sense VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)', sense_rows)
+    db.executemany('INSERT INTO sense VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)', sense_rows)
+    db.executemany('INSERT INTO fa_gloss VALUES(?,?)', fa_rows)
+    log(f'persian glosses: {fa_used} entries used, {fa_stale} skipped (English changed since translation)')
     db.executemany('INSERT INTO example VALUES(?,?,?,?,?,?)', ex_rows)
     db.executemany('INSERT INTO gloss_fts(rowid, gloss) VALUES(?,?)', gloss_fts)
     db.executemany('INSERT INTO romaji_fts(rowid, romaji) VALUES(?,?)', romaji_fts)
@@ -497,6 +524,7 @@ def main():
         'schema_version': str(SCHEMA_VERSION),
         'built_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
         'jmdict_entries': str(len(entry_rows)),
+        'dict_fa_entries': str(fa_used),
         'kanjidic2_version': f"{kd_header.get('file_version')} / {kd_header.get('database_version')} / {kd_header.get('date_of_creation')}",
         'sources': json.dumps(json.load(open(os.path.join(args.cache, 'sources.json')))
                               if os.path.exists(os.path.join(args.cache, 'sources.json')) else {}),

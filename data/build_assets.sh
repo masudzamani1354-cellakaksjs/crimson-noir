@@ -55,6 +55,30 @@ gzip -t "$CACHE/kanjidic2.xml.gz"
 python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).testzip()" "$CACHE/kanjivg-main.zip"
 python3 -c "import tarfile,sys; tarfile.open(sys.argv[1]).getmembers()" "$CACHE/JmdictFurigana.json.tar.gz"
 
+# Persian glosses for the common JMdict words (tools/dict_fa, workflow dict-fa.yml): a release asset pinned by
+# data/dict_fa.lock.json (asset name + sha256). The repo is private, so the asset is fetched with `gh` and the
+# workflow's token when available. Without a lock file the dictionary is built with English glosses only.
+DICT_FA_LOCK="$HERE/dict_fa.lock.json"
+if [[ -f "$DICT_FA_LOCK" ]]; then
+  read -r DICT_FA_ASSET DICT_FA_SHA DICT_FA_TAG < <(python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print(d['asset'], d['sha256'], d.get('tag', 'dict-fa-data'))" "$DICT_FA_LOCK")
+  DICT_FA_FILE="$CACHE/$DICT_FA_ASSET"
+  if [[ ! -s "$DICT_FA_FILE" ]] || ! echo "$DICT_FA_SHA  $DICT_FA_FILE" | sha256sum -c --status -; then
+    rm -f "$DICT_FA_FILE"
+    if command -v gh >/dev/null && [[ -n "${GH_TOKEN:-${GITHUB_TOKEN:-}}" ]]; then
+      echo "fetch   release $DICT_FA_TAG/$DICT_FA_ASSET (gh)"
+      GH_TOKEN="${GH_TOKEN:-$GITHUB_TOKEN}" gh release download "$DICT_FA_TAG" -R "${GITHUB_REPOSITORY:-masudzamani1354-cellakaksjs/crimson-noir}" -p "$DICT_FA_ASSET" -D "$CACHE" --clobber
+    else
+      fetch "https://github.com/${GITHUB_REPOSITORY:-masudzamani1354-cellakaksjs/crimson-noir}/releases/download/$DICT_FA_TAG/$DICT_FA_ASSET" "$DICT_FA_FILE"
+    fi
+  else
+    echo "cached  $DICT_FA_ASSET"
+  fi
+  echo "$DICT_FA_SHA  $DICT_FA_FILE" | sha256sum -c --status - || { echo "dict_fa: sha256 mismatch for $DICT_FA_ASSET (data/dict_fa.lock.json)" >&2; exit 1; }
+  export CN_DICT_FA="$DICT_FA_FILE"
+fi
+
+if [[ -n "${CN_FETCH_ONLY:-}" ]]; then echo "fetch only: done"; exit 0; fi
+
 cat > "$CACHE/sources.json" <<JSON
 {
   "jmdict": {"url": "$JMDICT_URL", "license": "CC BY-SA 4.0 (EDRDG)", "fetched": "$(date -u -r "$CACHE/JMdict_e_examp.gz" +%Y-%m-%d)"},
