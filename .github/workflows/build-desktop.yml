@@ -10,9 +10,8 @@ name: build-desktop
 
 on:
   push:
-    # wip/desktop: the branch this workflow was developed on (workflow_dispatch only reaches files on main);
-    # only main publishes to the Release.
-    branches: [main, 'wip/desktop', 'wip/desktop-*']
+    # only main publishes to the Release (wip/desktop trigger removed at the merge, 2026-12-27).
+    branches: [main]
   workflow_dispatch:
     inputs:
       tour:
