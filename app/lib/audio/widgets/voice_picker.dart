@@ -330,14 +330,14 @@ class _VoicePickerState extends State<VoicePicker> {
               _Section(title: tr('صداهای آماده (جنسیت)', '用意された声（性別）'), rows: [
                 for (final g in const ['f', 'm'])
                   _Row(
-                    label: VoiceCatalog.gendersFa[g]!,
+                    label: loc(VoiceCatalog.gendersFa[g]!),
                     selected: pack == null && slot.gender == g && slot.age != 'special',
                     onTap: () => set(sel.copyWith(slot: (cat.find(g, slot.age == 'special' ? 'young' : slot.age) ?? cat.find(g, 'young')!).id), slotChosen: true),
                     preview: () => previewRequest(cat, sel.copyWith(slot: (cat.find(g, slot.age == 'special' ? 'young' : slot.age) ?? cat.find(g, 'young')!).id), 'preview:g$g'),
                   ),
                 for (final s in cat.slots.where((s) => s.age == 'special'))
                   _Row(
-                    label: s.labelFa ?? s.id,
+                    label: s.labelFa != null ? loc(s.labelFa!) : s.id,
                     subtitle: s.speaker,
                     selected: pack == null && slot.id == s.id,
                     onTap: () => set(sel.copyWith(slot: s.id), slotChosen: true),

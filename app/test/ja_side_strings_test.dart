@@ -113,9 +113,10 @@ void main() {
         expect(_kana.hasMatch(v.nameFa), isTrue, reason: 'Persian name + katakana: ${v.nameFa}');
         expect(_fa.hasMatch(v.noteFa), isFalse);
       }
-      for (final p in kDownloadPacks) {
-        expect(_fa.hasMatch(p.titleFa), isFalse, reason: p.id);
-        expect(_fa.hasMatch(p.descFa), isFalse, reason: p.id);
+      for (final p in [...kDownloadPacks, for (final v in kPiperFaVoices) piperPack(v)]) {
+        // a Persian voice's name stays, next to its katakana
+        expect(_fa.hasMatch(p.titleFa) && !_kana.hasMatch(p.titleFa), isFalse, reason: p.id);
+        expect(_fa.hasMatch(p.descFa) && !_kana.hasMatch(p.descFa), isFalse, reason: p.id);
       }
     });
 

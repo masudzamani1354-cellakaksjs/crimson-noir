@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 
 import '../app/theme.dart';
 import 'voice_models.dart';
+import '../core/mode/app_side.dart';
 
 class VoiceDescription {
   const VoiceDescription({required this.fa, this.descFa, this.genderFa, this.source});
@@ -83,7 +84,7 @@ class SpeakerBlurb extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (d != null) Text(d.line, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: CN.accentText, height: 1.6)),
-          if (st.isNotEmpty) Text('حالت‌ها: ${st.join('، ')}', style: TextStyle(fontSize: 12, color: CN.textDim, height: 1.6)),
+          if (st.isNotEmpty) Text(tr('حالت‌ها: ${st.join('، ')}', 'スタイル：${st.join('、')}'), style: TextStyle(fontSize: 12, color: CN.textDim, height: 1.6)),
         ],
       ),
     );

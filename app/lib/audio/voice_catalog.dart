@@ -3,6 +3,7 @@
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
+import '../core/mode/app_side.dart';
 
 class EmotionParams {
   EmotionParams({required this.style, required this.vvm, required this.speed, required this.pitch, required this.intonation, required this.volume, this.pause = 1, required this.native});
@@ -58,14 +59,20 @@ class VoiceSlot {
 }
 
 class VoiceCatalog {
-  VoiceCatalog({required this.slots, required this.emotionsFa, required this.emotionDsp, required this.agesFa, required this.bundledVvms, required this.vvmUrl, required this.vvmSizesMb, this.previewJa = const {}});
+  VoiceCatalog({required this.slots, required Map<String, String> emotionsFa, required this.emotionDsp, required Map<String, String> agesFa, required this.bundledVvms, required this.vvmUrl, required this.vvmSizesMb, this.previewJa = const {}})
+      : _emotionsFa = emotionsFa,
+        _agesFa = agesFa;
   final List<VoiceSlot> slots;
-  final Map<String, String> emotionsFa;
+  final Map<String, String> _emotionsFa;
+
+  /// Emotion names in the side's language (the Japanese side reads them from kJaCatalog).
+  Map<String, String> get emotionsFa => isJaSide ? {for (final e in _emotionsFa.entries) e.key: loc(e.value)} : _emotionsFa;
 
   /// Preview sentence per emotion (voice picker); each slot × emotion has a bundled clip 'pv.<slot>.<emotion>'.
   final Map<String, String> previewJa;
   final Map<String, String?> emotionDsp;
-  final Map<String, String> agesFa;
+  final Map<String, String> _agesFa;
+  Map<String, String> get agesFa => isJaSide ? {for (final e in _agesFa.entries) e.key: loc(e.value)} : _agesFa;
   final List<String> bundledVvms;
   final String vvmUrl;
   final Map<String, int> vvmSizesMb;
@@ -88,7 +95,7 @@ class VoiceCatalog {
     return (previewJa[e] ?? previewJa['neutral'] ?? 'こんにちは。私の声、どうですか？', 'pv.${s.id}.$e', e);
   }
 
-  String slotLabelFa(VoiceSlot s) => s.labelFa ?? '${gendersFa[s.gender]} · ${agesFa[s.age] ?? s.age}';
+  String slotLabelFa(VoiceSlot s) => s.labelFa != null ? loc(s.labelFa!) : '${loc(gendersFa[s.gender] ?? '')} · ${agesFa[s.age] ?? s.age}';
 
   /// Every distinct character credit ("VOICEVOX:Name"), for the credits screen.
   List<(String, String)> get credits {

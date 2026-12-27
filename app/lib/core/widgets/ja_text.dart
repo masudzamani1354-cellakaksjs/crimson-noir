@@ -6,6 +6,7 @@ import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
 import '../../romaji/romaji_engine.dart';
 import '../../audio/widgets/fa_speak.dart';
+import '../mode/app_side.dart';
 
 /// Japanese text: always LTR, Noto Sans JP, selectable.
 class JaText extends StatelessWidget {
@@ -115,7 +116,7 @@ class RomajiText extends StatelessWidget {
       future: RomajiMemo.of(japanese),
       builder: (context, snap) {
         if (snap.hasError) {
-          return Text('روماجی محاسبه نشد', style: TextStyle(color: CN.primaryText.withValues(alpha: 0.9), fontSize: 12));
+          return Text(tr('روماجی محاسبه نشد', 'ローマ字を計算できませんでした'), style: TextStyle(color: CN.primaryText.withValues(alpha: 0.9), fontSize: 12));
         }
         final r = snap.data;
         if (r == null) {
@@ -178,7 +179,7 @@ class RomajiText extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 2),
                 child: Text(
-                  'بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.',
+                  plainRuby(tr('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', '赤い部分は読みが決まっていません。推測《すいそく》はしていません。')),
                   style: TextStyle(fontSize: 11, color: CN.primaryText.withValues(alpha: 0.85)),
                 ),
               ),

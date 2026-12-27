@@ -2,6 +2,7 @@
 // Parsing is lenient: missing fields become null/empty instead of throwing.
 
 import 'dart:convert';
+import '../mode/app_side.dart';
 
 List<String> _strList(dynamic v) => v is List ? v.where((e) => e != null).map((e) => e.toString()).toList() : const [];
 String? _str(dynamic v) => v?.toString();
@@ -264,8 +265,21 @@ class AlternativeExpression {
     'natural': 'طبیعی (بومی)',
   };
   static const frequencyFa = {'very_common': 'بسیار رایج', 'common': 'رایج', 'rare': 'کم‌کاربرد'};
-  String get styleLabel => styleFa[style] ?? style;
-  String get frequencyLabel => frequencyFa[frequency] ?? (frequency ?? '');
+  static const styleJa = {
+    'formal': 'ていねい',
+    'casual': 'くだけた',
+    'polite': '丁寧語《ていねいご》',
+    'very_casual': 'とてもくだけた',
+    'literary': '文学的',
+    'romantic': '恋人《こいびと》向け',
+    'internet': 'ネット',
+    'youth_slang': '若者ことば',
+    'dramatic': 'ドラマ風',
+    'natural': '自然（ネイティブ）',
+  };
+  static const frequencyJa = {'very_common': 'とてもよく使う', 'common': 'よく使う', 'rare': 'あまり使わない'};
+  String get styleLabel => isJaSide ? plainRuby(styleJa[style] ?? style) : (styleFa[style] ?? style);
+  String get frequencyLabel => isJaSide ? (frequencyJa[frequency] ?? (frequency ?? '')) : (frequencyFa[frequency] ?? (frequency ?? ''));
 }
 
 class AnalysisResult {
