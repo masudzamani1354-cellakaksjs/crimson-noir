@@ -139,11 +139,31 @@ CREATE TABLE IF NOT EXISTS reading_gloss(lemma TEXT NOT NULL, reading TEXT NOT N
 
   final Map<String, ReadingQuery> _pending = {};
   final Set<String> _inFlight = {};
-  final Set<String> _failed = {}; // asked this session without an answer: do not ask again
+
+  /// Asked without an answer → when. Not asked again for [retryAfter] (audit 2026-12-27: this was a session-long
+  /// "never again", so one failed call — server waking up, a flaky network — left words unresolved for hours).
+  final Map<String, DateTime> _failed = {};
   Timer? _debounce;
+
+  /// Queries sent and not yet answered/absorbed, by id (answers inside a translation look them up). LRU-capped.
   final Map<String, ReadingQuery> _byId = {};
 
   static const maxSentencesPerCall = 20;
+
+  /// The server answers at most this many words per sentence item; more are sent as further items.
+  static const maxQueriesPerItem = 12;
+
+  /// How long a failed question waits before it is asked again.
+  static Duration retryAfter = const Duration(seconds: 90);
+
+  /// Rows kept in each cache table (oldest dropped beyond this); checked every [pruneEvery] writes.
+  static int maxRows = 20000;
+  static const pruneEvery = 200;
+  static const maxById = 2000;
+  int _writes = 0;
+
+  /// Clock (tests).
+  DateTime Function() now = DateTime.now;
 
   // ---------------------------------------------------------------------------------------------
   // cache
@@ -159,8 +179,30 @@ CREATE TABLE IF NOT EXISTS reading_gloss(lemma TEXT NOT NULL, reading TEXT NOT N
 
   void store(ReadingQuery q, ReadingChoice c) {
     if (!q.candidates.any((x) => x.reading == c.reading)) return; // never keep a non-candidate
-    _db.execute('INSERT OR REPLACE INTO reading_choice VALUES(?, ?, ?, ?, ?)', [q.key, c.reading, c.confidence, c.reasonFa, DateTime.now().millisecondsSinceEpoch]);
+    _db.execute('INSERT OR REPLACE INTO reading_choice VALUES(?, ?, ?, ?, ?)', [q.key, c.reading, c.confidence, c.reasonFa, now().millisecondsSinceEpoch]);
+    _failed.remove(q.key);
+    _wrote();
   }
+
+  void _wrote() {
+    if (++_writes % pruneEvery == 0) pruneTables();
+  }
+
+  /// Keeps each cache table at [maxRows] rows, dropping the oldest (a 7-hour session no longer grows it forever).
+  void pruneTables() {
+    for (final t in const ['reading_choice', 'reading_gloss']) {
+      _db.execute('DELETE FROM $t WHERE rowid IN (SELECT rowid FROM $t ORDER BY at DESC LIMIT -1 OFFSET ?)', [maxRows]);
+    }
+  }
+
+  @visibleForTesting
+  int rowCount(String table) => _db.select('SELECT count(*) AS n FROM $table').first['n'] as int;
+
+  @visibleForTesting
+  int get inFlightCount => _inFlight.length;
+
+  @visibleForTesting
+  int get byIdCount => _byId.length;
 
   /// AI Persian gloss of one reading (built from its JMdict glosses), if one was received.
   String? glossFa(String lemma, String dictReading) {
@@ -178,11 +220,31 @@ CREATE TABLE IF NOT EXISTS reading_gloss(lemma TEXT NOT NULL, reading TEXT NOT N
 
   void storeGloss(String lemma, String dictReading, String fa) {
     if (fa.trim().isEmpty) return;
-    _db.execute('INSERT OR REPLACE INTO reading_gloss VALUES(?, ?, ?, ?)', [lemma, dictReading, fa.trim(), DateTime.now().millisecondsSinceEpoch]);
+    _db.execute('INSERT OR REPLACE INTO reading_gloss VALUES(?, ?, ?, ?)', [lemma, dictReading, fa.trim(), now().millisecondsSinceEpoch]);
+    _wrote();
   }
 
   bool isPending(ReadingQuery q) => _pending.containsKey(q.key) || _inFlight.contains(q.key);
-  bool hasFailed(ReadingQuery q) => _failed.contains(q.key);
+  /// Asked recently without an answer (shown unresolved; asked again after [retryAfter]).
+  bool hasFailed(ReadingQuery q) => _recentlyFailed(q.key);
+
+  bool _recentlyFailed(String key) {
+    final at = _failed[key];
+    if (at == null) return false;
+    if (now().difference(at) >= retryAfter) {
+      _failed.remove(key);
+      return false;
+    }
+    return true;
+  }
+
+  void _markFailed(Iterable<ReadingQuery> qs) {
+    final t = now();
+    for (final q in qs) {
+      _failed[q.key] = t;
+    }
+    if (_failed.length > maxRows) _failed.remove(_failed.keys.first);
+  }
 
   // ---------------------------------------------------------------------------------------------
   // asking
@@ -192,7 +254,7 @@ CREATE TABLE IF NOT EXISTS reading_gloss(lemma TEXT NOT NULL, reading TEXT NOT N
     if (api == null) return;
     var added = false;
     for (final q in queries) {
-      if (cached(q) != null || _failed.contains(q.key) || _inFlight.contains(q.key)) continue;
+      if (cached(q) != null || _recentlyFailed(q.key) || _inFlight.contains(q.key)) continue;
       _pending[q.key] = q;
       added = true;
     }
@@ -215,43 +277,55 @@ CREATE TABLE IF NOT EXISTS reading_gloss(lemma TEXT NOT NULL, reading TEXT NOT N
     _pending.clear();
     _inFlight.addAll(all.map((q) => q.key));
     revision.value++;
-    // group by sentence, ≤ 20 sentences per call
+    // group by sentence; a sentence with more than 12 words becomes several items (the server answers ≤ 12 per
+    // item — before, the 13th word on was never sent and stayed "in flight" for the rest of the session);
+    // ≤ 20 items per call
     final bySentence = <String, List<ReadingQuery>>{};
     for (final q in all) {
       bySentence.putIfAbsent(q.sentence, () => []).add(q);
     }
-    final sentences = bySentence.keys.toList();
-    for (var i = 0; i < sentences.length; i += maxSentencesPerCall) {
-      final part = sentences.sublist(i, i + maxSentencesPerCall > sentences.length ? sentences.length : i + maxSentencesPerCall);
-      final qs = [for (final s in part) ...bySentence[s]!.take(12)];
+    final items = <List<ReadingQuery>>[];
+    for (final group in bySentence.values) {
+      for (var k = 0; k < group.length; k += maxQueriesPerItem) {
+        items.add(group.sublist(k, k + maxQueriesPerItem > group.length ? group.length : k + maxQueriesPerItem));
+      }
+    }
+    for (var i = 0; i < items.length; i += maxSentencesPerCall) {
+      final part = items.sublist(i, i + maxSentencesPerCall > items.length ? items.length : i + maxSentencesPerCall);
+      final qs = [for (final it in part) ...it];
       try {
         final body = {
           'items': [
-            for (final s in part)
+            for (final it in part)
               {
-                'sentence': s,
-                if (bySentence[s]!.first.context != null) 'context': bySentence[s]!.first.context,
-                'queries': [for (final q in bySentence[s]!.take(12)) _wireQuery(q, withSentence: false)],
+                'sentence': it.first.sentence,
+                if (it.first.context != null) 'context': it.first.context,
+                'queries': [for (final q in it) _wireQuery(q, withSentence: false)],
               },
           ],
           'want_gloss_fa': wantGlossFa,
         };
         final j = await a.readings(body);
         absorbAnswers(j['results'], qs);
-        for (final q in qs) {
-          if (cached(q) == null) _failed.add(q.key);
-        }
+        _markFailed(qs.where((q) => cached(q) == null));
       } catch (_) {
-        _failed.addAll(qs.map((q) => q.key));
+        _markFailed(qs);
       } finally {
         _inFlight.removeAll(qs.map((q) => q.key));
+        for (final q in qs) {
+          _byId.remove(q.id);
+        }
         revision.value++;
       }
     }
   }
 
   Map<String, dynamic> _wireQuery(ReadingQuery q, {required bool withSentence}) {
+    _byId.remove(q.id);
     _byId[q.id] = q;
+    while (_byId.length > maxById) {
+      _byId.remove(_byId.keys.first);
+    }
     return {
       'id': q.id,
       if (withSentence) 'sentence': q.sentence,

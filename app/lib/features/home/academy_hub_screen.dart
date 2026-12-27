@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -6,6 +8,7 @@ import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
+import '../../core/off_main.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../voice/content.dart';
@@ -119,35 +122,33 @@ class _AudioStats {
   static _AudioStats? value; // the loaded stats, shown at once when the tab is rebuilt
   static Future<_AudioStats> load() => _cached ??= _load().then((v) => value = v);
 
-  static List<Map<String, dynamic>> _maps(Object? l) => [for (final m in (l as List? ?? const [])) if (m is Map) m.cast<String, dynamic>()];
-
+  /// Counts come from the bundled content, decoded and counted on a background isolate; only the numbers and
+  /// three sample lines come back (audit 2026-12-27: the hub used to keep the whole decoded 5 MB grammar file in
+  /// memory for the rest of the session just to show counts).
   static Future<_AudioStats> _load() async {
-    Future<Map<String, dynamic>> safe(String n) async {
+    Future<String> raw(String n) async {
       try {
-        return await ContentStore.load(n);
+        return await ContentStore.bundle.loadString('assets/content/$n.json', cache: false);
       } catch (_) {
-        return const {};
+        return '{}';
       }
     }
 
-    final g = await safe('grammar'), d = await safe('dialogues'), p = await safe('phrasebook');
-    final ready = _maps(g['points']).where((x) => x['ready'] == true).toList();
-    final ex = [for (final x in ready) ..._maps(x['examples']).where((e) => e['id'] is String)];
-    final dl = _maps(d['dialogues']);
-    final lines = [for (final x in dl) ..._maps(x['lines'])];
-    final sc = _maps(p['scenarios']);
-    final ph = [for (final x in sc) ..._maps(x['items'])];
+    final (g, d, p) = await (raw('grammar'), raw('dialogues'), raw('phrasebook')).wait;
+    final c = await _countContentInBackground(g, d, p);
+    Map<String, dynamic>? m(Object? x) => x is Map ? x.cast<String, dynamic>() : null;
+    final (ex, line, ph) = (m(c['grammarSample']), m(c['dialogueSample']), m(c['phraseSample']));
     SpeakRequest Function()? sample(Map<String, dynamic>? m, SpeakRequest Function(Map<String, dynamic>) f) => m == null ? null : () => f(m);
     return _AudioStats(
-      grammarReady: ready.length,
-      grammarExamples: ex.length,
-      dialogues: dl.length,
-      dialogueLines: lines.length,
-      phrases: ph.length,
-      scenarios: sc.length,
-      grammarSample: sample(ex.firstOrNull, (e) => SpeakRequest(e['ja'] as String, clipId: e['id'] as String, key: 'hub:grammar')),
+      grammarReady: c['grammarReady'] as int,
+      grammarExamples: c['grammarExamples'] as int,
+      dialogues: c['dialogues'] as int,
+      dialogueLines: c['dialogueLines'] as int,
+      phrases: c['phrases'] as int,
+      scenarios: c['scenarios'] as int,
+      grammarSample: sample(ex, (e) => SpeakRequest(e['ja'] as String, clipId: e['id'] as String, key: 'hub:grammar')),
       dialogueSample: sample(
-        lines.firstOrNull,
+        line,
         (l) => SpeakRequest(
           l['ja'] as String,
           clipId: l['id'] as String?,
@@ -156,9 +157,48 @@ class _AudioStats {
           voice: VoiceSelection(slot: l['slot'] as String? ?? 'f_young', emotion: l['emotion'] as String? ?? 'neutral'),
         ),
       ),
-      phraseSample: sample(ph.firstOrNull, (it) => SpeakRequest(it['ja'] as String, clipId: it['id'] as String?, clipSlotSuffix: true, key: 'hub:phrase')),
+      phraseSample: sample(ph, (it) => SpeakRequest(it['ja'] as String, clipId: it['id'] as String?, clipSlotSuffix: true, key: 'hub:phrase')),
     );
   }
+}
+
+Future<Map<String, Object?>> _countContentInBackground(String g, String d, String p) =>
+    OffMain.run(() => countAcademyContent(g, d, p), debugName: 'cn-academy-counts');
+
+/// Counts of the bundled grammar / dialogue / phrasebook content plus the first line of each (for the sample
+/// button). Pure; runs on a background isolate.
+@visibleForTesting
+Map<String, Object?> countAcademyContent(String grammarJson, String dialoguesJson, String phrasebookJson) {
+  Map<String, dynamic> dec(String s) {
+    try {
+      final j = jsonDecode(s);
+      return j is Map ? j.cast<String, dynamic>() : const {};
+    } catch (_) {
+      return const {};
+    }
+  }
+
+  List<Map<String, dynamic>> maps(Object? l) => [for (final m in (l as List? ?? const [])) if (m is Map) m.cast<String, dynamic>()];
+  final g = dec(grammarJson), d = dec(dialoguesJson), p = dec(phrasebookJson);
+  final ready = maps(g['points']).where((x) => x['ready'] == true).toList();
+  final ex = [for (final x in ready) ...maps(x['examples']).where((e) => e['id'] is String)];
+  final dl = maps(d['dialogues']);
+  final lines = [for (final x in dl) ...maps(x['lines'])];
+  final sc = maps(p['scenarios']);
+  final ph = [for (final x in sc) ...maps(x['items'])];
+  Map<String, Object?>? small(Map<String, dynamic>? m) =>
+      m == null ? null : {for (final k in const ['ja', 'id', 'slot', 'emotion']) if (m[k] != null) k: m[k]};
+  return {
+    'grammarReady': ready.length,
+    'grammarExamples': ex.length,
+    'dialogues': dl.length,
+    'dialogueLines': lines.length,
+    'phrases': ph.length,
+    'scenarios': sc.length,
+    'grammarSample': small(ex.firstOrNull),
+    'dialogueSample': small(lines.firstOrNull),
+    'phraseSample': small(ph.firstOrNull),
+  };
 }
 
 class _SectionHeader extends StatelessWidget {
