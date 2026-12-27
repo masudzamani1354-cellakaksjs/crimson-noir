@@ -1,0 +1,84 @@
+// Review reminders WITHOUT asking for any new permission: on Android the app only checks whether the system already
+// lets it post notifications (NotificationManager.areNotificationsEnabled — false on Android 13+ unless the user
+// granted it some other way, because the app declares no POST_NOTIFICATIONS permission) and, only then, sets one
+// inexact alarm (AlarmManager.set, no exact-alarm permission) that posts «N کارت برای مرور». Desktop: no
+// notifications; the due count shows in the app. Turned off in the flashcard settings.
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+
+import 'learn_core.dart';
+import 'srs.dart';
+
+class ReviewReminder with WidgetsBindingObserver {
+  ReviewReminder._();
+  static final ReviewReminder I = ReviewReminder._();
+  static const _ch = MethodChannel('crimson_noir/reminder');
+  bool _installed = false;
+
+  /// Tests: platform override.
+  static bool? debugIsAndroid;
+  bool get _android => debugIsAndroid ?? Platform.isAndroid;
+
+  void install() {
+    if (_installed) return;
+    _installed = true;
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) unawaited(scheduleNext());
+    if (state == AppLifecycleState.resumed) unawaited(cancel());
+  }
+
+  /// True only when the system already allows this app's notifications (never asks).
+  Future<bool> allowed() async {
+    if (!_android) return false;
+    try {
+      return await _ch.invokeMethod<bool>('enabled') ?? false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// When to remind: cards already due → in 4 hours (if the app is not opened before); else when the next card
+  /// falls due, but not before 9:00 or after 21:00 local time. Null = nothing to remind about.
+  static DateTime? plan(SrsStore s, DateTime now) {
+    final next = s.nextDue();
+    if (next == null) return null;
+    var at = next.isAfter(now) ? next : now.add(const Duration(hours: 4));
+    if (at.hour < 9) at = DateTime(at.year, at.month, at.day, 9);
+    if (at.hour >= 21) at = DateTime(at.year, at.month, at.day + 1, 9);
+    return at;
+  }
+
+  Future<void> scheduleNext() async {
+    if (!SrsPrefs.reminders.value || !_android) return;
+    final s = SrsStore.instanceOrNull;
+    if (s == null) return;
+    final at = plan(s, DateTime.now());
+    if (at == null || !await allowed()) return;
+    final n = s.dueBy(at);
+    if (n <= 0) return;
+    final ja = L.ja;
+    try {
+      await _ch.invokeMethod('schedule', {
+        'at': at.millisecondsSinceEpoch,
+        'title': ja ? '復習の時間です' : 'وقت مرور واژه‌ها',
+        'body': ja ? '$n 枚のカードが復習を待っています' : '${_fa(n)} کارت منتظر مرور است',
+      });
+    } catch (_) {}
+  }
+
+  Future<void> cancel() async {
+    if (!_android) return;
+    try {
+      await _ch.invokeMethod('cancel');
+    } catch (_) {}
+  }
+
+  static String _fa(int n) => n.toString().replaceAllMapped(RegExp(r'\d'), (m) => '۰۱۲۳۴۵۶۷۸۹'[int.parse(m[0]!)]);
+}

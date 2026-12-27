@@ -14,6 +14,7 @@ import { verifyGithubOidc } from "./gh_oidc";
 import { handleHealth } from "./health";
 import { handleRouterConfig } from "./routercfg";
 import { handleReadings } from "./readings";
+import { handleLearn } from "./learn";
 import { GeminiProvider } from "./providers/gemini";
 import type { FetchLike } from "./providers/types";
 import { loadModels, Router } from "./router";
@@ -128,7 +129,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return finish(json(r.body, r.status));
     }
 
-    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/dictionary/batch", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse", "/v1/tts-neural"];
+    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/dictionary/batch", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse", "/v1/tts-neural", "/v1/learn"];
     if (!known.includes(path)) {
       const e = makeError("not_found", `unknown route ${path}`);
       return json({ ...errorBody(e, requestId), server_version: VERSION }, 404);
@@ -220,6 +221,8 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       r = await handleConverse(body, router, requestId, { kv, kvWriteBudget: num(env.KV_WRITE_BUDGET, LIMITS.kvWriteBudget) });
     } else if (path === "/v1/readings") {
       r = await handleReadings(body, router, requestId);
+    } else if (path === "/v1/learn") {
+      r = await handleLearn(body, router, requestId, kv);
     } else if (path === "/v1/analyze") {
       r = await handleAnalyze(body, router, requestId);
     } else if (path === "/v1/dictionary/batch") {

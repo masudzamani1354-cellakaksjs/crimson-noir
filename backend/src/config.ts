@@ -12,12 +12,13 @@
  * into sentence chunks server-side, KV cache of identical requests, quota notice with reset_at (2026-12-27).
  * 1.2.5: POST /v1/dictionary/batch (offline Persian pre-translation of JMdict glosses, tools/dict_fa; GitHub OIDC auth
  * for dict-fa.yml only); GET /v1/packs/<name>/meta (KV packmeta:<name>: version, sha256, bytes, content type) for the
- * «اصطلاحات» slang packs slang-ja / slang-fa; JSON packs served as application/json (2026-12-27). */
-export const VERSION = "1.2.5";
+ * «اصطلاحات» slang packs slang-ja / slang-fa; JSON packs served as application/json (2026-12-27).
+ * 1.3.0: POST /v1/learn (split translation, deep meaning, tone lab, sentence DNA, Finglish), both directions (2026-12-27). */
+export const VERSION = "1.3.0";
 /** Oldest app build this server still answers correctly (informational). */
 export const MIN_APP_VERSION = "1.0.0";
 /** Endpoints this server has (the app can show which ones an outdated server lacks). */
-export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs", "converse_memory", "dictionary_batch", "packs-meta"];
+export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs", "converse_memory", "dictionary_batch", "packs-meta", "learn"];
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
 export const PROMPT_VERSION = "p8";
 
