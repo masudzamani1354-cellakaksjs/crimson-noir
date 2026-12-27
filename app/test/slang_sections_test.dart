@@ -20,6 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'helpers.dart' show findLabel;
 import 'slang_pack_test.dart' show DiskBundle;
 
 const _newPacks = ['kinaye-ja', 'kinaye-fa', 'proverb-ja', 'proverb-fa'];
@@ -241,7 +242,7 @@ void main() {
 
     testWidgets('Japanese side: Persian idioms with a Japanese UI; «none» shown plainly', (tester) async {
       await pump(tester, 'proverb', AppSide.ja);
-      expect(find.text('ペルシア語（ご）のことわざ'), findsOneWidget);
+      expect(findLabel('ペルシア語（ご）のことわざ'), findsOneWidget);
       await tester.enterText(find.byKey(const Key('slang-search')), 'abe rikhte');
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(find.byKey(const Key('slang-word')).first);

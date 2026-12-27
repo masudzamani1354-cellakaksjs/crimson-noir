@@ -561,7 +561,7 @@ class SlangDetail extends StatelessWidget {
     final cat = pack.category(e.cat);
     Widget label(String t) => Padding(
       padding: const EdgeInsets.only(top: 14, bottom: 6),
-      child: Text(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
+      child: RubyLabel(t, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
     );
     Widget jaText(String t, {double size = 16}) => Text(t, style: JaText.style(size: size, color: CN.text));
     Widget faText(String t, {double size = 15}) => Text(t, style: TextStyle(fontSize: size, color: CN.text, height: 1.6));
@@ -597,7 +597,7 @@ class SlangDetail extends StatelessWidget {
         ]),
         _RegisterRow(entry: e, ja: ja).animate().fadeIn(delay: 60.ms, duration: 260.ms),
         if (e.literal.isNotEmpty) ...[
-          label(ja ? tr('معنی کلمه‌به‌کلمه', '言葉どおりの意味') : plainRuby('言葉《ことば》どおりの意味《いみ》')),
+          label(ja ? tr('معنی کلمه‌به‌کلمه', '言葉どおりの意味') : '言葉《ことば》どおりの意味《いみ》'),
           Container(
             key: const Key('slang-literal'),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
@@ -605,7 +605,7 @@ class SlangDetail extends StatelessWidget {
             child: ja ? faText('«${e.literal}»', size: 15) : RubyText(e.literalRuby.isEmpty ? e.literal : e.literalRuby, size: 15, color: CN.textDim),
           ),
         ],
-        label(e.literal.isNotEmpty ? (ja ? tr('معنی واقعی', '本当の意味') : plainRuby('本当《ほんとう》の意味《いみ》')) : (ja ? tr('معنی', '意味') : '意味')),
+        label(e.literal.isNotEmpty ? (ja ? tr('معنی واقعی', '本当の意味') : '本当《ほんとう》の意味《いみ》') : (ja ? tr('معنی', '意味') : '意味')),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: ja ? faText(e.meaning, size: 16) : RubyText(e.meaningRuby.isEmpty ? e.meaning : e.meaningRuby, size: 16)),
           if (ja) FaSpeakButton(e.meaning, size: 30) else SpeakButton(size: 30, request: () => slangJa(e, e.meaning, 'm')),
@@ -668,13 +668,13 @@ class _EquivBox extends StatelessWidget {
     final q = entry.equiv;
     final proverb = entry.section == 'proverb';
     if (q == null && !proverb) return const SizedBox.shrink();
-    final title = ja ? (proverb ? 'مثل همسان در فارسی' : 'کنایه‌ی همسان در فارسی') : plainRuby(proverb ? '近《ちか》い日本語《にほんご》のことわざ' : '近《ちか》い日本語《にほんご》の言《い》い方《かた》');
+    final title = ja ? (proverb ? 'مثل همسان در فارسی' : 'کنایه‌ی همسان در فارسی') : (proverb ? '近《ちか》い日本語《にほんご》のことわざ' : '近《ちか》い日本語《にほんご》の言《い》い方《かた》');
     Widget body;
     if (q == null) {
-      body = Text(ja ? 'معادلی که در منابع ما ثبت شده باشد پیدا نشد.' : plainRuby('出典《しゅってん》で確《たし》かめられた日本語《にほんご》の表現《ひょうげん》は見《み》つかりませんでした。'),
+      body = RubyLabel(ja ? 'معادلی که در منابع ما ثبت شده باشد پیدا نشد.' : '出典《しゅってん》で確《たし》かめられた日本語《にほんご》の表現《ひょうげん》は見《み》つかりませんでした。',
           style: TextStyle(fontSize: 13, color: CN.textDim, height: 1.5));
     } else if (q.none) {
-      body = Text(ja ? 'در فارسی مثل دقیقاً همسانی ندارد.' : plainRuby('日本語《にほんご》にぴったりの表現《ひょうげん》はありません。'), key: const Key('slang-equiv-none'),
+      body = RubyLabel(ja ? 'در فارسی مثل دقیقاً همسانی ندارد.' : '日本語《にほんご》にぴったりの表現《ひょうげん》はありません。', key: const Key('slang-equiv-none'),
           style: TextStyle(fontSize: 13.5, color: CN.textDim, height: 1.5));
     } else if (ja) {
       body = Row(children: [
@@ -696,7 +696,7 @@ class _EquivBox extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.only(top: 14, bottom: 6),
-        child: Text(title, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
+        child: RubyLabel(title, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.accentText)),
       ),
       Container(
         width: double.infinity,
@@ -707,10 +707,10 @@ class _EquivBox extends StatelessWidget {
       if (q != null && !q.none && q.src.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 4),
-          child: Text(
+          child: RubyLabel(
             ja
                 ? (q.src == 'wq' ? 'این مثل در ویکی‌گفتاورد (ضرب‌المثل‌های فارسی) ثبت شده.' : 'این مثل در ویکی‌واژه‌ی انگلیسی ثبت شده.')
-                : '${plainRuby('出典《しゅってん》')}: ${q.src}',
+                : '出典《しゅってん》: ${q.src}',
             style: TextStyle(fontSize: 11, color: CN.textFaint),
           ),
         ),
