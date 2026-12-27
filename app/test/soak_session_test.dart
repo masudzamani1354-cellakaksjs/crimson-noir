@@ -118,11 +118,10 @@ void main() {
     final wav = tone(sec: 0.02);
     vs.packSynthOverride = (text, v, emo, rate) async => VvResult(wav, const []);
     final rss0 = rssMb(), fd0 = fds();
-    var pieces = 0;
     for (var i = 0; i < n; i++) {
       await vs.speak(SpeakRequest('$sevenPieces$i'));
-      pieces += vs.chunkLog.length;
     }
+    final pieces = player.played;
     final rss1 = rssMb(), fd1 = fds();
     final logs = vs.chunkLog.length + vs.engineLog.length;
     final temps = tmp.listSync(recursive: true).whereType<File>().length;
@@ -183,7 +182,7 @@ void main() {
     List<ReadingQuery> sentence(int s) => [
       for (var w = 0; w < 14; w++)
         ReadingQuery(
-          sentence: '文$sの言葉$wを読む。',
+          sentence: '文$sの${[for (var k = 0; k < 14; k++) '言葉$k'].join('と')}を読む。', // one sentence, 14 words
           surface: '言葉$w',
           occurrence: 0,
           candidates: [ReadingCand('コトバ', 'kotoba', '言葉', 'ことば'), ReadingCand('ゲンゴ', 'gengo', '言葉', 'げんご')],
