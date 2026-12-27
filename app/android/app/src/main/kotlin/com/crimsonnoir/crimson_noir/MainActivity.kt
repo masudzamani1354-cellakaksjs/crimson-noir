@@ -51,6 +51,24 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+        // Flashcard review reminder: only when the system already allows this app's notifications (no new permission).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/reminder").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "enabled" -> result.success(ReviewReminderReceiver.enabled(this))
+                "schedule" -> {
+                    if (ReviewReminderReceiver.enabled(this)) {
+                        val at = (call.argument<Number>("at") ?: 0).toLong()
+                        ReviewReminderReceiver.schedule(this, at, call.argument<String>("title") ?: "", call.argument<String>("body") ?: "")
+                    }
+                    result.success(null)
+                }
+                "cancel" -> {
+                    ReviewReminderReceiver.cancel(this)
+                    result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
         // Memory pressure (onTrimMemory) reaches Dart through Flutter's own system channel
         // (WidgetsBindingObserver.didHaveMemoryPressure → lib/core/memory_guard.dart).
     }
