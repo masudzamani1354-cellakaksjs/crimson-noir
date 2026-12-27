@@ -188,7 +188,8 @@ class FaVoicePrefs extends ChangeNotifier {
 FaEngine resolveFaEngine(FaVoicePrefs p, {required bool piperInstalled}) {
   if (p.emotion != 'neutral') return FaEngine.gemini; // emotion = the user asked for the only source that has it
   return switch (p.engine) {
-    FaEngine.auto => piperInstalled ? FaEngine.piper : FaEngine.edge,
+    FaEngine.auto => piperInstalled && piperPlatformSupported ? FaEngine.piper : FaEngine.edge,
+    FaEngine.piper when !piperPlatformSupported => FaEngine.edge,
     final e => e,
   };
 }

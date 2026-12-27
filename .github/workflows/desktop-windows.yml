@@ -1,0 +1,184 @@
+# Windows desktop build (x64 or arm64). Called by build-desktop.yml (x64, windows-latest) and build-desktop-arm64.yml
+# (arm64, windows-11-arm). x64 carries VOICEVOX, Mecari, WORLD, libopus; arm64 has no VOICEVOX/Mecari build upstream,
+# so it is "online voices only" (tools/desktop/native_libs.sh) and Piper is hidden (sherpa-onnx ships x64 DLLs only).
+# Packages: <arch>.zip (portable) + <arch>-setup.exe (Inno Setup, per-user). Also: a Windows 7/8/8.1 import check of the
+# built folder (tools/desktop/win_imports.py), a release self-test (CN_SELFTEST) and the debug screenshot tour.
+name: desktop-windows
+
+on:
+  workflow_call:
+    inputs:
+      arch: { type: string, required: true }        # x64 | arm64
+      runner: { type: string, required: true }      # windows-latest | windows-11-arm
+      assets_key: { type: string, required: true }
+      shots_branch: { type: string, required: true }
+      tour: { type: boolean, default: true }
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    env:
+      CN_ENG: ${{ github.workspace }}/.cn-eng
+      CN_SHOTS_DIR: ${{ github.workspace }}/shots
+      CN_ARCH: ${{ inputs.arch }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Flutter (stable)
+        if: ${{ inputs.arch == 'x64' }}
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Flutter (stable, from git; the arm64 Dart SDK is downloaded for this CPU)
+        if: ${{ inputs.arch != 'x64' }}
+        shell: pwsh
+        run: |
+          git clone -q --depth 1 -b stable https://github.com/flutter/flutter.git "$env:USERPROFILE\flutter"
+          "$env:USERPROFILE\flutter\bin" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$env:USERPROFILE\flutter\bin\flutter.bat" config --no-analytics --enable-windows-desktop
+          & "$env:USERPROFILE\flutter\bin\flutter.bat" --version
+          "PROCESSOR_ARCHITECTURE=$env:PROCESSOR_ARCHITECTURE"
+
+      - name: Offline dictionary from the assets job
+        uses: actions/cache/restore@v4
+        with:
+          path: app/assets/db
+          key: ${{ inputs.assets_key }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+
+      - name: Engine test data cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cn-eng
+            .desktop-cache
+          key: desktop-eng-windows-${{ inputs.arch }}-v1-${{ hashFiles('tools/desktop/native_libs.sh', 'native/world/**') }}
+          restore-keys: desktop-eng-windows-${{ inputs.arch }}-v1-
+
+      - name: Native engines (${{ inputs.arch == 'x64' && 'VOICEVOX, Mecari, WORLD, libopus' || 'WORLD, libopus — no VOICEVOX/Mecari for windows-arm64' }})
+        run: bash tools/desktop/native_libs.sh windows app/windows/native_libs "$CN_ARCH"
+
+      - name: Engine data for the binding tests
+        if: ${{ inputs.arch == 'x64' }}
+        run: |
+          set -euo pipefail
+          mkdir -p .cn-eng; cd .cn-eng
+          [[ -s dic.tgz ]] || curl -fL --retry 4 -o dic.tgz https://github.com/r9y9/open_jtalk/releases/download/v1.11.1/open_jtalk_dic_utf_8-1.11.tar.gz
+          [[ "$(sha256sum dic.tgz | cut -d' ' -f1)" == fe6ba0e43542cef98339abdffd903e062008ea170b04e7e2a35da805902f382a ]]
+          [[ -d open_jtalk_dic_utf_8-1.11 ]] || tar -xzf dic.tgz
+          [[ -s 0.vvm ]] || curl -fL --retry 4 -o 0.vvm https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/0.vvm
+          [[ -s mecari.bin ]] || curl -fL --retry 4 -o mecari.bin https://github.com/google/mecari/releases/download/models-20261223/mecari_readings_pitch.bin
+          [[ "$(sha256sum mecari.bin | cut -d' ' -f1)" == dd09fba8916d40eff1c0690c7c7e76ed352d993841f28f48bd176e2d527f61ea ]]
+          sha256sum 0.vvm mecari.bin
+
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+
+      - name: Engine bindings + desktop tests on Windows
+        working-directory: app
+        env:
+          CN_VV_CORE: ${{ github.workspace }}\app\windows\native_libs\voicevox_core.dll
+          CN_VV_ORT: ${{ github.workspace }}\app\windows\native_libs\voicevox_onnxruntime.dll
+          CN_VV_DICT: ${{ github.workspace }}\.cn-eng\open_jtalk_dic_utf_8-1.11
+          CN_VV_VVM: ${{ github.workspace }}\.cn-eng\0.vvm
+          MECARI_TEST_LIB: ${{ github.workspace }}\app\windows\native_libs\mecari_capi.dll
+          MECARI_TEST_MODEL: ${{ github.workspace }}\.cn-eng\mecari.bin
+          CN_WORLD_LIB: ${{ github.workspace }}\app\windows\native_libs\cn_world.dll
+          CN_OPUS_LIB: ${{ github.workspace }}\app\windows\native_libs\opus.dll
+        run: |
+          if [[ $CN_ARCH == x64 ]]; then
+            flutter test test/voicevox_ffi_test.dart test/mecari_ffi_test.dart test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart --reporter expanded
+          else
+            flutter test test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart --reporter expanded
+          fi
+
+      - name: Build Windows release
+        working-directory: app
+        run: flutter build windows --release --build-number=${{ github.run_number }}
+
+      - name: Package (zip + installer)
+        run: |
+          set -euo pipefail
+          R=app/build/windows/$CN_ARCH/runner/Release
+          # Visual C++ runtime next to the .exe (Flutter's own advice), so it runs without the redistributable
+          for d in msvcp140.dll vcruntime140.dll vcruntime140_1.dll; do cp "/c/Windows/System32/$d" "$R/" || echo "::warning::$d not in System32"; done
+          if [[ $CN_ARCH == arm64 ]]; then
+            # sherpa-onnx (Piper) publishes x64 DLLs only: useless in an arm64 process, and the app hides Piper there
+            rm -f "$R/sherpa-onnx-c-api.dll" "$R/sherpa-onnx-cxx-api.dll" "$R/onnxruntime.dll" "$R/onnxruntime_providers_shared.dll"
+          fi
+          python -m pip install --quiet pefile
+          python -c "import pefile,glob,os,sys; m={0x8664:'x64',0xaa64:'arm64',0x14c:'x86',0xa641:'arm64ec'}; [print(os.path.basename(f), m.get(pefile.PE(f,fast_load=True).FILE_HEADER.Machine,'?')) for f in sorted(glob.glob(sys.argv[1]+'/*.dll')+glob.glob(sys.argv[1]+'/*.exe'))]" "$R"
+          ls -la "$R"
+          mkdir -p dist "$CN_SHOTS_DIR"
+          python tools/desktop/win_imports.py "$R" | tee "$CN_SHOTS_DIR/win_imports_$CN_ARCH.txt" > /dev/null
+          if command -v 7z > /dev/null; then (cd "$R" && 7z a -tzip -mx=9 "$GITHUB_WORKSPACE/dist/crimson-noir-windows-$CN_ARCH.zip" . > /dev/null)
+          else python -c "import shutil,sys; shutil.make_archive(sys.argv[1], 'zip', sys.argv[2])" "dist/crimson-noir-windows-$CN_ARCH" "$R"; fi
+          ver="1.0.${{ github.run_number }}"
+          iscc="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
+          [[ -x "$iscc" ]] || { choco install innosetup -y --no-progress > /dev/null || true; }
+          if [[ $CN_ARCH == x64 ]]; then allowed=x64compatible; else allowed=arm64; fi
+          "$iscc" "//DAppVersion=$ver" "//DSourceDir=$(cygpath -w "$PWD/$R")" "//DOutDir=$(cygpath -w "$PWD/dist")" \
+            "//DArchAllowed=$allowed" "//DOutBase=crimson-noir-windows-$CN_ARCH-setup" tools/desktop/crimson-noir.iss \
+            || echo "::warning::Installer build failed; the zip is complete."
+          sums="SHA256SUMS-desktop-windows.txt"; [[ $CN_ARCH == x64 ]] || sums="SHA256SUMS-desktop-windows-$CN_ARCH.txt"
+          (cd dist && sha256sum crimson-noir-windows-* > "$sums" && cat "$sums")
+          ls -la dist
+          { echo "## Windows $CN_ARCH desktop"; echo '```'; ls -la dist; cat dist/SHA256SUMS-desktop-windows*.txt; echo; grep -E 'WIN|SUBSYS' "$CN_SHOTS_DIR/win_imports_$CN_ARCH.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Release self-test (engines, frame timing, themes, screenshots)
+        continue-on-error: true
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:CN_SHOTS_DIR | Out-Null
+          $env:CN_SELFTEST = Join-Path $env:CN_SHOTS_DIR "selftest_windows_$env:CN_ARCH.log"
+          $env:CN_SELFTEST_SHOTS = Join-Path $env:CN_SHOTS_DIR "selftest_windows_$env:CN_ARCH"
+          $out = Join-Path $env:CN_SHOTS_DIR "release_windows_$env:CN_ARCH.log"
+          $p = Start-Process -FilePath "app\build\windows\$env:CN_ARCH\runner\Release\crimson_noir.exe" -PassThru -RedirectStandardOutput $out -RedirectStandardError "$out.err"
+          if (-not $p.WaitForExit(900000)) { "self-test still running after 15 min"; Stop-Process -Id $p.Id -Force }
+          "exit code: $($p.ExitCode)"
+          Get-Content $env:CN_SELFTEST -ErrorAction SilentlyContinue
+          "## Windows $env:CN_ARCH release self-test`n``````" | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          Get-Content $env:CN_SELFTEST -ErrorAction SilentlyContinue | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          "``````" | Out-File $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+
+      - name: Screenshot tour (debug build on the runner's desktop)
+        if: ${{ inputs.tour }}
+        continue-on-error: true
+        working-directory: app
+        env:
+          CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
+        run: |
+          mkdir -p "$CN_SHOTS_DIR"
+          flutter test integration_test/desktop_tour_test.dart -d windows --reporter expanded 2>&1 | tee "$CN_SHOTS_DIR/tour_windows.log"
+          grep 'CN-PROOF' "$CN_SHOTS_DIR/tour_windows.log" | tee "$CN_SHOTS_DIR/proof_windows.txt" || true
+          { echo "## Windows $CN_ARCH tour proof"; echo '```'; cat "$CN_SHOTS_DIR/proof_windows.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q 'All tests passed' "$CN_SHOTS_DIR/tour_windows.log"
+
+      - name: Screenshots to branch ${{ inputs.shots_branch }} (artifact storage is full)
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ -d shots ]] || exit 0
+          cp dist/SHA256SUMS-desktop-windows*.txt shots/ 2>/dev/null || true
+          bash tools/desktop/push_shots.sh shots "${{ inputs.shots_branch }}" . reset "run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }} · windows $CN_ARCH"
+
+      - name: Publish to Release "latest"
+        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: |
+            dist/crimson-noir-windows-${{ inputs.arch }}.zip
+            dist/crimson-noir-windows-${{ inputs.arch }}-setup.exe
+            dist/SHA256SUMS-desktop-windows*.txt

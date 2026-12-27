@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 # Native engines for the desktop builds (used by .github/workflows/build-desktop.yml).
 #
-#   tools/desktop/native_libs.sh linux   app/linux/native_libs
-#   tools/desktop/native_libs.sh windows app/windows/native_libs
+#   tools/desktop/native_libs.sh linux   app/linux/native_libs   [x64|arm64]
+#   tools/desktop/native_libs.sh windows app/windows/native_libs [x64|arm64]
+#
+# Architectures (2026-12-27): linux x64 + arm64 and windows x64 get every engine. windows arm64 has NO VOICEVOX
+# (voicevox_core 0.17.1 and VOICEVOX's ONNX Runtime 1.17.3 publish no windows-arm64 build) and NO Mecari (uMecari
+# v0.1.0-preview.2 has no windows-arm64 library): that build is "online voices only" (no engine markers are
+# written, so the app reports those engines as not part of the build); WORLD and libopus are built from source.
+# CN_VVCORE_LIB=<path to libvoicevox_core.so>: use this VOICEVOX CORE 0.17.1 build (compiled from the 0.17.1 source
+# on an older Linux, tools/desktop/vvcore_build.sh) instead of the release archive's, for a lower glibc floor.
 #
 # Puts into <out>:
 #   VOICEVOX CORE 0.17.1 C API + VOICEVOX's ONNX Runtime 1.17.3 (official release archives, SHA-256 pinned)
@@ -15,7 +22,10 @@
 # and writes the app's markers (assets/voicevox/engine.txt, assets/voicevox/world.txt, assets/mecari/engine.txt),
 # which is how the app knows the engines are part of this build. A failing WORLD/opus build is reported and skipped.
 set -euo pipefail
-os="${1:?linux|windows}"; out="${2:?out dir}"
+os="${1:?linux|windows}"; out="${2:?out dir}"; arch="${3:-x64}"
+[[ $arch == x64 || $arch == arm64 ]] || { echo "arch x64|arm64" >&2; exit 2; }
+# Visual Studio generator: build for the target architecture (WORLD, libopus)
+if [[ $os == windows ]]; then if [[ $arch == arm64 ]]; then export CMAKE_GENERATOR_PLATFORM=ARM64; else export CMAKE_GENERATOR_PLATFORM=x64; fi; fi
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 cache="${CN_NATIVE_CACHE:-$root/.desktop-cache}"
 mkdir -p "$out" "$cache"
@@ -38,8 +48,23 @@ get() { # url file sha256
   [[ "$(sha "$f")" == "$3" ]] || { echo "::error::SHA-256 mismatch for $2" >&2; exit 1; }
 }
 
-case "$os" in
-  linux)
+vv=1; mec=1
+case "$os-$arch" in
+  linux-arm64)
+    get "https://github.com/VOICEVOX/voicevox_core/releases/download/$VV_CORE/voicevox_core-linux-arm64-$VV_CORE.zip" vv-core.zip \
+        3a5e9876df26fdece0ddb8de9be09f438b4c884dfd0b58d248b27c91e0e6c807
+    get "https://github.com/VOICEVOX/onnxruntime-builder/releases/download/voicevox_onnxruntime-$VV_ORT/voicevox_onnxruntime-linux-arm64-$VV_ORT.tgz" vv-ort.tgz \
+        276eedc007b694324f59bc35c2cf9041724eb786608437a649f096edea3943a9
+    get "https://github.com/ayutaz/uMecari/releases/download/$UMECARI/umecari-native-linux-aarch64-$UMECARI.zip" mecari.zip \
+        8b019e95e3aae0901c6b6ee7ce441f09802e5ccdbd56ba599712a8076684c9ce
+    ;;
+  windows-arm64)
+    vv=0; mec=0
+    echo "::warning::windows arm64: no VOICEVOX CORE / VOICEVOX ONNX Runtime / uMecari build exists for windows-arm64 -> online voices only, no on-device readings"
+    get "https://downloads.xiph.org/releases/opus/opus-$OPUS.tar.gz" opus.tar.gz \
+        65c1d2f78b9f2fb20082c38cbe47c951ad5839345876e46941612ee87f9a7ce1
+    ;;
+  linux-x64)
     get "https://github.com/VOICEVOX/voicevox_core/releases/download/$VV_CORE/voicevox_core-linux-x64-$VV_CORE.zip" vv-core.zip \
         844b49ce48040ecd85c8b2baaf75f77855277a0f92f6e87ea7ec45c820943323
     get "https://github.com/VOICEVOX/onnxruntime-builder/releases/download/voicevox_onnxruntime-$VV_ORT/voicevox_onnxruntime-linux-x64-$VV_ORT.tgz" vv-ort.tgz \
@@ -47,7 +72,7 @@ case "$os" in
     get "https://github.com/ayutaz/uMecari/releases/download/$UMECARI/umecari-native-linux-x86_64-$UMECARI.zip" mecari.zip \
         30841ceffce3b7b9d297bf645ba6f965e521eb4a00e066e499c2b0f28b8049d6
     ;;
-  windows)
+  windows-x64)
     get "https://github.com/VOICEVOX/voicevox_core/releases/download/$VV_CORE/voicevox_core-windows-x64-$VV_CORE.zip" vv-core.zip \
         7e6a4f6d39c0a083e694a9191289df3b09725abfa676027228a72c01a2ae565b
     get "https://github.com/VOICEVOX/onnxruntime-builder/releases/download/voicevox_onnxruntime-$VV_ORT/voicevox_onnxruntime-win-x64-$VV_ORT.tgz" vv-ort.tgz \
@@ -57,15 +82,21 @@ case "$os" in
     get "https://downloads.xiph.org/releases/opus/opus-$OPUS.tar.gz" opus.tar.gz \
         65c1d2f78b9f2fb20082c38cbe47c951ad5839345876e46941612ee87f9a7ce1
     ;;
-  *) echo "unknown os $os" >&2; exit 2 ;;
+  *) echo "unknown os/arch $os $arch" >&2; exit 2 ;;
 esac
 
-x="$cache/x-$os"; rm -rf "$x"; mkdir -p "$x"
+x="$cache/x-$os-$arch"; rm -rf "$x"; mkdir -p "$x" "$out/licenses"
+if [[ $vv == 1 ]]; then
 unz "$cache/vv-core.zip" "$x/core"
 tar -xzf "$cache/vv-ort.tgz" -C "$x"
 unz "$cache/mecari.zip" "$x/mecari"
 if [[ $os == linux ]]; then
-  cp "$(find "$x/core" -name libvoicevox_core.so | head -1)" "$out/libvoicevox_core.so"
+  if [[ -n "${CN_VVCORE_LIB:-}" && -s "${CN_VVCORE_LIB:-}" ]]; then
+    echo "VOICEVOX CORE: using $CN_VVCORE_LIB (built from the $VV_CORE source; release archive's headers/licence kept)"
+    cp "$CN_VVCORE_LIB" "$out/libvoicevox_core.so"
+  else
+    cp "$(find "$x/core" -name libvoicevox_core.so | head -1)" "$out/libvoicevox_core.so"
+  fi
   cp "$(find "$x" -name 'libvoicevox_onnxruntime.so.*' -type f | head -1)" "$out/libvoicevox_onnxruntime.so"
   cp "$x/mecari/libmecari_capi.so" "$out/libmecari_capi.so"
   (cd "$x/mecari" && sha256sum -c SHA256SUMS)
@@ -75,10 +106,10 @@ else
   cp "$x/mecari/mecari_capi.dll" "$out/mecari_capi.dll"
   (cd "$x/mecari" && sha256sum -c SHA256SUMS)
 fi
-mkdir -p "$out/licenses"
 cp "$(find "$x/core" -name LICENSE | head -1)" "$out/licenses/VOICEVOX_CORE-LICENSE.txt" || true
 cp "$(find "$x" -name TERMS.txt | head -1)" "$out/licenses/VOICEVOX_ONNXRUNTIME-TERMS.txt" || true
 cp "$x/mecari/build_info.json" "$out/licenses/mecari_build_info.json"
+fi
 
 # WORLD (style blend)
 world_ok=0
@@ -107,12 +138,21 @@ fi
 
 # markers the app reads (assets/…)
 A="$root/app/assets"; mkdir -p "$A/voicevox" "$A/mecari"
-echo "voicevox_core $VV_CORE · onnxruntime $VV_ORT · $os-x64 (dictionary + models download in the app)" > "$A/voicevox/engine.txt"
-if [[ $os == linux ]]; then m="$out/libmecari_capi.so"; else m="$out/mecari_capi.dll"; fi
-echo "Google Mecari (uMecari $UMECARI prebuilt, $os-x64, sha256 $(sha "$m")) · model downloads in the app" > "$A/mecari/engine.txt"
+if [[ $vv == 1 ]]; then
+  vvsrc="official release archive"; [[ -n "${CN_VVCORE_LIB:-}" && -s "${CN_VVCORE_LIB:-}" ]] && vvsrc="built from the $VV_CORE source"
+  echo "voicevox_core $VV_CORE ($vvsrc) · onnxruntime $VV_ORT · $os-$arch (dictionary + models download in the app)" > "$A/voicevox/engine.txt"
+else
+  rm -f "$A/voicevox/engine.txt"
+fi
+if [[ $mec == 1 ]]; then
+  if [[ $os == linux ]]; then m="$out/libmecari_capi.so"; else m="$out/mecari_capi.dll"; fi
+  echo "Google Mecari (uMecari $UMECARI prebuilt, $os-$arch, sha256 $(sha "$m")) · model downloads in the app" > "$A/mecari/engine.txt"
+else
+  rm -f "$A/mecari/engine.txt"
+fi
 if [[ $world_ok == 1 ]]; then
   wf="$(ls "$out"/*cn_world* | head -1)"
-  echo "WORLD vocoder ($(basename "$wf"), $os-x64, sha256 $(sha "$wf"), modified BSD: WORLD-LICENSE.txt)" > "$A/voicevox/world.txt"
+  echo "WORLD vocoder ($(basename "$wf"), $os-$arch, sha256 $(sha "$wf"), modified BSD: WORLD-LICENSE.txt)" > "$A/voicevox/world.txt"
   cp "$W/LICENSE.txt" "$A/voicevox/WORLD-LICENSE.txt"
 else
   rm -f "$A/voicevox/world.txt"

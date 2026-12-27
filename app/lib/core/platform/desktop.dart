@@ -6,6 +6,7 @@
 //                                 Windows  <exe dir>\x.dll         (windows/CMakeLists.txt installs it)
 //   DesktopPlatform.init()    — SQLite through sqflite_common_ffi (sqflite itself has no desktop plugin), with the
 //                                database in the app-support folder instead of the working directory.
+import 'dart:ffi' show Abi;
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -33,6 +34,10 @@ String get onDeviceFa => 'روی $deviceFa';
 
 /// True on the platforms whose builds carry the native engines (VOICEVOX, Mecari, WORLD) when CI added them.
 bool get nativeEnginesPlatform => const {'android', 'linux', 'windows'}.contains(hostOs);
+
+/// Piper (sherpa-onnx) ships prebuilt libraries for Android, Linux x64/arm64 and Windows x64 only: a Windows arm64
+/// build carries no usable sherpa-onnx, so the offline Persian voice is not offered there.
+bool get piperPlatformSupported => kIsWeb ? false : !(Platform.isWindows && Abi.current() == Abi.windowsArm64);
 
 class NativeLibs {
   NativeLibs._();

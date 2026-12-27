@@ -1,0 +1,64 @@
+# Runs the packaged Linux app (AppImage, release build) on several distributions, each in its own container under
+# Xvfb: reaches Home, VOICEVOX + Mecari through the app's own services, pages + themes with frame timing, screenshots
+# (tools/desktop/smoke_linux.sh + lib/core/platform/selftest.dart). Only what a desktop has is installed (GTK 3, Mesa GL/EGL/GLES2 —
+# Flutter dlopens libGLESv2.so.2 —,
+# GStreamer base/good, Mesa, fonts) — not libsecret. Results/screenshots: branch <shots_branch>, one folder per
+# distribution. A failing distribution does not fail the workflow (continue-on-error); its RESULT file says why.
+name: desktop-smoke
+
+on:
+  workflow_call:
+    inputs:
+      arch: { type: string, required: true }
+      runner: { type: string, required: true }
+      dist_key: { type: string, required: true }
+      distros: { type: string, required: true }     # JSON list of {name, image, install}
+      shots_branch: { type: string, required: true }
+
+jobs:
+  reset-branch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start ${{ inputs.shots_branch }} afresh for this run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/s && echo "smoke tests $(date -u +%FT%TZ)" > /tmp/s/README.txt
+          bash tools/desktop/push_shots.sh /tmp/s "${{ inputs.shots_branch }}" . reset "run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }} · linux ${{ inputs.arch }}"
+
+  smoke:
+    needs: reset-branch
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJson(inputs.distros) }}
+    runs-on: ${{ inputs.runner }}
+    container: ${{ matrix.image }}
+    continue-on-error: true
+    timeout-minutes: 45
+    name: ${{ matrix.name }}
+    steps:
+      - name: Desktop runtime packages (${{ matrix.name }})
+        shell: sh
+        run: ${{ matrix.install }}
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/desktop
+      - uses: actions/cache/restore@v4
+        with:
+          path: handoff
+          key: ${{ inputs.dist_key }}
+          fail-on-cache-miss: true
+      - name: Run the app
+        shell: bash
+        run: bash tools/desktop/smoke_linux.sh handoff smoke "${{ matrix.name }}"
+      - name: Results to ${{ inputs.shots_branch }}/${{ matrix.name }}
+        if: ${{ always() }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --global --add safe.directory '*'
+          [[ -d smoke ]] && bash tools/desktop/push_shots.sh smoke "${{ inputs.shots_branch }}" "${{ matrix.name }}" append "${{ matrix.name }} (${{ matrix.image }})"
+          { echo "## ${{ matrix.name }}"; echo '```'; cat smoke/RESULT-*.txt 2>/dev/null | grep -v '^-rw\|^total\|^drw'; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
