@@ -94,6 +94,33 @@ void main() {
       }
     });
 
+    test('furigana (style rule): verified markup on the harder kanji, text unchanged; short plain explanations', () {
+      var rubies = 0;
+      for (final e in [...ja.entries, ...fa.entries]) {
+        if (e.exJaRuby.isNotEmpty) {
+          expect(stripRuby(e.exJaRuby), e.lang == 'ja' ? e.exWord : e.exGloss, reason: e.word);
+          rubies += rubyPieces(e.exJaRuby).where((p) => p.$2 != null).length;
+        }
+        if (e.meaningRuby.isNotEmpty) {
+          expect(stripRuby(e.meaningRuby), e.meaning, reason: e.word);
+          rubies += rubyPieces(e.meaningRuby).where((p) => p.$2 != null).length;
+        }
+        for (final (b, r) in [...rubyPieces(e.exJaRuby), ...rubyPieces(e.meaningRuby)]) {
+          if (r == null) continue;
+          expect(RegExp(r'^[\u3040-\u309f]+$').hasMatch(r), isTrue, reason: '${e.word}: $b《$r》 reading is hiragana');
+        }
+        // plain words: short explanations
+        expect(e.meaning.length, lessThanOrEqualTo(e.lang == 'ja' ? 80 : 45), reason: e.word);
+      }
+      expect(rubies, greaterThan(800));
+      final nanpa = fa.entries.firstWhere((e) => e.word == 'مخ زدن');
+      expect(nanpa.exJaRuby, contains('口説《くど》'));
+      expect(rubyPieces('口説《くど》く'), [('口説', 'くど'), ('く', null)]);
+      final bad = jsonDecode(faRaw) as Map<String, dynamic>;
+      ((bad['entries'] as List)[0] as Map)['ja_ruby'] = '別《べつ》の文';
+      expect(validatePack(bad).join(), contains('furigana'));
+    });
+
     test('validator catches a missing reading, romaji, source and the age rule', () {
       Map<String, dynamic> copy() => jsonDecode(jaRaw) as Map<String, dynamic>;
       final a = copy();

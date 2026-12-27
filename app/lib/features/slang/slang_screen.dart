@@ -378,10 +378,12 @@ class _PackHeader extends StatelessWidget {
         Icon(Icons.info_outline_rounded, size: 18, color: CN.accentText),
         const SizedBox(width: 8),
         Expanded(
-          child: Text(
-            '${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}\n${pack.notice}',
-            style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5),
-          ),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
+            pack.noticeIsJa
+                ? RubyText(pack.notice, size: 12, color: CN.textDim)
+                : Text(pack.notice, style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
+          ]),
         ),
       ]),
     ),
@@ -561,7 +563,7 @@ class SlangDetail extends StatelessWidget {
         _RegisterRow(entry: e, ja: ja).animate().fadeIn(delay: 60.ms, duration: 260.ms),
         label(ja ? 'معنی' : '意味'),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: ja ? faText(e.meaning, size: 16) : jaText(e.meaning)),
+          Expanded(child: ja ? faText(e.meaning, size: 16) : RubyText(e.meaningRuby.isEmpty ? e.meaning : e.meaningRuby, size: 16)),
           if (ja) FaSpeakButton(e.meaning, size: 30) else SpeakButton(size: 30, request: () => slangJa(e, e.meaning, 'm')),
         ]),
         if (e.glossEn.isNotEmpty) Text('EN: ${e.glossEn.join('; ')}', style: TextStyle(fontSize: 12, color: CN.textFaint)),
@@ -571,12 +573,12 @@ class SlangDetail extends StatelessWidget {
           decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(14), border: Border.all(color: CN.border)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: ja ? jaText(e.exWord, size: 17) : faText(e.exWord, size: 16)),
+              Expanded(child: ja ? RubyText(e.exJaRuby.isEmpty ? e.exWord : e.exJaRuby, size: 17) : faText(e.exWord, size: 16)),
               ja ? SpeakButton(size: 34, request: () => slangJa(e, e.exWord, 'ex')) : FaSpeakButton(e.exWord, size: 34),
             ]),
             const SizedBox(height: 8),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: ja ? faText(e.exGloss) : jaText(e.exGloss, size: 15)),
+              Expanded(child: ja ? faText(e.exGloss) : RubyText(e.exJaRuby.isEmpty ? e.exGloss : e.exJaRuby, size: 15)),
               ja ? FaSpeakButton(e.exGloss, size: 30) : SpeakButton(size: 30, request: () => slangJa(e, e.exGloss, 'exg')),
             ]),
             const SizedBox(height: 6),
@@ -601,11 +603,61 @@ class SlangDetail extends StatelessWidget {
               style: TextStyle(fontSize: 12, color: CN.textDim),
             ),
           ),
-        if (ja && e.readingCheck.isNotEmpty) Text('خوانش: ${e.readingCheck}', style: TextStyle(fontSize: 11, color: CN.textFaint)),
+        if (ja && e.readingCheck.isNotEmpty) Text(readingCheckFa(e.readingCheck), style: TextStyle(fontSize: 11, color: CN.textFaint)),
         if (!ja && e.finglishBasis.isNotEmpty)
-          Text(e.finglishBasis == 'wiktionary' ? 'فینگلیش مطابق آوانویسی ویکی‌واژه' : 'فینگلیش: تلفظ گفتاری تهرانی', style: TextStyle(fontSize: 11, color: CN.textFaint)),
-        if (e.eraBasis.isNotEmpty) Text('رواج: ${e.eraBasis}', style: TextStyle(fontSize: 11, color: CN.textFaint)),
+          Text(e.finglishBasis == 'wiktionary' ? 'فینگلیش همان تلفظی است که ویکی‌واژه نوشته.' : 'فینگلیش طبق تلفظ روزمره‌ی تهرانی است.', style: TextStyle(fontSize: 11, color: CN.textFaint)),
+        if (ja && e.eraBasis.isNotEmpty) Text(eraBasisFa(e), style: TextStyle(fontSize: 11, color: CN.textFaint)),
       ],
+    );
+  }
+}
+
+/// Plain-words note on where the reading comes from.
+String readingCheckFa(String code) => switch (code) {
+  'jmdict+furigana' => 'خوانش از واژه‌نامه‌ی ژاپنی JMdict است و یک بار دیگر هم چک شده.',
+  'kana' => 'این واژه با کانا نوشته شده؛ همان‌طور که نوشته شده خوانده می‌شود.',
+  _ => 'خوانش از واژه‌نامه‌ی ژاپنی JMdict است.',
+};
+
+/// Plain-words note on whether the word is still used.
+String eraBasisFa(SlangEntry e) => e.isDated
+    ? 'واژه‌نامه‌ی JMdict این را قدیمی می‌داند؛ امروز کم شنیده می‌شود.'
+    : 'واژه‌نامه‌ی JMdict آن را قدیمی ندانسته؛ یعنی هنوز به کار می‌رود.';
+
+/// Japanese text with small furigana above the harder kanji (markup «口説《くど》く», see slang_model.dart). Text
+/// without markup is a plain Text, so long lists stay cheap.
+class RubyText extends StatelessWidget {
+  const RubyText(this.markup, {super.key, this.size = 16, this.color});
+  final String markup;
+  final double size;
+  final Color? color;
+  @override
+  Widget build(BuildContext context) {
+    final base = JaText.style(size: size, color: color ?? CN.text).copyWith(height: 1.3);
+    final pieces = rubyPieces(markup);
+    if (pieces.every((p) => p.$2 == null)) return Text(markup, style: base);
+    final rs = (size * 0.5).clamp(9.0, 13.0);
+    final rubyStyle = JaText.style(size: rs, color: CN.accentText).copyWith(height: 1.0);
+    final rh = rs * 1.15;
+    // every character is a cell (empty ruby line or its reading) so the line keeps one baseline, as FuriganaText
+    Widget cell(String b, String? r) => Column(mainAxisSize: MainAxisSize.min, children: [
+      SizedBox(height: rh, child: r == null ? null : Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false)),
+      Text(b, style: base),
+    ]);
+    final spans = <InlineSpan>[];
+    for (final (b, r) in pieces) {
+      if (r == null) {
+        for (final ch in b.characters) {
+          spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(ch, null)));
+        }
+      } else {
+        spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(b, r)));
+      }
+    }
+    return Semantics(
+      label: stripRuby(markup),
+      excludeSemantics: true,
+      child: Directionality(textDirection: TextDirection.ltr, child: Text.rich(TextSpan(style: base, children: spans), textAlign: TextAlign.left)),
     );
   }
 }

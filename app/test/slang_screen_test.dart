@@ -146,6 +146,14 @@ void main() {
     await tester.enterText(find.byKey(const Key('slang-search')), 'ナンパ');
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.text('مخ زدن'), findsOneWidget);
+    // detail: Japanese explanation and example with furigana on the harder kanji (口説《くど》く)
+    await tester.tap(find.text('مخ زدن'));
+    for (var i = 0; i < 8; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byKey(const Key('slang-detail')), findsOneWidget);
+    expect(find.text('くど'), findsWidgets);
+    expect(find.byKey(const Key('ruby')), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 

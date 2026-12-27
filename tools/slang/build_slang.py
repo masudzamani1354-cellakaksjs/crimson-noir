@@ -43,6 +43,8 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'data'))
 from hepburn import is_kana, reading_to_hepburn  # noqa: E402
 from furigana import load_furigana, boundary_readings  # noqa: E402
+sys.path.insert(0, HERE)
+from ruby import Rubifier  # noqa: E402
 
 SRC = os.path.join(ROOT, 'data', 'slang')
 OUT = os.path.join(ROOT, 'app', 'assets', 'content')
@@ -135,10 +137,10 @@ def load_jmdict(cache: str, wanted: set[str]) -> dict[str, dict]:
 
 def era_of(misc: list[str]) -> tuple[str, str]:
     if 'arch' in misc or 'obs' in misc:
-        return 'obsolete', 'JMdict sense tag (arch/obs)'
+        return 'obsolete', 'jmdict-tag'
     if 'dated' in misc:
-        return 'dated', 'JMdict sense tag (dated)'
-    return 'current', 'JMdict: no dated/archaic tag on this sense'
+        return 'dated', 'jmdict-tag'
+    return 'current', 'jmdict-untagged'
 
 
 def voice_for(cat: str, regs: list[str]) -> str:
@@ -152,7 +154,7 @@ def voice_for(cat: str, regs: list[str]) -> str:
     return 'cheerful' if 'cheerful' in regs else 'neutral'
 
 
-def build_ja(cache: str, version: int, today: str) -> dict:
+def build_ja(cache: str, version: int, today: str, rb: Rubifier) -> dict:
     rows = read_tsv(os.path.join(SRC, 'ja_entries.tsv'))
     lists = json.load(open(os.path.join(SRC, 'sources', 'ja_lists.json'), encoding='utf-8'))
     member: dict[str, set[str]] = {}
@@ -179,7 +181,7 @@ def build_ja(cache: str, version: int, today: str) -> dict:
         kforms = [k['k'] for k in e['keb']]
         rforms = [x['r'] for x in e['reb']]
         if head in rforms:
-            kanji, reading, rcheck = None, head, 'kana headword (JMdict reading form)'
+            kanji, reading, rcheck = None, head, 'kana'
             spell = head
             if not is_kana(head.replace('・', '')):
                 die(f'{head}: kana form expected')
@@ -191,11 +193,11 @@ def build_ja(cache: str, version: int, today: str) -> dict:
                 die(f'{head}: no JMdict reading applies')
             reading = cand[0]['r']
             if (head, reading) in furi:
-                rcheck = 'JMdict reading + JmdictFurigana alignment'
+                rcheck = 'jmdict+furigana'
             elif all(not re.match(r'[\u3400-\u9fff々]', ch) for ch in head):
-                rcheck = 'JMdict reading (headword has no kanji)'
+                rcheck = 'jmdict'
             elif head not in furi_texts:
-                rcheck = 'JMdict reading (JmdictFurigana has no alignment for this spelling)'
+                rcheck = 'jmdict'
             else:
                 die(f'{head}【{reading}】: not in JmdictFurigana - refusing to publish an unverified reading')
             spell = bounds.get((head, reading), reading)
@@ -238,12 +240,12 @@ def build_ja(cache: str, version: int, today: str) -> dict:
             id=eid, cat=cat, word=head, kanji=kanji, reading=reading, romaji=romaji, alts=alts,
             fa=r['fa'], register=regs, tags=s['misc'] + s['dial'], dialect=dial, era=era, era_basis=era_basis,
             gloss_en=s['gloss'][:4], pos=s['pos'][:3],
-            ex=dict(ja=r['ex_ja'], fa=r['ex_fa'], src=exsrc), reading_check=rcheck,
+            ex=dict(ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), fa=r['ex_fa'], src=exsrc), reading_check=rcheck,
             voice=voice_for(cat, regs), sources=srcs))
     return dict(
         pack='slang-ja', schema=1, version=version, generated=today, lang='ja', gloss_lang='fa',
         title_fa='اصطلاحات ژاپنی', title_ja='日本語スラング',
-        notice_fa='بدون سانسور: شامل فحش و واژه‌های جنسی (بزرگسال). معنی‌ها از JMdict و فهرست‌های عمومی؛ مثال‌ها از Tatoeba یا نوشته‌شده برای کریمسون نوآر.',
+        notice_fa='بدون سانسور: فحش و واژه‌های جنسی (بزرگسال) هم هست. معنی‌ها از واژه‌نامه‌ی ژاپنی JMdict است؛ مثال‌ها از سایت Tatoeba یا نوشته‌ی خود ما.',
         licenses=[dict(name='JMdict/EDICT, EDRDG', license='CC BY-SA 4.0', url='https://www.edrdg.org/edrdg/licence.html'),
                   dict(name='JmdictFurigana', license='CC BY-SA 4.0', url='https://github.com/Doublevil/JmdictFurigana'),
                   dict(name='Tatoeba (via JMdict_e_examp)', license='CC BY 2.0 FR', url='https://tatoeba.org'),
@@ -260,7 +262,7 @@ def finglish_of(tr: str) -> str:
     return t
 
 
-def build_fa(version: int, today: str) -> dict:
+def build_fa(version: int, today: str, rb: Rubifier) -> dict:
     rows = read_tsv(os.path.join(SRC, 'fa_entries.tsv'))
     wk = json.load(open(os.path.join(SRC, 'sources', 'fa_wiktionary.json'), encoding='utf-8'))
     cats = {c[0] for c in FA_CATS}
@@ -288,8 +290,8 @@ def build_fa(version: int, today: str) -> dict:
         title = w.replace(' ', '_')
         entries.append(dict(
             id=f'fa-{i + 1:03d}', cat=r['cat'], word=w, finglish=fin, finglish_basis=basis,
-            wiktionary_tr=trs[:2], ja=r['ja'], register=regs, wikt_cats=wk[w]['cats'],
-            ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], src='editor'),
+            wiktionary_tr=trs[:2], ja=r['ja'], ja_ruby=rb.annotate(r['ja']), register=regs, wikt_cats=wk[w]['cats'],
+            ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), src='editor'),
             voice='adult_neutral' if r['cat'] == 'sexual' or 'sexual' in regs else
                   ('cheerful' if 'cheerful' in regs else 'neutral'),
             sources=[dict(name='English Wiktionary', url=f'https://en.wiktionary.org/wiki/{title}#Persian',
@@ -297,7 +299,7 @@ def build_fa(version: int, today: str) -> dict:
     return dict(
         pack='slang-fa', schema=1, version=version, generated=today, lang='fa', gloss_lang='ja',
         title_fa='اصطلاحات فارسی', title_ja='ペルシア語スラング',
-        notice_ja='無修正：罵倒語・性的な語（成人向け）を含みます。見出し語は英語版ウィクショナリーのペルシア語俗語・卑語・口語カテゴリより。',
+        notice_ja=rb.annotate('無修正です。悪口や大人向けの言葉もあります。言葉は英語版ウィクショナリーから集めました。'),
         licenses=[dict(name='English Wiktionary', license='CC BY-SA 4.0', url='https://en.wiktionary.org')],
         categories=[dict(id=c, fa=fa, ja=ja) for c, fa, ja in FA_CATS],
         entries=entries)
@@ -317,8 +319,9 @@ def main() -> None:
     ap.add_argument('--version', type=int, default=1)
     a = ap.parse_args()
     today = dt.date.today().isoformat()
-    ja = build_ja(a.cache, a.version, today)
-    fa = build_fa(a.version, today)
+    rb = Rubifier(a.cache, load_furigana(a.cache))
+    ja = build_ja(a.cache, a.version, today, rb)
+    fa = build_fa(a.version, today, rb)
     man = {}
     for pack, name in ((ja, 'slang_ja.json'), (fa, 'slang_fa.json')):
         sha, n = write(pack, name)
@@ -331,7 +334,9 @@ def main() -> None:
                ja_examples=Counter(e['ex']['src'].split(':')[0] for e in ja['entries']),
                fa_finglish=Counter(e['finglish_basis'] for e in fa['entries']),
                ja_reading_check=Counter(e['reading_check'] for e in ja['entries']),
-               ja_era=Counter(e['era'] for e in ja['entries']))
+               ja_era=Counter(e['era'] for e in ja['entries']),
+               furigana_words=rb.verified, furigana_skipped_unverified=len(rb.skipped),
+               furigana_skipped_words=sorted(set(rb.skipped)))
     with open(os.path.join(SRC, 'build_report.json'), 'w', encoding='utf-8') as f:
         json.dump(rep, f, ensure_ascii=False, indent=1)
     print(json.dumps(rep, ensure_ascii=False))

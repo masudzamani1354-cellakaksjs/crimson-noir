@@ -24,13 +24,47 @@
   "editor": 70
  },
  "ja_reading_check": {
-  "kana headword (JMdict reading form)": 271,
-  "JMdict reading + JmdictFurigana alignment": 210,
-  "JMdict reading (headword has no kanji)": 6,
-  "JMdict reading (JmdictFurigana has no alignment for this spelling)": 2
+  "kana": 271,
+  "jmdict+furigana": 210,
+  "jmdict": 8
  },
  "ja_era": {
   "current": 487,
   "dated": 2
- }
+ },
+ "furigana_words": 1020,
+ "furigana_skipped_unverified": 38,
+ "furigana_skipped_words": [
+  "かぎ回っ",
+  "ぶっ飛ん",
+  "アドレス帳",
+  "サ終",
+  "スレ違い",
+  "ド下手",
+  "ポン引き",
+  "リア充",
+  "付き合っ",
+  "修",
+  "勉",
+  "卒アル",
+  "即レス",
+  "去",
+  "可愛い",
+  "呼び出さ",
+  "太刀打ち",
+  "存",
+  "年齢的",
+  "引っ込めろ",
+  "微",
+  "既読スルー",
+  "東京駅",
+  "東大卒",
+  "枠取り",
+  "渋谷",
+  "激",
+  "爆",
+  "爆誕",
+  "甲斐性",
+  "追い出さ"
+ ]
 }

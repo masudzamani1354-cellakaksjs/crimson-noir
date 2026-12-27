@@ -48,6 +48,8 @@ class SlangEntry {
     this.glossEn = const [],
     this.readingCheck = '',
     this.keys = const [],
+    this.meaningRuby = '',
+    this.exJaRuby = '',
   });
 
   final String id;
@@ -89,6 +91,10 @@ class SlangEntry {
   /// Search keys (normalized), built once when the pack is parsed.
   final List<String> keys;
 
+  /// Japanese text with furigana markup «base《reading》» on the harder kanji (verified readings; empty = none):
+  /// the Japanese explanation (slang-fa) and the Japanese example sentence (both packs).
+  final String meaningRuby, exJaRuby;
+
   bool get isAdult => cat == 'sexual' || register.contains('sexual');
   bool get isDated => era != 'current';
 
@@ -107,7 +113,9 @@ class SlangPack {
     required this.categories,
     required this.entries,
     this.generated = '',
+    this.noticeIsJa = false,
   });
+  final bool noticeIsJa;
   final String name;
   final int version;
   final String lang;
@@ -174,6 +182,8 @@ class SlangPack {
         dialect: strs(e['dialect']),
         glossEn: strs(e['gloss_en']),
         readingCheck: e['reading_check'] as String? ?? '',
+        meaningRuby: isJa ? '' : e['ja_ruby'] as String? ?? '',
+        exJaRuby: ex['ja_ruby'] as String? ?? '',
         keys: SlangSearch.keysFor(
           word: word,
           reading: reading,
@@ -192,6 +202,7 @@ class SlangPack {
       titleFa: j['title_fa'] as String? ?? '',
       titleJa: j['title_ja'] as String? ?? '',
       notice: (j['notice_fa'] ?? j['notice_ja'] ?? '') as String,
+      noticeIsJa: j['notice_fa'] == null,
       generated: j['generated'] as String? ?? '',
       categories: [
         for (final c in j['categories'] as List) SlangCategory((c as Map)['id'] as String, c['fa'] as String, c['ja'] as String),
@@ -243,6 +254,8 @@ List<String> validatePack(Map<String, dynamic> j) {
     }
     final ex = e['ex'];
     if (ex is! Map || !str(ex['ja']) || !str(ex['fa']) || !str(ex['src'])) out.add('$w: example (ja + fa + source) missing');
+    if (ex is Map && ex['ja_ruby'] is String && stripRuby(ex['ja_ruby'] as String) != ex['ja']) out.add('$w: example furigana does not match the text');
+    if (e['ja_ruby'] is String && stripRuby(e['ja_ruby'] as String) != e['ja']) out.add('$w: explanation furigana does not match the text');
     final srcs = e['sources'];
     if (srcs is! List || srcs.isEmpty || srcs.any((s) => s is! Map || !str(s['name']))) out.add('$w: source missing');
     final reg = e['register'];
@@ -255,6 +268,23 @@ List<String> validatePack(Map<String, dynamic> j) {
     }
     if ((cat == 'sexual' || regs.contains('sexual')) && voice != 'adult_neutral') out.add('$w: adult entry must use the neutral adult voice');
   }
+  return out;
+}
+
+/// The plain text of furigana markup («口説《くど》く» → «口説く»).
+String stripRuby(String s) => s.replaceAll(RegExp('《[^》]*》'), '');
+
+/// Furigana markup → (base, reading?) pieces: a reading belongs to the kanji run right before it.
+List<(String, String?)> rubyPieces(String s) {
+  final out = <(String, String?)>[];
+  final re = RegExp('([\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff々〆ヶ]+)《([^》]+)》');
+  var i = 0;
+  for (final m in re.allMatches(s)) {
+    if (m.start > i) out.add((s.substring(i, m.start), null));
+    out.add((m[1]!, m[2]!));
+    i = m.end;
+  }
+  if (i < s.length) out.add((s.substring(i), null));
   return out;
 }
 
