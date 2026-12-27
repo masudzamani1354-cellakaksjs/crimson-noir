@@ -1,19 +1,19 @@
 {
  "slang-ja": {
-  "youth": 113,
-  "school": 52,
-  "net": 108,
-  "colloq": 38,
-  "regional": 36,
-  "insult": 80,
-  "sexual": 62
+  "youth": 164,
+  "school": 54,
+  "net": 175,
+  "colloq": 81,
+  "regional": 38,
+  "insult": 122,
+  "sexual": 105
  },
  "slang-fa": {
-  "youth": 24,
-  "street": 5,
-  "colloquial": 44,
-  "insult": 40,
-  "sexual": 35
+  "youth": 42,
+  "street": 30,
+  "colloquial": 128,
+  "insult": 66,
+  "sexual": 46
  },
  "kinaye-ja": {
   "animal": 35,
@@ -41,21 +41,21 @@
   "classic": 38
  },
  "ja_examples": {
-  "editor": 564,
-  "tatoeba": 355
+  "editor": 807,
+  "tatoeba": 362
  },
  "fa_finglish": {
-  "wiktionary": 78,
-  "editor": 70
+  "wiktionary": 160,
+  "editor": 152
  },
  "ja_reading_check": {
-  "kana": 277,
-  "jmdict+furigana": 631,
-  "jmdict": 11
+  "kana": 405,
+  "jmdict+furigana": 746,
+  "jmdict": 18
  },
  "ja_era": {
-  "current": 487,
-  "dated": 2
+  "current": 731,
+  "dated": 8
  },
  "equivalents": {
   "kinaye-ja": {
@@ -76,11 +76,12 @@
    "not given": 87
   }
  },
- "furigana_words": 4170,
- "furigana_skipped_unverified": 75,
+ "furigana_words": 4883,
+ "furigana_skipped_unverified": 100,
  "furigana_skipped_words": [
   "かぎ回っ",
   "つり合わ",
+  "ひっくり返っ",
   "ぶっ飛ん",
   "アドレス帳",
   "サ終",
@@ -96,6 +97,8 @@
   "乗り越え",
   "付き合っ",
   "修",
+  "出し合っ",
+  "出羽守",
   "勉",
   "勝ち進ん",
   "卒アル",
@@ -103,8 +106,11 @@
   "去",
   "可愛い",
   "呼び出さ",
+  "太",
   "太刀打ち",
+  "好き合っ",
   "存",
+  "完コピ",
   "尻尾切り",
   "巡り会え",
   "年齢的",
@@ -117,6 +123,7 @@
   "成し遂げ",
   "押し返し",
   "既読スルー",
+  "昼行灯",
   "東京駅",
   "東大卒",
   "枠取り",
@@ -125,15 +132,19 @@
   "激",
   "爆",
   "爆誕",
+  "現ナマ",
   "甲斐性",
   "白袴",
   "知り合っ",
   "紺屋",
   "羹",
   "聞き流し",
+  "腐女",
   "船山",
+  "茶代（チップ）",
   "落ち着い",
   "落とし入れよう",
+  "身バレ",
   "追い出さ",
   "釣り好き",
   "麝香（じゃこう）"

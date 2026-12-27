@@ -45,7 +45,52 @@ from hepburn import is_kana, reading_to_hepburn  # noqa: E402
 import functools  # noqa: E402
 import furigana as _furigana  # noqa: E402
 # JmdictFurigana is large: load it once and share it (Rubifier, readings check, romaji boundaries)
-load_furigana = _furigana.load_furigana = functools.lru_cache(maxsize=None)(_furigana.load_furigana)
+
+
+class _Seg:
+    """A JmdictFurigana segment ({"ruby", "rt"}) in a slot object: the build must fit next to other jobs."""
+    __slots__ = ('ruby', 'rt')
+
+    def __init__(self, ruby, rt):
+        self.ruby, self.rt = ruby, rt
+
+    def __getitem__(self, k):
+        return getattr(self, k)
+
+    def get(self, k, d=None):
+        v = getattr(self, k, None)
+        return d if v is None else v
+
+
+class _Furi(_Seg):
+    __slots__ = ('text', 'reading', 'furigana')
+
+    def __init__(self, text, reading, furigana):
+        self.text, self.reading, self.furigana = text, reading, furigana
+        self.ruby = self.rt = None
+
+
+def _slim(d: dict):
+    if 'text' in d:
+        return _Furi(sys.intern(d['text']), sys.intern(d['reading']), tuple(d.get('furigana') or ()))
+    if 'ruby' in d:
+        return _Seg(sys.intern(d['ruby']), sys.intern(d['rt']) if d.get('rt') else None)
+    return d
+
+
+@functools.lru_cache(maxsize=None)
+def _load_furigana_slim(cache: str):
+    import tarfile
+    p = os.path.join(cache, 'JmdictFurigana.json')
+    if os.path.exists(p):
+        with open(p, encoding='utf-8-sig') as f:
+            return json.load(f, object_hook=_slim)
+    with tarfile.open(os.path.join(cache, 'JmdictFurigana.json.tar.gz'), 'r:gz') as t:
+        m = next(x for x in t.getmembers() if x.name.endswith('JmdictFurigana.json'))
+        return json.load(t.extractfile(m), object_hook=_slim)
+
+
+load_furigana = _furigana.load_furigana = _load_furigana_slim
 boundary_readings = _furigana.boundary_readings
 sys.path.insert(0, HERE)
 from ruby import Rubifier  # noqa: E402
@@ -110,39 +155,44 @@ def read_tsv(path: str) -> list[dict]:
 
 
 def load_jmdict(cache: str, wanted: set[str]) -> dict[str, dict]:
-    """The JMdict entries named in wanted (streamed: the whole file is never held in memory)."""
-    import io
-    raw = gzip.open(os.path.join(cache, 'JMdict_e_examp.gz'), 'rb').read()
-    raw = re.sub(rb'&([a-zA-Z0-9-]+);', rb'@\1@', raw)
-    raw = raw[raw.find(b'<JMdict>'):]
+    """The JMdict entries named in wanted. Streamed line by line (entities kept as @name@), so the whole file is
+    never held in memory - the build has to run next to other jobs on a small machine."""
     t = lambda x: x.strip('@')  # noqa: E731
     out = {}
-    for _, e in ET.iterparse(io.BytesIO(raw), events=('end',)):
-        if e.tag != 'entry':
-            continue
-        seq = e.findtext('ent_seq')
-        if seq not in wanted:
-            e.clear()
-            continue
-        keb = [dict(k=k.findtext('keb'), inf=[t(p.text) for p in k.findall('ke_inf')]) for k in e.findall('k_ele')]
-        reb = [dict(r=r.findtext('reb'), inf=[t(p.text) for p in r.findall('re_inf')],
-                    restr=[x.text for x in r.findall('re_restr')], nokanji=r.find('re_nokanji') is not None)
-               for r in e.findall('r_ele')]
-        senses, lastpos = [], []
-        for se in e.findall('sense'):
-            pos = [t(p.text) for p in se.findall('pos')] or lastpos
-            lastpos = pos
-            exs = []
-            for ex in se.findall('example'):
-                sx = {x.get('{http://www.w3.org/XML/1998/namespace}lang'): x.text for x in ex.findall('ex_sent')}
-                exs.append(dict(id=ex.findtext('ex_srce'), ja=sx.get('jpn'), en=sx.get('eng')))
-            senses.append(dict(pos=pos, misc=[t(m.text) for m in se.findall('misc')],
-                               dial=[t(d.text) for d in se.findall('dial')], gloss=[g.text for g in se.findall('gloss')],
-                               ex=exs, stagk=[x.text for x in se.findall('stagk')],
-                               stagr=[x.text for x in se.findall('stagr')]))
-        out[seq] = dict(keb=keb, reb=reb, senses=senses)
-        e.clear()
-    del raw
+    parser = ET.XMLPullParser(events=('end',))
+    started = False
+    ent = re.compile(rb'&([a-zA-Z0-9-]+);')
+    with gzip.open(os.path.join(cache, 'JMdict_e_examp.gz'), 'rb') as f:
+        for line in f:
+            if not started:
+                if not line.startswith(b'<JMdict>'):
+                    continue
+                started = True
+            parser.feed(ent.sub(rb'@\1@', line))
+            for _, e in parser.read_events():
+                if e.tag != 'entry':
+                    continue
+                seq = e.findtext('ent_seq')
+                if seq in wanted:
+                    keb = [dict(k=k.findtext('keb'), inf=[t(p.text) for p in k.findall('ke_inf')]) for k in e.findall('k_ele')]
+                    reb = [dict(r=r.findtext('reb'), inf=[t(p.text) for p in r.findall('re_inf')],
+                                restr=[x.text for x in r.findall('re_restr')], nokanji=r.find('re_nokanji') is not None)
+                           for r in e.findall('r_ele')]
+                    senses, lastpos = [], []
+                    for se in e.findall('sense'):
+                        pos = [t(p.text) for p in se.findall('pos')] or lastpos
+                        lastpos = pos
+                        exs = []
+                        for ex in se.findall('example'):
+                            sx = {x.get('{http://www.w3.org/XML/1998/namespace}lang'): x.text for x in ex.findall('ex_sent')}
+                            exs.append(dict(id=ex.findtext('ex_srce'), ja=sx.get('jpn'), en=sx.get('eng')))
+                        senses.append(dict(pos=pos, misc=[t(m.text) for m in se.findall('misc')],
+                                           dial=[t(d.text) for d in se.findall('dial')], gloss=[g.text for g in se.findall('gloss')],
+                                           ex=exs, stagk=[x.text for x in se.findall('stagk')],
+                                           stagr=[x.text for x in se.findall('stagr')]))
+                    out[seq] = dict(keb=keb, reb=reb, senses=senses)
+                e.clear()
+    parser.close()
     return out
 
 
@@ -369,7 +419,7 @@ def build_fa(version: int, today: str, rb: Rubifier) -> dict:
         title = w.replace(' ', '_')
         entries.append(dict(
             id=f'fa-{i + 1:03d}', cat=r['cat'], word=w, finglish=fin, finglish_basis=basis,
-            wiktionary_tr=trs[:2], ja=r['ja'], ja_ruby=rb.annotate(r['ja']), register=regs, wikt_cats=wk[w]['cats'],
+            wiktionary_tr=trs[:2], ja=r['ja'], ja_ruby=rb.annotate(r['ja']), register=regs, wikt_cats=wk[w]['cats'] if w in wk else fwk[w]['cats'],
             ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), src='editor'),
             voice='adult_neutral' if r['cat'] == 'sexual' or 'sexual' in regs else
                   ('cheerful' if 'cheerful' in regs else 'neutral'),
