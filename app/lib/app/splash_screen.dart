@@ -11,6 +11,7 @@
 // No tap-to-skip: it advances to Home only when the animation completes (and start-up is done). Settings → «انیمیشن شروع»: کامل / کوتاه / خاموش, and an optional whoosh sound (off by default).
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:audioplayers/audioplayers.dart';
@@ -268,17 +269,30 @@ class _IntroPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rnd = math.Random((t * 60).floor()); // per-frame noise, deterministic
-    // 1) grain + scanlines (cheap: a few hundred points and thin lines)
-    final grain = Paint()..strokeWidth = 1;
+    // 1) grain + scanlines: a handful of draw calls per frame (points batched by brightness, the scanlines one
+    // cached path) instead of ~500 separate circles and rects, which software rasterisers (no GPU) choked on
     final gAlpha = 0.05 + 0.05 * rnd.nextDouble();
+    const buckets = 4;
+    final pts = List.generate(buckets, (_) => Float32List(2 * 65));
+    final fill = List.filled(buckets, 0);
     for (var i = 0; i < 260; i++) {
-      grain.color = white.withValues(alpha: gAlpha * rnd.nextDouble());
-      canvas.drawCircle(Offset(rnd.nextDouble() * size.width, rnd.nextDouble() * size.height), 0.8, grain);
+      final x = rnd.nextDouble() * size.width, y = rnd.nextDouble() * size.height;
+      final b = (rnd.nextDouble() * buckets).floor().clamp(0, buckets - 1);
+      if (fill[b] >= 65) continue;
+      pts[b][2 * fill[b]] = x;
+      pts[b][2 * fill[b] + 1] = y;
+      fill[b]++;
+    }
+    final grain = Paint()
+      ..strokeWidth = 1.6
+      ..strokeCap = StrokeCap.round;
+    for (var b = 0; b < buckets; b++) {
+      if (fill[b] == 0) continue;
+      grain.color = white.withValues(alpha: gAlpha * (b + 0.5) / buckets);
+      canvas.drawRawPoints(ui.PointMode.points, Float32List.sublistView(pts[b], 0, 2 * fill[b]), grain);
     }
     final scan = Paint()..color = white.withValues(alpha: 0.025 + (rnd.nextDouble() < 0.12 ? 0.04 : 0));
-    for (var y = 0.0; y < size.height; y += 4) {
-      canvas.drawRect(Rect.fromLTWH(0, y, size.width, 1), scan);
-    }
+    canvas.drawPath(_scanlines(size), scan);
 
     final logoSize = math.min(size.width, size.height) * 1.08;
     final origin = Offset((size.width - logoSize) / 2, size.height * 0.40 - logoSize / 2);
@@ -410,6 +424,20 @@ class _IntroPainter extends CustomPainter {
       canvas.restore();
     }
     canvas.restore();
+  }
+
+  static Path? _scanPath;
+  static Size? _scanSize;
+
+  /// One path holding every scanline (1 px every 4 px) for [size], kept until the size changes.
+  static Path _scanlines(Size size) {
+    if (_scanPath != null && _scanSize == size) return _scanPath!;
+    final p = Path();
+    for (var y = 0.0; y < size.height; y += 4) {
+      p.addRect(Rect.fromLTWH(0, y, size.width, 1));
+    }
+    _scanSize = size;
+    return _scanPath = p;
   }
 
   /// The first [k] (0..1) of every contour's length.

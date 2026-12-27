@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -51,17 +52,55 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
 
   /// Hot-swap: new ThemeData, and every element rebuilds so widgets that read CN.* pick up the new
   /// tokens on all open pages (state, scroll positions and routes are kept).
+  ///
+  /// Only what is on screen is rebuilt in the switch frame: subtrees under an [Offstage] that is hidden (the other
+  /// tabs of the IndexedStack) are rebuilt one per frame right after it, before anyone can see them. Rebuilding every
+  /// element of every open tab in one frame was the theme switch's long frame (perf tour, 2026-12-28).
   void _onTheme() {
     if (!mounted) return;
     setState(() => _theme = CNTheme.dark());
+    final hidden = <Element>[];
     void rebuild(Element e) {
       e.markNeedsBuild();
+      final w = e.widget;
+      if (w is Offstage && w.offstage) {
+        hidden.add(e);
+        return;
+      }
       e.visitChildren(rebuild);
     }
 
     (context as Element).visitChildren(rebuild);
+    _rebuildLater(hidden);
     applySystemBars();
   }
+
+  /// Rebuilds the hidden subtrees [hidden] one per frame (each is marked, with all its descendants).
+  void _rebuildLater(List<Element> hidden) {
+    if (hidden.isEmpty) return;
+    final gen = ++_themeGen;
+    var i = 0;
+    void next(Duration _) {
+      if (!mounted || gen != _themeGen) return; // a newer switch took over (it marks everything again)
+      if (i >= hidden.length) return;
+      final root = hidden[i++];
+      if (root.mounted) {
+        void mark(Element e) {
+          e.markNeedsBuild();
+          e.visitChildren(mark);
+        }
+
+        root.visitChildren(mark);
+      }
+      if (i < hidden.length) SchedulerBinding.instance.scheduleFrameCallback(next, rescheduling: false);
+      SchedulerBinding.instance.scheduleFrame();
+    }
+
+    // after the switch frame (and its cross-fade's first frame) has been drawn
+    SchedulerBinding.instance.addPostFrameCallback((_) => SchedulerBinding.instance.scheduleFrameCallback(next));
+  }
+
+  int _themeGen = 0;
 
   @override
   Widget build(BuildContext context) {
