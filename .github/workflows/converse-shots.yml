@@ -1,0 +1,45 @@
+# Screenshots of «مکالمه» (test/conversation_shots_test.dart): phone 1080×2280 and desktop 1600×1000, dark and light.
+# Pushes the PNGs to branch ci/converse-shots and uploads them as an artifact. Publishes nothing else.
+name: converse-shots
+
+on:
+  push:
+    branches: ['shots/converse']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+      - name: Render screenshots
+        working-directory: app
+        env:
+          CN_SCREENSHOTS: '1'
+        run: |
+          rm -rf test/goldens/converse
+          flutter test test/conversation_shots_test.dart --update-goldens --reporter expanded
+          ls -la test/goldens/converse
+      - uses: actions/upload-artifact@v4
+        with:
+          name: converse-shots
+          path: app/test/goldens/converse/
+      - name: Push to branch ci/converse-shots
+        run: |
+          d="$RUNNER_TEMP/shots-branch"; rm -rf "$d"; mkdir -p "$d"
+          cp app/test/goldens/converse/*.png "$d/"
+          cd "$d"
+          git init -q; git checkout -q -b ci/converse-shots; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "converse shots run ${{ github.run_id }} ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/converse-shots
