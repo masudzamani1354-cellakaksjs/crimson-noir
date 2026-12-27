@@ -8,7 +8,6 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme.dart';
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/cn_widgets.dart';
-import '../slang/slang_screen.dart' show RubyText;
 import '../../core/widgets/ruby_label.dart';
 import '../../core/widgets/bidi_text.dart';
 
@@ -43,9 +42,9 @@ class SidePickerCards extends StatelessWidget {
           child: Directionality(
             textDirection: TextDirection.ltr,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const RubyText('日本語《にほんご》が母語《ぼご》です', size: 18),
+              const RubyLabel('日本語《にほんご》が母語《ぼご》です', style: TextStyle(fontSize: 18)),
               const SizedBox(height: 4),
-              RubyText('ペルシア語《ご》を学《まな》びます。説明《せつめい》はぜんぶ日本語《にほんご》です。', size: 13, color: CN.textDim),
+              RubyLabel('ペルシア語《ご》を学《まな》びます。説明《せつめい》はぜんぶ日本語《にほんご》です。', style: TextStyle(fontSize: 13, color: CN.textDim)),
             ]),
           ),
         ),
@@ -113,7 +112,7 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
                 const Directionality(
                   key: Key('side-setup-q-ja'),
                   textDirection: TextDirection.ltr,
-                  child: Center(child: RubyText('あなたの言葉《ことば》はどちらですか？', size: 18)),
+                  child: Center(child: RubyLabel('あなたの言葉《ことば》はどちらですか？', style: TextStyle(fontSize: 18))),
                 ),
                 const SizedBox(height: 20),
                 SidePickerCards(selected: _pick, onPick: (s) => setState(() => _pick = s)),
@@ -127,7 +126,7 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
                           if (!context.mounted) return;
                           context.go(ThemeController.I.hasSelectedTheme ? '/' : '/theme-setup');
                         },
-                  child: BidiText(switch (_pick) { AppSide.ja => 'はじめる', AppSide.fa => 'شروع', null => 'شروع ・ はじめる' }, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                  child: BidiText(switch (_pick) { AppSide.ja => 'はじめる', AppSide.fa => 'شروع', null => 'شروع / はじめる' }, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 ),
                 const SizedBox(height: 12),
                 if (_pick != AppSide.ja)
@@ -140,7 +139,7 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
                   Directionality(
                     key: const Key('side-setup-later-ja'),
                     textDirection: TextDirection.ltr,
-                    child: Center(child: RubyText('あとで「設定《せってい》」から変《か》えられます。', size: 12.5, color: CN.textFaint)),
+                    child: Center(child: RubyLabel('あとで「設定《せってい》」から変《か》えられます。', style: TextStyle(fontSize: 12.5, color: CN.textFaint))),
                   ),
               ]),
             ),

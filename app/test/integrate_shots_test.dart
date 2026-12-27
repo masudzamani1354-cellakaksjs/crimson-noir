@@ -184,6 +184,15 @@ void main() {
             await _settle(t, 20);
           }
           await save(t, 'dict-fa', '${tg}_2_entry');
+          expect(t.takeException(), isNull);
+          // one-time background timers (first dictionary open) finish before the tree is torn down
+          await t.pumpWidget(const SizedBox());
+          await t.pump(const Duration(minutes: 2));
+        }, skip: !on);
+
+        // a separate test (and process in integ3_shots_split.sh): the sandbox kills one process that does both
+        testWidgets('dict-conv $tg', (t) async {
+          await view(t, desktop: desktop, dark: dark, side: side);
           // «مکالمه»: one message, then tap its first learnable word → the word card
           await t.pumpWidget(const SizedBox());
           await t.pumpWidget(MaterialApp(

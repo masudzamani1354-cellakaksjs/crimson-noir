@@ -31,7 +31,7 @@ bool _ltr(int r) =>
     (r >= 0x61 && r <= 0x7a) ||
     (r >= 0xc0 && r <= 0x24f && r != 0xd7 && r != 0xf7) || // Latin with macrons/accents (ā ī ū š č ž …)
     (r >= 0x1e00 && r <= 0x1eff) ||
-    (r >= 0x3040 && r <= 0x30ff) || // kana
+    (r >= 0x3040 && r <= 0x30ff && r != 0x30fb && r != 0x30fc && r != 0x30a0) || // kana (not the neutral ・ ー ゠)
     (r >= 0x3400 && r <= 0x9fff) || // kanji
     (r >= 0xf900 && r <= 0xfaff) ||
     r == 0x3005; // 々

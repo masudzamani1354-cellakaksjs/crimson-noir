@@ -33,7 +33,9 @@ class RubyLabel extends StatelessWidget {
     final size = base.fontSize ?? 14;
     final line = base.copyWith(height: 1.25);
     final rs = (size * 0.52).clamp(8.0, 13.0);
-    final rubyStyle = base.copyWith(fontSize: rs, height: 1.0, fontWeight: FontWeight.w500, color: CN.accentText, letterSpacing: 0);
+    // the reading takes the label's own colour, a little lighter, so it stays readable on any background (a filled
+    // button's white label, a red chip, a dim subtitle)
+    final rubyStyle = base.copyWith(fontSize: rs, height: 1.0, fontWeight: FontWeight.w500, color: (base.color ?? CN.text).withValues(alpha: 0.78), letterSpacing: 0);
     final rh = rs * 1.1;
     // Every piece is a cell (room for a reading above, or the reading itself) so a line keeps one baseline. Kana/kanji are one cell
     // per character (Japanese wraps anywhere); a Latin word or a number stays one cell.
