@@ -486,3 +486,37 @@ egov_taima_old:
   publisher: "e-Gov 法令検索"
   official: true
   checked: 2026-12-27
+qav_waste:
+  kind: qavanin
+  ids: "14534886078346570829"
+  articles: ["16", "20"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=14534886078346570829
+  title: {fa: "قانون مدیریت پسماندها (۱۳۸۳)", ja: "廃棄物管理法（2004年）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+dw_hijab:
+  kind: page
+  url: https://www.dw.com/en/as-more-iranian-women-reject-hijab-rules-regime-looks-at-new-ways-to-force-compliance/a-79564962
+  title: {fa: "دویچه‌وله: فشار اجتماعی بیشتر بر زنان مخالف حجاب اجباری (اکتبر ۲۰۲۶)", ja: "DW：ヒジャブ拒否の女性への社会的圧力強化（2026年10月）"}
+  publisher: "Deutsche Welle"
+  official: false
+  checked: 2026-12-27
+egov_drone:
+  kind: egov
+  law_id: 428AC1000000009
+  revision: null
+  url: https://laws.e-gov.go.jp/law/428AC1000000009
+  title: {fa: "قانون منع پرواز پهپاد بالای تأسیسات مهم", ja: "重要施設の周辺地域の上空における小型無人機等の飛行の禁止に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_koku:
+  kind: egov
+  law_id: 327AC0000000231
+  revision: null
+  url: https://laws.e-gov.go.jp/law/327AC0000000231
+  title: {fa: "قانون هوانوردی ژاپن (航空法؛ قوانین پهپاد)", ja: "航空法（無人航空機の飛行ルール）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
