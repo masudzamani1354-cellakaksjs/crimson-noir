@@ -25,6 +25,7 @@ import '../features/voice/phrasebook_screen.dart';
 import '../features/voice/voice_settings_screen.dart';
 import '../features/settings/theme_picker.dart';
 import 'desktop_layout.dart';
+import '../features/learn/learn_routes.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
 import 'theme.dart';
@@ -165,5 +166,6 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/appearance', pageBuilder: (c, s) => _fadePage(s, const AppearanceScreen())),
     studyRoute(rootNavigatorKey, _fadePage),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/credits', pageBuilder: (c, s) => _fadePage(s, const CreditsScreen())),
+    ...learnRoutes(rootNavigatorKey, _fadePage), // Academy: particles, verbs, keigo, culture bridge, proverbs, exams, Persian
   ],
 );
