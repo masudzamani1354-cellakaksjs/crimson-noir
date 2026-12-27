@@ -7,7 +7,7 @@
 # Puts into <out>:
 #   VOICEVOX CORE 0.17.1 C API + VOICEVOX's ONNX Runtime 1.17.3 (official release archives, SHA-256 pinned)
 #       linux:   libvoicevox_core.so, libvoicevox_onnxruntime.so      windows: voicevox_core.dll, voicevox_onnxruntime.dll
-#   Mecari C ABI v1 (uMecari v0.1.0-preview.2 prebuilt desktop library, same pymecari C ABI as the Android build;
+#   Mecari C ABI v1 (uMecari v0.1.0-preview.2 prebuilt desktop library; ABI v1 base calls, which mecari_ffi.dart uses when create_ex/analyze are absent;
 #       SHA-256 from that release's SHA256SUMS)          linux: libmecari_capi.so    windows: mecari_capi.dll
 #   WORLD style blend (built here from native/world with CMake; WORLD commit pinned in native/world/PIN)
 #                                                         linux: libcn_world.so       windows: cn_world.dll
