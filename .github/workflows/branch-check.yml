@@ -1,11 +1,11 @@
 # Lightweight check for work-in-progress branches (wip/**): analyze + tests (app and backend) and an arm64 APK
 # build that verifies the native libraries packaged together (VOICEVOX's ONNX Runtime + sherpa-onnx's ONNX Runtime).
-# Publishes nothing: no release, no tag, no deploy. wip/desktop has its own workflow (build-desktop.yml) and is excluded.
+# Publishes nothing: no release, no tag, no deploy. wip/desktop and wip/desktop-* have their own workflows (build-desktop*.yml) and are excluded.
 name: branch-check
 
 on:
   push:
-    branches: ['wip/**', '!wip/desktop']
+    branches: ['wip/**', '!wip/desktop', '!wip/desktop-*']
   workflow_dispatch:
 
 permissions:

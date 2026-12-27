@@ -1,17 +1,15 @@
-# Windows x64 and Linux x64 desktop builds of the Flutter app, with the on-device engines (VOICEVOX, Mecari, WORLD;
-# tools/desktop/native_libs.sh), packaged as:
-#   Windows: crimson-noir-windows-x64.zip (portable) + crimson-noir-windows-x64-setup.exe (Inno Setup, per-user)
-#   Linux:   crimson-noir-linux-x64.tar.gz + crimson-noir-linux-x64.AppImage
-# Each job also runs the real app in a desktop session (Linux: Xvfb; Windows: the runner's desktop), walks the main
-# screens and captures screenshots (integration_test/desktop_tour_test.dart) and runs the engines (CN-PROOF log lines).
-# On main the packages go to the GitHub Release "latest" next to the APKs (SHA256SUMS-desktop-<os>.txt).
-# Does not touch build-apk.yml.
+# Desktop builds, x64: Windows (zip + setup.exe) and Linux (tar.gz + AppImage, built on Ubuntu 20.04 for glibc 2.31),
+# then the Linux AppImage is smoke-tested on 8 distributions. The jobs live in reusable workflows:
+#   desktop-assets.yml   offline dictionary            desktop-linux.yml    Linux build/test/package/tour
+#   desktop-smoke.yml    distributions (containers)    desktop-windows.yml  Windows build/test/package/tour
+# Only main publishes to the GitHub Release "latest" (each job's publish step is `if: github.ref == 'refs/heads/main'`);
+# wip/desktop-* branch runs build, test and push screenshots to ci/desktop-shots-* branches only.
+# arm64 (Linux arm64, Windows arm64): build-desktop-arm64.yml. Does not touch build-apk.yml.
 name: build-desktop
 
 on:
   push:
-    # only main publishes to the Release (wip/desktop trigger removed at the merge, 2026-12-27).
-    branches: [main]
+    branches: [main, 'wip/desktop-*']
   workflow_dispatch:
     inputs:
       tour:
@@ -27,377 +25,79 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Offline dictionary (dict.sqlite.gz) once, handed to both desktop jobs through the Actions cache.
   assets:
-    runs-on: ubuntu-latest
-    timeout-minutes: 40
-    outputs:
-      key: ${{ steps.key.outputs.key }}
-    steps:
-      - uses: actions/checkout@v4
-      - id: key
-        run: echo "key=desktop-db-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
-      - name: Cache source data (JMdict, KANJIDIC2, KanjiVG, JLPT lists)
-        uses: actions/cache@v4
-        with:
-          path: data/.cache
-          key: cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-desktop-${{ github.run_number }}
-          restore-keys: |
-            cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-
-            cn-data-
-      - name: pymecari (pitch accent in the offline data)
-        continue-on-error: true
-        run: python3 -m pip install --quiet pymecari==0.4.0
-      - name: Build offline data assets
-        env:
-          CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
-          MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
-        run: bash data/build_assets.sh
-      - name: Hand over app/assets/db
-        uses: actions/cache/save@v4
-        with:
-          path: app/assets/db
-          key: ${{ steps.key.outputs.key }}
-          enableCrossOsArchive: true
+    uses: ./.github/workflows/desktop-assets.yml
 
   linux:
     needs: assets
-    runs-on: ubuntu-22.04   # glibc 2.35: the bundle runs on Ubuntu 22.04+ / Debian 12+ / Fedora 36+
-    timeout-minutes: 90
-    defaults:
-      run:
-        shell: bash
-    env:
-      CN_ENG: ${{ github.workspace }}/.cn-eng
-      CN_SHOTS_DIR: ${{ github.workspace }}/shots
-    steps:
-      - uses: actions/checkout@v4
+    uses: ./.github/workflows/desktop-linux.yml
+    with:
+      arch: x64
+      runner: ubuntu-latest
+      assets_key: ${{ needs.assets.outputs.key }}
+      shots_branch: ci/desktop-shots-linux
+      tour: ${{ github.event_name != 'workflow_dispatch' || inputs.tour }}
+    secrets: inherit
 
-      - name: System packages
-        run: |
-          sudo apt-get update -q
-          # ubuntu-22.04 images ship libunwind-14-dev (LLVM), which conflicts with libunwind-dev that
-          # libgstreamer1.0-dev depends on.
-          sudo apt-get remove -y -q libunwind-14-dev || true
-          sudo apt-get install -y -q libunwind-dev
-          sudo apt-get install -y -q clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev \
-            libsecret-1-dev libjsoncpp-dev \
-            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav \
-            pulseaudio-utils libpulse-dev \
-            xvfb x11-utils imagemagick libgl1-mesa-dri libegl1 mesa-utils dbus-x11 at-spi2-core fonts-noto-color-emoji \
-            libfuse2 file
-
-      - name: Flutter (stable)
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Offline dictionary from the assets job
-        uses: actions/cache/restore@v4
-        with:
-          path: app/assets/db
-          key: ${{ needs.assets.outputs.key }}
-          enableCrossOsArchive: true
-          fail-on-cache-miss: true
-
-      - name: Flutter pub get
-        working-directory: app
-        run: flutter pub get
-
-      - name: Analyze
-        working-directory: app
-        run: flutter analyze --no-fatal-infos
-
-      - name: Unit tests (the phone app's suite, run before the engine markers exist, as in build-apk)
-        working-directory: app
-        run: flutter test
-
-      - name: Engine test data cache (Open JTalk dictionary, a voice model, the Mecari model)
-        uses: actions/cache@v4
-        with:
-          path: |
-            .cn-eng
-            .desktop-cache
-          key: desktop-eng-linux-v1-${{ hashFiles('tools/desktop/native_libs.sh', 'native/world/**') }}
-          restore-keys: desktop-eng-linux-v1-
-
-      - name: Native engines (VOICEVOX, Mecari, WORLD)
-        run: bash tools/desktop/native_libs.sh linux app/linux/native_libs
-
-      - name: Engine data for the binding tests
-        run: |
-          set -euo pipefail
-          mkdir -p "$CN_ENG"; cd "$CN_ENG"
-          dl() { [[ -s "$2" && "$(sha256sum "$2" | cut -d' ' -f1)" == "$3" ]] || curl -fL --retry 4 -o "$2" "$1"; [[ -z "$3" || "$(sha256sum "$2" | cut -d' ' -f1)" == "$3" ]]; }
-          dl https://github.com/r9y9/open_jtalk/releases/download/v1.11.1/open_jtalk_dic_utf_8-1.11.tar.gz dic.tgz fe6ba0e43542cef98339abdffd903e062008ea170b04e7e2a35da805902f382a
-          [[ -d open_jtalk_dic_utf_8-1.11 ]] || tar -xzf dic.tgz
-          [[ -s 0.vvm ]] || curl -fL --retry 4 -o 0.vvm https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/0.vvm
-          dl https://github.com/google/mecari/releases/download/models-20261223/mecari_readings_pitch.bin mecari.bin dd09fba8916d40eff1c0690c7c7e76ed352d993841f28f48bd176e2d527f61ea
-          sha256sum 0.vvm mecari.bin
-
-      - name: Desktop tests (engine bindings against the desktop libraries, desktop layout)
-        working-directory: app
-        env:
-          CN_VV_CORE: ${{ github.workspace }}/app/linux/native_libs/libvoicevox_core.so
-          CN_VV_ORT: ${{ github.workspace }}/app/linux/native_libs/libvoicevox_onnxruntime.so
-          CN_VV_DICT: ${{ github.workspace }}/.cn-eng/open_jtalk_dic_utf_8-1.11
-          CN_VV_VVM: ${{ github.workspace }}/.cn-eng/0.vvm
-          MECARI_TEST_LIB: ${{ github.workspace }}/app/linux/native_libs/libmecari_capi.so
-          MECARI_TEST_MODEL: ${{ github.workspace }}/.cn-eng/mecari.bin
-          CN_WORLD_LIB: ${{ github.workspace }}/app/linux/native_libs/libcn_world.so
-        run: |
-          flutter test test/voicevox_ffi_test.dart test/mecari_ffi_test.dart test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart --reporter expanded
-
-      - name: Build Linux release
-        working-directory: app
-        run: flutter build linux --release --build-number=${{ github.run_number }}
-
-      - name: Package (tar.gz + AppImage)
-        run: |
-          set -euo pipefail
-          B=app/build/linux/x64/release/bundle
-          ls -la $B $B/lib
-          for so in $B/lib/*.so; do echo "== $so"; ldd "$so" | grep -E 'not found' && exit 1 || true; done
-          mkdir -p dist
-          tar -C "$(dirname $B)" -czf dist/crimson-noir-linux-x64.tar.gz --transform 's,^bundle,crimson-noir,' bundle
-          bash tools/desktop/appimage.sh $B dist/crimson-noir-linux-x64.AppImage || echo "::warning::AppImage packaging failed; the tar.gz is complete."
-          (cd dist && sha256sum * > SHA256SUMS-desktop-linux.txt && cat SHA256SUMS-desktop-linux.txt)
-          ls -la dist
-          { echo "## Linux desktop"; echo '```'; ls -la dist; cat dist/SHA256SUMS-desktop-linux.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Release build starts in a desktop session (first-launch screenshot)
-        continue-on-error: true
-        run: |
-          set -x
-          mkdir -p "$CN_SHOTS_DIR"
-          export HOME="$RUNNER_TEMP/fresh-home"; mkdir -p "$HOME"
-          xvfb-run -a -s "-screen 0 1440x900x24" bash -c '
-            dbus-launch --exit-with-session true
-            app/build/linux/x64/release/bundle/crimson_noir > "$CN_SHOTS_DIR/release_linux.log" 2>&1 &
-            pid=$!
-            sleep 6; import -window root "$CN_SHOTS_DIR/00_linux_release_first_launch.png"
-            sleep 24; import -window root "$CN_SHOTS_DIR/00_linux_release_after_intro.png"
-            kill $pid || true'
-          ls -la "$CN_SHOTS_DIR"
-
-      - name: Screenshot tour (real app under Xvfb)
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.tour }}
-        continue-on-error: true
-        working-directory: app
-        env:
-          CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
-        run: |
-          mkdir -p "$CN_SHOTS_DIR"
-          export LIBGL_ALWAYS_SOFTWARE=1
-          xvfb-run -a -s "-screen 0 1440x900x24" bash -c 'eval $(dbus-launch --sh-syntax); flutter test integration_test/desktop_tour_test.dart -d linux --reporter expanded' 2>&1 | tee "$CN_SHOTS_DIR/tour_linux.log"
-          grep 'CN-PROOF' "$CN_SHOTS_DIR/tour_linux.log" | tee "$CN_SHOTS_DIR/proof_linux.txt" || true
-          { echo "## Linux tour proof"; echo '```'; cat "$CN_SHOTS_DIR/proof_linux.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          ls -la "$CN_SHOTS_DIR"
-
-      - name: Upload screenshots
-        if: ${{ always() }}
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: desktop-shots-linux
-          path: shots/
-          retention-days: 3
-          if-no-files-found: ignore
-
-      - name: Screenshots also to branch ci/desktop-shots-linux (artifact storage can be full)
-        if: ${{ always() }}
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          [[ -d shots ]] || exit 0
-          d="$RUNNER_TEMP/shots-branch"; rm -rf "$d"; mkdir -p "$d"
-          find shots -maxdepth 1 -type f -size -8M -exec cp {} "$d/" \;
-          cd "$d"
-          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
-          git init -q; git checkout -q -b ci/desktop-shots-linux; git add -A
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "desktop shots (linux) run ${{ github.run_id }} ${{ github.sha }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/desktop-shots-linux
-
-      - name: Upload packages
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: crimson-noir-linux-x64
-          path: dist/
-          retention-days: 3
-
-      - name: Publish to Release "latest"
-        if: ${{ github.ref == 'refs/heads/main' }}
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          files: |
-            dist/crimson-noir-linux-x64.tar.gz
-            dist/crimson-noir-linux-x64.AppImage
-            dist/SHA256SUMS-desktop-linux.txt
+  smoke:
+    needs: linux
+    uses: ./.github/workflows/desktop-smoke.yml
+    with:
+      arch: x64
+      runner: ubuntu-latest
+      dist_key: ${{ needs.linux.outputs.dist_key }}
+      shots_branch: ci/desktop-shots-distros
+      distros: |
+        [
+         {
+          "name": "ubuntu-20.04",
+          "image": "ubuntu:20.04",
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+         },
+         {
+          "name": "ubuntu-22.04",
+          "image": "ubuntu:22.04",
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+         },
+         {
+          "name": "ubuntu-24.04",
+          "image": "ubuntu:24.04",
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+         },
+         {
+          "name": "debian-11",
+          "image": "debian:11",
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+         },
+         {
+          "name": "debian-12",
+          "image": "debian:12",
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+         },
+         {
+          "name": "fedora-latest",
+          "image": "fedora:latest",
+          "install": "dnf install -y -q ca-certificates git gtk3 gstreamer1-plugins-base gstreamer1-plugins-good mesa-dri-drivers mesa-libEGL mesa-libGL xorg-x11-server-Xvfb ImageMagick dbus-x11 dejavu-sans-fonts file binutils procps-ng tar gzip zstd findutils which"
+         },
+         {
+          "name": "arch",
+          "image": "archlinux:latest",
+          "install": "pacman -Syu --noconfirm --needed ca-certificates git gtk3 gst-plugins-base gst-plugins-good mesa xorg-server-xvfb imagemagick dbus ttf-dejavu file binutils procps-ng tar gzip zstd findutils which || pacman -Syu --noconfirm --needed --disable-sandbox ca-certificates git gtk3 gst-plugins-base gst-plugins-good mesa xorg-server-xvfb imagemagick dbus ttf-dejavu file binutils procps-ng tar gzip zstd findutils which"
+         },
+         {
+          "name": "opensuse-tumbleweed",
+          "image": "opensuse/tumbleweed",
+          "install": "zypper -n refresh && zypper -n install --no-recommends ca-certificates git libgtk-3-0 gstreamer-plugins-base gstreamer-plugins-good Mesa-dri Mesa-libEGL1 Mesa-libGL1 xorg-x11-server-Xvfb ImageMagick dbus-1-x11 dejavu-fonts file binutils procps tar gzip zstd findutils which"
+         }
+        ]
 
   windows:
     needs: assets
-    runs-on: windows-latest
-    timeout-minutes: 90
-    defaults:
-      run:
-        shell: bash
-    env:
-      CN_ENG: ${{ github.workspace }}/.cn-eng
-      CN_SHOTS_DIR: ${{ github.workspace }}/shots
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Flutter (stable)
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
-      - name: Offline dictionary from the assets job
-        uses: actions/cache/restore@v4
-        with:
-          path: app/assets/db
-          key: ${{ needs.assets.outputs.key }}
-          enableCrossOsArchive: true
-          fail-on-cache-miss: true
-
-      - name: Engine test data cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            .cn-eng
-            .desktop-cache
-          key: desktop-eng-windows-v1-${{ hashFiles('tools/desktop/native_libs.sh', 'native/world/**') }}
-          restore-keys: desktop-eng-windows-v1-
-
-      - name: Native engines (VOICEVOX, Mecari, WORLD, libopus)
-        run: bash tools/desktop/native_libs.sh windows app/windows/native_libs
-
-      - name: Engine data for the binding tests
-        run: |
-          set -euo pipefail
-          mkdir -p .cn-eng; cd .cn-eng
-          [[ -s dic.tgz ]] || curl -fL --retry 4 -o dic.tgz https://github.com/r9y9/open_jtalk/releases/download/v1.11.1/open_jtalk_dic_utf_8-1.11.tar.gz
-          [[ "$(sha256sum dic.tgz | cut -d' ' -f1)" == fe6ba0e43542cef98339abdffd903e062008ea170b04e7e2a35da805902f382a ]]
-          [[ -d open_jtalk_dic_utf_8-1.11 ]] || tar -xzf dic.tgz
-          [[ -s 0.vvm ]] || curl -fL --retry 4 -o 0.vvm https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/0.vvm
-          [[ -s mecari.bin ]] || curl -fL --retry 4 -o mecari.bin https://github.com/google/mecari/releases/download/models-20261223/mecari_readings_pitch.bin
-          [[ "$(sha256sum mecari.bin | cut -d' ' -f1)" == dd09fba8916d40eff1c0690c7c7e76ed352d993841f28f48bd176e2d527f61ea ]]
-          sha256sum 0.vvm mecari.bin
-
-      - name: Flutter pub get
-        working-directory: app
-        run: flutter pub get
-
-      - name: Engine bindings + desktop tests on Windows
-        working-directory: app
-        env:
-          CN_VV_CORE: ${{ github.workspace }}\app\windows\native_libs\voicevox_core.dll
-          CN_VV_ORT: ${{ github.workspace }}\app\windows\native_libs\voicevox_onnxruntime.dll
-          CN_VV_DICT: ${{ github.workspace }}\.cn-eng\open_jtalk_dic_utf_8-1.11
-          CN_VV_VVM: ${{ github.workspace }}\.cn-eng\0.vvm
-          MECARI_TEST_LIB: ${{ github.workspace }}\app\windows\native_libs\mecari_capi.dll
-          MECARI_TEST_MODEL: ${{ github.workspace }}\.cn-eng\mecari.bin
-          CN_WORLD_LIB: ${{ github.workspace }}\app\windows\native_libs\cn_world.dll
-          CN_OPUS_LIB: ${{ github.workspace }}\app\windows\native_libs\opus.dll
-        run: flutter test test/voicevox_ffi_test.dart test/mecari_ffi_test.dart test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart --reporter expanded
-
-      - name: Build Windows release
-        working-directory: app
-        run: flutter build windows --release --build-number=${{ github.run_number }}
-
-      - name: Package (zip + installer)
-        run: |
-          set -euo pipefail
-          R=app/build/windows/x64/runner/Release
-          # Visual C++ runtime next to the .exe (Flutter's own advice), so it runs without the redistributable
-          for d in msvcp140.dll vcruntime140.dll vcruntime140_1.dll; do cp "/c/Windows/System32/$d" "$R/"; done
-          ls -la "$R"
-          mkdir -p dist
-          (cd "$R" && 7z a -tzip -mx=9 "$GITHUB_WORKSPACE/dist/crimson-noir-windows-x64.zip" . > /dev/null)
-          ver="1.0.${{ github.run_number }}"
-          iscc="/c/Program Files (x86)/Inno Setup 6/ISCC.exe"
-          [[ -x "$iscc" ]] || { choco install innosetup -y --no-progress > /dev/null; }
-          "$iscc" "//DAppVersion=$ver" "//DSourceDir=$(cygpath -w "$PWD/$R")" "//DOutDir=$(cygpath -w "$PWD/dist")" tools/desktop/crimson-noir.iss \
-            || echo "::warning::Installer build failed; the zip is complete."
-          (cd dist && sha256sum * > SHA256SUMS-desktop-windows.txt && cat SHA256SUMS-desktop-windows.txt)
-          ls -la dist
-          { echo "## Windows desktop"; echo '```'; ls -la dist; cat dist/SHA256SUMS-desktop-windows.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Release build starts (first-launch screenshot)
-        continue-on-error: true
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path $env:CN_SHOTS_DIR | Out-Null
-          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
-          function Shot($name) {
-            $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds
-            $bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height
-            $g=[System.Drawing.Graphics]::FromImage($bmp)
-            $g.CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size)
-            $bmp.Save((Join-Path $env:CN_SHOTS_DIR $name),[System.Drawing.Imaging.ImageFormat]::Png)
-            "screen $($b.Width)x$($b.Height) -> $name"
-          }
-          $p = Start-Process -FilePath "app\build\windows\x64\runner\Release\crimson_noir.exe" -PassThru
-          Start-Sleep -Seconds 14; Shot "00_windows_release_first_launch.png"
-          Start-Sleep -Seconds 6;  Shot "00_windows_release_after_intro.png"
-          "exited: $($p.HasExited)"
-          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
-
-      - name: Screenshot tour (real app on the runner's desktop)
-        if: ${{ github.event_name != 'workflow_dispatch' || inputs.tour }}
-        continue-on-error: true
-        working-directory: app
-        env:
-          CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
-        run: |
-          mkdir -p "$CN_SHOTS_DIR"
-          flutter test integration_test/desktop_tour_test.dart -d windows --reporter expanded 2>&1 | tee "$CN_SHOTS_DIR/tour_windows.log"
-          grep 'CN-PROOF' "$CN_SHOTS_DIR/tour_windows.log" | tee "$CN_SHOTS_DIR/proof_windows.txt" || true
-          { echo "## Windows tour proof"; echo '```'; cat "$CN_SHOTS_DIR/proof_windows.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          ls -la "$CN_SHOTS_DIR"
-
-      - name: Upload screenshots
-        if: ${{ always() }}
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: desktop-shots-windows
-          path: shots/
-          retention-days: 3
-          if-no-files-found: ignore
-
-      - name: Screenshots also to branch ci/desktop-shots-windows (artifact storage can be full)
-        if: ${{ always() }}
-        continue-on-error: true
-        run: |
-          set -euo pipefail
-          [[ -d shots ]] || exit 0
-          d="$RUNNER_TEMP/shots-branch"; rm -rf "$d"; mkdir -p "$d"
-          find shots -maxdepth 1 -type f -size -8M -exec cp {} "$d/" \;
-          cd "$d"
-          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
-          git init -q; git checkout -q -b ci/desktop-shots-windows; git add -A
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "desktop shots (windows) run ${{ github.run_id }} ${{ github.sha }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/desktop-shots-windows
-
-      - name: Upload packages
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: crimson-noir-windows-x64
-          path: dist/
-          retention-days: 3
-
-      - name: Publish to Release "latest"
-        if: ${{ github.ref == 'refs/heads/main' }}
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: latest
-          files: |
-            dist/crimson-noir-windows-x64.zip
-            dist/crimson-noir-windows-x64-setup.exe
-            dist/SHA256SUMS-desktop-windows.txt
+    uses: ./.github/workflows/desktop-windows.yml
+    with:
+      arch: x64
+      runner: windows-latest
+      assets_key: ${{ needs.assets.outputs.key }}
+      shots_branch: ci/desktop-shots-windows
+      tour: ${{ github.event_name != 'workflow_dispatch' || inputs.tour }}
+    secrets: inherit

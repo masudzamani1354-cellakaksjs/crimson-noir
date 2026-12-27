@@ -1,0 +1,227 @@
+# Linux desktop build (x64 or arm64) for the widest range of distributions. Called by build-desktop.yml (x64) and
+# build-desktop-arm64.yml (arm64).
+#
+# Built INSIDE an Ubuntu 20.04 container (glibc 2.31): everything compiled here (the app's runner, the plugins, SQLite,
+# WORLD, VOICEVOX CORE from its 0.17.1 source) needs at most glibc 2.31; Flutter's own engine needs 2.18. The bundle is
+# then made portable (tools/desktop/linux_bundle_deps.py: non-base libraries copied in, GTK/GLib/GStreamer/Mesa/X11 from
+# the host as in AppImage's excludelist) and packed as tar.gz + AppImage. A release self-test (CN_SELFTEST) and the
+# debug screenshot tour (integration_test/desktop_tour_test.dart) run under Xvfb. Packages go to the Release "latest"
+# only from main; the packages are handed to the distribution smoke tests through the Actions cache (output dist_key).
+name: desktop-linux
+
+on:
+  workflow_call:
+    inputs:
+      arch: { type: string, required: true }        # x64 | arm64
+      runner: { type: string, required: true }      # ubuntu-latest | ubuntu-24.04-arm
+      assets_key: { type: string, required: true }
+      shots_branch: { type: string, required: true }
+      tour: { type: boolean, default: true }
+    outputs:
+      dist_key:
+        value: ${{ jobs.build.outputs.dist_key }}
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    container: ubuntu:20.04
+    timeout-minutes: 170
+    outputs:
+      dist_key: ${{ steps.handoff.outputs.key }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      DEBIAN_FRONTEND: noninteractive
+      TZ: UTC
+      CN_ENG: ${{ github.workspace }}/.cn-eng
+      CN_SHOTS_DIR: ${{ github.workspace }}/shots
+      CN_ARCH: ${{ inputs.arch }}
+    steps:
+      - name: Build system (Ubuntu 20.04, glibc 2.31)
+        run: |
+          apt-get update -q
+          apt-get install -y -q --no-install-recommends git curl ca-certificates unzip xz-utils zip file binutils patchelf \
+            python3 python3-pip build-essential clang libclang-dev ninja-build pkg-config libgtk-3-dev liblzma-dev \
+            libsecret-1-dev libjsoncpp-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base \
+            gstreamer1.0-plugins-good gstreamer1.0-libav pulseaudio-utils libpulse-dev xvfb xauth x11-utils imagemagick \
+            libgl1-mesa-dri libegl1 mesa-utils dbus-x11 at-spi2-core fonts-noto-color-emoji fonts-dejavu-core libfuse2 \
+            zstd tar gzip jq
+          python3 -m pip install --quiet 'cmake>=3.27,<4'
+          hash -r
+          cmake --version | head -1; clang --version | head -1; ldd --version | head -1
+          git config --global --add safe.directory '*'
+
+      - uses: actions/checkout@v4
+
+      - name: Flutter (stable, from git; downloads the SDK for this CPU)
+        run: |
+          git clone -q --depth 1 -b stable https://github.com/flutter/flutter.git "$HOME/flutter"
+          echo "$HOME/flutter/bin" >> "$GITHUB_PATH"
+          "$HOME/flutter/bin/flutter" config --no-analytics --enable-linux-desktop > /dev/null
+          "$HOME/flutter/bin/flutter" --version
+
+      - name: Offline dictionary from the assets job
+        uses: actions/cache/restore@v4
+        with:
+          path: app/assets/db
+          key: ${{ inputs.assets_key }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+
+      - name: SQLite compiled here (not the prebuilt download, which needs glibc 2.34) — CI-only pubspec addition
+        run: |
+          set -euo pipefail
+          mkdir -p "$GITHUB_WORKSPACE/.sqlite" && cd "$GITHUB_WORKSPACE/.sqlite"
+          # the amalgamation package:sqlite3 itself uses for source builds (lib/src/hook/compile/description.dart)
+          curl -fL --retry 4 -o amal.zip https://sqlite.org/2025/sqlite-amalgamation-3500200.zip
+          echo "387991de2834b5da2894119ff4173a9ea0779ea55ebcf53d9a40b24d1dc2484e  amal.zip" | sha256sum -c -
+          unzip -q -o amal.zip && cp sqlite-amalgamation-3500200/sqlite3.c .
+          cd "$GITHUB_WORKSPACE/app"
+          grep -q '^hooks:' pubspec.yaml && { echo "::error::pubspec.yaml already has a hooks block"; exit 1; }
+          printf '\nhooks:\n  user_defines:\n    sqlite3:\n      source:\n        linux: source\n        default: sqlite3\n      path: ../.sqlite/sqlite3.c\n' >> pubspec.yaml
+          tail -8 pubspec.yaml
+
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: app
+        run: flutter analyze --no-fatal-infos
+
+      - name: Unit tests (the phone app's suite, run before the engine markers exist, as in build-apk)
+        if: ${{ inputs.arch == 'x64' }}
+        working-directory: app
+        run: flutter test
+
+      - name: Engine test data cache (Open JTalk dictionary, a voice model, the Mecari model)
+        uses: actions/cache@v4
+        with:
+          path: |
+            .cn-eng
+            .desktop-cache
+          key: desktop-eng-linux-${{ inputs.arch }}-focal-v1-${{ hashFiles('tools/desktop/native_libs.sh', 'native/world/**') }}
+          restore-keys: desktop-eng-linux-${{ inputs.arch }}-focal-v1-
+
+      - name: VOICEVOX CORE build cache
+        uses: actions/cache@v4
+        with:
+          path: .vvcore
+          key: vvcore-0.17.1-focal-${{ inputs.arch }}-v1-${{ hashFiles('tools/desktop/vvcore_build.sh') }}
+
+      - name: VOICEVOX CORE 0.17.1 from source (glibc 2.31 instead of the release library's 2.34)
+        id: vvcore
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          if [[ ! -s .vvcore/libvoicevox_core.so ]]; then
+            CN_VVCORE_SRC="$RUNNER_TEMP/vvcore-src" bash tools/desktop/vvcore_build.sh .vvcore/libvoicevox_core.so
+          fi
+          echo "lib=$PWD/.vvcore/libvoicevox_core.so" >> "$GITHUB_OUTPUT"
+
+      - name: Native engines (VOICEVOX, Mecari, WORLD)
+        env:
+          CN_VVCORE_LIB: ${{ steps.vvcore.outputs.lib }}
+        run: |
+          bash tools/desktop/native_libs.sh linux app/linux/native_libs "$CN_ARCH"
+          cat app/assets/voicevox/engine.txt app/assets/mecari/engine.txt
+
+      - name: Engine data for the binding tests
+        run: |
+          set -euo pipefail
+          mkdir -p "$CN_ENG"; cd "$CN_ENG"
+          dl() { [[ -s "$2" && "$(sha256sum "$2" | cut -d' ' -f1)" == "$3" ]] || curl -fL --retry 4 -o "$2" "$1"; [[ -z "$3" || "$(sha256sum "$2" | cut -d' ' -f1)" == "$3" ]]; }
+          dl https://github.com/r9y9/open_jtalk/releases/download/v1.11.1/open_jtalk_dic_utf_8-1.11.tar.gz dic.tgz fe6ba0e43542cef98339abdffd903e062008ea170b04e7e2a35da805902f382a
+          [[ -d open_jtalk_dic_utf_8-1.11 ]] || tar -xzf dic.tgz
+          [[ -s 0.vvm ]] || curl -fL --retry 4 -o 0.vvm https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/0.vvm
+          dl https://github.com/google/mecari/releases/download/models-20261223/mecari_readings_pitch.bin mecari.bin dd09fba8916d40eff1c0690c7c7e76ed352d993841f28f48bd176e2d527f61ea
+          sha256sum 0.vvm mecari.bin
+
+      - name: Desktop tests (engine bindings against the desktop libraries, desktop layout)
+        working-directory: app
+        env:
+          CN_VV_CORE: ${{ github.workspace }}/app/linux/native_libs/libvoicevox_core.so
+          CN_VV_ORT: ${{ github.workspace }}/app/linux/native_libs/libvoicevox_onnxruntime.so
+          CN_VV_DICT: ${{ github.workspace }}/.cn-eng/open_jtalk_dic_utf_8-1.11
+          CN_VV_VVM: ${{ github.workspace }}/.cn-eng/0.vvm
+          MECARI_TEST_LIB: ${{ github.workspace }}/app/linux/native_libs/libmecari_capi.so
+          MECARI_TEST_MODEL: ${{ github.workspace }}/.cn-eng/mecari.bin
+          CN_WORLD_LIB: ${{ github.workspace }}/app/linux/native_libs/libcn_world.so
+        run: |
+          flutter test test/voicevox_ffi_test.dart test/mecari_ffi_test.dart test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart --reporter expanded
+
+      - name: Build Linux release
+        working-directory: app
+        run: flutter build linux --release --build-number=${{ github.run_number }}
+
+      - name: Package (portable bundle + glibc report, tar.gz + AppImage)
+        run: |
+          set -euo pipefail
+          B=app/build/linux/$CN_ARCH/release/bundle
+          mkdir -p dist
+          python3 tools/desktop/linux_bundle_deps.py "$B" "dist/GLIBC-FLOOR-linux-$CN_ARCH.txt"
+          ls -la "$B" "$B/lib"
+          tar -C "$(dirname $B)" -czf "dist/crimson-noir-linux-$CN_ARCH.tar.gz" --transform 's,^bundle,crimson-noir,' bundle
+          bash tools/desktop/appimage.sh "$B" "dist/crimson-noir-linux-$CN_ARCH.AppImage" || echo "::warning::AppImage packaging failed; the tar.gz is complete."
+          sums="SHA256SUMS-desktop-linux.txt"; [[ $CN_ARCH == x64 ]] || sums="SHA256SUMS-desktop-linux-$CN_ARCH.txt"
+          (cd dist && sha256sum crimson-noir-linux-* > "$sums" && cat "$sums")
+          ls -la dist
+          { echo "## Linux $CN_ARCH desktop"; echo '```'; ls -la dist; cat dist/SHA256SUMS-desktop-linux*.txt; echo; cat "dist/GLIBC-FLOOR-linux-$CN_ARCH.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Hand the packages to the distribution smoke tests (Actions cache; artifact storage is full)
+        run: |
+          rm -rf handoff; mkdir handoff; cp dist/crimson-noir-linux-* handoff/
+          echo "key=desktop-dist-linux-$CN_ARCH-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+        id: handoff
+      - uses: actions/cache/save@v4
+        with:
+          path: handoff
+          key: ${{ steps.handoff.outputs.key }}
+
+      - name: Release self-test (packaged bundle on Xvfb; engines, frame timing, themes, screenshots)
+        continue-on-error: true
+        run: |
+          set -x
+          mkdir -p "$CN_SHOTS_DIR"
+          export HOME="$RUNNER_TEMP/fresh-home"; mkdir -p "$HOME"
+          export LIBGL_ALWAYS_SOFTWARE=1 CN_SELFTEST="$CN_SHOTS_DIR/selftest_linux_$CN_ARCH.log" CN_SELFTEST_SHOTS="$CN_SHOTS_DIR/selftest_linux_$CN_ARCH"
+          timeout 900 xvfb-run -a -s "-screen 0 1440x900x24" bash -c 'eval $(dbus-launch --sh-syntax); app/build/linux/$CN_ARCH/release/bundle/crimson_noir' > "$CN_SHOTS_DIR/release_linux_$CN_ARCH.log" 2>&1 || true
+          grep CN-PROOF "$CN_SHOTS_DIR/release_linux_$CN_ARCH.log" || tail -50 "$CN_SHOTS_DIR/release_linux_$CN_ARCH.log"
+          { echo "## Linux $CN_ARCH release self-test"; echo '```'; grep CN-PROOF "$CN_SHOTS_DIR/release_linux_$CN_ARCH.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Screenshot tour (debug build under Xvfb)
+        if: ${{ inputs.tour }}
+        continue-on-error: true
+        working-directory: app
+        env:
+          CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
+        run: |
+          mkdir -p "$CN_SHOTS_DIR"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1440x900x24" bash -c 'eval $(dbus-launch --sh-syntax); flutter test integration_test/desktop_tour_test.dart -d linux --reporter expanded' 2>&1 | tee "$CN_SHOTS_DIR/tour_linux.log"
+          grep 'CN-PROOF' "$CN_SHOTS_DIR/tour_linux.log" | tee "$CN_SHOTS_DIR/proof_linux.txt" || true
+          { echo "## Linux $CN_ARCH tour proof"; echo '```'; cat "$CN_SHOTS_DIR/proof_linux.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q 'All tests passed' "$CN_SHOTS_DIR/tour_linux.log"
+
+      - name: Screenshots to branch ${{ inputs.shots_branch }} (artifact storage is full)
+        if: ${{ always() }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ -d shots ]] || exit 0
+          cp dist/GLIBC-FLOOR-linux-*.txt dist/SHA256SUMS-desktop-linux*.txt shots/ 2>/dev/null || true
+          bash tools/desktop/push_shots.sh shots "${{ inputs.shots_branch }}" . reset "run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }} · linux $CN_ARCH"
+
+      - name: Publish to Release "latest"
+        if: ${{ github.ref == 'refs/heads/main' }}
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          files: |
+            dist/crimson-noir-linux-${{ inputs.arch }}.tar.gz
+            dist/crimson-noir-linux-${{ inputs.arch }}.AppImage
+            dist/SHA256SUMS-desktop-linux*.txt
+            dist/GLIBC-FLOOR-linux-${{ inputs.arch }}.txt

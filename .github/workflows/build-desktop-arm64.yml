@@ -1,0 +1,76 @@
+# Desktop builds, arm64 (2026-12-27):
+#   Linux arm64   (ubuntu-24.04-arm, built in an Ubuntu 20.04 arm64 container): every engine — VOICEVOX CORE 0.17.1,
+#                 VOICEVOX ONNX Runtime 1.17.3 and uMecari publish linux-arm64 builds; WORLD from source.
+#   Windows arm64 (windows-11-arm): ONLINE VOICES ONLY — voicevox_core 0.17.1 / VOICEVOX ONNX Runtime 1.17.3 / uMecari
+#                 have no windows-arm64 build and sherpa-onnx (Piper) ships x64 DLLs only; WORLD + libopus from source.
+# Kept apart from build-desktop.yml so that a missing arm64 runner never holds up the x64 packages. Only main publishes
+# to the Release "latest".
+name: build-desktop-arm64
+
+on:
+  push:
+    branches: [main, 'wip/desktop-*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-desktop-arm64-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assets:
+    uses: ./.github/workflows/desktop-assets.yml
+
+  linux:
+    needs: assets
+    uses: ./.github/workflows/desktop-linux.yml
+    with:
+      arch: arm64
+      runner: ubuntu-24.04-arm
+      assets_key: ${{ needs.assets.outputs.key }}
+      shots_branch: ci/desktop-shots-linux-arm64
+    secrets: inherit
+
+  smoke:
+    needs: linux
+    uses: ./.github/workflows/desktop-smoke.yml
+    with:
+      arch: arm64
+      runner: ubuntu-24.04-arm
+      dist_key: ${{ needs.linux.outputs.dist_key }}
+      shots_branch: ci/desktop-shots-distros-arm64
+      distros: |
+        [
+         {
+          "name": "ubuntu-20.04",
+          "image": "ubuntu:20.04",
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+         },
+         {
+          "name": "ubuntu-24.04",
+          "image": "ubuntu:24.04",
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+         },
+         {
+          "name": "debian-12",
+          "image": "debian:12",
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+         },
+         {
+          "name": "fedora-latest",
+          "image": "fedora:latest",
+          "install": "dnf install -y -q ca-certificates git gtk3 gstreamer1-plugins-base gstreamer1-plugins-good mesa-dri-drivers mesa-libEGL mesa-libGL xorg-x11-server-Xvfb ImageMagick dbus-x11 dejavu-sans-fonts file binutils procps-ng tar gzip zstd findutils which"
+         }
+        ]
+
+  windows:
+    needs: assets
+    uses: ./.github/workflows/desktop-windows.yml
+    with:
+      arch: arm64
+      runner: windows-11-arm
+      assets_key: ${{ needs.assets.outputs.key }}
+      shots_branch: ci/desktop-shots-windows-arm64
+    secrets: inherit

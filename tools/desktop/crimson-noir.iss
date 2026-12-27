@@ -1,5 +1,5 @@
 ; Windows installer for Crimson Noir (Inno Setup 6). Built by .github/workflows/build-desktop.yml:
-;   iscc /DAppVersion=1.0.<run> /DSourceDir=<flutter Release dir> /DOutDir=<dist> tools\desktop\crimson-noir.iss
+;   iscc /DAppVersion=1.0.<run> /DSourceDir=<flutter Release dir> /DOutDir=<dist> [/DArchAllowed=arm64 /DOutBase=...] tools\desktop\crimson-noir.iss
 ; Per-user install (no admin rights needed), Start-menu + optional desktop shortcut, uninstaller.
 #ifndef AppVersion
   #define AppVersion "1.0.0"
@@ -9,6 +9,13 @@
 #endif
 #ifndef OutDir
   #define OutDir "..\..\dist"
+#endif
+; x64compatible (x64 build; also installs on Windows 11 on Arm, where x64 apps run emulated) or arm64 (arm64 build)
+#ifndef ArchAllowed
+  #define ArchAllowed "x64compatible"
+#endif
+#ifndef OutBase
+  #define OutBase "crimson-noir-windows-x64-setup"
 #endif
 
 [Setup]
@@ -20,10 +27,10 @@ DefaultDirName={localappdata}\Programs\Crimson Noir
 DefaultGroupName=Crimson Noir
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
-ArchitecturesAllowed=x64compatible
-ArchitecturesInstallIn64BitMode=x64compatible
+ArchitecturesAllowed={#ArchAllowed}
+ArchitecturesInstallIn64BitMode={#ArchAllowed}
 OutputDir={#OutDir}
-OutputBaseFilename=crimson-noir-windows-x64-setup
+OutputBaseFilename={#OutBase}
 SetupIconFile=..\..\app\windows\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\crimson_noir.exe
 Compression=lzma2/max

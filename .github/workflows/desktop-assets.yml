@@ -1,0 +1,43 @@
+# Offline dictionary (dict.sqlite.gz) for the desktop builds, handed to the build jobs through the Actions cache
+# (key = output "key"). Called by build-desktop.yml and build-desktop-arm64.yml.
+name: desktop-assets
+
+on:
+  workflow_call:
+    outputs:
+      key:
+        description: cache key of app/assets/db
+        value: ${{ jobs.assets.outputs.key }}
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: key
+        run: echo "key=desktop-db-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+      - name: Cache source data (JMdict, KANJIDIC2, KanjiVG, JLPT lists)
+        uses: actions/cache@v4
+        with:
+          path: data/.cache
+          key: cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-desktop-${{ github.run_number }}
+          restore-keys: |
+            cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-
+            cn-data-
+      - name: pymecari (pitch accent in the offline data)
+        continue-on-error: true
+        run: python3 -m pip install --quiet pymecari==0.4.0
+      - name: Build offline data assets
+        env:
+          CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
+          MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
+        run: bash data/build_assets.sh
+      - name: Hand over app/assets/db
+        uses: actions/cache/save@v4
+        with:
+          path: app/assets/db
+          key: ${{ steps.key.outputs.key }}
+          enableCrossOsArchive: true
