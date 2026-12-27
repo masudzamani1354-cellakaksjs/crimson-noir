@@ -102,6 +102,18 @@ jobs:
           enableCrossOsArchive: true
           fail-on-cache-miss: true
 
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+
+      - name: Analyze
+        working-directory: app
+        run: flutter analyze --no-fatal-infos
+
+      - name: Unit tests (the phone app's suite, run before the engine markers exist, as in build-apk)
+        working-directory: app
+        run: flutter test
+
       - name: Engine test data cache (Open JTalk dictionary, a voice model, the Mecari model)
         uses: actions/cache@v4
         with:
@@ -125,15 +137,7 @@ jobs:
           dl https://github.com/google/mecari/releases/download/models-20261223/mecari_readings_pitch.bin mecari.bin dd09fba8916d40eff1c0690c7c7e76ed352d993841f28f48bd176e2d527f61ea
           sha256sum 0.vvm mecari.bin
 
-      - name: Flutter pub get
-        working-directory: app
-        run: flutter pub get
-
-      - name: Analyze
-        working-directory: app
-        run: flutter analyze --no-fatal-infos
-
-      - name: Tests (all, plus the desktop smoke tests and the engine bindings against the desktop libraries)
+      - name: Desktop tests (engine bindings against the desktop libraries, desktop layout)
         working-directory: app
         env:
           CN_VV_CORE: ${{ github.workspace }}/app/linux/native_libs/libvoicevox_core.so
@@ -145,17 +149,6 @@ jobs:
           CN_WORLD_LIB: ${{ github.workspace }}/app/linux/native_libs/libcn_world.so
         run: |
           flutter test test/voicevox_ffi_test.dart test/mecari_ffi_test.dart test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart --reporter expanded
-          # The rest of the suite describes the phone app and, as in build-apk, runs before the engine markers exist
-          # (assets/voicevox/engine.txt, world.txt, assets/mecari/engine.txt make the app treat the engines as shipped).
-          m="$RUNNER_TEMP/markers"; mkdir -p "$m"
-          for f in assets/voicevox/engine.txt assets/voicevox/world.txt assets/mecari/engine.txt; do
-            if [[ -f $f ]]; then mv "$f" "$m/${f//\//_}"; fi
-          done
-          rc=0; flutter test || rc=$?
-          for f in assets/voicevox/engine.txt assets/voicevox/world.txt assets/mecari/engine.txt; do
-            if [[ -f "$m/${f//\//_}" ]]; then mv "$m/${f//\//_}" "$f"; fi
-          done
-          exit $rc
 
       - name: Build Linux release
         working-directory: app
