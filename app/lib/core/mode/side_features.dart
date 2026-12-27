@@ -84,7 +84,7 @@ const List<SideFeature> builtInSideFeatures = [
     subtitleJa: '言葉《ことば》どおりの意味《いみ》と本当《ほんとう》の意味《いみ》',
     glyphFa: '慣',
     glyphJa: 'ک',
-    places: _homeAcademy,
+    places: {SidePlace.academy},
   ),
   SideFeature(
     id: 'proverbs',
@@ -96,7 +96,7 @@ const List<SideFeature> builtInSideFeatures = [
     subtitleJa: '意味《いみ》・例文《れいぶん》・近《ちか》い日本語《にほんご》のことわざ',
     glyphFa: '諺',
     glyphJa: 'م',
-    places: _homeAcademy,
+    places: {SidePlace.academy},
   ),
   SideFeature(
     id: 'manga',

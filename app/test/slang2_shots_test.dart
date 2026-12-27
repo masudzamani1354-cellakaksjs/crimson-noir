@@ -79,8 +79,8 @@ void main() {
     }
   }
 
-  Future<void> detail(WidgetTester t, String tap, String name) async {
-    await t.tap(find.text(tap).first);
+  Future<void> detailFirst(WidgetTester t, String name) async {
+    await t.tap(find.byKey(const Key('slang-word')).first);
     await frames(t, 10);
     await save(t, name);
     Navigator.of(t.element(find.byKey(const Key('slang-detail')))).pop();
@@ -96,27 +96,21 @@ void main() {
         t.view.devicePixelRatio = 2;
         addTearDown(t.view.reset);
         final p = '${form}_$mode';
-        // Persian-speaker side: Japanese packs
-        await open(t, AppSide.fa, 'kinaye', '', '');
-        await save(t, '${p}_01_fa-side_kinaye_list');
-        await detail(t, '猫の手も借りたい', '${p}_02_fa-side_kinaye_detail');
-        await open(t, AppSide.fa, 'proverb', '', '');
-        await save(t, '${p}_03_fa-side_proverb_list');
-        await open(t, AppSide.fa, 'proverb', 'fukusui', '');
-        await detail(t, '覆水盆に返らず', '${p}_04_fa-side_proverb_detail');
-        await open(t, AppSide.fa, 'slang', '', '');
-        await save(t, '${p}_05_fa-side_slang_list');
-        // Japanese-speaker side: Persian packs, Japanese UI
-        await open(t, AppSide.ja, 'kinaye', '', '');
-        await save(t, '${p}_06_ja-side_kinaye_list');
-        await open(t, AppSide.ja, 'kinaye', 'dastesh kaje', '');
-        await detail(t, 'دستش کجه', '${p}_07_ja-side_kinaye_detail');
-        await open(t, AppSide.ja, 'proverb', '', '');
-        await save(t, '${p}_08_ja-side_proverb_list');
-        await open(t, AppSide.ja, 'proverb', 'abe rikhte', '');
-        await detail(t, 'آب ریخته رو نمیشه جمع کرد', '${p}_09_ja-side_proverb_detail');
-        await open(t, AppSide.ja, 'slang', '', '');
-        await save(t, '${p}_10_ja-side_slang_list');
+        var n = 0;
+        String id(String rest) => '${p}_${(++n).toString().padLeft(2, '0')}_$rest';
+        // Persian-speaker side (Japanese packs, Persian UI) then Japanese-speaker side (Persian packs, Japanese UI):
+        // every section, its list and one entry's detail
+        for (final (side, tag) in [(AppSide.fa, 'fa-side'), (AppSide.ja, 'ja-side')]) {
+          for (final section in ['slang', 'kinaye', 'proverb']) {
+            await open(t, side, section, '', '');
+            await save(t, id('${tag}_${section}_list'));
+            final q = side == AppSide.fa
+                ? {'slang': '', 'kinaye': 'nekonote', 'proverb': 'fukusui'}[section]!
+                : {'slang': '', 'kinaye': 'dastesh kaje', 'proverb': 'abe rikhte'}[section]!;
+            if (q.isNotEmpty) await open(t, side, section, q, '');
+            await detailFirst(t, id('${tag}_${section}_detail'));
+          }
+        }
         AppSideController.I.debugSet(AppSide.fa);
       }, skip: !on);
     }
@@ -131,9 +125,11 @@ void main() {
       for (final dark in [true, false]) {
         ThemeController.I.debugReset(palette: pal, dark: dark);
         await open(t, AppSide.fa, 'proverb', 'fukusui', '');
-        await detail(t, '覆水盆に返らず', 'themes_${pal.id}_${dark ? 'dark' : 'light'}_fa-side_proverb');
+        await detailFirst(t, 'themes_${pal.id}_${dark ? 'dark' : 'light'}_fa-side_proverb_detail');
         await open(t, AppSide.ja, 'kinaye', '', '');
-        await save(t, 'themes_${pal.id}_${dark ? 'dark' : 'light'}_ja-side_kinaye');
+        await save(t, 'themes_${pal.id}_${dark ? 'dark' : 'light'}_ja-side_kinaye_list');
+        await open(t, AppSide.ja, 'kinaye', 'dastesh kaje', '');
+        await detailFirst(t, 'themes_${pal.id}_${dark ? 'dark' : 'light'}_ja-side_kinaye_detail');
       }
     }
     ThemeController.I.debugReset();

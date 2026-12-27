@@ -210,7 +210,7 @@ class _SlangScreenState extends State<SlangScreen> {
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
                 prefixIcon: const Icon(Icons.search_rounded),
-                hintText: _ja ? tr('جستجو: فارسی، کانا، کانجی یا روماجی', 'さがす：ペルシア語・かな・漢字・ローマ字') : plainRuby('検索《けんさく》：ペルシア語《ご》・ローマ字《じ》・日本語《にほんご》'),
+                hintText: _ja ? tr('جستجو: فارسی، کانا، کانجی یا روماجی', 'さがす：ペルシア語・かな・漢字・ローマ字') : 'さがす：ペルシア語・ローマ字・日本語',
                 suffixIcon: _query.isEmpty
                     ? null
                     : IconButton(
@@ -274,10 +274,58 @@ class _SlangScreenState extends State<SlangScreen> {
           onTap: () => showSlangDetail(context, e, pack: p, wide: wide),
         );
         // entrance animation only for the first screenful (long lists never wait for animations)
-        return i <= 10 ? tile.stagger(i, stepMs: 35) : tile;
+        return i <= 10 ? _StaggerIn(index: i, child: tile) : tile;
       },
     );
   }
+}
+
+/// Entrance (fade + rise) for the first screenful of a list, delayed by its index. Unlike flutter_animate's delay
+/// (an uncancellable Future), the delay is a Timer that is cancelled when the tile goes away, so a fast scroll or
+/// leaving the screen never leaves a timer behind. Plain under reduced motion.
+class _StaggerIn extends StatefulWidget {
+  const _StaggerIn({required this.index, required this.child});
+  final int index;
+  final Widget child;
+  @override
+  State<_StaggerIn> createState() => _StaggerInState();
+}
+
+class _StaggerInState extends State<_StaggerIn> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 520));
+  late final Animation<double> _fade = CurvedAnimation(parent: _c, curve: const Interval(0, 420 / 520, curve: Curves.easeOutCubic));
+  late final Animation<Offset> _rise = Tween(begin: const Offset(0, 0.18), end: Offset.zero).animate(CurvedAnimation(parent: _c, curve: Curves.easeOutCubic));
+  Timer? _delay;
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    if (CN.reduceMotion(context)) {
+      _c.value = 1;
+      return;
+    }
+    final ms = math.min(widget.index * 35, 420);
+    if (ms == 0) {
+      _c.forward();
+    } else {
+      _delay = Timer(Duration(milliseconds: ms), () {
+        if (mounted) _c.forward();
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _delay?.cancel();
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(opacity: _fade, child: SlideTransition(position: _rise, child: widget.child));
 }
 
 class _CategoryBar extends StatelessWidget {
@@ -697,13 +745,47 @@ class RubyText extends StatelessWidget {
     final rs = (size * 0.5).clamp(9.0, 13.0);
     final rubyStyle = JaText.style(size: rs, color: CN.accentText).copyWith(height: 1.0);
     final rh = rs * 1.15;
-    // every character is a cell (empty ruby line or its reading) so the line keeps one baseline, as FuriganaText
-    Widget cell(String b, String? r) => Column(mainAxisSize: MainAxisSize.min, children: [
-      SizedBox(height: rh, child: r == null ? null : Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false)),
-      Text(b, style: base),
-    ]);
+    final scaler = MediaQuery.textScalerOf(context);
+    double widthOf(String t, TextStyle st) {
+      final tp = TextPainter(text: TextSpan(text: t, style: st), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout();
+      final w = tp.width;
+      tp.dispose();
+      return w;
+    }
+
+    // Every character is a cell (empty ruby line or its reading) so the line keeps one baseline, as FuriganaText.
+    // A cell is exactly as wide as its base text: the reading sits centred above it and may overhang its
+    // neighbours by up to half a character on each side (shrunk to fit beyond that), so the kanji of a word
+    // never drift apart («言葉», not «言 葉»).
+    Widget cell(String b, String? r) {
+      if (r == null) {
+        return Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(height: rh), Text(b, style: base)]);
+      }
+      final bw = widthOf(b, base);
+      final maxRuby = bw + size * scaler.scale(1);
+      final rw = widthOf(r, rubyStyle);
+      Widget ruby = Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false);
+      if (rw > maxRuby) ruby = SizedBox(width: maxRuby, child: FittedBox(fit: BoxFit.scaleDown, child: ruby));
+      return SizedBox(
+        width: bw,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          SizedBox(height: rh, width: bw, child: OverflowBox(minWidth: 0, maxWidth: maxRuby, child: Center(child: ruby))),
+          Text(b, style: base, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
+        ]),
+      );
+    }
+
+    // neighbouring readings of one word («無《む》修《しゅう》正《せい》») become one cell, so the word never splits
+    final merged = <(String, String?)>[];
+    for (final p in pieces) {
+      if (p.$2 != null && merged.isNotEmpty && merged.last.$2 != null) {
+        merged[merged.length - 1] = ('${merged.last.$1}${p.$1}', '${merged.last.$2}${p.$2}');
+      } else {
+        merged.add(p);
+      }
+    }
     final spans = <InlineSpan>[];
-    for (final (b, r) in pieces) {
+    for (final (b, r) in merged) {
       if (r == null) {
         for (final ch in b.characters) {
           spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(ch, null)));

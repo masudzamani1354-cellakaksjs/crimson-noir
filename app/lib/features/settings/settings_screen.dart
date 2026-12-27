@@ -44,7 +44,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (t.isEmpty) return tr('نشانی خالی است', 'アドレスが空です');
     final uri = Uri.tryParse(t);
     if (uri == null || !(uri.scheme == 'https' || uri.scheme == 'http') || uri.host.isEmpty) {
-      return tr('نشانی باید با https:// شروع شود، مثل https://crimson-noir-api.example.workers.dev', 'アドレスは https:// で始めてください。例：https://crimson-noir-api.example.workers.dev');
+      return tr('نشانی باید با https:// شروع شود، مثل https://crimson-noir-api.crimson-noir.workers.dev', 'アドレスは https:// で始めてください。例：https://crimson-noir-api.crimson-noir.workers.dev');
     }
     return null;
   }
@@ -197,7 +197,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   autocorrect: false,
                   decoration: InputDecoration(
                     labelText: tr('نشانی سرور (Worker)', 'サーバーのアドレス (Worker)'),
-                    hintText: 'https://crimson-noir-api.xxx.workers.dev',
+                    hintText: 'https://crimson-noir-api.crimson-noir.workers.dev',
                     suffixIcon: IconButton(
                       tooltip: tr('ذخیره', '保存'),
                       onPressed: _saveUrl,
