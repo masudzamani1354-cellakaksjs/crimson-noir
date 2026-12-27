@@ -88,9 +88,9 @@ void main() {
     expect(find.byKey(const Key('home-feature-grammar')), findsNothing);
     expect(find.byKey(const Key('home-feature-manga')), findsNothing);
     expect(find.byKey(const Key('home-feature-slang')), findsOneWidget);
-    expect(find.text('翻訳（ほんやく）する'), findsOneWidget);
+    expect(findLabel('翻訳（ほんやく）する'), findsOneWidget);
     expect(find.text('ترجمه کن'), findsNothing);
-    expect(Directionality.of(t.element(find.text('翻訳（ほんやく）する'))), TextDirection.ltr);
+    expect(Directionality.of(t.element(findLabel('翻訳（ほんやく）する'))), TextDirection.ltr);
     // nav labels are Japanese
     expect(find.text('まなぶ'), findsWidgets);
     expect(find.text('آکادمی'), findsNothing);
@@ -106,7 +106,7 @@ void main() {
 
   testWidgets('a route of the other side falls back to Home', (t) async {
     await boot(t, '/academy/hiragana', side: AppSide.ja);
-    expect(find.text('翻訳（ほんやく）する'), findsOneWidget);
+    expect(findLabel('翻訳（ほんやく）する'), findsOneWidget);
   });
 
   testWidgets('first run: picker, then the chosen side', (t) async {
@@ -128,7 +128,7 @@ void main() {
     await t.tap(find.byKey(const Key('side-pick-ja')));
     await frames(t, 12);
     expect(AppSideController.I.value, AppSide.ja);
-    expect(find.text('翻訳（ほんやく）する'), findsOneWidget, reason: 'lands on the Japanese-side Home');
+    expect(findLabel('翻訳（ほんやく）する'), findsOneWidget, reason: 'lands on the Japanese-side Home');
     expect(find.text('ترجمه کن'), findsNothing);
   });
 

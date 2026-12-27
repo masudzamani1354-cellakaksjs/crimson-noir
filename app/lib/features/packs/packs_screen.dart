@@ -11,6 +11,7 @@ import '../../audio/packs.dart';
 import '../../core/connectivity/connectivity_service.dart' show guardedConnectivity;
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 String faMb(int bytes) => tr('${faDigits((bytes / (1024 * 1024)).toStringAsFixed(1)).replaceAll('.', '٫')} مگابایت', '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB');
 
@@ -85,11 +86,11 @@ class _PacksScreenState extends State<PacksScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(trp('حذف «${p.titleFa}»؟', '「${p.titleFa}」を削除《さくじょ》しますか？')),
+        title: RubyLabel(tr('حذف «${p.titleFa}»؟', '「${p.titleFa}」を削除《さくじょ》しますか？')),
         content: Text(tr('${faMb(p.bytes)} آزاد می‌شود. هر وقت خواستید دوباره دانلود کنید.', '${jaMb(p.bytes)} 空きます。いつでもまたダウンロードできます。')),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('انصراف', 'キャンセル'))),
-          FilledButton(style: FilledButton.styleFrom(backgroundColor: CN.primary), onPressed: () => Navigator.pop(c, true), child: Text(trp('حذف', '削除《さくじょ》'))),
+          FilledButton(style: FilledButton.styleFrom(backgroundColor: CN.primary), onPressed: () => Navigator.pop(c, true), child: RubyLabel(tr('حذف', '削除《さくじょ》'))),
         ],
       ),
     );
@@ -185,7 +186,7 @@ class _PackCard extends StatelessWidget {
                 style: OutlinedButton.styleFrom(foregroundColor: CN.primary),
                 onPressed: onRemove,
                 icon: const Icon(Icons.delete_outline_rounded),
-                label: Text(trp('حذف', '削除《さくじょ》')),
+                label: RubyLabel(tr('حذف', '削除《さくじょ》')),
               ),
           ]),
           if (m.errors[pack.id] != null) Padding(padding: const EdgeInsets.only(top: 6), child: Text(tr('خطا: ${m.errors[pack.id]}', 'エラー：${m.errors[pack.id]}'), style: TextStyle(color: CN.primaryText, fontSize: 12))),

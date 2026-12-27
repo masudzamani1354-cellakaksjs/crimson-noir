@@ -154,6 +154,14 @@ void main() {
       });
     }
 
+    testWidgets('furigana is drawn as ruby above the kanji on Home (not as （かな） after it)', (t) async {
+      await _boot(t, '/', AppSide.ja);
+      expect(find.byKey(const Key('ruby')), findsWidgets);
+      final inline = _texts(t).where((s) => RegExp(r'[\u4e00-\u9fff]（[\u3040-\u309f]+）').hasMatch(s)).toSet();
+      expect(inline, isEmpty, reason: 'readings written inline on Home:\n${inline.join('\n')}');
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('study hub: the furigana card is the Persian harakat generator on the Japanese side', (t) async {
       await _boot(t, '/study', AppSide.ja);
       expect(find.text('ペルシア語の母音記号（ハラカート）'), findsWidgets);

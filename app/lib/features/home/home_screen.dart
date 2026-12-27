@@ -9,6 +9,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ink_background.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// Tips for the Japanese-speaker side (about Persian), in plain Japanese with furigana markup.
 const _tipsJa = [
@@ -138,8 +139,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 Icon(Icons.key_rounded, color: CN.accent),
                                 SizedBox(width: 10),
                                 Expanded(
-                                  child: Text(
-                                    trp('برای شروع، نشانی سرور و توکن (یا راه‌اندازی یک‌باره) را در تنظیمات وارد کنید.',
+                                  child: RubyLabel(
+                                    tr('برای شروع، نشانی سرور و توکن (یا راه‌اندازی یک‌باره) را در تنظیمات وارد کنید.',
                                         'はじめに「設定《せってい》」でサーバーのアドレスとトークンを入《い》れてください。'),
                                     style: TextStyle(fontSize: 13.5),
                                   ),
@@ -194,7 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         Row(
                           children: [
                             Expanded(
-                              child: Text(trp('ترجمه‌های اخیر', '最近《さいきん》の翻訳《ほんやく》'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+                              child: RubyLabel(tr('ترجمه‌های اخیر', '最近《さいきん》の翻訳《ほんやく》'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
                             ),
                             TextButton(onPressed: () => context.go('/history'), child: Text(tr('همه', 'すべて'))),
                           ],
@@ -280,7 +281,7 @@ class _QuickTranslate extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(trp('ترجمه کن', '翻訳《ほんやく》する'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
+                RubyLabel(tr('ترجمه کن', '翻訳《ほんやく》する'), style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 2),
                 Text(
                   draft.trim().isEmpty
@@ -336,9 +337,9 @@ class _FeatureTile extends StatelessWidget {
             child: visual,
           ),
           const Spacer(),
-          Text(plainRuby(f.title(side)), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-          Text(
-            plainRuby(f.subtitle(side)),
+          RubyLabel(f.title(side), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+          RubyLabel(
+            f.subtitle(side),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(fontSize: 11.5, color: CN.textFaint),

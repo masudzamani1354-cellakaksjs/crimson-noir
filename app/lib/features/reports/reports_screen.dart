@@ -12,6 +12,7 @@ import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/server_banner.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 enum Overall { ok, degraded, down, unknown }
 
@@ -624,7 +625,7 @@ class VoiceReportCard extends StatelessWidget {
             TagChip(tr('نوشتاری  ${faDigits(n(stt['typed']))}', '文字入力  ${n(stt['typed'])}')),
           ]),
           const SizedBox(height: 6),
-          Text(trp('صدا روی خود گوشی به متن تبدیل می‌شود و فقط متن برای ترجمه می‌رود؛ هر پیام یک درخواست ترجمه حساب می‌شود.', '声は端末《たんまつ》の中で文字にして、文字だけを翻訳《ほんやく》に送ります。メッセージ1通が翻訳《ほんやく》1回分です。'),
+          RubyLabel(tr('صدا روی خود گوشی به متن تبدیل می‌شود و فقط متن برای ترجمه می‌رود؛ هر پیام یک درخواست ترجمه حساب می‌شود.', '声は端末《たんまつ》の中で文字にして、文字だけを翻訳《ほんやく》に送ります。メッセージ1通が翻訳《ほんやく》1回分です。'),
               style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
           if (engines.isNotEmpty) ...[
             const SizedBox(height: 12),

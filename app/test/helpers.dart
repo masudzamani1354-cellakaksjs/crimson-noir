@@ -10,6 +10,9 @@ import 'package:crimson_noir/core/services.dart';
 import 'package:crimson_noir/core/storage/app_database.dart';
 import 'package:crimson_noir/core/storage/settings_store.dart';
 import 'package:crimson_noir/core/widgets/ja_text.dart';
+import 'package:crimson_noir/core/widgets/ruby_label.dart';
+import 'package:flutter/widgets.dart' show Text;
+import 'package:flutter_test/flutter_test.dart' show Finder, find;
 import 'package:crimson_noir/romaji/romaji_engine.dart';
 import 'package:dio/dio.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -162,3 +165,11 @@ Future<TestEnv> buildTestEnv({bool online = true, Map<String, Object> prefs = co
   );
   return TestEnv(s, api, changes);
 }
+
+
+/// A UI label by its plain text: a [Text] with that text, or a [RubyLabel] whose readings in brackets give it
+/// (RubyLabel draws 翻訳《ほんやく》 with the reading above the kanji; its plain form is 翻訳（ほんやく）).
+Finder findLabel(String plain) => find.byWidgetPredicate(
+  (w) => (w is Text && (w.data ?? w.textSpan?.toPlainText()) == plain) || (w is RubyLabel && w.plain == plain),
+  description: 'label "$plain"',
+);

@@ -465,7 +465,7 @@ class _Title extends StatelessWidget {
           opacity: tag,
           child: Transform.translate(
             offset: Offset(40 * (1 - Curves.easeOutCubic.transform(tag)), 0),
-            child: Text(tr('ژاپنی ⇄ فارسی', '日本語 ⇄ ペルシア語'), textDirection: AppSideController.I.value.textDirection, style: TextStyle(fontFamily: CN.faFont, fontSize: 18, color: CN.accent, fontWeight: FontWeight.w700, letterSpacing: 1)),
+            child: Text(tr('ژاپنی ⇄ فارسی', '日本語 ⇄ ペルシア語'), textDirection: AppSideController.I.value.textDirection, style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 18, color: CN.accent, fontWeight: FontWeight.w700, letterSpacing: 1)),
           ),
         ),
       ]),

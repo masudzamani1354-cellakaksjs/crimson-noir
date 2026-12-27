@@ -13,6 +13,7 @@ import 'model_order_editor.dart';
 import '../../core/platform/desktop.dart';
 import '../../core/mode/app_side.dart';
 import 'side_picker.dart';
+import '../../core/widgets/ruby_label.dart';
 
 const appVersion = '1.0.0';
 
@@ -322,8 +323,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   key: const Key('dict-show-english'),
                   contentPadding: EdgeInsets.zero,
                   title: Text(tr('نمایش معنی انگلیسی کنار فارسی', '英語の意味もいっしょに表示')),
-                  subtitle: Text(
-                    trp('معنی فارسی واژه‌ها ترجمه‌ی ماشینیِ معنی‌های انگلیسی JMdict است؛ واژه‌ای که هنوز فارسی ندارد همیشه انگلیسی نشان داده می‌شود.', '単語のペルシア語の意味は、JMdict の英語の意味を機械翻訳《きかいほんやく》したものです。まだペルシア語がない単語は英語で出します。'),
+                  subtitle: RubyLabel(
+                    tr('معنی فارسی واژه‌ها ترجمه‌ی ماشینیِ معنی‌های انگلیسی JMdict است؛ واژه‌ای که هنوز فارسی ندارد همیشه انگلیسی نشان داده می‌شود.', '単語のペルシア語の意味は、JMdict の英語の意味を機械翻訳《きかいほんやく》したものです。まだペルシア語がない単語は英語で出します。'),
                     style: TextStyle(fontSize: 12, color: CN.textFaint),
                   ),
                   value: s.dictShowEnglish,
@@ -385,7 +386,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.graphic_eq_rounded, color: CN.audio),
                   title: Text(tr('صدا و مکالمه', '声と会話')),
-                  subtitle: Text(trp('صداها، صدای جایگزین، موتور $onDeviceFa، اعتبار صداها', '声・代わりの声・端末《たんまつ》のエンジン・声のクレジット'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                  subtitle: RubyLabel(tr('صداها، صدای جایگزین، موتور $onDeviceFa، اعتبار صداها', '声・代わりの声・端末《たんまつ》のエンジン・声のクレジット'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => context.push('/voice'),
                 ),
                 ListTile(

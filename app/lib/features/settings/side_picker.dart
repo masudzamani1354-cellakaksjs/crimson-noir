@@ -9,6 +9,7 @@ import '../../app/theme.dart';
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../slang/slang_screen.dart' show RubyText;
+import '../../core/widgets/ruby_label.dart';
 
 /// Two big cards: «فارسی‌زبانم» and «日本語が母語».
 class SidePickerCards extends StatelessWidget {
@@ -146,8 +147,8 @@ class SideSettingsTile extends StatelessWidget {
     return ListTile(
       key: const Key('settings-side'),
       leading: Icon(Icons.translate_rounded, color: CN.accentText),
-      title: Text(trp('زبان من', 'わたしの言葉《ことば》')),
-      subtitle: Text(trp('فارسی‌زبان — ژاپنی یاد می‌گیرم', '日本語《にほんご》 — ペルシア語《ご》を学《まな》ぶ')),
+      title: RubyLabel(tr('زبان من', 'わたしの言葉《ことば》')),
+      subtitle: RubyLabel(tr('فارسی‌زبان — ژاپنی یاد می‌گیرم', '日本語《にほんご》 — ペルシア語《ご》を学《まな》ぶ')),
       trailing: Icon(side == AppSide.ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded),
       onTap: () => showSidePickerSheet(context),
     );
@@ -161,10 +162,10 @@ Future<void> showSidePickerSheet(BuildContext context) => showModalBottomSheet<v
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(trp('زبان من را انتخاب کنید', 'わたしの言葉《ことば》をえらぶ'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
+            RubyLabel(tr('زبان من را انتخاب کنید', 'わたしの言葉《ことば》をえらぶ'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900)),
             const SizedBox(height: 6),
-            Text(
-              trp('برنامه دو بخش جدا دارد. با عوض کردن زبان، همه‌ی صفحه‌ها عوض می‌شوند.', 'アプリは二《ふた》つに分《わ》かれています。言葉《ことば》を変《か》えると、すべての画面《がめん》が変《か》わります。'),
+            RubyLabel(
+              tr('برنامه دو بخش جدا دارد. با عوض کردن زبان، همه‌ی صفحه‌ها عوض می‌شوند.', 'アプリは二《ふた》つに分《わ》かれています。言葉《ことば》を変《か》えると、すべての画面《がめん》が変《か》わります。'),
               textAlign: TextAlign.center,
               style: TextStyle(fontSize: 12.5, color: CN.textDim),
             ),

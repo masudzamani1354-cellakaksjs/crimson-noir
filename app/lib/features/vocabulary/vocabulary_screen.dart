@@ -11,6 +11,7 @@ import '../dictionary/entry_detail_screen.dart';
 import '../dictionary/user_store.dart';
 import 'review_screen.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// Saved words, personal collections and spaced review — all offline.
 class VocabularyScreen extends StatelessWidget {
@@ -26,7 +27,7 @@ class VocabularyScreen extends StatelessWidget {
           bottom: TabBar(
             indicatorColor: CN.primary,
             labelColor: CN.text,
-            labelStyle: TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w800),
+            labelStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w800),
             tabs: [
               Tab(text: tr('واژه‌های ذخیره‌شده', '保存した単語')),
               Tab(text: tr('مجموعه‌ها', '単語帳')),
@@ -244,7 +245,7 @@ class _Collections extends StatelessWidget {
                     },
                     itemBuilder: (_) => [
                       PopupMenuItem(value: 'rename', child: Text(tr('تغییر نام', '名前を変える'))),
-                      PopupMenuItem(value: 'delete', child: Text(trp('حذف مجموعه', '単語帳を削除《さくじょ》'))),
+                      PopupMenuItem(value: 'delete', child: RubyLabel(tr('حذف مجموعه', '単語帳を削除《さくじょ》'))),
                     ],
                   ),
                 ],

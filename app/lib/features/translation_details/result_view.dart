@@ -14,6 +14,7 @@ import '../readings/mecari/mecari_widgets.dart';
 import '../study/study_entry.dart';
 import '../study/learn_widgets.dart' show FlashcardToggle;
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// One aligned pair of Japanese / Persian text (a chunk or a paragraph).
 class AlignedPair {
@@ -702,8 +703,8 @@ class _WordTableState extends State<_WordTable> {
               GoldNote(title: tr('نکات عدم‌قطعیت', 'はっきりしない点'), text: widget.result.uncertaintyFa.map((e) => '• $e').join('\n'), icon: Icons.help_outline),
             ],
             const SizedBox(height: 6),
-            Text(
-              trp('روماجی با تحلیلگر روی دستگاه محاسبه می‌شود؛ پیشنهاد مدل فقط وقتی با آن یکی نیست، جداگانه نشان داده می‌شود.', 'ローマ字は端末《たんまつ》の解析《かいせき》で計算します。モデルの案は、それと違《ちが》うときだけ別に出します。'),
+            RubyLabel(
+              tr('روماجی با تحلیلگر روی دستگاه محاسبه می‌شود؛ پیشنهاد مدل فقط وقتی با آن یکی نیست، جداگانه نشان داده می‌شود.', 'ローマ字は端末《たんまつ》の解析《かいせき》で計算します。モデルの案は、それと違《ちが》うときだけ別に出します。'),
               style: TextStyle(fontSize: 11, color: CN.textFaint),
             ),
           ],
@@ -805,7 +806,7 @@ class _WordCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 3),
             child: RichText(
               text: TextSpan(
-                style: TextStyle(fontFamily: CN.faFont, fontSize: 13.5, color: CN.text, height: 1.7),
+                style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 13.5, color: CN.text, height: 1.7),
                 children: [
                   TextSpan(
                     text: '$k: ',

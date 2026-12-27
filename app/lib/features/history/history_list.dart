@@ -9,6 +9,7 @@ import '../../core/storage/app_database.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// Searchable list of stored translations (works fully offline).
 class HistoryList extends StatefulWidget {
@@ -49,13 +50,13 @@ class _HistoryListState extends State<HistoryList> {
       await showDialog<bool>(
         context: context,
         builder: (c) => AlertDialog(
-          title: Text(trp('حذف این ترجمه؟', 'この訳を削除《さくじょ》しますか？')),
+          title: RubyLabel(tr('حذف این ترجمه؟', 'この訳を削除《さくじょ》しますか？')),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(c, false),
               child: Text(tr('انصراف', 'キャンセル'), style: TextStyle(color: CN.textDim)),
             ),
-            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(trp('حذف', '削除《さくじょ》'))),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: RubyLabel(tr('حذف', '削除《さくじょ》'))),
           ],
         ),
       ) ??

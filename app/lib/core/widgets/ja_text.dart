@@ -250,7 +250,7 @@ class FaText extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = SelectableText(
       text,
-      style: TextStyle(fontFamily: CN.faFont, fontSize: size, height: 1.9, color: color ?? CN.text, fontWeight: weight),
+      style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: size, height: 1.9, color: color ?? CN.text, fontWeight: weight),
     );
     return Directionality(
       textDirection: TextDirection.rtl,

@@ -6,6 +6,7 @@ import '../../core/models/models.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// Settings → advanced: edit the server's model order (GET/PUT /v1/router).
 /// Each model can be switched on/off and dragged; the server tries them top to bottom.
@@ -113,8 +114,8 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          trp('سرور مدل‌ها را از بالا به پایین امتحان می‌کند؛ اگر مدلی سهمیه‌اش تمام شد یا شلوغ بود، سراغ بعدی می‌رود. '
+        RubyLabel(
+          tr('سرور مدل‌ها را از بالا به پایین امتحان می‌کند؛ اگر مدلی سهمیه‌اش تمام شد یا شلوغ بود، سراغ بعدی می‌رود. '
           'مدل‌های «کم‌سهمیه» فقط حدود ۲۰ ترجمه در روز دارند و فعلاً خیلی کندند (۵۰ تا ۹۰ ثانیه)، برای همین پیش‌فرض خاموش‌اند.', 'サーバーはモデルを上から順に試します。回数の上限に来たり混んでいたりすると、次のモデルに進みます。「回数が少ない」モデルは1日 約20回しか使えず、今はとても遅《おそ》い（50〜90秒）ので、最初はオフです。'),
           style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.7),
         ),

@@ -11,6 +11,7 @@ import '../core/widgets/cn_widgets.dart';
 import '../core/mode/app_side.dart';
 import 'desktop_layout.dart';
 import 'theme.dart';
+import '../core/widgets/ruby_label.dart';
 
 class _NavItem {
   const _NavItem(this.icon, this.activeIcon, this.labelFa, this.labelJa);
@@ -69,7 +70,7 @@ class _AppShellState extends State<AppShell> {
               children: [
                 Icon(Icons.cloud_done_rounded, color: CN.accent, size: 20),
                 SizedBox(width: 10),
-                Expanded(child: Text(trp('اتصال برقرار شد؛ ترجمه‌ی در صف آماده است.', 'つながりました。翻訳《ほんやく》待ちの文の準備ができています。'))),
+                Expanded(child: RubyLabel(tr('اتصال برقرار شد؛ ترجمه‌ی در صف آماده است.', 'つながりました。翻訳《ほんやく》待ちの文の準備ができています。'))),
               ],
             ),
             action: SnackBarAction(
@@ -299,7 +300,7 @@ class _NavButton extends StatelessWidget {
             AnimatedDefaultTextStyle(
               duration: CN.fast,
               style: TextStyle(
-                fontFamily: CN.faFont,
+                fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont],
                 fontSize: 11,
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: selected ? CN.text : CN.textFaint,

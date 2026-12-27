@@ -10,6 +10,7 @@ import '../api/api_errors.dart';
 import '../connectivity/connectivity_service.dart';
 import '../services.dart';
 import '../mode/app_side.dart';
+import 'ruby_label.dart';
 
 extension Stagger on Widget {
   /// Staggered entrance: fade + rise (no scale, so tap targets keep their size), delayed by [index] (capped at 420 ms so long
@@ -452,8 +453,8 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                       children: [
                         CNLoader(size: 14, color: CN.onPrimary),
                         SizedBox(width: 12),
-                        Text(
-                          trp('در حال ترجمه…', '翻訳《ほんやく》中…'),
+                        RubyLabel(
+                          tr('در حال ترجمه…', '翻訳《ほんやく》中…'),
                           style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: CN.onPrimary),
                         ),
                       ],

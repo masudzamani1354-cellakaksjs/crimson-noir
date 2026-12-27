@@ -347,7 +347,7 @@ class KaraokeBlock extends StatelessWidget {
   }
 
   Widget _faLine(int seg, bool playing) {
-    final st = TextStyle(fontFamily: CN.faFont, fontSize: faSize, height: 1.9, color: CN.text.withValues(alpha: 0.9));
+    final st = TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: faSize, height: 1.9, color: CN.text.withValues(alpha: 0.9));
     if (segmentsFa.isEmpty || seg < 0) {
       return Directionality(textDirection: TextDirection.rtl, child: Text(persian!, style: playing ? _hl(st) : st));
     }

@@ -175,7 +175,7 @@ class _ConvWordStripState extends State<ConvWordStrip> {
               key: Key('conv-word-$i'),
               visualDensity: VisualDensity.compact,
               materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              label: Text(w.surface, style: ja ? JaText.style(size: 14) : TextStyle(fontFamily: CN.faFont, fontSize: 14)),
+              label: Text(w.surface, style: ja ? JaText.style(size: 14) : TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 14)),
               onPressed: () => showWordCard(context, w, lang: widget.lang, sentence: widget.sentence ?? widget.text),
             ),
         ]),
@@ -299,7 +299,7 @@ class _WordCardState extends State<WordCard> {
               Directionality(
                 textDirection: _ja ? TextDirection.ltr : TextDirection.rtl,
                 child: Text(_ja ? (i.headword ?? i.word) : i.word,
-                    style: _ja ? JaText.style(size: 28, weight: FontWeight.w800) : TextStyle(fontFamily: CN.faFont, fontSize: 26, fontWeight: FontWeight.w800)),
+                    style: _ja ? JaText.style(size: 28, weight: FontWeight.w800) : TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 26, fontWeight: FontWeight.w800)),
               ),
               if (_ja && i.headword != null && i.headword != i.word)
                 Text(tr('در جمله: ${i.word}', 'この文では：${i.word}'), style: TextStyle(fontSize: 12, color: CN.textDim)),
@@ -325,7 +325,7 @@ class _WordCardState extends State<WordCard> {
         if (m != null)
           Directionality(
             textDirection: _ja ? TextDirection.rtl : TextDirection.ltr,
-            child: Text(m, key: const Key('conv-word-meaning'), style: _ja ? TextStyle(fontFamily: CN.faFont, fontSize: 17, height: 1.8) : JaText.style(size: 17)),
+            child: Text(m, key: const Key('conv-word-meaning'), style: _ja ? TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 17, height: 1.8) : JaText.style(size: 17)),
           )
         else if (_aiLoading)
           const Padding(padding: EdgeInsets.all(8), child: Center(child: CircularProgressIndicator(strokeWidth: 2)))

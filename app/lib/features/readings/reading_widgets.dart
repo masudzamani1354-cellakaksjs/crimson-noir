@@ -13,6 +13,7 @@ import '../dictionary/user_store.dart';
 import 'reading_resolver.dart';
 import 'reading_senses.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// The candidates of one ambiguous word, inline in the romaji line.
 class ReadingChoices extends StatelessWidget {
@@ -159,7 +160,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
                     .fadeIn(duration: 250.ms)
                     .slideY(begin: 0.2),
                 const SizedBox(height: 4),
-                Text(trp('این واژه ${_cands.length} خوانش دارد؛ هر خوانش معنی خودش را دارد.', 'この言葉には読みが ${_cands.length} 通りあり、それぞれ意味が違《ちが》います。'), style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.7))),
+                RubyLabel(tr('این واژه ${_cands.length} خوانش دارد؛ هر خوانش معنی خودش را دارد.', 'この言葉には読みが ${_cands.length} 通りあり、それぞれ意味が違《ちが》います。'), style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.7))),
                 const SizedBox(height: 12),
                 Directionality(
                   textDirection: TextDirection.ltr,

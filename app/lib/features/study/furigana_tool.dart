@@ -342,8 +342,8 @@ class _FuriganaToolScreenState extends State<FuriganaToolScreen> {
               ),
             const SizedBox(height: 10),
             Wrap(spacing: 8, runSpacing: 8, children: [
-              OutlinedButton.icon(key: const Key('furi-copy-parens'), onPressed: () => _copy(_lines.map((l) => furiganaParens(l, _on)).join('\n'), '漢字(かんじ)'), icon: const Icon(Icons.copy_rounded, size: 18), label: const Text('漢字(かんじ)')),
-              OutlinedButton.icon(key: const Key('furi-copy-html'), onPressed: () => _copy(_lines.map((l) => furiganaHtml(l, _on)).join('<br>\n'), 'HTML <ruby>'), icon: const Icon(Icons.code_rounded, size: 18), label: const Text('HTML <ruby>')),
+              OutlinedButton.icon(key: const Key('furi-copy-parens'), onPressed: () => _copy(_lines.map((l) => furiganaParens(l, _on)).join('\n'), '漢字(かんじ)'), icon: const Icon(Icons.copy_rounded, size: 18), label: const Text('漢字(かんじ)', textDirection: TextDirection.ltr)),
+              OutlinedButton.icon(key: const Key('furi-copy-html'), onPressed: () => _copy(_lines.map((l) => furiganaHtml(l, _on)).join('<br>\n'), 'HTML <ruby>'), icon: const Icon(Icons.code_rounded, size: 18), label: const Text('HTML <ruby>', textDirection: TextDirection.ltr)),
               OutlinedButton.icon(key: const Key('furi-copy-kana'), onPressed: () => _copy(_lines.map(furiganaKana).join('\n'), L.t('فقط کانا', 'かなのみ')), icon: const Icon(Icons.text_fields_rounded, size: 18), label: Text(L.t('فقط کانا', 'かなのみ'))),
             ]),
             const SizedBox(height: 10),

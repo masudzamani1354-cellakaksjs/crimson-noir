@@ -24,6 +24,7 @@ import '../voice_service.dart';
 import 'speak.dart';
 import '../../core/platform/desktop.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// Preview of a catalog voice: its emotion's sentence, played from the bundled clip of exactly that slot × emotion when
 /// there is no effect (offline, the real voice), otherwise synthesised through the normal engine chain. It always
@@ -388,8 +389,8 @@ class _VoicePickerState extends State<VoicePicker> {
                   ),
               ]),
               const SizedBox(height: 8),
-              Text(
-                trp('افکت‌ها روی خودِ $deviceFa و رایگان ساخته می‌شوند. با صدای دانلودشده، جمله‌های آماده هم با همان صدا $onDeviceFa ساخته و ذخیره می‌شوند؛ صدای آماده‌ی جمله‌های ثابت فقط برای صداهای آماده پخش می‌شود.', 'エフェクトは端末《たんまつ》の中で無料で作ります。ダウンロードした声なら、用意された文もその声で端末《たんまつ》の中で作って保存します。決まった文の録音ずみの声は、用意された声のときだけ流れます。'),
+              RubyLabel(
+                tr('افکت‌ها روی خودِ $deviceFa و رایگان ساخته می‌شوند. با صدای دانلودشده، جمله‌های آماده هم با همان صدا $onDeviceFa ساخته و ذخیره می‌شوند؛ صدای آماده‌ی جمله‌های ثابت فقط برای صداهای آماده پخش می‌شود.', 'エフェクトは端末《たんまつ》の中で無料で作ります。ダウンロードした声なら、用意された文もその声で端末《たんまつ》の中で作って保存します。決まった文の録音ずみの声は、用意された声のときだけ流れます。'),
                 style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.7),
               ),
             ],
@@ -447,7 +448,7 @@ class _VoicePickerState extends State<VoicePicker> {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
-        child: Text(trp('صداهای دانلودشده $onDeviceFa (${faCount(voices.length)} صدا)', '端末《たんまつ》にダウンロードした声（${voices.length} 種類）'), style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
+        child: RubyLabel(tr('صداهای دانلودشده $onDeviceFa (${faCount(voices.length)} صدا)', '端末《たんまつ》にダウンロードした声（${voices.length} 種類）'), style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700)),
       ),
       _Glass(
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -684,7 +685,7 @@ class _StyleMixSectionState extends State<StyleMixSection> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(tr('ترکیب دو حالت «${cur.speaker}»', '「${cur.speaker}」の二つの気持ちを混ぜる'), style: TextStyle(fontSize: 12.5, color: CN.accentText, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text(trp('حالت دوم همین گوینده با حالت فعلی (${cur.styleFa}) روی خود $deviceFa ترکیب می‌شود.', '同じ話し手の別の気持ちを、今の気持ち（${cur.styleFa}）と端末《たんまつ》の中で混ぜます。'), style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.6)),
+            RubyLabel(tr('حالت دوم همین گوینده با حالت فعلی (${cur.styleFa}) روی خود $deviceFa ترکیب می‌شود.', '同じ話し手の別の気持ちを、今の気持ち（${cur.styleFa}）と端末《たんまつ》の中で混ぜます。'), style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.6)),
             const SizedBox(height: 6),
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final v in options)

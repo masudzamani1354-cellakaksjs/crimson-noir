@@ -18,6 +18,7 @@ import '../../core/platform/desktop.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../packs/packs_screen.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 class VoiceSettingsScreen extends StatefulWidget {
   const VoiceSettingsScreen({super.key});
@@ -51,7 +52,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(tr('بسته‌ی «${pack.titleFa}» لازم است', '「${pack.titleFa}」のパックが必要です')),
-        content: Text(trp('برای روشن کردن موتور $onDeviceFa باید این بسته (${faMb(pack.bytes)}) یک بار دانلود شود.', '端末《たんまつ》の音声エンジンを使うには、このパック（${(pack.bytes / 1048576).toStringAsFixed(1)} MB）を一度ダウンロードする必要があります。')),
+        content: RubyLabel(tr('برای روشن کردن موتور $onDeviceFa باید این بسته (${faMb(pack.bytes)}) یک بار دانلود شود.', '端末《たんまつ》の音声エンジンを使うには、このパック（${(pack.bytes / 1048576).toStringAsFixed(1)} MB）を一度ダウンロードする必要があります。')),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('بعداً', 'あとで'))),
           FilledButton(style: FilledButton.styleFrom(backgroundColor: CN.audio, foregroundColor: CN.onAudio), onPressed: () => Navigator.pop(c, true), child: Text(tr('دانلود', 'ダウンロード'))),
@@ -129,7 +130,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
             SwitchListTile(
               value: vs.prefs.phoneFallback && !_noSystemTts,
               onChanged: _noSystemTts ? null : vs.prefs.setPhoneFallback,
-              title: Text(trp('صدای جایگزین (صدای $deviceFa)', '代わりの声（端末《たんまつ》の声）')),
+              title: RubyLabel(tr('صدای جایگزین (صدای $deviceFa)', '代わりの声（端末《たんまつ》の声）')),
               subtitle: Text(_noSystemTts
                   ? tr('روی لینوکس موتور گفتار سیستمی در دسترس برنامه نیست؛ VOICEVOX روی همین کامپیوتر و صداهای آنلاین کار می‌کنند.', 'Linux では、システムの読み上げをアプリから使えません。このパソコンの VOICEVOX とオンラインの声は使えます。')
                   : trp('وقتی سهمیه تمام شود یا موتوری خطا بدهد، با صدای خود $deviceFa خوانده شود (با نشان «صدای جایگزین»).', '回数の上限に来たときや、エンジンがエラーになったときは、端末《たんまつ》の声で読みます（「代わりの声」の印がつきます）。')),
@@ -154,13 +155,13 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
               value: vs.prefs.sttGeminiFallback,
               onChanged: vs.prefs.setSttGeminiFallback,
               title: Text(tr('تبدیل صدا به متن با Gemini (پشتیبان)', 'Gemini で声を文字にする（予備）')),
-              subtitle: Text(trp('در «مکالمه» صدا با تشخیص گفتار خود $deviceFa به متن تبدیل می‌شود و فقط متن فرستاده می‌شود. '
+              subtitle: RubyLabel(tr('در «مکالمه» صدا با تشخیص گفتار خود $deviceFa به متن تبدیل می‌شود و فقط متن فرستاده می‌شود. '
                   'این گزینه فقط وقتی $deviceFa برای آن زبان تشخیص گفتار ندارد، صدای ضبط‌شده را برای Gemini می‌فرستد (پیش‌فرض: خاموش).', '「会話」では、声は端末《たんまつ》の音声認識で文字にして、文字だけを送ります。この設定は、端末《たんまつ》にその言葉の音声認識がないときだけ、録音を Gemini に送ります（最初はオフ）。')),
             ),
             SwitchListTile(
               value: vs.prefs.onDevice,
               onChanged: _shipped == true ? (v) => _setOnDevice(vs, v) : null,
-              title: Text(trp('موتور VOICEVOX $onDeviceFa', '端末《たんまつ》の VOICEVOX エンジン')),
+              title: RubyLabel(tr('موتور VOICEVOX $onDeviceFa', '端末《たんまつ》の VOICEVOX エンジン')),
               subtitle: Text(_shipped == null
                   ? '…'
                   : _shipped!
@@ -278,8 +279,8 @@ class CreditsScreen extends StatelessWidget {
           const Divider(),
           const ListTile(dense: true, title: Text('VOICEVOX CORE 0.17.1 · ONNX Runtime (VOICEVOX build) · Open JTalk dictionary'), subtitle: Text('https://voicevox.hiroshiba.jp — MIT / modified BSD; voice models under each character\'s terms')),
           ListTile(dense: true, title: Text(tr('Gemini TTS (اختیاری، آنلاین)', 'Gemini TTS（使うかは自由・オンライン）')), subtitle: Text('gemini-3.8-flash-tts · gemini-3.8-flash-lite-tts')),
-          ListTile(dense: true, title: Text(tr('فهرست گرامر JLPT', 'JLPT 文法の一覧')), subtitle: Text(trp('JLPTsensei.com (فهرست نکات N5–N1)', 'JLPTsensei.com（N5〜N1 の項目《こうもく》一覧）'))),
-          ListTile(dense: true, title: Text(tr('افکت‌ها', 'エフェクト')), subtitle: Text(trp('پردازش صدای خود برنامه (Dart DSP)، $onDeviceFa و رایگان', 'アプリ自身の音声処理（Dart DSP）。端末《たんまつ》で動き、無料'))),
+          ListTile(dense: true, title: Text(tr('فهرست گرامر JLPT', 'JLPT 文法の一覧')), subtitle: RubyLabel(tr('JLPTsensei.com (فهرست نکات N5–N1)', 'JLPTsensei.com（N5〜N1 の項目《こうもく》一覧）'))),
+          ListTile(dense: true, title: Text(tr('افکت‌ها', 'エフェクト')), subtitle: RubyLabel(tr('پردازش صدای خود برنامه (Dart DSP)، $onDeviceFa و رایگان', 'アプリ自身の音声処理（Dart DSP）。端末《たんまつ》で動き、無料'))),
           ListTile(dense: true, title: Text(tr('آیدل مجازی', 'バーチャルアイドル')), subtitle: Text(tr('صدای VOICEVOX:冥鳴ひまり (پخته و آرام)؛ هیچ صدای هاتسونه میکو یا شبیه‌سازی آن استفاده نشده است.', '声は VOICEVOX：冥鳴ひまり（大人っぽく落ち着いた声）。初音ミクの声やそのまねは使っていません。'))),
         ],
       ),

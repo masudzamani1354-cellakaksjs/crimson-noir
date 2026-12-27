@@ -16,6 +16,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../translation_details/result_view.dart';
 import 'translator_controller.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 
 class TranslatorScreen extends StatelessWidget {
@@ -34,7 +35,7 @@ class TranslatorScreen extends StatelessWidget {
               child: Icon(Icons.translate_rounded, color: CN.primary, size: 22),
             ),
             const SizedBox(width: 8),
-            Text(trp('مترجم', '翻訳《ほんやく》')),
+            RubyLabel(tr('مترجم', '翻訳《ほんやく》')),
           ],
         ),
         actions: [
@@ -451,8 +452,8 @@ class _QueuedCard extends StatelessWidget {
                   .rotate(begin: 0.03, end: -0.03, duration: 600.ms),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(
-                  trp('در صف ترجمه', '翻訳《ほんやく》待ち'),
+                child: RubyLabel(
+                  tr('در صف ترجمه', '翻訳《ほんやく》待ち'),
                   style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16, color: CN.accent),
                 ),
               ),
@@ -553,7 +554,7 @@ class QueueSheet extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: Text(trp('صف ترجمه‌ها', '翻訳《ほんやく》待ちの一覧'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                    child: RubyLabel(tr('صف ترجمه‌ها', '翻訳《ほんやく》待ちの一覧'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                   ),
                   TextButton.icon(
                     onPressed: q.items.isEmpty || q.isRunning

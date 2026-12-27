@@ -40,6 +40,7 @@ import 'conversation_logic.dart';
 import 'conversation_store.dart';
 import '../../core/mode/app_side.dart';
 import 'conversation_words.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// One message of the conversation (kept for older callers; the screen works on [ConvTurn]).
 typedef Turn = ConvTurn;
@@ -916,7 +917,7 @@ class _InputBarState extends State<_InputBar> {
       case SttOutcome.noPermission:
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(tr('اجازه‌ی میکروفون داده نشده است.', 'マイクの許可がありません。'))));
       case SttOutcome.error:
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(trp('تشخیص گفتار گوشی خطا داد (${r.error ?? ''}). دوباره بگویید یا بنویسید.', '端末《たんまつ》の音声認識がエラーになりました（${r.error ?? ''}）。もう一度話すか、文字で書いてください。'))));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: RubyLabel(tr('تشخیص گفتار گوشی خطا داد (${r.error ?? ''}). دوباره بگویید یا بنویسید.', '端末《たんまつ》の音声認識がエラーになりました（${r.error ?? ''}）。もう一度話すか、文字で書いてください。'))));
       case SttOutcome.cancelled:
         break;
     }

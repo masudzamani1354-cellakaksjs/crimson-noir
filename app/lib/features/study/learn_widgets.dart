@@ -19,7 +19,7 @@ TextDirection dirOf(String lang) => lang == 'fa' ? TextDirection.rtl : TextDirec
 
 TextStyle langStyle(String lang, {double size = 17, FontWeight weight = FontWeight.w500, Color? color}) => lang == 'ja'
     ? JaText.style(size: size, weight: weight).copyWith(color: color ?? CN.text, height: 1.7)
-    : TextStyle(fontFamily: CN.faFont, fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.9);
+    : TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.9);
 
 /// Multi-line input with a «بررسی» button; detects Japanese vs Persian.
 class LearnInputCard extends StatefulWidget {

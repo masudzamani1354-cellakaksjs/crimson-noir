@@ -10,6 +10,7 @@ import '../manga/manga_screen.dart';
 import '../translator/translator_controller.dart';
 import 'result_view.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// Full view of one stored translation (sections A–F). Works offline.
 class TranslationDetailsScreen extends StatefulWidget {
@@ -32,14 +33,14 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(trp('حذف این ترجمه؟', 'この訳を削除《さくじょ》しますか？')),
-        content: Text(trp('این مورد از تاریخچه (و علاقه‌مندی‌ها) پاک می‌شود.', '履歴《りれき》（とお気に入り）から消えます。')),
+        title: RubyLabel(tr('حذف این ترجمه؟', 'この訳を削除《さくじょ》しますか？')),
+        content: RubyLabel(tr('این مورد از تاریخچه (و علاقه‌مندی‌ها) پاک می‌شود.', '履歴《りれき》（とお気に入り）から消えます。')),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c, false),
             child: Text(tr('انصراف', 'キャンセル'), style: TextStyle(color: CN.textDim)),
           ),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(trp('حذف', '削除《さくじょ》'))),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: RubyLabel(tr('حذف', '削除《さくじょ》'))),
         ],
       ),
     );

@@ -15,6 +15,7 @@ import 'dict_widgets.dart';
 import '../../audio/widgets/fa_speak.dart';
 import 'user_store.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 class EntryDetailScreen extends StatelessWidget {
   const EntryDetailScreen({super.key, required this.entryId});
@@ -285,8 +286,8 @@ class _EntryBodyState extends State<_EntryBody> {
               if (!_loadingFa && _fa == null && _faError == null && e.hasOfflineFa)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(
-                    trp('معنی فارسی هر کاربرد در بخش «معانی» پایین آمده (ترجمه‌ی ماشینی، بدون اینترنت). برای خلاصه، یادداشت کاربرد و ترجمه‌ی نمونه‌جمله‌ها:', '使い方ごとのペルシア語の意味は、下の「意味」にあります（機械翻訳《きかいほんやく》・インターネットなし）。まとめ・使い方のメモ・例文の訳はこちら：'),
+                  child: RubyLabel(
+                    tr('معنی فارسی هر کاربرد در بخش «معانی» پایین آمده (ترجمه‌ی ماشینی، بدون اینترنت). برای خلاصه، یادداشت کاربرد و ترجمه‌ی نمونه‌جمله‌ها:', '使い方ごとのペルシア語の意味は、下の「意味」にあります（機械翻訳《きかいほんやく》・インターネットなし）。まとめ・使い方のメモ・例文の訳はこちら：'),
                     style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.6),
                   ),
                 ),

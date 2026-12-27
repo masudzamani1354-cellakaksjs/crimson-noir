@@ -180,7 +180,7 @@ class CNTheme {
         elevation: 0,
         centerTitle: true,
         foregroundColor: CN.text,
-        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
+        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
       ),
       cardTheme: CardThemeData(
         color: CN.surface,
@@ -244,7 +244,7 @@ class CNTheme {
         iconColor: CN.textDim,
         textColor: CN.text,
         selectedColor: CN.primaryText,
-        subtitleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 12.5, color: CN.textDim, height: 1.5),
+        subtitleTextStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 12.5, color: CN.textDim, height: 1.5),
       ),
       checkboxTheme: CheckboxThemeData(
         fillColor: WidgetStateProperty.resolveWith(
@@ -266,7 +266,7 @@ class CNTheme {
         thumbColor: CN.primary,
         overlayColor: CN.pressed,
         valueIndicatorColor: CN.surface,
-        valueIndicatorTextStyle: TextStyle(fontFamily: CN.faFont, color: CN.text),
+        valueIndicatorTextStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], color: CN.text),
         activeTickMarkColor: CN.text.withValues(alpha: 0.6),
         inactiveTickMarkColor: CN.text.withValues(alpha: 0.25),
         disabledActiveTrackColor: CN.textDisabled,
@@ -275,7 +275,7 @@ class CNTheme {
       popupMenuTheme: PopupMenuThemeData(
         color: CN.surface,
         surfaceTintColor: Colors.transparent,
-        textStyle: TextStyle(fontFamily: CN.faFont, color: CN.text, fontSize: 14),
+        textStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], color: CN.text, fontSize: 14),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: CN.line)),
       ),
       menuTheme: MenuThemeData(
@@ -285,7 +285,7 @@ class CNTheme {
         ),
       ),
       dropdownMenuTheme: DropdownMenuThemeData(
-        textStyle: TextStyle(fontFamily: CN.faFont, color: CN.text),
+        textStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], color: CN.text),
         menuStyle: MenuStyle(
           backgroundColor: WidgetStatePropertyAll(CN.surface),
           surfaceTintColor: WidgetStatePropertyAll(Colors.transparent),
@@ -298,8 +298,8 @@ class CNTheme {
         indicatorColor: CN.primary,
         dividerColor: CN.line,
         overlayColor: WidgetStatePropertyAll(CN.pressed),
-        labelStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w700),
-        unselectedLabelStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w500),
+        labelStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w700),
+        unselectedLabelStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w500),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: CN.surface,
@@ -331,7 +331,7 @@ class CNTheme {
           disabledBackgroundColor: CN.surfaceHigh,
           disabledForegroundColor: CN.textDisabled,
           overlayColor: CN.onPrimary,
-          textStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w700, fontSize: 15),
+          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w700, fontSize: 15),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
@@ -342,7 +342,7 @@ class CNTheme {
           disabledForegroundColor: CN.textDisabled,
           overlayColor: CN.primary,
           side: BorderSide(color: CN.text.withValues(alpha: 0.2)),
-          textStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
@@ -351,7 +351,7 @@ class CNTheme {
           foregroundColor: CN.primaryText,
           disabledForegroundColor: CN.textDisabled,
           overlayColor: CN.primary,
-          textStyle: const TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w600),
         ),
       ),
       switchTheme: SwitchThemeData(
@@ -370,7 +370,7 @@ class CNTheme {
         backgroundColor: CN.surface,
         actionTextColor: CN.accent,
         closeIconColor: CN.textDim,
-        contentTextStyle: TextStyle(fontFamily: CN.faFont, color: CN.text, fontSize: 14),
+        contentTextStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], color: CN.text, fontSize: 14),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
@@ -382,8 +382,8 @@ class CNTheme {
         surfaceTintColor: Colors.transparent,
         barrierColor: CN.bg.withValues(alpha: 0.72),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
-        contentTextStyle: TextStyle(fontFamily: CN.faFont, fontSize: 14, color: CN.text, height: 1.7),
+        titleTextStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 18, fontWeight: FontWeight.w700, color: CN.text),
+        contentTextStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 14, color: CN.text, height: 1.7),
       ),
       bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: CN.surface,
@@ -402,7 +402,7 @@ class CNTheme {
       ),
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(8)),
-        textStyle: TextStyle(fontFamily: CN.faFont, color: CN.text, fontSize: 12),
+        textStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], color: CN.text, fontSize: 12),
       ),
       chipTheme: ChipThemeData(
         backgroundColor: CN.surface,
@@ -412,7 +412,7 @@ class CNTheme {
         deleteIconColor: CN.textDim,
         secondarySelectedColor: CN.primary.withValues(alpha: 0.22),
         side: BorderSide(color: CN.line),
-        labelStyle: TextStyle(fontFamily: CN.faFont, color: CN.text, fontSize: 13),
+        labelStyle: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], color: CN.text, fontSize: 13),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
@@ -424,7 +424,7 @@ class CNTheme {
           side: WidgetStateProperty.resolveWith(
             (s) => BorderSide(color: s.contains(WidgetState.selected) ? CN.primary : CN.text.withValues(alpha: 0.12)),
           ),
-          textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: CN.faFont, fontSize: 13, fontWeight: FontWeight.w600)),
+          textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 13, fontWeight: FontWeight.w600)),
         ),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(

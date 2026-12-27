@@ -358,7 +358,7 @@ class _CopyPillState extends State<_CopyPill> {
                       widget.label,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w800, fontSize: 14.5, color: widget.foreground),
+                      style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w800, fontSize: 14.5, color: widget.foreground),
                     ),
                   ),
                 ],

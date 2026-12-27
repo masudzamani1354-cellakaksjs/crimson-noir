@@ -26,6 +26,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'slang_model.dart';
 import 'slang_store.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// The voice an entry is spoken with (see the file comment).
 VoiceSelection slangVoice(SlangEntry e) {
@@ -153,7 +154,7 @@ class _SlangScreenState extends State<SlangScreen> {
     final p = _pack;
     return Scaffold(
       appBar: AppBar(
-        title: Text(trp('اصطلاحات', 'ペルシア語《ご》のスラング')),
+        title: RubyLabel(tr('اصطلاحات', 'ペルシア語《ご》のスラング')),
         actions: [
           IconButton(
             key: const Key('slang-fav-filter'),
@@ -180,7 +181,7 @@ class _SlangScreenState extends State<SlangScreen> {
             onSelected: (v) {
               if (v == 'update') _manualCheck();
             },
-            itemBuilder: (_) => [PopupMenuItem(value: 'update', child: Text(trp('بررسی به‌روزرسانی بسته‌ها', '更新《こうしん》を確《たし》かめる')))],
+            itemBuilder: (_) => [PopupMenuItem(value: 'update', child: RubyLabel(tr('بررسی به‌روزرسانی بسته‌ها', '更新《こうしん》を確《たし》かめる')))],
           ),
         ],
       ),

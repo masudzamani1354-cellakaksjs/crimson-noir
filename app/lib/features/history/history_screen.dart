@@ -6,6 +6,7 @@ import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'history_list.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 class HistoryScreen extends StatelessWidget {
   const HistoryScreen({super.key});
@@ -14,7 +15,7 @@ class HistoryScreen extends StatelessWidget {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(trp('پاک کردن تاریخچه؟', '履歴《りれき》を消しますか？')),
+        title: RubyLabel(tr('پاک کردن تاریخچه؟', '履歴《りれき》を消しますか？')),
         content: Text(tr('همه‌ی ترجمه‌ها به‌جز علاقه‌مندی‌ها پاک می‌شوند.', 'お気に入り以外の訳が全部消えます。')),
         actions: [
           TextButton(
@@ -35,7 +36,7 @@ class HistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(trp('تاریخچه', '履歴《りれき》')),
+        title: RubyLabel(tr('تاریخچه', '履歴《りれき》')),
         actions: [
           IconButton(
             tooltip: tr('علاقه‌مندی‌ها', 'お気に入り'),
@@ -56,7 +57,7 @@ class HistoryScreen extends StatelessWidget {
           action: FilledButton.icon(
             onPressed: () => context.go('/translator'),
             icon: const Icon(Icons.translate_rounded),
-            label: Text(trp('اولین ترجمه', 'はじめての翻訳《ほんやく》')),
+            label: RubyLabel(tr('اولین ترجمه', 'はじめての翻訳《ほんやく》')),
           ),
         ),
       ),

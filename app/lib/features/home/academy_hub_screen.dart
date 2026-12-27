@@ -14,6 +14,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../study/study_entry.dart';
 import '../voice/content.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// The Academy tab (feedback 2026-12-25, item 8): two clearly labelled sections.
 ///  • «نوشتن» — hiragana, katakana, kanji and stroke practice (features/academy).
@@ -295,7 +296,7 @@ class _JaAcademy extends StatelessWidget {
     final fs = SideFeatures.forSide(AppSide.ja, SidePlace.academy);
     return Scaffold(
       key: const Key('academy-ja'),
-      appBar: AppBar(title: Text(plainRuby('ペルシア語《ご》を学《まな》ぶ')), actions: const [VoiceMenuButton(), NetIndicator(compact: true)]),
+      appBar: AppBar(title: const RubyLabel('ペルシア語《ご》を学《まな》ぶ'), actions: const [VoiceMenuButton(), NetIndicator(compact: true)]),
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [

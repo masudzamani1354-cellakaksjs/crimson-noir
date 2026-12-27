@@ -11,6 +11,7 @@ import '../packs.dart';
 import '../voice_service.dart';
 import 'speak.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 class FaSpeakButton extends StatelessWidget {
   const FaSpeakButton(this.text, {super.key, this.size = 30, String? tooltip}) : _tooltip = tooltip;
@@ -122,7 +123,7 @@ class FaVoiceSheet extends StatelessWidget {
                     ),
                   const Divider(),
                   Text(tr('با احساس (Gemini آنلاین)', '気持ちをこめて（Gemini・オンライン）'), style: title),
-                  Text(trp('تنها منبعی که در فارسی واقعاً با احساس می‌خواند. سهمیهٔ رایگانش در روز محدود است (نامحدود نیست)؛ هر جمله‌ای که یک بار ساخته شود روی گوشی و سرور می‌ماند و بار دوم سهمیه مصرف نمی‌کند. با انتخاب یک حالت، همان جمله با Gemini خوانده می‌شود.', 'ペルシア語を本当に気持ちをこめて読めるのはこれだけです。無料で使える回数は1日ごとに決まっています（無制限ではありません）。一度作った文は端末《たんまつ》とサーバーに残るので、2回目からは回数を使いません。気持ちをえらぶと、その文を Gemini で読みます。'), style: dim),
+                  RubyLabel(tr('تنها منبعی که در فارسی واقعاً با احساس می‌خواند. سهمیهٔ رایگانش در روز محدود است (نامحدود نیست)؛ هر جمله‌ای که یک بار ساخته شود روی گوشی و سرور می‌ماند و بار دوم سهمیه مصرف نمی‌کند. با انتخاب یک حالت، همان جمله با Gemini خوانده می‌شود.', 'ペルシア語を本当に気持ちをこめて読めるのはこれだけです。無料で使える回数は1日ごとに決まっています（無制限ではありません）。一度作った文は端末《たんまつ》とサーバーに残るので、2回目からは回数を使いません。気持ちをえらぶと、その文を Gemini で読みます。'), style: dim),
                   for (final v in kGeminiFaVoices)
                     ListTile(
                       dense: true,

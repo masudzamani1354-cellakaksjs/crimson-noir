@@ -10,6 +10,7 @@ import '../../app/theme.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 const _anim = Duration(milliseconds: 300);
 
@@ -131,7 +132,7 @@ class _Tabs extends StatelessWidget {
                       child: AnimatedDefaultTextStyle(
                         duration: _anim,
                         style: TextStyle(
-                          fontFamily: CN.faFont,
+                          fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont],
                           fontWeight: c == value ? FontWeight.w800 : FontWeight.w600,
                           color: c == value ? CN.onPrimary : CN.textDim,
                           fontSize: 14,
@@ -221,7 +222,7 @@ class _ThemeCard extends StatelessWidget {
                               textDirection: TextDirection.ltr,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontFamily: CN.faFont, fontWeight: FontWeight.w800, fontSize: 14.5, color: t.textPrimary),
+                              style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w800, fontSize: 14.5, color: t.textPrimary),
                             ),
                             const SizedBox(height: 8),
                             Row(
@@ -354,7 +355,7 @@ class ThemePreview extends StatelessWidget {
                           child: FilledButton(
                             onPressed: () {},
                             style: FilledButton.styleFrom(backgroundColor: CN.primary, foregroundColor: CN.onPrimary, padding: EdgeInsets.zero),
-                            child: Text(trp('ترجمه کن', '翻訳《ほんやく》する')),
+                            child: RubyLabel(tr('ترجمه کن', '翻訳《ほんやく》する')),
                           ),
                         ),
                       ),
