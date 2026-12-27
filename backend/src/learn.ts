@@ -28,7 +28,7 @@ import { CRUDE_EXAMPLES, newMasks, UNCENSORED_RULE } from "./uncensored";
 import { sha256Hex } from "./util";
 
 /** Bump when a learn prompt/shape changes (invalidates the KV cache of these features only). */
-export const LEARN_VERSION = "l2";
+export const LEARN_VERSION = "l3";
 export const LEARN_FEATURES = ["split", "deep", "tone", "dna", "finglish"] as const;
 export type LearnFeature = (typeof LEARN_FEATURES)[number];
 export type Lang = "ja" | "fa";
@@ -392,18 +392,28 @@ Return ONLY one JSON object:
 }
 
 function finglishPrompt(i: LearnInput): Prompt {
-  const system = `You write Finglish (the standard Iranian Latin romanization) for Persian text, word by word, exactly as each word is pronounced in this text (colloquial words as spoken, ezafe as "-e"/"-ye").
+  const system = `You write, for every Persian word of a text, (1) its Finglish (the standard Iranian Latin romanization) exactly as it is pronounced in this text (colloquial words as spoken, ezafe as "-e"/"-ye"), and (2) the SAME word fully vocalized with Arabic-script diacritics (اِعراب / حرکت‌گذاری) so a learner can read it aloud.
+
+VOCALIZATION RULES
+- "vocalized" = the word with EXACTLY the same letters in the same order (never add, drop, or change a letter, never change ZWNJ), plus diacritics: fatha َ (a), kasra ِ (e), damma ُ (o), sukun ْ (no vowel, optional), tashdid ّ (doubled consonant), tanvin ً only where Persian really uses it (e.g. حتماً). The ezafe of this sentence is a kasra on the last letter (or written ی as already in the text).
+- The vowels you mark must agree with your Finglish for the same word.
+- "certain": true only when the pronunciation of this word in THIS sentence is unambiguous for a native speaker. If the word can be read in two ways that change its meaning or form (e.g. کرد kard/kord, مهر mehr/mohr, سر sar/ser) and the sentence does not decide it, set "certain": false — never guess.
 
 ${UNCENSORED_RULE}
 
 ${ORTHO}`;
   const user = `<<<TEXT\n${i.text}\nTEXT>>>
 
-For EVERY Persian word of TEXT in order (punctuation excluded; a word joined by ZWNJ such as می‌خوام is ONE word), give {"fa": the word copied exactly, "finglish": its Finglish}.
-Return ONLY one JSON object: {"words":[{"fa":"...","finglish":"..."}]}`;
+For EVERY Persian word of TEXT in order (punctuation excluded; a word joined by ZWNJ such as می‌خوام is ONE word), give {"fa": the word copied exactly, "finglish": its Finglish, "vocalized": the word with diacritics, "certain": true|false}.
+Return ONLY one JSON object: {"words":[{"fa":"...","finglish":"...","vocalized":"...","certain":true}]}`;
   const schema = {
     type: "OBJECT",
-    properties: { words: { type: "ARRAY", items: { type: "OBJECT", properties: { fa: { type: "STRING" }, finglish: { type: "STRING" } }, required: ["fa", "finglish"] } } },
+    properties: {
+      words: {
+        type: "ARRAY",
+        items: { type: "OBJECT", properties: { fa: { type: "STRING" }, finglish: { type: "STRING" }, vocalized: { type: "STRING" }, certain: { type: "BOOLEAN" } }, required: ["fa", "finglish", "vocalized", "certain"] },
+      },
+    },
     required: ["words"],
   };
   return { system, user, schema };
@@ -652,21 +662,76 @@ export function parseDna(i: LearnInput, text: string) {
   };
 }
 
+const HARAKAT = /[\u064B-\u0652\u0670]/g;
+
+/** The Persian word without diacritics (and without tatweel), Arabic yeh/kaf folded — for the "same letters" check. */
+export function stripHarakat(s: string): string {
+  return fold(s).replace(HARAKAT, "").replace(/\u0640/g, "").replace(/ /g, "\u200c");
+}
+
+/**
+ * Vocalization accepted only when (1) its letters are exactly the word's letters, and (2) the short vowels it marks
+ * appear, in the same order, among the vowels of the checked Finglish (fatha → a, kasra → e/i, damma → o/u; a tashdid
+ * needs a doubled consonant in the Finglish). Anything else is treated as uncertain and not shown.
+ */
+export function vocalizationMatches(word: string, vocalized: string, finglish: string | null): boolean {
+  if (!vocalized || !finglish) return false;
+  if (stripHarakat(vocalized) !== stripHarakat(word)) return false;
+  // tashdid needs a doubled consonant in the Finglish
+  if (vocalized.includes("\u0651") && !/([b-df-hj-np-tv-z])\1/i.test(finglish.replace(/[^a-z]/gi, ""))) return false;
+  // vowel tokens predicted by the vocalized word, in order: [allowed first letters of the Finglish vowel run, required]
+  const toks: [string, boolean][] = [];
+  const chars = [...fold(vocalized)];
+  for (let k = 0; k < chars.length; k++) {
+    const c = chars[k];
+    const markedNext = /[\u064E-\u0650]/.test(chars[k + 1] ?? "") || (chars[k + 1] === "\u0651" && /[\u064E-\u0650]/.test(chars[k + 2] ?? ""));
+    if (c === "\u064E") toks.push(["a", true]);
+    else if (c === "\u0650") toks.push(["ei", true]);
+    else if (c === "\u064F") toks.push(["ou", true]);
+    else if (c === "\u064B") toks.push(["a", true]);
+    else if (c === "آ") toks.push(["a", true]);
+    else if (c === "ا") toks.push(k === 0 || chars[k - 1] === " " ? ["aeiou", false] : ["a", true]);
+    else if (c === "و" && !markedNext) toks.push(["ou", false]);
+    else if (c === "ی" && !markedNext) toks.push(["ie", false]);
+    else if (c === "ه" && k === chars.length - 1) toks.push(["ea", false]);
+  }
+  const runs = finglish.toLowerCase().match(/[aeiou]+/g) ?? [];
+  // DP: every required token matches its own run in order; runs may stay unmatched (vowels the marks leave out)
+  const memo = new Map<string, boolean>();
+  const go = (t: number, r: number): boolean => {
+    if (t === toks.length) return true;
+    const key = `${t},${r}`;
+    const m = memo.get(key);
+    if (m !== undefined) return m;
+    const [ok, req] = toks[t];
+    let res = !req && go(t + 1, r);
+    for (let x = r; !res && x < runs.length; x++) if (ok.includes(runs[x][0]) && go(t + 1, x + 1)) res = true;
+    memo.set(key, res);
+    return res;
+  };
+  return go(0, 0);
+}
+
 export function parseFinglish(i: LearnInput, text: string) {
   const j = parseModelJson(text);
   if (!j) return undefined;
   let cursor = 0;
-  const words: { fa: string; s: [number, number]; finglish: string | null }[] = [];
+  const words: { fa: string; s: [number, number]; finglish: string | null; vocalized: string | null; uncertain: boolean }[] = [];
   for (const w of asArray(j.words)) {
     const fa = asString((w as any)?.fa).trim();
     if (!fa || !FA_RE.test(fa)) continue;
     const at = findSpan(i.text, fa, cursor);
     if (at < 0 || at < cursor) continue;
     cursor = at + fa.length;
-    words.push({ fa: i.text.slice(at, at + fa.length), s: [at, at + fa.length], finglish: checkedFinglish(fa, (w as any)?.finglish) });
+    const orig = i.text.slice(at, at + fa.length);
+    const fin = checkedFinglish(fa, (w as any)?.finglish);
+    const voc = asString((w as any)?.vocalized).trim();
+    const certain = (w as any)?.certain === true;
+    const ok = certain && vocalizationMatches(orig, voc, fin);
+    words.push({ fa: orig, s: [at, at + fa.length], finglish: fin, vocalized: ok ? voc : null, uncertain: !ok });
   }
   if (!words.length) return undefined;
-  return { words, rejected: words.filter((w) => w.finglish === null).length };
+  return { words, rejected: words.filter((w) => w.finglish === null).length, uncertain: words.filter((w) => w.uncertain).length };
 }
 
 export function parseLearn(i: LearnInput, text: string): Record<string, unknown> | undefined {

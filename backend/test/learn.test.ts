@@ -14,6 +14,8 @@ import {
   parseFinglish,
   parseSplit,
   parseTone,
+  stripHarakat,
+  vocalizationMatches,
   TONE_REGISTERS,
   validateLearn,
   type LearnInput,
@@ -301,12 +303,37 @@ describe("sentence DNA", () => {
   });
 });
 
-describe("finglish feature", () => {
+describe("finglish + harakat feature (Persian side of the furigana tool)", () => {
   it("one Finglish per Persian word, offsets exact, wrong ones null", () => {
     const S = "سلام، چطوری عزیزم؟";
-    const r = parseFinglish(inp("finglish", S, "ja"), JSON.stringify({ words: [{ fa: "سلام", finglish: "salam" }, { fa: "چطوری", finglish: "chetori" }, { fa: "عزیزم", finglish: "khoobam" }] }))!;
+    const r = parseFinglish(inp("finglish", S, "ja"), JSON.stringify({ words: [
+      { fa: "سلام", finglish: "salam", vocalized: "سَلام", certain: true },
+      { fa: "چطوری", finglish: "chetori", vocalized: "چِطوری", certain: true },
+      { fa: "عزیزم", finglish: "khoobam", vocalized: "عَزیزَم", certain: true },
+    ] }))!;
     expect(r.words.map((w) => [S.slice(w.s[0], w.s[1]), w.finglish])).toEqual([["سلام", "salam"], ["چطوری", "chetori"], ["عزیزم", null]]);
     expect(r.rejected).toBe(1);
+    expect(r.words.map((w) => w.vocalized)).toEqual(["سَلام", "چِطوری", null]); // no checked Finglish → no harakat
+    expect(r.words[2].uncertain).toBe(true);
+  });
+  it("harakat kept only with the same letters, matching vowels, and certainty", () => {
+    expect(vocalizationMatches("معلم", "مُعَلِّم", "mo'allem")).toBe(true);
+    expect(vocalizationMatches("کتاب", "کِتاب", "ketab")).toBe(true);
+    expect(vocalizationMatches("کتاب", "کَتاب", "ketab")).toBe(false); // fatha but Finglish says e
+    expect(vocalizationMatches("کتاب", "کِتابی", "ketabi")).toBe(false); // a letter added
+    expect(vocalizationMatches("معلم", "مُعَلِم", "mo'alem")).toBe(true);
+    expect(vocalizationMatches("معلم", "مُعَلِّم", "mo'alem")).toBe(false); // tashdid without a doubled consonant
+    expect(vocalizationMatches("می‌خوام", "می‌خوام", "mikham")).toBe(true);
+    expect(stripHarakat("بِسْمِ")).toBe("بسم");
+    const S = "کرد";
+    const r = parseFinglish(inp("finglish", S, "ja"), JSON.stringify({ words: [{ fa: "کرد", finglish: "kard", vocalized: "کَرد", certain: false }] }))!;
+    expect(r.words[0]).toMatchObject({ vocalized: null, uncertain: true, finglish: "kard" });
+    expect(r.uncertain).toBe(1);
+  });
+  it("the prompt forbids guessing: ambiguous words must be marked uncertain", () => {
+    const p = buildLearnPrompt(inp("finglish", "کرد", "ja"));
+    expect(p.system).toContain("never guess");
+    expect(p.system).toContain("EXACTLY the same letters");
   });
 });
 
@@ -330,7 +357,7 @@ describe("POST /v1/learn", () => {
     expect(b.body.cached).toBe(true);
     expect(n).toBe(1);
     const key = await learnCacheKey(validateLearn(req) as LearnInput);
-    expect(key.startsWith("learn:l2:deep:")).toBe(true);
+    expect(key.startsWith("learn:l3:deep:")).toBe(true);
     expect(await env.CN_KV.get(key)).toBeTruthy();
     // another feature for the same text is a different cache entry
     const c = await call(env, g.fetchFn, "POST", "/v1/learn", { ...req, feature: "tone" }, token);

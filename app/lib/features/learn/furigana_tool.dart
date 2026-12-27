@@ -259,7 +259,7 @@ class _FuriganaToolScreenState extends State<FuriganaToolScreen> {
     final unknown = all.where((t) => t.unknown).length;
     final ambiguous = all.where((t) => t.ambiguous).length;
     return Scaffold(
-      appBar: AppBar(title: Text(L.t('فوریگانا ساز', 'ふりがなジェネレーター'))),
+      appBar: AppBar(title: Text(L.t('فوریگانا ساز / حرکت‌گذاری', 'ふりがな・ペルシア語母音記号'))),
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
@@ -432,87 +432,139 @@ class FuriLine extends StatelessWidget {
   }
 }
 
-/// Persian text with checked Finglish above each word (online once, then kept on the device).
-class _PersianFinglish extends StatelessWidget {
+/// Persian side (parity with furigana, for Japanese learners): each Persian word with its checked Finglish above it
+/// and, optionally, written with harakat (fatha / kasra / damma / tashdid). Harakat are shown only when the server
+/// verified them (same letters, vowels agreeing with the checked Finglish, and the model sure of the reading in this
+/// sentence); a word that can be read two ways here is marked uncertain and stays unvocalized — never guessed.
+class _PersianFinglish extends StatefulWidget {
   const _PersianFinglish({required this.text});
   final String text;
   @override
-  Widget build(BuildContext context) => LearnLoader(
-        key: ValueKey('fin:$text'),
-        feature: 'finglish',
-        text: text,
-        lang: 'fa',
-        skeletonLines: 3,
-        builder: (context, r) {
-          final words = jl(r.json['words']);
-          final byStart = <int, (int, String?)>{};
-          for (final w in words) {
-            final s = jspan(w['s']);
-            if (s == null || s.$1 < 0 || s.$2 > text.length) continue;
-            byStart[s.$1] = (s.$2, w['finglish'] as String?);
-          }
-          final spans = <InlineSpan>[];
-          final faStyle = langStyle('fa', size: 20, weight: FontWeight.w600);
-          final finStyle = TextStyle(fontSize: 12, color: CN.accentText, fontWeight: FontWeight.w700, height: 1.1, letterSpacing: 0.3);
-          var i = 0;
-          final plain = StringBuffer();
-          void flush() {
-            if (plain.isEmpty) return;
-            spans.add(TextSpan(text: plain.toString(), style: faStyle));
-            plain.clear();
-          }
+  State<_PersianFinglish> createState() => _PersianFinglishState();
+}
 
-          while (i < text.length) {
-            final w = byStart[i];
-            if (w == null) {
-              plain.write(text[i]);
-              i++;
-              continue;
-            }
-            flush();
-            final word = text.substring(i, w.$1);
-            spans.add(WidgetSpan(
-              alignment: PlaceholderAlignment.bottom,
+class _PersianFinglishState extends State<_PersianFinglish> {
+  bool _fin = true;
+  bool _harakat = true;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = widget.text;
+    return LearnLoader(
+      key: ValueKey('fin:$text'),
+      feature: 'finglish',
+      text: text,
+      lang: 'fa',
+      skeletonLines: 3,
+      builder: (context, r) {
+        final words = jl(r.json['words']);
+        final byStart = <int, Map<String, dynamic>>{};
+        for (final w in words) {
+          final s = jspan(w['s']);
+          if (s == null || s.$1 < 0 || s.$2 > text.length) continue;
+          byStart[s.$1] = {...w, 'end': s.$2};
+        }
+        final spans = <InlineSpan>[];
+        final faStyle = langStyle('fa', size: 21, weight: FontWeight.w600);
+        final finStyle = TextStyle(fontSize: 12, color: CN.accentText, fontWeight: FontWeight.w700, height: 1.1, letterSpacing: 0.3);
+        final plain = StringBuffer();
+        void flush() {
+          if (plain.isEmpty) return;
+          spans.add(TextSpan(text: plain.toString(), style: faStyle));
+          plain.clear();
+        }
+
+        var i = 0;
+        final vocalizedOut = StringBuffer();
+        while (i < text.length) {
+          final w = byStart[i];
+          if (w == null) {
+            plain.write(text[i]);
+            vocalizedOut.write(text[i]);
+            i++;
+            continue;
+          }
+          flush();
+          final end = w['end'] as int;
+          final word = text.substring(i, end);
+          final voc = w['vocalized'] as String?;
+          final uncertain = w['uncertain'] == true;
+          final shown = _harakat && voc != null ? voc : word;
+          vocalizedOut.write(voc ?? word);
+          spans.add(WidgetSpan(
+            alignment: PlaceholderAlignment.bottom,
+            child: GestureDetector(
+              onTap: uncertain ? () => showCnSnack(context, L.t('خوانش این واژه در این جمله قطعی نیست؛ حرکت‌گذاری نشد.', 'この文ではこの語の読みが確定しないため、母音記号を付けていません。'), icon: Icons.help_outline_rounded, color: CN.candidate) : null,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 1),
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  Text(w.$2 ?? ' ', style: finStyle, textDirection: TextDirection.ltr),
-                  Text(word, style: faStyle),
+                  if (_fin) Text((w['finglish'] as String?) ?? ' ', style: finStyle, textDirection: TextDirection.ltr),
+                  Text(
+                    shown,
+                    style: faStyle.copyWith(
+                      color: uncertain && _harakat ? CN.candidate : null,
+                      decoration: uncertain && _harakat ? TextDecoration.underline : null,
+                      decorationStyle: TextDecorationStyle.dotted,
+                      decorationColor: CN.candidate,
+                    ),
+                  ),
                 ]),
               ),
-            ));
-            i = w.$1;
-          }
-          flush();
-          final rejected = (r.json['rejected'] as num?)?.toInt() ?? 0;
-          final fin = [for (final w in words) w['finglish'] as String? ?? '…'].join(' ');
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Container(
-              padding: const EdgeInsets.all(16),
-              decoration: CN.card(radius: 20),
-              child: Directionality(textDirection: TextDirection.rtl, child: Text.rich(TextSpan(children: spans), key: const Key('finglish-ruby'))),
             ),
-            const SizedBox(height: 10),
-            Row(children: [
-              LangSpeakButton(text, 'fa'),
-              const SizedBox(width: 8),
-              OutlinedButton.icon(
-                onPressed: () {
-                  Clipboard.setData(ClipboardData(text: fin));
-                  showCnSnack(context, L.t('فینگلیش کپی شد', 'コピーしました'), icon: Icons.copy_rounded, color: CN.accent);
-                },
-                icon: const Icon(Icons.copy_rounded, size: 18),
-                label: Text(L.t('کپی فینگلیش', 'フィングリッシュをコピー')),
-              ),
-            ]),
-            const SizedBox(height: 8),
-            GoldNote(
-              text: L.t(
-                'فینگلیش هر واژه با حروفِ همان واژه‌ی فارسی بررسی شده (صامت‌ها)؛ ${rejected > 0 ? '${faDigits(rejected)} مورد که جور نبود نشان داده نمی‌شود. ' : ''}مصوت‌های کوتاه در خط فارسی نوشته نمی‌شوند، پس آن‌ها از تلفظ رایج آمده‌اند.',
-                '各語のフィングリッシュはペルシア文字の子音と照合済み${rejected > 0 ? '（不一致 $rejected 件は非表示）' : ''}。短母音は文字に書かれないため、一般的な発音に基づきます。',
-              ),
+          ));
+          i = end;
+        }
+        flush();
+        final rejected = (r.json['rejected'] as num?)?.toInt() ?? 0;
+        final unsure = (r.json['uncertain'] as num?)?.toInt() ?? words.where((w) => w['uncertain'] == true).length;
+        final fin = [for (final w in words) w['finglish'] as String? ?? '…'].join(' ');
+        return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            FilterChip(key: const Key('fa-toggle-finglish'), selected: _fin, label: Text(L.t('فینگلیش', 'フィングリッシュ')), onSelected: (v) => setState(() => _fin = v)),
+            FilterChip(key: const Key('fa-toggle-harakat'), selected: _harakat, label: Text(L.t('حرکت‌گذاری (اِعراب)', '母音記号（ハラカート）')), onSelected: (v) => setState(() => _harakat = v)),
+          ]),
+          const SizedBox(height: 10),
+          Container(
+            padding: const EdgeInsets.all(16),
+            decoration: CN.card(radius: 20),
+            child: Directionality(textDirection: TextDirection.rtl, child: Text.rich(TextSpan(children: spans), key: const Key('finglish-ruby'))),
+          ),
+          const SizedBox(height: 10),
+          Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
+            LangSpeakButton(text, 'fa'),
+            OutlinedButton.icon(
+              key: const Key('fa-copy-finglish'),
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: fin));
+                showCnSnack(context, L.t('فینگلیش کپی شد', 'コピーしました'), icon: Icons.copy_rounded, color: CN.accent);
+              },
+              icon: const Icon(Icons.copy_rounded, size: 18),
+              label: Text(L.t('کپی فینگلیش', 'フィングリッシュをコピー')),
             ),
-          ]);
-        },
-      );
+            OutlinedButton.icon(
+              key: const Key('fa-copy-harakat'),
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: vocalizedOut.toString()));
+                showCnSnack(context, L.t('متن حرکت‌دار کپی شد', '母音記号付きをコピーしました'), icon: Icons.copy_rounded, color: CN.accent);
+              },
+              icon: const Icon(Icons.text_fields_rounded, size: 18),
+              label: Text(L.t('کپی با حرکت', '母音記号付きでコピー')),
+            ),
+          ]),
+          const SizedBox(height: 8),
+          if (unsure > 0)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: GoldNote(icon: Icons.help_outline_rounded, text: L.t('${faDigits(unsure)} واژه در این جمله دو خوانش ممکن دارد یا بررسی نشد؛ با رنگ جدا علامت خورده و حرکت‌گذاری نشده (حدس زده نمی‌شود).', '$unsure 語は読みが確定しない、または検証できなかったため、色付きで示し母音記号は付けていません（推測しません）。')),
+            ),
+          GoldNote(
+            text: L.t(
+              'فینگلیش و حرکت‌ها با حروفِ همان واژه بررسی شده‌اند؛ ${rejected > 0 ? '${faDigits(rejected)} فینگلیش که جور نبود نشان داده نمی‌شود. ' : ''}حرکت فقط وقتی گذاشته می‌شود که با فینگلیش هم‌خوان باشد. بار اول اینترنت لازم است؛ بعد روی دستگاه می‌ماند.',
+              'フィングリッシュと母音記号は各語の文字と照合済み${rejected > 0 ? '（不一致 $rejected 件は非表示）' : ''}。母音記号はフィングリッシュと一致する場合のみ付けます。初回のみネット接続が必要で、その後は端末に保存されます。',
+            ),
+          ),
+        ]);
+      },
+    );
+  }
 }
