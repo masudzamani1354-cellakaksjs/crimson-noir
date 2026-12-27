@@ -8,9 +8,11 @@ name: irodori-pack
 
 on:
   # a push to irodori-pilot/** runs a short pilot (1 shard, 3 lines) to measure CPU time and check the pipeline;
-  # a push to irodori-full/** runs the whole set in 4 shards (workflow_dispatch needs the file on the default branch)
+  # a push to irodori-full/** runs the whole set in 4 shards (workflow_dispatch needs the file on the default branch);
+  # a push to irodori-fix/** regenerates only the lines in tools/irodori/fix_ids.txt as part 'fix' of the 4-shard
+  # set (it replaces their earlier verdicts in the merge)
   push:
-    branches: ['irodori-pilot/**', 'irodori-full/**']
+    branches: ['irodori-pilot/**', 'irodori-full/**', 'irodori-fix/**']
     paths: ['tools/irodori/**', '.github/workflows/irodori-pack.yml']
   workflow_dispatch:
     inputs:
@@ -32,9 +34,10 @@ permissions:
 
 env:
   SET: ${{ inputs.set || 'dialogues' }}
-  SHARDS: ${{ inputs.shards || (startsWith(github.ref, 'refs/heads/irodori-full/') && '4' || '1') }}
+  SHARDS: ${{ inputs.shards || ((startsWith(github.ref, 'refs/heads/irodori-full/') || startsWith(github.ref, 'refs/heads/irodori-fix/')) && '4' || '1') }}
+  FIX: ${{ startsWith(github.ref, 'refs/heads/irodori-fix/') && '1' || '' }}
   ONLY: ${{ inputs.only || '' }}
-  LIMIT: ${{ inputs.limit || (startsWith(github.ref, 'refs/heads/irodori-full/') && '0' || '3') }}
+  LIMIT: ${{ inputs.limit || ((startsWith(github.ref, 'refs/heads/irodori-full/') || startsWith(github.ref, 'refs/heads/irodori-fix/')) && '0' || '3') }}
   IRODORI_SHA: f3c7855777276a46fc8114034226fb2288b53424  # Aratako/Irodori-TTS main, 2026-12-25 (v5 code, MIT)
   TAG: packs-irodori-v1
 
@@ -51,6 +54,8 @@ jobs:
           import json, os
           n = int(os.environ["SHARDS"]); only = os.environ["ONLY"].strip()
           ks = [int(x) for x in only.split(",") if x.strip()] if only else list(range(n))
+          if os.environ.get("FIX"):
+              ks = ["fix"]
           print("shards=" + json.dumps(ks))
           lim = int(os.environ["LIMIT"])
           print(f"prefix=irodori-{os.environ['SET']}-n{n}" + (f"-pilot{lim}" if lim else ""))
@@ -90,8 +95,13 @@ jobs:
           PYTHONPATH: /tmp/irodori
           HF_HUB_DISABLE_PROGRESS_BARS: '1'
         run: |
-          /tmp/irodori/.venv/bin/python tools/irodori/gen_pack.py --set "$SET" --shard "${{ matrix.shard }}/$SHARDS" \
-            --limit "$LIMIT" --out "out/shard-${{ matrix.shard }}"
+          if [ "${{ matrix.shard }}" = "fix" ]; then
+            /tmp/irodori/.venv/bin/python tools/irodori/gen_pack.py --set "$SET" --shard 0/1 \
+              --ids "$(grep -v '^#' tools/irodori/fix_ids.txt | tr -s ' \n' ',' | sed 's/^,//;s/,$//')" --out "out/shard-fix"
+          else
+            /tmp/irodori/.venv/bin/python tools/irodori/gen_pack.py --set "$SET" --shard "${{ matrix.shard }}/$SHARDS" \
+              --limit "$LIMIT" --out "out/shard-${{ matrix.shard }}"
+          fi
       - name: Upload the part to the release
         if: always()
         env:
@@ -120,7 +130,8 @@ jobs:
           missing=""
           for k in $(seq 0 $((SHARDS-1))); do [ -f "parts/shard-$k/index.json" ] || missing="$missing $k"; done
           echo "missing shards:${missing:- none}" | tee -a "$GITHUB_STEP_SUMMARY"
-          python3 tools/irodori/gen_pack.py --merge parts/shard-*/ --out "pack/irodori-$SET"
+          # numbered shards first, the 'fix' part last (its verdicts replace the earlier ones)
+          python3 tools/irodori/gen_pack.py --merge $(ls -d parts/shard-[0-9]*/ | sort -V) $(ls -d parts/shard-fix/ 2>/dev/null) --out "pack/irodori-$SET"
           cat "pack/irodori-$SET/stats.md" >> "$GITHUB_STEP_SUMMARY"
           cp "pack/irodori-$SET/stats.md" "$PREFIX-stats.md"
           cp "pack/irodori-$SET/log.jsonl" "$PREFIX-log.jsonl"

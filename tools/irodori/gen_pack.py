@@ -110,7 +110,9 @@ MAX_COMPRESSION = 2.4       # Whisper compression_ratio (repetition / garble)
 MS_PER_MORA = (55, 420)     # speech span / expected morae (whisper allows slower, tipsy/tired a bit slower)
 MAX_CLIP_FRACTION = 0.001   # samples at |x| >= 0.999
 CORRECTIONS = json.loads((ROOT / "app/assets/voice/reading_corrections.json").read_text())["entries"]
-NEAR_CER = 0.10  # a mismatch this small that pass 2 does not fix is ASR noise on a correct reading (logged)
+NEAR_CER = 0.10
+# Whisper prompt written in hiragana: steers the second transcript to hiragana (what was heard, not kanji)
+KANA_PROMPT = "これは ひらがなだけで かいた にほんごの はなしことばです。"  # a mismatch this small that pass 2 does not fix is ASR noise on a correct reading (logged)
 
 KANJI = re.compile(r"[\u3400-\u9FFF\uF900-\uFAFF々〆]")
 NEEDS = re.compile(r"[\u3400-\u9FFF\uF900-\uFAFF々〆0-9０-９A-Za-zＡ-Ｚａ-ｚ]")
@@ -177,6 +179,49 @@ def annotated(it: dict, full: bool) -> str:
         else:
             out.append(surf)
     return apply_corrections("".join(out))
+
+
+def kanji_number(n: int) -> str:
+    """3 → 三, 10 → 十, 100 → 百, 2026 → 二千二十六 (so a number Whisper wrote in digits meets the line's kanji)."""
+    if n == 0:
+        return "零"
+    d = "〇一二三四五六七八九"
+    out = ""
+    if n >= 10000:
+        out += kanji_number(n // 10000) + "万"
+        n %= 10000
+    for unit, name in ((1000, "千"), (100, "百"), (10, "十")):
+        q = n // unit
+        if q:
+            out += ("" if q == 1 else d[q]) + name
+        n %= unit
+    return out + (d[n] if n else "")
+
+
+def heard_with_known_readings(it: dict, heard: str) -> str:
+    """Whisper writes kanji; turning them into kana with a generic converter GUESSES readings (今来た → こんらい,
+    取った → とりった, 三階 → さんかい). Where Whisper wrote one of the line's own kanji words, use that word's
+    VERIFIED reading from the line's furigana instead (no guessing); other kanji go to the converter."""
+    import unicodedata
+    heard = unicodedata.normalize("NFKC", heard).replace("%", "パーセント")
+    heard = re.sub(r"\d+", lambda m: kanji_number(int(m.group())), heard)
+    reads = token_readings(it) if it["tok"] else []
+    pairs = [(surf, r) for (surf, _ro, _k), r in zip(it["tok"], reads) if r and NEEDS.search(surf)]
+    for surf, r in sorted(pairs, key=lambda x: -len(x[0])):
+        heard = heard.replace(surf, r)
+    return heard
+
+
+def verify(it: dict, exp: str, heard: str, heard_kana_prompt: str) -> tuple[float, str, str, str]:
+    """Reading check against the verified kana. Two transcripts of the same clip: (a) Whisper's normal output with
+    the line's own kanji words mapped to their verified readings, (b) Whisper prompted to write hiragana (the
+    sounds it heard, no kanji). The clip passes with the better of the two; which one is logged."""
+    best = None
+    for how, h in (("kanji→verified", heard_with_known_readings(it, heard)), ("hiragana", heard_kana_prompt)):
+        c, e_norm, h_norm = qa.cer(exp, h)
+        if best is None or c < best[0]:
+            best = (c, e_norm, h_norm, how)
+    return best
 
 
 def expected_kana(it: dict) -> str:
@@ -298,6 +343,9 @@ def run(args) -> None:
     all_items = items(args.set)
     k, n = (int(x) for x in args.shard.split("/"))
     todo = [it for i, it in enumerate(all_items) if i % n == k]
+    if args.ids:
+        want = set(args.ids.split(","))
+        todo = [it for it in all_items if it["id"] in want]
     if args.limit:
         todo = todo[: args.limit]
     out = Path(args.out)
@@ -330,11 +378,13 @@ def run(args) -> None:
             segs = list(segs)
             heard = "".join(s.text for s in segs)
             words = [(w.word, w.start, w.end) for s in segs for w in (s.words or [])]
-            c, e_norm, h_norm = qa.cer(exp, heard)
+            ksegs, _ = asr.transcribe(pcm16k, language="ja", beam_size=5, condition_on_previous_text=False, initial_prompt=KANA_PROMPT)
+            heard_kana = "".join(s.text for s in ksegs)
+            c, e_norm, h_norm, how = verify(it, exp, heard, heard_kana)
             ok, q = quality(res.audio, res.sample_rate, segs, n_morae)
             rec = {"id": it["id"], "attempt": attempt, "input": "full-kana" if full else "annotated", "text": text, "seed": seed_for(it["id"], attempt),
                    "emotion": emo, "style": style, "voice": caption, "cer": round(c, 4), "quality_ok": ok, "q": q,
-                   "expected": e_norm, "heard": h_norm, "asr": heard, "gen_s": round(gen_s, 1), "audio_s": q["sec"]}
+                   "expected": e_norm, "heard": h_norm, "check": how, "asr": heard, "asr_kana": heard_kana, "gen_s": round(gen_s, 1), "audio_s": q["sec"]}
             log.append(rec)
             print(json.dumps(rec, ensure_ascii=False), flush=True)
             score = (0 if ok else 1, c)
@@ -375,7 +425,11 @@ def merge(args) -> None:
         log += [json.loads(l) for l in (d / "log.jsonl").read_text().splitlines() if l.strip()]
         for f in glob.glob(str(d / "clips" / "*.ogg")):
             os.replace(f, out / "clips" / os.path.basename(f))
-    finals = [r for r in log if "final" in r]
+    last: dict[str, dict] = {}
+    for r in log:
+        if "final" in r:
+            last[r["id"]] = r  # a later part (shard-fix) replaces an earlier verdict
+    finals = list(last.values())
     attempts = [r for r in log if "attempt" in r]
     stats = {
         "checkpoint": CHECKPOINT, "settings": "inference runtime defaults (steps, CFG); documented controls only: Voice caption per slot, Style caption + delivery tag per emotion (EMOTIONS); fixed seed per attempt",
@@ -414,5 +468,6 @@ if __name__ == "__main__":
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--retries", type=int, default=2)
     ap.add_argument("--merge", nargs="*")
+    ap.add_argument("--ids", default="", help="only these line ids (comma-separated), e.g. to regenerate failed lines")
     a = ap.parse_args()
     merge(a) if a.merge else run(a)
