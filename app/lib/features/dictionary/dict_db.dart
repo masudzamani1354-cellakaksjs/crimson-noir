@@ -12,6 +12,7 @@ import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
 
+import '../../core/off_main.dart';
 import '../../romaji/kana_hepburn.dart';
 import '../../romaji/romaji_engine.dart';
 import 'user_store.dart' show normalizePersian, persianJoined, faSqlNorm, faSqlJoined;
@@ -178,6 +179,55 @@ class SearchHit {
 
 enum DictStatus { idle, preparing, ready, missing, failed }
 
+/// One titled group of search results.
+typedef DictSearchSection = ({String title, List<EntrySummary> items, String? note});
+
+/// What the dictionary screen shows for one query.
+typedef DictSearchResult = ({List<DictSearchSection> sections, List<KanjiInfo> kanji});
+
+/// Every local search of the dictionary screen for [q]. [cachedFaIds] (entries whose cached AI Persian meaning
+/// matched) and [readingLemmas] (words whose cached reading gloss matched) come from the user's own stores.
+DictSearchResult dictSearch(DictDb db, String q, {List<int> cachedFaIds = const [], List<String> readingLemmas = const []}) {
+  final sections = <DictSearchSection>[];
+  var kanji = const <KanjiInfo>[];
+  if (DictDb.hasPersian(q)) {
+    final fa = normalizePersian(q);
+    final cached = db.summaries(cachedFaIds);
+    if (cached.isNotEmpty) sections.add((title: 'از معنی‌های فارسی ذخیره‌شده', items: cached, note: null));
+    final seen = {for (final e in cached) e.id};
+    final viaReadings = db.searchCandidates(readingLemmas).where((e) => seen.add(e.id)).toList();
+    if (viaReadings.isNotEmpty) sections.add((title: 'از معنی خوانش‌ها', items: viaReadings, note: null));
+    kanji = db.searchKanji(fa, limit: 40);
+    final single = db.searchCandidates([for (final k in kanji.take(12)) k.literal]).where((e) => seen.add(e.id)).toList();
+    if (single.isNotEmpty) sections.add((title: 'واژه‌های تک‌کانجی با این معنی', items: single, note: null));
+  } else if (DictDb.hasJapanese(q)) {
+    sections.add((title: 'ژاپنی', items: db.searchJapanese(q), note: null));
+  } else {
+    final ro = db.searchRomaji(q);
+    if (ro.isNotEmpty) sections.add((title: 'از روماجی', items: ro, note: romajiToHiragana(q)));
+    final en = db.searchEnglish(q);
+    final seen = {for (final e in ro) e.id};
+    final enOnly = en.where((e) => !seen.contains(e.id)).toList();
+    if (enOnly.isNotEmpty) sections.add((title: 'از معنی انگلیسی', items: enOnly, note: null));
+  }
+  return (sections: sections, kanji: kanji);
+}
+
+/// [dictSearch] on a background isolate with its own read-only connection (audit 2026-12-27: LIKE scans over the
+/// 70 MB dictionary ran on the UI thread on every keystroke). Inline in tests or for an in-memory database.
+Future<DictSearchResult> dictSearchInBackground(DictDb db, String q, {List<int> cachedFaIds = const [], List<String> readingLemmas = const []}) {
+  final path = db.path;
+  if (!OffMain.enabled || path == null) return Future.sync(() => dictSearch(db, q, cachedFaIds: cachedFaIds, readingLemmas: readingLemmas));
+  return OffMain.run(() {
+    final d = DictDb.openFile(path);
+    try {
+      return dictSearch(d, q, cachedFaIds: cachedFaIds, readingLemmas: readingLemmas);
+    } finally {
+      d.close();
+    }
+  }, debugName: 'cn-dict-search');
+}
+
 class DictDb {
   DictDb._();
   static DictDb instance = DictDb._();
@@ -194,8 +244,19 @@ class DictDb {
   static DictDb openFile(String path) {
     final d = DictDb._();
     d._db = sqlite3.open(path, mode: OpenMode.readOnly);
+    d._path = path;
     d.status.value = DictStatus.ready;
     return d;
+  }
+
+  /// File of the open database (a background search opens its own read-only connection to it).
+  String? get path => _path;
+  String? _path;
+
+  /// Closes the connection (background search connections).
+  void close() {
+    _db?.dispose();
+    _db = null;
   }
 
   final ValueNotifier<DictStatus> status = ValueNotifier(DictStatus.idle);
@@ -252,6 +313,7 @@ class DictDb {
         }
       }
       _db = sqlite3.open(file.path, mode: OpenMode.readOnly);
+      _path = file.path;
       status.value = DictStatus.ready;
       _registerRomajiFallback();
       return true;
