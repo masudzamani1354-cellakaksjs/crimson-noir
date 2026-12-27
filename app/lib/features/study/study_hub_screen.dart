@@ -121,7 +121,7 @@ class _SrsTodayCardState extends State<SrsTodayCard> {
           key: const Key('srs-today'),
           padding: const EdgeInsets.all(16),
           decoration: CN.card(radius: 22, glow: due > 0 ? CN.accent : null),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          child: Material(type: MaterialType.transparency, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [
               SizedBox(
                 width: 54,
@@ -194,7 +194,7 @@ class _SrsTodayCardState extends State<SrsTodayCard> {
                 ),
               ),
             ]),
-          ]),
+          ])),
         );
       },
     );

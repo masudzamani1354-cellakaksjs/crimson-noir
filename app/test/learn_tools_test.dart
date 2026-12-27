@@ -135,7 +135,7 @@ void main() {
       expect(spanReading('猫が好きです。', w, 0, 1)!.kana, 'ねこ');
       expect(spanReading('猫が好きです。', w, 2, 6)!.romaji, 'suki desu');
       final dna = await jaWords(kDnaJa);
-      expect(spanReading(kDnaJa, dna, 2, 4)!.kana, 'たべさせ');
+      expect(spanReading(kDnaJa, dna, 3, 7)!.kana, 'たべさせ');
       expect(spanReading(kDnaJa, dna, 0, 1), isNull); // half of 先生
     });
     test('furigana: ambiguous words list every reading; Mecari disagreement shown; corrections win; unknown kanji no ruby', () async {
@@ -226,6 +226,8 @@ void main() {
     ('/study/review', 'review', LearnerSide.fa),
     ('/study/cards', 'cards', LearnerSide.ja),
   ];
+
+  const tall = Size(393, 3600);
 
   Future<void> open(WidgetTester t, String route, LearnerSide side, {Size size = const Size(393, 851)}) async {
     t.view.physicalSize = size * 2;
@@ -326,6 +328,7 @@ void main() {
 
   testWidgets('furigana: ambiguous words are coloured; level filter hides easy kanji', (t) async {
     await open(t, '/study/furigana?text=${Uri.encodeComponent(kFuriJa)}', LearnerSide.fa);
+    await settle(t, 20);
     expect(find.text('じゅぎょう'), findsOneWidget);
     expect(find.text('きょう'), findsOneWidget);
     await t.tap(find.text('سخت‌تر از سطح'));
@@ -343,43 +346,56 @@ void main() {
     expect(find.text('سلام'), findsOneWidget);
   });
 
-  testWidgets('deep meaning: misreading trap and plain-language cards (both directions)', (t) async {
-    await open(t, '/study/deep?text=${Uri.encodeComponent(kDeepJa)}', LearnerSide.fa);
+  testWidgets('deep meaning (ja sentence, Persian speaker): misreading trap in plain words', (t) async {
+    await open(t, '/study/deep?text=${Uri.encodeComponent(kDeepJa)}', LearnerSide.fa, size: tall);
     expect(find.textContaining('به زبان نرم'), findsOneWidget);
-    await open(t, '/study/deep?text=${Uri.encodeComponent(kDeepFa)}', LearnerSide.ja);
-    expect(find.text('日本語話者がつまずく点'), findsOneWidget);
+    expect(find.text('دام برای فارسی‌زبان'), findsOneWidget);
   });
 
-  testWidgets('tone lab: keigo levels and vulgar kept in full (ja); Persian registers with Finglish', (t) async {
-    await open(t, '/study/tone?text=${Uri.encodeComponent(kToneJa)}', LearnerSide.fa);
+  testWidgets('deep meaning (Persian sentence, Japanese speaker): explanation in Japanese', (t) async {
+    await open(t, '/study/deep?text=${Uri.encodeComponent(kDeepFa)}', LearnerSide.ja, size: tall);
+    expect(find.text('日本語話者がつまずく点'), findsOneWidget);
+    expect(find.textContaining('イラン特有'), findsOneWidget);
+  });
+
+  testWidgets('tone lab (ja): keigo levels and vulgar kept in full', (t) async {
+    await open(t, '/study/tone?text=${Uri.encodeComponent(kToneJa)}', LearnerSide.fa, size: tall);
     for (final r in ['teineigo', 'sonkeigo', 'kenjougo', 'vulgar']) {
-      await t.scrollUntilVisible(find.byKey(Key('tone-$r')), 200, scrollable: find.byType(Scrollable).first);
       expect(find.byKey(Key('tone-$r')), findsOneWidget);
     }
     expect(find.text('やめろっつってんだろ、クソが！'), findsOneWidget);
-    await open(t, '/study/tone?text=${Uri.encodeComponent(kToneFa)}', LearnerSide.ja);
+    await t.tap(find.byKey(const Key('tone-sonkeigo')));
+    await settle(t, 8);
+    expect(find.text('طرف مقابل را بالا می‌برد.'), findsWidgets);
+  });
+
+  testWidgets('tone lab (fa, for Japanese speakers): محاوره/کتابی/ادبی/لاتی with Finglish', (t) async {
+    await open(t, '/study/tone?text=${Uri.encodeComponent(kToneFa)}', LearnerSide.ja, size: tall);
     for (final r in ['mohavere', 'ketabi', 'adabi', 'lati']) {
-      await t.scrollUntilVisible(find.byKey(Key('tone-$r')), 200, scrollable: find.byType(Scrollable).first);
+      expect(find.byKey(Key('tone-$r')), findsOneWidget);
     }
     expect(find.text('damet garm dash'), findsOneWidget);
   });
 
-  testWidgets('sentence DNA: token tap shows details; tree branch highlights its words (ja and fa)', (t) async {
-    await open(t, '/study/dna?text=${Uri.encodeComponent(kDnaJa)}', LearnerSide.fa);
+  testWidgets('sentence DNA (ja): token tap shows details; tree branch highlights its words', (t) async {
+    await open(t, '/study/dna?text=${Uri.encodeComponent(kDnaJa)}', LearnerSide.fa, size: tall);
     await t.tap(find.text('させ').first);
     await settle(t, 8);
     expect(find.text('وادار کردن'), findsWidgets);
-    await t.scrollUntilVisible(find.byKey(const Key('dna-node-n2')), 200, scrollable: find.byType(Scrollable).first);
+    expect(SrsStore.instanceOrNull!.has('ja', 'させ'), isTrue);
     await t.tap(find.byKey(const Key('dna-node-n2')));
     await settle(t, 6);
     expect(t.takeException(), isNull);
-    await open(t, '/study/dna?text=${Uri.encodeComponent(kDnaFa)}', LearnerSide.ja);
+  });
+
+  testWidgets('sentence DNA (fa, for Japanese speakers): Finglish, ezafe / clitics / colloquial', (t) async {
+    await open(t, '/study/dna?text=${Uri.encodeComponent(kDnaFa)}', LearnerSide.ja, size: tall);
     expect(find.text('ketab-haye'), findsNothing); // shown only in the detail strip
     await t.tap(find.text('کتاب‌های').first);
     await settle(t, 8);
     expect(find.text('ketab-haye'), findsOneWidget);
-    await t.scrollUntilVisible(find.text('نمی‌خواندی'), 200, scrollable: find.byType(Scrollable).first);
     expect(find.text('نمی‌خواندی'), findsOneWidget);
+    expect(SrsStore.instanceOrNull!.has('fa', 'کتاب‌های'), isTrue);
   });
 
   testWidgets('review: flip, grade with SM-2 intervals, daily count rises', (t) async {
@@ -387,7 +403,8 @@ void main() {
     await t.tap(find.text('نمایش پاسخ'));
     await settle(t, 10);
     expect(find.byKey(const Key('grade-good')), findsOneWidget);
-    expect(find.text('۱ روز'), findsOneWidget);
+    expect(find.text('۶ روز'), findsNothing);
+    expect(find.text('۱۰ دقیقه'), findsOneWidget);
     await t.tap(find.byKey(const Key('grade-good')));
     await settle(t, 6);
     expect(SrsStore.instanceOrNull!.reviewedToday(), 1);

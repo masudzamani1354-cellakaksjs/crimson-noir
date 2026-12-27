@@ -206,43 +206,74 @@ class _FuriganaToolScreenState extends State<FuriganaToolScreen> {
       return;
     }
     final corr = await ReadingCorrections.load();
-    final noMecari = await MecariDevice.instance.unavailable();
-    final lines = <List<FuriToken>>[];
-    for (final para in splitParagraphs(text)) {
-      final line = <FuriToken>[];
-      for (final s in splitJapaneseSentences(para)) {
-        final (eng, mec) = await (RomajiMemo.of(s), noMecari == null ? Mecari.analyze(s) : Mecari.analyze(s, allowDevice: false)).wait;
-        if (run != _run || !mounted) return;
-        final toks = buildFurigana(s, eng, mec, corr);
-        // sentences inside a paragraph are joined back with their offsets shifted
-        final base = line.isEmpty ? 0 : line.last.end;
-        line.addAll([for (final t in toks) FuriToken(base + t.start, base + t.end, t.surface, t.reading, alts: t.alts, source: t.source, unknown: t.unknown)]);
-      }
-      lines.add(line);
+    final sentences = [for (final para in splitParagraphs(text)) splitJapaneseSentences(para)];
+    // phase 1: the dictionary engine alone (fast, offline) — shown at once
+    final engines = <List<RomajiResult>>[];
+    for (final para in sentences) {
+      engines.add(await Future.wait(para.map(RomajiMemo.of)));
+      if (run != _run || !mounted) return;
     }
-    // JLPT level of every kanji (offline dictionary; unknown when it is not unpacked yet)
-    try {
-      if (await DictDb.instance.open()) {
-        for (final l in lines) {
-          for (final t in l) {
-            for (final r in t.surface.runes) {
-              if (!isKanji(r)) continue;
-              final ch = String.fromCharCode(r);
-              _jlpt.putIfAbsent(ch, () => DictDb.instance.kanji(ch)?.jlpt);
-            }
-          }
-        }
-      }
-    } catch (_) {}
-    if (run != _run || !mounted) return;
+    List<List<FuriToken>> build(List<List<MecariAnalysis?>>? mec) => [
+          for (var p = 0; p < sentences.length; p++)
+            () {
+              final line = <FuriToken>[];
+              for (var k = 0; k < sentences[p].length; k++) {
+                final toks = buildFurigana(sentences[p][k], engines[p][k], mec?[p][k], corr);
+                final base = line.isEmpty ? 0 : line.last.end;
+                line.addAll([for (final t in toks) FuriToken(base + t.start, base + t.end, t.surface, t.reading, alts: t.alts, source: t.source, unknown: t.unknown)]);
+              }
+              return line;
+            }(),
+        ];
+    final lines = build(null);
     setState(() {
       _lines = lines;
       _busy = false;
-      _engineNote = noMecari == null
-          ? null
-          : L.t('مدل Mecari روی دستگاه نیست؛ خوانش‌ها از فرهنگ روی دستگاه (JMdict) است. برای دقت بیشتر در متن آزاد، Mecari را از «بسته‌های دانلودی» بگیرید.',
-              'Mecariモデルが未導入のため、端末内辞書（JMdict）の読みを使用しています。');
+      _engineNote = L.t('خوانش‌ها از فرهنگ روی دستگاه (JMdict)؛ اگر مدل Mecari دانلود شده باشد، خوانش‌های وابسته به جمله هم اضافه می‌شوند.',
+          '読みは端末内辞書（JMdict）から。Mecariモデルがあれば文脈に合わせた読みも加わります。');
     });
+    unawaited(_loadJlpt(lines, run));
+    // phase 2 (background): Google Mecari's contextual readings, when its model is on the device (or the text is
+    // bundled content); the display is refined, never blocked
+    unawaited(() async {
+      try {
+        final noMecari = await MecariDevice.instance.unavailable();
+        final mec = <List<MecariAnalysis?>>[];
+        var any = false;
+        for (final para in sentences) {
+          final row = <MecariAnalysis?>[];
+          for (final s in para) {
+            final a = await Mecari.analyze(s, allowDevice: noMecari == null);
+            if (run != _run || !mounted) return;
+            any = any || (a?.hasReadings ?? false);
+            row.add(a);
+          }
+          mec.add(row);
+        }
+        if (!any || run != _run || !mounted) return;
+        setState(() {
+          _lines = build(mec);
+          _engineNote = null;
+        });
+      } catch (_) {}
+    }());
+  }
+
+  /// JLPT level of every kanji (offline dictionary), loaded after the text is shown; the level filter uses it.
+  Future<void> _loadJlpt(List<List<FuriToken>> lines, int run) async {
+    try {
+      if (!await DictDb.instance.open()) return;
+      for (final l in lines) {
+        for (final t in l) {
+          for (final r in t.surface.runes) {
+            if (!isKanji(r)) continue;
+            final ch = String.fromCharCode(r);
+            _jlpt.putIfAbsent(ch, () => DictDb.instance.kanji(ch)?.jlpt);
+          }
+        }
+      }
+      if (run == _run && mounted) setState(() {});
+    } catch (_) {}
   }
 
   bool _on(FuriToken t) => showRuby(t, _mode, _level, _jlpt);
