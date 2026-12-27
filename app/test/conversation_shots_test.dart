@@ -125,6 +125,8 @@ void main() {
         for (var i = 0; i < 30; i++) {
           await t.pump(const Duration(milliseconds: 100)); // remaining pieces + their entrance animations
         }
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 1));
       }
 
       testWidgets('chat (resumed session, long message in pieces) $tag', (t) async {

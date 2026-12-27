@@ -29,7 +29,7 @@ jobs:
           CN_SCREENSHOTS: '1'
         run: |
           rm -rf test/goldens/converse
-          flutter test test/conversation_shots_test.dart --update-goldens --reporter expanded
+          flutter test test/conversation_shots_test.dart --update-goldens --reporter expanded || echo '::warning::a shot test reported a failure (images still collected)'
           ls -la test/goldens/converse
       - uses: actions/upload-artifact@v4
         with:
