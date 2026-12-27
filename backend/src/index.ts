@@ -176,7 +176,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
     if (path === "/v1/translate") {
       r = await handleTranslate(body, { kv, router, requestId, kvWriteBudget: num(env.KV_WRITE_BUDGET, LIMITS.kvWriteBudget) });
     } else if (path === "/v1/converse") {
-      r = await handleConverse(body, router, requestId);
+      r = await handleConverse(body, router, requestId, { kv, kvWriteBudget: num(env.KV_WRITE_BUDGET, LIMITS.kvWriteBudget) });
     } else if (path === "/v1/readings") {
       r = await handleReadings(body, router, requestId);
     } else if (path === "/v1/analyze") {
