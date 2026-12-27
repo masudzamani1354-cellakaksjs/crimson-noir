@@ -35,15 +35,24 @@ class RubyLabel extends StatelessWidget {
     final rs = (size * 0.52).clamp(8.0, 13.0);
     final rubyStyle = base.copyWith(fontSize: rs, height: 1.0, fontWeight: FontWeight.w500, color: CN.accentText, letterSpacing: 0);
     final rh = rs * 1.1;
-    // Every piece is a cell (an empty ruby line, or its reading) so a line keeps one baseline. Kana/kanji are one cell
+    // Every piece is a cell (room for a reading above, or the reading itself) so a line keeps one baseline. Kana/kanji are one cell
     // per character (Japanese wraps anywhere); a Latin word or a number stays one cell.
-    Widget cell(String b, String? r) => Column(mainAxisSize: MainAxisSize.min, children: [
-      SizedBox(
-        height: rh,
-        child: r == null ? null : Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
-      ),
-      Text(b, style: line, maxLines: 1, softWrap: false),
-    ]);
+    // The cell is as wide as its base text; a reading wider than its kanji overhangs both sides (as printed ruby
+    // does) instead of pushing the next characters away.
+    Widget cell(String b, String? r) {
+      final base = Padding(padding: EdgeInsets.only(top: rh), child: Text(b, style: line, maxLines: 1, softWrap: false));
+      if (r == null) return base;
+      return Stack(clipBehavior: Clip.none, children: [
+        base,
+        Positioned(
+          top: 0,
+          left: -rs * 4,
+          right: -rs * 4,
+          height: rh,
+          child: Center(child: Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false, overflow: TextOverflow.visible)),
+        ),
+      ]);
+    }
     final spans = <InlineSpan>[];
     void plainRun(String s) {
       for (final m in RegExp(r'[A-Za-z0-9.,:%+\-_/@]+|\s+|.', unicode: true).allMatches(s)) {

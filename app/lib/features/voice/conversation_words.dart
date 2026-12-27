@@ -23,6 +23,7 @@ import '../../romaji/kana_hepburn.dart';
 import '../../romaji/romaji_engine.dart';
 import '../dictionary/dict_db.dart';
 import '../study/srs.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// One tappable word of a bubble.
 class ConvWord {
@@ -337,20 +338,20 @@ class _WordCardState extends State<WordCard> {
             child: Text(tr('خوانش مطمئن پیدا نشد؛ حدس زده نمی‌شود.', '確かな読みが見つかりません。推測はしません。'), style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
           ),
         const SizedBox(height: 14),
-        Row(children: [
+        // Wrap, not Row: the Japanese labels are longer than the Persian ones and must not overflow on a phone.
+        Wrap(alignment: WrapAlignment.spaceBetween, crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, runSpacing: 8, children: [
           if (_hasOffline && _ai == null && !_aiLoading)
             TextButton.icon(
               key: const Key('conv-word-ai'),
               onPressed: _askAi,
               icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-              label: Text(tr('توضیح هوش مصنوعی', plainRuby('AIの説明《せつめい》'))),
+              label: RubyLabel(tr('توضیح هوش مصنوعی', 'AIの説明《せつめい》')),
             ),
-          const Spacer(),
           FilledButton.icon(
             key: const Key('conv-word-add'),
             onPressed: m == null || _added ? null : _addCard,
             icon: Icon(_added ? Icons.check_rounded : Icons.style_rounded, size: 18),
-            label: Text(_added ? tr('به کارت‌ها اضافه شد', '追加しました') : tr('افزودن به کارت‌های مرور', plainRuby('単語《たんご》カードに追加《ついか》'))),
+            label: RubyLabel(_added ? tr('به کارت‌ها اضافه شد', '追加しました') : tr('افزودن به کارت‌های مرور', '単語《たんご》カードに追加《ついか》')),
           ),
         ]),
         if (_ai != null && _hasOffline) ...[

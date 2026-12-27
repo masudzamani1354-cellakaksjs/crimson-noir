@@ -3,6 +3,7 @@
 // Japanese-speaker side gets the same for Persian words, explained in Japanese.
 import 'package:crimson_noir/app/theme.dart';
 import 'package:crimson_noir/core/mode/app_side.dart';
+import 'package:crimson_noir/core/widgets/ruby_label.dart';
 import 'package:crimson_noir/features/dictionary/dict_db.dart';
 import 'package:crimson_noir/features/study/srs.dart';
 import 'package:crimson_noir/features/voice/conversation_words.dart';
@@ -100,7 +101,7 @@ void main() {
     await frames(t);
     expect(find.textContaining('猫（ねこ）'), findsOneWidget);
     expect(find.text('オフライン辞書（じしょ）'), findsOneWidget);
-    expect(find.textContaining('単語（たんご）カード'), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is RubyLabel && w.plain.contains('単語（たんご）カード')), findsOneWidget);
     aiMeaning = (info, lang) async => '存在しない';
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(card(lookupPersian(db, const ConvWord('ناموجود')), 'fa'));
