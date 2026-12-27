@@ -383,6 +383,7 @@ String engineLabelFa(String engine, {bool fallback = false}) {
     'voicevox' => 'VOICEVOX روی گوشی',
     'edge' => 'آنلاین (Edge)',
     'gemini' => 'آنلاین (Gemini)',
+    'piper' => 'Piper روی گوشی',
     'phone' => 'صدای گوشی',
     _ => engine,
   };

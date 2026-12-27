@@ -2,7 +2,10 @@
 // The app uses this only for a character the user set to Gemini, or when no offline voice exists; bundled
 // clips, on-device VOICEVOX and the phone's TTS come first, so the free daily quota lasts.
 //   body: {text, voice?, style?, model?, lang?: "ja"|"en"}  →  {audio_b64 (WAV 24 kHz mono), mime, model, model_fallback, cached}
-// Persian is NEVER voiced: any Arabic-script text is refused (400).
+// Persian: only with lang "fa" and a fa-ir-* voice (the emotional Persian voice). Otherwise Arabic-script text is
+// refused (400). Free tier is SMALL (live API, 2026-12-27: gemini-3.8-flash-tts 3 RPM / 10 requests per day per
+// project), so Persian results are ALSO kept in KV for 30 days (a repeat costs no quota) and a quota error carries
+// a Persian notice. The text is spoken exactly as sent (nothing filtered).
 // Model fallback: the requested model, then the other TTS model. Quota/429 marks a model exhausted until
 // the next Pacific midnight (per isolate). Results are cached in the Workers Cache API (no KV writes).
 
@@ -33,18 +36,23 @@ export interface TtsBody {
   voice: string;
   style: string;
   model: string;
-  lang: "ja" | "en";
+  lang: "ja" | "en" | "fa";
 }
+
+/** Persian voices of the Gemini voice library (GET /v1beta/voices, 2026-12-27: the only two with language fa-IR). */
+export const FA_TTS_VOICES = ["fa-ir-techagent-1", "fa-ir-csagent-1"];
+export const FA_TTS_CACHE_TTL = 30 * 86400;
 
 export function validateTts(b: any): TtsBody | { error: string } {
   const text = typeof b?.text === "string" ? b.text.trim() : "";
   if (!text) return { error: "متنی برای خواندن نیست." };
-  if (PERSIAN.test(text)) return { error: "متن فارسی خوانده نمی‌شود (فقط ژاپنی و انگلیسی)." };
+  const lang = b?.lang === "en" ? "en" : b?.lang === "fa" ? "fa" : "ja";
+  if (PERSIAN.test(text) && lang !== "fa") return { error: "متن فارسی خوانده نمی‌شود (فقط ژاپنی و انگلیسی)." };
   if (text.length > TTS_LIMITS.maxChars) return { error: `حداکثر ${TTS_LIMITS.maxChars} نویسه.` };
   const model = (TTS_MODELS as readonly string[]).includes(b?.model) ? b.model : TTS_MODELS[0];
-  const voice = typeof b?.voice === "string" && /^[a-z0-9-]{2,40}$/i.test(b.voice) ? b.voice : "ja-jp-assistant-4";
+  let voice = typeof b?.voice === "string" && /^[a-z0-9-]{2,40}$/i.test(b.voice) ? b.voice : lang === "fa" ? FA_TTS_VOICES[0] : "ja-jp-assistant-4";
+  if (lang === "fa" && !FA_TTS_VOICES.includes(voice)) return { error: "برای فارسی فقط صداهای فارسی Gemini (fa-ir-techagent-1، fa-ir-csagent-1)." };
   const style = typeof b?.style === "string" ? b.style.slice(0, 120) : "";
-  const lang = b?.lang === "en" ? "en" : "ja";
   return { text, voice, style, model, lang };
 }
 
@@ -114,7 +122,18 @@ function defaultCache(): CacheLike | null {
   }
 }
 
-export async function handleTts(body: unknown, apiKey: string, requestId: string, fetchFn: FetchLike = (u, i) => fetch(u, i), cache: CacheLike | null = defaultCache()): Promise<Result> {
+/** KV store for Persian results (optional: absent in old callers/tests). */
+export interface TtsKV {
+  get(key: string): Promise<string | null>;
+  put(key: string, value: string, opts?: { expirationTtl?: number }): Promise<void>;
+}
+
+export const FA_QUOTA_MSG =
+  "سهمیهٔ رایگان روزانهٔ صدای احساسی (Gemini) تمام شد؛ نیمه‌شب به وقت کالیفرنیا (حدود ۱۱:۳۰ تهران) دوباره باز می‌شود. صدای معمولی فارسی (Edge و Piper آفلاین) محدودیت ندارد.";
+
+export const FA_RPM_MSG = "صدای احساسی (Gemini) رایگان فقط چند درخواست در دقیقه می‌پذیرد؛ یک دقیقهٔ دیگر دوباره بزنید.";
+
+export async function handleTts(body: unknown, apiKey: string, requestId: string, fetchFn: FetchLike = (u, i) => fetch(u, i), cache: CacheLike | null = defaultCache(), kv: TtsKV | null = null): Promise<Result> {
   const v = validateTts(body);
   if ("error" in v) {
     const e = makeError("bad_request", v.error);
@@ -123,6 +142,15 @@ export async function handleTts(body: unknown, apiKey: string, requestId: string
   }
   const key = await sha256Hex(JSON.stringify([v.text, v.voice, v.style, v.model, v.lang]));
   const cacheReq = new Request(`https://cn-tts-cache.invalid/${key}`);
+  const kvKey = v.lang === "fa" && kv ? `ttsg:${key}` : null;
+  if (kvKey) {
+    try {
+      const hit = await kv!.get(kvKey);
+      if (hit) return { status: 200, body: { ...JSON.parse(hit), cached: true, request_id: requestId } };
+    } catch {
+      /* cache is best effort */
+    }
+  }
   if (cache) {
     try {
       const hit = await cache.match(cacheReq);
@@ -155,7 +183,8 @@ export async function handleTts(body: unknown, apiKey: string, requestId: string
       const text = await res.text();
       if (!res.ok) {
         const err = classifyHttp(res.status, text);
-        if (err.kind === "quota_exhausted") exhausted.set(model, nextPacificMidnight());
+        // a per-minute limit (free tier: 3 RPM) blocks the model for the delay Google gives, not the whole day
+        if (err.kind === "quota_exhausted") exhausted.set(model, err.detail === "per_minute" ? Date.now() + (err.retry_after_ms ?? 60000) : nextPacificMidnight());
         recordCall(model, "tts", false, err, undefined, Date.now() - t0);
         errors.push(err);
         if (err.kind === "invalid_key" || err.kind === "region_blocked") break;
@@ -171,6 +200,13 @@ export async function handleTts(body: unknown, apiKey: string, requestId: string
       recordCall(model, "tts", true, undefined, { input_tokens: v.text.length, output_tokens: 0 }, Date.now() - t0);
       if (i > 0) modelFallbacks++;
       const out = { audio_b64: toWavB64(audio.data, audio.mime), mime: "audio/wav", model, model_fallback: i > 0 };
+      if (kvKey) {
+        try {
+          await kv!.put(kvKey, JSON.stringify(out), { expirationTtl: FA_TTS_CACHE_TTL });
+        } catch {
+          /* best effort */
+        }
+      }
       if (cache) {
         try {
           await cache.put(cacheReq, new Response(JSON.stringify(out), { headers: { "content-type": "application/json", "cache-control": "max-age=2592000" } }));
@@ -189,5 +225,6 @@ export async function handleTts(body: unknown, apiKey: string, requestId: string
   }
   const final = errors.find((e) => e.http_status !== null) ?? errors[errors.length - 1] ?? makeError("unknown", "tts failed");
   recordError(null, "tts", final);
+  if (v.lang === "fa" && final.kind === "quota_exhausted") final.message_fa = final.detail === "per_minute" ? FA_RPM_MSG : FA_QUOTA_MSG;
   return { status: KINDS[final.kind].http || 502, body: { ...errorBody(final, requestId), attempts: errors.map((e) => ({ kind: e.kind, http_status: e.http_status, message: e.message_raw })) } };
 }

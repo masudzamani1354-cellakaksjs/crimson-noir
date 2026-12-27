@@ -25,6 +25,7 @@ import '../../audio/widgets/voice_picker.dart';
 import '../../core/api/api_client.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/services.dart';
+import '../../audio/widgets/fa_speak.dart';
 import '../../core/widgets/cn_widgets.dart';
 
 class Turn {
@@ -444,7 +445,7 @@ class _Hint extends StatelessWidget {
     padding: const EdgeInsets.all(12),
     child: Column(children: [
       if (ja.isNotEmpty) Text(ja, style: const TextStyle(fontFamily: CN.jaFont, fontSize: 20), textDirection: TextDirection.ltr),
-      Text(fa, textAlign: TextAlign.center, style: TextStyle(color: CN.text.withValues(alpha: 0.6))),
+      Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.rtl, children: [Flexible(child: Text(fa, textAlign: TextAlign.center, style: TextStyle(color: CN.text.withValues(alpha: 0.6)))), FaSpeakButton(fa, size: 26)]),
     ]),
   );
 }

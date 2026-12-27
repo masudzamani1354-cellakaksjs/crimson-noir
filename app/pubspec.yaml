@@ -34,6 +34,8 @@ dependencies:
   record: ^7.2.0
   speech_to_text: ^7.3.0   # phone speech recognition (Android SpeechRecognizer); text only goes to /v1/converse
   ffi: ^2.1.0
+  # Persian offline voice (Piper fa_IR). Pinned: 2.x removed espeak-ng, which Piper needs (sherpa-onnx #4055).
+  sherpa_onnx: 1.13.8
 
 dev_dependencies:
   flutter_test:

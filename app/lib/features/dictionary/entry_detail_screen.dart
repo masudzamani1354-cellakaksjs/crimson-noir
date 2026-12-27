@@ -12,6 +12,7 @@ import '../../romaji/kana_hepburn.dart';
 import '../academy/character_detail_screen.dart';
 import 'dict_db.dart';
 import 'dict_widgets.dart';
+import '../../audio/widgets/fa_speak.dart';
 import 'user_store.dart';
 
 class EntryDetailScreen extends StatelessWidget {
@@ -229,7 +230,7 @@ class _EntryBodyState extends State<_EntryBody> {
                 if ((_fa!['summary_fa'] as String?)?.isNotEmpty ?? false)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(_fa!['summary_fa'] as String, style: const TextStyle(fontSize: 15, height: 1.7)),
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: Text(_fa!['summary_fa'] as String, style: const TextStyle(fontSize: 15, height: 1.7))), FaSpeakButton(_fa!['summary_fa'] as String)]),
                   ),
                 for (final s in _faSenses)
                   Padding(
@@ -376,7 +377,7 @@ class _EntryBodyState extends State<_EntryBody> {
                           if (_faExample(x.ja) != null)
                             Padding(
                               padding: const EdgeInsets.only(top: 4),
-                              child: Text(_faExample(x.ja)!, style: const TextStyle(fontSize: 14.5)),
+                              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: Text(_faExample(x.ja)!, style: const TextStyle(fontSize: 14.5))), FaSpeakButton(_faExample(x.ja)!, size: 26)]),
                             ),
                           if (x.en != null)
                             Directionality(
@@ -483,7 +484,7 @@ class _SenseView extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 if (fa != null && (fa!['meanings_fa'] as List?)?.isNotEmpty == true)
-                  Text((fa!['meanings_fa'] as List).join('، '), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: Text((fa!['meanings_fa'] as List).join('، '), style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700))), FaSpeakButton((fa!['meanings_fa'] as List).join('، '), size: 26)]),
                 if (fa?['usage_note_fa'] is String && (fa!['usage_note_fa'] as String).isNotEmpty)
                   Text(fa!['usage_note_fa'] as String, style: TextStyle(fontSize: 12.5, color: CN.accent.withValues(alpha: 0.9))),
                 Directionality(
