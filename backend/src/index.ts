@@ -58,6 +58,23 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return json({ ok: true, version: VERSION, min_app: MIN_APP_VERSION, features: FEATURES, time: new Date().toISOString() });
     }
 
+    // Downloadable voice packs («بسته‌های دانلودی», e.g. the Irodori-TTS pack of the dialogues): public, read-only.
+    // Stored base64 in KV under pack:<name> (uploaded with wrangler after tools/irodori/gen_pack.py); the app checks
+    // the SHA-256 it ships with.
+    const pm = /^\/v1\/packs\/([a-z0-9][a-z0-9-]{0,39})$/.exec(path);
+    if (pm && req.method === "GET") {
+      const b64 = await kv.get(`pack:${pm[1]}`);
+      if (!b64) {
+        const e = makeError("not_found", `no pack ${pm[1]}`);
+        e.message_fa = "این بسته روی سرور نیست.";
+        return json(errorBody(e, requestId), 404);
+      }
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new Response(bytes, { status: 200, headers: { "content-type": "application/x-tar", "cache-control": "public, max-age=86400" } });
+    }
+
     const readBody = async (): Promise<Record<string, unknown> | null> => {
       try {
         const b = await req.json();

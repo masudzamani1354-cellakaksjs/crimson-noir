@@ -8,9 +8,11 @@ with VOICEVOX on the phone; fixed lines (dialogues, …) are generated here once
 Model use, exactly as published (huggingface.co/Aratako/Irodori-TTS-v5-Small, MIT):
   * checkpoint Aratako/Irodori-TTS-v5-Small, the inference runtime's DEFAULT settings (steps, CFG scales,
     duration predictor, watermark) — nothing is overridden except a fixed seed per line (reproducible);
-  * no Style caption and no added tags (the published default); the speaker comes from one of the two Voice
-    captions published verbatim on the model card (adult male / young woman), chosen by the line's gender;
-  * never a seductive caption (Crimson Noir rule; no caption here describes one);
+  * emotion through the model's DOCUMENTED controls only (model card + docs/inference.md): a Style caption for the
+    whole utterance and one delivery tag at the start (words from the published tags.csv); the speaker from a Voice
+    caption per voice slot (verbatim examples where the card/guide has one, else written from the guide's
+    vocabulary). No event tags, no DSP; the VOICEVOX clips' sound effects (robot, cave, …) are not reproduced;
+  * never a seductive/sultry delivery on a minor or school-labelled voice (Crimson Noir age rule, MINOR_SLOTS);
   * the text is spoken exactly as written in the content (uncensored: no word is softened or dropped).
 
 Readings (goal: 100 %): the expected reading is the content's VERIFIED kana (the same field the bundled VOICEVOX
@@ -21,6 +23,9 @@ clips use; furigana tokens `tok`), after the correction dictionary app/assets/vo
            reading (data/voice/voice_qa.py: same normalisation and CER);
   pass 2 — on any mismatch the line is regenerated from the FULL kana reading (every kanji word in kana),
            up to --retries seeds; a line that still does not match is left out of the pack and listed.
+Quality gate (non-robotic, intelligible, clean): Whisper avg_logprob / no_speech_prob / compression_ratio, speech
+duration per expected mora, clipped-sample fraction; a failing attempt is regenerated (next seed, full kana) and a
+line with no passing attempt is left out and logged.
 Karaoke: per-mora timings come from Whisper's word timestamps aligned to the expected morae (real audio
 alignment, not an estimate); the app's karaoke reads them like the VOICEVOX clips' timings.
 
@@ -49,9 +54,60 @@ sys.path.insert(0, str(ROOT / "data" / "voice"))
 import voice_qa as qa  # noqa: E402  (norm_kana, to_kana, lev, num_kana)
 
 CHECKPOINT = "Aratako/Irodori-TTS-v5-Small"
-# Voice captions published on the model card (Audio Samples, "Voice Design"), verbatim.
-VOICE_MALE = "温かみのある響きと、滑らかで澄んだ低めの音域を持つ大人の男性の声。"
-VOICE_FEMALE = "A young woman with a bright, clear, slightly high-pitched voice."
+# Voice captions (WHO speaks), by the line's voice slot. "card" = verbatim from the model card (Voice Design samples);
+# "docs" = verbatim from the Irodori-TTS inference guide (docs/inference.md, "Voice caption" examples); "composed" =
+# written from the guide's documented Voice-caption vocabulary (who / pitch / resonance / texture) where the guide has
+# no example for that age (children, elderly).
+VOICES: dict[str, tuple[str, str, str]] = {
+    "f_young": ("female", "明るく澄んだ響きを持つ、高めの若い女性の声。濁りのない、なめらかでクリアな質感。", "docs"),
+    "f_teen": ("female", "明るく澄んだ響きを持つ、高めの若い女性の声。濁りのない、なめらかでクリアな質感。", "docs"),
+    "idol": ("female", "明るく澄んだ響きを持つ、高めの若い女性の声。濁りのない、なめらかでクリアな質感。", "docs"),
+    "f_child": ("female", "A high-pitched, youthful feminine voice with a bright, clear resonance and a smooth texture.", "docs"),
+    "f_elem": ("female", "A high-pitched, youthful feminine voice with a bright, clear resonance and a smooth texture.", "docs"),
+    "f_adult": ("female", "落ち着いた低めの大人の女性の声でお願いします。温かみのある響きで、なめらかな質感に。", "docs"),
+    "f_elder": ("female", "An elderly woman's voice, mid pitch, warm, soft resonance, smooth and slightly husky texture.", "composed"),
+    "m_young": ("male", "You hear a young man's voice in a lower-mid register that sounds warm and focused; it comes across as smooth and clean.", "docs"),
+    "m_teen": ("male", "You hear a young man's voice in a lower-mid register that sounds warm and focused; it comes across as smooth and clean.", "docs"),
+    "m_child": ("male", "A youthful boy's voice, mid-high pitch, bright, clear resonance, smooth texture.", "composed"),
+    "m_elem": ("male", "A youthful boy's voice, mid-high pitch, bright, clear resonance, smooth texture.", "composed"),
+    "m_adult": ("male", "温かみのある響きと、滑らかで澄んだ低めの音域を持つ大人の男性の声。", "card"),
+    "m_elder": ("male", "An elderly man's voice, low pitch, warm, full resonance, slightly raspy texture.", "composed"),
+    "narrator": ("male", "(adult man, low-to-mid register; warm, full resonance, smooth and clear)", "docs"),
+}
+# Emotion → (delivery tag, Style caption, provenance). The model's documented controls (model card + docs/inference.md):
+# a Style caption for the whole utterance and a free-form delivery tag at the start ("text without any tag tends to
+# come out flat"). Every tag word is in the published tags.csv (tier 1–2). Captions: "card"/"docs" = verbatim
+# examples; "composed" = written only from the guide's documented Style-caption vocabulary. No event tags (no
+# added laughs/sighs), no DSP. Effects (robot, cave, radio, …) of the VOICEVOX clips are NOT reproduced here.
+EMOTIONS: dict[str, tuple[str, str, str]] = {
+    "neutral": ("", "(matter-of-fact, calm; steady, even delivery at a moderate pace, clear articulation, falling finish)", "docs"),
+    "happy": ("[cheerful]", "明るく親しみやすい、快活な話し方。弾むようなリズムで抑揚を豊かに使い、最後は丁寧に結ぶ。", "docs"),
+    "excited": ("[excited, energetic]", "Deliver this with bright, cheerful energy. Keep the pace lively and the rhythm bouncy, with clear articulation.", "docs"),
+    "angry": ("[angry]", "angry, tense, loud, forceful projection, brisk pace, crisp articulation, falling finish", "composed"),
+    "nervous": ("[nervous, hesitant]", "nervous, hesitant, soft, halting rhythm, slightly trembling, clear articulation", "composed"),
+    "scared": ("[frightened, trembling]", "frightened, tense, hushed, trembling, halting rhythm, sharp breath between clauses", "composed"),
+    "cold": ("[cold, detached]", "cold, detached, flat intonation, steady moderate pace, clear articulation, falling finish", "composed"),
+    "playful": ("[playful, teasing]", "遊び心、明るい、からかい調、普通の速さ、弾むようなリズム、明るい上昇調の結び、明瞭な発音", "docs"),
+    "shy": ("[shy, hesitant]", "控えめで内気な様子が伝わる、静かな語り口。ためらいがちなリズムで、最後は消え入るように音量を落とす。", "docs"),
+    "smug": ("[smug]", "自信たっぷりに、相手をからかうような芝居がかった口調で演じてください。言葉をはっきりと、大げさに。", "docs"),
+    "tired": ("[tired, weary]", "tired, weary, resigned, slow, soft, relaxed articulation, trailing off at the end", "composed"),
+    "sad": ("[sad, tearful]", "sad, tearful, slow, soft, slightly trembling, trailing off at the end", "composed"),
+    "whisper": ("[whispering, hushed]", "hushed, whispering, slow, soft, close and intimate talk, clear articulation", "composed"),
+    "sarcastic": ("[sarcastic, mocking]", "sarcastic, mocking, relaxed pace, wide pitch movement, clear articulation", "composed"),
+    "tipsy": ("[tipsy, cheerful]", "tipsy, cheerful, relaxed, loose bouncy rhythm, moderate pace, wide pitch movement", "composed"),
+    "surprised": ("[surprised]", "surprised, energetic, quick, wide pitch swings, rising finish, crisp articulation", "composed"),
+    "tsundere": ("[flustered, pouting]", "flustered, pouting, embarrassed, quick, defensive, clear articulation", "composed"),
+    "sultry": ("[sultry]", "sultry, slow, low, breathy, close and intimate talk, smooth articulation", "composed"),
+}
+# Crimson Noir age rule: never a seductive/sultry delivery on a minor or school-labelled voice.
+MINOR_SLOTS = {"f_teen", "m_teen", "f_child", "m_child", "f_elem", "m_elem", "idol"}
+SEDUCTIVE = {"sultry"}
+# Objective quality gate (non-robotic, intelligible, clean): Whisper confidence + duration per mora + clipping.
+MIN_AVG_LOGPROB = -0.8      # mean of Whisper segments' avg_logprob
+MAX_NO_SPEECH = 0.5         # Whisper no_speech_prob of any segment
+MAX_COMPRESSION = 2.4       # Whisper compression_ratio (repetition / garble)
+MS_PER_MORA = (55, 420)     # speech span / expected morae (whisper allows slower, tipsy/tired a bit slower)
+MAX_CLIP_FRACTION = 0.001   # samples at |x| >= 0.999
 CORRECTIONS = json.loads((ROOT / "app/assets/voice/reading_corrections.json").read_text())["entries"]
 NEAR_CER = 0.10  # a mismatch this small that pass 2 does not fix is ASR noise on a correct reading (logged)
 
@@ -64,7 +120,8 @@ def items(set_name: str) -> list[dict]:
     if set_name == "dialogues":
         d = json.loads((ROOT / "app/assets/content/dialogues.json").read_text())
         return [
-            {"id": ln["id"], "ja": ln["ja"], "kana": ln["kana"], "tok": ln.get("tok") or [], "slot": ln["slot"]}
+            {"id": ln["id"], "ja": ln["ja"], "kana": ln["kana"], "tok": ln.get("tok") or [], "slot": ln["slot"],
+             "emotion": ln.get("emotion") or "neutral", "effect": ln.get("effect")}
             for dl in d["dialogues"] for ln in dl["lines"]
         ]
     raise SystemExit(f"unknown set {set_name}")
@@ -76,17 +133,45 @@ def apply_corrections(text: str) -> str:
     return text
 
 
-def annotated(it: dict, full: bool) -> str:
-    """Pass-1 text (dictionary words, numbers, Latin in kana) or, with full, every kanji word in kana."""
+KANA_ONLY = re.compile(r"^[\u3041-\u3096\u30A1-\u30FAー]+$")
+
+
+def token_readings(it: dict) -> list[str | None]:
+    """Kana reading of each furigana token. A token whose stored reading is not kana (e.g. a Latin letter kept as
+    'M') takes its reading from the line's VERIFIED kana: the part between its neighbours' readings. None if that
+    cannot be located exactly (then the caller falls back to the whole verified kana)."""
     toks = it["tok"]
-    if not toks or "".join(t[0] for t in toks) != it["ja"]:
+    reads = []
+    for surf, _r, kana in toks:
+        if kana and KANA_ONLY.match(kana):
+            reads.append(kana)
+        elif not kana and not NEEDS.search(surf):
+            reads.append(surf)  # punctuation / kana written as such
+        else:
+            reads.append(None)
+    if all(r is not None for r in reads):
+        return reads
+    pattern = "".join(re.escape(r) if r is not None else "(.+?)" for r in reads)
+    m = re.fullmatch(pattern, it["kana"])
+    if not m:
+        return [None] * len(toks)
+    gi = iter(m.groups())
+    return [r if r is not None else next(gi) for r in reads]
+
+
+def annotated(it: dict, full: bool) -> str:
+    """Pass-1 text (dictionary words, numbers, Latin in kana; the model reads the rest of the kanji) or, with full,
+    every kanji word in kana (the verified reading)."""
+    toks = it["tok"]
+    reads = token_readings(it) if toks and "".join(t[0] for t in toks) == it["ja"] else [None]
+    if None in reads:
         return apply_corrections(it["kana"]) if full else apply_corrections(it["ja"])
     out = []
-    for surf, _romaji, kana in toks:
+    for (surf, _romaji, _k), kana in zip(toks, reads):
         corr = next((e["kana"] for e in CORRECTIONS if e["surface"] == surf), None)
         if corr:
             out.append(corr)
-        elif kana and (re.search(r"[0-9０-９A-Za-zＡ-Ｚａ-ｚ]", surf) or (full and KANJI.search(surf))):
+        elif re.search(r"[0-9０-９A-Za-zＡ-Ｚａ-ｚ]", surf) or (full and KANJI.search(surf)):
             out.append(kana)
         else:
             out.append(surf)
@@ -98,9 +183,50 @@ def expected_kana(it: dict) -> str:
     return it["kana"]
 
 
-def voice_for(slot: str) -> tuple[str, str]:
-    female = slot.startswith("f_") or slot in ("idol",)
-    return ("female", VOICE_FEMALE) if female else ("male", VOICE_MALE)
+def voice_for(slot: str) -> tuple[str, str, str]:
+    if slot in VOICES:
+        return VOICES[slot]
+    return VOICES["f_young"] if slot.startswith("f_") else VOICES["m_adult"]
+
+
+def delivery_for(slot: str, emotion: str) -> tuple[str, str, str, str]:
+    """(emotion actually used, delivery tag, Style caption, provenance); the age rule turns a seductive emotion on a
+    minor/school voice into neutral (never sultry)."""
+    emo = emotion if emotion in EMOTIONS else "neutral"
+    if emo in SEDUCTIVE and slot in MINOR_SLOTS:
+        emo = "neutral"
+    tag, cap, prov = EMOTIONS[emo]
+    return emo, tag, cap, prov
+
+
+def tagged(text: str, tag: str, emotion: str) -> str:
+    """The words exactly as given, with the documented control: a delivery tag in front (and the documented
+    <whisper> scoped tag around a whispered line)."""
+    if emotion == "whisper":
+        return f"{tag}<whisper>{text}</whisper>"
+    return f"{tag}{text}"
+
+
+def quality(audio, sr: int, segs, n_morae: int) -> tuple[bool, dict]:
+    import numpy as np
+    x = audio.detach().float().cpu().numpy().reshape(-1)
+    clip_frac = float(np.mean(np.abs(x) >= 0.999)) if x.size else 1.0
+    lp = [s.avg_logprob for s in segs]
+    avg_lp = float(sum(lp) / len(lp)) if lp else -9.0
+    nsp = max((s.no_speech_prob for s in segs), default=1.0)
+    comp = max((s.compression_ratio for s in segs), default=0.0)
+    span = (segs[-1].end - segs[0].start) if segs else 0.0
+    ms_mora = 1000 * span / max(1, n_morae)
+    q = {"avg_logprob": round(avg_lp, 3), "no_speech": round(float(nsp), 3), "compression": round(float(comp), 2),
+         "ms_per_mora": round(ms_mora), "clip_frac": round(clip_frac, 5), "sec": round(x.size / sr, 2)}
+    reasons = []
+    if avg_lp < MIN_AVG_LOGPROB: reasons.append("low_confidence")
+    if nsp > MAX_NO_SPEECH: reasons.append("no_speech")
+    if comp > MAX_COMPRESSION: reasons.append("repetitive")
+    if not (MS_PER_MORA[0] <= ms_mora <= MS_PER_MORA[1]): reasons.append("abnormal_rate")
+    if clip_frac > MAX_CLIP_FRACTION: reasons.append("clipping")
+    q["reasons"] = reasons
+    return not reasons, q
 
 
 def seed_for(it_id: str, attempt: int) -> int:
@@ -182,13 +308,15 @@ def run(args) -> None:
     t_all = time.time()
     for it in todo:
         exp = expected_kana(it)
-        gender, caption = voice_for(it["slot"])
+        n_morae = len(morae(exp))
+        gender, caption, vprov = voice_for(it["slot"])
+        emo, tag, style, sprov = delivery_for(it["slot"], it["emotion"])
         best = None
         for attempt in range(1 + args.retries):
             full = attempt > 0
-            text = annotated(it, full=full)
+            text = tagged(annotated(it, full=full), tag, emo)
             t0 = time.time()
-            res = rt.synthesize(SamplingRequest(text=text, voice_caption=caption, seed=seed_for(it["id"], attempt)))
+            res = rt.synthesize(SamplingRequest(text=text, voice_caption=caption, style_caption=style, seed=seed_for(it["id"], attempt)))
             gen_s = time.time() - t0
             wav = out / "clips" / f"{it['id']}.wav"
             save_wav(str(wav), res.audio, res.sample_rate)
@@ -197,30 +325,35 @@ def run(args) -> None:
             heard = "".join(s.text for s in segs)
             words = [(w.word, w.start, w.end) for s in segs for w in (s.words or [])]
             c, e_norm, h_norm = qa.cer(exp, heard)
+            ok, q = quality(res.audio, res.sample_rate, segs, n_morae)
             rec = {"id": it["id"], "attempt": attempt, "input": "full-kana" if full else "annotated", "text": text, "seed": seed_for(it["id"], attempt),
-                   "cer": round(c, 4), "expected": e_norm, "heard": h_norm, "asr": heard, "gen_s": round(gen_s, 1)}
+                   "emotion": emo, "style": style, "voice": caption, "cer": round(c, 4), "quality_ok": ok, "q": q,
+                   "expected": e_norm, "heard": h_norm, "asr": heard, "gen_s": round(gen_s, 1), "audio_s": q["sec"]}
             log.append(rec)
             print(json.dumps(rec, ensure_ascii=False), flush=True)
-            if best is None or c < best[0]["cer"]:
-                best = (rec, wav.read_bytes(), words)
-            if c == 0:
+            score = (0 if ok else 1, c)
+            if best is None or score < best[3]:
+                best = (rec, wav.read_bytes(), words, score)
+            if c == 0 and ok:
                 break
-        rec, wav_bytes, words = best
-        status = "exact" if rec["cer"] == 0 else ("near" if rec["cer"] <= NEAR_CER else "failed")
+        rec, wav_bytes, words, _ = best
+        if not rec["quality_ok"]:
+            status = "failed"
+        else:
+            status = "exact" if rec["cer"] == 0 else ("near" if rec["cer"] <= NEAR_CER else "failed")
         wav = out / "clips" / f"{it['id']}.wav"
         wav.write_bytes(wav_bytes)
         if status == "failed":
             wav.unlink()
-            index_entry = None
         else:
             ogg = out / "clips" / f"{it['id']}.ogg"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(wav), "-ac", "1", "-c:a", "libopus", "-b:a", "32k", "-map_metadata", "-1", str(ogg)], check=True)
             wav.unlink()
             dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(ogg)], capture_output=True, text=True).stdout.strip() or 0)
-            index_entry = {"file": f"{it['id']}.ogg", "moras": align(exp, words), "ms": round(dur * 1000), "slot": it["slot"], "voice": gender,
-                           "input": rec["input"], "seed": rec["seed"], "cer": rec["cer"], "status": status}
-            index[it["id"]] = index_entry
-        log.append({"id": it["id"], "final": status, "cer": rec["cer"]})
+            index[it["id"]] = {"file": f"{it['id']}.ogg", "moras": align(exp, words), "ms": round(dur * 1000), "slot": it["slot"], "voice": gender,
+                               "emotion": emo, "input": rec["input"], "seed": rec["seed"], "cer": rec["cer"], "status": status,
+                               "q": {k: rec["q"][k] for k in ("avg_logprob", "ms_per_mora")}}
+        log.append({"id": it["id"], "final": status, "cer": rec["cer"], "emotion": emo, "reasons": rec["q"]["reasons"]})
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False))
     (out / "log.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in log))
     print(f"done {len(todo)} lines in {time.time() - t_all:.0f} s", flush=True)
@@ -239,12 +372,16 @@ def merge(args) -> None:
     finals = [r for r in log if "final" in r]
     attempts = [r for r in log if "attempt" in r]
     stats = {
-        "checkpoint": CHECKPOINT, "settings": "inference runtime defaults; no style caption, no tags; published voice captions; fixed seed per line",
+        "checkpoint": CHECKPOINT, "settings": "inference runtime defaults (steps, CFG); documented controls only: Voice caption per slot, Style caption + delivery tag per emotion (EMOTIONS); fixed seed per attempt",
         "lines": len(finals), "exact": sum(r["final"] == "exact" for r in finals), "near": sum(r["final"] == "near" for r in finals),
         "failed": [r["id"] for r in finals if r["final"] == "failed"],
         "pass1_exact": sum(1 for r in attempts if r["attempt"] == 0 and r["cer"] == 0),
         "regenerated_full_kana": sorted({r["id"] for r in attempts if r["attempt"] > 0}),
         "mean_gen_s": round(sum(r["gen_s"] for r in attempts) / max(1, len(attempts)), 1),
+        "mean_audio_s": round(sum(r.get("audio_s", 0) for r in attempts) / max(1, len(attempts)), 2),
+        "attempts": len(attempts),
+        "quality_rejects": sum(1 for r in attempts if r.get("quality_ok") is False),
+        "emotions": sorted({r.get("emotion", "neutral") for r in finals}),
     }
     (out / "index.json").write_text(json.dumps(index, ensure_ascii=False))
     (out / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=1))
@@ -252,7 +389,8 @@ def merge(args) -> None:
     md = [f"# Irodori pack: {stats['lines']} lines", "",
           f"- exact reading (Whisper = verified kana): {stats['exact']}", f"- near (CER ≤ {NEAR_CER:.0%}, kept): {stats['near']}",
           f"- failed (left out): {len(stats['failed'])} {', '.join(stats['failed'])}", f"- exact on pass 1 (annotated text): {stats['pass1_exact']}",
-          f"- regenerated from full kana: {len(stats['regenerated_full_kana'])}", f"- mean generation time per attempt (CPU): {stats['mean_gen_s']} s", ""]
+          f"- regenerated from full kana: {len(stats['regenerated_full_kana'])}", f"- mean generation time per attempt (CPU): {stats['mean_gen_s']} s for {stats['mean_audio_s']} s of audio ({stats['attempts']} attempts)",
+          f"- attempts rejected by the quality gate (Whisper confidence / rate per mora / clipping): {stats['quality_rejects']}", ""]
     md += ["| id | final | CER | expected | heard |", "|---|---|---|---|---|"]
     for r in finals:
         if r["final"] != "exact":

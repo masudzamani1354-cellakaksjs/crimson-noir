@@ -1,7 +1,9 @@
 # Irodori-TTS v5-Small voice pack for the fixed content (tools/irodori/gen_pack.py), generated on CPU runners.
-# Manual only (it is long: a 1.19B model at its default 40 steps on CPU). Shards run side by side; each uploads its
-# part to the release `packs-irodori-v1` (release assets, not artifacts: the artifact quota is full); the merge job
-# joins them into irodori-<set>.tar + stats. The app downloads the pack through the backend («بسته‌های دانلودی»).
+# Manual only (long: a 1.19B model at its default 40 steps on CPU). The lines are split into N shards (line i goes to
+# shard i % N); each shard job uploads its part to the release `packs-irodori-v1` as irodori-<set>-n<N>-part<k>.tar
+# (release assets: the artifact quota is full). A later run with the same N and `only` = the missing shard numbers
+# completes the set; the merge job joins every part of that N it finds, lists the missing ones, and publishes
+# irodori-<set>.tar + .sha256 + stats only when all N parts are there.
 name: irodori-pack
 
 on:
@@ -15,8 +17,11 @@ on:
         description: content set
         default: dialogues
       shards:
-        description: number of parallel CPU jobs
+        description: total number of shards N
         default: '8'
+      only:
+        description: comma-separated shard numbers to run now (empty = all)
+        default: ''
       limit:
         description: lines per shard (0 = all; a small number for a pilot)
         default: '0'
@@ -27,6 +32,7 @@ permissions:
 env:
   SET: ${{ inputs.set || 'dialogues' }}
   SHARDS: ${{ inputs.shards || '1' }}
+  ONLY: ${{ inputs.only || '' }}
   LIMIT: ${{ inputs.limit || '3' }}
   IRODORI_SHA: f3c7855777276a46fc8114034226fb2288b53424  # Aratako/Irodori-TTS main, 2026-12-25 (v5 code, MIT)
   TAG: packs-irodori-v1
@@ -36,9 +42,18 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       shards: ${{ steps.m.outputs.shards }}
+      prefix: ${{ steps.m.outputs.prefix }}
     steps:
       - id: m
-        run: echo "shards=$(python3 -c "import json;print(json.dumps(list(range(int('$SHARDS')))))")" >> "$GITHUB_OUTPUT"
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, os
+          n = int(os.environ["SHARDS"]); only = os.environ["ONLY"].strip()
+          ks = [int(x) for x in only.split(",") if x.strip()] if only else list(range(n))
+          print("shards=" + json.dumps(ks))
+          lim = int(os.environ["LIMIT"])
+          print(f"prefix=irodori-{os.environ['SET']}-n{n}" + (f"-pilot{lim}" if lim else ""))
+          EOF
       - name: Release for the parts
         env:
           GH_TOKEN: ${{ github.token }}
@@ -47,15 +62,21 @@ jobs:
   shard:
     needs: plan
     runs-on: ubuntu-24.04
-    timeout-minutes: 350
+    timeout-minutes: 355
     strategy:
       fail-fast: false
       matrix:
         shard: ${{ fromJSON(needs.plan.outputs.shards) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Free disk space
-        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/android || true
+      - name: Runner
+        run: nproc; free -g; df -h /
+      - name: Free disk space + swap
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/lib/android || true
+          sudo swapoff -a || true
+          sudo fallocate -l 8G /mnt/swap2 && sudo chmod 600 /mnt/swap2 && sudo mkswap /mnt/swap2 >/dev/null && sudo swapon /mnt/swap2 || true
+          free -g
       - uses: astral-sh/setup-uv@v6
       - name: Irodori-TTS (pinned) + CPU PyTorch + faster-whisper
         run: |
@@ -71,30 +92,40 @@ jobs:
           /tmp/irodori/.venv/bin/python tools/irodori/gen_pack.py --set "$SET" --shard "${{ matrix.shard }}/$SHARDS" \
             --limit "$LIMIT" --out "out/shard-${{ matrix.shard }}"
       - name: Upload the part to the release
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tar -C out -cf "irodori-$SET-part${{ matrix.shard }}.tar" "shard-${{ matrix.shard }}"
-          gh release upload "$TAG" "irodori-$SET-part${{ matrix.shard }}.tar" --clobber -R "$GITHUB_REPOSITORY"
+          test -f "out/shard-${{ matrix.shard }}/index.json" || exit 1
+          tar -C out -cf "${{ needs.plan.outputs.prefix }}-part${{ matrix.shard }}.tar" "shard-${{ matrix.shard }}"
+          gh release upload "$TAG" "${{ needs.plan.outputs.prefix }}-part${{ matrix.shard }}.tar" --clobber -R "$GITHUB_REPOSITORY"
 
   merge:
-    needs: shard
-    if: always()
+    needs: [plan, shard]
+    if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - name: Join the parts, stats, pack
         env:
           GH_TOKEN: ${{ github.token }}
+          PREFIX: ${{ needs.plan.outputs.prefix }}
         run: |
           pip install --quiet pykakasi==2.3.0
           mkdir -p parts && cd parts
-          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "irodori-$SET-part*.tar"
-          for t in *.tar; do tar -xf "$t"; done
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" -p "$PREFIX-part*.tar" || true
+          for t in *.tar; do [ -f "$t" ] && tar -xf "$t"; done
           cd ..
+          missing=""
+          for k in $(seq 0 $((SHARDS-1))); do [ -f "parts/shard-$k/index.json" ] || missing="$missing $k"; done
+          echo "missing shards:${missing:- none}" | tee -a "$GITHUB_STEP_SUMMARY"
           python3 tools/irodori/gen_pack.py --merge parts/shard-*/ --out "pack/irodori-$SET"
+          cat "pack/irodori-$SET/stats.md" >> "$GITHUB_STEP_SUMMARY"
+          cp "pack/irodori-$SET/stats.md" "$PREFIX-stats.md"
+          cp "pack/irodori-$SET/log.jsonl" "$PREFIX-log.jsonl"
+          gh release upload "$TAG" "$PREFIX-stats.md" "$PREFIX-log.jsonl" --clobber -R "$GITHUB_REPOSITORY"
+          if [ -n "$missing" ] || [ "$LIMIT" != "0" ]; then echo "not publishing the pack (pilot or missing shards)"; exit 0; fi
           tar -C pack -cf "irodori-$SET.tar" "irodori-$SET"
           sha256sum "irodori-$SET.tar" | tee "irodori-$SET.sha256"
           cp "pack/irodori-$SET/stats.md" "irodori-$SET-stats.md"
-          cat "irodori-$SET-stats.md" >> "$GITHUB_STEP_SUMMARY"
           gh release upload "$TAG" "irodori-$SET.tar" "irodori-$SET.sha256" "irodori-$SET-stats.md" --clobber -R "$GITHUB_REPOSITORY"

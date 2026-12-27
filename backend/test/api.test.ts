@@ -32,6 +32,22 @@ async function setup(env: any, fetchFn: any) {
   return r.body.access_token as string;
 }
 
+describe("voice packs", () => {
+  it("GET /v1/packs/<name> serves the stored bytes without auth; unknown pack 404", async () => {
+    const env = makeEnv();
+    const raw = new Uint8Array([0, 1, 2, 250, 255, 65]);
+    await env.CN_KV.put("pack:irodori-dialogues", btoa(String.fromCharCode(...raw)));
+    const res = await handleRequest(new Request(BASE + "/v1/packs/irodori-dialogues"), env, ctx, {});
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/x-tar");
+    expect(new Uint8Array(await res.arrayBuffer())).toEqual(raw);
+    const miss = await handleRequest(new Request(BASE + "/v1/packs/nope"), env, ctx, {});
+    expect(miss.status).toBe(404);
+    const bad = await handleRequest(new Request(BASE + "/v1/packs/../cfg"), env, ctx, {});
+    expect(bad.status).toBe(404);
+  });
+});
+
 describe("ping / auth / setup", () => {
   it("ping needs no auth", async () => {
     const r = await call(makeEnv(), null, "GET", "/v1/ping");
