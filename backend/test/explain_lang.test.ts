@@ -26,6 +26,13 @@ const sys = (body: any) => String(body?.systemInstruction?.parts?.[0]?.text ?? "
 const RULE = /EXPLANATION LANGUAGE: JAPANESE/;
 
 describe("explain_lang parameter", () => {
+  it("/v1/ping lists explain_lang next to the older features", async () => {
+    const env = makeEnv();
+    const g = fakeGoogle(() => jsonResponse(geminiBody({})));
+    const r = await call(env, g.fetchFn, "GET", "/v1/ping");
+    expect(r.body.features).toEqual(expect.arrayContaining(["explain_lang", "dictionary_batch", "converse_memory", "packs-meta", "learn"]));
+  });
+
   it("reads explain_lang or learner; anything else is fa", () => {
     expect(explainLangOf({ explain_lang: "ja" })).toBe("ja");
     expect(explainLangOf({ learner: "ja" })).toBe("ja");
