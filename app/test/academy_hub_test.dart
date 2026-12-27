@@ -9,6 +9,7 @@ import 'package:crimson_noir/audio/voice_service.dart';
 import 'package:crimson_noir/audio/widgets/speak.dart';
 import 'package:crimson_noir/audio/widgets/voice_picker.dart' show faCount;
 import 'package:crimson_noir/features/home/academy_hub_screen.dart';
+import 'package:crimson_noir/features/learn/learn_routes.dart';
 import 'package:crimson_noir/features/voice/content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -56,7 +57,7 @@ void main() {
   Widget app() => MaterialApp.router(
     routerConfig: GoRouter(routes: [
       GoRoute(path: '/', builder: (_, _) => const AcademyHubScreen()),
-      for (final r in ['/grammar', '/dialogues', '/phrasebook', '/my-sentence', '/slang', '/academy/hiragana', '/academy/katakana', '/academy/kanji', '/academy/practice'])
+      for (final r in ['/grammar', '/dialogues', '/phrasebook', '/my-sentence', '/slang', '/academy/hiragana', '/academy/katakana', '/academy/kanji', '/academy/practice', '/learn/particles', '/learn/verbs', '/learn/keigo', '/learn/culture', '/learn/exams'])
         GoRoute(path: r, builder: (_, _) {
           opened.add(r);
           return Scaffold(body: Text('page $r'));
@@ -119,6 +120,20 @@ void main() {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(opened, contains(route), reason: k);
+    }
+  });
+
+  testWidgets('the «درس‌ها و آزمون‌ها» cards open their sections', (tester) async {
+    for (final route in kLearnScreens.keys) {
+      opened.clear();
+      await pump(tester);
+      final key = Key('learn-${route.split('/').last}');
+      expect(find.byKey(key), findsOneWidget, reason: route);
+      await tester.tap(find.byKey(key));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(opened, contains(route), reason: route);
     }
   });
 }
