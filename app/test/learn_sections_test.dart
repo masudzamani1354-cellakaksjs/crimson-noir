@@ -10,6 +10,7 @@ import 'package:crimson_noir/app/themes/registry.dart';
 import 'package:crimson_noir/app/themes/theme_controller.dart';
 import 'package:crimson_noir/features/learn/conj/conjugation_screen.dart';
 import 'package:crimson_noir/features/learn/conj/ja_conjugator.dart';
+import 'package:crimson_noir/features/learn/keigo_screen.dart';
 import 'package:crimson_noir/features/learn/learn_pack.dart';
 import 'package:crimson_noir/features/learn/learn_routes.dart';
 import 'package:crimson_noir/features/learn/particles_screen.dart';
@@ -105,6 +106,45 @@ void main() {
         for (final e in (l['ex'] as List).cast<Map>()) {
           expectJaExample(e, l['id'] as String);
         }
+      }
+    });
+  });
+
+  group('keigo', () {
+    test('keigo pack: 5 kinds with examples, special verbs with kana + romaji, phrases, levels', () {
+      final p = readPack('keigo');
+      expectSources(p, 'keigo');
+      expect((p['types'] as List).length, 5);
+      for (final t in (p['types'] as List).cast<Map>()) {
+        for (final e in (t['ex'] as List).cast<Map>()) {
+          expectJaExample(e, t['id'] as String);
+        }
+      }
+      final vs = (p['items'] as List).cast<Map>();
+      expect(vs.length, greaterThanOrEqualTo(20));
+      for (final v in vs) {
+        for (final k in ['son', 'ken']) {
+          if (v[k] == '—') continue;
+          expect(v['${k}_kana'], matches(RegExp(r'^[\u3041-\u309F\u30A0-\u30FF /]+$')), reason: '${v['plain']} $k');
+          expect((v['${k}_r'] as String).trim(), isNotEmpty, reason: '${v['plain']} $k romaji');
+          expect(v['${k}_r'], isNot(matches(RegExp(r'[\u3040-\u30FF\u4E00-\u9FFF]'))));
+        }
+      }
+      for (final ph in (p['phrases'] as List).cast<Map>()) {
+        expectJaExample(ph, 'phrase ${ph['id']}');
+      }
+      for (final l in (p['levels'] as List).cast<Map>()) {
+        expectJaExample(l['ex'] as Map, 'level ${l['id']}');
+      }
+    });
+
+    test('keigo drill: answer is the asked column; the other column is a distractor', () {
+      final qs = buildKeigoDrill(readPack('keigo'), 7);
+      expect(qs.length, greaterThan(30));
+      for (final q in qs) {
+        expect(q.options.toSet().length, q.options.length);
+        final want = ((q.honorific ? q.verb['son'] : q.verb['ken']) as String).split('/').first.trim();
+        expect(q.options[q.answer], want);
       }
     });
   });
@@ -215,7 +255,7 @@ void main() {
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
-      expect(find.textContaining('watashi wa gakusei desu'), findsWidgets);
+      expect(find.textContaining('من دانشجو هستم', findRichText: true), findsWidgets);
     });
 
     testWidgets('conjugator: a word opens its full table', (tester) async {

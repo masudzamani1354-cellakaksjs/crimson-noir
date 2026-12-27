@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../app/theme.dart';
-import '../../audio/karaoke.dart';
 import '../../audio/widgets/speak.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
@@ -222,3 +221,81 @@ class PackBuilder extends StatelessWidget {
 }
 
 List<Map<String, dynamic>> maps(Object? l) => [for (final m in (l as List? ?? const [])) if (m is Map) m.cast<String, dynamic>()];
+
+/// The pack's sources (title + address), selectable and copyable; [ja] for the Japanese-speaker side.
+class SourcesCard extends StatelessWidget {
+  const SourcesCard({super.key, required this.sources, this.ja = false});
+  final List<Map<String, dynamic>> sources;
+  final bool ja;
+  @override
+  Widget build(BuildContext context) {
+    if (sources.isEmpty) return const SizedBox.shrink();
+    return Container(
+      margin: const EdgeInsets.only(top: 12, bottom: 12),
+      padding: const EdgeInsets.all(14),
+      decoration: CN.card(),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Icon(Icons.menu_book_rounded, size: 18, color: CN.accent),
+          const SizedBox(width: 6),
+          Text(ja ? '出典' : 'منبع‌ها', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, color: CN.accentText)),
+        ]),
+        for (final s in sources)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(s['title'] as String? ?? '', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: CN.text)),
+                  if ((s['url'] as String? ?? '').isNotEmpty)
+                    Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: SelectableText(s['url'] as String, style: TextStyle(fontSize: 11.5, color: CN.textDim)),
+                    ),
+                ]),
+              ),
+              if ((s['url'] as String? ?? '').isNotEmpty) CopyButton(text: s['url'] as String, label: ja ? 'コピー' : 'کپی', compact: true),
+            ]),
+          ),
+      ]),
+    );
+  }
+}
+
+/// Japanese with readings in the notation 漢字{かんじ}: each kanji run gets its reading above it (ruby).
+/// Used for the Japanese-speaker side's own UI text (やさしい日本語 with furigana on the harder kanji).
+class RubyText extends StatelessWidget {
+  const RubyText(this.source, {super.key, this.size = 15, this.color, this.weight = FontWeight.w500});
+  final String source;
+  final double size;
+  final Color? color;
+  final FontWeight weight;
+
+  static final _re = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々〆ヵヶ]+)\{([^}]*)\}');
+
+  /// The text without readings (for search, semantics, copy).
+  static String plain(String s) => s.replaceAllMapped(_re, (m) => m[1]!);
+
+  @override
+  Widget build(BuildContext context) {
+    final base = JaText.style(size: size, weight: weight, color: color ?? CN.text).copyWith(height: 1.5);
+    if (!source.contains('{')) return Text(source, style: base);
+    final ruby = TextStyle(fontFamily: CN.jaFont, fontSize: (size * 0.5).clamp(9.0, 13.0), height: 1.1, color: CN.accentText);
+    final spans = <InlineSpan>[];
+    var at = 0;
+    for (final m in _re.allMatches(source)) {
+      if (m.start > at) spans.add(TextSpan(text: source.substring(at, m.start)));
+      spans.add(WidgetSpan(
+        alignment: PlaceholderAlignment.baseline,
+        baseline: TextBaseline.alphabetic,
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(m[2]!, style: ruby, maxLines: 1, softWrap: false),
+          Text(m[1]!, style: base),
+        ]),
+      ));
+      at = m.end;
+    }
+    if (at < source.length) spans.add(TextSpan(text: source.substring(at)));
+    return Semantics(label: plain(source), excludeSemantics: true, child: Text.rich(TextSpan(style: base, children: spans)));
+  }
+}
