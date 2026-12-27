@@ -25,9 +25,9 @@ class IrodoriPackFile {
 
   /// Path on the backend; the base URL is the user's server (Settings).
   static const path = '/v1/packs/$packName';
-  static const bytes = 0;
-  static const sha256 = '';
-  static const clips = 0;
+  static const bytes = 1986560;
+  static const sha256 = 'eddc882f36255b0ac96f984bbbd48dedef88981accbed9dd9fa9064c5b16bad7';
+  static const clips = 139;
 }
 
 /// One Irodori clip of a fixed line.
