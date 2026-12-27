@@ -53,42 +53,42 @@ jobs:
          {
           "name": "ubuntu-20.04",
           "image": "ubuntu:20.04",
-          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 libgles2 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
          },
          {
           "name": "ubuntu-22.04",
           "image": "ubuntu:22.04",
-          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 libgles2 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
          },
          {
           "name": "ubuntu-24.04",
           "image": "ubuntu:24.04",
-          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 libgles2 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
          },
          {
           "name": "debian-11",
           "image": "debian:11",
-          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 libgles2 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
          },
          {
           "name": "debian-12",
           "image": "debian:12",
-          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 libgles2 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
          },
          {
           "name": "fedora-latest",
           "image": "fedora:latest",
-          "install": "dnf install -y -q ca-certificates git gtk3 gstreamer1-plugins-base gstreamer1-plugins-good mesa-dri-drivers mesa-libEGL mesa-libGL xorg-x11-server-Xvfb ImageMagick dbus-x11 dejavu-sans-fonts file binutils procps-ng tar gzip zstd findutils which"
+          "install": "dnf install -y -q ca-certificates git gtk3 gstreamer1-plugins-base gstreamer1-plugins-good mesa-dri-drivers mesa-libEGL mesa-libGL libglvnd-gles xorg-x11-server-Xvfb ImageMagick dbus-x11 dejavu-sans-fonts file binutils procps-ng tar gzip zstd findutils which"
          },
          {
           "name": "arch",
           "image": "archlinux:latest",
-          "install": "pacman -Syu --noconfirm --needed ca-certificates git gtk3 gst-plugins-base gst-plugins-good mesa xorg-server-xvfb imagemagick dbus ttf-dejavu file binutils procps-ng tar gzip zstd findutils which || pacman -Syu --noconfirm --needed --disable-sandbox ca-certificates git gtk3 gst-plugins-base gst-plugins-good mesa xorg-server-xvfb imagemagick dbus ttf-dejavu file binutils procps-ng tar gzip zstd findutils which"
+          "install": "pacman -Syu --noconfirm --needed ca-certificates git gtk3 gst-plugins-base gst-plugins-good mesa libglvnd xorg-server-xvfb imagemagick dbus ttf-dejavu file binutils procps-ng tar gzip zstd findutils which || pacman -Syu --noconfirm --needed --disable-sandbox ca-certificates git gtk3 gst-plugins-base gst-plugins-good mesa libglvnd xorg-server-xvfb imagemagick dbus ttf-dejavu file binutils procps-ng tar gzip zstd findutils which"
          },
          {
           "name": "opensuse-tumbleweed",
           "image": "opensuse/tumbleweed",
-          "install": "zypper -n refresh && zypper -n install --no-recommends ca-certificates git libgtk-3-0 gstreamer-plugins-base gstreamer-plugins-good Mesa-dri Mesa-libEGL1 Mesa-libGL1 xorg-x11-server-Xvfb ImageMagick dbus-1-x11 dejavu-fonts file binutils procps tar gzip zstd findutils which"
+          "install": "zypper -n refresh && zypper -n install --no-recommends ca-certificates git libgtk-3-0 gstreamer-plugins-base gstreamer-plugins-good Mesa-dri Mesa-libEGL1 Mesa-libGL1 libglvnd xorg-x11-server-Xvfb ImageMagick dbus-1-x11 dejavu-fonts file binutils procps tar gzip zstd findutils which"
          }
         ]
 

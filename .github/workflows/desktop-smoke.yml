@@ -1,6 +1,7 @@
 # Runs the packaged Linux app (AppImage, release build) on several distributions, each in its own container under
 # Xvfb: reaches Home, VOICEVOX + Mecari through the app's own services, pages + themes with frame timing, screenshots
-# (tools/desktop/smoke_linux.sh + lib/core/platform/selftest.dart). Only what a desktop has is installed (GTK 3,
+# (tools/desktop/smoke_linux.sh + lib/core/platform/selftest.dart). Only what a desktop has is installed (GTK 3, Mesa GL/EGL/GLES2 —
+# Flutter dlopens libGLESv2.so.2 —,
 # GStreamer base/good, Mesa, fonts) — not libsecret. Results/screenshots: branch <shots_branch>, one folder per
 # distribution. A failing distribution does not fail the workflow (continue-on-error); its RESULT file says why.
 name: desktop-smoke
