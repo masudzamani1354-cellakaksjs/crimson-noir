@@ -298,7 +298,7 @@ class _VoicePickerState extends State<VoicePicker> {
           if (sel.effect != 'none') effectById(sel.effect)?.fa ?? sel.effect,
         ].join(' / ');
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: AppSide.of(context).textDirection,
           child: ListView(
             padding: EdgeInsets.fromLTRB(16, widget.embedded ? 8 : 10, 16, sheetBottomInset(context)),
             children: [
@@ -345,7 +345,7 @@ class _VoicePickerState extends State<VoicePicker> {
                     preview: () => previewRequest(cat, sel.copyWith(slot: s.id), 'preview:${s.id}'),
                   ),
               ]),
-              _Section(title: trp('سن و رنگ صدا', '年齢《ねんれい》と声の感じ'), rows: [
+              _Section(title: tr('سن و رنگ صدا', '年齢《ねんれい》と声の感じ'), rows: [
                 for (final a in cat.agesFa.entries)
                   if (cat.find(slot.gender, a.key) != null)
                     _Row(
@@ -573,7 +573,7 @@ class _Section extends StatelessWidget {
     children: [
       Padding(
         padding: const EdgeInsets.fromLTRB(8, 18, 8, 6),
-        child: Text(title, style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700, letterSpacing: 0.3)),
+        child: RubyLabel(title, style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w700, letterSpacing: 0.3)),
       ),
       Container(
         padding: const EdgeInsets.symmetric(vertical: 4),

@@ -10,6 +10,7 @@ import '../../core/mode/app_side.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../slang/slang_screen.dart' show RubyText;
 import '../../core/widgets/ruby_label.dart';
+import '../../core/widgets/bidi_text.dart';
 
 /// Two big cards: «فارسی‌زبانم» and «日本語が母語».
 class SidePickerCards extends StatelessWidget {
@@ -70,7 +71,7 @@ class _SideCard extends StatelessWidget {
               height: 52,
               alignment: Alignment.center,
               decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(14)),
-              child: Text(glyph, style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: CN.accentText)),
+              child: Text(glyph, textDirection: textDirOf(glyph), style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800, color: CN.accentText)),
             ),
             const SizedBox(width: 14),
             Expanded(child: child),
@@ -101,12 +102,19 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
               child: ListView(padding: const EdgeInsets.fromLTRB(20, 32, 20, 24), shrinkWrap: true, children: [
                 Image.asset('assets/brand/logo.png', height: 72, errorBuilder: (_, _, _) => const SizedBox(height: 72)),
                 const SizedBox(height: 16),
-                Directionality(
+                // Asked in both languages, each in its own direction (a Japanese line inside an RTL box would show
+                // its 「？」 and 「。」 on the wrong end).
+                const Directionality(
+                  key: Key('side-setup-q-fa'),
                   textDirection: TextDirection.rtl,
-                  child: Text(tr('زبان شما کدام است؟', 'あなたの言葉はどちらですか？'), textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+                  child: Text('زبان شما کدام است؟', textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
                 ),
                 const SizedBox(height: 4),
-                const Center(child: RubyText('あなたの言葉《ことば》は？', size: 18)),
+                const Directionality(
+                  key: Key('side-setup-q-ja'),
+                  textDirection: TextDirection.ltr,
+                  child: Center(child: RubyText('あなたの言葉《ことば》はどちらですか？', size: 18)),
+                ),
                 const SizedBox(height: 20),
                 SidePickerCards(selected: _pick, onPick: (s) => setState(() => _pick = s)),
                 const SizedBox(height: 18),
@@ -119,17 +127,21 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
                           if (!context.mounted) return;
                           context.go(ThemeController.I.hasSelectedTheme ? '/' : '/theme-setup');
                         },
-                  child: Text(_pick == AppSide.ja ? 'はじめる' : tr('شروع', 'はじめる'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+                  child: BidiText(switch (_pick) { AppSide.ja => 'はじめる', AppSide.fa => 'شروع', null => 'شروع ・ はじめる' }, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 ),
                 const SizedBox(height: 12),
-                Directionality(
-                  textDirection: _pick == AppSide.ja ? TextDirection.ltr : TextDirection.rtl,
-                  child: Text(
-                    _pick == AppSide.ja ? plainRuby('あとで「設定《せってい》」から変《か》えられます。') : tr('بعداً از «تنظیمات» عوض می‌شود.', 'あとで「設定」から変えられます。'),
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontSize: 12.5, color: CN.textFaint),
+                if (_pick != AppSide.ja)
+                  Directionality(
+                    key: const Key('side-setup-later-fa'),
+                    textDirection: TextDirection.rtl,
+                    child: Text('بعداً از «تنظیمات» عوض می‌شود.', textAlign: TextAlign.center, style: TextStyle(fontSize: 12.5, color: CN.textFaint)),
                   ),
-                ),
+                if (_pick != AppSide.fa)
+                  Directionality(
+                    key: const Key('side-setup-later-ja'),
+                    textDirection: TextDirection.ltr,
+                    child: Center(child: RubyText('あとで「設定《せってい》」から変《か》えられます。', size: 12.5, color: CN.textFaint)),
+                  ),
               ]),
             ),
           ),

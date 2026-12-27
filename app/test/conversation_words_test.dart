@@ -99,8 +99,8 @@ void main() {
     AppSideController.I.debugSet(AppSide.ja);
     await t.pumpWidget(card(lookupPersian(db, const ConvWord('گربه')), 'fa'));
     await frames(t);
-    expect(find.textContaining('猫（ねこ）'), findsOneWidget);
-    expect(find.text('オフライン辞書（じしょ）'), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is RubyLabel && w.plain.contains('猫（ねこ）')), findsOneWidget);
+    expect(find.byWidgetPredicate((w) => w is RubyLabel && w.plain == 'オフライン辞書（じしょ）'), findsOneWidget);
     expect(find.byWidgetPredicate((w) => w is RubyLabel && w.plain.contains('単語（たんご）カード')), findsOneWidget);
     aiMeaning = (info, lang) async => '存在しない';
     await t.pumpWidget(const SizedBox());

@@ -17,6 +17,7 @@ import 'package:crimson_noir/core/widgets/cn_widgets.dart';
 import 'package:crimson_noir/features/dictionary/dict_widgets.dart';
 import 'package:crimson_noir/features/study/learn_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'helpers.dart';
@@ -61,6 +62,16 @@ List<String> _texts(WidgetTester t) {
   }
   return out;
 }
+
+final _jaChar = RegExp(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]');
+
+/// Japanese drawn right-to-left: every paragraph with kana/kanji and no Persian letter must be laid out LTR, or its
+/// 「？」「。」 land on the wrong end (bidi isolation per language).
+List<String> _rtlJapanese(WidgetTester t) => [
+      for (final r in t.renderObjectList<RenderParagraph>(find.byType(RichText)))
+        if (r.textDirection == TextDirection.rtl && _jaChar.hasMatch(r.text.toPlainText()) && !_fa.hasMatch(r.text.toPlainText()))
+          r.text.toPlainText(),
+    ];
 
 /// Persian that is allowed on the Japanese side: learning content, always next to Japanese (a voice name with its
 /// katakana, a Persian example inside a Japanese sentence), or the one-letter harakat glyph.
@@ -150,6 +161,39 @@ void main() {
         expect(bad, isEmpty, reason: 'Persian on the Japanese side at $route:\n${bad.join('\n')}');
         final digits = _texts(t).where((s) => _faDigit.hasMatch(s)).toSet();
         expect(digits, isEmpty, reason: 'Persian digits on the Japanese side at $route:\n${digits.join('\n')}');
+        final rtl = _rtlJapanese(t).toSet();
+        expect(rtl, isEmpty, reason: 'Japanese laid out right-to-left at $route:\n${rtl.join('\n')}');
+        expect(t.takeException(), isNull);
+      });
+    }
+
+    for (final route in ['/', '/academy', '/conversation', '/phrasebook', '/grammar', '/slang', '/manga', '/appearance']) {
+      testWidgets('$route: no Japanese laid out right-to-left', (t) async {
+        await _boot(t, route, AppSide.ja);
+        final rtl = _rtlJapanese(t).toSet();
+        expect(rtl, isEmpty, reason: 'Japanese laid out right-to-left at $route:\n${rtl.join('\n')}');
+        expect(t.takeException(), isNull);
+      });
+    }
+
+    for (final side in AppSide.values) {
+      testWidgets('first-run picker (${side.name} side): each language in its own direction', (t) async {
+        await _boot(t, '/side-setup', side);
+        expect(_rtlJapanese(t), isEmpty);
+        final faQ = t.renderObject<RenderParagraph>(find.descendant(of: find.byKey(const Key('side-setup-q-fa')), matching: find.byType(RichText)));
+        expect(faQ.textDirection, TextDirection.rtl);
+        expect(find.descendant(of: find.byKey(const Key('side-setup-q-ja')), matching: find.byKey(const Key('ruby'))), findsWidgets);
+        // the Japanese card and the Japanese "later in Settings" line read left-to-right
+        await t.tap(find.byKey(const Key('side-pick-ja')));
+        await _frames(t, 3);
+        expect(find.byKey(const Key('side-setup-later-fa')), findsNothing);
+        expect(find.byKey(const Key('side-setup-later-ja')), findsOneWidget);
+        expect(_rtlJapanese(t), isEmpty);
+        expect(find.text('はじめる'), findsOneWidget);
+        await t.tap(find.byKey(const Key('side-pick-fa')));
+        await _frames(t, 3);
+        expect(find.byKey(const Key('side-setup-later-ja')), findsNothing);
+        expect(find.text('شروع'), findsOneWidget);
         expect(t.takeException(), isNull);
       });
     }
@@ -159,6 +203,16 @@ void main() {
       expect(find.byKey(const Key('ruby')), findsWidgets);
       final inline = _texts(t).where((s) => RegExp(r'[\u4e00-\u9fff]（[\u3040-\u309f]+）').hasMatch(s)).toSet();
       expect(inline, isEmpty, reason: 'readings written inline on Home:\n${inline.join('\n')}');
+      expect(t.takeException(), isNull);
+    });
+
+    testWidgets('download packs (PARITY D4): titles and descriptions in Japanese with furigana above the kanji', (t) async {
+      await _boot(t, '/packs', AppSide.ja);
+      expect(findLabel('日本語（にほんご）のオフライン音声（おんせい）'), findsOneWidget);
+      expect(findLabel('オフラインの読（よ）みとアクセント（Mecari）'), findsOneWidget);
+      expect(find.text('صدای آفلاین ژاپنی'), findsNothing);
+      final inline = _texts(t).where((s) => RegExp(r'[\u4e00-\u9fff]（[\u3040-\u309f]+）').hasMatch(s)).toSet();
+      expect(inline, isEmpty, reason: 'readings written inline on /packs:\n${inline.join('\n')}');
       expect(t.takeException(), isNull);
     });
 

@@ -141,7 +141,7 @@ class _ReadingSheetState extends State<ReadingSheet> {
     final senses = _senses;
     final same = senses != null && sameMeaning(senses);
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: AppSide.of(context).textDirection,
       child: SafeArea(
         bottom: false, // the bottom inset is in the scroll padding below
         child: ConstrainedBox(

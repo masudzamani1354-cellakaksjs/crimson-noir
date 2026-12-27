@@ -234,8 +234,8 @@ class _SectionHeader extends StatelessWidget {
       const SizedBox(width: 10),
       Expanded(
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: CN.accentText)),
-          Text(subtitle, style: TextStyle(fontSize: 12, color: CN.textFaint)),
+          RubyLabel(title, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w900, color: CN.accentText)),
+          RubyLabel(subtitle, style: TextStyle(fontSize: 12, color: CN.textFaint)),
         ]),
       ),
     ]),
@@ -269,9 +269,9 @@ class _HubCard extends StatelessWidget {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+            RubyLabel(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
             const SizedBox(height: 4),
-            Text(subtitle, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
+            RubyLabel(subtitle, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
             if (audio != null) ...[
               const SizedBox(height: 6),
               Row(children: [
@@ -303,15 +303,15 @@ class _JaAcademy extends StatelessWidget {
           _SectionHeader(
             key: const Key('academy-section-fa'),
             icon: Icons.school_rounded,
-            title: plainRuby('ペルシア語《ご》'),
-            subtitle: plainRuby('説明《せつめい》はぜんぶ日本語《にほんご》です'),
+            title: 'ペルシア語《ご》',
+            subtitle: '説明《せつめい》はぜんぶ日本語《にほんご》です',
           ).stagger(0),
           for (final (k, f) in fs.indexed)
             _HubCard(
               key: Key('academy-ja-${f.id}'),
               glyph: f.glyph(AppSide.ja) ?? 'ف',
-              title: plainRuby(f.titleJa),
-              subtitle: plainRuby(f.subtitleJa),
+              title: f.titleJa,
+              subtitle: f.subtitleJa,
               onTap: () => f.push ? context.push(f.route) : context.go(f.route),
             ).stagger(k + 1),
         ],

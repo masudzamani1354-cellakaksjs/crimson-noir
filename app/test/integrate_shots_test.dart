@@ -89,7 +89,7 @@ void main() {
     ]);
     final asset = File('assets/db/dict.sqlite.gz');
     if (asset.existsSync()) {
-      final d = Directory.systemTemp.createTempSync('cn_int_shots');
+      final d = Directory('build/integrate_shots_tmp')..createSync(recursive: true); // inside the project, not /tmp
       final f = File('${d.path}/dict.sqlite')..writeAsBytesSync(gzip.decode(asset.readAsBytesSync()));
       DictDb.debugUse(DictDb.openFile(f.path));
       realDict = true;
@@ -187,6 +187,7 @@ void main() {
           // «مکالمه»: one message, then tap its first learnable word → the word card
           await t.pumpWidget(const SizedBox());
           await t.pumpWidget(MaterialApp(
+            debugShowCheckedModeBanner: false,
             theme: CNTheme.dark(), // follows ThemeController (light or dark)
             home: Directionality(
               textDirection: side.textDirection,

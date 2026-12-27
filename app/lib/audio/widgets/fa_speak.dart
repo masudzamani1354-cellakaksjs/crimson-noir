@@ -67,7 +67,7 @@ class FaVoiceSheet extends StatelessWidget {
               request: () => SpeakRequest(_sample, lang: 'fa', key: 'fa-preview:${e.name}:$voice:$emotion', fa: FaSpec(e, voice: voice, emotion: emotion)),
             );
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: AppSide.of(context).textDirection, // the sheet speaks the side's language
           child: SafeArea(
             child: SingleChildScrollView(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),

@@ -77,13 +77,13 @@ class SpeakerBlurb extends StatelessWidget {
     final d = description ?? VoiceDescriptions.cached.of(speaker);
     final st = [for (final s in styles) styleNameFa(s)].toSet().toList();
     return Directionality(
-      textDirection: TextDirection.rtl,
+      textDirection: AppSide.of(context).textDirection, // the styles line is the side's language
       child: Column(
         key: Key('blurb-$speaker'),
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (d != null) Text(d.line, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: CN.accentText, height: 1.6)),
+          if (d != null) Text(d.line, textDirection: textDirOf(d.line), style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: CN.accentText, height: 1.6)),
           if (st.isNotEmpty) Text(tr('حالت‌ها: ${st.join('، ')}', 'スタイル：${st.join('、')}'), style: TextStyle(fontSize: 12, color: CN.textDim, height: 1.6)),
         ],
       ),

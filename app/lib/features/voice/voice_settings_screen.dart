@@ -51,7 +51,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
     final go = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: Text(tr('بسته‌ی «${pack.titleFa}» لازم است', '「${pack.titleFa}」のパックが必要です')),
+        title: RubyLabel(tr('بسته‌ی «${pack.titleLabel}» لازم است', '「${pack.titleLabel}」のパックが必要です')),
         content: RubyLabel(tr('برای روشن کردن موتور $onDeviceFa باید این بسته (${faMb(pack.bytes)}) یک بار دانلود شود.', '端末《たんまつ》の音声エンジンを使うには、このパック（${(pack.bytes / 1048576).toStringAsFixed(1)} MB）を一度ダウンロードする必要があります。')),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('بعداً', 'あとで'))),

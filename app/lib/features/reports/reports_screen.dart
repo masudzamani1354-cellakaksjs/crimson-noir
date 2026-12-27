@@ -317,7 +317,7 @@ class _Chain extends StatelessWidget {
               child: Icon(s == StepState.fail ? Icons.close_rounded : icon, color: color, size: 22),
             ),
             const SizedBox(height: 6),
-            Text(label, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+            RubyLabel(label, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
             if (detail != null) Text(detail, style: TextStyle(fontSize: 11, color: CN.textFaint)),
           ],
         ),
@@ -334,7 +334,7 @@ class _Chain extends StatelessWidget {
       decoration: CN.card(),
       child: Row(
         children: [
-          step(trp('دستگاه', '端末《たんまつ》'), Icons.smartphone_rounded, c.device, c.device == StepState.fail ? tr('آفلاین', 'オフライン') : null),
+          step(tr('دستگاه', '端末《たんまつ》'), Icons.smartphone_rounded, c.device, c.device == StepState.fail ? tr('آفلاین', 'オフライン') : null),
           link(c.device),
           step(tr('سرور', 'サーバー'), Icons.dns_rounded, c.server, c.ping?.latencyMs != null ? '${faDigits(c.ping!.latencyMs!)} ms${c.ping!.version != null ? ' · v${c.ping!.version}' : ''}' : null),
           link(c.server),
@@ -620,7 +620,7 @@ class VoiceReportCard extends StatelessWidget {
           Text(tr('ورودی صوتی در «مکالمه»', '「会話」の音声入力'), style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),
           Wrap(spacing: 6, runSpacing: 6, children: [
-            TagChip(trp('تشخیص گفتار گوشی  ${faDigits(n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0))}', '端末《たんまつ》の音声認識  ${n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0)}'), color: CN.accent),
+            TagChip(tr('تشخیص گفتار گوشی  ${faDigits(n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0))}', '端末《たんまつ》の音声認識  ${n(stt['device']) > 0 ? n(stt['device']) : (local['stt_device'] ?? 0)}'), color: CN.accent),
             TagChip(tr('Gemini (پشتیبان)  ${faDigits(n(stt['gemini']) > 0 ? n(stt['gemini']) : (local['stt_gemini'] ?? 0))}', 'Gemini（予備）  ${n(stt['gemini']) > 0 ? n(stt['gemini']) : (local['stt_gemini'] ?? 0)}')),
             TagChip(tr('نوشتاری  ${faDigits(n(stt['typed']))}', '文字入力  ${n(stt['typed'])}')),
           ]),

@@ -7,6 +7,7 @@ import '../../audio/widgets/speak.dart';
 import '../../romaji/romaji_engine.dart';
 import '../../audio/widgets/fa_speak.dart';
 import '../mode/app_side.dart';
+import 'ruby_label.dart';
 
 /// Japanese text: always LTR, Noto Sans JP, selectable.
 class JaText extends StatelessWidget {
@@ -178,8 +179,8 @@ class RomajiText extends StatelessWidget {
             if (r.hasUncertain && showLegend)
               Padding(
                 padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  plainRuby(tr('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', '赤い部分は読みが決まっていません。推測《すいそく》はしていません。')),
+                child: RubyLabel(
+                  tr('بخش‌های قرمز خوانش قطعی ندارند؛ حدس زده نشده‌اند.', '赤い部分は読みが決まっていません。推測《すいそく》はしていません。'),
                   style: TextStyle(fontSize: 11, color: CN.primaryText.withValues(alpha: 0.85)),
                 ),
               ),

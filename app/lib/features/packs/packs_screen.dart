@@ -86,7 +86,7 @@ class _PacksScreenState extends State<PacksScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        title: RubyLabel(tr('حذف «${p.titleFa}»؟', '「${p.titleFa}」を削除《さくじょ》しますか？')),
+        title: RubyLabel(tr('حذف «${p.titleLabel}»؟', '「${p.titleLabel}」を削除《さくじょ》しますか？')),
         content: Text(tr('${faMb(p.bytes)} آزاد می‌شود. هر وقت خواستید دوباره دانلود کنید.', '${jaMb(p.bytes)} 空きます。いつでもまたダウンロードできます。')),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('انصراف', 'キャンセル'))),
@@ -160,11 +160,11 @@ class _PackCard extends StatelessWidget {
           Row(children: [
             Icon(pack.icon ?? Icons.record_voice_over_rounded, color: CN.audio),
             const SizedBox(width: 8),
-            Expanded(child: Text(pack.titleFa, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: CN.text))),
+            Expanded(child: RubyLabel(pack.titleLabel, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: CN.text))),
             Text(faMb(pack.bytes), style: TextStyle(color: CN.accent, fontSize: 12)),
           ]),
           const SizedBox(height: 6),
-          Text(pack.descFa, style: TextStyle(fontSize: 13, color: CN.text.withValues(alpha: 0.75))),
+          RubyLabel(pack.descLabel, style: TextStyle(fontSize: 13, color: CN.text.withValues(alpha: 0.75))),
           const SizedBox(height: 10),
           if (st == PackState.downloading) ...[
             LinearProgressIndicator(value: m.progress(pack), color: CN.audio, backgroundColor: CN.bg),

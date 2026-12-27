@@ -272,7 +272,7 @@ class _CollectionScreen extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(title: Text(c?.name ?? tr('مجموعه', '単語帳'))),
           body: c == null
-              ? EmptyState(icon: Icons.delete_outline, title: trp('این مجموعه حذف شده است', 'この単語帳は削除《さくじょ》されました'))
+              ? EmptyState(icon: Icons.delete_outline, title: tr('این مجموعه حذف شده است', 'この単語帳は削除《さくじょ》されました'))
               : _WordList(db: db, user: user, ids: user.collectionItems(collectionId), collectionId: collectionId),
         );
       },

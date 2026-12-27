@@ -258,7 +258,7 @@ class _WordCardState extends State<WordCard> {
       final m = await aiMeaning(i, widget.lang);
       if (mounted) setState(() => _ai = (m ?? '').trim().isEmpty ? null : m!.trim());
     } catch (_) {
-      if (mounted) setState(() => _aiError = tr('معنی گرفته نشد (اینترنت یا سرور).', plainRuby('意味《いみ》を取《と》れませんでした（ネットかサーバー）。')));
+      if (mounted) setState(() => _aiError = tr('معنی گرفته نشد (اینترنت یا سرور).', '意味《いみ》を取《と》れませんでした（ネットかサーバー）。'));
     } finally {
       if (mounted) setState(() => _aiLoading = false);
     }
@@ -266,13 +266,15 @@ class _WordCardState extends State<WordCard> {
 
   String? get _meaning {
     if (_ja) return i.meaning ?? _ai;
-    if (i.equivalents.isNotEmpty) return i.equivalents.map((e) => e.kanji == null ? e.kana : '${e.kanji}（${e.kana}）').join('、');
+    // ruby markup: the reading is drawn above the kanji (RubyLabel); plainRuby() gives 漢字（かな） for a review card
+    if (i.equivalents.isNotEmpty) return i.equivalents.map((e) => e.kanji == null ? e.kana : '${e.kanji}《${e.kana}》').join('、');
     return _ai;
   }
 
   Future<void> _addCard() async {
-    final m = _meaning;
-    if (m == null) return;
+    final mm = _meaning;
+    if (mm == null) return;
+    final m = plainRuby(mm);
     final s = await SrsStore.open();
     if (_ja) {
       s.add(lang: 'ja', front: i.headword ?? i.word, reading: i.reading, meaning: m, context: widget.sentence, source: 'conversation');
@@ -288,7 +290,7 @@ class _WordCardState extends State<WordCard> {
     final machine = m != null && m == _ai;
     final badge = machine
         ? tr('ترجمه‌ی ماشینی', '機械翻訳')
-        : (m != null ? tr('واژه‌نامه‌ی آفلاین', plainRuby('オフライン辞書《じしょ》')) : null);
+        : (m != null ? tr('واژه‌نامه‌ی آفلاین', 'オフライン辞書《じしょ》') : null);
     return Padding(
       key: const Key('conv-word-card'),
       padding: const EdgeInsets.fromLTRB(18, 14, 18, 22),
@@ -319,19 +321,19 @@ class _WordCardState extends State<WordCard> {
               key: Key(machine ? 'conv-word-machine' : 'conv-word-offline'),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
               decoration: BoxDecoration(color: (machine ? CN.warning : CN.success).withValues(alpha: 0.15), borderRadius: BorderRadius.circular(8)),
-              child: Text(badge, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.text)),
+              child: RubyLabel(badge, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.text)),
             ),
           ),
         const SizedBox(height: 6),
         if (m != null)
           Directionality(
-            textDirection: _ja ? TextDirection.rtl : TextDirection.ltr,
-            child: Text(m, key: const Key('conv-word-meaning'), style: _ja ? TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 17, height: 1.8) : JaText.style(size: 17)),
+            textDirection: textDirOf(m),
+            child: RubyLabel(m, key: const Key('conv-word-meaning'), style: _ja ? TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 17, height: 1.8) : JaText.style(size: 17)),
           )
         else if (_aiLoading)
           const Padding(padding: EdgeInsets.all(8), child: Center(child: CircularProgressIndicator(strokeWidth: 2)))
         else
-          Text(_aiError ?? tr('معنی پیدا نشد.', plainRuby('意味《いみ》が見《み》つかりませんでした。')), style: TextStyle(color: CN.textDim)),
+          RubyLabel(_aiError ?? tr('معنی پیدا نشد.', '意味《いみ》が見《み》つかりませんでした。'), style: TextStyle(color: CN.textDim)),
         if (_ja && i.reading == null)
           Padding(
             padding: const EdgeInsets.only(top: 6),
@@ -358,7 +360,7 @@ class _WordCardState extends State<WordCard> {
           const SizedBox(height: 10),
           Text(tr('ترجمه‌ی ماشینی', '機械翻訳'), style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.warning)),
           Directionality(
-            textDirection: _ja ? TextDirection.rtl : TextDirection.ltr,
+            textDirection: textDirOf(_ai!),
             child: Text(_ai!, key: const Key('conv-word-ai-text'), style: TextStyle(fontSize: 14, color: CN.textDim, height: 1.7)),
           ),
         ],

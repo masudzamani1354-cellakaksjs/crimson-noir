@@ -593,11 +593,11 @@ class _About extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          RubyLabel(
             title,
             style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: CN.accent),
           ),
-          Text(body, style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.7)),
+          RubyLabel(body, style: TextStyle(fontSize: 12.5, color: CN.textDim, height: 1.7)),
         ],
       ),
     );
@@ -632,7 +632,7 @@ class _About extends StatelessWidget {
           tr('معنی‌های فارسی واژه‌نامه', '辞書のペルシア語の意味'),
           tr('معنی‌های فارسی را هوش مصنوعی از روی داده‌های JMdict ترجمه کرده و در برنامه با همین برچسب مشخص شده‌اند.', 'ペルシア語の意味は、AIが JMdict のデータから訳したもので、アプリの中でもその印をつけています。'),
         ),
-        item(tr('ترجمه', '翻訳'), trp('ترجمه‌ها با مدل‌های Google Gemini/Gemma از طریق سرور شخصی شما انجام می‌شود.', '翻訳《ほんやく》は Google Gemini/Gemma のモデルで、自分のサーバーを通して行います。')),
+        item(tr('ترجمه', '翻訳'), tr('ترجمه‌ها با مدل‌های Google Gemini/Gemma از طریق سرور شخصی شما انجام می‌شود.', '翻訳《ほんやく》は Google Gemini/Gemma のモデルで、自分のサーバーを通して行います。')),
         item(tr('قلم‌ها', 'フォント'), tr('Vazirmatn (صابر راستی‌کردار) و Noto Sans JP (Google)، هر دو تحت SIL Open Font License 1.1.', 'Vazirmatn（Saber Rastikerdar）と Noto Sans JP（Google）。どちらも SIL Open Font License 1.1。')),
         Align(
           alignment: AlignmentDirectional.centerStart,

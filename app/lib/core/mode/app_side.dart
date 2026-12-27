@@ -101,6 +101,17 @@ class AppSideScope extends InheritedNotifier<AppSideController> {
 
 /// Label for the current side. Read at build time; widgets under [AppSideScope] that call [AppSide.of] rebuild on
 /// a change, and the app rebuilds every page when the side changes anyway.
+/// The direction a piece of text reads in, from its first strong letter: Persian/Arabic script → RTL, anything else
+/// (kana, kanji, Latin) → LTR. For text whose language is not known in advance (an AI answer, a meaning that is
+/// Persian on one side and Japanese on the other), so Japanese is never laid out inside an RTL box.
+TextDirection textDirOf(String s) {
+  for (final r in s.runes) {
+    if ((r >= 0x0590 && r <= 0x08ff) || (r >= 0xfb1d && r <= 0xfeff)) return TextDirection.rtl;
+    if ((r >= 0x41 && r <= 0x5a) || (r >= 0x61 && r <= 0x7a) || (r >= 0x3040 && r <= 0x9fff) || (r >= 0xc0 && r <= 0x24f)) return TextDirection.ltr;
+  }
+  return AppSideController.I.value.textDirection;
+}
+
 String tr(String fa, String ja) => AppSideController.I.value == AppSide.ja ? ja : fa;
 
 bool get isJaSide => AppSideController.I.value == AppSide.ja;
@@ -117,6 +128,9 @@ String plainRuby(String s) => s.replaceAllMapped(_ruby, (m) => '${m[1]}（${m[2]
 String rubyBase(String s) => s.replaceAllMapped(_ruby, (m) => m[1]!);
 
 /// [tr] for strings that may carry ruby markup, rendered as plain text.
+/// Ruby markup reduced to the readings: 単語《たんご》 → たんご. For places too small for furigana (chips, tooltips).
+String kanaOnly(String s) => s.replaceAllMapped(_ruby, (m) => m[2]!);
+
 String trp(String fa, String ja) => plainRuby(tr(fa, ja));
 
 /// A Persian label kept in a const table (part-of-speech names, effect names, error texts…), shown in plain

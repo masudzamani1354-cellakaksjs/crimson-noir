@@ -278,7 +278,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                 const SizedBox(height: 16),
                 PulseButton(
                   key: const Key('translate-button'),
-                  label: trp('ترجمه کن', '翻訳《ほんやく》する'),
+                  label: tr('ترجمه کن', '翻訳《ほんやく》する'),
                   loading: c.isLoading,
                   onPressed: text.trim().isEmpty ? null : _translate,
                 ).stagger(i++),

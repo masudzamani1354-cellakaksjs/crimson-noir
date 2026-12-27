@@ -19,6 +19,7 @@ import 'dict_widgets.dart';
 import 'entry_detail_screen.dart';
 import 'user_store.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// Offline dictionary: search by kanji, kana, romaji, English, or Persian (Persian goes through the
 /// backend to get Japanese candidates, which are then looked up locally).
@@ -160,7 +161,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
   Future<void> _searchPersianAi(String q, int id) async {
     if (!_serverUsable) {
       setState(() => _netNote = AppServices.isReady && !AppServices.I.connectivity.deviceOnline
-          ? trp('آفلاین هستید؛ فقط نتایج واژه‌نامهٔ روی گوشی نشان داده شد.', 'オフラインです。端末《たんまつ》の辞書の結果だけを出しました。')
+          ? tr('آفلاین هستید؛ فقط نتایج واژه‌نامهٔ روی گوشی نشان داده شد.', 'オフラインです。端末《たんまつ》の辞書の結果だけを出しました。')
           : tr('سرور در دسترس نیست (شاید فیلتر است)؛ فقط نتایج آفلاین نشان داده شد.', 'サーバーにつながりません（ブロックされているかもしれません）。オフラインの結果だけを出しました。'));
       return;
     }
@@ -187,8 +188,8 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
       // Network extras fail quietly: the offline results stay, with one small notice.
       if (mounted && id == _searchId) {
         setState(() => _netNote = e is ApiException && e.kind == ApiErrorKind.offline
-            ? trp('آفلاین هستید؛ فقط نتایج واژه‌نامهٔ روی گوشی نشان داده شد.', 'オフラインです。端末《たんまつ》の辞書の結果だけを出しました。')
-            : trp('جست‌وجوی هوش مصنوعی انجام نشد (اتصال/سرور)؛ نتایج آفلاین نشان داده شد.', 'AI検索《けんさく》《けんさく》ができませんでした（接続かサーバー）。オフラインの結果を出しました。'));
+            ? tr('آفلاین هستید؛ فقط نتایج واژه‌نامهٔ روی گوشی نشان داده شد.', 'オフラインです。端末《たんまつ》の辞書の結果だけを出しました。')
+            : tr('جست‌وجوی هوش مصنوعی انجام نشد (اتصال/سرور)؛ نتایج آفلاین نشان داده شد.', 'AI検索《けんさく》ができませんでした（接続かサーバー）。オフラインの結果を出しました。'));
       }
     } finally {
       if (mounted && id == _searchId) setState(() => _busy = false);
@@ -268,7 +269,7 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
                 children: [
                   Icon(Icons.cloud_off_rounded, size: 16, color: CN.textDim),
                   const SizedBox(width: 6),
-                  Expanded(child: Text(_netNote!, style: TextStyle(fontSize: 12, color: CN.textDim))),
+                  Expanded(child: RubyLabel(_netNote!, style: TextStyle(fontSize: 12, color: CN.textDim))),
                 ],
               ),
             ).animate().fadeIn(duration: 250.ms),

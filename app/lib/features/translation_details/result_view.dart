@@ -157,7 +157,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       CollapsibleSection(
         letter: 'B',
         title: tr('متن ژاپنی و روماجی', '日本語とローマ字'),
-        subtitle: r.isFaToJa ? trp('ژاپنیِ ساخته‌شده؛ روماجی روی دستگاه محاسبه می‌شود', '作られた日本語。ローマ字は端末《たんまつ》で計算します') : tr('روماجی (هپبرن) زیر هر بند', '各段落の下にローマ字（ヘボン式）'),
+        subtitle: r.isFaToJa ? tr('ژاپنیِ ساخته‌شده؛ روماجی روی دستگاه محاسبه می‌شود', '作られた日本語。ローマ字は端末《たんまつ》で計算します') : tr('روماجی (هپبرن) زیر هر بند', '各段落の下にローマ字（ヘボン式）'),
         actions: [
           CopyButton(text: japanese, label: tr('ژاپنی', '日本語'), compact: true),
           _RomajiCopy(japanese: japanese),
@@ -184,7 +184,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
         CollapsibleSection(
           key: const Key('section-mecari'),
           title: tr('فوریگانا و آکسان', 'ふりがなとアクセント'),
-          subtitle: trp('خوانش کانجی‌ها و الگوی زیر و بمی (Mecari، روی گوشی)', '漢字の読みと音の高さ（Mecari・端末《たんまつ》で）'),
+          subtitle: tr('خوانش کانجی‌ها و الگوی زیر و بمی (Mecari، روی گوشی)', '漢字の読みと音の高さ（Mecari・端末《たんまつ》で）'),
           child: MecariTextView(japanese),
         ),
       // C — Persian
@@ -239,7 +239,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       CollapsibleSection(
         letter: 'F',
         title: tr('جایگزین‌ها و سبک‌ها', '言いかえと話し方'),
-        subtitle: trp('رسمی، خودمانی، ادبی، عامیانه و …', 'ていねい・くだけた・文学的・俗語《ぞくご》など'),
+        subtitle: tr('رسمی، خودمانی، ادبی، عامیانه و …', 'ていねい・くだけた・文学的・俗語《ぞくご》など'),
         accent: CN.accent,
         expanded: _fOpen,
         onToggle: (v) => setState(() => _fOpen = v),
@@ -411,7 +411,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             ),
           if (r.allNotes.isNotEmpty) ...[
             const SizedBox(height: 2),
-            GoldNote(title: trp('یادداشت‌های مترجم', '翻訳《ほんやく》者のメモ'), text: r.allNotes.map((n) => '• $n').join('\n')),
+            GoldNote(title: tr('یادداشت‌های مترجم', '翻訳《ほんやく》者のメモ'), text: r.allNotes.map((n) => '• $n').join('\n')),
           ],
         ],
       ),
@@ -663,7 +663,7 @@ class _WordTableState extends State<_WordTable> {
           children: [
             Row(
               children: [
-                if (widget.fromCache) TagChip(trp('از حافظه‌ی دستگاه', '端末《たんまつ》の記録から'), icon: Icons.offline_bolt_outlined, color: CN.accent),
+                if (widget.fromCache) TagChip(tr('از حافظه‌ی دستگاه', '端末《たんまつ》の記録から'), icon: Icons.offline_bolt_outlined, color: CN.accent),
                 const Spacer(),
                 SegmentedButton<bool>(
                   showSelectedIcon: false,

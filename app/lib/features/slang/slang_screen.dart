@@ -226,16 +226,16 @@ class _SlangScreenState extends State<SlangScreen> {
 
   Widget _body(SlangPack? p) {
     if (_error != null) {
-      return EmptyState(icon: Icons.error_outline_rounded, title: trp('بسته‌ی اصطلاحات باز نشد', 'スラング集を開《ひら》けませんでした'), subtitle: '$_error', action: FilledButton(onPressed: _load, child: Text(tr('دوباره', 'もう一度'))));
+      return EmptyState(icon: Icons.error_outline_rounded, title: tr('بسته‌ی اصطلاحات باز نشد', 'スラング集を開《ひら》けませんでした'), subtitle: '$_error', action: FilledButton(onPressed: _load, child: Text(tr('دوباره', 'もう一度'))));
     }
     if (p == null) return const Center(child: CNLoader());
     if (_shown.isEmpty) {
       return EmptyState(
         icon: _onlyFav ? Icons.star_outline_rounded : Icons.search_off_rounded,
-        title: _onlyFav ? trp('هنوز چیزی نشان نکرده‌اید', 'まだ印《しるし》がありません') : trp('چیزی پیدا نشد', '見《み》つかりませんでした'),
+        title: _onlyFav ? tr('هنوز چیزی نشان نکرده‌اید', 'まだ印《しるし》がありません') : tr('چیزی پیدا نشد', '見《み》つかりませんでした'),
         subtitle: _onlyFav
-            ? trp('روی ستاره‌ی هر اصطلاح بزنید.', '言葉《ことば》の星《ほし》をタップしてください。')
-            : trp('با کانا، روماجی یا معنی فارسی هم می‌شود گشت.', 'ローマ字《じ》や日本語《にほんご》の意味《いみ》でも探《さが》せます。'),
+            ? tr('روی ستاره‌ی هر اصطلاح بزنید.', '言葉《ことば》の星《ほし》をタップしてください。')
+            : tr('با کانا، روماجی یا معنی فارسی هم می‌شود گشت.', 'ローマ字《じ》や日本語《にほんご》の意味《いみ》でも探《さが》せます。'),
       );
     }
     final wide = isWideLayout(context);

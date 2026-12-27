@@ -967,6 +967,7 @@ class _InputBarState extends State<_InputBar> {
   @override
   Widget build(BuildContext context) {
     final ja = widget.lang == 'ja';
+    final hint0 = ja ? '日本語で入力…' : (widget.lang == 'en' ? 'Type in English…' : tr('به فارسی بنویسید…', 'ペルシア語で書いてください…'));
     return Padding(
       padding: EdgeInsets.fromLTRB(10, 6, 10, widget.compact ? 6 : 10),
       child: Row(children: [
@@ -984,7 +985,9 @@ class _InputBarState extends State<_InputBar> {
               style: TextStyle(fontFamily: ja ? CN.jaFont : CN.faFont),
               decoration: InputDecoration(
                 isDense: true,
-                hintText: ja ? '日本語で入力…' : (widget.lang == 'en' ? 'Type in English…' : tr('به فارسی بنویسید…', '日本語で書いてください…')),
+                hintText: hint0,
+                // the hint is in the UI language (Japanese on the Japanese side) even when the field takes Persian
+                hintTextDirection: textDirOf(hint0),
               ),
               onSubmitted: (v) {
                 if (v.trim().isEmpty) return;

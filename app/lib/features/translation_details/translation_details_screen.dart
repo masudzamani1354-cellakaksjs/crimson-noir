@@ -98,7 +98,7 @@ class _TranslationDetailsScreenState extends State<TranslationDetailsScreen> {
             return EmptyState(
               icon: Icons.search_off_rounded,
               title: tr('این ترجمه پیدا نشد', 'この訳が見つかりません'),
-              subtitle: trp('ممکن است حذف شده باشد.', '削除《さくじょ》されたかもしれません。'),
+              subtitle: tr('ممکن است حذف شده باشد.', '削除《さくじょ》されたかもしれません。'),
               action: FilledButton(onPressed: () => setState(() => _f = _load()), child: Text(tr('دوباره بارگذاری', '読みこみ直す'))),
             );
           }

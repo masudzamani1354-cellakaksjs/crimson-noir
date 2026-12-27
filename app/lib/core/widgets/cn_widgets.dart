@@ -304,9 +304,9 @@ class _CollapsibleSectionState extends State<CollapsibleSection> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(widget.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
+                          RubyLabel(widget.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                           if (widget.subtitle != null)
-                            Text(widget.subtitle!, style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+                            RubyLabel(widget.subtitle!, style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
                         ],
                       ),
                     ),
@@ -465,7 +465,7 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                       children: [
                         Icon(widget.icon, color: enabled ? CN.onPrimary : CN.textDisabled),
                         const SizedBox(width: 10),
-                        Text(
+                        RubyLabel(
                           widget.label,
                           style: TextStyle(
                             fontWeight: FontWeight.w800,
@@ -762,14 +762,14 @@ class EmptyState extends StatelessWidget {
             color: CN.primary.withValues(alpha: 0.7),
           ).loop((w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).moveY(begin: -4, end: 4, duration: 1600.ms, curve: Curves.easeInOut)),
           const SizedBox(height: 16),
-          Text(
+          RubyLabel(
             title,
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
           ),
           if (subtitle != null) ...[
             const SizedBox(height: 6),
-            Text(
+            RubyLabel(
               subtitle!,
               textAlign: TextAlign.center,
               style: TextStyle(color: CN.textDim),
@@ -852,7 +852,7 @@ class TagChip extends StatelessWidget {
           if (icon != null) ...[Icon(icon, size: 12, color: c), const SizedBox(width: 4)],
           Flexible(
             child: Text(
-              text,
+              kanaOnly(text), // too small for furigana: readings only
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(fontSize: 11, color: c, fontWeight: FontWeight.w600),
