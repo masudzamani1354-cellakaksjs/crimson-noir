@@ -5,6 +5,7 @@ import '../../features/readings/reading_widgets.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
 import '../../romaji/romaji_engine.dart';
+import '../../audio/widgets/fa_speak.dart';
 
 /// Japanese text: always LTR, Noto Sans JP, selectable.
 class JaText extends StatelessWidget {
@@ -236,22 +237,30 @@ class JaWithRomajiPlain extends StatelessWidget {
 
 /// Persian text block (RTL, selectable).
 class FaText extends StatelessWidget {
-  const FaText(this.text, {super.key, this.size = 16, this.color, this.weight = FontWeight.w400});
+  const FaText(this.text, {super.key, this.size = 16, this.color, this.weight = FontWeight.w400, this.speak = true});
   final String text;
   final double size;
   final Color? color;
   final FontWeight weight;
+
+  /// Persian play button beside the text (fa_speak.dart); audio only on tap.
+  final bool speak;
   @override
-  Widget build(BuildContext context) => Directionality(
-    textDirection: TextDirection.rtl,
-    child: SizedBox(
-      width: double.infinity,
-      child: SelectableText(
-        text,
-        style: TextStyle(fontFamily: CN.faFont, fontSize: size, height: 1.9, color: color ?? CN.text, fontWeight: weight),
+  Widget build(BuildContext context) {
+    final t = SelectableText(
+      text,
+      style: TextStyle(fontFamily: CN.faFont, fontSize: size, height: 1.9, color: color ?? CN.text, fontWeight: weight),
+    );
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: SizedBox(
+        width: double.infinity,
+        child: speak && VoiceService.maybe != null && text.trim().isNotEmpty
+            ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: t), const SizedBox(width: 4), FaSpeakButton(text, size: size < 15 ? 26 : 30)])
+            : t,
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Splits Japanese text into sentences (keeps the terminal punctuation).

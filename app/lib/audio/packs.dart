@@ -10,9 +10,11 @@ import 'package:flutter/material.dart' show IconData, Icons;
 
 import '../features/readings/mecari/mecari_device.dart';
 import 'engines/voicevox_device.dart';
+import 'fa/fa_voices.dart';
+import 'fa/piper_device.dart';
 import 'irodori_pack.dart';
 
-enum PackFileKind { openJtalkDict, vvm, mecariModel, irodoriPack }
+enum PackFileKind { openJtalkDict, vvm, mecariModel, irodoriPack, piperFa }
 
 class PackFile {
   const PackFile({required this.kind, required this.name, required this.url, required this.bytes, required this.sha256});
@@ -38,7 +40,7 @@ class DownloadPack {
 /// On-device Japanese voice: VOICEVOX needs the Open JTalk dictionary plus at least one voice model.
 const voicePackId = 'voice-offline-ja';
 
-const List<DownloadPack> kDownloadPacks = [
+final List<DownloadPack> kDownloadPacks = [
   DownloadPack(
     id: voicePackId,
     titleFa: 'صدای آفلاین ژاپنی',
@@ -97,10 +99,20 @@ const List<DownloadPack> kDownloadPacks = [
       ),
     ],
   ),
+  for (final v in kPiperFaVoices) piperPack(v),
 ];
 
 /// Irodori-TTS clips of the dialogue lines (generated offline; the model cannot run on a phone).
 const irodoriPackId = 'irodori-dialogues';
+
+/// Offline Persian voice (Piper fa_IR via sherpa-onnx), one pack per voice; PackFile.name is the voice id.
+DownloadPack piperPack(PiperVoice v) => DownloadPack(
+      id: v.packId,
+      titleFa: 'صدای آفلاین فارسی: ${v.nameFa}',
+      descFa: 'Piper روی گوشی، رایگان و بی‌محدودیت، بدون اینترنت. ${v.noteFa}. فقط لحن عادی (این مدل‌ها حالت احساسی ندارند). مجوز: ${v.licenseFa}. موتور: sherpa-onnx با espeak-ng.',
+      icon: Icons.record_voice_over_outlined,
+      files: [PackFile(kind: PackFileKind.piperFa, name: v.id, url: v.url, bytes: v.bytes, sha256: v.sha256)],
+    );
 
 /// Google Mecari model for on-device furigana + pitch accent of free text.
 const mecariPackId = 'mecari-readings';
@@ -130,6 +142,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.vvm => (await _vv.installedModels()).contains(f.name),
         PackFileKind.mecariModel => _mec.installed(),
         PackFileKind.irodoriPack => IrodoriStore.instance.installed(),
+        PackFileKind.piperFa => PiperDevice.instance.installed(piperVoiceById(f.name)!),
       };
 
   @override
@@ -138,6 +151,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.vvm => _vv.download(f.name, f.url, progress, sha256: f.sha256),
         PackFileKind.mecariModel => _mec.download(progress),
         PackFileKind.irodoriPack => IrodoriStore.instance.download(progress),
+        PackFileKind.piperFa => PiperDevice.instance.download(piperVoiceById(f.name)!, progress),
       };
 
   @override
@@ -146,6 +160,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.vvm => _vv.deleteModel(f.name),
         PackFileKind.mecariModel => _mec.remove(),
         PackFileKind.irodoriPack => IrodoriStore.instance.remove(),
+        PackFileKind.piperFa => PiperDevice.instance.remove(piperVoiceById(f.name)!),
       };
 }
 

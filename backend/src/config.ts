@@ -5,8 +5,10 @@
  * bump it whenever an endpoint the app needs is added or changes shape. 1.2.0: /v1/converse, /v1/readings, /v1/tts,
  * uncensored-rule audit (2026-12-25).
  * 1.2.1: p8 prompts, softening detector (router moves to the next model), truthful notes (2026-12-26).
- * 1.2.2: GET /v1/packs/<name> (downloadable voice packs from KV pack:<name>, e.g. the Irodori dialogue clips) (2026-12-27). */
-export const VERSION = "1.2.2";
+ * 1.2.2: GET /v1/packs/<name> (downloadable voice packs from KV pack:<name>, e.g. the Irodori dialogue clips) (2026-12-27).
+ * 1.2.3: audit-1227 (parallel KV reads, «می» fix, Persian fixer only on Persian fields) + Persian voice in /v1/tts
+ * (Edge Dilara/Farid, optional Gemini emotion layer with quota notice) (2026-12-27). */
+export const VERSION = "1.2.3";
 /** Oldest app build this server still answers correctly (informational). */
 export const MIN_APP_VERSION = "1.0.0";
 /** Endpoints this server has (the app can show which ones an outdated server lacks). */

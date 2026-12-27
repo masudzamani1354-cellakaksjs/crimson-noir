@@ -1,0 +1,182 @@
+# Lightweight check for work-in-progress branches (wip/**): analyze + tests (app and backend) and an arm64 APK
+# build that verifies the native libraries packaged together (VOICEVOX's ONNX Runtime + sherpa-onnx's ONNX Runtime).
+# Publishes nothing: no release, no tag, no deploy. wip/desktop has its own workflow (build-desktop.yml) and is excluded.
+name: branch-check
+
+on:
+  push:
+    branches: ['wip/**', '!wip/desktop']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: branch-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Unit tests
+        run: npx vitest run
+
+  app-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      # Same offline data as build-apk (dict.sqlite.gz is needed by the dictionary/academy tests).
+      - name: Cache source data
+        uses: actions/cache/restore@v4
+        with:
+          path: data/.cache
+          key: cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-none
+          restore-keys: |
+            cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-
+            cn-data-
+      - name: pymecari
+        continue-on-error: true
+        run: python3 -m pip install --quiet pymecari==0.4.0
+      - name: Build offline data assets
+        env:
+          MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
+        run: bash data/build_assets.sh
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+      - name: Analyze
+        working-directory: app
+        run: flutter analyze --no-fatal-infos
+      - name: Test
+        working-directory: app
+        run: |
+          set -o pipefail
+          flutter test --reporter expanded 2>&1 | tee /tmp/test.log
+      - name: Test summary
+        if: always()
+        run: |
+          { echo "## flutter test"; echo '```'; grep -E '^[0-9]+:[0-9]+ \+[0-9]+' /tmp/test.log | tail -1 || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  apk-arm64:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell || true
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Cache VOICEVOX files
+        uses: actions/cache/restore@v4
+        with:
+          path: .vv-cache
+          key: vv-core0.17.1-ort1.17.3-v2
+
+      # Same as build-apk: VOICEVOX core + its own ONNX Runtime (renamed libvoicevox_onnxruntime.so) + libc++_shared.
+      - name: VOICEVOX engine (.so only)
+        env:
+          VV_CORE: "0.17.1"
+          VV_ORT: "1.17.3"
+        run: |
+          set -euo pipefail
+          C=.vv-cache; mkdir -p $C
+          get() {
+            if [[ ! -s "$C/$2" ]]; then
+              curl -fL --retry 4 --retry-delay 5 -o "$C/$2.part" "$1"
+              mv -f "$C/$2.part" "$C/$2"
+            fi
+          }
+          get "https://github.com/VOICEVOX/voicevox_core/releases/download/$VV_CORE/voicevox_core-android-arm64-$VV_CORE.zip" core.zip
+          get "https://github.com/VOICEVOX/onnxruntime-builder/releases/download/voicevox_onnxruntime-$VV_ORT/voicevox_onnxruntime-android-arm64-$VV_ORT.tgz" ort.tgz
+          J=app/android/app/src/main/jniLibs/arm64-v8a; mkdir -p $J x
+          unzip -o -q $C/core.zip -d x/core
+          find x/core -name '*.so' -exec cp {} $J/ \;
+          tar -xzf $C/ort.tgz -C x
+          ort=$(find x -name 'libvoicevox_onnxruntime*.so*' -type f | head -1)
+          cp "$ort" $J/libvoicevox_onnxruntime.so
+          if [[ ! -f $J/libc++_shared.so ]]; then
+            cxx=$(find "${ANDROID_NDK_LATEST_HOME:-/nonexistent}" "${ANDROID_NDK_HOME:-/nonexistent}" "${ANDROID_HOME:-/usr/local/lib/android/sdk}/ndk" \
+                  -path '*aarch64-linux-android*' -name 'libc++_shared.so' 2>/dev/null | head -1 || true)
+            [[ -n "$cxx" ]] || { echo "::error::libc++_shared.so (arm64) not found in the Android NDK"; exit 1; }
+            cp "$cxx" $J/
+          fi
+          echo "voicevox_core $VV_CORE · onnxruntime $VV_ORT · arm64-v8a (branch-check)" > app/assets/voicevox/engine.txt
+          ls -la $J
+
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+
+      # Release build (falls back to debug signing without key.properties); arm64 only, nothing uploaded.
+      - name: Build arm64 release APK
+        working-directory: app
+        run: flutter build apk --release --target-platform android-arm64
+
+      - name: Native libraries in the APK (duplicates, ONNX Runtime versions, links)
+        run: |
+          set -euo pipefail
+          apk=app/build/app/outputs/flutter-apk/app-release.apk
+          ls -la $apk
+          rm -rf apkx && mkdir apkx && unzip -q $apk 'lib/*' -d apkx
+          RE=$(ls -d "${ANDROID_NDK_LATEST_HOME:-$ANDROID_NDK_HOME}"/toolchains/llvm/prebuilt/*/bin | head -1)/llvm-readelf
+          python3 - "$RE" <<'PY' | tee report.txt
+          import os, re, subprocess, sys, collections
+          re_bin = sys.argv[1]
+          root = "apkx/lib"
+          abis = sorted(os.listdir(root))
+          print("ABIs:", abis)
+          names = collections.Counter()
+          for abi in abis:
+              for f in sorted(os.listdir(os.path.join(root, abi))):
+                  names[f] += 1
+          d = os.path.join(root, "arm64-v8a")
+          libs = sorted(os.listdir(d))
+          print("arm64-v8a libs:", libs)
+          ort = [f for f in libs if "onnxruntime" in f]
+          print("ONNX Runtime files:", ort)
+          for f in ort:
+              b = open(os.path.join(d, f), "rb").read()
+              vers = sorted(set(m.decode() for m in re.findall(rb"VERS_(\d+\.\d+\.\d+)", b)))
+              print(f"  {f}: size {len(b)} bytes, symbol version(s) {vers}")
+          def dyn(f):
+              out = subprocess.run([re_bin, "-d", os.path.join(d, f)], capture_output=True, text=True).stdout
+              return re.findall(r"\((NEEDED|SONAME)\)\s+\S+: \[(.+?)\]", out) or re.findall(r"(NEEDED|SONAME)\)\s+Shared library: \[(.+?)\]", out)
+          for f in libs:
+              if f.startswith(("libsherpa", "libvoicevox", "libonnxruntime")):
+                  print(f"  {f}: {dyn(f)}")
+          ok = "libonnxruntime.so" in libs and "libvoicevox_onnxruntime.so" in libs
+          print("BOTH_ORT_PRESENT", ok)
+          sys.exit(0 if ok else 1)
+          PY
+          { echo "## arm64 APK native libraries"; echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

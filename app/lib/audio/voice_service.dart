@@ -15,12 +15,16 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/api/api_client.dart';
+import '../core/api/api_errors.dart';
 import '../core/device_tier.dart';
 import '../core/memory_guard.dart';
 import '../core/off_main.dart';
 import 'audio_cache.dart';
 import '../features/readings/mecari/mecari_device.dart' show Mecari;
 import '../features/readings/mecari/mecari_models.dart';
+import 'fa/fa_text.dart';
+import 'fa/fa_voices.dart';
+import 'fa/piper_device.dart';
 import 'dsp/effects.dart';
 import 'irodori_pack.dart';
 import 'dsp/wav.dart';
@@ -34,6 +38,8 @@ import 'voice_models.dart';
 import 'voice_policy.dart';
 import 'voice_prefs.dart';
 
+part 'fa/fa_speak_part.dart';
+
 /// The chosen voice/style's model is not on the phone. Never answered by a silent substitute voice: the
 /// message (Persian) is shown and nothing else plays.
 class VoiceModelMissing implements Exception {
@@ -46,8 +52,11 @@ class VoiceModelMissing implements Exception {
 final RegExp _persian = RegExp(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]');
 
 class SpeakRequest {
-  SpeakRequest(this.text, {this.lang = 'ja', this.clipId, this.voice, String? key, this.clipSlotSuffix = false, this.pack, this.character = false, this.neural})
+  SpeakRequest(this.text, {this.lang = 'ja', this.clipId, this.voice, String? key, this.clipSlotSuffix = false, this.pack, this.character = false, this.neural, this.fa})
       : key = key ?? text;
+
+  /// Persian (lang 'fa'): speak with exactly this engine/voice/emotion (picker preview) instead of the saved choice.
+  final FaSpec? fa;
 
   /// Speak with exactly this online neural voice (picker preview), whatever the app-wide choice is.
   final String? neural;
@@ -59,7 +68,7 @@ class SpeakRequest {
   /// ([VoicePrefs.packVoice]) does not replace it.
   final bool character;
 
-  /// Japanese (or English) text. Never Persian.
+  /// Japanese (or English) text; Persian only with lang 'fa' (fa/fa_speak_part.dart).
   final String text;
   final String lang;
 
@@ -434,6 +443,7 @@ class VoiceService extends ChangeNotifier {
   }
 
   Future<void> speak(SpeakRequest r) async {
+    if (r.lang == 'fa') return _speakFa(r);
     if (_persian.hasMatch(r.text)) {
       // Persian is text-only by the user's rule.
       state.value = Playback(key: r.key, error: 'متن فارسی خوانده نمی‌شود.');
@@ -719,7 +729,7 @@ class VoiceService extends ChangeNotifier {
     return true;
   }
 
-  static String _engineFa(String e) => switch (e) { 'voicevox' => 'VOICEVOX', 'edge' => 'Edge', 'gemini' => 'Gemini', _ => e };
+  static String _engineFa(String e) => switch (e) { 'voicevox' => 'VOICEVOX', 'edge' => 'Edge', 'gemini' => 'Gemini', 'piper' => 'Piper', _ => e };
 
   /// Engine of each piece of the last chunked play (tests: one utterance = one engine).
   @visibleForTesting

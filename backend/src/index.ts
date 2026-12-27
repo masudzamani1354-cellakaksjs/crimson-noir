@@ -159,7 +159,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
     const endpoint = path.split("/").pop()!;
     recordRequest(endpoint);
     if (path === "/v1/tts") {
-      const r = await handleTts(body, apiKey!, requestId, o.fetchFn);
+      const r = await handleTts(body, apiKey!, requestId, o.fetchFn, undefined, kv);
       return finish(json(r.body, r.status));
     }
     const router = new Router({

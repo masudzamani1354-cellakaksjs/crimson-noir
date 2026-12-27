@@ -17,6 +17,7 @@ import '../../romaji/romaji_engine.dart';
 import '../academy/stroke_engine.dart';
 import '../academy/stroke_widgets.dart';
 import 'pronunciation.dart';
+import '../../audio/widgets/fa_speak.dart';
 import 'sentence_grading.dart';
 
 String _faN(num n) => '$n'.replaceAllMapped(RegExp(r'\d'), (m) => '۰۱۲۳۴۵۶۷۸۹'[int.parse(m[0]!)]);
@@ -293,7 +294,7 @@ class SentenceExercises extends StatelessWidget {
           ],
           if ((persian ?? '').trim().isNotEmpty) ...[
             _title('ترجمه: این را به ژاپنی بنویسید'),
-            Text(persian!, style: const TextStyle(fontWeight: FontWeight.w700)),
+            Row(children: [Expanded(child: Text(persian!, style: const TextStyle(fontWeight: FontWeight.w700))), FaSpeakButton(persian!, size: 28)]),
             TypedAnswer(
               key: ValueKey('tr-$japanese'),
               target: japanese,

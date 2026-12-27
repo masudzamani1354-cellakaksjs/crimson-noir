@@ -134,7 +134,11 @@ export class ProviderError extends Error {
 /** Parse "37s" / "1.5s" from Google RetryInfo. */
 function parseRetryDelay(body: string): number | undefined {
   const m = body.match(/"retryDelay"\s*:\s*"([\d.]+)s"/);
-  return m ? Math.round(parseFloat(m[1]) * 1000) : undefined;
+  if (m) return Math.round(parseFloat(m[1]) * 1000);
+  // newer quota messages: "Please retry in 42s" / "retry in 4h1m58s"
+  const t = body.match(/retry in (?:(\d+)h)?(?:(\d+)m)?(?:([\d.]+)s)?/i);
+  if (!t || (!t[1] && !t[2] && !t[3])) return undefined;
+  return Math.round(((+(t[1] ?? 0)) * 3600 + (+(t[2] ?? 0)) * 60 + parseFloat(t[3] ?? "0")) * 1000);
 }
 
 /** Classify a non-2xx HTTP answer from Google. */

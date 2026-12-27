@@ -1,19 +1,22 @@
 // POST /v1/tts-neural — OPTIONAL "more natural" online Japanese voices: Microsoft Edge's read-aloud neural voices,
 // reached through the same unofficial, free websocket endpoint as edge-tts. FREE BUT UNOFFICIAL: Microsoft can
 // change or close it at any time; the app labels it so and falls back to its own voices automatically.
-//   body: {text, voice?: "ja-JP-NanamiNeural" | "ja-JP-KeitaNeural", rate?: -50..100 (%)}
+//   body: {text, voice?: "ja-JP-NanamiNeural" | "ja-JP-KeitaNeural" | "fa-IR-DilaraNeural" | "fa-IR-FaridNeural", rate?: -50..100 (%)}
 //   →     {audio_b64 (MP3 24 kHz mono), mime: "audio/mpeg", voice, cached, provider: "edge", unofficial: true}
 // Only Nanami and Keita exist on this endpoint (its voice list, checked 2026-12-26); Aoi, Daichi, Mayu, Naoki and
 // Shiori are Azure-only and answer with no audio, so they are refused here with a clear Persian message.
 // The text is spoken EXACTLY as sent: nothing is filtered, masked or dropped (it is only XML-escaped for SSML).
-// Persian is never voiced. Results are cached in KV for 30 days.
+// Persian: only the two fa-IR voices (Dilara, Farid; checked 2026-12-27) speak it; a Japanese voice never reads
+// Persian text. The fa-IR voices have NO speaking styles on this endpoint (an mstts:express-as request is closed
+// with code 1007), so no emotion is offered for them. Results are cached in KV for 30 days.
 
 import { errorBody, makeError } from "./errors";
 import { secMsGec, SEC_MS_GEC_VERSION, TRUSTED_CLIENT_TOKEN, CHROMIUM_FULL_VERSION } from "./edge_gec";
 import type { KVLike } from "./env";
 import { sha256Hex } from "./util";
 
-export const NEURAL_VOICES = ["ja-JP-NanamiNeural", "ja-JP-KeitaNeural"] as const;
+export const NEURAL_VOICES = ["ja-JP-NanamiNeural", "ja-JP-KeitaNeural", "fa-IR-DilaraNeural", "fa-IR-FaridNeural"] as const;
+export const FA_NEURAL_VOICES = ["fa-IR-DilaraNeural", "fa-IR-FaridNeural"];
 export const AZURE_ONLY = ["ja-JP-AoiNeural", "ja-JP-DaichiNeural", "ja-JP-MayuNeural", "ja-JP-NaokiNeural", "ja-JP-ShioriNeural"];
 export const NEURAL_LIMITS = { maxChars: 1000, timeoutMs: 15000, cacheTtl: 30 * 86400 };
 const PERSIAN = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
@@ -37,11 +40,11 @@ export interface NeuralBody {
 export function validateNeural(b: any): NeuralBody | { error: string } {
   const text = typeof b?.text === "string" ? b.text.trim() : "";
   if (!text) return { error: "متنی برای خواندن نیست." };
-  if (PERSIAN.test(text)) return { error: "متن فارسی خوانده نمی‌شود (فقط ژاپنی)." };
   if (text.length > NEURAL_LIMITS.maxChars) return { error: `حداکثر ${NEURAL_LIMITS.maxChars} نویسه.` };
   const v = typeof b?.voice === "string" ? b.voice : NEURAL_VOICES[0];
-  if (AZURE_ONLY.includes(v)) return { error: `صدای ${v} در سرویس رایگان Edge نیست (فقط نانامی و کیتا).` };
+  if (AZURE_ONLY.includes(v)) return { error: `صدای ${v} در سرویس رایگان Edge نیست (ژاپنی: فقط نانامی و کیتا).` };
   if (!(NEURAL_VOICES as readonly string[]).includes(v)) return { error: "صدای ناشناخته." };
+  if (PERSIAN.test(text) && !FA_NEURAL_VOICES.includes(v)) return { error: "متن فارسی با صدای ژاپنی خوانده نمی‌شود؛ صدای دلارا یا فرید را انتخاب کنید." };
   const rate = typeof b?.rate === "number" && isFinite(b.rate) ? Math.max(-50, Math.min(100, Math.round(b.rate))) : 0;
   return { text, voice: v as NeuralBody["voice"], rate };
 }
@@ -54,7 +57,7 @@ export function escapeSsml(t: string): string {
 export function buildSsml(v: NeuralBody): string {
   const rate = `${v.rate >= 0 ? "+" : ""}${v.rate}%`;
   return (
-    `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='ja-JP'>` +
+    `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${v.voice.slice(0, 5)}'>` +
     `<voice name='${v.voice}'><prosody pitch='+0Hz' rate='${rate}' volume='+0%'>${escapeSsml(v.text)}</prosody></voice></speak>`
   );
 }
@@ -170,7 +173,9 @@ export async function handleTtsNeural(body: unknown, kv: KVLike, requestId: stri
     return { status: 200, body: { audio_b64: a, mime: "audio/mpeg", voice: v.voice, cached: false, provider: "edge", unofficial: true } };
   } catch (err) {
     const e = makeError("upstream_unreachable", String(err));
-    e.message_fa = "صدای طبیعی آنلاین (Edge) در دسترس نیست؛ برنامه خودش صدای دیگری پخش می‌کند.";
+    e.message_fa = FA_NEURAL_VOICES.includes(v.voice)
+      ? "صدای آنلاین فارسی (Edge) الان جواب نمی‌دهد؛ دوباره بزنید یا صدای آفلاین Piper را از «بسته‌های دانلودی» بگیرید."
+      : "صدای طبیعی آنلاین (Edge) در دسترس نیست؛ برنامه خودش صدای دیگری پخش می‌کند.";
     return { status: 502, body: errorBody(e, requestId) };
   }
 }
