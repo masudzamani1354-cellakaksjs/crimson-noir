@@ -192,7 +192,7 @@ class _KanaCell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mastered = (score ?? 0) >= 80;
-    return PressableCard(
+    final cell = PressableCard(
           padding: const EdgeInsets.symmetric(vertical: 8),
           border: mastered ? CN.accent.withValues(alpha: 0.55) : null,
           glow: mastered ? CN.accent : null,
@@ -268,10 +268,11 @@ class _KanaCell extends StatelessWidget {
               ),
             ],
           ),
-        )
-        .animate(delay: (18 * (index < 60 ? index : 60)).ms)
-        .fadeIn(duration: 260.ms)
-        .scaleXY(begin: 0.7, end: 1, duration: 380.ms, curve: Curves.easeOutBack);
+        );
+    // entrance only for the first screenful (tiles scrolled into view appear at once)
+    return index < 60
+        ? cell.animate(delay: (18 * index).ms).fadeIn(duration: 260.ms).scaleXY(begin: 0.7, end: 1, duration: 380.ms, curve: Curves.easeOutBack)
+        : cell;
   }
 }
 
@@ -403,7 +404,7 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
               final k = _items[i];
               final mastered = (_scores[k.literal] ?? 0) >= 80;
               final say = kanjiSpeakText(k.kunyomi, k.onyomi);
-              return Stack(
+              final tile = Stack(
                 children: [
                   Positioned.fill(
                     child: PressableCard(
@@ -469,7 +470,10 @@ class _KanjiBrowserState extends State<_KanjiBrowser> {
                     ),
                   ),
                 ],
-              ).animate(delay: (12 * (i % 40)).ms).fadeIn(duration: 240.ms).scaleXY(begin: 0.85, end: 1, curve: Curves.easeOutBack);
+              );
+              // entrance only for the first screenful: tiles scrolled into view appear at once (an animation on every
+              // tile that scrolls in made flings stutter and tiles pop in late)
+              return i < 40 ? tile.animate(delay: (12 * i).ms).fadeIn(duration: 240.ms).scaleXY(begin: 0.85, end: 1, curve: Curves.easeOutBack) : tile;
             },
           ),
         ),

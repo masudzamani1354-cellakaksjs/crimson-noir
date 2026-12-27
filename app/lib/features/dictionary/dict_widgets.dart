@@ -480,7 +480,7 @@ class EntryTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final e = entry;
     final fa = e.glossFa ?? persian;
-    return Padding(
+    final tile = Padding(
       padding: const EdgeInsets.only(bottom: 10),
       child: PressableCard(
         onTap: onTap,
@@ -527,7 +527,9 @@ class EntryTile extends StatelessWidget {
           ],
         ),
       ),
-    ).animate(delay: (40 * (index < 12 ? index : 12)).ms).fadeIn(duration: 300.ms).slideX(begin: -0.04, end: 0, curve: Curves.easeOutCubic);
+    );
+    // entrance only for the first screenful of results (rows scrolled into view appear at once)
+    return index < 12 ? tile.animate(delay: (40 * index).ms).fadeIn(duration: 300.ms).slideX(begin: -0.04, end: 0, curve: Curves.easeOutCubic) : tile;
   }
 }
 
