@@ -277,26 +277,50 @@ class RubyText extends StatelessWidget {
   /// The text without readings (for search, semantics, copy).
   static String plain(String s) => s.replaceAllMapped(_re, (m) => m[1]!);
 
+  /// Japanese characters are laid out one by one (so a line can break anywhere, like Japanese text); a run of
+  /// other script (Latin, Persian, digits) stays in one piece so Persian letters still join.
+  static final _jaChar = RegExp(r'[\u3000-\u30ff\u3400-\u9fff\uf900-\ufaff\uff00-\uffef々〆ヵヶ]');
+
   @override
   Widget build(BuildContext context) {
-    final base = JaText.style(size: size, weight: weight, color: color ?? CN.text).copyWith(height: 1.5);
-    if (!source.contains('{') && !source.contains('《')) return Text(source, style: base);
-    final ruby = TextStyle(fontFamily: CN.jaFont, fontSize: (size * 0.5).clamp(9.0, 13.0), height: 1.1, color: CN.accentText);
-    final spans = <InlineSpan>[];
+    final base = JaText.style(size: size, weight: weight, color: color ?? CN.text).copyWith(height: 1.3);
+    if (!source.contains('{') && !source.contains('《')) return Text(source, style: base.copyWith(height: 1.5));
+    final rs = (size * 0.5).clamp(9.0, 13.0);
+    final ruby = TextStyle(fontFamily: CN.jaFont, fontSize: rs, height: 1.15, color: CN.accentText);
+    final cells = <InlineSpan>[];
+    Widget cell(String b, String r) => Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(r, style: ruby, maxLines: 1, softWrap: false),
+          Text(b, style: base, textDirection: _jaChar.hasMatch(b) ? null : (RegExp(r'[\u0600-\u06ff]').hasMatch(b) ? TextDirection.rtl : TextDirection.ltr)),
+        ]);
+    void plainRun(String s) {
+      final buf = StringBuffer();
+      void flush() {
+        if (buf.isEmpty) return;
+        cells.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(buf.toString(), '')));
+        buf.clear();
+      }
+
+      for (final ch in s.characters) {
+        if (_jaChar.hasMatch(ch)) {
+          flush();
+          cells.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(ch, '')));
+        } else if (ch == ' ') {
+          buf.write(ch);
+          flush();
+        } else {
+          buf.write(ch);
+        }
+      }
+      flush();
+    }
+
     var at = 0;
     for (final m in _re.allMatches(source)) {
-      if (m.start > at) spans.add(TextSpan(text: source.substring(at, m.start)));
-      spans.add(WidgetSpan(
-        alignment: PlaceholderAlignment.baseline,
-        baseline: TextBaseline.alphabetic,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(m[2] ?? m[3] ?? '', style: ruby, maxLines: 1, softWrap: false),
-          Text(m[1]!, style: base),
-        ]),
-      ));
+      if (m.start > at) plainRun(source.substring(at, m.start));
+      cells.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(m[1]!, m[2] ?? m[3] ?? '')));
       at = m.end;
     }
-    if (at < source.length) spans.add(TextSpan(text: source.substring(at)));
-    return Semantics(label: plain(source), excludeSemantics: true, child: Text.rich(TextSpan(style: base, children: spans)));
+    if (at < source.length) plainRun(source.substring(at));
+    return Semantics(label: plain(source), excludeSemantics: true, child: Text.rich(TextSpan(children: cells)));
   }
 }

@@ -89,7 +89,7 @@ class CultureTopicScreen extends StatelessWidget {
             border: BorderDirectional(start: BorderSide(color: c, width: 4)),
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text('$flag  $title', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, color: c)),
+            Text(title, style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w900, color: c)),
             const SizedBox(height: 6),
             Text(text, style: TextStyle(fontSize: 14.5, height: 1.75, color: CN.text)),
           ]),
@@ -103,8 +103,8 @@ class CultureTopicScreen extends StatelessWidget {
           Expanded(child: Text(t['title_fa'] as String, style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: CN.accentText))),
           NewBadge(item: t),
         ]),
-        side('🇮🇷', 'در ایران', t['iran_fa'] as String, CN.success),
-        side('🇯🇵', 'در ژاپن', t['japan_fa'] as String, CN.primary),
+        side('ایران', 'در ایران', t['iran_fa'] as String, CN.success),
+        side('ژاپن', 'در ژاپن', t['japan_fa'] as String, CN.primary),
         const SizedBox(height: 10),
         GoldNote(title: 'فرقِ اصلی', text: t['compare_fa'] as String, icon: Icons.compare_arrows_rounded),
         for (final tip in (t['tips_fa'] as List).cast<String>()) Padding(padding: const EdgeInsets.only(top: 6), child: _Tip(text: tip)),
@@ -272,7 +272,7 @@ class CultureTopicScreenJa extends StatelessWidget {
               border: BorderDirectional(start: BorderSide(color: CN.success, width: 4)),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text('🇮🇷  イランでは', style: JaText.style(size: 15.5, weight: FontWeight.w800, color: CN.success)),
+              Text('イランでは', style: JaText.style(size: 15.5, weight: FontWeight.w800, color: CN.success)),
               const SizedBox(height: 6),
               RubyText(t['iran_ja'] as String, size: 14.5),
             ]),
@@ -405,8 +405,8 @@ class _EncyListState extends State<_EncyList> {
             Wrap(children: [
               for (final c in maps(pack['cats'])) chip((ja ? c['ja'] : c['fa']) as String, _cat == c['id'], () => setState(() => _cat = _cat == c['id'] ? null : c['id'] as String)),
               if (!ja) ...[
-                chip('🇮🇷 ایران', _origin == 'ir', () => setState(() => _origin = _origin == 'ir' ? null : 'ir')),
-                chip('🇯🇵 ژاپن', _origin == 'jp', () => setState(() => _origin = _origin == 'jp' ? null : 'jp')),
+                chip('ایران', _origin == 'ir', () => setState(() => _origin = _origin == 'ir' ? null : 'ir')),
+                chip('ژاپن', _origin == 'jp', () => setState(() => _origin = _origin == 'jp' ? null : 'jp')),
               ],
             ]),
           ]);
@@ -414,7 +414,7 @@ class _EncyListState extends State<_EncyList> {
         final e = items[i - 1];
         final tags = [
           _label(pack, 'cats', e['cat'] as String, ja),
-          if (!ja) (e['origin'] == 'ir' ? '🇮🇷' : '🇯🇵'),
+          if (!ja) (e['origin'] == 'ir' ? 'ایران' : 'ژاپن'),
           ja ? (e['era'] == 'old' ? '昔から' : '新しい') : (e['era'] == 'old' ? 'قدیمی' : 'جدید'),
           ja ? (e['freq'] == 'common' ? 'よくある' : 'めずらしい') : (e['freq'] == 'common' ? 'رایج' : 'کمیاب'),
         ];
