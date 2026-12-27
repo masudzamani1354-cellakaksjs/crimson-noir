@@ -8,6 +8,7 @@ import 'app/app.dart';
 import 'app/splash_screen.dart';
 import 'app/theme.dart';
 import 'core/services.dart';
+import 'core/platform/desktop.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'romaji/romaji_engine.dart';
 import 'features/readings/mecari/mecari_static.dart';
@@ -15,6 +16,7 @@ import 'features/readings/mecari/mecari_widgets.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  DesktopPlatform.init(); // Windows / Linux: SQLite via FFI (no-op on phones)
   // restore the saved theme before the first frame, so even the splash is themed
   try {
     final prefs = await SharedPreferences.getInstance();

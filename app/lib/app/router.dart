@@ -22,6 +22,7 @@ import '../features/voice/grammar_screen.dart';
 import '../features/voice/phrasebook_screen.dart';
 import '../features/voice/voice_settings_screen.dart';
 import '../features/settings/theme_picker.dart';
+import 'desktop_layout.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
 import 'theme.dart';
@@ -31,7 +32,7 @@ final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 /// Smooth fade-through + slight rise for pushed pages.
 CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) => CustomTransitionPage<void>(
   key: state.pageKey,
-  child: child,
+  child: DesktopFrame(child: child), // wide windows: centred at a readable width (no change on phones)
   transitionDuration: const Duration(milliseconds: 380),
   reverseTransitionDuration: const Duration(milliseconds: 280),
   transitionsBuilder: cnPageTransition,

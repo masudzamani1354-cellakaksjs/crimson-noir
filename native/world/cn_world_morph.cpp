@@ -14,12 +14,18 @@
 #include "world/stonemask.h"
 #include "world/synthesis.h"
 
+#if defined(_WIN32)
+#define CN_WORLD_API __declspec(dllexport)
+#else
+#define CN_WORLD_API __attribute__((visibility("default")))
+#endif
+
 extern "C" {
 
-__attribute__((visibility("default"))) int cn_world_version(void) { return 1; }
+CN_WORLD_API int cn_world_version(void) { return 1; }
 
 // Returns 0 on success; out has n samples (same length as the inputs).
-__attribute__((visibility("default"))) int cn_world_morph(const double* base, const double* target, int n, int fs, double rate,
+CN_WORLD_API int cn_world_morph(const double* base, const double* target, int n, int fs, double rate,
                                                          int use_harvest, double frame_period, double* out) {
   if (!base || !target || !out || n <= 0 || fs <= 0 || rate < 0.0 || rate > 1.0 || frame_period <= 0) return 1;
   const int frames = use_harvest ? GetSamplesForHarvest(fs, n, frame_period) : GetSamplesForDIO(fs, n, frame_period);

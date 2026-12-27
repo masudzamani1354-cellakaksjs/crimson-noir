@@ -1,8 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../api/api_client.dart';
+import '../platform/desktop.dart';
 
 /// Secret storage abstraction (flutter_secure_storage in the app, in-memory in tests).
 abstract class SecretStore {
@@ -16,19 +21,54 @@ class SecureSecretStore implements SecretStore {
   @override
   Future<String?> read(String key) async {
     try {
-      return await _s.read(key: key);
+      final v = await _s.read(key: key);
+      if (v != null || !isDesktop) return v;
+    } catch (_) {
+      if (!isDesktop) return null;
+    }
+    return DesktopFileSecrets.read(key);
+  }
+
+  @override
+  Future<void> write(String key, String? value) async {
+    try {
+      if (value == null || value.isEmpty) {
+        await _s.delete(key: key);
+      } else {
+        await _s.write(key: key, value: value);
+      }
+      if (isDesktop) await DesktopFileSecrets.write(key, null); // the keyring has it now
+    } catch (_) {
+      // Linux without a Secret Service (no gnome-keyring / KWallet running): keep it in a user-only file instead
+      if (!isDesktop) rethrow;
+      await DesktopFileSecrets.write(key, value);
+    }
+  }
+}
+
+/// Fallback for desktops without a keyring: <app support>/secrets/<key> (mode 600 on Linux).
+class DesktopFileSecrets {
+  static Future<File> _file(String key) async =>
+      File(p.join((await getApplicationSupportDirectory()).path, 'secrets', key.replaceAll(RegExp(r'[^A-Za-z0-9_.-]'), '_')));
+
+  static Future<String?> read(String key) async {
+    try {
+      final f = await _file(key);
+      return f.existsSync() ? f.readAsStringSync() : null;
     } catch (_) {
       return null;
     }
   }
 
-  @override
-  Future<void> write(String key, String? value) async {
+  static Future<void> write(String key, String? value) async {
+    final f = await _file(key);
     if (value == null || value.isEmpty) {
-      await _s.delete(key: key);
-    } else {
-      await _s.write(key: key, value: value);
+      if (f.existsSync()) f.deleteSync();
+      return;
     }
+    f.parent.createSync(recursive: true);
+    f.writeAsStringSync(value, flush: true);
+    if (Platform.isLinux) await Process.run('chmod', ['600', f.path]);
   }
 }
 

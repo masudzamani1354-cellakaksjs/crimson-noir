@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import '../core/offline_queue.dart';
 import '../core/services.dart';
 import '../core/widgets/cn_widgets.dart';
+import 'desktop_layout.dart';
 import 'theme.dart';
 
 class _NavItem {
@@ -33,10 +34,12 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   StreamSubscription<QueueCompletion>? _sub;
+  late final _keys = DesktopKeys(onTab: _go, router: () => GoRouter.of(context));
 
   @override
   void initState() {
     super.initState();
+    _keys.attach();
     if (AppServices.isReady) {
       _sub = AppServices.I.queue.completed.listen((c) {
         if (!mounted) return;
@@ -65,6 +68,7 @@ class _AppShellState extends State<AppShell> {
 
   @override
   void dispose() {
+    _keys.detach();
     _sub?.cancel();
     super.dispose();
   }
@@ -76,6 +80,22 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    if (isWideLayout(context)) {
+      // desktop / wide window: side rail + the tab's page (no floating bottom bar, so no bottom inset for it)
+      return Scaffold(
+        body: Row(
+          children: [
+            SideRail(
+              tabs: [for (final it in _items) RailEntry(it.icon, it.activeIcon, it.label)],
+              index: widget.shell.currentIndex,
+              onTab: _go,
+              queue: AppServices.isReady ? AppServices.I.queue : null,
+            ),
+            Expanded(child: widget.shell),
+          ],
+        ),
+      );
+    }
     return Scaffold(
       extendBody: true,
       body: FloatingNavScope(child: widget.shell),

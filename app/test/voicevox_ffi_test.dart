@@ -28,7 +28,7 @@ void main() {
     // the user's own sentence, rude register, another style of the same model
     final r2 = vv.tts('ふざけんな、このクソ野郎！', 6);
     expect(decodeWav(r2.wav).seconds, greaterThan(0.8));
-    File('/tmp/vv_ffi_test.wav').writeAsBytesSync(r.wav);
+    File('${Directory.systemTemp.path}/vv_ffi_test.wav').writeAsBytesSync(r.wav);
   }, skip: core == null ? 'set CN_VV_CORE to run against the real VOICEVOX C API' : null, timeout: const Timeout(Duration(minutes: 3)));
 
   test('mora timings formula', () {

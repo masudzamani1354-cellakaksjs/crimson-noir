@@ -19,6 +19,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
+import '../audio/voice_service.dart';
 import '../core/services.dart';
 import 'app.dart';
 import 'theme.dart';
@@ -189,8 +190,8 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     final on = SplashGate.introSound ?? (AppServices.isReady && AppServices.I.settings.introSound);
     if (!on) return;
     try {
-      _sfx = AudioPlayer();
-      _sfx!.play(AssetSource('brand/intro_whoosh.ogg'), volume: 0.8);
+      final sfx = _sfx = AudioPlayer();
+      VoiceService.clipSource('brand/intro_whoosh.ogg').then((src) => sfx.play(src, volume: 0.8)).catchError((Object _) {});
     } catch (_) {}
   }
 

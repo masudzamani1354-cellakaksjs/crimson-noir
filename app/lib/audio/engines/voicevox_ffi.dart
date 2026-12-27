@@ -229,5 +229,5 @@ class VoicevoxCore {
     return out;
   }
 
-  static bool get platformSupported => Platform.isAndroid || Platform.isLinux;
+  static bool get platformSupported => Platform.isAndroid || Platform.isLinux || Platform.isWindows;
 }

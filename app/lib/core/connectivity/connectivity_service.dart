@@ -99,7 +99,7 @@ class ConnectivityService extends ChangeNotifier {
       _deviceOnline = true;
     }
     notifyListeners();
-    _sub = _changes!.listen(_onDeviceChange);
+    _sub = _changes!.listen(_onDeviceChange, onError: (Object _) {}); // no NetworkManager (some Linux desktops): keep the last state
     _timer = Timer.periodic(pingInterval, (_) => checkServer());
     unawaited(checkServer());
   }

@@ -1,0 +1,47 @@
+; Windows installer for Crimson Noir (Inno Setup 6). Built by .github/workflows/build-desktop.yml:
+;   iscc /DAppVersion=1.0.<run> /DSourceDir=<flutter Release dir> /DOutDir=<dist> tools\desktop\crimson-noir.iss
+; Per-user install (no admin rights needed), Start-menu + optional desktop shortcut, uninstaller.
+#ifndef AppVersion
+  #define AppVersion "1.0.0"
+#endif
+#ifndef SourceDir
+  #define SourceDir "..\..\app\build\windows\x64\runner\Release"
+#endif
+#ifndef OutDir
+  #define OutDir "..\..\dist"
+#endif
+
+[Setup]
+AppId={{5C7E24A2-D4C4-46F2-862D-037D12EA90D4}
+AppName=Crimson Noir
+AppVersion={#AppVersion}
+AppPublisher=Crimson Noir
+DefaultDirName={localappdata}\Programs\Crimson Noir
+DefaultGroupName=Crimson Noir
+DisableProgramGroupPage=yes
+PrivilegesRequired=lowest
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+OutputDir={#OutDir}
+OutputBaseFilename=crimson-noir-windows-x64-setup
+SetupIconFile=..\..\app\windows\runner\resources\app_icon.ico
+UninstallDisplayIcon={app}\crimson_noir.exe
+Compression=lzma2/max
+SolidCompression=yes
+WizardStyle=modern
+
+[Languages]
+Name: "english"; MessagesFile: "compiler:Default.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"
+
+[Files]
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[Icons]
+Name: "{group}\Crimson Noir"; Filename: "{app}\crimson_noir.exe"
+Name: "{autodesktop}\Crimson Noir"; Filename: "{app}\crimson_noir.exe"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\crimson_noir.exe"; Description: "{cm:LaunchProgram,Crimson Noir}"; Flags: nowait postinstall skipifsilent

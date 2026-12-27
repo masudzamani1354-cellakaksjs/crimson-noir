@@ -14,8 +14,8 @@ import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 
+import '../../core/platform/desktop.dart';
 import '../dsp/wav.dart';
 import 'voicevox_ffi.dart';
 import 'world_morph.dart';
@@ -39,7 +39,7 @@ class VoicevoxDevice {
 
   /// True when this build carries the engine files and the phone is arm64 Android.
   Future<bool> shipped() async {
-    if (!Platform.isAndroid) return false;
+    if (!nativeEnginesPlatform) return false;
     try {
       final m = await AssetManifest.loadFromAssetBundle(rootBundle);
       return m.listAssets().contains(engineAsset);
@@ -48,7 +48,7 @@ class VoicevoxDevice {
     }
   }
 
-  Future<String> _rootDir() async => _root ??= p.join((await getApplicationSupportDirectory()).path, 'voicevox');
+  Future<String> _rootDir() async => _root ??= await DesktopPlatform.engineDataDir('voicevox');
 
   Future<String> modelsDir() async {
     final d = Directory(p.join(await _rootDir(), 'models'));
@@ -132,7 +132,7 @@ class VoicevoxDevice {
         final m = msg as List;
         _pending.remove(m[0] as int)?.complete(m[1]);
       });
-      await Isolate.spawn(_worker, [ready.sendPort, replies.sendPort, 'libvoicevox_core.so', 'libvoicevox_onnxruntime.so', _dictDir(root), engineThreads(Platform.numberOfProcessors)]);
+      await Isolate.spawn(_worker, [ready.sendPort, replies.sendPort, NativeLibs.path('voicevox_core'), NativeLibs.path('voicevox_onnxruntime'), _dictDir(root), engineThreads(Platform.numberOfProcessors)]);
       final first = await ready.first;
       if (first is String) throw StateError(first);
       _port = first as SendPort;
@@ -180,7 +180,7 @@ class VoicevoxDevice {
 
   /// True when this build carries the WORLD library (style blend) and runs on Android.
   Future<bool> worldShipped() async {
-    if (!Platform.isAndroid) return false;
+    if (!nativeEnginesPlatform) return false;
     try {
       final m = await AssetManifest.loadFromAssetBundle(rootBundle);
       return m.listAssets().contains(worldAsset);
@@ -324,7 +324,7 @@ void _worker(List<Object?> args) {
         final q = core.preparedQuery(m[2] as String, styleA, pr);
         final a = decodeWav(core.synthesisQuery(q, styleA));
         final b = decodeWav(core.synthesisQuery(q, styleB));
-        world ??= WorldMorph.open();
+        world ??= WorldMorph.open(NativeLibs.path('cn_world'));
         final out = world!.morph(a.samples, b.samples, a.sampleRate, m[12] as double);
         replies.send([id, [TransferableTypedData.fromList([encodeWav(Pcm(out, a.sampleRate))]), [for (final x in VoicevoxCore.moraTimings(q)) [x.$1, x.$2, x.$3]]]]);
         return;

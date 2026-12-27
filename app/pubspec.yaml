@@ -34,12 +34,15 @@ dependencies:
   record: ^7.2.0
   speech_to_text: ^7.3.0   # phone speech recognition (Android SpeechRecognizer); text only goes to /v1/converse
   ffi: ^2.1.0
+  # --- desktop (Windows / Linux): sqflite has no desktop plugin; the same API over FFI (lib/core/platform/desktop.dart)
+  sqflite_common_ffi: ^2.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  integration_test:   # desktop tour + screenshots in CI (integration_test/desktop_tour_test.dart)
+    sdk: flutter
   flutter_lints: ^6.0.0
-  sqflite_common_ffi: ^2.3.0
   path_provider_platform_interface: any   # tests: fake app-support dir for the first-run unpack
   plugin_platform_interface: any
 

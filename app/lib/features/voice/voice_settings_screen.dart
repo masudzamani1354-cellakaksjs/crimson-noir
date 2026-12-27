@@ -1,6 +1,9 @@
 // Settings → صدا: the voice picker, phone-voice fallback (ON by default), the experimental on-device VOICEVOX
 // engine with its downloadable voice models, and the credits screen.
 import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
 
 import 'package:flutter/material.dart';
 
@@ -123,10 +126,12 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
           padding: cnPagePadding(context, top: 8),
           children: [
             SwitchListTile(
-              value: vs.prefs.phoneFallback,
-              onChanged: vs.prefs.setPhoneFallback,
+              value: vs.prefs.phoneFallback && !_noSystemTts,
+              onChanged: _noSystemTts ? null : vs.prefs.setPhoneFallback,
               title: const Text('صدای جایگزین (صدای گوشی)'),
-              subtitle: const Text('وقتی سهمیه تمام شود یا موتوری خطا بدهد، با صدای خود گوشی خوانده شود (با نشان «صدای جایگزین»).'),
+              subtitle: Text(_noSystemTts
+                  ? 'روی لینوکس موتور گفتار سیستمی در دسترس برنامه نیست؛ VOICEVOX روی همین کامپیوتر و صداهای آنلاین کار می‌کنند.'
+                  : 'وقتی سهمیه تمام شود یا موتوری خطا بدهد، با صدای خود گوشی خوانده شود (با نشان «صدای جایگزین»).'),
             ),
             SwitchListTile(
               key: const Key('stt-gemini-fallback'),
@@ -265,3 +270,6 @@ class CreditsScreen extends StatelessWidget {
     );
   }
 }
+
+/// Linux builds have no system TTS plugin (flutter_tts supports Android, iOS, macOS, Windows, web).
+bool get _noSystemTts => !kIsWeb && Platform.isLinux;
