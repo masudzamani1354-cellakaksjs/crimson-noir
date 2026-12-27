@@ -22,6 +22,7 @@ Future<void> main() async {
   DesktopPlatform.init(); // Windows / Linux: SQLite via FFI (no-op on phones)
   // CI smoke test of a packaged desktop build (only when CN_SELFTEST is set; see selftest.dart)
   if (DesktopSelfTest.enabled) await DesktopSelfTest.prepare();
+  SplashGate.logoParts = LogoParts.load(); // the intro's logo, read while the preferences load
   // restore the saved theme before the first frame, so even the splash is themed
   try {
     final prefs = await SharedPreferences.getInstance();

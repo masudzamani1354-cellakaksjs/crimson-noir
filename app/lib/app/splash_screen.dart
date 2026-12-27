@@ -119,6 +119,10 @@ class _LogoPainter extends CustomPainter {
 class SplashGate {
   static Future<void>? startup;
 
+  /// The logo geometry, loading since main() started (before the first frame), so the intro's ticker starts on
+  /// its first frame instead of waiting for an asset read queued behind start-up work.
+  static Future<LogoParts?>? logoParts;
+
   /// Intro mode read straight from preferences in main() (AppServices may still be starting).
   static String? introMode;
   static bool? introSound;
@@ -157,7 +161,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
       WidgetsBinding.instance.addPostFrameCallback((_) => _maybeFinish());
       return;
     }
-    LogoParts.load().then((p) {
+    (SplashGate.logoParts ?? LogoParts.load()).then((p) {
       if (!mounted) return;
       setState(() => _parts = p);
       _start();

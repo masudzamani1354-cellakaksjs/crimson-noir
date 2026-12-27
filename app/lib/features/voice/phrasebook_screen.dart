@@ -58,17 +58,21 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                     Expanded(
                       child: TabBarView(children: [
                         for (final s in scen)
-                          ListView(
-                            padding: cnPagePadding(context, top: 8),
-                            children: [
-                              for (final (i, it) in (s['items'] as List).cast<Map>().indexed)
-                                if (_q.isEmpty || (it['fa'] as String).contains(_q) || (it['ja'] as String).contains(_q))
-                                  Padding(
-                                    padding: const EdgeInsets.only(bottom: 10),
-                                    child: _PhraseCard(line: JaLine.fromJson(it.cast<String, dynamic>())).stagger(i % 12),
-                                  ),
-                            ],
-                          ),
+                          Builder(builder: (context) {
+                            final items = [
+                              for (final it in (s['items'] as List).cast<Map>())
+                                if (_q.isEmpty || (it['fa'] as String).contains(_q) || (it['ja'] as String).contains(_q)) it,
+                            ];
+                            // lazy: only the cards on screen are built (a keystroke in the search no longer rebuilds them all)
+                            return ListView.builder(
+                              padding: cnPagePadding(context, top: 8),
+                              itemCount: items.length,
+                              itemBuilder: (context, i) {
+                                final card = _PhraseCard(line: JaLine.fromJson(items[i].cast<String, dynamic>()));
+                                return Padding(padding: const EdgeInsets.only(bottom: 10), child: i < 12 ? card.stagger(i) : card);
+                              },
+                            );
+                          }),
                       ]),
                     ),
                   ]),
