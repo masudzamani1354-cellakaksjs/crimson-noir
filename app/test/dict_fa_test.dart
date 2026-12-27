@@ -35,10 +35,11 @@ String faDict({bool withFa = true}) {
   if (withFa) db.execute('CREATE TABLE fa_gloss(entry_id INTEGER PRIMARY KEY, norm TEXT NOT NULL)');
   db.execute('''
 INSERT INTO meta VALUES('schema_version','1');
-INSERT INTO entry VALUES(1467640,1,1,5),(1196900,1,20,3),(2000010,0,99,NULL),(1358280,1,2,5),(1311110,1,10,4);
+INSERT INTO entry VALUES(1584000,1,3,4),(1467640,1,1,5),(1196900,1,20,3),(2000010,0,99,NULL),(1358280,1,2,5),(1311110,1,10,4);
 INSERT INTO form VALUES(1467640,0,0,'猫',NULL,'ichi1',NULL,NULL),(1467640,1,0,'ねこ',NULL,'ichi1',NULL,'neko'),
   (1196900,0,0,'家猫',NULL,'news1',NULL,NULL),(1196900,1,0,'いえねこ',NULL,'news1',NULL,'ieneko'),
   (2000010,0,0,'猫舌',NULL,NULL,NULL,NULL),(2000010,1,0,'ねこじた',NULL,NULL,NULL,'nekojita'),
+  (1584000,0,0,'過ごす',NULL,'ichi1',NULL,NULL),(1584000,1,0,'すごす',NULL,'ichi1',NULL,'sugosu'),
   (1358280,0,0,'食べる',NULL,'ichi1',NULL,NULL),(1358280,1,0,'たべる',NULL,'ichi1',NULL,'taberu'),
   (1311110,0,0,'先生',NULL,'ichi1',NULL,NULL),(1311110,1,0,'せんせい',NULL,'ichi1',NULL,'sensei');
 ''');
@@ -48,6 +49,7 @@ INSERT INTO form VALUES(1467640,0,0,'猫',NULL,'ichi1',NULL,NULL),(1467640,1,0,'
     (1196900, 0, 'n', 'house cat; domestic cat', 'گربهٔ خانگی، گربهٔ اهلی'),
     (2000010, 0, 'n', 'aversion to very hot food', null), // not covered: English only
     (1358280, 0, 'v1,vt', 'to eat', 'خوردن'),
+    (1584000, 0, 'v5s,vt', 'to pass (time); to spend', 'گذراندن، دیگر به‌ سر بردن'),
     (1358280, 1, 'v1,vt', 'to live on (e.g. a salary); to live off', 'گذران کردن با (مثلاً حقوق)، امرار معاش کردن از'),
     (1311110, 0, 'n', 'teacher; instructor; master', 'معلّم، آموزگار، استاد'),
   ];
@@ -79,7 +81,7 @@ void main() {
 
     test('summaries and entries carry the Persian line per sense', () {
       expect(db.hasFaGlosses, isTrue);
-      expect(db.faGlossCount, 4);
+      expect(db.faGlossCount, 5);
       expect(db.summary(1467640)!.glossFa, 'گربه (به‌ویژه گربهٔ خانگی)');
       expect(db.summary(2000010)!.glossFa, isNull);
       final e = db.entry(1358280)!;
@@ -105,6 +107,8 @@ void main() {
       expect([for (final s in db.searchPersian('امرار معاش كردن')) s.id], [1358280]); // Arabic kaf
       expect([for (final s in db.searchPersian('آموزگار')) s.id], [1311110]);
       expect(db.searchPersian('  '), isEmpty);
+      // the joined form does not match across a word boundary: «گربه» is not in «دیگر به‌ سر بردن»
+      expect([for (final s in db.searchPersian('گربه')) s.id], isNot(contains(1584000)));
     });
 
     test('dictSearch puts the offline Persian section first for a Persian query', () {

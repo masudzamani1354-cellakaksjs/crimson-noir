@@ -618,7 +618,9 @@ FROM entry e''';
           .split(RegExp(r'\s*[،؛,;]\s*'))
           .map((x) => x.trim())
           .toList();
-      var sc = 2;
+      // The spaced form may match anywhere; the joined form («بینظمی» for «بی نظمی») only from the start of an
+      // equivalent, so «گربه» does not match «دیگر به …» across a word boundary.
+      int? sc = (r['norm'] as String).contains(fa) ? 2 : null;
       for (final it in items) {
         final itJ = it.replaceAll(' ', '');
         if (it == fa || itJ == joined) {
@@ -627,7 +629,7 @@ FROM entry e''';
         }
         if (it.startsWith(fa) || itJ.startsWith(joined)) sc = 1;
       }
-      best[r['entry_id'] as int] = sc;
+      if (sc != null) best[r['entry_id'] as int] = sc;
     }
     final sums = summaries(best.keys.toList());
     int score(EntrySummary s) => best[s.id]! * 10000 + (s.common ? 0 : 1000) + s.rank * 10 + (s.jlpt == null ? 5 : 5 - s.jlpt!);
