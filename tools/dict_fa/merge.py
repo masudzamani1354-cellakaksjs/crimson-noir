@@ -56,7 +56,9 @@ def main():
     models = {}
     for r in out:
         models[r['m']] = models.get(r['m'], 0) + 1
+    core_ids = [i for i, e in entries.items() if e.get('core', True)]
     stats = {'entries_selected': len(entries), 'translated': len(rows), 'pending': len(entries) - len(rows),
+             'core_selected': len(core_ids), 'core_translated': sum(1 for i in core_ids if i in rows),
              'senses_translated': sum(len(r['fa']) for r in out), 'jlpt': by_level, 'models': models,
              'dropped': dropped, 'bytes': os.path.getsize(args.out), 'sha256': sha}
     if args.stats:
