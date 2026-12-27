@@ -4,6 +4,8 @@ import 'package:go_router/go_router.dart';
 
 import 'conj/conjugation_screen.dart';
 import 'culture_screen.dart';
+import 'exams/exam_screen.dart';
+import 'fa/fa_course_screen.dart';
 import 'keigo_screen.dart';
 import 'particles_screen.dart';
 
@@ -14,9 +16,15 @@ final Map<String, Widget Function()> kLearnScreens = {
   '/learn/keigo': () => const KeigoScreen(),
   '/learn/culture': () => const CultureScreen(),
   '/learn/ency': () => const EncyclopediaScreen(),
+  '/learn/exams': () => const ExamsScreen(),
   // Japanese-speaker side (Japanese UI, learns Persian): its own routes, never mixed with the ones above.
   '/ja/learn/culture': () => const CultureScreenJa(),
   '/ja/learn/ency': () => const EncyclopediaScreenJa(),
+  '/ja/learn/exams': () => const FaTestsScreen(),
+  '/ja/learn/alphabet': () => const FaAlphabetScreen(),
+  '/ja/learn/writing': () => const FaWritingScreen(),
+  '/ja/learn/taarof': () => const FaTaarofScreen(),
+  '/ja/learn/verbs': () => const FaConjScreen(),
 };
 
 List<GoRoute> learnRoutes(GlobalKey<NavigatorState> root, Page<void> Function(GoRouterState s, Widget child) page) => [

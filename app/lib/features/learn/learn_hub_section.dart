@@ -7,6 +7,8 @@ import '../../app/theme.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'learn_routes.dart';
+import 'learn_sides.dart';
+import 'learn_widgets.dart';
 
 class LearnHubEntry {
   const LearnHubEntry(this.route, this.glyph, this.title, this.subtitle);
@@ -77,5 +79,57 @@ class LearnHubSection extends StatelessWidget {
           ),
         ).stagger(i++),
     ]);
+  }
+}
+
+/// The Japanese-speaker side's Academy block (Japanese UI): its own features only (learn_sides.dart, side 'ja').
+/// Placed by the side-aware Academy hub; never shown together with [LearnHubSection].
+class LearnHubSectionJa extends StatelessWidget {
+  const LearnHubSectionJa({super.key, this.start = 0});
+  final int start;
+  @override
+  Widget build(BuildContext context) {
+    var i = start;
+    final fs = [for (final f in learnFeaturesFor('ja')) if (f.ready && kLearnScreens.containsKey(f.route)) f];
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(4, 10, 4, 10),
+          child: Row(children: [
+            Icon(Icons.school_rounded, size: 22, color: CN.accent),
+            const SizedBox(width: 10),
+            Expanded(child: RubyText('ペルシア語《ご》を学《まな》ぶ', size: 19, weight: FontWeight.w900, color: CN.accentText)),
+          ]),
+        ).stagger(i++),
+        for (final f in fs)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: PressableCard(
+              key: Key('learnja-${f.route.split('/').last}'),
+              onTap: () => context.push(f.route),
+              padding: const EdgeInsets.all(16),
+              child: Row(children: [
+                Container(
+                  width: 64,
+                  height: 64,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(color: CN.primary.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(18), border: Border.all(color: CN.primary.withValues(alpha: 0.3))),
+                  child: Text(f.glyph, style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: f.glyph.characters.length > 2 ? 18 : 30, fontWeight: FontWeight.w700, color: CN.primary)),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    RubyText(f.title, size: 16.5, weight: FontWeight.w800),
+                    const SizedBox(height: 2),
+                    RubyText(f.subtitle, size: 12.5, color: CN.textDim),
+                  ]),
+                ),
+                Icon(Icons.chevron_right_rounded, color: CN.textDim),
+              ]),
+            ),
+          ).stagger(i++),
+      ]),
+    );
   }
 }
