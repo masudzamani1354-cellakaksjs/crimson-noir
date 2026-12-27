@@ -42,7 +42,7 @@ const kLearnSideFeatures = <LearnSideFeature>[
   LearnSideFeature('ja.ency', 'ja', '/ja/learn/ency', '百', 'イラン百科《ひゃっか》', '料理《りょうり》、お茶、伝統《でんとう》の薬《くすり》、たばこ', twin: 'fa.ency'),
   LearnSideFeature('ja.alphabet', 'ja', '/ja/learn/alphabet', 'ا', 'ペルシア文字《もじ》', '文字の形、書き順アニメ、練習', twin: 'fa.kana'),
   LearnSideFeature('ja.writing', 'ja', '/ja/learn/writing', 'ـِ', '書《か》き方《かた》のきまり', '母音記号、タシュディード、エザーフェ、ZWNJ…', twin: 'fa.kana'),
-  LearnSideFeature('ja.preps', 'ja', '/ja/learn/preps', 'را', '前置詞《ぜんちし》と「را」「که」', 'به・از・با など、目的語《もくてきご》の را、つなぐ که（練習《れんしゅう》つき）', twin: 'fa.particles'),
+  LearnSideFeature('ja.preps', 'ja', '/ja/learn/preps', 'را', '前置詞《ぜんちし》と「ラー」「ケ」', 'ベ・アズ・バーなど、目的語《もくてきご》のしるしのラー、文《ぶん》をつなぐケ（練習《れんしゅう》つき）', twin: 'fa.particles'),
   LearnSideFeature('ja.grammar', 'ja', '/ja/learn/grammar', 'دستور', 'ペルシア語の文法《ぶんぽう》', '初級《しょきゅう》・中級《ちゅうきゅう》・上級《じょうきゅう》の文法と練習問題《れんしゅうもんだい》', twin: 'fa.verbs'),
   LearnSideFeature('ja.faverbs', 'ja', '/ja/learn/verbs', 'فعل', 'ペルシア語の動詞《どうし》', '活用表《かつようひょう》（書き言葉・話し言葉）', twin: 'fa.verbs'),
   LearnSideFeature('ja.politeness', 'ja', '/ja/learn/taarof', 'تعارف', 'ていねいな言《い》い方《かた》とタアーロフ', 'ショマー／トー、決まり文句、場面《ばめん》の練習', twin: 'fa.keigo'),

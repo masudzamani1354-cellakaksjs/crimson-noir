@@ -13,6 +13,7 @@ import 'package:crimson_noir/app/themes/theme_controller.dart';
 import 'package:crimson_noir/core/platform/desktop.dart';
 import 'package:crimson_noir/features/learn/learn_pack.dart';
 import 'package:crimson_noir/core/mode/app_side.dart';
+import 'package:crimson_noir/core/widgets/cn_widgets.dart' show CNLoader;
 import 'package:crimson_noir/core/widgets/ja_text.dart';
 import 'package:crimson_noir/features/voice/content.dart';
 import 'package:crimson_noir/romaji/romaji_engine.dart';
@@ -67,11 +68,20 @@ void main() {
     AppSideController.I.debugSet(s);
     addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
     await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: route)));
-    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 1500)));
+    // packs are decoded off the UI thread: wait (real time) until no loader is left
+    for (var k = 0; k < 30; k++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 500)));
+      await _frames(t, 3);
+      if (k >= 2 && find.byType(CNLoader).evaluate().isEmpty) break;
+    }
     await _frames(t, 25);
     if (act != null) {
       await act();
-      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 600)));
+      for (var k = 0; k < 20; k++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 400)));
+        await _frames(t, 3);
+        if (k >= 1 && find.byType(CNLoader).evaluate().isEmpty) break;
+      }
       await _frames(t, 30);
     }
     final img = await captureImage(find.byType(MaterialApp).evaluate().first);

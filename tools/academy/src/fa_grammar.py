@@ -2,8 +2,9 @@
 # furigana in {} on kanji (checked against JmdictFurigana at build). Persian examples are standard written
 # Persian unless marked 話し言葉 (colloquial Tehrani); Latin readings written by hand in the same style as
 # fa_writing.py (sh, kh, gh, zh, ch, ā; ' for ع/ء).
-# Sources (grammar facts): Wikipedia "Persian grammar" + "Ezāfe"; Mace, "Persian Grammar" (RoutledgeCurzon 2003);
-# Lazard, "A Grammar of Contemporary Persian" (1992). Each point:
+# Sources (grammar facts): Wikipedia "Persian grammar" + "Ezāfe", Wiktionary Persian prepositions, Wikibooks Persian
+# (checked against Mace, "Persian Grammar", RoutledgeCurzon 2003, and Lazard, "A Grammar of Contemporary Persian",
+# 1992 — books, so not listed as in-app links). Each point:
 #   id, level (0 初級 / 1 中級 / 2 上級), mark (big glyph), title, text, points [ja], ex [(fa, latin, ja)],
 #   quiz [(question_ja, [options], answer_index, explain_ja)] — options are Persian unless the question asks for
 #   a meaning (then Japanese).
@@ -13,8 +14,7 @@ SOURCES = [
     {'title': 'Ezāfe — Wikipedia', 'url': 'https://en.wikipedia.org/wiki/Ezafe'},
     {'title': 'Persian prepositions (Wiktionary appendix / category)', 'url': 'https://en.wiktionary.org/wiki/Category:Persian_prepositions'},
     {'title': 'Taarof — Wikipedia', 'url': 'https://en.wikipedia.org/wiki/Taarof'},
-    {'title': 'J. Mace, Persian Grammar: For Reference and Revision (RoutledgeCurzon, 2003)', 'url': ''},
-    {'title': 'G. Lazard, A Grammar of Contemporary Persian (Mazda, 1992)', 'url': ''},
+    {'title': 'Persian — Wikibooks', 'url': 'https://en.wikibooks.org/wiki/Persian'},
 ]
 
 # ───────────── Prepositions, را and که (screen /ja/learn/preps; twin of the Persian side's 助詞 lessons)

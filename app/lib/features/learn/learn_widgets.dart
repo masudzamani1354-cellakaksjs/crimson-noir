@@ -304,13 +304,14 @@ class RubyText extends StatelessWidget {
     final scaler = MediaQuery.textScalerOf(context);
     double width(String s, TextStyle st) => (TextPainter(text: TextSpan(text: s, style: st), textDirection: dir, textScaler: scaler, maxLines: 1)..layout()).width;
     final rubyH = (TextPainter(text: TextSpan(text: 'あ', style: ruby), textDirection: dir, textScaler: scaler)..layout()).height;
-    // Ruby sits centred over its base. A reading wider than its kanji may overhang the neighbours by up to half a
-    // ruby character on each side (as in Japanese typesetting, JIS X 4051) instead of pushing the line apart.
+    // Ruby sits centred over its base. A reading wider than its kanji may overhang the neighbours by up to one
+    // ruby character on each side (kana / punctuation next to it, as in Japanese typesetting, JIS X 4051) instead
+    // of pushing the line apart.
     Widget cell(String b, String r) {
       final baseText = Text(b, style: base, textDirection: _jaChar.hasMatch(b) ? null : (RegExp(r'[\u0600-\u06ff]').hasMatch(b) ? TextDirection.rtl : TextDirection.ltr));
       if (r.isEmpty) return Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(height: rubyH), baseText]);
       final bw = width(b, base), rw = width(r, ruby);
-      final w = rw - rs > bw ? rw - rs : bw;
+      final w = rw - 2 * rs > bw ? rw - 2 * rs : bw;
       return SizedBox(
         width: w,
         child: Column(mainAxisSize: MainAxisSize.min, children: [

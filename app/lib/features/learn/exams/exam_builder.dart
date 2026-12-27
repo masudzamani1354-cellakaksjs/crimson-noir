@@ -245,6 +245,7 @@ List<ExamQ> faConjQs(List<FaVerb> verbs, int level, Random rnd, int n) {
       sub: '${kFaPersonsJa[p]}（${kFaPersonsFa[p]}）・${t.ja}',
       options: opts,
       answer: opts.indexOf(right.fa),
+      faOptions: true,
       explain: '${right.fa}  ${finglish(right.tr)}',
       speak: right.fa,
     ));
@@ -271,7 +272,7 @@ List<ExamQ> faWordQs(Map<String, dynamic> ency, Random rnd, int n) {
     for (final e in es.take(n))
       () {
         final opts = _pick(rnd, e['name_fa'] as String, pool, 4);
-        return ExamQ(kind: ExamKind.faWord, stem: e['name_ja'] as String, options: opts, answer: opts.indexOf(e['name_fa'] as String), explain: '${e['name_fa']}  ${e['r'] ?? ''}');
+        return ExamQ(kind: ExamKind.faWord, stem: e['name_ja'] as String, options: opts, answer: opts.indexOf(e['name_fa'] as String), faOptions: true, explain: '${e['name_fa']}  ${e['r'] ?? ''}');
       }(),
   ];
 }
