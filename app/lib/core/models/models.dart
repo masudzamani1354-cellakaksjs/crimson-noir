@@ -437,6 +437,7 @@ String modelLabelFa(String id) {
 }
 
 String _faDigits(int n) {
+  if (isJaSide) return '$n';
   const fa = '۰۱۲۳۴۵۶۷۸۹';
   return n.toString().split('').map((c) {
     final d = int.tryParse(c);

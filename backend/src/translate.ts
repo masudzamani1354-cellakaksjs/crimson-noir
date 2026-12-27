@@ -14,6 +14,7 @@ import { parseReadingAnswers, validateTranslateQueries, withReadingQueries, type
 import { Router, RouterError } from "./router";
 import { recordCacheHit, recordKvWrite, kvWritesToday } from "./stats";
 import { clipEnd, sha256Hex } from "./util";
+import { explainLangOf, say, TRANSLATE_EXPLAIN, withExplainLang } from "./explain_lang";
 
 export interface Note {
   type: string;
@@ -63,6 +64,9 @@ export interface TranslateBody {
   /** Ambiguous words from the app's romaji engine, answered in the same model call (see readings.ts). */
   reading_queries?: unknown;
   want_gloss_fa?: unknown;
+  /** "ja" = explanations (notes, uncertainty reasons, warnings) in Japanese, for the Japanese-speaker side. Default "fa". */
+  explain_lang?: unknown;
+  learner?: unknown;
 }
 
 export interface Result {
@@ -166,6 +170,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
     readingQueries = v.queries;
   }
   const wantGlossFa = input.want_gloss_fa === true;
+  const ex = explainLangOf(input);
 
   const detected: Lang | null = detectLanguage(text);
   const warnings: string[] = [];
@@ -176,12 +181,12 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
   } else {
     direction = dirIn as "ja-fa" | "fa-ja";
     const expected = direction === "ja-fa" ? "ja" : "fa";
-    if (detected && detected !== expected) warnings.push(`به نظر می‌رسد متن ${detected === "ja" ? "ژاپنی" : "فارسی"} است ولی جهت ترجمه ${direction} انتخاب شده است.`);
+    if (detected && detected !== expected) warnings.push(say(ex, `به نظر می‌رسد متن ${detected === "ja" ? "ژاپنی" : "فارسی"} است ولی جهت ترجمه ${direction} انتخاب شده است.`, `文は${detected === "ja" ? "日本語" : "ペルシア語"}のようですが、翻訳の向きは ${direction} になっています。`));
   }
   const target: "fa" | "ja" = direction === "ja-fa" ? "fa" : "ja";
 
   // ---------- cache ----------
-  const cacheKey = KV_KEYS.cachePrefix + (await sha256Hex(`${PROMPT_VERSION}|${direction}|${mode}|${direction === "fa-ja" ? register : "-"}|${wantLiteral ? 1 : 0}|${text}`));
+  const cacheKey = KV_KEYS.cachePrefix + (await sha256Hex(`${PROMPT_VERSION}|${direction}|${mode}|${direction === "fa-ja" ? register : "-"}|${wantLiteral ? 1 : 0}|${ex === "ja" ? "xja|" : ""}${text}`));
   try {
     const hit = await d.kv.get(cacheKey);
     if (hit) {
@@ -220,7 +225,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
     };
     try {
       const r = await d.router.run(
-        withReadingQueries(buildTranslatePrompt(task), queries, wantGlossFa),
+        withExplainLang(withReadingQueries(buildTranslatePrompt(task), queries, wantGlossFa), ex, TRANSLATE_EXPLAIN.fields, TRANSLATE_EXPLAIN.keep),
         (txt) => {
           const p = parseTranslation(txt, wantLiteral, direction);
           return p && { ...p, readings: parseReadingAnswers(txt, queries, wantGlossFa).answers };
@@ -295,12 +300,12 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
         } catch {
           /* keep first attempt */
         }
-        if (masked(piece)) warnings.push(`بخش ${c.index + 1}: مدل بعضی واژه‌ها را با علامت پوشانده بود (سانسور)؛ این خلاف قاعده‌ی برنامه است. دوباره امتحان کنید یا مدل دیگری را اول بگذارید.`);
+        if (masked(piece)) warnings.push(say(ex, `بخش ${c.index + 1}: مدل بعضی واژه‌ها را با علامت پوشانده بود (سانسور)؛ این خلاف قاعده‌ی برنامه است. دوباره امتحان کنید یا مدل دیگری را اول بگذارید.`, `${c.index + 1}番目の部分：モデルが一部の言葉を記号でかくしました（検閲）。このアプリのルールに反します。もう一度ためすか、別のモデルを先にしてください。`));
       }
       if (piece.issues?.length) softenedLeft = true;
-      if (piece.issues?.length) warnings.push(`بخش ${c.index + 1}: ممکن است بعضی واژه‌های رکیک/صریح ملایم‌تر یا حذف شده باشند (${piece.issues.join("، ")})؛ همه‌ی مدل‌ها امتحان شدند و کامل‌ترین ترجمه آمده است.`);
-      if (qa.linesShort) warnings.push(`بخش ${c.index + 1}: تعداد خطوط ترجمه (${qa.tr}) کمتر از متن اصلی (${qa.src}) است؛ ممکن است خطی ادغام یا جا افتاده باشد. متن اصلی را با ترجمه مقایسه کنید.`);
-      if (qa.ratioOff) warnings.push(`بخش ${c.index + 1}: طول ترجمه نسبت به متن اصلی غیرعادی است (نسبت ${qa.ratio.toFixed(2)})؛ احتمال جاافتادگی یا افزوده شدن مطلب هست.`);
+      if (piece.issues?.length) warnings.push(say(ex, `بخش ${c.index + 1}: ممکن است بعضی واژه‌های رکیک/صریح ملایم‌تر یا حذف شده باشند (${piece.issues.join("، ")})؛ همه‌ی مدل‌ها امتحان شدند و کامل‌ترین ترجمه آمده است.`, `${c.index + 1}番目の部分：下品な言葉や露骨な言葉が弱められたり、ぬけたりしているかもしれません（${piece.issues.join("、")}）。すべてのモデルをためし、いちばん完全な翻訳を出しています。`));
+      if (qa.linesShort) warnings.push(say(ex, `بخش ${c.index + 1}: تعداد خطوط ترجمه (${qa.tr}) کمتر از متن اصلی (${qa.src}) است؛ ممکن است خطی ادغام یا جا افتاده باشد. متن اصلی را با ترجمه مقایسه کنید.`, `${c.index + 1}番目の部分：翻訳の行数（${qa.tr}）が元の文（${qa.src}）より少ないです。行がまとめられたか、ぬけたかもしれません。元の文とくらべてください。`));
+      if (qa.ratioOff) warnings.push(say(ex, `بخش ${c.index + 1}: طول ترجمه نسبت به متن اصلی غیرعادی است (نسبت ${qa.ratio.toFixed(2)})؛ احتمال جاافتادگی یا افزوده شدن مطلب هست.`, `${c.index + 1}番目の部分：元の文とくらべて翻訳の長さがふつうではありません（比 ${qa.ratio.toFixed(2)}）。ぬけや付け足しがあるかもしれません。`));
       modelsUsed[piece.model] = (modelsUsed[piece.model] ?? 0) + 1;
       for (const g of piece.glossary) if (!glossary.has(g.source)) glossary.set(g.source, g.target);
       uncertainty.push(...piece.uncertainty);
@@ -327,7 +332,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
 
   // ---------- assemble ----------
   const okCount = out.filter((c) => c.translation_natural !== null).length;
-  for (const c of out) if (c.translation_natural === null) warnings.push(`بخش ${c.index + 1} ترجمه نشد (${c.error?.message_fa ?? "خطا"}). متن اصلی این بخش در خروجی هست و می‌توانید دوباره امتحان کنید.`);
+  for (const c of out) if (c.translation_natural === null) warnings.push(say(ex, `بخش ${c.index + 1} ترجمه نشد (${c.error?.message_fa ?? "خطا"}). متن اصلی این بخش در خروجی هست و می‌توانید دوباره امتحان کنید.`, `${c.index + 1}番目の部分は翻訳できませんでした（${c.error?.kind ?? "エラー"}）。この部分の元の文は結果に入っています。もう一度ためせます。`));
 
   if (okCount === 0) {
     const err = errors[0] ?? makeError("unknown", "no chunk translated");
@@ -335,7 +340,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
   }
 
   const join = (pick: (c: ChunkOut) => string | null, lang: "fa" | "ja") =>
-    out.map((c, i) => (i === 0 ? "" : joinSeparator(chunks[i].sep_before, lang)) + (pick(c) ?? `⟦بخش ${c.index + 1} ترجمه نشد⟧`)).join("");
+    out.map((c, i) => (i === 0 ? "" : joinSeparator(chunks[i].sep_before, lang)) + (pick(c) ?? say(ex, `⟦بخش ${c.index + 1} ترجمه نشد⟧`, `⟦${c.index + 1}番目の部分は未翻訳⟧`))).join("");
   const natural = join((c) => c.translation_natural, target);
   // literal is Persian in both directions (fa-ja: literal Persian back-translation of the Japanese)
   const literal = wantLiteral ? join((c) => (c.translation_natural === null ? null : c.translation_literal ?? ""), "fa") : null;
@@ -345,6 +350,7 @@ export async function handleTranslate(input: TranslateBody, d: TranslateDeps): P
 
   const body = {
     request_id: d.requestId,
+    ...(ex === "ja" ? { explain_lang: "ja" } : {}),
     detected: detected ?? (direction === "ja-fa" ? "ja" : "fa"),
     direction,
     mode,

@@ -11,6 +11,7 @@ import type { KVLike } from "./env";
 import { errorBody, KINDS, makeError } from "./errors";
 import { asArray, asString, parseModelJson } from "./jsonparse";
 import { normalizePersian } from "./persian";
+import { CONVERSE_EXPLAIN, explainLangOf, say, withExplainLang, type ExplainLang } from "./explain_lang";
 import { MEANING_PRECISION } from "./prompts";
 import { CRUDE_EXAMPLES, newMasks, UNCENSORED_RULE } from "./uncensored";
 import { softenedHint, softenedTerms } from "./fidelity";
@@ -136,6 +137,8 @@ export interface ConverseBody {
   summary_update?: { previous: string; turns: { who: "me" | "them"; text: string }[] };
   /** Where the text came from: "typed", "device" (the phone's own speech recognizer) or "gemini" (audio sent here). */
   stt: "typed" | "device" | "gemini";
+  /** "ja" = the Japanese-speaker side: notes and warnings in Japanese, "me" is the Japanese speaker. Default "fa". */
+  explain?: ExplainLang;
 }
 
 export function validateConverse(b: any): ConverseBody | { error: string } {
@@ -162,13 +165,15 @@ export function validateConverse(b: any): ConverseBody | { error: string } {
   const summary_update = su && foldTurns.length ? { previous: asString(su.previous).trim().slice(-CONVERSE_LIMITS.maxSummaryChars), turns: foldTurns } : undefined;
   // Audio wins over text only when no text came with it; device speech recognition sends TEXT (stt="device").
   const stt = audio && !text ? "gemini" : b.stt === "device" ? "device" : "typed";
-  return { text: text || undefined, audio: stt === "gemini" ? audio : undefined, from, to, want_variants: b.want_variants !== false, context, summary, summary_update, stt };
+  const explain = explainLangOf(b);
+  return { text: text || undefined, audio: stt === "gemini" ? audio : undefined, from, to, want_variants: b.want_variants !== false, context, summary, summary_update, stt, ...(explain === "ja" ? { explain } : {}) };
 }
 
 export function buildConversePrompt(v: ConverseBody): Prompt {
   const styles = VARIANT_STYLES.map((s) => `${s.style} (${s.hint})`).join("; ");
   const sys = SYSTEM.replace("STYLES", v.want_variants ? styles : "(none requested: return an empty list)");
-  const line = (c: { who: string; text: string }) => `${c.who === "me" ? "Tourist" : "Japanese person"}: ${c.text}`;
+  const jaUser = v.explain === "ja";
+  const line = (c: { who: string; text: string }) => `${c.who === "me" ? (jaUser ? "User (Japanese speaker)" : "Tourist") : jaUser ? "Persian speaker" : "Japanese person"}: ${c.text}`;
   const mem = v.summary ? `\nCONVERSATION MEMORY (summary of everything said earlier; context only, do not translate it):\n${v.summary}\n` : "";
   const ctx = v.context.length ? `\nRECENT TURNS (context only):\n${v.context.map(line).join("\n")}\n` : "";
   const fold = v.summary_update
@@ -182,7 +187,9 @@ export function buildConversePrompt(v: ConverseBody): Prompt {
   const schema = v.summary_update
     ? { ...base, properties: { ...base.properties, summary: { type: "STRING" } }, required: [...base.required, "summary"], propertyOrdering: [...base.propertyOrdering, "summary"] }
     : base;
-  const p: Prompt = { system: v.summary_update ? `${sys}\n\n${SUMMARY_RULE}` : sys, user, schema };
+  const who = jaUser ? "\nTHE USER of this app is a JAPANESE speaker talking with a Persian speaker (roles above swap: the user is the Japanese side)." : "";
+  const p0: Prompt = { system: (v.summary_update ? `${sys}\n\n${SUMMARY_RULE}` : sys) + who, user, schema };
+  const p = withExplainLang(p0, v.explain ?? "fa", CONVERSE_EXPLAIN.fields, CONVERSE_EXPLAIN.keep);
   if (v.audio) p.inline = [{ mimeType: v.audio.mime, data: v.audio.data }];
   return p;
 }
@@ -220,7 +227,7 @@ export function parseConverse(text: string, v: ConverseBody): ConverseOut | unde
     .filter((s) => s.ja);
   if (segments.map((s) => s.ja).join("") !== japanese) {
     // Alignment must cover the Japanese exactly; otherwise fall back to one segment (whole sentence).
-    if (segments.length) warnings.push("هم‌ترازی بخش‌ها دقیق نبود؛ کل جمله یک بخش در نظر گرفته شد.");
+    if (segments.length) warnings.push(say(v.explain ?? "fa", "هم‌ترازی بخش‌ها دقیق نبود؛ کل جمله یک بخش در نظر گرفته شد.", "区切りの対応が正確ではなかったので、文全体を1つの区切りにしました。"));
     segments = [{ ja: japanese, fa: persian, en: asString(j.english).trim() }];
   }
   const byStyle = new Map<string, any>();
@@ -266,7 +273,7 @@ export function converseIssues(out: ConverseOut, v: ConverseBody): { issues: str
 /** Cache key of one converse request: every field that changes the answer (text or audio, languages, context, memory). */
 export async function converseCacheKey(v: ConverseBody): Promise<string> {
   const audio = v.audio ? await sha256Hex(`${v.audio.mime}|${v.audio.data}`) : "-";
-  const parts = [PROMPT_VERSION, "cv2", v.from, v.to, v.want_variants ? 1 : 0, v.stt, v.text ?? "", audio, JSON.stringify(v.context), v.summary, JSON.stringify(v.summary_update ?? null)];
+  const parts = [PROMPT_VERSION, v.explain === "ja" ? "cv2-xja" : "cv2", v.from, v.to, v.want_variants ? 1 : 0, v.stt, v.text ?? "", audio, JSON.stringify(v.context), v.summary, JSON.stringify(v.summary_update ?? null)];
   return KV_KEYS.conversePrefix + (await sha256Hex(parts.join("|")));
 }
 
@@ -351,9 +358,9 @@ export async function handleConverse(body: unknown, router: Router, requestId: s
     }
     const merged = parts.length > 1 ? mergeConverse(parts) : parts[0].out;
     const value = softened
-      ? { ...merged, warnings_fa: [...merged.warnings_fa, "ممکن است بعضی واژه‌های رکیک/صریح ملایم‌تر یا حذف شده باشند؛ همه‌ی مدل‌ها امتحان شدند."] }
+      ? { ...merged, warnings_fa: [...merged.warnings_fa, say(v.explain ?? "fa", "ممکن است بعضی واژه‌های رکیک/صریح ملایم‌تر یا حذف شده باشند؛ همه‌ی مدل‌ها امتحان شدند.", "下品な言葉や露骨な言葉が弱められたり、ぬけたりしているかもしれません。すべてのモデルをためしました。")] }
       : merged;
-    const out = { ...value, chunks: parts.length, stt: v.stt, provider: { id: "gemini", model } };
+    const out = { ...value, chunks: parts.length, stt: v.stt, ...(v.explain === "ja" ? { explain_lang: "ja" } : {}), provider: { id: "gemini", model } };
     // Only clean, complete answers are cached (a softened one is retried next time); the KV write budget is respected.
     if (kv && cacheKey && !softened) {
       try {

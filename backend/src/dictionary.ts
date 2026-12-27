@@ -9,6 +9,7 @@ import { normalizePersianDeep } from "./persian";
 import { buildDictionaryPrompt } from "./prompts";
 import { Router, RouterError } from "./router";
 import type { Result } from "./translate";
+import { DICTIONARY_EXPLAIN, explainLangOf, say, withExplainLang } from "./explain_lang";
 
 interface InSense {
   glosses: string[];
@@ -29,7 +30,8 @@ export function normalizeEntry(entry: any): { senses: InSense[]; examples: { ja:
   return { senses, examples, kanji: asStringArray(entry.kanji ?? entry.k_ele), kana: asStringArray(entry.kana ?? entry.readings ?? entry.r_ele) };
 }
 
-export async function handleDictionaryExplain(input: { word?: unknown; reading?: unknown; entry?: unknown }, router: Router, requestId: string): Promise<Result> {
+export async function handleDictionaryExplain(input: { word?: unknown; reading?: unknown; entry?: unknown; explain_lang?: unknown; learner?: unknown }, router: Router, requestId: string): Promise<Result> {
+  const ex = explainLangOf(input);
   const badReq = (fa: string) => {
     const e = makeError("bad_request", fa);
     e.message_fa = fa;
@@ -64,7 +66,7 @@ export async function handleDictionaryExplain(input: { word?: unknown; reading?:
   };
 
   try {
-    const r = await router.run(buildDictionaryPrompt(input.word, reading, indexed), parse, { timeoutMs: LIMITS.smallTimeoutMs });
+    const r = await router.run(withExplainLang(buildDictionaryPrompt(input.word, reading, indexed), ex, DICTIONARY_EXPLAIN.fields, DICTIONARY_EXPLAIN.keep), parse, { timeoutMs: LIMITS.smallTimeoutMs });
     const v = normalizePersianDeep(r.value);
     // Guard: no invented senses, no invented examples.
     const n = entry.senses.length;
@@ -72,8 +74,8 @@ export async function handleDictionaryExplain(input: { word?: unknown; reading?:
     v.senses = v.senses.filter((s) => s.sense_index >= 0 && s.sense_index < n);
     const seen = new Set<number>();
     v.senses = v.senses.filter((s) => (seen.has(s.sense_index) ? false : (seen.add(s.sense_index), true)));
-    if (v.senses.length < before) v.warnings_fa.push("معانی اضافه‌ای که در JMdict نبود حذف شد.");
-    if (v.senses.length < n) v.warnings_fa.push(`${n - v.senses.length} معنی از JMdict ترجمه نشد؛ متن انگلیسی اصلی را ببینید.`);
+    if (v.senses.length < before) v.warnings_fa.push(say(ex, "معانی اضافه‌ای که در JMdict نبود حذف شد.", "JMdict になかった意味は消しました。"));
+    if (v.senses.length < n) v.warnings_fa.push(say(ex, `${n - v.senses.length} معنی از JMdict ترجمه نشد؛ متن انگلیسی اصلی را ببینید.`, `JMdict の意味のうち ${n - v.senses.length} 個は訳せませんでした。元の英語を見てください。`));
     const allowed = new Set(entry.examples.map((x) => x.ja.trim()));
     v.examples = v.examples.filter((x) => allowed.has(x.ja.trim()));
     const senses = v.senses.map((s) => ({ ...s, gloss_en: entry.senses[s.sense_index].glosses, pos: entry.senses[s.sense_index].pos }));
@@ -86,6 +88,7 @@ export async function handleDictionaryExplain(input: { word?: unknown; reading?:
         source: "JMdict",
         ai_translated: true,
         label_fa: "ترجمهٔ ماشینی معانی انگلیسی JMdict به فارسی",
+        ...(ex === "ja" ? { explain_lang: "ja", label_ja: "JMdict の英語の意味をペルシア語に機械翻訳（説明は日本語）" } : {}),
         summary_fa: v.summary_fa,
         senses,
         examples: v.examples,

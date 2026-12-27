@@ -614,7 +614,7 @@ class VoiceReportCard extends StatelessWidget {
             Expanded(child: Text(tr('صدا و گفتار امروز', '今日の声と音声認識'), style: TextStyle(fontWeight: FontWeight.w800))),
           ]),
           const SizedBox(height: 10),
-          Wrap(spacing: 6, runSpacing: 6, children: [for (final (l, c) in played) TagChip('$l  ${faDigits(c)}')]),
+          Wrap(spacing: 6, runSpacing: 6, children: [for (final (l, c) in played) TagChip(tr('$l  ${faDigits(c)}', '$l  $c'))]),
           const SizedBox(height: 12),
           Text(tr('ورودی صوتی در «مکالمه»', '「会話」の音声入力'), style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),

@@ -12,6 +12,8 @@ import 'package:crimson_noir/audio/voice_models.dart';
 import 'package:crimson_noir/core/api/api_errors.dart';
 import 'package:crimson_noir/core/mode/app_side.dart';
 import 'package:crimson_noir/core/mode/ja_catalog.dart';
+import 'package:crimson_noir/core/models/models.dart';
+import 'package:crimson_noir/core/widgets/cn_widgets.dart';
 import 'package:crimson_noir/features/dictionary/dict_widgets.dart';
 import 'package:crimson_noir/features/study/learn_core.dart';
 import 'package:flutter/material.dart';
@@ -20,6 +22,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'helpers.dart';
 
 final _fa = RegExp(r'[\u0600-\u06ff]');
+final _faDigit = RegExp(r'[\u06f0-\u06f9\u0660-\u0669]');
 final _kana = RegExp(r'[\u3040-\u30ff]');
 final _ruby = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々]+)《([^》]+)》');
 
@@ -120,6 +123,16 @@ void main() {
       }
     });
 
+    test('digits follow the side (ASCII on the Japanese side)', () {
+      AppSideController.I.debugSet(AppSide.ja);
+      addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
+      expect(faDigits(12), '12');
+      expect(faDigitsAlways(12), '۱۲');
+      expect(QuotaInfo(usedToday: 3, estLimit: 20, translationsToday: 0).usageFa, '3/20');
+      AppSideController.I.debugSet(AppSide.fa);
+      expect(faDigits(12), '۱۲');
+    });
+
     test('the Persian side is unchanged', () {
       AppSideController.I.debugSet(AppSide.fa);
       expect(ApiErrorKind.offline.titleFa, 'اینترنت قطع است');
@@ -135,6 +148,8 @@ void main() {
         await _boot(t, route, AppSide.ja);
         final bad = _texts(t).where((s) => _fa.hasMatch(s) && !_allowed(s)).toSet();
         expect(bad, isEmpty, reason: 'Persian on the Japanese side at $route:\n${bad.join('\n')}');
+        final digits = _texts(t).where((s) => _faDigit.hasMatch(s)).toSet();
+        expect(digits, isEmpty, reason: 'Persian digits on the Japanese side at $route:\n${digits.join('\n')}');
         expect(t.takeException(), isNull);
       });
     }

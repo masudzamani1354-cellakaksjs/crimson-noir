@@ -7,6 +7,7 @@ import { normalizePersian } from "./persian";
 import { buildAnalyzePrompt } from "./prompts";
 import { Router, RouterError } from "./router";
 import type { Result } from "./translate";
+import { ANALYZE_EXPLAIN, explainLangOf, say, withExplainLang } from "./explain_lang";
 
 const STYLES = new Set(["formal", "casual", "polite", "very_casual", "literary", "romantic", "internet", "youth_slang", "dramatic", "natural"]);
 const FREQ = new Set(["very_common", "common", "rare"]);
@@ -53,7 +54,8 @@ export function parseAnalysis(text: string) {
   };
 }
 
-export async function handleAnalyze(input: { sentence?: unknown; context?: unknown }, router: Router, requestId: string): Promise<Result> {
+export async function handleAnalyze(input: { sentence?: unknown; context?: unknown; explain_lang?: unknown; learner?: unknown }, router: Router, requestId: string): Promise<Result> {
+  const ex = explainLangOf(input);
   if (typeof input.sentence !== "string" || !input.sentence.trim()) {
     const e = makeError("bad_request", "sentence required");
     e.message_fa = "جمله خالی است.";
@@ -67,17 +69,17 @@ export async function handleAnalyze(input: { sentence?: unknown; context?: unkno
   }
   const context = typeof input.context === "string" ? input.context.slice(0, 1500) : undefined;
   try {
-    const r = await router.run(buildAnalyzePrompt(sentence, context), parseAnalysis, { timeoutMs: LIMITS.translateTimeoutMs });
+    const r = await router.run(withExplainLang(buildAnalyzePrompt(sentence, context), ex, ANALYZE_EXPLAIN.fields, ANALYZE_EXPLAIN.keep), parseAnalysis, { timeoutMs: LIMITS.translateTimeoutMs });
     const v = r.value;
     // QA: the word list must cover the sentence.
     const jp = (v.japanese_sentence || sentence).replace(PUNCT, "");
     const joined = v.words.map((w) => w.surface).join("").replace(PUNCT, "");
     if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(sentence) && joined !== jp) {
-      v.uncertainty_fa.push("بررسی خودکار: کنار هم گذاشتن کلمات دقیقاً همان جمله را نمی‌سازد؛ ممکن است بخشی از جمله در تحلیل کلمه‌به‌کلمه جا افتاده یا تکرار شده باشد.");
+      v.uncertainty_fa.push(say(ex, "بررسی خودکار: کنار هم گذاشتن کلمات دقیقاً همان جمله را نمی‌سازد؛ ممکن است بخشی از جمله در تحلیل کلمه‌به‌کلمه جا افتاده یا تکرار شده باشد.", "自動チェック：単語をならべても元の文とぴったり同じになりません。単語ごとの分析で、文の一部がぬけたか、くり返されたかもしれません。"));
     }
     return {
       status: 200,
-      body: { request_id: requestId, ...v, provider: { id: "gemini", model: r.model.id }, router_events: router.events, readings_are_advisory: true },
+      body: { request_id: requestId, ...(ex === "ja" ? { explain_lang: "ja" } : {}), ...v, provider: { id: "gemini", model: r.model.id }, router_events: router.events, readings_are_advisory: true },
     };
   } catch (e) {
     const err = e instanceof RouterError ? e.final : makeError("unknown", String((e as Error)?.message ?? e));

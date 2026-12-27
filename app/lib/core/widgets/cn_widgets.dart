@@ -863,8 +863,12 @@ class TagChip extends StatelessWidget {
   }
 }
 
-/// Persian digits for display.
-String faDigits(Object n) {
+/// Digits for display in the current side's UI: Persian digits on the Persian-speaker side,
+/// plain ASCII digits on the Japanese-speaker side (Japanese UI never shows ۰–۹).
+String faDigits(Object n) => isJaSide ? n.toString() : faDigitsAlways(n);
+
+/// Persian digits whatever the side (for Persian content that teaches Persian numerals).
+String faDigitsAlways(Object n) {
   const fa = '۰۱۲۳۴۵۶۷۸۹';
   return n.toString().replaceAllMapped(RegExp(r'\d'), (m) => fa[int.parse(m[0]!)]);
 }
@@ -880,7 +884,8 @@ String faTime(DateTime t) {
   if (sameDay) return tr('امروز ${faDigits('$hh:$mm')}', '今日 $hh:$mm');
   final y = now.subtract(const Duration(days: 1));
   if (y.year == t.year && y.month == t.month && y.day == t.day) return tr('دیروز ${faDigits('$hh:$mm')}', '昨日 $hh:$mm');
-  return faDigits('${t.year}/${t.month.toString().padLeft(2, '0')}/${t.day.toString().padLeft(2, '0')} $hh:$mm');
+  final stamp = '${t.year}/${t.month.toString().padLeft(2, '0')}/${t.day.toString().padLeft(2, '0')} $hh:$mm';
+  return tr(faDigits(stamp), stamp);
 }
 
 // =============================================================================================
