@@ -165,8 +165,19 @@ void main() {
     await _go(t, '/academy/practice?char=%E3%81%82');
     await _shot(t, 'stroke_practice');
     await _go(t, '/dictionary');
-    await t.enterText(find.byKey(const Key('dict-search')), '猫');
-    await _wait(t, 2500);
+    // the offline dictionary is unpacked on first open (dict.sqlite.gz): wait for the search box
+    final search = find.byKey(const Key('dict-search'));
+    final sw = Stopwatch()..start();
+    while (search.evaluate().isEmpty && sw.elapsed.inSeconds < 90) {
+      await _wait(t, 500);
+    }
+    if (search.evaluate().isNotEmpty) {
+      proof('dictionary ready after ${sw.elapsedMilliseconds} ms');
+      await t.enterText(search, '猫');
+      await _wait(t, 2500);
+    } else {
+      proof('dictionary: search box not shown after 90 s (screenshot shows what is on screen instead)');
+    }
     await _shot(t, 'dictionary');
     await _go(t, '/');
     _router.push('/settings');

@@ -212,6 +212,20 @@ jobs:
           retention-days: 3
           if-no-files-found: ignore
 
+      - name: Screenshots also to branch ci/desktop-shots-linux (artifact storage can be full)
+        if: ${{ always() }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          [[ -d shots ]] || exit 0
+          d="$RUNNER_TEMP/shots-branch"; rm -rf "$d"; mkdir -p "$d"
+          find shots -maxdepth 1 -type f -size -8M -exec cp {} "$d/" \;
+          cd "$d"
+          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
+          git init -q; git checkout -q -b ci/desktop-shots-linux; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "desktop shots (linux) run ${{ github.run_id }} ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/desktop-shots-linux
+
       - name: Upload packages
         continue-on-error: true
         uses: actions/upload-artifact@v4
@@ -361,6 +375,20 @@ jobs:
           path: shots/
           retention-days: 3
           if-no-files-found: ignore
+
+      - name: Screenshots also to branch ci/desktop-shots-windows (artifact storage can be full)
+        if: ${{ always() }}
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          [[ -d shots ]] || exit 0
+          d="$RUNNER_TEMP/shots-branch"; rm -rf "$d"; mkdir -p "$d"
+          find shots -maxdepth 1 -type f -size -8M -exec cp {} "$d/" \;
+          cd "$d"
+          echo "run ${{ github.run_id }} attempt ${{ github.run_attempt }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
+          git init -q; git checkout -q -b ci/desktop-shots-windows; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "desktop shots (windows) run ${{ github.run_id }} ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/desktop-shots-windows
 
       - name: Upload packages
         continue-on-error: true
