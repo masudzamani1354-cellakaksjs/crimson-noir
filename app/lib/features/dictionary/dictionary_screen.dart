@@ -22,7 +22,10 @@ import 'user_store.dart';
 /// Offline dictionary: search by kanji, kana, romaji, English, or Persian (Persian goes through the
 /// backend to get Japanese candidates, which are then looked up locally).
 class DictionaryScreen extends StatelessWidget {
-  const DictionaryScreen({super.key});
+  const DictionaryScreen({super.key, this.initialQuery});
+
+  /// Opens with this search already typed (e.g. «مکالمه» offline: look up the words of an untranslated line).
+  final String? initialQuery;
 
   @override
   Widget build(BuildContext context) {
@@ -35,16 +38,17 @@ class DictionaryScreen extends StatelessWidget {
         ],
       ),
       body: DictGate(
-        builder: (context, db, user) => _DictionaryBody(db: db, user: user),
+        builder: (context, db, user) => _DictionaryBody(db: db, user: user, initialQuery: initialQuery),
       ),
     );
   }
 }
 
 class _DictionaryBody extends StatefulWidget {
-  const _DictionaryBody({required this.db, required this.user});
+  const _DictionaryBody({required this.db, required this.user, this.initialQuery});
   final DictDb db;
   final UserStore user;
+  final String? initialQuery;
   @override
   State<_DictionaryBody> createState() => _DictionaryBodyState();
 }
@@ -76,6 +80,13 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
   void initState() {
     super.initState();
     widget.user.addListener(_refresh);
+    final q = widget.initialQuery?.trim() ?? '';
+    if (q.isNotEmpty) {
+      _q.text = q;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _search(q);
+      });
+    }
   }
 
   void _refresh() {

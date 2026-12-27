@@ -3,11 +3,19 @@
 // for someone sitting opposite) is a separate toggle, OFF by default (feedback 2026-12-25); both choices are kept.
 // New messages slide in from their side, the face-to-face halves cross-fade, the chat follows the newest message and a
 // «در حال ترجمه…» bubble shows while waiting; all of it is plain under reduced motion (MediaQuery.disableAnimations).
-// One /v1/converse call gives the transcript, the faithful translation, alignment segments (karaoke) and ≥12
-// variants («حالت‌های دیگه»). Japanese is spoken; Persian is shown only (never spoken).
+//
+// No limits (2026-12-27): every session and turn is stored on the phone (conversation_store.dart) and survives a
+// restart; the chat is a lazily built list over a bounded window of turns (older pages load on scroll), so thousands of
+// turns cost no more memory than a few hundred. The model keeps the whole conversation in mind through a rolling
+// summary it updates every few turns plus the last turns verbatim (conversation_logic.dart). Long text and long
+// recordings are split at sentence ends / quiet moments and sent one piece after another into the same message.
+// Identical requests are answered from the phone's cache. When every online model is out of today's free quota a
+// Persian notice says when it comes back and what still works offline. Japanese is spoken only with free engines
+// (Edge / on-device VOICEVOX / clips / the phone's voice) — never the Gemini TTS fallback.
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -27,21 +35,39 @@ import '../../core/api/api_errors.dart';
 import '../../core/services.dart';
 import '../../audio/widgets/fa_speak.dart';
 import '../../core/widgets/cn_widgets.dart';
+import '../dictionary/dictionary_screen.dart';
+import 'conversation_logic.dart';
+import 'conversation_store.dart';
 
-class Turn {
-  Turn({required this.mine, required this.data});
-  final bool mine; // true = the tourist (fa/en), false = the Japanese speaker
-  final Map<String, dynamic> data;
-  String get ja => data['japanese'] as String? ?? '';
-  String get fa => data['persian'] as String? ?? '';
-  String get en => data['english'] as String? ?? '';
-  String get transcript => data['transcript'] as String? ?? '';
-  List<Map<String, dynamic>> get segments => ((data['segments'] as List?) ?? const []).cast<Map>().map((m) => m.cast<String, dynamic>()).toList();
-  List<Map<String, dynamic>> get variants => ((data['variants'] as List?) ?? const []).cast<Map>().map((m) => m.cast<String, dynamic>()).toList();
+/// One message of the conversation (kept for older callers; the screen works on [ConvTurn]).
+typedef Turn = ConvTurn;
+
+/// One piece of a long input: a text piece, or a range of a recording.
+class _Piece {
+  _Piece.text(this.text) : wav = null, info = null, range = null;
+  _Piece.audio(Uint8List this.wav, WavInfo this.info, (int, int) this.range) : text = null;
+  final String? text;
+  final Uint8List? wav;
+  final WavInfo? info;
+  final (int, int)? range;
+}
+
+class _Retry {
+  _Retry(this.mine, this.stt, this.pieces);
+  final bool mine;
+  final String stt;
+  final List<_Piece> pieces;
+}
+
+class _Notice {
+  _Notice(this.text, {this.offline = false, this.query});
+  final String text;
+  final bool offline; // quota or no connection: offer the offline pieces
+  final String? query;
 }
 
 class ConversationScreen extends StatefulWidget {
-  const ConversationScreen({super.key, this.api, this.speech, this.geminiFallback});
+  const ConversationScreen({super.key, this.api, this.speech, this.geminiFallback, this.store});
   final VoiceApi? api;
 
   /// The phone's speech recognizer (tests pass a fake).
@@ -49,6 +75,9 @@ class ConversationScreen extends StatefulWidget {
 
   /// Overrides VoicePrefs.sttGeminiFallback (tests).
   final bool? geminiFallback;
+
+  /// Where sessions are kept (tests pass one); default: the app database, else memory.
+  final ConversationStore? store;
   @override
   State<ConversationScreen> createState() => _ConversationScreenState();
 }
@@ -58,20 +87,51 @@ class _ConversationScreenState extends State<ConversationScreen> {
   bool _flip = false; // the Japanese half upside down (face-to-face only); off by default
   bool _english = false;
   bool _autoSpeak = true;
-  final List<Turn> _turns = [];
   bool _busy = false;
   bool? _pendingMine; // which side is waiting for /v1/converse
-  String? _error;
+  String? _progress; // «بخش ۲ از ۵» while a long input is sent piece by piece
+  _Notice? _notice;
+  _Retry? _retry;
   final _scroll = ScrollController();
 
-  static const _kSplit = 'conv.split', _kFlip = 'conv.flip';
+  ConversationStore? _store;
+  ConvSession? _session;
+  TurnWindow? _win;
+
+  static const _kSplit = 'conv.split', _kFlip = 'conv.flip', _kSession = 'conv.session';
+
+  /// Text pieces per request; the server makes one model call per ≤ 1200 characters.
+  static const pieceChars = 1000;
+
+  /// Audio pieces per request (≈ 1.6 MB of 16 kHz WAV, under the server's ≈ 60 s per-request cap).
+  static const pieceSeconds = 50.0;
+
+  /// Internal safety cap of one recording (memory); the user is told and can simply record again.
+  static const maxRecording = Duration(minutes: 20);
+
+  static SqliteConversationStore? _sqlite;
+
+  List<ConvTurn> get _turns => _win?.items ?? const [];
 
   @override
   void initState() {
     super.initState();
+    VoiceService.freeOnlyScope++;
     _restore();
     // the reply is spoken as soon as it arrives: have the engine and the chosen voice ready before that
     unawaited(VoiceService.maybe?.warmUp());
+  }
+
+  Future<ConversationStore> _openStore() async {
+    if (widget.store != null) return widget.store!;
+    if (AppServices.isReady) {
+      try {
+        return _sqlite ??= await SqliteConversationStore.open(AppServices.I.db.db);
+      } catch (e) {
+        debugPrint('conversation store: $e');
+      }
+    }
+    return MemoryConversationStore();
   }
 
   Future<void> _restore() async {
@@ -82,7 +142,52 @@ class _ConversationScreenState extends State<ConversationScreen> {
         _split = p.getBool(_kSplit) ?? false;
         _flip = p.getBool(_kFlip) ?? false;
       });
-    } catch (_) {}
+      final store = _store = await _openStore();
+      final id = p.getInt(_kSession);
+      final s = id == null ? null : await store.session(id);
+      if (s != null) await _open(s);
+    } catch (e) {
+      debugPrint('conversation restore: $e');
+      _store ??= MemoryConversationStore();
+    }
+  }
+
+  /// Shows [s] (its latest page) and remembers it as the session to resume.
+  Future<void> _open(ConvSession s) async {
+    final w = TurnWindow(_store!, s.id);
+    await w.openLatest();
+    if (!mounted) return;
+    setState(() {
+      _session = s;
+      _win = w;
+      _notice = null;
+      _retry = null;
+    });
+    _toBottom();
+    // remembered for the next start; never awaited (a sending message must not wait on preferences)
+    unawaited(SharedPreferences.getInstance().then((p) => p.setInt(_kSession, s.id)).then((_) {}, onError: (Object _) {}));
+  }
+
+  Future<ConvSession> _ensureSession(String firstText) async {
+    final store = _store ??= await _openStore();
+    if (_session != null) return (await store.session(_session!.id)) ?? _session!;
+    final s = await store.createSession(title: sessionTitleFrom(firstText));
+    await _open(s);
+    return s;
+  }
+
+  Future<void> _newSession() async {
+    if (_busy) return;
+    final store = _store ??= await _openStore();
+    await _open(await store.createSession());
+  }
+
+  Future<void> _clearSession() async {
+    final s = _session;
+    if (s == null || _busy) return;
+    await _store!.clearSession(s.id);
+    _win?.clear();
+    if (mounted) setState(() => _notice = null);
   }
 
   Future<void> _save() async {
@@ -95,19 +200,19 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   @override
   void dispose() {
+    VoiceService.freeOnlyScope--;
     _scroll.dispose();
     super.dispose();
   }
 
-  /// Follows the newest message in the chat (a jump under reduced motion).
+  /// Follows the newest message in the chat (the list is reversed: the newest is at offset 0).
   void _toBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted || !_scroll.hasClients) return;
-      final end = _scroll.position.maxScrollExtent;
+      if (!mounted || !_scroll.hasClients || _scroll.offset == 0) return;
       if (CN.reduceMotion(context)) {
-        _scroll.jumpTo(end);
+        _scroll.jumpTo(0);
       } else {
-        _scroll.animateTo(end, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic);
+        _scroll.animateTo(0, duration: const Duration(milliseconds: 420), curve: Curves.easeOutCubic);
       }
     });
   }
@@ -117,53 +222,176 @@ class _ConversationScreenState extends State<ConversationScreen> {
   SpeechInput get _speech => widget.speech ?? DeviceSpeechInput.I;
   bool get _geminiFallback => widget.geminiFallback ?? VoiceService.maybe?.prefs.sttGeminiFallback ?? false;
 
-  /// [stt]: typed | device (the phone recognized the speech; text only) | gemini (audio fallback).
-  Future<void> _send({required bool mine, String? text, String? audioB64, String stt = 'typed'}) async {
+  void _sendText(bool mine, String text, String stt) => _send(mine: mine, stt: stt, pieces: [for (final t in splitForConverse(text, max: pieceChars)) _Piece.text(t)]);
+
+  void _sendAudio(bool mine, Uint8List wav) {
+    final info = parseWav(wav);
+    if (info == null) {
+      setState(() => _notice = _Notice('فایل صدای ضبط‌شده خوانده نشد. دوباره بگویید یا بنویسید.'));
+      return;
+    }
+    _send(mine: mine, stt: 'gemini', pieces: [for (final r in wavSegments(wav, info, maxSeconds: pieceSeconds)) _Piece.audio(wav, info, r)]);
+  }
+
+  /// Identical request → the phone's cache (no network, no quota). On quota / no connection, the earlier
+  /// translation of the very same words (any context) is used, with a note.
+  Future<Map<String, dynamic>> _converseCached(VoiceApi api, Map<String, dynamic> body) async {
+    final store = _store!;
+    final key = converseCacheKey(body);
+    final text = body['text'] as String?;
+    final loose = text == null ? null : converseLooseKey(body['from'] as String, body['to'] as String, text);
+    final hit = await store.cacheGet(key);
+    if (hit != null) return {...hit, 'cached_local': true};
+    try {
+      final j = await api.converse(body);
+      unawaited(store.cachePut(key, j).catchError((_) {}));
+      if (loose != null) unawaited(store.cachePut(loose, {...j}..remove('summary')).catchError((_) {}));
+      return j;
+    } on ApiException catch (e) {
+      const offlineKinds = {ApiErrorKind.quotaExhausted, ApiErrorKind.offline, ApiErrorKind.serverUnreachable, ApiErrorKind.timeout};
+      if (loose != null && offlineKinds.contains(e.kind)) {
+        final old = await store.cacheGet(loose);
+        if (old != null) {
+          return {
+            ...old,
+            'cached_local': true,
+            'warnings_fa': [...((old['warnings_fa'] as List?) ?? const []), 'ترجمه‌ی آنلاین الان در دسترس نیست؛ ترجمه‌ی قبلیِ همین جمله از حافظه‌ی گوشی آمد.'],
+          };
+        }
+      }
+      rethrow;
+    }
+  }
+
+  /// Sends [pieces] (one long input) one after another into ONE message, each with the conversation memory.
+  Future<void> _send({required bool mine, required List<_Piece> pieces, String stt = 'typed'}) async {
     final api = _api;
-    if (_busy) return;
+    if (_busy || pieces.isEmpty) return;
     if (api == null) {
       // was a silent no-op (a dead send button) when the server is not set up
-      setState(() => _error = 'سرور تنظیم نشده یا سرویس مکالمه در دسترس نیست. آدرس سرور را در «تنظیمات» وارد کنید.');
+      setState(() => _notice = _Notice('سرور تنظیم نشده یا سرویس مکالمه در دسترس نیست. آدرس سرور را در «تنظیمات» وارد کنید.'));
       return;
     }
     setState(() {
       _busy = true;
       _pendingMine = mine;
-      _error = null;
+      _notice = null;
+      _retry = null;
+      _progress = pieces.length > 1 ? faDigits('بخش ۱ از ${pieces.length}') : null;
     });
     _toBottom();
+    final from = mine ? (_english ? 'en' : 'fa') : 'ja';
+    final to = mine ? 'ja' : (_english ? 'en' : 'fa');
+    if (stt != 'typed') unawaited(VoiceService.maybe?.prefs.count(stt == 'gemini' ? 'stt_gemini' : 'stt_device'));
+    final parts = <Map<String, dynamic>>[];
+    ConvTurn? turn;
+    var i = 0;
     try {
-      final body = <String, dynamic>{
-        'from': mine ? (_english ? 'en' : 'fa') : 'ja',
-        'to': mine ? 'ja' : (_english ? 'en' : 'fa'),
-        // fast call: translation only (variants are fetched when «حالت‌های دیگه» is tapped), so the text shows
-        // and the Japanese starts playing as soon as possible (feedback 2026-12-26: conversation far too slow)
-        'want_variants': false,
-        'context': [for (final t in _turns.reversed.take(4).toList().reversed) {'who': t.mine ? 'me' : 'them', 'text': t.mine ? t.transcript : t.ja}],
-        if (text != null) 'text': text,
-        if (audioB64 != null && text == null) 'audio': {'mime': 'audio/wav', 'data': audioB64},
-        'stt': audioB64 != null && text == null ? 'gemini' : stt,
-      };
-      if (stt != 'typed') unawaited(VoiceService.maybe?.prefs.count(audioB64 != null ? 'stt_gemini' : 'stt_device'));
-      final j = await api.converse(body);
-      final turn = Turn(mine: mine, data: j);
-      setState(() => _turns.add(turn));
-      _toBottom();
-      if (_autoSpeak && mine && turn.ja.isNotEmpty) {
-        unawaited(VoiceService.maybe?.speak(SpeakRequest(turn.ja)));
+      final firstText = pieces.first.text ?? '🎤';
+      var session = await _ensureSession(firstText);
+      for (; i < pieces.length; i++) {
+        final piece = pieces[i];
+        if (pieces.length > 1 && mounted) setState(() => _progress = faDigits('بخش ${i + 1} از ${pieces.length}'));
+        final ctx = await buildConvContext(_store!, session);
+        final body = <String, dynamic>{
+          'from': from,
+          'to': to,
+          // fast call: translation only (variants are fetched when «حالت‌های دیگه» is tapped)
+          'want_variants': false,
+          ...ctx.toBody(),
+          if (piece.text != null) 'text': piece.text,
+          if (piece.wav != null) 'audio': {'mime': 'audio/wav', 'data': base64Encode(wavSlice(piece.wav!, piece.info!, piece.range!))},
+          'stt': piece.wav != null ? 'gemini' : stt,
+        };
+        final j = await _converseCached(api, body);
+        final summary = (j['summary'] as String?)?.trim() ?? '';
+        if (summary.isNotEmpty && ctx.foldUpto != null) {
+          await _store!.setSummary(session.id, summary, ctx.foldUpto!);
+        }
+        parts.add(j..remove('summary'));
+        final merged = mergeConverseParts(parts);
+        if (turn == null) {
+          turn = await _store!.addTurn(session.id, mine: mine, data: merged);
+          await _win!.append(turn);
+          if (_session != null && _session!.title.isEmpty) {
+            await _store!.renameSession(session.id, sessionTitleFrom(turn.transcript));
+          }
+        } else {
+          turn.data = merged;
+          await _store!.updateTurn(turn);
+          _win!.replace(turn);
+        }
+        session = (await _store!.session(session.id)) ?? session;
+        _session = session;
+        if (!mounted) return;
+        setState(() {});
+        _toBottom();
+      }
+      if (_autoSpeak && mine && turn != null && turn.ja.isNotEmpty) {
+        unawaited(VoiceService.maybe?.speak(SpeakRequest(turn.ja, freeOnly: true)));
       }
     } on ApiException catch (e) {
-      setState(() => _error = '${e.kind.titleFa}: ${e.messageFa ?? ''}');
+      if (!mounted) return;
+      final rest = pieces.sublist(i);
+      final quota = e.kind == ApiErrorKind.quotaExhausted;
+      final offline = quota || e.kind == ApiErrorKind.offline || e.kind == ApiErrorKind.serverUnreachable;
+      final head = parts.isEmpty ? '' : faDigits('${parts.length} بخش از ${pieces.length} ترجمه شد؛ بقیه فرستاده نشد. ');
+      final msg = quota ? quotaNoticeFa(e.resetAt ?? nextPacificMidnight()) : '${e.kind.titleFa}: ${e.messageFa ?? e.kind.reasonFa}';
+      final q = pieces.first.text?.trim();
+      setState(() {
+        _retry = _Retry(mine, stt, rest);
+        _notice = _Notice('$head$msg', offline: offline, query: q == null || q.isEmpty ? null : (q.length > 40 ? q.substring(0, 40) : q));
+      });
     } catch (e) {
-      setState(() => _error = 'خطا: $e');
+      if (mounted) {
+        setState(() {
+          _retry = _Retry(mine, stt, pieces.sublist(i));
+          _notice = _Notice('خطا: $e');
+        });
+      }
     } finally {
       if (mounted) {
         setState(() {
           _busy = false;
           _pendingMine = null;
+          _progress = null;
         });
       }
     }
+  }
+
+  Future<void> _showSessions() async {
+    final store = _store ??= await _openStore();
+    final list = await store.sessions();
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      useSafeArea: true,
+      isScrollControlled: true,
+      backgroundColor: CN.bg,
+      builder: (ctx) => _SessionsSheet(
+        sessions: list,
+        current: _session?.id,
+        onOpen: (s) {
+          Navigator.pop(ctx);
+          _open(s);
+        },
+        onDelete: (s) async {
+          await store.deleteSession(s.id);
+          if (_session?.id == s.id && mounted) {
+            setState(() {
+              _session = null;
+              _win = null;
+            });
+          }
+        },
+        onNew: () {
+          Navigator.pop(ctx);
+          _newSession();
+        },
+      ),
+    );
   }
 
   @override
@@ -189,15 +417,19 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 if (v == 'flip') _flip = !_flip;
                 if (v == 'en') _english = !_english;
                 if (v == 'auto') _autoSpeak = !_autoSpeak;
-                if (v == 'clear') _turns.clear();
               });
               if (v == 'flip') _save();
+              if (v == 'clear') _clearSession();
+              if (v == 'new') _newSession();
+              if (v == 'sessions') _showSessions();
             },
             itemBuilder: (_) => [
+              const PopupMenuItem(key: Key('conv-new'), value: 'new', child: Text('گفتگوی تازه')),
+              const PopupMenuItem(key: Key('conv-sessions'), value: 'sessions', child: Text('گفتگوهای ذخیره‌شده…')),
               CheckedPopupMenuItem(key: const Key('conv-flip'), value: 'flip', checked: _flip, child: const Text('نیمه‌ی ژاپنی وارونه (روبه‌رو)')),
               CheckedPopupMenuItem(value: 'en', checked: _english, child: const Text('زبان من: انگلیسی')),
               CheckedPopupMenuItem(value: 'auto', checked: _autoSpeak, child: const Text('پخش خودکار ژاپنی')),
-              const PopupMenuItem(value: 'clear', child: Text('پاک کردن گفتگو')),
+              const PopupMenuItem(key: Key('conv-clear'), value: 'clear', child: Text('پاک کردن این گفتگو')),
             ],
           ),
         ],
@@ -205,8 +437,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
       body: SafeArea(
         top: false,
         child: Column(children: [
-          if (_error != null) Padding(padding: const EdgeInsets.all(8), child: WarnNote(text: _error!)),
+          if (_notice != null) _noticeView(_notice!),
           if (_busy) LinearProgressIndicator(minHeight: 2, color: CN.audio),
+          if (_progress != null) Padding(padding: const EdgeInsets.only(top: 4), child: Text(_progress!, key: const Key('conv-progress'), style: TextStyle(fontSize: 12, color: CN.textDim))),
           Expanded(
             child: AnimatedSwitcher(
               duration: CN.reduceMotion(context) ? Duration.zero : const Duration(milliseconds: 320),
@@ -219,6 +452,34 @@ class _ConversationScreenState extends State<ConversationScreen> {
       ),
     );
   }
+
+  Widget _noticeView(_Notice n) => Padding(
+    key: const Key('conv-notice'),
+    padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      WarnNote(text: n.text),
+      Wrap(spacing: 6, children: [
+        if (_retry != null && _retry!.pieces.isNotEmpty)
+          TextButton.icon(
+            key: const Key('conv-retry'),
+            onPressed: _busy ? null : () => _send(mine: _retry!.mine, stt: _retry!.stt, pieces: _retry!.pieces),
+            icon: const Icon(Icons.refresh_rounded),
+            label: const Text('ارسال دوباره'),
+          ),
+        if (n.offline && n.query != null)
+          TextButton.icon(
+            key: const Key('conv-offline-dict'),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => DictionaryScreen(initialQuery: n.query))),
+            icon: const Icon(Icons.menu_book_rounded),
+            label: const Text('واژه‌نامه‌ی آفلاین'),
+          ),
+        TextButton(onPressed: () => setState(() => _notice = null), child: const Text('بستن')),
+      ]),
+    ]),
+  );
+
+  void _sendMine(String t, String stt) => _sendText(true, t, stt);
+  void _sendThem(String t, String stt) => _sendText(false, t, stt);
 
   Widget _splitView() {
     final last = _turns.isEmpty ? null : _turns.last;
@@ -237,7 +498,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   if (_busy && _pendingMine == false) const _Thinking(mine: false),
                 ]),
               ),
-              _InputBar(lang: 'ja', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: false, text: t, stt: stt), onAudio: (b) => _send(mine: false, audioB64: b)),
+              _InputBar(lang: 'ja', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendThem, onAudio: (b) => _sendAudio(false, b)),
             ]),
           ),
         ),
@@ -251,7 +512,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
               if (_busy && _pendingMine == true) const _Thinking(mine: true),
             ]),
           ),
-          _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: true, text: t, stt: stt), onAudio: (b) => _send(mine: true, audioB64: b)),
+          _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendMine, onAudio: (b) => _sendAudio(true, b)),
         ]),
       ),
     ]);
@@ -265,36 +526,81 @@ class _ConversationScreenState extends State<ConversationScreen> {
     child: child,
   );
 
-  Widget _bigJa(Turn t) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+  Widget _bigJa(ConvTurn t) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
     KaraokeBlock(japanese: t.ja, jaSize: 24, romajiSize: 15, segmentsJa: [for (final s in t.segments) s['ja'] as String? ?? ''], segmentsFa: const []),
   ]);
 
-  Widget _chatView() => Column(children: [
-    Expanded(
-      child: ListView(
-        controller: _scroll,
-        padding: const EdgeInsets.all(12),
-        children: [
-          if (_turns.isEmpty) const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. برای جمله‌ی طرف ژاپنی، دکمه‌ی 🇯🇵 را بزنید.'),
-          for (final t in _turns)
-            Align(
-              key: ObjectKey(t),
-              alignment: t.mine ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
-              child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: _MessageIn(mine: t.mine, child: _turnCard(t))),
-            ),
-          if (_busy && _pendingMine != null)
-            Align(alignment: _pendingMine! ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd, child: _Thinking(mine: _pendingMine!)),
-        ],
-      ),
-    ),
-    _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: true, text: t, stt: stt), onAudio: (b) => _send(mine: true, audioB64: b)),
-    _InputBar(lang: 'ja', busy: _busy, compact: true, speech: _speech, geminiFallback: _geminiFallback, onText: (t, stt) => _send(mine: false, text: t, stt: stt), onAudio: (b) => _send(mine: false, audioB64: b)),
-  ]);
+  /// Near the oldest loaded turn → the next older page; back near the newest while scrolled back → newer pages.
+  bool _onScroll(ScrollNotification n) {
+    final w = _win;
+    if (w == null || n.metrics.axis != Axis.vertical) return false;
+    if (n.metrics.extentAfter < 800 && w.hasOlder) {
+      w.loadOlder().then((added) {
+        if (added > 0 && mounted) setState(() {});
+      });
+    } else if (n.metrics.extentBefore < 300 && w.hasNewer) {
+      w.loadNewer().then((added) {
+        if (added > 0 && mounted) setState(() {});
+      });
+    }
+    return false;
+  }
 
-  Widget _turnCard(Turn t) {
+  static const _honest = 'تعداد پیام‌ها و طول گفتگو محدودیتی ندارد و گفتگو روی همین گوشی ذخیره می‌شود. '
+      'ترجمه آنلاین است و به سهمیه‌ی رایگان روزانه‌ی مدل‌های گوگل بستگی دارد (نامحدود نیست)؛ جمله‌ی تکراری از حافظه‌ی گوشی جواب داده می‌شود.';
+
+  Widget _chatView() {
+    final turns = _turns;
+    final w = _win;
+    final thinking = _busy && _pendingMine != null;
+    final empty = turns.isEmpty && !(w?.hasOlder ?? false);
+    // reversed list: index 0 is the newest (the «در حال ترجمه…» bubble when waiting); built lazily
+    final count = (thinking ? 1 : 0) + (empty ? 1 : turns.length) + ((w?.hasOlder ?? false) ? 1 : 0);
+    return Column(children: [
+      Expanded(
+        child: NotificationListener<ScrollNotification>(
+          onNotification: _onScroll,
+          child: ListView.builder(
+            key: const Key('conv-list'),
+            controller: _scroll,
+            reverse: true,
+            padding: const EdgeInsets.all(12),
+            itemCount: count,
+            itemBuilder: (context, i) {
+              if (thinking) {
+                if (i == 0) return Align(alignment: _pendingMine! ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd, child: _Thinking(mine: _pendingMine!));
+                i--;
+              }
+              if (empty) {
+                return const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. برای جمله‌ی طرف ژاپنی، دکمه‌ی 🇯🇵 را بزنید.\n$_honest');
+              }
+              if (i >= turns.length) {
+                return Padding(
+                  key: const Key('conv-older'),
+                  padding: const EdgeInsets.all(10),
+                  child: Text('پیام‌های قدیمی‌تر…', textAlign: TextAlign.center, style: TextStyle(fontSize: 12, color: CN.textDim)),
+                );
+              }
+              final t = turns[turns.length - 1 - i];
+              return Align(
+                key: ValueKey('turn-${t.id}'),
+                alignment: t.mine ? AlignmentDirectional.centerStart : AlignmentDirectional.centerEnd,
+                child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560), child: _MessageIn(mine: t.mine, child: _turnCard(t))),
+              );
+            },
+          ),
+        ),
+      ),
+      _InputBar(lang: _english ? 'en' : 'fa', busy: _busy, speech: _speech, geminiFallback: _geminiFallback, onText: _sendMine, onAudio: (b) => _sendAudio(true, b)),
+      _InputBar(lang: 'ja', busy: _busy, compact: true, speech: _speech, geminiFallback: _geminiFallback, onText: _sendThem, onAudio: (b) => _sendAudio(false, b)),
+    ]);
+  }
+
+  Widget _turnCard(ConvTurn t) {
     final segJa = [for (final s in t.segments) s['ja'] as String? ?? ''];
     final segFa = [for (final s in t.segments) s['fa'] as String? ?? ''];
     return Container(
+      key: Key('turn-card-${t.id}'),
       margin: const EdgeInsets.only(bottom: 10),
       padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
       decoration: BoxDecoration(
@@ -306,14 +612,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
         Text(t.mine ? 'شما گفتید: ${t.transcript}' : '相手: ${t.transcript}', style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.6))),
         const SizedBox(height: 6),
         KaraokeBlock(japanese: t.ja, persian: t.fa, segmentsJa: segJa, segmentsFa: segFa),
+        if (t.fa.isNotEmpty) Align(alignment: AlignmentDirectional.centerStart, child: FaSpeakButton(t.fa, size: 26)),
         if (_english && t.en.isNotEmpty) Text(t.en, style: TextStyle(fontSize: 12.5, color: CN.text.withValues(alpha: 0.6)), textDirection: TextDirection.ltr),
         for (final n in ((t.data['notes_fa'] as List?) ?? const [])) GoldNote(text: n as String),
+        for (final w in ((t.data['warnings_fa'] as List?) ?? const [])) Text(w as String, style: TextStyle(fontSize: 11.5, color: CN.textDim)),
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: TextButton.icon(
             key: Key('variants-${_turns.indexOf(t)}'),
-            onPressed: _variantsLoading.contains(t) ? null : () => _openVariants(t),
-            icon: _variantsLoading.contains(t)
+            onPressed: _variantsLoading.contains(t.id) ? null : () => _openVariants(t),
+            icon: _variantsLoading.contains(t.id)
                 ? SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2, color: CN.audio))
                 : Icon(Icons.theater_comedy_rounded, color: CN.audio),
             label: Text(t.variants.isEmpty ? 'حالت‌های دیگه' : 'حالت‌های دیگه (${t.variants.length})'),
@@ -323,35 +631,44 @@ class _ConversationScreenState extends State<ConversationScreen> {
     );
   }
 
-  final Set<Turn> _variantsLoading = {};
+  final Set<int> _variantsLoading = {};
 
-  /// Variants are a second, on-demand call (the main call stays small and fast).
-  Future<void> _openVariants(Turn t) async {
+  /// Variants are a second, on-demand call (the main call stays small and fast). For a long message they are made
+  /// for its first piece (the server makes variants per ≤ 1200 characters).
+  Future<void> _openVariants(ConvTurn t) async {
     if (t.variants.isNotEmpty) return _showVariants(t);
     final api = _api;
-    if (api == null) return;
-    setState(() => _variantsLoading.add(t));
+    if (api == null || _store == null) return;
+    setState(() => _variantsLoading.add(t.id));
     try {
-      final j = await api.converse({
+      final pieces = splitForConverse(t.transcript, max: pieceChars);
+      final j = await _converseCached(api, {
         'from': t.mine ? (_english ? 'en' : 'fa') : 'ja',
         'to': t.mine ? 'ja' : (_english ? 'en' : 'fa'),
         'want_variants': true,
-        'text': t.transcript,
+        'text': pieces.isEmpty ? t.transcript : pieces.first,
         'stt': 'typed',
         'context': const [],
       });
       t.data['variants'] = j['variants'];
+      await _store!.updateTurn(t);
       if (mounted) _showVariants(t);
     } on ApiException catch (e) {
-      if (mounted) setState(() => _error = '${e.kind.titleFa}: ${e.messageFa ?? ''}');
+      if (mounted) {
+        setState(() => _notice = _Notice(
+          e.kind == ApiErrorKind.quotaExhausted ? quotaNoticeFa(e.resetAt ?? nextPacificMidnight()) : '${e.kind.titleFa}: ${e.messageFa ?? ''}',
+          offline: e.kind == ApiErrorKind.quotaExhausted || e.kind == ApiErrorKind.offline,
+          query: t.transcript.length > 40 ? t.transcript.substring(0, 40) : t.transcript,
+        ));
+      }
     } catch (e) {
-      if (mounted) setState(() => _error = 'خطا: $e');
+      if (mounted) setState(() => _notice = _Notice('خطا: $e'));
     } finally {
-      if (mounted) setState(() => _variantsLoading.remove(t));
+      if (mounted) setState(() => _variantsLoading.remove(t.id));
     }
   }
 
-  void _showVariants(Turn t) {
+  void _showVariants(ConvTurn t) {
     showModalBottomSheet<void>(
       context: context,
       useRootNavigator: true,
@@ -390,6 +707,58 @@ class _ConversationScreenState extends State<ConversationScreen> {
     final slot = VoiceService.maybe?.catalog.slot(VoiceService.maybe!.prefs.selection.slot);
     return slot != null && slot.emotions.containsKey(e) ? e : 'neutral';
   }
+}
+
+/// Saved conversations: open one, delete one, or start a new one.
+class _SessionsSheet extends StatefulWidget {
+  const _SessionsSheet({required this.sessions, required this.current, required this.onOpen, required this.onDelete, required this.onNew});
+  final List<ConvSession> sessions;
+  final int? current;
+  final void Function(ConvSession) onOpen;
+  final Future<void> Function(ConvSession) onDelete;
+  final VoidCallback onNew;
+  @override
+  State<_SessionsSheet> createState() => _SessionsSheetState();
+}
+
+class _SessionsSheetState extends State<_SessionsSheet> {
+  late final List<ConvSession> _list = [...widget.sessions];
+  @override
+  Widget build(BuildContext context) => FractionallySizedBox(
+    heightFactor: 0.8,
+    child: ListView.builder(
+      key: const Key('conv-sessions-list'),
+      padding: EdgeInsets.fromLTRB(12, 12, 12, sheetBottomInset(context)),
+      itemCount: _list.length + 1,
+      itemBuilder: (context, i) {
+        if (i == 0) {
+          return ListTile(
+            leading: Icon(Icons.add_comment_rounded, color: CN.audio),
+            title: const Text('گفتگوی تازه', style: TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: Text(_list.isEmpty ? 'هنوز گفتگویی ذخیره نشده است.' : 'گفتگوها روی همین گوشی ذخیره می‌شوند.'),
+            onTap: widget.onNew,
+          );
+        }
+        final s = _list[i - 1];
+        final d = s.updatedAt.toLocal();
+        return ListTile(
+          key: Key('conv-session-${s.id}'),
+          selected: s.id == widget.current,
+          title: Text(s.title.isEmpty ? 'گفتگوی بی‌نام' : s.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+          subtitle: Text(faDigits('${s.turnCount} پیام · ${d.year}/${d.month}/${d.day} ${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}')),
+          onTap: () => widget.onOpen(s),
+          trailing: IconButton(
+            tooltip: 'حذف',
+            icon: const Icon(Icons.delete_outline_rounded),
+            onPressed: () async {
+              await widget.onDelete(s);
+              if (mounted) setState(() => _list.remove(s));
+            },
+          ),
+        );
+      },
+    ),
+  );
 }
 
 /// A new message's entrance: fades in, rises and slides in from its own side with a soft settle. Runs once per message
@@ -465,7 +834,7 @@ class _InputBar extends StatefulWidget {
   });
   final String lang; // fa | en | ja
   final void Function(String text, String stt) onText;
-  final void Function(String b64) onAudio;
+  final void Function(Uint8List wav) onAudio;
   final bool busy;
   final SpeechInput speech;
   final bool geminiFallback;
@@ -479,10 +848,11 @@ class _InputBarState extends State<_InputBar> {
   AudioRecorder? _rec;
   bool _recording = false; // Gemini fallback recording
   bool _listening = false; // phone speech recognition
-  DateTime? _started;
+  Timer? _capTimer;
 
   @override
   void dispose() {
+    _capTimer?.cancel();
     _c.dispose();
     _rec?.dispose();
     super.dispose();
@@ -534,16 +904,19 @@ class _InputBarState extends State<_InputBar> {
     );
   }
 
-  /// Optional fallback (setting OFF by default): record and let Gemini transcribe.
+  /// Optional fallback (setting OFF by default): record and let Gemini transcribe. No length limit for the user: a
+  /// long recording is split into ≈ 50 s pieces at quiet moments and sent one after another. Only a 20-minute safety
+  /// cap per recording (memory) stops it, and sends what was recorded.
   Future<void> _recordForGemini() async {
     final rec = _rec ??= AudioRecorder();
     if (_recording) {
+      _capTimer?.cancel();
       final path = await rec.stop();
       setState(() => _recording = false);
       if (path == null) return;
       final bytes = await File(path).readAsBytes();
       if (bytes.length < 8000) return; // too short
-      widget.onAudio(base64Encode(bytes));
+      widget.onAudio(bytes);
       return;
     }
     if (!await rec.hasPermission()) {
@@ -552,11 +925,12 @@ class _InputBarState extends State<_InputBar> {
     }
     final path = p.join((await getTemporaryDirectory()).path, 'cn_mic_${widget.lang}.wav');
     await rec.start(const RecordConfig(encoder: AudioEncoder.wav, sampleRate: 16000, numChannels: 1), path: path);
-    _started = DateTime.now();
     setState(() => _recording = true);
-    // hard cap: 45 s (the server accepts about a minute of 16 kHz WAV)
-    Future.delayed(const Duration(seconds: 45), () {
-      if (_recording && _started != null && DateTime.now().difference(_started!).inSeconds >= 44) _recordForGemini();
+    _capTimer?.cancel();
+    _capTimer = Timer(_ConversationScreenState.maxRecording, () {
+      if (!_recording || !mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('ضبط ۲۰ دقیقه‌ای فرستاده شد؛ برای ادامه دوباره میکروفون را بزنید.')));
+      _recordForGemini();
     });
   }
 
@@ -574,7 +948,7 @@ class _InputBarState extends State<_InputBar> {
               controller: _c,
               enabled: !widget.busy,
               minLines: 1,
-              maxLines: 3,
+              maxLines: 5, // no length limit: long text is sent in pieces
               textInputAction: TextInputAction.send,
               style: TextStyle(fontFamily: ja ? CN.jaFont : CN.faFont),
               decoration: InputDecoration(

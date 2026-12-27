@@ -54,8 +54,12 @@ class VoiceModelMissing implements Exception {
 final RegExp _persian = RegExp(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]');
 
 class SpeakRequest {
-  SpeakRequest(this.text, {this.lang = 'ja', this.clipId, this.voice, String? key, this.clipSlotSuffix = false, this.pack, this.character = false, this.neural, this.fa})
+  SpeakRequest(this.text, {this.lang = 'ja', this.clipId, this.voice, String? key, this.clipSlotSuffix = false, this.pack, this.character = false, this.neural, this.fa, this.freeOnly = false})
       : key = key ?? text;
+
+  /// Only free, unlimited engines (Edge / on-device VOICEVOX / bundled clips / the phone's voice): the automatic
+  /// Gemini TTS fallback is skipped. Gemini speaks only when the user picked a Gemini engine for that voice.
+  final bool freeOnly;
 
   /// Persian (lang 'fa'): speak with exactly this engine/voice/emotion (picker preview) instead of the saved choice.
   final FaSpec? fa;
@@ -223,6 +227,10 @@ class VoiceService extends ChangeNotifier {
 
   static VoiceService? _instance;
   static VoiceService? get maybe => _instance;
+
+  /// > 0 while a screen that must never fall back to Gemini TTS is open («مکالمه»): every [speak] then behaves as
+  /// [SpeakRequest.freeOnly], including the karaoke / variants play buttons inside it.
+  static int freeOnlyScope = 0;
   static VoiceService get I => _instance ?? (throw StateError('VoiceService not initialised'));
   static set instance(VoiceService? v) => _instance = v;
 
@@ -579,7 +587,7 @@ class VoiceService extends ChangeNotifier {
       }
     }
     // auto: the lighter Gemini voice (≈100 texts/day free) before falling back to the phone's voice
-    final gm = engine.geminiModel ?? (engine == VoiceEngine.auto ? 'gemini-3.8-flash-lite-tts' : null);
+    final gm = geminiTtsModelFor(engine, freeOnly: r.freeOnly || freeOnlyScope > 0);
     if (gm != null && api != null) {
       try {
         final wav = await _gemini(r.text, slot, sel.emotion, gm, r.lang).timeout(onlineTimeout);
@@ -661,7 +669,7 @@ class VoiceService extends ChangeNotifier {
         errors.add('VOICEVOX: $e');
       }
     }
-    final gm = engine.geminiModel ?? (engine == VoiceEngine.auto ? 'gemini-3.8-flash-lite-tts' : null);
+    final gm = geminiTtsModelFor(engine, freeOnly: r.freeOnly || freeOnlyScope > 0);
     if (may('gemini') && gm != null && api != null) {
       try {
         final wav = await _gemini(text, slot, sel.emotion, gm, r.lang).timeout(onlineTimeout);
@@ -1122,4 +1130,12 @@ int decodeWavDurationMs(Uint8List wav) {
   } catch (_) {
     return 0;
   }
+}
+
+/// The Gemini TTS model a Japanese/English utterance may use: the one the user picked for the voice, or — engine
+/// «خودکار» only, and never with [freeOnly] — the lighter Flash-Lite TTS as the last online fallback.
+String? geminiTtsModelFor(VoiceEngine engine, {bool freeOnly = false}) {
+  if (engine.geminiModel != null) return engine.geminiModel;
+  if (freeOnly) return null;
+  return engine == VoiceEngine.auto ? 'gemini-3.8-flash-lite-tts' : null;
 }
