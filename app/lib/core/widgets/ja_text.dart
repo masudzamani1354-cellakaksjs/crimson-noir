@@ -63,9 +63,22 @@ class RomajiMemo {
   static Future<RomajiResult> Function(String japanese) converter = RomajiEngine.instance.convert;
 
   static Future<RomajiResult> of(String ja) {
-    if (_m.length > 400) _m.clear();
-    return _m.putIfAbsent(ja, () => converter(ja));
+    final hit = _m.remove(ja);
+    if (hit != null) return _m[ja] = hit; // most recently used last
+    if (_m.length >= maxEntries) _m.remove(_m.keys.first); // drop the oldest, not everything at once
+    final f = converter(ja);
+    _m[ja] = f;
+    // a failed conversion (engine still starting, isolate restarted) must not stick for the whole session
+    f.then((_) {}, onError: (Object _) {
+      if (identical(_m[ja], f)) _m.remove(ja);
+    });
+    return f;
   }
+
+  static const maxEntries = 400;
+
+  @visibleForTesting
+  static int get length => _m.length;
 
   static void clear() => _m.clear();
 }

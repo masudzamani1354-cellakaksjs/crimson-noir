@@ -14,6 +14,7 @@ import 'package:sqlite3/sqlite3.dart';
 
 import '../../romaji/kana_hepburn.dart';
 import '../../romaji/romaji_engine.dart';
+import 'user_store.dart' show normalizePersian, persianJoined, faSqlNorm, faSqlJoined;
 
 // ---------------------------------------------------------------------------------------------
 // Models
@@ -576,18 +577,22 @@ FROM entry e''';
     }
     final rows = <Row>[];
     if (RegExp(r'[\u0600-\u06FF]').hasMatch(q)) {
-      final fa = q.replaceAll('ي', 'ی').replaceAll('ك', 'ک');
+      // ZWNJ/space/none, Arabic ي/ك/ى, harakat and tatweel all match (the stored meanings are normalised the same way
+      // in SQL, so «مُعَلِّم» in the data is found by «معلم» and «بی‌نظمی» by «بی نظمی» or «بینظمی»).
+      final fa = normalizePersian(q).trim();
+      final m = faSqlNorm('meanings_fa');
       try {
         rows.addAll(
           db.select(
-            "SELECT * FROM kanji WHERE ('؛ ' || meanings_fa || '؛') LIKE ? ORDER BY jlpt IS NULL, freq IS NULL, freq LIMIT ?",
+            "SELECT * FROM kanji WHERE ('؛ ' || $m || '؛') LIKE ? ORDER BY jlpt IS NULL, freq IS NULL, freq LIMIT ?",
             ['%؛ $fa%', limit],
           ),
         );
         rows.addAll(
           db.select(
-            'SELECT * FROM kanji WHERE meanings_fa LIKE ? ORDER BY jlpt IS NULL, freq IS NULL, freq LIMIT ?',
-            ['%$fa%', limit],
+            'SELECT * FROM kanji WHERE $m LIKE ? OR ${faSqlJoined('meanings_fa')} LIKE ? '
+            'ORDER BY jlpt IS NULL, freq IS NULL, freq LIMIT ?',
+            ['%$fa%', '%${persianJoined(fa)}%', limit],
           ),
         );
       } on SqliteException {

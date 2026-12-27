@@ -209,7 +209,11 @@ PRAGMA user_version = 1;
   List<int> searchPersianCache(String q, {int limit = 60}) {
     final v = normalizePersian(q).trim();
     if (v.isEmpty) return const [];
-    final rows = _db.select('SELECT entry_id FROM fa_cache WHERE json LIKE ? ORDER BY fetched_at DESC LIMIT ?', ['%$v%', limit]);
+    final rows = _db.select(
+      'SELECT entry_id FROM fa_cache WHERE ${faSqlNorm('json')} LIKE ? OR ${faSqlJoined('json')} LIKE ? '
+      'ORDER BY fetched_at DESC LIMIT ?',
+      ['%$v%', '%${persianJoined(v)}%', limit],
+    );
     return [for (final r in rows) r['entry_id'] as int];
   }
 
@@ -240,5 +244,34 @@ PRAGMA user_version = 1;
   };
 }
 
-/// Arabic yeh/kaf → Persian, and no zero-width non-joiner, so typed and stored Persian compare equal.
-String normalizePersian(String s) => s.replaceAll('ي', 'ی').replaceAll('ك', 'ک').replaceAll('\u200c', ' ').replaceAll(RegExp(r'\s+'), ' ');
+/// Arabic yeh / alef maksura / kaf → Persian, no diacritics or tatweel, and no zero-width non-joiner, so typed and
+/// stored Persian compare equal («بی‌نظمی», «بی نظمی», «بي‌نظمي» and «بیـنظمی» are one query).
+String normalizePersian(String s) => s
+    .replaceAll(RegExp('[\u064A\u0649]'), '\u06CC')
+    .replaceAll('\u0643', '\u06A9')
+    .replaceAll(RegExp('[\u064B-\u065F\u0670\u0640]'), '')
+    .replaceAll(RegExp('[\u200c\u200d\u200f\u200e]'), ' ')
+    .replaceAll(RegExp(r'\s+'), ' ');
+
+/// The same query with every separator removed («بینظمی»), for a second, looser match.
+String persianJoined(String s) => normalizePersian(s).replaceAll(' ', '');
+
+/// SQL for a stored Persian column compared like [normalizePersian]: ZWNJ/ZWJ → space, Arabic yeh/alef maksura/kaf
+/// → Persian, and tatweel plus the common harakat (fathatan…sukun, superscript alef) removed, so a stored «مُعَلّم» or
+/// «بیـنظمی» is found by «معلم» / «بی نظمی».
+String faSqlNorm(String col) {
+  var e = col;
+  for (final c in const [8204, 8205]) {
+    e = "replace($e, char($c), ' ')";
+  }
+  for (final (from, to) in const [(1610, 1740), (1609, 1740), (1603, 1705)]) {
+    e = 'replace($e, char($from), char($to))';
+  }
+  for (final c in const [1600, 1611, 1612, 1613, 1614, 1615, 1616, 1617, 1618, 1648]) {
+    e = "replace($e, char($c), '')";
+  }
+  return e;
+}
+
+/// SQL for a stored Persian column with every space and ZWNJ removed (compare with [persianJoined]).
+String faSqlJoined(String col) => "replace(${faSqlNorm(col)}, ' ', '')";
