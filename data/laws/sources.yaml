@@ -1,0 +1,473 @@
+# Source registry for the «قوانین» / 法律ガイド section.
+# kind: egov    → Japanese statute on e-Gov 法令検索; `law_id` is checked weekly through the e-Gov API v2
+#                 (laws.e-gov.go.jp/api/2/laws?law_id=…) and its current `law_revision_id` is compared with `revision`.
+# kind: qavanin → Iranian statute on qavanin.ir (سامانه ملی قوانین و مقررات, معاونت حقوقی ریاست جمهوری); the
+#                 consolidated text of the cited articles (`articles`) is hashed weekly.
+# kind: page    → any other page; its visible text (optionally narrowed by `marker`) is hashed weekly.
+# official: true for government / parliament / official gazette sites; false for secondary reporting.
+# checked: the date the page was last read by a person (YYYY-MM-DD).
+
+egov_nyukan:
+  kind: egov
+  law_id: 326CO0000000319
+  revision: 326CO0000000319_20261218_508AC0000000098
+  url: https://laws.e-gov.go.jp/law/326CO0000000319
+  title: {fa: "قانون کنترل مهاجرت و شناسایی پناهنده (入管法)", ja: "出入国管理及び難民認定法（入管法）"}
+  publisher: "e-Gov 法令検索 (デジタル庁)"
+  official: true
+  checked: 2026-12-27
+isa_shikakugai:
+  kind: page
+  url: https://www.moj.go.jp/isa/applications/procedures/16-8.html
+  title: {fa: "اداره‌ی مهاجرت ژاپن: مجوز کار خارج از ویزا (資格外活動許可)", ja: "出入国在留管理庁：資格外活動許可申請"}
+  publisher: "出入国在留管理庁 (ISA)"
+  official: true
+  checked: 2026-12-27
+egov_jumin:
+  kind: egov
+  law_id: 342AC0000000081
+  revision: 342AC0000000081_20261024_508AC0000000066
+  url: https://laws.e-gov.go.jp/law/342AC0000000081
+  title: {fa: "قانون ثبت ساکنان (住民基本台帳法)", ja: "住民基本台帳法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_keishoku:
+  kind: egov
+  law_id: 323AC0000000136
+  revision: null
+  url: https://laws.e-gov.go.jp/law/323AC0000000136
+  title: {fa: "قانون وظایف مأموران پلیس (警察官職務執行法)", ja: "警察官職務執行法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_keiso:
+  kind: egov
+  law_id: 323AC0000000131
+  revision: 323AC0000000131_20261020_508AC0000000067
+  url: https://laws.e-gov.go.jp/law/323AC0000000131
+  title: {fa: "آیین دادرسی کیفری ژاپن (刑事訴訟法)", ja: "刑事訴訟法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+nichibenren_toban:
+  kind: page
+  url: https://www.nichibenren.or.jp/legal_advice/gaiyou/arrest.html
+  title: {fa: "کانون وکلای ژاپن: وکیل کشیک (当番弁護士)", ja: "日本弁護士連合会：当番弁護士制度"}
+  publisher: "日本弁護士連合会"
+  official: false
+  checked: 2026-12-27
+egov_kakuseizai:
+  kind: egov
+  law_id: 326AC0100000252
+  revision: 326AC0100000252_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/326AC0100000252
+  title: {fa: "قانون کنترل محرک‌ها (覚醒剤取締法)", ja: "覚醒剤取締法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_mayaku:
+  kind: egov
+  law_id: 328AC0000000014
+  revision: 328AC0000000014_20261001_507AC0000000087
+  url: https://laws.e-gov.go.jp/law/328AC0000000014
+  title: {fa: "قانون کنترل مواد مخدر و روان‌گردان (麻薬及び向精神薬取締法)", ja: "麻薬及び向精神薬取締法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_taima:
+  kind: egov
+  law_id: 323AC0000000124
+  revision: 323AC0000000124_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/323AC0000000124
+  title: {fa: "قانون کشت گیاه شاهدانه (大麻草の栽培の規制に関する法律)", ja: "大麻草の栽培の規制に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+mhlw_kojinyunyu:
+  kind: page
+  url: https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/kojinyunyu/topics/tp010401-1.html
+  title: {fa: "وزارت بهداشت ژاپن: آوردن دارو برای مصرف شخصی", ja: "厚生労働省：医薬品等の個人輸入について"}
+  publisher: "厚生労働省"
+  official: true
+  checked: 2026-12-27
+ncd_keitai:
+  kind: page
+  url: https://www.ncd.mhlw.go.jp/shinsei6.html
+  title: {fa: "اداره‌ی مبارزه با مواد مخدر ژاپن: ورود با داروهای مخدر یا «مواد اولیه‌ی محرک»", ja: "麻薬取締部：麻薬・覚醒剤原料などを携帯して日本を出入国する方へ"}
+  publisher: "厚生労働省 地方厚生局 麻薬取締部"
+  official: true
+  checked: 2026-12-27
+egov_inshu_minor:
+  kind: egov
+  law_id: 211AC1000000020
+  revision: 211AC1000000020_20220401_430AC0000000059
+  url: https://laws.e-gov.go.jp/law/211AC1000000020
+  title: {fa: "قانون منع نوشیدن الکل زیر ۲۰ سال", ja: "二十歳未満の者の飲酒の禁止に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_kitsuen_minor:
+  kind: egov
+  law_id: 133AC1000000033
+  revision: 133AC1000000033_20220401_430AC0000000059
+  url: https://laws.e-gov.go.jp/law/133AC1000000033
+  title: {fa: "قانون منع دخانیات زیر ۲۰ سال", ja: "二十歳未満の者の喫煙の禁止に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_doukou:
+  kind: egov
+  law_id: 335AC0000000105
+  revision: 335AC0000000105_20261218_508AC0000000098
+  url: https://laws.e-gov.go.jp/law/335AC0000000105
+  title: {fa: "قانون راهنمایی و رانندگی ژاپن (道路交通法)", ja: "道路交通法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+npa_bicycle:
+  kind: page
+  url: https://www.npa.go.jp/bureau/traffic/bicycle/portal/system.html
+  title: {fa: "پلیس ملی ژاپن: قانون جدید دوچرخه (青切符)", ja: "警察庁 自転車ポータル：自転車の新しい制度（青切符）"}
+  publisher: "警察庁"
+  official: true
+  checked: 2026-12-27
+keishicho_hansoku:
+  kind: page
+  url: https://www.keishicho.metro.tokyo.lg.jp/menkyo/torishimari/tetsuzuki/hansoku.html
+  title: {fa: "پلیس توکیو: جدول جریمه‌های راهنمایی", ja: "警視庁：反則行為の種別及び反則金一覧表"}
+  publisher: "警視庁"
+  official: true
+  checked: 2026-12-27
+npa_idp:
+  kind: page
+  url: https://www.npa.go.jp/policies/application/license_renewal/have_DL_issed_another_country.html
+  title: {fa: "پلیس ملی ژاپن: رانندگی با گواهی‌نامه‌ی خارجی", ja: "警察庁：外国の運転免許をお持ちの方"}
+  publisher: "警察庁"
+  official: true
+  checked: 2026-12-27
+keishicho_geneva:
+  kind: page
+  url: https://www.keishicho.metro.tokyo.lg.jp/menkyo/menkyo/kokugai/kokugai04.html
+  title: {fa: "پلیس توکیو: فهرست کشورهای عضو کنوانسیون ژنو", ja: "警視庁：ジュネーブ条約締約国等に関する情報"}
+  publisher: "警視庁"
+  official: true
+  checked: 2026-12-27
+egov_juto:
+  kind: egov
+  law_id: 333AC0000000006
+  revision: 333AC0000000006_20250901_507AC0000000028
+  url: https://laws.e-gov.go.jp/law/333AC0000000006
+  title: {fa: "قانون کنترل سلاح و تیغه (銃刀法)", ja: "銃砲刀剣類所持等取締法（銃刀法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_keihanzai:
+  kind: egov
+  law_id: 323AC0000000039
+  revision: 323AC0000000039_19731001_348AC1000000105
+  url: https://laws.e-gov.go.jp/law/323AC0000000039
+  title: {fa: "قانون جرایم سبک (軽犯罪法)", ja: "軽犯罪法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_kenko:
+  kind: egov
+  law_id: 414AC0000000103
+  revision: 414AC0000000103_20251212_507AC0000000087
+  url: https://laws.e-gov.go.jp/law/414AC0000000103
+  title: {fa: "قانون ارتقای سلامت (健康増進法؛ قوانین سیگار در فضای بسته)", ja: "健康増進法（受動喫煙対策）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_minpo:
+  kind: egov
+  law_id: 129AC0000000089
+  revision: 129AC0000000089_20260624_508AC0000000045
+  url: https://laws.e-gov.go.jp/law/129AC0000000089
+  title: {fa: "قانون مدنی ژاپن (民法)", ja: "民法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_keiho:
+  kind: egov
+  law_id: 140AC0000000045
+  revision: 140AC0000000045_20260521_507AC0000000039
+  url: https://laws.e-gov.go.jp/law/140AC0000000045
+  title: {fa: "قانون جزای ژاپن (刑法)", ja: "刑法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_satsuei:
+  kind: egov
+  law_id: 505AC0000000067
+  revision: 505AC0000000067_20260521_507AC0000000039
+  url: https://laws.e-gov.go.jp/law/505AC0000000067
+  title: {fa: "قانون مجازات عکس‌برداری پنهانی جنسی (性的姿態撮影等処罰法)", ja: "性的な姿態を撮影する行為等の処罰及び押収物に記録された性的な姿態の影像に係る電磁的記録の消去等に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_meitei:
+  kind: egov
+  law_id: 336AC0100000103
+  revision: 336AC0100000103_19610601_000000000000000
+  url: https://laws.e-gov.go.jp/law/336AC0100000103
+  title: {fa: "قانون مزاحمت مستی در جمع (酩酊者規制法)", ja: "酒に酔つて公衆に迷惑をかける行為の防止等に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_haikibutsu:
+  kind: egov
+  law_id: 345AC0000000137
+  revision: 345AC0000000137_20261218_508AC0000000098
+  url: https://laws.e-gov.go.jp/law/345AC0000000137
+  title: {fa: "قانون پسماند و نظافت (廃棄物処理法)", ja: "廃棄物の処理及び清掃に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+customs_cash:
+  kind: page
+  url: https://www.customs.go.jp/kaigairyoko/shiharaishudan.htm
+  title: {fa: "گمرک ژاپن: اظهار پول نقد بیش از یک میلیون ین", ja: "税関：支払手段等の携帯輸出・輸入の手続"}
+  publisher: "税関 (Japan Customs)"
+  official: true
+  checked: 2026-12-27
+egov_chosaku:
+  kind: egov
+  law_id: 345AC0000000048
+  revision: 345AC0000000048_20260624_508AC0000000048
+  url: https://laws.e-gov.go.jp/law/345AC0000000048
+  title: {fa: "قانون کپی‌رایت ژاپن (著作権法)", ja: "著作権法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_kenpo:
+  kind: egov
+  law_id: 321CONSTITUTION
+  revision: null
+  url: https://laws.e-gov.go.jp/law/321CONSTITUTION
+  title: {fa: "قانون اساسی ژاپن (日本国憲法)", ja: "日本国憲法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_kokuseki:
+  kind: egov
+  law_id: 325AC0000000147
+  revision: 325AC0000000147_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/325AC0000000147
+  title: {fa: "قانون تابعیت ژاپن (国籍法)", ja: "国籍法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_baishun:
+  kind: egov
+  law_id: 331AC0000000118
+  revision: 331AC0000000118_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/331AC0000000118
+  title: {fa: "قانون منع روسپی‌گری (売春防止法)", ja: "売春防止法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_roki:
+  kind: egov
+  law_id: 322AC0000000049
+  revision: 322AC0000000049_20260717_508AC0000000060
+  url: https://laws.e-gov.go.jp/law/322AC0000000049
+  title: {fa: "قانون استانداردهای کار (労働基準法)", ja: "労働基準法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_shakuchi:
+  kind: egov
+  law_id: 403AC0000000090
+  revision: null
+  url: https://laws.e-gov.go.jp/law/403AC0000000090
+  title: {fa: "قانون اجاره‌ی زمین و خانه (借地借家法)", ja: "借地借家法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+egov_ishitsu:
+  kind: egov
+  law_id: 418AC0000000073
+  revision: 418AC0000000073_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/418AC0000000073
+  title: {fa: "قانون اموال گمشده (遺失物法)", ja: "遺失物法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-27
+nichibenren_en:
+  kind: page
+  url: https://www.nichibenren.or.jp/en/legalinfo/arrest/
+  title: {fa: "کانون وکلای ژاپن (انگلیسی): اگر دستگیر شدید", ja: "日弁連（英語）：If You are Arrested!"}
+  publisher: "日本弁護士連合会"
+  official: false
+  checked: 2026-12-27
+npa_emergency:
+  kind: page
+  url: https://www.npa.go.jp/english/index.html
+  title: {fa: "پلیس ملی ژاپن (انگلیسی)", ja: "警察庁（英語版）"}
+  publisher: "警察庁"
+  official: true
+  checked: 2026-12-27
+fdma_119:
+  kind: page
+  url: https://www.fdma.go.jp/publication/portal/post1.html
+  title: {fa: "آتش‌نشانی ژاپن: راهنمای آمبولانس برای گردشگران (۱۱۹)", ja: "総務省消防庁：訪日外国人のための救急車利用ガイド"}
+  publisher: "総務省消防庁"
+  official: true
+  checked: 2026-12-27
+
+# ---- Iran ----
+qav_ipc1392:
+  kind: qavanin
+  ids: "4693937366938194803"
+  articles: ["147", "234", "237", "264", "265", "266"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=4693937366938194803
+  title: {fa: "قانون مجازات اسلامی (مصوب ۱۳۹۲)", ja: "イスラム刑法（2013年）"}
+  publisher: "سامانه ملی قوانین و مقررات (معاونت حقوقی ریاست جمهوری)"
+  official: true
+  checked: 2026-12-27
+qav_tazirat:
+  kind: qavanin
+  ids: "1411571862160201724"
+  articles: ["500", "513", "617", "637", "638", "639", "698", "705"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=1411571862160201724
+  title: {fa: "کتاب پنجم قانون مجازات اسلامی (تعزیرات، مصوب ۱۳۷۵)", ja: "イスラム刑法 第5編（タアズィーラート、1996年）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+qav_drugs:
+  kind: qavanin
+  ids: "15682658006333945217"
+  articles: ["4", "5", "8", "15", "16", "19"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=15682658006333945217
+  title: {fa: "قانون مبارزه با مواد مخدر (با اصلاحات تا ۱۴۰۳)", ja: "麻薬対策法（2024年までの改正込み）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+qav_tobacco:
+  kind: qavanin
+  ids: "11090382925678103748"
+  articles: ["11", "12", "13", "16"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=11090382925678103748
+  title: {fa: "قانون جامع کنترل و مبارزه ملی با دخانیات", ja: "たばこ規制総合法"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+rc_children:
+  kind: page
+  url: https://rc.majlis.ir/fa/law/show/1554444
+  title: {fa: "قانون حمایت از اطفال و نوجوانان (۱۳۹۹)", ja: "子ども・青少年保護法（2020年）"}
+  publisher: "مرکز پژوهش‌های مجلس"
+  official: true
+  checked: 2026-12-27
+qav_civil:
+  kind: qavanin
+  ids: "12021850837713548188"
+  articles: ["989", "1041", "1059", "1060", "1210"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=12021850837713548188
+  title: {fa: "قانون مدنی ایران", ja: "イラン民法"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+qav_foreigners:
+  kind: qavanin
+  ids: "17094228109486729862"
+  articles: ["8", "9", "15", "16"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=17094228109486729862
+  title: {fa: "قانون راجع به ورود و اقامت اتباع خارجه در ایران (۱۳۱۰ با اصلاحات)", ja: "外国人の入国・滞在に関する法律（1931年、改正込み）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+irna_influence_bill:
+  kind: page
+  url: https://www.irna.ir/news/86302577
+  title: {fa: "ایرنا: مجازات اقامت غیرمجاز اتباع خارجی مشخص شد (طرح مقابله با نفوذ)", ja: "IRNA：外国人の不法滞在への罰則（「浸透対策法案」）"}
+  publisher: "خبرگزاری جمهوری اسلامی (IRNA)"
+  official: true
+  checked: 2026-12-27
+qav_traffic:
+  kind: qavanin
+  ids: "14112827453919722484"
+  articles: ["1"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=14112827453919722484
+  title: {fa: "قانون رسیدگی به تخلفات رانندگی", ja: "交通違反処理法"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+qav_cybercrime:
+  kind: qavanin
+  ids: "16280957826877252349"
+  articles: ["1", "14", "18"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=16280957826877252349
+  title: {fa: "قانون جرایم رایانه‌ای", ja: "コンピュータ犯罪法"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+cbi_currency:
+  kind: page
+  url: https://www.cbi.ir/page/4230.aspx
+  title: {fa: "بانک مرکزی: پرسش‌های متداول ورود و خروج ارز مسافر", ja: "イラン中央銀行：旅行者の外貨持込み・持出しFAQ"}
+  publisher: "بانک مرکزی جمهوری اسلامی ایران"
+  official: true
+  checked: 2026-12-27
+mfa_emergency:
+  kind: page
+  url: https://en-economic.mfa.ir/en/general_content/45018-Emergency-Phone-Numbers.html
+  title: {fa: "وزارت خارجه‌ی ایران: شماره‌های اضطراری", ja: "イラン外務省：緊急電話番号"}
+  publisher: "وزارت امور خارجه"
+  official: true
+  checked: 2026-12-27
+rcs_112:
+  kind: page
+  url: https://learn.rcs.ir/article/%D8%B4%D9%85%D8%A7%D8%B1%D9%87-%D8%AA%D9%85%D8%A7%D8%B3-112-%D9%85%D8%B1%DA%A9%D8%B2-%D9%BE%D8%A7%D8%B3%D8%AE%DA%AF%D9%88%DB%8C%DB%8C-%D8%A8%D9%87-%D8%AD%D9%88%D8%A7%D8%AF%D8%AB-%D9%88-%D8%B3%D9%88-929519
+  title: {fa: "هلال احمر: آشنایی با ندای امداد ۱۱۲", ja: "イラン赤新月社：112番について"}
+  publisher: "جمعیت هلال احمر"
+  official: true
+  checked: 2026-12-27
+filterwatch_vpn:
+  kind: page
+  url: https://filter.watch/english/2024/03/04/the-use-of-vpns-is-prohibited-but-not-criminalized
+  title: {fa: "فیلتربان: استفاده از VPN ممنوع شده ولی جرم‌انگاری نشده", ja: "Filterwatch：VPN利用は「禁止」だが犯罪化はされていない"}
+  publisher: "Filterwatch"
+  official: false
+  checked: 2026-12-27
+freedomhouse_iran:
+  kind: page
+  url: https://freedomhouse.org/country/iran/freedom-net/2025
+  title: {fa: "فریدم هاوس: آزادی اینترنت در ایران ۲۰۲۵", ja: "Freedom House：Freedom on the Net 2025 イラン"}
+  publisher: "Freedom House"
+  official: false
+  checked: 2026-12-27
+voa_hijab_status:
+  kind: page
+  url: https://ir.voanews.com/a/8184359.html
+  title: {fa: "صدای آمریکا: وزارت کشور — تغییری در قانون حجاب ایجاد نشده (۱۸ مرداد ۱۴۰۵)", ja: "VOAペルシャ語：内務省「ヒジャブ法に変更なし」（2026年8月9日）"}
+  publisher: "VOA فارسی"
+  official: false
+  checked: 2026-12-27
+tasnim_hijab_status:
+  kind: page
+  url: https://www.tasnimnews.ir/fa/news/1405/08/14/3741033
+  title: {fa: "تسنیم: قانون حجاب در مرحله‌ی ابلاغ متوقف ماند (۱۴ آبان ۱۴۰۵)", ja: "タスニーム通信：ヒジャブ法は公布段階で停止（2026年11月5日）"}
+  publisher: "خبرگزاری تسنیم"
+  official: false
+  checked: 2026-12-27
+qav_cpc:
+  kind: qavanin
+  ids: "2433638803151753757"
+  articles: ["46", "48", "49", "50", "52", "190", "200"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=2433638803151753757
+  title: {fa: "قانون آیین دادرسی کیفری (مصوب ۱۳۹۲)", ja: "刑事訴訟法（2014年）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
+qav_labor:
+  kind: qavanin
+  ids: "3983654531606411392"
+  articles: ["51", "120", "121", "181"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=3983654531606411392
+  title: {fa: "قانون کار (مصوب ۱۳۶۹)", ja: "労働法（1990年）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-27
