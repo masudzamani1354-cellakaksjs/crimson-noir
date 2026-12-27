@@ -98,8 +98,26 @@ export function parseTranslation(text: string, wantLiteral: boolean, direction: 
   const glossary: Gloss[] = asArray(j.glossary)
     .map((g: any) => ({ source: asString(g?.source), target: asString(g?.target) }))
     .filter((g) => g.source && g.target);
-  const out = normalizePersianDeep({ translation, literal: wantLiteral ? literalRaw || null : null, notes, uncertainty, glossary });
-  return out;
+  // The Persian fixer runs on Persian fields only. In fa→ja the translation and the glossary targets are Japanese
+  // (its punctuation rule would eat spaces before "!"/":"/")" in mixed text); in ja→fa the glossary sources are.
+  const fa = <T>(v: T): T => normalizePersianDeep(v);
+  const literal = wantLiteral ? literalRaw || null : null;
+  if (direction === "fa-ja") {
+    return {
+      translation,
+      literal: literal && fa(literal),
+      notes: fa(notes),
+      uncertainty: fa(uncertainty),
+      glossary: glossary.map((g) => ({ source: fa(g.source), target: g.target })),
+    };
+  }
+  return {
+    translation: fa(translation),
+    literal: literal && fa(literal),
+    notes: fa(notes),
+    uncertainty: fa(uncertainty),
+    glossary: glossary.map((g) => ({ source: g.source, target: fa(g.target) })),
+  };
 }
 
 /** Drops notes that claim a rendering the translation does not contain (e.g. a note saying «اسب‌احمق» for スズメ). */

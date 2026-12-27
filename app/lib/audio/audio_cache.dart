@@ -11,6 +11,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:path/path.dart' as p;
+import '../core/off_main.dart';
 
 typedef Moras = List<(String, int, int)>;
 
@@ -68,29 +69,37 @@ class DiskAudioCache {
   final int maxBytes;
   int _writes = 0;
 
-  CachedAudio? read(String key) {
+  /// Async file IO (audit 2026-12-27): the sync reads blocked the UI thread for each cached play on slow storage.
+  Future<CachedAudio?> read(String key) async {
     try {
       final w = File(p.join(dir.path, '$key.wav')), j = File(p.join(dir.path, '$key.json'));
-      if (!w.existsSync() || !j.existsSync()) return null;
-      final m = jsonDecode(j.readAsStringSync()) as List;
-      return CachedAudio(w.readAsBytesSync(), [for (final x in m) ((x as List)[0] as String, (x[1] as num).toInt(), (x[2] as num).toInt())]);
+      final (wav, json) = await (w.readAsBytes(), j.readAsString()).wait;
+      final m = jsonDecode(json) as List;
+      return CachedAudio(wav, [for (final x in m) ((x as List)[0] as String, (x[1] as num).toInt(), (x[2] as num).toInt())]);
     } catch (_) {
-      return null;
+      return null; // missing or half-written: a cache miss
     }
   }
 
   Future<void> write(String key, CachedAudio a) async {
     try {
-      if (!dir.existsSync()) dir.createSync(recursive: true);
+      await dir.create(recursive: true);
       await File(p.join(dir.path, '$key.wav')).writeAsBytes(a.wav);
       await File(p.join(dir.path, '$key.json')).writeAsString(jsonEncode([for (final m in a.moras) [m.$1, m.$2, m.$3]]));
-      if (++_writes % 25 == 1) prune();
+      if (++_writes % 25 == 1) await pruneInBackground();
     } catch (_) {}
   }
+
+  /// [prune] on a background isolate (a stat per file in a folder of hundreds).
+  Future<int> pruneInBackground() => pruneAudioDirInBackground(dir, maxFiles: maxFiles, maxBytes: maxBytes);
 
   /// Removes the oldest cached files beyond the limits. Only files named <sha1>.wav/.json in [dir] are touched.
   void prune() => pruneAudioDir(dir, maxFiles: maxFiles, maxBytes: maxBytes);
 }
+
+/// [pruneAudioDir] on a background isolate (top-level, so the isolate closure holds only these values).
+Future<int> pruneAudioDirInBackground(Directory dir, {required int maxFiles, required int maxBytes}) =>
+    OffMain.run(() => pruneAudioDir(dir, maxFiles: maxFiles, maxBytes: maxBytes), debugName: 'cn-prune');
 
 /// Caps a cache folder of <sha1>.wav/.json/.mp3 files (the on-device «vv/», online Gemini «tts/» and Edge
 /// «edge/» caches) at [maxFiles] / [maxBytes], deleting the oldest first. One stat per file (no stat inside

@@ -102,8 +102,20 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return json({ ...errorBody(e, requestId), server_version: VERSION }, 404);
     }
 
-    // ---- auth ----
-    const authErr = await checkToken(kv, req.headers.get("x-cn-token"), ip);
+    // ---- auth, with the request's other KV reads and the body read side by side ----
+    // Workers KV reads cost tens of ms each at the edge; done one after another (token → Gemini key → router
+    // order → translation cache → router state → usage) they were most of a cached answer's latency. The Gemini
+    // key and router order are only read early when the request carries a token at all (no extra reads for
+    // anonymous probes), and are used only after the token checks out.
+    const token = req.headers.get("x-cn-token");
+    const settle = <T>(p: Promise<T>): Promise<T> => {
+      p.catch(() => {}); // awaited later only on the authorised path; never an unhandled rejection meanwhile
+      return p;
+    };
+    const keyP = token && path !== "/v1/router" && path !== "/v1/tts-neural" ? settle(kv.get(KV_KEYS.geminiKey)) : null;
+    const modelsP = keyP ? settle(loadModels(kv)) : null;
+    const bodyP = req.method === "POST" ? settle(readBody()) : null;
+    const authErr = await checkToken(kv, token, ip);
     if (authErr) return json(errorBody(authErr, requestId), authErr.kind === "no_key" ? 503 : 401);
     if (rateLimited()) {
       const e = makeError("bad_request", "rate limited");
@@ -113,21 +125,20 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
 
     if (path === "/v1/router") {
       recordRequest("router");
-      const body = req.method === "GET" ? null : await readBody();
+      const body = req.method === "GET" ? null : await (bodyP ?? readBody());
       const r = await handleRouterConfig(kv, req.method, body, requestId);
       return finish(json(r.body, r.status));
     }
 
     if (path === "/v1/tts-neural" && req.method === "POST") {
       recordRequest("tts-neural");
-      const body = await readBody();
+      const body = await bodyP!;
       if (!body) return badJson();
       const r = await handleTtsNeural(body, kv, requestId);
       return finish(json(r.body, r.status));
     }
 
-    const apiKey = await kv.get(KV_KEYS.geminiKey);
-    const models = await loadModels(kv);
+    const [apiKey, models] = await Promise.all([keyP ?? kv.get(KV_KEYS.geminiKey), modelsP ?? loadModels(kv)]);
     const provider = apiKey ? new GeminiProvider(apiKey, o.fetchFn) : null;
 
     if (path === "/v1/health" && req.method === "GET") {
@@ -142,7 +153,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return json(errorBody(e, requestId), 405);
     }
     if (!provider) return json(errorBody(makeError("no_key", "no Gemini key stored"), requestId), 503);
-    const body = await readBody();
+    const body = await bodyP!;
     if (!body) return badJson();
 
     const endpoint = path.split("/").pop()!;
@@ -159,7 +170,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       endpoint,
       sleep: o.sleep,
       backoffBaseMs: o.backoffBaseMs,
-    });
+    }).prefetch(); // router state + usage load while the handler reads its cache
 
     let r;
     if (path === "/v1/translate") {

@@ -6,6 +6,7 @@
 // voicevox_vvm GitHub release. The same binding is tested in the sandbox against the Linux C API
 // (test/voicevox_ffi_test.dart). The app runs it behind a flag (Settings → صدا), because a crash in native code
 // cannot be caught; any Dart-side failure falls back to the next engine.
+import 'dart:collection';
 import 'dart:convert';
 import 'dart:ffi';
 import 'dart:io';
@@ -60,6 +61,10 @@ typedef _JsonFreeN = Void Function(Pointer<Utf8>);
 typedef _JsonFreeD = void Function(Pointer<Utf8>);
 typedef _WavFreeN = Void Function(Pointer<Uint8>);
 typedef _WavFreeD = void Function(Pointer<Uint8>);
+typedef _VmIdN = Void Function(Pointer<Void>, Pointer<Uint8>);
+typedef _VmIdD = void Function(Pointer<Void>, Pointer<Uint8>);
+typedef _UnloadN = Int32 Function(Pointer<Void>, Pointer<Uint8>);
+typedef _UnloadD = int Function(Pointer<Void>, Pointer<Uint8>);
 typedef _ErrMsgN = Pointer<Utf8> Function(Int32);
 typedef _ErrMsgD = Pointer<Utf8> Function(int);
 typedef _VersionN = Pointer<Utf8> Function();
@@ -94,7 +99,13 @@ class VoicevoxCore {
   VoicevoxCore._(this._lib);
   final DynamicLibrary _lib;
   Pointer<Void> _syn = nullptr;
-  final Set<String> _loaded = {};
+  /// Loaded models (path → 16-byte model id), least recently used first. Each model holds its ONNX sessions in
+  /// native memory (tens to hundreds of MB), so at most [maxLoaded] stay loaded; the oldest is unloaded with
+  /// voicevox_synthesizer_unload_voice_model (VOICEVOX CORE 0.17.1 C API, audit 2026-12-27).
+  final LinkedHashMap<String, Uint8List> _loaded = LinkedHashMap();
+  int maxLoaded = 3;
+  int get loadedCount => _loaded.length;
+  List<String> get loadedPaths => _loaded.keys.toList();
 
   /// [corePath]: 'libvoicevox_core.so' on Android (found in the APK's native lib dir), a full path in tests.
   static VoicevoxCore open({required String corePath, required String onnxruntimePath, required String dictDir, int threads = 2}) {
@@ -132,27 +143,60 @@ class VoicevoxCore {
     });
   }
 
-  bool isLoaded(String vvmPath) => _loaded.contains(vvmPath);
+  bool isLoaded(String vvmPath) => _loaded.containsKey(vvmPath);
 
   void loadModel(String vvmPath) {
-    if (_loaded.contains(vvmPath)) return;
+    final hit = _loaded.remove(vvmPath);
+    if (hit != null) {
+      _loaded[vvmPath] = hit; // most recently used last
+      return;
+    }
     final open = _lib.lookupFunction<_VmOpenN, _VmOpenD>('voicevox_voice_model_file_open');
     final del = _lib.lookupFunction<_VmDeleteN, _VmDeleteD>('voicevox_voice_model_file_delete');
+    final idOf = _lib.lookupFunction<_VmIdN, _VmIdD>('voicevox_voice_model_file_id');
     final makeLoad = _lib.lookupFunction<_MakeLoadModelN, _MakeLoadModelN>('voicevox_make_default_load_voice_model_options');
     final load = _lib.lookupFunction<_LoadModelN, _LoadModelD>('voicevox_synthesizer_load_voice_model');
-    using((arena) {
+    final id = using((arena) {
       final out = arena<Pointer<Void>>();
       _check('voice_model_file_open', open(vvmPath.toNativeUtf8(allocator: arena), out));
       try {
+        final idBuf = arena<Uint8>(16);
+        idOf(out.value, idBuf);
         final opts = makeLoad();
         opts.onExisting = 2; // skip if already loaded
         _check('load_voice_model', load(_syn, out.value, opts));
+        return Uint8List.fromList(idBuf.asTypedList(16));
       } finally {
         del(out.value);
       }
     });
-    _loaded.add(vvmPath);
+    _loaded[vvmPath] = id;
+    while (_loaded.length > maxLoaded) {
+      _unload(_loaded.keys.first);
+    }
   }
+
+  void _unload(String vvmPath) {
+    final id = _loaded.remove(vvmPath);
+    if (id == null) return;
+    final unload = _lib.lookupFunction<_UnloadN, _UnloadD>('voicevox_synthesizer_unload_voice_model');
+    using((arena) {
+      final p = arena<Uint8>(16);
+      p.asTypedList(16).setAll(0, id);
+      final rc = unload(_syn, p);
+      // ignore: avoid_print
+      if (rc != 0) print('voicevox: unload $vvmPath failed: ${_err(rc)}');
+    });
+  }
+
+  /// Unloads every model but the [keep] most recently used (memory pressure: keep = 0 or 1).
+  void trimTo(int keep) {
+    while (_loaded.length > keep) {
+      _unload(_loaded.keys.first);
+    }
+  }
+
+  void unloadAll() => trimTo(0);
 
   /// AudioQuery JSON for [text] (camelCase keys, VOICEVOX ENGINE compatible).
   Map<String, dynamic> audioQuery(String text, int style) {

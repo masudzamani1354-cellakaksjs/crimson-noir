@@ -155,20 +155,29 @@ export class Router {
   /** Failed attempts during this request (privacy-safe; returned to the app as `router_events`). */
   events: RouterEvent[] = [];
   private sleep: (ms: number) => Promise<void>;
-  private state: RouterState | null = null;
-  private usage: UsageDoc | null = null;
+  private state: Promise<RouterState> | null = null;
+  private usage: Promise<UsageDoc> | null = null;
   constructor(private d: RouterDeps) {
     this.sleep = d.sleep ?? realSleep;
   }
 
-  async exhaustedNow(): Promise<RouterState> {
-    if (!this.state) this.state = await loadRouterState(this.d.kv);
-    return this.state;
+  /**
+   * Start reading the router state and the usage doc from KV now, side by side (and alongside the caller's own
+   * reads such as the translation cache), instead of one after the other on the first model call. Both loaders
+   * never throw (they fall back to empty docs), so an unawaited prefetch cannot become an unhandled rejection.
+   */
+  prefetch(): this {
+    void this.exhaustedNow();
+    void this.usageDoc();
+    return this;
   }
 
-  private async usageDoc(): Promise<UsageDoc> {
-    if (!this.usage) this.usage = await loadUsage(this.d.kv);
-    return this.usage;
+  exhaustedNow(): Promise<RouterState> {
+    return (this.state ??= loadRouterState(this.d.kv));
+  }
+
+  private usageDoc(): Promise<UsageDoc> {
+    return (this.usage ??= loadUsage(this.d.kv));
   }
 
   /** Models allowed on this router's endpoint (scarce models serve only "translate" by default). */

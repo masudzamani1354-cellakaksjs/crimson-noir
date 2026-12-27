@@ -112,36 +112,29 @@ class _DictionaryBodyState extends State<_DictionaryBody> {
       return;
     }
     final db = widget.db;
-    final sections = <_Section>[];
-    var kanji = const <KanjiInfo>[];
-    try {
-      if (DictDb.hasPersian(q)) {
-        final fa = normalizePersian(q);
-        final cached = db.summaries(widget.user.searchPersianCache(fa));
-        if (cached.isNotEmpty) sections.add(_Section('از معنی‌های فارسی ذخیره‌شده', cached));
-        final lemmas = ReadingResolver.instanceOrNull?.lemmasForGloss(fa) ?? const <String>[];
-        final seen = {for (final e in cached) e.id};
-        final viaReadings = db.searchCandidates(lemmas).where((e) => seen.add(e.id)).toList();
-        if (viaReadings.isNotEmpty) sections.add(_Section('از معنی خوانش‌ها', viaReadings));
-        kanji = db.searchKanji(fa, limit: 40);
-        final single = db.searchCandidates([for (final k in kanji.take(12)) k.literal]).where((e) => seen.add(e.id)).toList();
-        if (single.isNotEmpty) sections.add(_Section('واژه‌های تک‌کانجی با این معنی', single));
-      } else if (DictDb.hasJapanese(q)) {
-        sections.add(_Section('ژاپنی', db.searchJapanese(q)));
-      } else {
-        final ro = db.searchRomaji(q);
-        if (ro.isNotEmpty) sections.add(_Section('از روماجی', ro, note: romajiToHiragana(q)));
-        final en = db.searchEnglish(q);
-        final seen = {for (final e in ro) e.id};
-        final enOnly = en.where((e) => !seen.contains(e.id)).toList();
-        if (enOnly.isNotEmpty) sections.add(_Section('از معنی انگلیسی', enOnly));
+    // the user's own stores are small and answered here; the dictionary scan runs in the background
+    var cachedIds = const <int>[];
+    var lemmas = const <String>[];
+    if (DictDb.hasPersian(q)) {
+      final fa = normalizePersian(q);
+      try {
+        cachedIds = widget.user.searchPersianCache(fa);
+        lemmas = ReadingResolver.instanceOrNull?.lemmasForGloss(fa) ?? const <String>[];
+      } catch (e) {
+        debugPrint('dictionary search (own stores) failed: $e');
       }
-    } catch (e) {
-      debugPrint('dictionary search failed: $e');
     }
-    setState(() {
-      _sections = sections;
-      _kanji = kanji;
+    final Future<DictSearchResult> run = db.isReady
+        ? dictSearchInBackground(db, q, cachedFaIds: cachedIds, readingLemmas: lemmas)
+        : Future.value((sections: const <DictSearchSection>[], kanji: const <KanjiInfo>[]));
+    run.then((r) {
+      if (id != _searchId || !mounted) return; // a newer keystroke won: drop this stale result
+      setState(() {
+        _sections = [for (final s in r.sections) _Section(s.title, s.items, note: s.note)];
+        _kanji = r.kanji;
+      });
+    }, onError: (Object e) {
+      debugPrint('dictionary search failed: $e');
     });
     if (askAi && DictDb.hasPersian(q)) unawaited(_searchPersianAi(q, id));
   }

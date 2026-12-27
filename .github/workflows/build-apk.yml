@@ -308,12 +308,15 @@ jobs:
           path: dist/
           retention-days: 3
 
+      # only main may move "latest" / overwrite the Release users download (a workflow_dispatch on a branch must not)
       - name: Move "latest" tag to this commit
+        if: github.ref == 'refs/heads/main'
         run: |
           git tag -f latest
           git push -f origin refs/tags/latest
 
       - name: Create / update GitHub Release "latest"
+        if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest

@@ -1,5 +1,7 @@
 package com.crimsonnoir.crimson_noir
 
+import android.app.ActivityManager
+import android.content.Context
 import android.graphics.Rect
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
@@ -29,5 +31,27 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+        // Device tier for the Dart side (lib/core/device_tier.dart): API level, RAM, low-RAM flag, ABIs.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/device").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "info" -> {
+                    val am = getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
+                    val mi = ActivityManager.MemoryInfo()
+                    am.getMemoryInfo(mi)
+                    result.success(
+                        mapOf(
+                            "sdkInt" to Build.VERSION.SDK_INT,
+                            "totalMemMb" to (mi.totalMem / (1024L * 1024L)).toInt(),
+                            "lowRam" to am.isLowRamDevice,
+                            "abis" to Build.SUPPORTED_ABIS.toList(),
+                            "cores" to Runtime.getRuntime().availableProcessors(),
+                        )
+                    )
+                }
+                else -> result.notImplemented()
+            }
+        }
+        // Memory pressure (onTrimMemory) reaches Dart through Flutter's own system channel
+        // (WidgetsBindingObserver.didHaveMemoryPressure → lib/core/memory_guard.dart).
     }
 }

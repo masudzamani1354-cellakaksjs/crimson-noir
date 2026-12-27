@@ -15,6 +15,9 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../core/api/api_client.dart';
+import '../core/device_tier.dart';
+import '../core/memory_guard.dart';
+import '../core/off_main.dart';
 import 'audio_cache.dart';
 import '../features/readings/mecari/mecari_device.dart' show Mecari;
 import '../features/readings/mecari/mecari_models.dart';
@@ -118,33 +121,57 @@ class ClipInfo {
 class ClipLibrary {
   final Map<String, ClipInfo> _m = {};
   bool _loaded = false;
+  Future<void>? _loading;
 
-  Future<void> load([AssetBundle? bundle]) async {
-    if (_loaded) return;
-    final b = bundle ?? rootBundle;
+  /// Loads the clip indexes once; concurrent callers share the same load (audit 2026-12-27: several screens asked at
+  /// start-up and each decoded every index again), and the JSON is decoded off the UI thread.
+  Future<void> load([AssetBundle? bundle]) {
+    if (_loaded) return Future.value();
+    return _loading ??= _load(bundle ?? rootBundle).whenComplete(() => _loading = null);
+  }
+
+  Future<void> _load(AssetBundle b) async {
+    final raws = <String>[];
     for (final name in const ['kana', 'phrasebook', 'dialogues', 'grammar', 'preview']) {
       try {
-        final j = jsonDecode(await b.loadString('assets/audio/index_$name.json')) as Map<String, dynamic>;
-        for (final e in j.entries) {
-          final v = (e.value as Map).cast<String, dynamic>();
-          _m[e.key] = ClipInfo(
-            'audio/${v['file']}',
-            [for (final m in v['moras'] as List) ((m as List)[0] as String, (m[1] as num).toInt(), (m[2] as num).toInt())],
-            (v['ms'] as num?)?.toInt() ?? 0,
-            v['slot'] as String? ?? '',
-            v['emotion'] as String? ?? 'neutral',
-            v['effect'] as String?,
-          );
-        }
+        raws.add(await b.loadString('assets/audio/index_$name.json', cache: false));
       } catch (_) {
         /* an index may be missing in a partial build */
       }
     }
+    final parsed = await _parseClipIndexesInBackground(raws);
+    _m.addAll(parsed);
     _loaded = true;
   }
 
   ClipInfo? operator [](String id) => _m[id];
   int get length => _m.length;
+}
+
+Future<Map<String, ClipInfo>> _parseClipIndexesInBackground(List<String> raws) =>
+    OffMain.run(() => _parseClipIndexes(raws), debugName: 'cn-clips');
+
+Map<String, ClipInfo> _parseClipIndexes(List<String> raws) {
+  final out = <String, ClipInfo>{};
+  for (final raw in raws) {
+    try {
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      for (final e in j.entries) {
+        final v = (e.value as Map).cast<String, dynamic>();
+        out[e.key] = ClipInfo(
+          'audio/${v['file']}',
+          [for (final m in v['moras'] as List) ((m as List)[0] as String, (m[1] as num).toInt(), (m[2] as num).toInt())],
+          (v['ms'] as num?)?.toInt() ?? 0,
+          v['slot'] as String? ?? '',
+          v['emotion'] as String? ?? 'neutral',
+          v['effect'] as String?,
+        );
+      }
+    } catch (_) {
+      /* a malformed index is skipped */
+    }
+  }
+  return out;
 }
 
 const Map<String, String> _geminiStyle = {
@@ -206,7 +233,8 @@ class VoiceService extends ChangeNotifier {
   bool Function(String vvm)? engineWarmOverride;
 
   /// Final audio (effects applied) of recent plays, keyed by voice + text + prosody + effects.
-  final AudioLru memCache = AudioLru();
+  /// Sized by the device tier (half on 2–3 GB phones); dropped entirely under memory pressure (MemoryGuard).
+  final AudioLru memCache = AudioLru(maxEntries: DeviceTier.I.scaled(96), maxBytes: DeviceTier.I.scaled(24 << 20, min: 4 << 20));
   DiskAudioCache? _disk;
 
   /// Time to first sound of the last play (speak() → player start), for logs and tests.
@@ -233,7 +261,9 @@ class VoiceService extends ChangeNotifier {
     _instance = s;
     // keep the chosen on-device voice warm: load the engine + model now and whenever the voice changes
     s.prefs.addListener(s._onPrefs);
-    unawaited(s.warmUp());
+    // low tier: the model loads on the first play instead of at start-up (keeps start-up and RAM light)
+    if (DeviceTier.I.warmUpVoiceAtStart) unawaited(s.warmUp());
+    MemoryGuard.I.register('voice-audio', s.memCache.clear);
     return s;
   }
 
@@ -646,6 +676,9 @@ class VoiceService extends ChangeNotifier {
       return false;
     }
     if (gen != _gen) return true;
+    // the logs describe the LAST chunked play only (a 7-hour session used to keep every piece it ever played)
+    chunkLog.clear();
+    engineLog.clear();
     final lock = first.src;
     Future<_Piece> make(int i) => _synthPiece(chunks[i], r, sel, slot, rate, engine, only: lock);
     final starts = <int>[0];
@@ -768,7 +801,7 @@ class VoiceService extends ChangeNotifier {
     final disk = await _diskCache();
     final plan = await readingPlan(text);
     final key = audioKey(['voicevox-world', 'mix', text, plan.kanaText, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
-    final hit = disk?.read(key);
+    final hit = await disk?.read(key);
     if (hit != null) return VvResult(hit.wav, hit.moras);
     final r = await VoicevoxDevice.instance.ttsMix(text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr, kanaText: plan.kanaText, expected: plan.expected);
     unawaited(disk?.write(key, CachedAudio(r.wav, r.moras)));
@@ -799,7 +832,7 @@ class VoiceService extends ChangeNotifier {
     final disk = await _diskCache();
     final plan = await readingPlan(text);
     final key = audioKey(['voicevox', text, plan.kanaText, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
-    final hit = disk?.read(key);
+    final hit = await disk?.read(key);
     if (hit != null) return VvResult(hit.wav, hit.moras);
     final o = engineTtsOverride;
     final r = o != null ? await o(text, style, vvm, pr) : await VoicevoxDevice.instance.tts(text, style, vvm, pr, kanaText: plan.kanaText, expected: plan.expected);
@@ -813,17 +846,19 @@ class VoiceService extends ChangeNotifier {
   /// every 20th after, so the folders never grow without bound (and lookups never slow down).
   static const onlineCacheMaxFiles = 300, onlineCacheMaxBytes = 40 << 20;
   void _pruneOnline(Directory dir) {
-    if (_onlineWrites++ % 20 == 0) pruneAudioDir(dir, maxFiles: onlineCacheMaxFiles, maxBytes: onlineCacheMaxBytes);
+    if (_onlineWrites++ % 20 == 0) {
+      unawaited(pruneAudioDirInBackground(dir, maxFiles: onlineCacheMaxFiles, maxBytes: onlineCacheMaxBytes));
+    }
   }
 
   Future<Uint8List> _gemini(String text, VoiceSlot slot, String emotion, String model, String lang) async {
     final dir = Directory(p.join((await getTemporaryDirectory()).path, 'tts'));
-    if (!dir.existsSync()) dir.createSync(recursive: true);
+    await dir.create(recursive: true);
     final key = sha1.convert(utf8.encode(['gemini', text, slot.geminiVoice, emotion, model, lang].join('|'))).toString();
     final f = File(p.join(dir.path, '$key.wav'));
     final mem = memCache.get('gemini:$key');
     if (mem != null) return mem.wav;
-    if (f.existsSync()) return f.readAsBytes();
+    if (await f.exists()) return f.readAsBytes();
     final j = await api!.tts({'text': text, 'voice': slot.geminiVoice ?? 'ja-jp-assistant-4', 'style': _geminiStyle[emotion] ?? '', 'model': model, 'lang': lang});
     final bytes = base64Decode(j['audio_b64'] as String);
     // a provider that silently left words out is not cached, and the caller falls back to a full engine
@@ -839,7 +874,7 @@ class VoiceService extends ChangeNotifier {
     if (mem != null) return mem.wav;
     final dir = Directory(p.join((await getTemporaryDirectory()).path, 'edge'));
     final f = File(p.join(dir.path, '$key.mp3'));
-    if (f.existsSync()) return f.readAsBytes();
+    if (await f.exists()) return f.readAsBytes();
     final j = await (api! as NeuralVoiceApi).ttsNeural({'text': text, 'voice': voice, 'rate': ((rate - 1) * 100).round()});
     final bytes = base64Decode(j['audio_b64'] as String);
     // MP3 at 48 kbit/s: a reply far too short for the text means words were dropped → fall back, never cache it
@@ -847,7 +882,7 @@ class VoiceService extends ChangeNotifier {
     memCache.put(key, CachedAudio(bytes, const []));
     unawaited(() async {
       try {
-        if (!dir.existsSync()) dir.createSync(recursive: true);
+        await dir.create(recursive: true);
         await f.writeAsBytes(bytes);
         _pruneOnline(dir);
       } catch (_) {}

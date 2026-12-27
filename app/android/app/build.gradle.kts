@@ -18,9 +18,10 @@ android {
 
     defaultConfig {
         applicationId = "com.crimsonnoir.app"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://flutter.dev/to/review-gradle-config.
-        minSdk = 23
+        // Android 7.0 (API 24) is the floor: Flutter 3.50's engine (flutter.minSdkVersion = 24) and the
+        // shared_preferences / url_launcher / video_player / record / webview Android plugins all require 24,
+        // so Android 6 and older cannot run this app (audit 2026-12-27).
+        minSdk = 24
         targetSdk = flutter.targetSdkVersion
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)

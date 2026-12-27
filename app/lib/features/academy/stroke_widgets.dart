@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/gestures.dart';
 
 import '../../app/theme.dart';
+import '../../core/device_tier.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../dictionary/dict_db.dart';
 import 'stroke_engine.dart';
@@ -16,12 +17,25 @@ class StrokeTemplate {
   final List<ParsedStroke> strokes;
   List<List<Offset>> get polylines => [for (final s in strokes) s.points];
 
+  /// Parsed outlines kept, least recently used first (audit 2026-12-27: unbounded, 3000 kanji opened in a long
+  /// session added ~55 MB; capped at 160, halved on low-RAM phones, dropped under memory pressure).
   static final Map<String, StrokeTemplate?> _cache = {};
+  static int maxCached = DeviceTier.I.scaled(160, min: 40);
+
   static StrokeTemplate? of(String ch) {
-    if (_cache.containsKey(ch)) return _cache[ch];
+    if (_cache.containsKey(ch)) {
+      final hit = _cache.remove(ch);
+      return _cache[ch] = hit; // most recently used last
+    }
     final s = DictDb.instance.strokes(ch);
+    while (_cache.length >= maxCached) {
+      _cache.remove(_cache.keys.first);
+    }
     return _cache[ch] = s == null ? null : StrokeTemplate(s);
   }
+
+  static int get cachedCount => _cache.length;
+  static void clearCache() => _cache.clear();
 }
 
 /// Square writing-paper background: border, dashed centre cross.
