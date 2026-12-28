@@ -12,7 +12,7 @@
 //                                    which CrimsonNoirApp installs; falls back to AppSideController.I.value)
 //   tr(fa, ja)                     — the label for the current side (plain strings; use rb() for furigana)
 //   rb('辞書', 'じしょ')              — '辞書《じしょ》' ruby markup: Text widgets show it as 辞書（じしょ）via
-//                                    plainRuby(); RubyText (core/widgets) can draw real furigana
+//                                    plainRuby(); RubyLabel (core/widgets/ruby_label.dart) draws real furigana
 //   SideFeatures.register(SideFeature(...)) — a feature declares which side(s) it belongs to, its route, where it
 //                                    shows (home / academy / nav) and its titles per side. Home, Academy and the
 //                                    router read SideFeatures.forSide(side, place). A route registered only for the
@@ -140,7 +140,7 @@ String trp(String fa, String ja) => plainRuby(tr(fa, ja));
 /// Japanese on the Japanese-speaker side (kJaCatalog, ruby rendered as 漢字（かな）). Unknown labels pass through.
 String loc(String fa) => isJaSide ? plainRuby(kJaCatalog[fa] ?? fa) : fa;
 
-/// [loc] keeping ruby markup (for RubyText).
+/// [loc] keeping ruby markup (for RubyLabel).
 String locRuby(String fa) => isJaSide ? (kJaCatalog[fa] ?? fa) : fa;
 
 /// Sizes and clock times in the Japanese-side strings (Latin digits).

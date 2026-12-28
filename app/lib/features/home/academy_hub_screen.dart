@@ -13,6 +13,7 @@ import '../../core/off_main.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../study/study_entry.dart';
+import '../learn/learn_hub_section.dart';
 import '../voice/content.dart';
 import '../../core/widgets/ruby_label.dart';
 
@@ -127,6 +128,7 @@ class AcademyHubScreen extends StatelessWidget {
           const SizedBox(height: 10),
           // learning tools (split translation, furigana, deep meaning, flashcards, tone lab, sentence DNA)
           const LearnToolsSection(),
+          LearnHubSection(start: i + 4),
           const SizedBox(height: 4),
           const GoldNote(text: 'داده‌های ترتیب خطوط از KanjiVG است و بدون اینترنت کار می‌کند. صدای مثال‌ها همراه برنامه است؛ صدای انتخابی شما (آیکن بلندگو) برای همه‌ی بخش‌ها به کار می‌رود.'),
         ],
@@ -330,6 +332,9 @@ class _JaAcademy extends StatelessWidget {
               subtitle: f.subtitleJa,
               onTap: () => f.push ? context.push(f.route) : context.go(f.route),
             ).stagger(k + 1),
+          const SizedBox(height: 10),
+          // the Persian course (alphabet, writing, grammar, prepositions, taarof, culture, tests): this side only
+          LearnHubSectionJa(start: fs.length + 1),
         ],
       ),
     );

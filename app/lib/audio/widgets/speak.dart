@@ -275,8 +275,13 @@ class KaraokeBlock extends StatelessWidget {
     );
   }
 
+  // Bundled content brings its own exact tokens: their romaji is shown as is (never the engine's guess over it).
   Widget _plain(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-    JaWithRomajiPlain(japanese, jaSize: jaSize, romajiSize: romajiSize),
+    if (tokens != null) ...[
+      Directionality(textDirection: TextDirection.ltr, child: JaText(japanese, size: jaSize)),
+      _romajiLine(tokens!, -1),
+    ] else
+      JaWithRomajiPlain(japanese, jaSize: jaSize, romajiSize: romajiSize),
     if (persian != null) FaText(persian!, size: faSize, color: CN.text.withValues(alpha: 0.85)),
   ]);
 

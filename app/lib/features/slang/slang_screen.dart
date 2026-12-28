@@ -280,10 +280,10 @@ class _SlangScreenState extends State<SlangScreen> {
   }
 }
 
-/// A label in the slang screens: Japanese with ruby markup is drawn by [RubyText] (kanji stay tight, readings
+/// A label in the slang screens: Japanese with ruby markup is drawn by [RubyLabel] (kanji stay tight, readings
 /// above); anything else (Persian, plain Japanese) is a plain Text.
 Widget slangLabel(String t, {Key? key, double size = 13, FontWeight? weight, Color? color}) => rubyPieces(t).any((p) => p.$2 != null)
-    ? RubyText(t, key: key, size: size, weight: weight, color: color)
+    ? RubyLabel(t, key: key, style: JaText.style(size: size, weight: weight ?? FontWeight.w500, color: color).copyWith(height: 1.5))
     : Text(t, key: key, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.5));
 
 /// Entrance (fade + rise) for the first screenful of a list, delayed by its index. Unlike flutter_animate's delay
@@ -422,7 +422,7 @@ class _PackHeader extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(pack.lang == 'ja' ? tr('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', '${pack.entries.length} 個中 ${shown} 個・バージョン ${pack.version}') : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
             pack.noticeIsJa
-                ? RubyText(pack.notice, size: 12, color: CN.textDim)
+                ? RubyLabel(pack.notice, style: JaText.style(size: 12, color: CN.textDim).copyWith(height: 1.5))
                 : Text(pack.notice, style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
           ]),
         ),
@@ -609,12 +609,12 @@ class SlangDetail extends StatelessWidget {
             key: const Key('slang-literal'),
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
             decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(12), border: Border.all(color: CN.border)),
-            child: ja ? faText('«${e.literal}»', size: 15) : RubyText(e.literalRuby.isEmpty ? e.literal : e.literalRuby, size: 15, color: CN.textDim),
+            child: ja ? faText('«${e.literal}»', size: 15) : RubyLabel(e.literalRuby.isEmpty ? e.literal : e.literalRuby, style: JaText.style(size: 15, color: CN.textDim).copyWith(height: 1.5)),
           ),
         ],
         label(e.literal.isNotEmpty ? (ja ? tr('معنی واقعی', '本当の意味') : '本当《ほんとう》の意味《いみ》') : (ja ? tr('معنی', '意味') : '意味')),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Expanded(child: ja ? faText(e.meaning, size: 16) : RubyText(e.meaningRuby.isEmpty ? e.meaning : e.meaningRuby, size: 16)),
+          Expanded(child: ja ? faText(e.meaning, size: 16) : RubyLabel(e.meaningRuby.isEmpty ? e.meaning : e.meaningRuby, style: JaText.style(size: 16).copyWith(height: 1.5))),
           if (ja) FaSpeakButton(e.meaning, size: 30) else SpeakButton(size: 30, request: () => slangJa(e, e.meaning, 'm')),
         ]),
         if (e.section != 'slang') _EquivBox(entry: e, ja: ja),
@@ -625,12 +625,12 @@ class SlangDetail extends StatelessWidget {
           decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(14), border: Border.all(color: CN.border)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: ja ? RubyText(e.exJaRuby.isEmpty ? e.exWord : e.exJaRuby, size: 17) : faText(e.exWord, size: 16)),
+              Expanded(child: ja ? RubyLabel(e.exJaRuby.isEmpty ? e.exWord : e.exJaRuby, style: JaText.style(size: 17).copyWith(height: 1.5)) : faText(e.exWord, size: 16)),
               ja ? SpeakButton(size: 34, request: () => slangJa(e, e.exWord, 'ex')) : FaSpeakButton(e.exWord, size: 34),
             ]),
             const SizedBox(height: 8),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Expanded(child: ja ? faText(e.exGloss) : RubyText(e.exJaRuby.isEmpty ? e.exGloss : e.exJaRuby, size: 15)),
+              Expanded(child: ja ? faText(e.exGloss) : RubyLabel(e.exJaRuby.isEmpty ? e.exGloss : e.exJaRuby, style: JaText.style(size: 15).copyWith(height: 1.5))),
               ja ? FaSpeakButton(e.exGloss, size: 30) : SpeakButton(size: 30, request: () => slangJa(e, e.exGloss, 'exg')),
             ]),
             const SizedBox(height: 6),
@@ -737,79 +737,6 @@ String readingCheckFa(String code) => switch (code) {
 String eraBasisFa(SlangEntry e) => e.isDated
     ? tr('واژه‌نامه‌ی JMdict این را قدیمی می‌داند؛ امروز کم شنیده می‌شود.', 'JMdict ではこれは古い言葉です。今はあまり聞きません。')
     : tr('واژه‌نامه‌ی JMdict آن را قدیمی ندانسته؛ یعنی هنوز به کار می‌رود.', 'JMdict では古い言葉とされていません。今も使われています。');
-
-/// Japanese text with small furigana above the harder kanji (markup «口説《くど》く», see slang_model.dart). Text
-/// without markup is a plain Text, so long lists stay cheap.
-class RubyText extends StatelessWidget {
-  const RubyText(this.markup, {super.key, this.size = 16, this.color, this.weight});
-  final String markup;
-  final double size;
-  final Color? color;
-  final FontWeight? weight;
-  @override
-  Widget build(BuildContext context) {
-    final base = JaText.style(size: size, color: color ?? CN.text, weight: weight ?? FontWeight.w500).copyWith(height: 1.3);
-    final pieces = rubyPieces(markup);
-    if (pieces.every((p) => p.$2 == null)) return Text(markup, style: base);
-    final rs = (size * 0.5).clamp(9.0, 13.0);
-    final rubyStyle = JaText.style(size: rs, color: CN.accentText).copyWith(height: 1.0);
-    final rh = rs * 1.15;
-    final scaler = MediaQuery.textScalerOf(context);
-    double widthOf(String t, TextStyle st) {
-      final tp = TextPainter(text: TextSpan(text: t, style: st), textDirection: TextDirection.ltr, textScaler: scaler, maxLines: 1)..layout();
-      final w = tp.width;
-      tp.dispose();
-      return w;
-    }
-
-    // Every character is a cell (empty ruby line or its reading) so the line keeps one baseline, as FuriganaText.
-    // A cell is exactly as wide as its base text: the reading sits centred above it and may overhang its
-    // neighbours by up to half a character on each side (shrunk to fit beyond that), so the kanji of a word
-    // never drift apart («言葉», not «言 葉»).
-    Widget cell(String b, String? r) {
-      if (r == null) {
-        return Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(height: rh), Text(b, style: base)]);
-      }
-      final bw = widthOf(b, base);
-      final maxRuby = bw + size * scaler.scale(1);
-      final rw = widthOf(r, rubyStyle);
-      Widget ruby = Text(r, key: const Key('ruby'), style: rubyStyle, maxLines: 1, softWrap: false);
-      if (rw > maxRuby) ruby = SizedBox(width: maxRuby, child: FittedBox(fit: BoxFit.scaleDown, child: ruby));
-      return SizedBox(
-        width: bw,
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          SizedBox(height: rh, width: bw, child: OverflowBox(minWidth: 0, maxWidth: maxRuby, child: Center(child: ruby))),
-          Text(b, style: base, maxLines: 1, softWrap: false, overflow: TextOverflow.visible),
-        ]),
-      );
-    }
-
-    // neighbouring readings of one word («無《む》修《しゅう》正《せい》») become one cell, so the word never splits
-    final merged = <(String, String?)>[];
-    for (final p in pieces) {
-      if (p.$2 != null && merged.isNotEmpty && merged.last.$2 != null) {
-        merged[merged.length - 1] = ('${merged.last.$1}${p.$1}', '${merged.last.$2}${p.$2}');
-      } else {
-        merged.add(p);
-      }
-    }
-    final spans = <InlineSpan>[];
-    for (final (b, r) in merged) {
-      if (r == null) {
-        for (final ch in b.characters) {
-          spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(ch, null)));
-        }
-      } else {
-        spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(b, r)));
-      }
-    }
-    return Semantics(
-      label: stripRuby(markup),
-      excludeSemantics: true,
-      child: Directionality(textDirection: TextDirection.ltr, child: Text.rich(TextSpan(style: base, children: spans), textAlign: TextAlign.left)),
-    );
-  }
-}
 
 /// Multiple-choice drill over a pack (or one category): headword → meaning and meaning → headword, 10 questions,
 /// audio on every question.

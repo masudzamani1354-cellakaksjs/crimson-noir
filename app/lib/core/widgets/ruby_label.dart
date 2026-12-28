@@ -2,8 +2,17 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
 import '../mode/app_side.dart';
+import 'bidi_text.dart';
 
 final _rubyRe = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々]+)《([^》]+)》');
+final _persian = RegExp(r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]');
+final _japanese = RegExp(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]');
+
+// One cell each: a Persian phrase (words joined by spaces/ZWNJ, with its own ، ؛ ! ? .), a Latin word or number,
+// a run of spaces, or any other single character (kana/kanji wrap anywhere).
+final _plainPiece = RegExp(
+    r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff](?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u200c\u064b-\u0652]|[ ][\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff])*|[A-Za-z0-9.,:%+\-_/@\u00c0-\u024f\u1e00-\u1eff]+|\s+|.',
+    unicode: true);
 
 /// A UI label that may carry ruby markup 漢字《かな》 (the Japanese side's strings, see [tr] / [rb]): the reading is
 /// drawn small ABOVE the kanji, not as （かな） after it. Text without markup (every Persian-side label) is a plain
@@ -27,6 +36,13 @@ class RubyLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (!hasRuby(markup)) {
+      // A (mostly) Japanese sentence quoting Persian («「قابل نداره」と言いました»): the Persian run is isolated so the brackets
+      // and spaces around it stay where they were typed. Labels without such a mix are a plain Text, as before.
+      if (_persian.hasMatch(markup) && _japanese.hasMatch(markup) &&
+          (Directionality.maybeOf(context) != TextDirection.rtl || _japanese.allMatches(markup).length >= _persian.allMatches(markup).length)) {
+        return Text(bidiIsolate(markup, base: TextDirection.ltr),
+            textDirection: TextDirection.ltr, semanticsLabel: markup, style: style, maxLines: maxLines, overflow: overflow, textAlign: textAlign, softWrap: softWrap);
+      }
       return Text(markup, style: style, maxLines: maxLines, overflow: overflow, textAlign: textAlign, softWrap: softWrap);
     }
     final base = DefaultTextStyle.of(context).style.merge(style);
@@ -62,9 +78,17 @@ class RubyLabel extends StatelessWidget {
     }
     final spans = <InlineSpan>[];
     void plainRun(String s) {
-      for (final m in RegExp(r'[A-Za-z0-9.,:%+\-_/@]+|\s+|.', unicode: true).allMatches(s)) {
+      for (final m in _plainPiece.allMatches(s)) {
         final t = m[0]!;
-        spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(t, null)));
+        if (_persian.hasMatch(t)) {
+          // a Persian phrase is one cell laid out right to left, so its letters join and its words keep their order
+          spans.add(WidgetSpan(
+            alignment: PlaceholderAlignment.bottom,
+            child: Padding(padding: EdgeInsets.only(top: rh), child: Text(t, style: line, maxLines: 1, softWrap: false, textDirection: TextDirection.rtl)),
+          ));
+        } else {
+          spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(t, null)));
+        }
       }
     }
 
