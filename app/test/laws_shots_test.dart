@@ -89,6 +89,12 @@ void main() {
             builder: (c, child) => Directionality(textDirection: ja ? TextDirection.ltr : TextDirection.rtl, child: child!),
             home: ja ? const LawsScreenJa() : const LawsScreen(),
           ));
+          // PackBuilder's load does real file I/O: let it finish outside the fake clock
+          for (var i = 0; i < 20 && find.byKey(const Key('laws-list')).evaluate().isEmpty; i++) {
+            await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+            await t.pump();
+          }
+          expect(find.byKey(const Key('laws-list')), findsOneWidget);
           await frames(t, 15);
           await save(t, '${side}_phone_${tag}_1_list');
           // a category

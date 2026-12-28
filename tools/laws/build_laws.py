@@ -177,6 +177,8 @@ def validate(sources, cats, entries) -> list[str]:
         if ss and not any(sources.get(s, {}).get('official') for s in ss):
             errs.append(f'{w}: needs at least one official source')
         _text(e.get('refs'), f'{w}.refs', errs)
+        if e.get('country') == 'ir' and re.search('[\u0600-\u06FF]', str(e.get('refs') or '')):
+            errs.append(f'{w}.refs: Iran entries are shown on the Japanese side, so refs must be written in Japanese')
         main, other = ('fa', 'ja') if c == 'jp' else ('ja', 'fa')
         m = e.get(main) or {}
         for k in ('title', 'summary', 'example'):
