@@ -78,6 +78,8 @@ def startup_line(st, meta):
             bits.append(f"main() → intro on screen {meta['first_frame_ms']} ms, intro done {meta.get('intro_done_ms')} ms")
         if meta.get("max_rss_mb"):
             bits.append(f"tour max RSS {meta['max_rss_mb']} MB")
+        if meta.get("skipped"):
+            bits.append(f"time budget {meta.get('budget_min')} min reached: {len(meta['skipped'])} screens skipped")
     return "; ".join(bits)
 
 
