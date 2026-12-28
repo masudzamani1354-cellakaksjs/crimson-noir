@@ -15,6 +15,8 @@ import '../features/reports/reports_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/slang/slang_screen.dart';
 import '../features/laws/laws_screen.dart';
+import '../features/assistant/assistant_logic.dart' show AssistantContext;
+import '../features/assistant/assistant_screen.dart';
 import '../features/translation_details/translation_details_screen.dart';
 import '../features/translator/translator_screen.dart';
 import '../features/vocabulary/vocabulary_screen.dart';
@@ -170,6 +172,9 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     // «قوانین ژاپن» (Persian side) / 「イランの法律」 (Japanese side): two separate screens, two packs.
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/laws', pageBuilder: (c, s) => _fadePage(s, const LawsScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/ja/laws', pageBuilder: (c, s) => _fadePage(s, const LawsScreenJa())),
+    // «هوش مصنوعی» (Persian side) / 「AIアシスタント」 (Japanese side): separate screens; extra = an item to ask about.
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/ai', pageBuilder: (c, s) => _fadePage(s, AssistantScreen(initialContext: s.extra is AssistantContext ? s.extra as AssistantContext : null))),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/ja/ai', pageBuilder: (c, s) => _fadePage(s, AssistantScreenJa(initialContext: s.extra is AssistantContext ? s.extra as AssistantContext : null))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/kinaye', pageBuilder: (c, s) => _fadePage(s, const SlangScreen(section: 'kinaye'))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/proverbs', pageBuilder: (c, s) => _fadePage(s, const SlangScreen(section: 'proverb'))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),

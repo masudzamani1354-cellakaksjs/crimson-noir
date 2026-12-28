@@ -1,0 +1,274 @@
+// POST /v1/assistant — «هوش مصنوعی» / 「AI」: a helper that answers ONLY about this app's subjects
+// (Japanese ⇄ Persian language, translation, grammar, readings, kanji, slang / کنایه / proverbs, culture and
+// etiquette, the everyday-laws content, study help and quizzes, how to use the app). It is not a general chatbot:
+// an off-topic question gets a short, fixed, polite refusal in the side's language that says what it can do.
+//
+//   in:  { message, side: "fa"|"ja" (the user's side = answer language),
+//          history?: [{ role: "user"|"ai", text }]   (recent turns, oldest first; ≤ ASSISTANT_LIMITS.maxTurns),
+//          summary?: string                          (rolling memory of older turns, made earlier by this endpoint),
+//          summary_update?: { previous, turns: [{ role, text }] }  (older turns to fold into a new summary),
+//          context?: { kind: "dictionary"|"slang"|"kinaye"|"proverb"|"law"|"other", title, text } }  (item opened from
+//          a dictionary entry / slang detail / laws detail)
+//   out: { reply, off_topic, refused?: "slur", words: [{ text, reading? }], readings_source: "ai", summary?,
+//          side, ai: true, label, label_fa, label_ja, cached, provider }
+//
+// Japanese in a reply carries furigana as 漢字《かな》 so the app draws it with RubyLabel. Those readings come from
+// the model: they are labelled AI and the app cross-checks them against its own dictionary (never shown as verified).
+// No censorship within scope (slang, swear words, sexual vocabulary explained plainly), with two product exceptions:
+// ethnic/religious slurs are not explained, and there are no step-by-step drug/tobacco use instructions or doses.
+// Text model only (the router's Gemini/Gemma text cascade), never TTS. KV cache under asst:* (never cfg:*).
+// When every model is out of today's free quota: 429 with reset_at and an honest message (never "unlimited").
+import { LIMITS } from "./config";
+import type { KVLike } from "./env";
+import { errorBody, KINDS, makeError } from "./errors";
+import { asArray, asString, parseModelJson } from "./jsonparse";
+import { normalizePersian } from "./persian";
+import type { Prompt } from "./providers/types";
+import { Router, RouterError } from "./router";
+import { kvWritesToday, recordKvWrite } from "./stats";
+import type { Result } from "./translate";
+import { UNCENSORED_RULE } from "./uncensored";
+import { nextPacificMidnight, sha256Hex } from "./util";
+
+export const ASSISTANT_VERSION = "a1";
+export const ASSISTANT_CACHE_PREFIX = "asst:";
+export const ASSISTANT_LIMITS = {
+  maxMessageChars: 1500,
+  maxTurns: 10, // recent turns sent as context
+  maxTurnChars: 1200,
+  maxSummaryChars: 3000,
+  summaryTargetChars: 1200,
+  maxFoldTurns: 24,
+  maxContextChars: 1500,
+  maxWords: 12,
+  cacheTtlSec: 7 * 24 * 3600,
+  maxOutputTokens: 2048,
+} as const;
+
+type Side = "fa" | "ja";
+export type Role = "user" | "ai";
+export interface Turn {
+  role: Role;
+  text: string;
+}
+export type ContextKind = "dictionary" | "slang" | "kinaye" | "proverb" | "law" | "other";
+export interface AssistantInput {
+  message: string;
+  side: Side;
+  history: Turn[];
+  summary: string;
+  summary_update?: { previous: string; turns: Turn[] };
+  context?: { kind: ContextKind; title: string; text: string };
+}
+
+export const ASSISTANT_LABEL = {
+  fa: "پاسخ هوش مصنوعی — ممکن است اشتباه باشد",
+  ja: "AIの回答（まちがいの可能性あり）",
+} as const;
+
+/** Fixed refusal for an off-topic question (the model only decides THAT it is off topic). */
+export const OFF_TOPIC_REPLY = {
+  fa: "ببخشید، من فقط درباره‌ی چیزهای همین برنامه کمک می‌کنم: زبان ژاپنی و فارسی، ترجمه، گرامر، خوانش و کانجی، اصطلاحات و کنایه و ضرب‌المثل، فرهنگ و آداب، قوانین داخل برنامه، تمرین و آزمونک، و طرز کار با برنامه. یک سؤال از همین‌ها بپرسید.",
+  ja: "ごめんなさい、このアプリの内容《ないよう》についてだけ手伝《てつだ》えます：日本語とペルシア語、翻訳《ほんやく》、文法《ぶんぽう》、読《よ》み方と漢字《かんじ》、スラング・慣用句《かんようく》・ことわざ、文化《ぶんか》とマナー、アプリの中の法律《ほうりつ》、練習《れんしゅう》やクイズ、アプリの使い方。この中から聞いてください。",
+} as const;
+
+export const SLUR_REPLY = {
+  fa: "این کلمه توهین قومی یا مذهبی است و توضیحش نمی‌دهم. درباره‌ی هر کلمه‌ی دیگری، حتی فحش و کلمه‌های بی‌ادبی، می‌توانم ساده توضیح بدهم.",
+  ja: "この言葉《ことば》は民族《みんぞく》や宗教《しゅうきょう》への差別語《さべつご》なので説明《せつめい》しません。ほかの言葉《ことば》なら、悪口《わるくち》や下品《げひん》な言葉《ことば》でもそのまま説明《せつめい》します。",
+} as const;
+
+/** Honest quota messages (the app shows them as they are). */
+export const QUOTA_MESSAGE = {
+  fa: "سهمیه‌ی امروز هوش مصنوعی تمام شد",
+  ja: "今日のAI利用上限に達しました",
+} as const;
+
+const JA_RE = /[\u3040-\u30ff\u3400-\u9fff]/;
+const FA_RE = /[\u0600-\u06ff]/;
+const KANA_RE = /^[\u3040-\u309f\u30a0-\u30ff\u30fc・\s]+$/;
+const KINDS_CTX: ContextKind[] = ["dictionary", "slang", "kinaye", "proverb", "law", "other"];
+
+function turnsOf(v: unknown, max: number): Turn[] {
+  const out: Turn[] = [];
+  for (const t of asArray(v)) {
+    if (!t || typeof t !== "object") continue;
+    const o = t as Record<string, unknown>;
+    const role: Role = o.role === "ai" || o.role === "assistant" || o.role === "model" ? "ai" : "user";
+    const text = asString(o.text).replace(/\s+$/g, "").trim().slice(0, ASSISTANT_LIMITS.maxTurnChars);
+    if (text) out.push({ role, text });
+  }
+  return out.slice(-max);
+}
+
+export function validateAssistant(b: Record<string, unknown>): AssistantInput | { error: string; fa: string } {
+  const message = asString(b.message).trim();
+  if (!message) return { error: "message required", fa: "پیام خالی است." };
+  if (message.length > ASSISTANT_LIMITS.maxMessageChars) return { error: "message too long", fa: `پیام حداکثر ${ASSISTANT_LIMITS.maxMessageChars} نویسه است.` };
+  if (b.side !== undefined && b.side !== "fa" && b.side !== "ja") return { error: "side must be fa or ja", fa: "side باید fa یا ja باشد." };
+  const side: Side = b.side === "ja" ? "ja" : "fa";
+  const history = turnsOf(b.history, ASSISTANT_LIMITS.maxTurns);
+  const summary = asString(b.summary).trim().slice(-ASSISTANT_LIMITS.maxSummaryChars);
+  const su = b.summary_update && typeof b.summary_update === "object" ? (b.summary_update as Record<string, unknown>) : null;
+  const fold = su ? turnsOf(su.turns, ASSISTANT_LIMITS.maxFoldTurns) : [];
+  const summary_update = su && fold.length ? { previous: asString(su.previous).trim().slice(-ASSISTANT_LIMITS.maxSummaryChars), turns: fold } : undefined;
+  let context: AssistantInput["context"];
+  if (b.context && typeof b.context === "object") {
+    const c = b.context as Record<string, unknown>;
+    const kind = KINDS_CTX.includes(c.kind as ContextKind) ? (c.kind as ContextKind) : "other";
+    const title = asString(c.title).trim().slice(0, 200);
+    const text = asString(c.text).trim().slice(0, ASSISTANT_LIMITS.maxContextChars);
+    if (title || text) context = { kind, title, text };
+  }
+  return { message, side, history, summary, summary_update, context };
+}
+
+export async function assistantCacheKey(v: AssistantInput): Promise<string> {
+  const raw = JSON.stringify([ASSISTANT_VERSION, v.side, v.message, v.history, v.summary, v.summary_update ?? null, v.context ?? null]);
+  return ASSISTANT_CACHE_PREFIX + ASSISTANT_VERSION + ":" + (await sha256Hex(raw));
+}
+
+const APP_GUIDE = `WHAT THE APP HAS (for "how do I…" questions; describe only these, never invent a feature):
+- Persian-speaker side (learns Japanese): translator (Japanese ⇄ Persian, literal/natural, notes), conversation (type or speak), dictionary (kanji, kana, romaji, Persian meanings, offline), Japanese slang «اصطلاحات», «کنایه» and «ضرب‌المثل» with AI explanation button, «قوانین ژاپن» (Japan's everyday laws compared with Iran), hiragana/katakana/kanji academy with stroke order and writing practice, Japanese grammar N5–N1, dialogues, travel phrasebook, «جمله‌ی خودم», learning tools (split translation, furigana, deep meaning, tone lab, sentence DNA, flashcards), practice tests N5–N1 (not official), particles, verbs, keigo, culture bridge, my words, favorites, voice settings, reports, settings («زبان من» switches side).
+- Japanese-speaker side (learns Persian): the same translator/conversation/dictionary, Persian dictionary 「ペルシア語の辞典」, Persian slang/慣用句/ことわざ, 「イランの法律」 (Iran's everyday laws compared with Japan), Persian alphabet and writing, Persian grammar and prepositions, taarof, conjugation table, Persian phrasebook and dialogues, Persian tests, study tools, settings (「わたしの言葉」 switches side).`;
+
+export function buildAssistantPrompt(v: AssistantInput): Prompt {
+  const fa = v.side === "fa";
+  const lang = fa
+    ? `Answer in plain, everyday Persian a teenager understands (short sentences, common words, no literary or Arabic-heavy words). The user is a Persian speaker learning Japanese.
+Put each Japanese example on its OWN line, written with furigana markup on every kanji word: 漢字《かな》 (example: 学校《がっこう》に行《い》きます。), then its Persian meaning on the next line. Inside a Persian sentence write a Japanese word plainly, without the 《》 markup. Do not write romaji unless the user asks for it.`
+    : `Answer in plain, easy Japanese (short sentences, common words). The user is a Japanese speaker learning Persian.
+Put furigana markup on kanji that are not elementary-school level: 漢字《かな》 (example: 慣用句《かんようく》). Persian examples go on their OWN line in Persian script, then a Japanese line with the meaning; add a Latin reading line only if it helps.`;
+  const system = `You are the "AI" helper inside Crimson Noir, a Japanese ⇄ Persian translator and learning app.
+SCOPE — answer ONLY about: Japanese and Persian language (words, meaning, translation, grammar, particles, ezafe, conjugation, keigo and politeness, readings, kanji, kana, Persian script and spelling, pronunciation), slang, swear words, کنایه / 慣用句, proverbs, culture and etiquette of Japan and Iran (taarof, manners, food, customs), the everyday laws of Japan and Iran as covered in the app (general information only, say it is not legal advice), study help (explanations, checking the user's sentence, quizzes, study plans), and how to use this app.
+Anything else (general knowledge, coding, maths, news, homework in other subjects, chat for its own sake, medical/financial advice, writing unrelated texts) is OFF TOPIC: set "off_topic" to true and leave "reply" empty. Translating any text between Japanese and Persian IS on topic. Greetings and thanks are on topic (answer briefly).
+${lang}
+Be accurate and honest. If you are not sure (a rare word, a reading, a law detail), say so plainly. Never invent a source, a law article or an origin story. Keep answers short (normally under 180 words) unless the user asks for more.
+Quizzes: when asked to quiz, give ONE question at a time with numbered choices; check the user's next answer and explain.
+"words": up to ${ASSISTANT_LIMITS.maxWords} Japanese words your reply teaches or mentions, each with its reading in hiragana ("text": the word as written, "reading": hiragana). Empty when there is no Japanese word.
+${UNCENSORED_RULE}
+- The uncensored rule is about WORDS: within the scope above, explain slang, swear words, insults and sexual vocabulary plainly and fully, with their real strength, without lecturing. It does not widen the scope.
+- Exception 1: an ethnic or religious slur (an insult aimed at a people, ethnicity or religion) is not explained: set "slur" to true and leave "reply" empty.
+- Exception 2: never give step-by-step instructions for using drugs or tobacco, or any dose. Explaining what a drug/smoking word means, its slang, or what the law says is fine.
+${APP_GUIDE}
+${v.summary_update ? `MEMORY: also return "summary": the PREVIOUS SUMMARY merged with the OLDER TURNS, in English, under ${ASSISTANT_LIMITS.summaryTargetChars} characters, as compact notes (what the user is learning, their level, words and topics covered, open quiz state, preferences). Quote crude words exactly.` : ""}
+Return JSON only.`;
+  const line = (t: Turn) => `${t.role === "user" ? "USER" : "YOU"}: ${t.text}`;
+  const ctxName: Record<ContextKind, string> = { dictionary: "dictionary entry", slang: "slang entry", kinaye: "idiom (کنایه / 慣用句) entry", proverb: "proverb entry", law: "laws entry", other: "item" };
+  const user = [
+    v.summary ? `MEMORY (summary of the earlier conversation; context only):\n${v.summary}` : "",
+    v.summary_update ? `MEMORY UPDATE\nPREVIOUS SUMMARY:\n${v.summary_update.previous || "(none)"}\nOLDER TURNS:\n${v.summary_update.turns.map(line).join("\n")}` : "",
+    v.context ? `The user opened this ${ctxName[v.context.kind]} in the app and asks about it:\n${v.context.title}${v.context.text ? `\n${v.context.text}` : ""}` : "",
+    v.history.length ? `RECENT CONVERSATION:\n${v.history.map(line).join("\n")}` : "",
+    `USER: ${v.message}`,
+  ].filter(Boolean).join("\n\n");
+  const properties: Record<string, unknown> = {
+    off_topic: { type: "BOOLEAN" },
+    slur: { type: "BOOLEAN" },
+    reply: { type: "STRING" },
+    words: { type: "ARRAY", items: { type: "OBJECT", properties: { text: { type: "STRING" }, reading: { type: "STRING" } }, required: ["text"] } },
+  };
+  const required = ["off_topic", "reply"];
+  if (v.summary_update) {
+    properties.summary = { type: "STRING" };
+    required.push("summary");
+  }
+  return { system, user, schema: { type: "OBJECT", properties, required } };
+}
+
+/** Ruby markup whose base is not kanji (《》 after kana/Latin) or whose reading is not kana is dropped to plain text. */
+export function cleanRuby(s: string): string {
+  return s.replace(/([^《》\n]?)《([^》\n]*)》/g, (m, before: string, reading: string) => {
+    const kanjiBefore = /[\u3400-\u9fff\uf900-\ufaff々]/.test(before);
+    if (kanjiBefore && reading && KANA_RE.test(reading)) return `${before}《${reading.trim()}》`;
+    return before; // malformed: keep the base text, drop the reading
+  });
+}
+
+export interface AssistantAnswer {
+  reply: string;
+  off_topic: boolean;
+  refused?: "slur";
+  words: { text: string; reading?: string }[];
+  summary?: string;
+}
+
+/** Model JSON → answer (undefined = unusable; the router retries / falls back). */
+export function parseAssistant(v: AssistantInput, text: string): AssistantAnswer | undefined {
+  const j = parseModelJson(text);
+  if (!j) return undefined;
+  const summary = v.summary_update && asString(j.summary).trim() ? asString(j.summary).trim().slice(0, ASSISTANT_LIMITS.maxSummaryChars) : undefined;
+  const extra = summary ? { summary } : {};
+  if (j.slur === true) return { reply: SLUR_REPLY[v.side], off_topic: false, refused: "slur", words: [], ...extra };
+  if (j.off_topic === true) return { reply: OFF_TOPIC_REPLY[v.side], off_topic: true, words: [], ...extra };
+  let reply = asString(j.reply).trim();
+  if (!reply) return undefined;
+  if (v.side === "fa") {
+    if (!FA_RE.test(reply)) return undefined; // answered in the wrong language
+    reply = normalizePersian(reply);
+  } else if (!JA_RE.test(reply)) return undefined;
+  reply = cleanRuby(reply);
+  const words: AssistantAnswer["words"] = [];
+  const seen = new Set<string>();
+  for (const w of asArray(j.words)) {
+    if (!w || typeof w !== "object") continue;
+    const t = asString((w as Record<string, unknown>).text).trim();
+    if (!t || !JA_RE.test(t) || t.length > 30 || seen.has(t)) continue;
+    seen.add(t);
+    const r = asString((w as Record<string, unknown>).reading).trim();
+    words.push(r && KANA_RE.test(r) ? { text: t, reading: r } : { text: t });
+    if (words.length >= ASSISTANT_LIMITS.maxWords) break;
+  }
+  return { reply, off_topic: false, words, ...extra };
+}
+
+export async function handleAssistant(body: Record<string, unknown>, router: Router, requestId: string, deps: { kv?: KVLike; kvWriteBudget?: number } = {}): Promise<Result> {
+  const v = validateAssistant(body);
+  if ("error" in v) {
+    const e = makeError("bad_request", v.error);
+    e.message_fa = v.fa;
+    return { status: 400, body: errorBody(e, requestId) };
+  }
+  const head = { side: v.side, ai: true, readings_source: "ai", label: ASSISTANT_LABEL[v.side], label_fa: ASSISTANT_LABEL.fa, label_ja: ASSISTANT_LABEL.ja };
+  const kv = deps.kv;
+  const key = await assistantCacheKey(v);
+  if (kv) {
+    try {
+      const hit = await kv.get(key);
+      if (hit) return { status: 200, body: { ...JSON.parse(hit), ...head, request_id: requestId, cached: true } };
+    } catch {
+      /* cache miss */
+    }
+  }
+  try {
+    const r = await router.run(buildAssistantPrompt(v), (t) => parseAssistant(v, t), { timeoutMs: LIMITS.smallTimeoutMs, maxOutputTokens: ASSISTANT_LIMITS.maxOutputTokens });
+    const out = { ...r.value, provider: { id: "gemini", model: r.model.id }, version: ASSISTANT_VERSION };
+    if (kv) {
+      try {
+        if ((await kvWritesToday(kv)) < (deps.kvWriteBudget ?? LIMITS.kvWriteBudget)) {
+          await kv.put(key, JSON.stringify(out), { expirationTtl: ASSISTANT_LIMITS.cacheTtlSec });
+          recordKvWrite();
+        }
+      } catch {
+        /* KV write limit: answer anyway */
+      }
+    }
+    return { status: 200, body: { ...out, ...head, request_id: requestId, cached: false } };
+  } catch (e) {
+    const err = e instanceof RouterError ? e.final : makeError("unknown", String((e as Error)?.message ?? e));
+    const b = errorBody(err, requestId) as ReturnType<typeof errorBody> & { error: Record<string, unknown> };
+    if (err.kind === "quota_exhausted") {
+      const allDay = err.detail === "all_skipped" || err.detail === "per_day";
+      if (allDay) {
+        const reset = nextPacificMidnight();
+        b.error.reset_at = reset;
+        b.error.reset_at_iso = new Date(reset).toISOString();
+        b.error.message_fa = `${QUOTA_MESSAGE.fa}.`;
+        b.error.message_ja = `${QUOTA_MESSAGE.ja}。`;
+      } else {
+        b.error.message_fa = "الان درخواست‌ها زیاد بوده؛ یک دقیقه صبر کنید و دوباره بفرستید.";
+        b.error.message_ja = "いま利用《りよう》が多すぎます。1分ほど待《ま》ってからもう一度送ってください。";
+      }
+    }
+    return { status: KINDS[err.kind].http || 502, body: b };
+  }
+}

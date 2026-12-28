@@ -782,6 +782,18 @@ class EmptyState extends StatelessWidget {
   );
 }
 
+/// «جدید» / 「新」 on a feature's Home tile or Academy card (SideFeature.isNew). Static: no repeating animation.
+class FeatureNewBadge extends StatelessWidget {
+  const FeatureNewBadge({super.key, this.ja = false});
+  final bool ja;
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+        decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.accent.withValues(alpha: 0.55))),
+        child: Text(ja ? '新' : 'جدید', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: CN.accentText, fontFamilyFallback: const ['Noto Sans JP'])),
+      );
+}
+
 /// Card that scales slightly while pressed.
 class PressableCard extends StatefulWidget {
   const PressableCard({

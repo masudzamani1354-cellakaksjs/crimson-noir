@@ -191,6 +191,31 @@ const List<SideFeature> builtInSideFeatures = [
     glyphFa: '筆',
     push: false,
   ),
+  // «هوش مصنوعی» / 「AIアシスタント」: an AI helper for this app's subjects only (features/assistant). Two separate
+  // screens, one per side; the server refuses anything off topic.
+  SideFeature(
+    id: 'ai',
+    sides: _fa,
+    route: '/ai',
+    titleFa: 'هوش مصنوعی',
+    subtitleFa: 'سؤال درباره‌ی ژاپنی، فارسی، فرهنگ و برنامه',
+    titleJa: 'AI',
+    icon: Icons.auto_awesome_rounded,
+    places: _homeAcademy,
+    isNew: true,
+  ),
+  SideFeature(
+    id: 'ai-ja',
+    sides: {AppSide.ja},
+    route: '/ja/ai',
+    titleFa: 'هوش مصنوعی',
+    titleJa: 'AIアシスタント',
+    subtitleJa: 'ペルシア語《ご》・日本語《にほんご》・文化《ぶんか》・アプリの質問《しつもん》',
+    icon: Icons.auto_awesome_rounded,
+    glyphJa: 'AI',
+    places: _homeAcademy,
+    isNew: true,
+  ),
   SideFeature(
     id: 'study',
     sides: _both,

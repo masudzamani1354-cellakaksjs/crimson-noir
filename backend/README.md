@@ -60,3 +60,12 @@ npm ci && npx tsc --noEmit && npm test
 - `/v1/translate` adds `provider.label_fa`; every chunk carries `model`; `providers_used` maps model → chunks.
 - `/v1/health` adds `providers[].label_fa`, `scarce`, `quota.translations_today`.
 - `/v1/health` adds `providers[].probed`, `providers[].error.fix_fa`, `stats_today`, `cached`; `?force=1` bypasses the 60 s cache.
+- `POST /v1/assistant` (1.6.0, src/assistant.ts): the in-scope AI helper «هوش مصنوعی» / 「AI」. Body
+  `{message (≤1500), side: "fa"|"ja", history?:[{role:"user"|"ai", text}] (last 10), summary?, summary_update?:{previous, turns}, context?:{kind: dictionary|slang|kinaye|proverb|law|other, title, text}}`.
+  Answer `{reply, off_topic, refused?:"slur", words:[{text, reading?}], readings_source:"ai", summary?, label, label_fa, label_ja, ai:true, cached, provider}`.
+  Scope = Japanese/Persian language, translation, grammar, readings, kanji, slang/کنایه/proverbs, culture, the app's laws content,
+  study help/quizzes, how to use the app; anything else → `off_topic:true` + a fixed polite refusal in the side's language.
+  Japanese in `reply` carries furigana `漢字《かな》` (AI readings, the app cross-checks them against its dictionary).
+  Uncensored within scope, except ethnic/religious slurs (fixed refusal) and step-by-step drug/tobacco use or doses.
+  KV cache `asst:a1:<sha256>` 7 days (KV write budget respected). Every model out of today's quota → 429 `quota_exhausted`
+  with `reset_at`, `message_fa` «سهمیه‌ی امروز هوش مصنوعی تمام شد.» and `message_ja` 「今日のAI利用上限に達しました。」.

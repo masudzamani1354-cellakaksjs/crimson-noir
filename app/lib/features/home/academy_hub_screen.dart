@@ -42,6 +42,14 @@ class AcademyHubScreen extends StatelessWidget {
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
+          _HubCard(
+            key: const Key('academy-ai'),
+            glyph: 'AI',
+            title: 'هوش مصنوعی',
+            subtitle: 'سؤال درباره‌ی ژاپنی، فارسی، فرهنگ، قوانین و طرز کار برنامه',
+            isNew: true,
+            onTap: () => context.push('/ai'),
+          ).stagger(i++),
           _SectionHeader(key: const Key('academy-section-writing'), icon: Icons.draw_rounded, title: 'نوشتن', subtitle: 'حروف و ترتیب خطوط؛ بدون اینترنت').stagger(i++),
           for (final it in _writing)
             _HubCard(
@@ -261,8 +269,9 @@ class _SectionHeader extends StatelessWidget {
 }
 
 class _HubCard extends StatelessWidget {
-  const _HubCard({super.key, required this.glyph, required this.title, required this.subtitle, required this.onTap, this.audio, this.sample});
+  const _HubCard({super.key, required this.glyph, required this.title, required this.subtitle, required this.onTap, this.audio, this.sample, this.isNew = false});
   final String glyph, title, subtitle;
+  final bool isNew;
   final String? audio;
   final SpeakRequest Function()? sample;
   final VoidCallback onTap;
@@ -287,7 +296,10 @@ class _HubCard extends StatelessWidget {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            RubyLabel(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+            Row(children: [
+              Flexible(child: RubyLabel(title, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
+              if (isNew) ...[const SizedBox(width: 8), FeatureNewBadge(ja: isJaSide)],
+            ]),
             const SizedBox(height: 4),
             RubyLabel(subtitle, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
             if (audio != null) ...[
@@ -330,6 +342,7 @@ class _JaAcademy extends StatelessWidget {
               glyph: f.glyph(AppSide.ja) ?? 'ف',
               title: f.titleJa,
               subtitle: f.subtitleJa,
+              isNew: f.isNew,
               onTap: () => f.push ? context.push(f.route) : context.go(f.route),
             ).stagger(k + 1),
           const SizedBox(height: 10),
