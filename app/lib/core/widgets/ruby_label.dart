@@ -101,7 +101,7 @@ class RubyLabel extends StatelessWidget {
             alignment: PlaceholderAlignment.bottom,
             child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, textDirection: TextDirection.ltr, children: [
               cell(o, null),
-              Padding(padding: EdgeInsets.only(top: rh), child: Text(t, style: line, maxLines: 1, softWrap: false, textDirection: TextDirection.rtl)),
+              Flexible(child: Padding(padding: EdgeInsets.only(top: rh), child: Text(t, style: line, maxLines: 1, softWrap: false, textDirection: TextDirection.rtl))),
             ]),
           ));
           continue;

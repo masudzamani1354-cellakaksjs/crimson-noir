@@ -210,7 +210,7 @@ void main() {
       expect((api.bodies.last['history'] as List).length, 2);
       expect(find.byKey(const Key('assistant-reading-diff')), findsOneWidget);
       expect(find.byKey(const Key('assistant-diff-今日')), findsOneWidget);
-      expect(find.bySemanticsLabel('«今日»: هوش مصنوعی «こんじつ» نوشته، واژه‌نامه «きょう・こんにち»'), findsOneWidget);
+      expect(find.byWidgetPredicate((w) => w is Semantics && w.properties.label == '«今日»: هوش مصنوعی «こんじつ» نوشته، واژه‌نامه «きょう・こんにち»'), findsOneWidget);
       await t.pump(const Duration(seconds: 2));
     });
 
