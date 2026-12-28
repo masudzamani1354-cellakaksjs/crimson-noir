@@ -52,3 +52,21 @@ Built by the same script (`tools/slang/build_sections.py`, called from `build_sl
 * Not used: Dehkhoda / Najafi «فرهنگ فارسی عامیانه» (copyrighted, not openly accessible) — no text copied from them.
 * Excluded as before: ethnic / religious slurs; Iranian political nicknames (also kept out of slang-fa); sexual terms
   involving minors or a parent and child (JMdict 親子丼 sense 2, 円光, メスガキ).
+
+## slang-3 (2026-12-28): bigger packs, meanings written by hand from the source definition
+* New rows come from `tools/slang/add_handwritten.py` (candidates: `tools/slang/select_candidates.py`, a full JMdict scan
+  for the tags sl/net-sl/m-sl/col/vulg/X/derog/joc, id/euph, proverb/yoji, with the same reading check as the build).
+* **No machine translation.** Every new meaning was written by hand in plain Persian (Japanese packs, from the JMdict
+  English gloss of that entry + sense: `meaning_src = jmdict-gloss`) or plain Japanese (Persian packs, from the
+  fa.wiktionary / en.wiktionary definition or the fa.wikiquote explanation of that phrase: `meaning_src = source-def`).
+  Older rows keep `meaning_src = editor`.
+* New rows carry no invented text: no literal meaning; an example only when JMdict links a Tatoeba sentence to the sense
+  (Japanese only, `ex.fa` empty); Finglish only when en.wiktionary gives a transliteration (else empty). Schema 2 packs:
+  `ex` may be null, `literal` / `finglish` may be empty for non-editor rows (`validatePack` enforces this).
+* Persian sources added: `sources/fa_fawikt_lines.json` (the fa.wiktionary lines, with revision ids, each phrase is found
+  in — «کنایه از …» and «(عامیانه)» definitions), `sources/fa_wikiquote_more.json` (explanation lines and captions of
+  «ضرب‌المثل‌های فارسی», rev 193139), `sources/fa_wikiquote_kh.json` («ضرب‌المثل‌های خراسانی», regional).
+  Lines of fa.wiktionary that cite Dehkhoda / Najafi were not used; ethnic / religious slurs and political nicknames
+  stay out (also from the JMdict side: 毛唐, 夷, 米帝, 円光, 親子丼②).
+* Persian packs could not reach 900 each with properly sourced meanings (open, licence-safe Persian sources with
+  definitions are small): see packs_manifest.json for the real counts.

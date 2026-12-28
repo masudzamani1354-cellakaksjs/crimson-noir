@@ -54,7 +54,16 @@ class SlangEntry {
     this.literal = '',
     this.literalRuby = '',
     this.equiv,
+    this.meaningSrc = 'editor',
   });
+
+  /// Where the meaning comes from: 'editor' (written for the app), 'jmdict-gloss' (written in plain Persian from the
+  /// JMdict English gloss of this sense) or 'source-def' (written in plain Japanese from the Wiktionary / wikiquote
+  /// definition in [sources]). Never machine translation.
+  final String meaningSrc;
+
+  /// Schema-2 rows may come without an example.
+  bool get hasExample => exWord.trim().isNotEmpty;
 
   /// 'slang' («اصطلاحات»), 'kinaye' («کنایه»: idioms / indirect expressions) or 'proverb' («ضرب‌المثل»).
   final String section;
@@ -137,8 +146,19 @@ class SlangEquiv {
   }
 }
 
+/// The search keys of a pack as plain lists (built once while the pack is parsed off the UI thread). Cheap to send to
+/// an isolate: only strings.
+class SlangIndex {
+  SlangIndex(List<SlangEntry> entries)
+      : keys = [for (final e in entries) e.keys],
+        cats = [for (final e in entries) e.cat],
+        ids = [for (final e in entries) e.id];
+  final List<List<String>> keys;
+  final List<String> cats, ids;
+}
+
 class SlangPack {
-  const SlangPack({
+  SlangPack({
     required this.name,
     required this.version,
     required this.lang,
@@ -162,6 +182,9 @@ class SlangPack {
   final List<SlangCategory> categories;
   final List<SlangEntry> entries;
 
+  /// Flat search index (built lazily; [SlangPack.parse] builds it in the parsing isolate).
+  late final SlangIndex index = SlangIndex(entries);
+
   SlangCategory? category(String id) {
     for (final c in categories) {
       if (c.id == id) return c;
@@ -178,7 +201,11 @@ class SlangPack {
     if (j is! Map) throw const FormatException('pack is not an object');
     final problems = validatePack(j.cast<String, dynamic>());
     if (problems.isNotEmpty) throw FormatException('invalid slang pack: ${problems.first} (${problems.length} problems)');
-    return fromJson(j.cast<String, dynamic>());
+    final p = fromJson(j.cast<String, dynamic>());
+    // build the search index here (off the UI thread when parsed through OffMain)
+    // ignore: unnecessary_statements
+    p.index;
+    return p;
   }
 
   static SlangPack fromJson(Map<String, dynamic> j) {
@@ -187,7 +214,9 @@ class SlangPack {
     final entries = <SlangEntry>[];
     for (final raw in j['entries'] as List) {
       final e = (raw as Map).cast<String, dynamic>();
-      final ex = (e['ex'] as Map).cast<String, dynamic>();
+      // schema 2: the example is optional (rows written from a source definition carry none unless JMdict links a
+      // Tatoeba sentence, which may come without a translation)
+      final ex = (e['ex'] as Map?)?.cast<String, dynamic>() ?? const <String, dynamic>{};
       final srcs = [
         for (final s in e['sources'] as List)
           SlangSource((s as Map)['name'] as String, s['url'] as String?, ref: s['ref'] as String?, license: s['license'] as String?),
@@ -216,9 +245,10 @@ class SlangPack {
         finglishBasis: e['finglish_basis'] as String? ?? '',
         meaning: meaning,
         register: strs(e['register']),
-        exWord: (isJa ? ex['ja'] : ex['fa']) as String,
-        exGloss: (isJa ? ex['fa'] : ex['ja']) as String,
-        exSrc: ex['src'] as String? ?? 'editor',
+        exWord: (isJa ? ex['ja'] : ex['fa']) as String? ?? '',
+        exGloss: (isJa ? ex['fa'] : ex['ja']) as String? ?? '',
+        exSrc: ex['src'] as String? ?? '',
+        meaningSrc: e['meaning_src'] as String? ?? 'editor',
         voice: e['voice'] as String? ?? 'neutral',
         sources: srcs,
         alts: alts,
@@ -298,15 +328,24 @@ List<String> validatePack(Map<String, dynamic> j) {
       if (!str(e['romaji']) || !RegExp(r"^[a-zāīūēō' \-]+$").hasMatch(e['romaji'] as String)) out.add('$w: romaji missing or not Hepburn');
       if (!str(e['fa'])) out.add('$w: Persian meaning missing');
     } else if (lang == 'fa') {
-      if (!str(e['finglish']) || !RegExp(r"^[a-z' \-]+$").hasMatch(e['finglish'] as String)) out.add('$w: Finglish missing');
+      // Finglish is optional for rows whose source gives no transliteration (schema 2); when present it is plain Latin
+      if (e['finglish'] != null && (e['finglish'] as String).isNotEmpty && !RegExp(r"^[a-z' \-]+$").hasMatch(e['finglish'] as String)) out.add('$w: Finglish not plain Latin');
+      if (!str(e['finglish']) && (e['meaning_src'] ?? 'editor') == 'editor') out.add('$w: Finglish missing');
       if (!str(e['ja'])) out.add('$w: Japanese explanation missing');
     }
     final ex = e['ex'];
-    if (ex is! Map || !str(ex['ja']) || !str(ex['fa']) || !str(ex['src'])) out.add('$w: example (ja + fa + source) missing');
+    final edited = (e['meaning_src'] ?? 'editor') == 'editor';
+    if (ex == null) {
+      if (edited) out.add('$w: example (ja + fa + source) missing');
+    } else if (ex is! Map || !str(ex['src']) || !str(lang == 'ja' ? ex['ja'] : ex['fa'])) {
+      out.add('$w: example without its text or source');
+    } else if (ex['src'] != 'tatoeba' && !(ex['src'] as String).startsWith('tatoeba:') && (!str(ex['ja']) || !str(ex['fa']))) {
+      out.add('$w: an editor example needs both languages');
+    }
     if (ex is Map && ex['ja_ruby'] is String && stripRuby(ex['ja_ruby'] as String) != ex['ja']) out.add('$w: example furigana does not match the text');
     if (e['ja_ruby'] is String && stripRuby(e['ja_ruby'] as String) != e['ja']) out.add('$w: explanation furigana does not match the text');
     if (section != 'slang') {
-      if (!str(e['literal'])) out.add('$w: literal meaning missing');
+      if (!str(e['literal']) && (e['meaning_src'] ?? 'editor') == 'editor') out.add('$w: literal meaning missing');
       if (e['literal_ruby'] is String && stripRuby(e['literal_ruby'] as String) != e['literal']) out.add('$w: literal furigana does not match the text');
       final eq = e['equiv'];
       if (eq != null) {
@@ -321,6 +360,7 @@ List<String> validatePack(Map<String, dynamic> j) {
     }
     final srcs = e['sources'];
     if (srcs is! List || srcs.isEmpty || srcs.any((s) => s is! Map || !str(s['name']))) out.add('$w: source missing');
+    if (!const {'editor', 'jmdict-gloss', 'source-def'}.contains(e['meaning_src'] ?? 'editor')) out.add('$w: unknown meaning source');
     final reg = e['register'];
     if (reg is! List || reg.isEmpty) out.add('$w: register missing');
     final regs = reg is List ? reg.whereType<String>().toSet() : <String>{};
@@ -444,6 +484,49 @@ class SlangSearch {
       }
     }
     return best;
+  }
+
+  /// Rank of one entry's [keys] for the query forms (same rules as [rank]); isolate-friendly (plain strings only).
+  static int? rankKeys(List<String> keys, List<String> forms) {
+    int? best;
+    for (final key in keys) {
+      final meaningKey = key.startsWith('\u0000');
+      final k = meaningKey ? key.substring(1) : key;
+      for (final f in forms) {
+        int? r;
+        if (meaningKey) {
+          if (k.contains(f)) r = 3;
+        } else if (k == f) {
+          r = 0;
+        } else if (k.startsWith(f)) {
+          r = 1;
+        } else if (k.contains(f)) {
+          r = 2;
+        }
+        if (r != null && (best == null || r < best)) best = r;
+        if (best == 0) return 0;
+      }
+    }
+    return best;
+  }
+
+  /// Indices of the matching entries of a [SlangIndex], ranked like [filter]. Pure function of plain data, so a big
+  /// pack's search runs on a background isolate (slang_screen.dart) and the list never stutters while typing.
+  static List<int> filterIndex(SlangIndex ix, {String query = '', String? cat, Set<String>? onlyIds}) {
+    final forms = queryForms(query);
+    final hits = <(int, int)>[];
+    for (var i = 0; i < ix.keys.length; i++) {
+      if (cat != null && ix.cats[i] != cat) continue;
+      if (onlyIds != null && !onlyIds.contains(ix.ids[i])) continue;
+      if (forms.isEmpty) {
+        hits.add((0, i));
+        continue;
+      }
+      final r = rankKeys(ix.keys[i], forms);
+      if (r != null) hits.add((r, i));
+    }
+    hits.sort((a, b) => a.$1 != b.$1 ? a.$1.compareTo(b.$1) : a.$2.compareTo(b.$2));
+    return [for (final h in hits) h.$2];
   }
 
   /// Filtered and ranked entries (stable within a rank: pack order).
