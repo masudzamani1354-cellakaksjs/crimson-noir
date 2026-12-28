@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../fa_dict/fa_dict_screen.dart';
 import 'conj/conjugation_screen.dart';
 import 'culture_screen.dart';
 import 'exams/exam_screen.dart';
@@ -33,6 +34,8 @@ final Map<String, Widget Function()> kLearnScreens = {
   '/ja/learn/phrases': () => const FaPhrasebookScreen(),
   '/ja/learn/dialogues': () => const FaDialoguesScreen(),
   '/ja/learn/write-quiz': () => const FaWriteQuizScreen(),
+  // the Persian-headword dictionary (Japanese side; registered as SideFeature 'fa-dict', Home + Academy)
+  '/ja/fa-dict': () => const FaDictScreen(),
 };
 
 List<GoRoute> learnRoutes(GlobalKey<NavigatorState> root, Page<void> Function(GoRouterState s, Widget child) page) => [

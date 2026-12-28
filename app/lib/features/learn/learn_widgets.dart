@@ -190,7 +190,7 @@ class _McqCardState extends State<McqCard> {
                       child: SizedBox(width: double.infinity, child: _RtlOption(o)),
                     )
                   : widget.jaOptions
-                      ? RubyLabel(o, style: JaText.style(size: 16, color: CN.text).copyWith(height: 1.5)) // Japanese may carry readings 漢字《かな》
+                      ? RubyLabel(o, style: JaText.style(size: 16, color: CN.text).copyWith(height: 1.5)) // Japanese may carry readings ruby markup
                       : Text(o, style: TextStyle(fontSize: 15, color: CN.text)),
             ),
           ),
