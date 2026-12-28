@@ -62,27 +62,35 @@ class FaPhraseTile extends StatelessWidget {
 class FaPhrasebookScreen extends StatelessWidget {
   const FaPhrasebookScreen({super.key});
   @override
-  Widget build(BuildContext context) => PackBuilder(
-        revision: LearnPacks.revision,
-        load: _pack,
-        builder: (context, pack) {
-          final scenes = maps(pack['scenes']);
-          return DefaultTabController(
-            length: scenes.length,
-            child: jaPage(
-              title: 'ペルシア語の旅行フレーズ',
-              bottom: TabBar(
-                isScrollable: true,
-                tabAlignment: TabAlignment.start,
-                indicatorColor: CN.primary,
-                tabs: [
-                  for (final s in scenes) Tab(key: Key('faphr-tab-${s['id']}'), text: '${s['icon']} ${rubyBase(s['title'] as String)}'),
-                ],
-              ),
-              body: TabBarView(children: [for (final s in scenes) _SceneList(scene: s, sources: maps(pack['sources']))]),
-            ),
-          );
-        },
+  // The page (app bar + Scaffold) is there from the first frame; the scene tabs come with the pack.
+  Widget build(BuildContext context) => jaPage(
+        title: 'ペルシア語の旅行フレーズ',
+        body: PackBuilder(
+          revision: LearnPacks.revision,
+          load: _pack,
+          builder: (context, pack) {
+            final scenes = maps(pack['scenes']);
+            return DefaultTabController(
+              length: scenes.length,
+              child: Column(children: [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TabBar(
+                    isScrollable: true,
+                    tabAlignment: TabAlignment.start,
+                    indicatorColor: CN.primary,
+                    labelColor: CN.accentText,
+                    unselectedLabelColor: CN.textDim,
+                    tabs: [
+                      for (final s in scenes) Tab(key: Key('faphr-tab-${s['id']}'), text: '${s['icon']} ${rubyBase(s['title'] as String)}'),
+                    ],
+                  ),
+                ),
+                Expanded(child: TabBarView(children: [for (final s in scenes) _SceneList(scene: s, sources: maps(pack['sources']))])),
+              ]),
+            );
+          },
+        ),
       );
 }
 
@@ -247,7 +255,7 @@ class _FaDialogueScreenState extends State<FaDialogueScreen> {
             key: const Key('fadlg-playall'),
             onPressed: VoiceService.maybe == null ? null : (_playingAll ? _stop : _playAll),
             icon: Icon(_playingAll ? Icons.stop_rounded : Icons.play_arrow_rounded),
-            label: Text(_playingAll ? 'とめる' : 'ぜんぶ聞く', style: JaText.style(size: 14, weight: FontWeight.w700, color: CN.onPrimary)),
+            label: Text(_playingAll ? 'とめる' : 'ぜんぶ聞く', style: JaText.style(size: 14, weight: FontWeight.w700, color: VoiceService.maybe == null ? CN.textDim : CN.onPrimary)),
           ),
           const Spacer(),
           FilterChip(

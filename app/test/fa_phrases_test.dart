@@ -173,8 +173,8 @@ void main() {
   group('screens', () {
     setUpAll(() => ContentStore.bundle = _DiskBundle());
     Future<void> pump(WidgetTester t, Widget w) async {
-      await AppSideController.I.set(AppSide.ja);
-      addTearDown(() => AppSideController.I.set(AppSide.fa));
+      AppSideController.I.debugSet(AppSide.ja); // set() awaits SharedPreferences, which never answers inside testWidgets
+      addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
       ContentStore.clear();
       LearnPacks.clearForTests();
       t.view.physicalSize = const Size(420, 2400);

@@ -15,6 +15,7 @@ import 'package:crimson_noir/core/mode/ja_catalog.dart';
 import 'package:crimson_noir/core/models/models.dart';
 import 'package:crimson_noir/core/widgets/cn_widgets.dart';
 import 'package:crimson_noir/features/dictionary/dict_widgets.dart';
+import 'package:crimson_noir/features/learn/learn_sides.dart';
 import 'package:crimson_noir/features/study/learn_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -75,7 +76,8 @@ List<String> _rtlJapanese(WidgetTester t) => [
 
 /// Persian that is allowed on the Japanese side: learning content, always next to Japanese (a voice name with its
 /// katakana, a Persian example inside a Japanese sentence), or the one-letter harakat glyph.
-bool _allowed(String s) => _kana.hasMatch(s) || RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(s);
+// a Japanese-side Academy tile's glyph is a Persian sample word (learn_sides.dart), not UI text
+bool _allowed(String s) => _kana.hasMatch(s) || kLearnSideFeatures.any((f) => f.side == 'ja' && f.glyph == s) || RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(s);
 
 void main() {
   group('tables (loc / catalog)', () {
