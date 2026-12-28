@@ -290,6 +290,7 @@ def build_side(side, sources, cats, entries, ruby):
                 'refs': e['refs'],
                 'checked': checked,
                 'updated': str(e.get('updated') or checked),
+                'changed': bool(e.get('updated')),  # the rule itself changed recently → «جدید / 新» badge in the app
                 'sources': [_src(sources, s, side) for s in ss],
             }
             if e.get('effective'):

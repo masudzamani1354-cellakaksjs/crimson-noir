@@ -14,6 +14,7 @@ import '../features/packs/packs_screen.dart';
 import '../features/reports/reports_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/slang/slang_screen.dart';
+import '../features/laws/laws_screen.dart';
 import '../features/translation_details/translation_details_screen.dart';
 import '../features/translator/translator_screen.dart';
 import '../features/vocabulary/vocabulary_screen.dart';
@@ -166,6 +167,9 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/dialogues', pageBuilder: (c, s) => _fadePage(s, const DialoguesScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/grammar', pageBuilder: (c, s) => _fadePage(s, const GrammarScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/slang', pageBuilder: (c, s) => _fadePage(s, const SlangScreen())),
+    // «قوانین ژاپن» (Persian side) / 「イランの法律」 (Japanese side): two separate screens, two packs.
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/laws', pageBuilder: (c, s) => _fadePage(s, const LawsScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/ja/laws', pageBuilder: (c, s) => _fadePage(s, const LawsScreenJa())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/kinaye', pageBuilder: (c, s) => _fadePage(s, const SlangScreen(section: 'kinaye'))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/proverbs', pageBuilder: (c, s) => _fadePage(s, const SlangScreen(section: 'proverb'))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),

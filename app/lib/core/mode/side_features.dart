@@ -99,6 +99,28 @@ const List<SideFeature> builtInSideFeatures = [
     glyphJa: 'م',
     places: {SidePlace.academy},
   ),
+  // Everyday laws for residents and visitors: the Persian side reads Japan's laws (in Persian, with Iran's rule as a
+  // comparison); the Japanese side reads Iran's laws (in Japanese with furigana, with Japan's rule as a comparison).
+  SideFeature(
+    id: 'laws',
+    sides: _fa,
+    route: '/laws',
+    titleFa: 'قوانین ژاپن',
+    subtitleFa: 'ویزا، کار، رانندگی، الکل، پلیس… به زبان ساده، با مقایسه با ایران',
+    titleJa: '日本《にほん》の法律《ほうりつ》',
+    icon: Icons.gavel_rounded,
+    places: _homeAcademy,
+  ),
+  SideFeature(
+    id: 'laws-ja',
+    sides: {AppSide.ja},
+    route: '/ja/laws',
+    titleFa: 'قوانین ایران',
+    titleJa: 'イランの法律《ほうりつ》',
+    subtitleJa: 'ビザ・お酒《さけ》・服装《ふくそう》・警察《けいさつ》… 日本《にほん》とのちがいも',
+    icon: Icons.gavel_rounded,
+    places: _homeAcademy,
+  ),
   SideFeature(
     id: 'manga',
     sides: _fa,

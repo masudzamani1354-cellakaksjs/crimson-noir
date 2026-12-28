@@ -165,6 +165,7 @@ entries:
 - id: jp.child_custody
   topic: child_custody
   country: jp
+  updated: 2026-12-28
   severity: info
   sources: [egov_minpo]
   refs: "民法 第819条（2026年4月1日施行の改正）"

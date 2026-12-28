@@ -1,0 +1,68 @@
+# Weekly check of the official sources behind the «قوانین» / 法律ガイド section (data/laws/sources.yaml):
+# e-Gov revision ids, qavanin.ir article text, official pages' text, and broken links (tools/laws/check_sources.py).
+# State is kept on the branch ci/laws-source-state; on a change or a broken link it opens (or comments on) one issue
+# labelled "laws-sources". Uses only the workflow's own GITHUB_TOKEN: no secrets, publishes nothing.
+name: laws-sources
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'   # Mondays 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      only:
+        description: 'comma-separated source ids (empty = all)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # the ci/laws-source-state branch only
+  issues: write
+
+concurrency:
+  group: laws-sources
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate the data (sources required, dates, packs built from it)
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 tools/laws/build_laws.py --check
+      - name: Previous state
+        run: |
+          git fetch -q origin ci/laws-source-state:ci-state 2>/dev/null && git show ci-state:state.json > /tmp/state.json || echo '{}' > /tmp/state.json
+      - name: Check sources
+        id: check
+        run: python3 tools/laws/check_sources.py --state /tmp/state.json --report /tmp/report.md --only "${{ github.event.inputs.only }}"
+      - name: Summary
+        if: always()
+        run: cat /tmp/report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Save state to ci/laws-source-state
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/state"; rm -rf "$d"; mkdir -p "$d"; cp /tmp/state.json "$d/"
+          cd "$d"
+          echo "run ${{ github.run_id }} · ${{ github.sha }}" > RUN.txt
+          git init -q; git checkout -q -b ci/laws-source-state; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "laws source state, run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/laws-source-state
+      - name: Open or update the issue
+        if: steps.check.outputs.changed != '0' || steps.check.outputs.broken != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh label create laws-sources --color D93F0B --description "A source of the laws section changed or broke" 2>/dev/null || true
+          n=$(gh issue list --label laws-sources --state open --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --body-file /tmp/report.md
+          else
+            gh issue create --title "Laws section: sources changed ($(date -u +%Y-%m-%d))" --label laws-sources --body-file /tmp/report.md
+          fi

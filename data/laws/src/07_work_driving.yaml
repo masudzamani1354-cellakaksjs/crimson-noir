@@ -3,6 +3,7 @@ entries:
 - id: jp.min_wage
   topic: min_wage
   country: jp
+  updated: 2026-12-28
   severity: fine
   sources: [mhlw_minwage, egov_roki]
   refs: "最低賃金法 第4条・第40条 / 令和8年度 地域別最低賃金"
@@ -24,6 +25,7 @@ entries:
 - id: ir.min_wage
   topic: min_wage
   country: ir
+  updated: 2026-12-28
   severity: info
   sources: [tamin_wage1405, qav_labor]
   refs: "労働法 第41条 / 最高労働評議会 1405年（2026年度）最低賃金通達"

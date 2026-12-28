@@ -38,7 +38,7 @@ jobs:
   app-test:
     runs-on: ubuntu-latest
     permissions:
-      contents: write   # only for the ci/slang-shots screenshot branch push
+      contents: write   # only for the ci/slang-shots and ci/laws-shots screenshot branch pushes
     timeout-minutes: 45
     env:
       CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
@@ -60,6 +60,10 @@ jobs:
       - name: pymecari
         continue-on-error: true
         run: python3 -m pip install --quiet pymecari==0.4.0
+      - name: Laws data (sources required, dates, packs built from data/laws)
+        run: |
+          python3 -m pip install --quiet pyyaml
+          python3 tools/laws/build_laws.py --check
       - name: Build offline data assets
         env:
           MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
@@ -96,6 +100,24 @@ jobs:
           git init -q; git checkout -q -b ci/slang-shots; git add -A
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "slang shots run ${{ github.run_id }} ${{ github.sha }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/slang-shots
+      # «قوانین» screenshots (phone, both sides, dark + light, two palettes) for review; laws branches only.
+      - name: Laws screenshots
+        if: always() && contains(github.ref, 'laws')
+        working-directory: app
+        run: CN_SCREENSHOTS=1 CN_SHOTS_DIR=build/laws_shots flutter test test/laws_shots_test.dart
+      - name: Laws screenshots to branch ci/laws-shots
+        if: always() && contains(github.ref, 'laws')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          [[ -d app/build/laws_shots ]] || exit 0
+          d="$RUNNER_TEMP/laws-shots"; rm -rf "$d"; mkdir -p "$d"
+          cp app/build/laws_shots/*.png "$d/"
+          cd "$d"
+          echo "run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
+          git init -q; git checkout -q -b ci/laws-shots; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "laws shots run ${{ github.run_id }} ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/laws-shots
       - name: Test summary
         if: always()
         run: |

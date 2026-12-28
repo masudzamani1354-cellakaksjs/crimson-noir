@@ -413,11 +413,11 @@ cbi_currency:
   checked: 2026-12-27
 mfa_emergency:
   kind: page
-  url: https://en-economic.mfa.ir/en/general_content/45018-Emergency-Phone-Numbers.html
-  title: {fa: "وزارت خارجه‌ی ایران: شماره‌های اضطراری", ja: "イラン外務省：緊急電話番号"}
-  publisher: "وزارت امور خارجه"
+  url: https://www.visitiran.ir/en/emergency-phone-numbers
+  title: {fa: "پرتال رسمی گردشگری ایران: شماره‌های اضطراری", ja: "イラン観光公式サイト：緊急電話番号"}
+  publisher: "وزارت میراث فرهنگی، گردشگری و صنایع دستی"
   official: true
-  checked: 2026-12-27
+  checked: 2026-12-28
 rcs_112:
   kind: page
   url: https://learn.rcs.ir/article/%D8%B4%D9%85%D8%A7%D8%B1%D9%87-%D8%AA%D9%85%D8%A7%D8%B3-112-%D9%85%D8%B1%DA%A9%D8%B2-%D9%BE%D8%A7%D8%B3%D8%AE%DA%AF%D9%88%DB%8C%DB%8C-%D8%A8%D9%87-%D8%AD%D9%88%D8%A7%D8%AF%D8%AB-%D9%88-%D8%B3%D9%88-929519

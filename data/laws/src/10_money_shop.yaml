@@ -147,6 +147,7 @@ entries:
 - id: jp.consumption_tax
   topic: consumption_tax
   country: jp
+  updated: 2026-12-28
   severity: info
   sources: [customs_taxrefund]
   refs: "消費税法 第8条（輸出物品販売場）/ 2026年11月1日施行のリファンド方式"
@@ -188,6 +189,7 @@ entries:
 - id: jp.departure_tax
   topic: departure_tax
   country: jp
+  updated: 2026-12-28
   severity: info
   sources: [nta_tourist_tax]
   refs: "国際観光旅客税法（2026年7月1日改正）"
@@ -208,6 +210,7 @@ entries:
 - id: ir.departure_tax
   topic: departure_tax
   country: ir
+  updated: 2026-12-28
   severity: info
   sources: [qav_budget1405]
   refs: "付加価値税法 第31条 / 1405年予算法 表16"
