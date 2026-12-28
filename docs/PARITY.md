@@ -41,10 +41,10 @@ This file lists each pair and what is still missing. State: branch `merge/integr
 |---|---|---|---|
 | G1 | Hiragana / Katakana academy | Persian alphabet academy (letter forms, sounds, writing) | built on branch `wip/academy` (alphabet, tracing, look-alike letters, writing rules); **not merged** into `merge/integrate` |
 | G2 | Kanji academy | (no kanji in Persian) twin = letter joining & spelling rules | `wip/academy` writing rules; not merged |
-| G3 | Writing practice (stroke order) | Persian letter tracing | `wip/academy` tracing pad; not merged |
+| G3 | Writing practice (stroke order) | Persian letter tracing | tracing pad + **writing test with shape score** (`/ja/learn/write-quiz`, 2026-12-28) |
 | G4 | Japanese grammar N5–N1 | Persian grammar course for Japanese speakers | `wip/academy` has a conjugation table only; no graded course |
-| G5 | Travel phrasebook (256 phrases, audio) | Persian travel phrasebook with Japanese explanations | not started |
-| G6 | Dialogues & stories (audio, many voices) | Persian dialogues (Edge/Piper voices; age rule applies) | not started |
+| G5 | Travel phrasebook (256 phrases, audio) | Persian travel phrasebook with Japanese explanations | **done 2026-12-28** (`/ja/learn/phrases`, 252 lines, 10 scenes) |
+| G6 | Dialogues & stories (audio, many voices) | Persian dialogues (Edge/Piper voices; age rule applies) | **done 2026-12-28** (`/ja/learn/dialogues`, 23 scenes, voice by speaker gender) |
 | G7 | «جمله‌ی خودم» (own-sentence drills) | Own-sentence drills for a Persian sentence | not started |
 | G8 | Manga & story translator | Persian reading mode (stories/poems) | not started (queue item «ادبی») |
 | G9 | Practice tests (JLPT-style) | Persian tests | built on `wip/academy`; not merged |
@@ -54,11 +54,12 @@ This file lists each pair and what is still missing. State: branch `merge/integr
 | # | Where | Why | Fix |
 |---|---|---|---|
 | D1 | Dictionary entry: AI summary / usage notes / warnings | **done 2026-12-28**: the app sends `explain_lang: "ja"` on the Japanese side; the server writes summary/pos/misc/usage notes/warnings in Japanese, Persian meanings stay Persian (`label_ja`); an answer cached on the other side shows only its meanings | live once the backend from merge/integrate is deployed; G-dict (Persian headwords) still open |
-| D2 | Translator details: notes, uncertainty reasons, word analysis meanings | **done 2026-12-28**: `/v1/translate` and `/v1/analyze` take `explain_lang: "ja"` (alias `learner`); notes, `reason_fa`, `possible_meanings_fa`, `chosen`, analysis fields and the server's QA warnings are Japanese; separate server + device caches | fidelity check of notes (`noteContradicts`) only understands Persian notes, so Japanese notes are not checked for false claims |
+| D2 | Translator details: notes, uncertainty reasons, word analysis meanings | **done 2026-12-28**: `/v1/translate` and `/v1/analyze` take `explain_lang: "ja"` (alias `learner`); notes, `reason_fa`, `possible_meanings_fa`, `chosen`, analysis fields and the server's QA warnings are Japanese; separate server + device caches | fidelity check of notes now also reads Japanese notes (backend 1.4.1: 「X」と訳しました claims checked against the text) |
 | D3 | Conversation: `notes_fa` / `warnings_fa` under a message | **done 2026-12-28**: `/v1/converse` with `explain_lang: "ja"`: notes and warnings Japanese, roles swapped in the prompt (user = Japanese speaker, partner = Persian speaker), separate cache key | — |
 | D4 | Download-pack titles/descriptions (`titleFa`/`descFa`) | **done 2026-12-28**: every pack has `titleJa`/`descJa`; the packs screen and dialogs draw them with RubyLabel (`titleLabel`/`descLabel`, furigana above the kanji) | — |
 | D5 | Model names/status from the server (`modelsLabelFa`, `usageFa`) | digits: **done 2026-12-28** (`faDigits` follows the side; ASCII on the Japanese side everywhere, `faDigitsAlways` for Persian numerals as content); model labels are product names | the server's `provider.label_fa` is not used on the Japanese side |
 
-G-dict: a Persian-headword dictionary (Persian word → pronunciation, harakat, Japanese meaning) is the real twin of
-the JMdict dictionary for the Japanese side; today the Japanese side looks Persian words up through the Persian glosses
-of JMdict entries (reverse lookup), which works for common words but is not a Persian dictionary.
+G-dict (**done 2026-12-28**): a Persian-headword dictionary for the Japanese side (`/ja/fa-dict`, Home + Academy):
+48,951 Persian headwords, Japanese meanings from Wiktionary translation tables (wt) and the app's JMdict reversed (jm,
+labelled machine translation), Iranian readings + vowelled spelling from Wiktionary only; search by Persian, Latin
+reading or Japanese word on a background isolate. Data: `data/fa_dict/README.md`.

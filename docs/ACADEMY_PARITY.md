@@ -21,7 +21,9 @@ Legend: ✅ done on wip/academy · 🟡 partial · ⬜ not yet · ↗ owned by a
 | Grammar points N5–N1 (848, existing `/grammar`) | ✅ | Persian grammar: 19 points in 初級/中級/上級 (word order, است, persons, plural, indefinite, negation, questions, possessive suffixes, progressive, past, perfect, future, subjunctive, comparison, compound verbs, conditional, passive, spoken vs written, causative), each with quiz (`/ja/learn/grammar`) | ✅ |
 | Proverbs / idioms ことわざ・慣用句 | ↗ wip/slang-2 (`/proverbs`, `/kinaye`; linked from culture topics via `RelatedSideLinks` once registered) | ضرب‌المثل و کنایه for Japanese speakers | ↗ wip/slang-2 (same links on the Japanese side) |
 | Slang «اصطلاحات» | ↗ wip/slang | Persian slang for Japanese speakers | ↗ wip/slang |
-| Dialogues / phrasebook (existing) | ✅ | Persian dialogues / phrasebook | ⬜ |
+| Dialogues / phrasebook (existing; 140 dialogue lines, 256 phrases) | ✅ | Persian phrasebook for a traveller in Iran: 10 scenes, 252 lines (Tehrani spoken Persian, Latin checked against the spelling, notes on taarof/customs, audio Edge/Piper) (`/ja/learn/phrases`); Persian dialogues: 23 scenes, 139 lines, female/male voice per speaker (`/ja/learn/dialogues`) | ✅ |
+| Kana/kanji writing check (stroke practice) | ✅ | Letter writing test: hear/read a letter's name, write it, shape score 0–100 against the font's letter (no stroke order — Persian has none) (`/ja/learn/write-quiz`) | ✅ |
+| JLPT listening section | ✅ | Listening questions in the Persian tests (a phrasebook/dialogue line is only heard; short lines at level 1, long at level 3) | ✅ |
 
 Shared rules: plain words, short sentences, examples; sources per entry; Japanese readings only hand-written and
 checked against JmdictFurigana (build stops otherwise); Persian Latin readings hand-written; «جدید / 新» badges from
