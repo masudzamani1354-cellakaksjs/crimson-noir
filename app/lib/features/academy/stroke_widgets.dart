@@ -544,11 +544,10 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
 }
 
 class _PracticePainter extends CustomPainter {
-  _PracticePainter({required this.template, required this.strokes, this.active, required this.ghost, this.report, required this.anim})
+  _PracticePainter({required this.template, required this.strokes, required this.ghost, this.report, required this.anim})
     : super(repaint: anim);
   final StrokeTemplate template;
   final List<List<Offset>> strokes;
-  final List<Offset>? active;
   final bool ghost;
   final StrokeReport? report;
   final Animation<double> anim;
@@ -637,8 +636,6 @@ class _PracticePainter extends CustomPainter {
       final color = r == null ? CN.text : (badUser.contains(i) ? CN.primary.withValues(alpha: 0.9) : CN.text.withValues(alpha: 0.92));
       drawStroke(strokes[i], color);
     }
-    final a = active;
-    if (a != null && a.isNotEmpty) paintLiveStroke(canvas, size, a);
   }
 
   @override
