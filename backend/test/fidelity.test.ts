@@ -78,6 +78,33 @@ describe("noteContradicts / truthfulNotes", () => {
     // conjugated stem: ごまする ↔ ごますって
     expect(noteContradicts("اصطلاح به «ごまする» ترجمه شد.", "x", "ごますってんじゃねえ", null, "fa-ja")).toBe(false);
   });
+  it("Japanese notes (explain_lang ja): a claimed rendering must be in the text", () => {
+    // fa→ja: the note claims a Japanese word that is not in the translation
+    expect(noteContradicts("「گنجشک احمق」は「馬鹿な馬」と訳しました。", src, tr, null, "fa-ja")).toBe(true);
+    expect(noteContradicts("「گنجشک」を「カラス」にしました。", src, tr, null, "fa-ja")).toBe(true);
+    // a claimed Persian word that is not in the source
+    expect(noteContradicts("「اسب احمق」を「スズメ」と訳しました。", src, tr, null, "fa-ja")).toBe(true);
+    // ja→fa: the note claims a Persian rendering the translation does not have
+    expect(noteContradicts("「バカ」は「الاغ」と訳しました。", "バカなスズメ", "گنجشک احمق", null, "ja-fa")).toBe(true);
+    expect(noteContradicts("「バカ」は「احمق」と訳しました。", "バカなスズメ", "گنجشک احمق", null, "ja-fa")).toBe(false);
+  });
+  it("Japanese notes: true claims, meanings, comparisons and plain remarks are kept", () => {
+    expect(noteContradicts("「گنجشک」は「スズメ」と訳しました。", src, tr, null, "fa-ja")).toBe(false);
+    expect(noteContradicts("「گنجشک احمق」は直訳すると「ばかなすずめ鳥」ですが、「バカなスズメ」と訳しました。", src, tr, null, "fa-ja")).toBe(false);
+    expect(noteContradicts("「احمق」は「おろか者」という意味で、ここでは「バカ」と訳しました。", src, tr, null, "fa-ja")).toBe(false);
+    expect(noteContradicts("この悪口は日本語では軽く聞こえます。", src, tr, null, "fa-ja")).toBe(false);
+    // a quote in another sentence (no claim there) is not checked
+    expect(noteContradicts("「バカ」と訳しました。「アホ」に近い言い方です。", src, tr, null, "fa-ja")).toBe(false);
+    // conjugated stem: ごまする ↔ ごますって
+    expect(noteContradicts("この言い方は「ごまする」と訳しました。", "x", "ごますってんじゃねえ", null, "fa-ja")).toBe(false);
+  });
+  it("truthfulNotes drops a contradicting Japanese note and keeps the true one", () => {
+    const notes = [
+      { type: "tone", span: "گنجشک احمق", note_fa: "「گنجشک احمق」は「馬鹿な馬」と訳しました。" },
+      { type: "tone", span: "احمق", note_fa: "「バカ」は軽い悪口です。" },
+    ];
+    expect(truthfulNotes(notes as any, src, tr, null, "fa-ja").map((n) => n.span)).toEqual(["احمق"]);
+  });
   it("truthfulNotes drops only the contradicting note", () => {
     const notes = [
       { type: "tone", span: "گنجشک احمق", note_fa: "«گنجشک احمق» به «اسب‌احمق» ترجمه شد." },
