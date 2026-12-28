@@ -24,6 +24,7 @@ import '../../audio/widgets/fa_speak.dart';
 import '../../audio/widgets/speak.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
+import '../../core/off_main.dart';
 import 'slang_model.dart';
 import 'slang_store.dart';
 import '../../core/widgets/ruby_label.dart';
@@ -144,9 +145,28 @@ class _SlangScreenState extends State<SlangScreen> {
     ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(msg)));
   }
 
+  /// Packs bigger than this search on a background isolate while typing (the index holds only strings).
+  static const asyncSearchFrom = 600;
+  int _searchTicket = 0;
+
   void _refilter() {
     final p = _pack;
-    _shown = p == null ? const [] : SlangSearch.filter(p.entries, query: _query, cat: _cat, onlyIds: _onlyFav ? _fav : null);
+    final ticket = ++_searchTicket;
+    if (p == null) {
+      _shown = const [];
+      return;
+    }
+    final query = _query, cat = _cat, only = _onlyFav ? Set<String>.of(_fav) : null;
+    if (query.trim().isEmpty || p.entries.length < asyncSearchFrom || !OffMain.enabled) {
+      _shown = [for (final i in SlangSearch.filterIndex(p.index, query: query, cat: cat, onlyIds: only)) p.entries[i]];
+      return;
+    }
+    // keep the current list on screen; replace it when the isolate answers (stale answers are dropped)
+    final ix = p.index;
+    OffMain.run(() => SlangSearch.filterIndex(ix, query: query, cat: cat, onlyIds: only), debugName: 'cn-slang-search').then((idx) {
+      if (!mounted || ticket != _searchTicket || !identical(p, _pack)) return;
+      setState(() => _shown = [for (final i in idx) p.entries[i]]);
+    });
   }
 
   void _onQuery(String v) {
@@ -587,7 +607,7 @@ class SlangDetail extends StatelessWidget {
               if (ja) ...[
                 if (e.reading != e.word) Text(e.reading, key: const Key('slang-reading'), style: JaText.style(size: 15, color: CN.textDim)),
                 Text(e.romaji, key: const Key('slang-romaji'), style: TextStyle(fontSize: 15, color: CN.textDim, fontWeight: FontWeight.w600)),
-              ] else
+              ] else if (e.finglish.isNotEmpty)
                 Text(e.finglish, key: const Key('slang-finglish'), style: TextStyle(fontSize: 15, color: CN.textDim, fontWeight: FontWeight.w600)),
             ]),
           ),
@@ -619,6 +639,17 @@ class SlangDetail extends StatelessWidget {
         ]),
         if (e.section != 'slang') _EquivBox(entry: e, ja: ja),
         if (e.glossEn.isNotEmpty) Text('EN: ${e.glossEn.join('; ')}', style: TextStyle(fontSize: 12, color: CN.textFaint)),
+        if (e.meaningSrc != 'editor')
+          Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: ja
+                ? Text(tr('این معنی را از روی تعریف JMdict (منبع پایین) به فارسی ساده نوشته‌ایم؛ ترجمه‌ی ماشینی نیست.',
+                        'この意味は JMdict の定義（下の出典）をもとにペルシア語で書いたものです。機械翻訳ではありません。'),
+                    key: const Key('slang-meaning-src'), style: TextStyle(fontSize: 11, color: CN.textFaint))
+                : RubyLabel('この意味《いみ》は、下《した》の出典《しゅってん》の説明《せつめい》をもとに、やさしい日本語《にほんご》で書《か》きました。機械翻訳《きかいほんやく》ではありません。',
+                    key: const Key('slang-meaning-src'), style: TextStyle(fontSize: 11, color: CN.textFaint)),
+          ),
+        if (e.hasExample) ...[
         label(ja ? tr('مثال', '例') : '例文'),
         Container(
           padding: const EdgeInsets.all(12),
@@ -628,11 +659,13 @@ class SlangDetail extends StatelessWidget {
               Expanded(child: ja ? RubyLabel(e.exJaRuby.isEmpty ? e.exWord : e.exJaRuby, style: JaText.style(size: 17).copyWith(height: 1.5)) : faText(e.exWord, size: 16)),
               ja ? SpeakButton(size: 34, request: () => slangJa(e, e.exWord, 'ex')) : FaSpeakButton(e.exWord, size: 34),
             ]),
+            if (e.exGloss.isNotEmpty) ...[
             const SizedBox(height: 8),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(child: ja ? faText(e.exGloss) : RubyLabel(e.exJaRuby.isEmpty ? e.exGloss : e.exJaRuby, style: JaText.style(size: 15).copyWith(height: 1.5))),
               ja ? FaSpeakButton(e.exGloss, size: 30) : SpeakButton(size: 30, request: () => slangJa(e, e.exGloss, 'exg')),
             ]),
+            ],
             const SizedBox(height: 6),
             Text(
               e.exSrc.startsWith('tatoeba:')
@@ -642,6 +675,7 @@ class SlangDetail extends StatelessWidget {
             ),
           ]),
         ).animate().fadeIn(delay: 90.ms, duration: 300.ms),
+        ],
         if (e.alts.isNotEmpty) ...[
           label(ja ? tr('شکل‌های دیگر', 'ほかの形') : '別の書き方'),
           Wrap(spacing: 8, runSpacing: 4, children: [for (final a in e.alts) ja ? jaText(a, size: 14) : faText(a, size: 14)]),
@@ -884,7 +918,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
         if (_picked != null) ...[
           const SizedBox(height: 10),
           Text(
-            ja ? '${e.word}${e.reading != e.word ? '（${e.reading}）' : ''} ${e.romaji}: ${e.meaning}' : '${e.word} (${e.finglish}): ${e.meaning}',
+            ja ? '${e.word}${e.reading != e.word ? '（${e.reading}）' : ''} ${e.romaji}: ${e.meaning}' : '${e.word}${e.finglish.isEmpty ? '' : ' (${e.finglish})'}: ${e.meaning}',
             style: TextStyle(fontSize: 13, color: CN.textDim, height: 1.5),
           ).animate().fadeIn(duration: 240.ms),
           const SizedBox(height: 12),

@@ -43,10 +43,16 @@ void main() {
         expect(p.entries.length, greaterThanOrEqualTo(100), reason: n);
         for (final e in p.entries) {
           expect(e.section, p.section);
-          expect(e.literal.trim(), isNotEmpty, reason: '${e.word}: literal');
           expect(e.meaning.trim(), isNotEmpty, reason: '${e.word}: meaning');
-          expect(e.exWord.trim(), isNotEmpty, reason: '${e.word}: example');
-          expect(e.exGloss.trim(), isNotEmpty, reason: '${e.word}: example translation');
+          if (e.meaningSrc == 'editor') {
+            expect(e.literal.trim(), isNotEmpty, reason: '${e.word}: literal');
+            expect(e.exWord.trim(), isNotEmpty, reason: '${e.word}: example');
+            expect(e.exGloss.trim(), isNotEmpty, reason: '${e.word}: example translation');
+          } else {
+            // slang-3: meaning written by hand from the source definition; no invented example / literal
+            expect(e.meaningSrc, p.lang == 'ja' ? 'jmdict-gloss' : 'source-def', reason: e.word);
+            if (e.hasExample) expect(e.exSrc, startsWith('tatoeba:'), reason: e.word);
+          }
           expect(e.sources, isNotEmpty, reason: e.word);
         }
       }
@@ -60,7 +66,7 @@ void main() {
           expect(e.romaji, matches(RegExp(r"^[a-zāīūēō' ]+$")), reason: e.word);
           expect(e.sources.first.name, contains('JMdict'));
           expect(RegExp(r'[\u0600-\u06ff]').hasMatch(e.meaning), isTrue, reason: e.word);
-          expect(RegExp(r'[\u0600-\u06ff]').hasMatch(e.literal), isTrue, reason: e.word);
+          if (e.literal.isNotEmpty) expect(RegExp(r'[\u0600-\u06ff]').hasMatch(e.literal), isTrue, reason: e.word);
           expect(e.readingCheck, isNotEmpty);
         }
       }
@@ -75,7 +81,7 @@ void main() {
     test('Persian idioms/proverbs: Finglish, Japanese explanation, wikiquote/wiktionary source, verified Japanese equivalent', () {
       for (final n in ['kinaye-fa', 'proverb-fa']) {
         for (final e in packs[n]!.entries) {
-          expect(e.finglish, matches(RegExp(r"^[a-z' \-]+$")), reason: e.word);
+          if (e.meaningSrc == 'editor' || e.finglish.isNotEmpty) expect(e.finglish, matches(RegExp(r"^[a-z' \-]+$")), reason: e.word);
           expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.meaning), isTrue, reason: e.word);
           expect(e.sources.first.url, anyOf(startsWith('https://fa.wikiquote.org/'), startsWith('https://en.wiktionary.org/'), startsWith('https://fa.wiktionary.org/')));
           final q = e.equiv;
