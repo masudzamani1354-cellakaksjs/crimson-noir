@@ -31,6 +31,9 @@ env:
   LABEL: ${{ inputs.label || github.sha }}
   # the test-build access token reaches the shell as an environment variable, never pasted into the script text
   CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
+  # report.py prints → and Persian/Japanese names: Windows' console code page (cp1252) cannot encode them
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
 
 jobs:
   assets:
