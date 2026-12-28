@@ -9,7 +9,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/ruby_label.dart';
-import '../../../core/mode/app_side.dart';
 import '../../../audio/voice_service.dart';
 import '../../../audio/widgets/speak.dart';
 import '../../../audio/widgets/voice_picker.dart';
@@ -144,6 +143,7 @@ class ExamRunScreen extends StatefulWidget {
             culture: await LearnPacks.load('culture'),
             ency: await LearnPacks.load('ency'),
             course: await LearnPacks.load('fa_course'),
+            phrases: await LearnPacks.load('fa_phrases'),
             level: level,
             stage: stage,
           );
@@ -197,6 +197,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           ExamKind.faWord => 'ことば',
           ExamKind.faLetter => '文字',
           ExamKind.faWriting => 'つづり',
+          ExamKind.faListen => '聞き取り',
           ExamKind.faGrammar => '文法',
           _ => k.name,
         }
@@ -215,6 +216,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           ExamKind.faConj => '正しい形はどれ？',
           ExamKind.faPhrase => '意味はどれ？',
           ExamKind.faWord => 'ペルシア語ではどれ？',
+          ExamKind.faListen => '聞いて、意味をえらびましょう。',
           _ => '',
         }
       : switch (q.kind) {
@@ -247,6 +249,17 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           const SizedBox(width: 12),
           Expanded(child: answered ? Text(q.stem, style: JaText.style(size: 18)) : Text('▶ برای شنیدن بزن (چند بار هم می‌شود)', style: TextStyle(color: CN.textDim))),
         ]);
+      case ExamKind.faListen:
+        // only heard until answered; then the Persian text (and, below, the Latin reading) appear
+        return Row(children: [
+          SpeakButton(key: const Key('exam-listen'), size: 56, tooltip: '再生', request: () => SpeakRequest(q.speak ?? q.stem, lang: 'fa')),
+          const SizedBox(width: 12),
+          Expanded(
+            child: answered
+                ? Directionality(textDirection: TextDirection.rtl, child: Text(q.stem, style: TextStyle(fontFamily: CN.faFont, fontSize: 21, fontWeight: FontWeight.w800, color: CN.primaryText)))
+                : RubyLabel('▶をおして聞《き》いてください（何度《なんど》でも）。', style: JaText.style(size: 14, color: CN.textDim).copyWith(height: 1.5)),
+          ),
+        ]);
       case ExamKind.faConj:
       case ExamKind.faPhrase:
         return Row(children: [
@@ -271,7 +284,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
 
   bool _jaOptions(ExamQ q) => switch (q.kind) {
         ExamKind.vocab || ExamKind.grammar || ExamKind.particle || ExamKind.keigo => true,
-        ExamKind.faPhrase => true,
+        ExamKind.faPhrase || ExamKind.faListen => true,
         ExamKind.faGrammar => !q.faOptions,
         _ => false,
       };

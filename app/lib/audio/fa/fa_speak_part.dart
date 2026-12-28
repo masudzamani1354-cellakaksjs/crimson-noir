@@ -9,10 +9,20 @@ part of '../voice_service.dart';
 
 /// A Persian request's own voice (picker preview): engine + voice + emotion, whatever the saved choice is.
 class FaSpec {
-  const FaSpec(this.engine, {this.voice, this.emotion = 'neutral'});
+  const FaSpec(this.engine, {this.voice, this.emotion = 'neutral', this.gender});
+
+  /// A dialogue line: the user's own engine choice (and emotion), with a voice of this gender ('f' / 'm') where
+  /// that engine has one (Edge Dilara/Farid, Gemini's two voices, an installed Piper voice).
+  const FaSpec.speaker(String this.gender)
+      : engine = FaEngine.auto,
+        voice = null,
+        emotion = '';
   final FaEngine engine;
   final String? voice;
+
+  /// '' = the user's saved emotion.
   final String emotion;
+  final String? gender;
 }
 
 /// Engine of each Persian utterance (tests: one utterance = one engine).
@@ -40,18 +50,34 @@ extension FaSpeech on VoiceService {
     state.value = Playback(key: r.key, loading: true);
     final fp = await FaVoicePrefs.load();
     final spec = r.fa;
-    final emotion = spec?.emotion ?? fp.emotion;
-    final piper = piperVoiceById(spec?.engine == FaEngine.piper ? spec?.voice : fp.piperVoice) ?? kPiperFaVoices.first;
+    final g = spec?.gender;
+    final emotion = (spec == null || spec.emotion.isEmpty) ? fp.emotion : spec.emotion;
+    var piper = piperVoiceById(spec?.engine == FaEngine.piper ? spec?.voice : fp.piperVoice) ?? kPiperFaVoices.first;
+    final isInstalled = faPiperInstalledOverride ?? PiperDevice.instance.installed;
+    if (g != null && piper.gender != g) {
+      // a speaker's line: an installed Piper voice of that gender if there is one, else the user's own Piper voice
+      for (final v in faVoicesOfGender(g)) {
+        if (await isInstalled(v)) {
+          piper = v;
+          break;
+        }
+      }
+    }
     FaEngine engine;
     if (spec != null && spec.engine != FaEngine.auto) {
       engine = spec.engine;
     } else {
-      final installed = await (faPiperInstalledOverride ?? PiperDevice.instance.installed)(piper);
+      final installed = await isInstalled(piper);
       engine = emotion != 'neutral' ? FaEngine.gemini : resolveFaEngine(fp, piperInstalled: installed);
     }
+    String online(List<FaOnlineVoice> vs, String saved) {
+      if (spec?.voice != null) return spec!.voice!;
+      if (g == null || vs.any((v) => v.id == saved && v.gender == g)) return saved;
+      return vs.firstWhere((v) => v.gender == g, orElse: () => vs.first).id;
+    }
     final voice = switch (engine) {
-      FaEngine.edge => spec?.voice ?? fp.edgeVoice,
-      FaEngine.gemini => spec?.voice ?? fp.geminiVoice,
+      FaEngine.edge => online(kEdgeFaVoices, fp.edgeVoice),
+      FaEngine.gemini => online(kGeminiFaVoices, fp.geminiVoice),
       _ => piper.id,
     };
     final rate = prefs.slow ? 0.72 : 1.0;

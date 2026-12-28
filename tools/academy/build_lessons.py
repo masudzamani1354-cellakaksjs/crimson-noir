@@ -161,7 +161,56 @@ def fa_course(chk):
             'taarof': [{'id': f't{i}', 'fa': f, 'latin': x, 'ja': jtext(chk, j, 'taarof'), 'when': jtext(chk, wh, 'taarof'), 'updated': DATE} for i, (f, x, j, wh) in enumerate(w.TAAROF)]}
 
 
-PACKS = {'particles': particles, 'verbs': verbs, 'keigo': keigo, 'culture': culture, 'ency': ency, 'fa_course': fa_course}
+DATE3 = '2026-12-28'  # fa_phrases v1: Persian phrasebook + dialogues for Japanese speakers
+
+
+def fa_phrases(chk):
+    """Persian travel phrasebook + dialogues for Japanese speakers (src/fa_phrases.py, src/fa_dialogues.py).
+    Japanese readings checked against JmdictFurigana; every Latin reading checked letter by letter against the
+    Persian spelling (finglish_check.py)."""
+    from finglish_check import check
+    P = importlib.import_module('src.fa_phrases')
+    D = importlib.import_module('src.fa_dialogues')
+    bad = []
+
+    def fl(fa, lat, where):
+        r = check(fa, lat)
+        if r:
+            bad.append(f'{where}: {fa} / {lat}: {r}')
+        return lat
+
+    scenes = []
+    for sid, title, icon, rows in P.SCENES:
+        items = []
+        for i, r in enumerate(rows):
+            w = f'fp.{sid}.{i:02d}'
+            it = {'id': w, 'fa': r[0], 'latin': fl(r[0], r[1], w), 'ja': jtext(chk, r[2], w), 'updated': DATE3}
+            if len(r) > 3:
+                it['note'] = jtext(chk, r[3], w)
+            items.append(it)
+        scenes.append({'id': sid, 'title': jtext(chk, title, sid), 'icon': icon, 'items': items, 'updated': DATE3})
+    dialogues = []
+    for d in D.D:
+        cast = {k: {'gender': g, 'role': jtext(chk, role, d['id'])} for k, (g, role) in d['cast'].items()}
+        lines = []
+        for i, (k, fa, lat, ja) in enumerate(d['lines']):
+            w = f"fd.{d['id']}.{i:02d}"
+            if k not in cast:
+                raise SystemExit(f'{w}: unknown speaker {k}')
+            lines.append({'id': w, 'who': k, 'fa': fa, 'latin': fl(fa, lat, w), 'ja': jtext(chk, ja, w)})
+        it = {'id': d['id'], 'title': jtext(chk, d['title'], d['id']), 'icon': d['icon'], 'cast': cast, 'lines': lines, 'updated': DATE3}
+        if d.get('note'):
+            it['note'] = jtext(chk, d['note'], d['id'])
+        dialogues.append(it)
+    if bad:
+        raise SystemExit('Latin readings that do not fit the spelling:\n' + '\n'.join(bad))
+    ids = [i['id'] for s in scenes for i in s['items']] + [l['id'] for d in dialogues for l in d['lines']]
+    if len(ids) != len(set(ids)):
+        raise SystemExit('duplicate ids')
+    return {'version': 1, 'updated': DATE3, 'sources': P.SOURCES, 'scenes': scenes, 'dialogues': dialogues}
+
+
+PACKS = {'particles': particles, 'verbs': verbs, 'keigo': keigo, 'culture': culture, 'ency': ency, 'fa_course': fa_course, 'fa_phrases': fa_phrases}
 
 if __name__ == '__main__':
     chk = ReadingCheck(sys.argv[1])
