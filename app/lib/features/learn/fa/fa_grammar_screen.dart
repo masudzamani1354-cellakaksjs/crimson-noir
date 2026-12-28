@@ -47,7 +47,7 @@ class FaQuizCard extends StatelessWidget {
       answer: ans,
       rtlOptions: faOpts,
       jaOptions: !faOpts,
-      explain: plainRuby(q['explain'] as String? ?? ''),
+      explain: q['explain'] as String? ?? '',
     );
   }
 }
@@ -202,7 +202,7 @@ class _TaarofDrillState extends State<TaarofDrill> {
           answer: ans,
           rtlOptions: true,
           jaOptions: false,
-          explain: plainRuby(d['explain'] as String? ?? ''),
+          explain: d['explain'] as String? ?? '',
           onAnswer: (ok) => setState(() {
             _done.add(k);
             if (ok) _right.add(k);

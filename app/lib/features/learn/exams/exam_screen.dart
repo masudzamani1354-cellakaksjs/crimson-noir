@@ -324,7 +324,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
               question: _question(q),
               options: q.options,
               answer: q.answer,
-              explain: ja && q.explain != null ? plainRuby(q.explain!) : q.explain,
+              explain: q.explain, // ruby markup: GoldNote draws readings above the kanji (RubyLabel)
               jaOptions: _jaOptions(q),
               rtlOptions: q.faOptions,
               onAnswer: (ok) => setState(() => _answers[_i] = ok),
