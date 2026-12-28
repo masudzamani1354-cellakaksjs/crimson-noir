@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write   # create / update the "latest" GitHub Release
-  actions: read     # find the keystore artifact of an earlier run
+  actions: read
 
 concurrency:
   group: build-apk-${{ github.ref }}
@@ -100,9 +100,9 @@ jobs:
           flutter test
 
       # ---------------------------------------------------------------- release signing
-      # Order: (1) repository secrets, (2) the keystore this workflow generated on an earlier run
-      # (artifact "release-keystore"), (3) generate a new one now. Updates only install over an
-      # existing app when the key is the same, so save the generated keystore as secrets (README).
+      # The release keystore lives ONLY in repository secrets (ANDROID_KEYSTORE_BASE64 / _PASSWORD / ANDROID_KEY_ALIAS /
+      # ANDROID_KEY_PASSWORD). The repo is public: never generate, upload or cache a keystore here. Without the secrets
+      # (forks, or the secrets were removed) the release APK falls back to debug signing and is NOT published.
       - name: Keystore from secrets
         id: secret_key
         env:
@@ -125,51 +125,9 @@ jobs:
             echo "found=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Keystore from an earlier run
+      - name: No release keystore
         if: steps.secret_key.outputs.found != 'true'
-        uses: dawidd6/action-download-artifact@v6
-        with:
-          workflow: build-apk.yml
-          name: release-keystore
-          path: keystore-prev
-          search_artifacts: true
-          if_no_artifact_found: warn
-          workflow_conclusion: ''
-
-      - name: Use earlier keystore or generate one
-        if: steps.secret_key.outputs.found != 'true'
-        run: |
-          if [[ -f keystore-prev/release.jks && -f keystore-prev/key.properties ]]; then
-            cp keystore-prev/release.jks app/android/app/release.jks
-            cp keystore-prev/key.properties app/android/key.properties
-            echo "Signing with the keystore generated on an earlier run."
-          else
-            PASS=$(openssl rand -hex 24)
-            if keytool -genkeypair -v -keystore app/android/app/release.jks -storetype PKCS12 \
-                 -alias crimsonnoir -keyalg RSA -keysize 4096 -validity 10000 \
-                 -storepass "$PASS" -keypass "$PASS" \
-                 -dname "CN=Crimson Noir, OU=Personal, O=Crimson Noir, C=IR"; then
-              printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=crimsonnoir\nkeyPassword=%s\n' "$PASS" "$PASS" > app/android/key.properties
-              echo "::warning::Generated a NEW release keystore. Save it as repository secrets (see README) so future builds keep the same signature."
-            else
-              echo "::warning::Keystore generation failed; the release APK falls back to debug signing."
-              rm -f app/android/key.properties
-            fi
-          fi
-          mkdir -p keystore-out
-          if [[ -f app/android/key.properties ]]; then
-            cp app/android/app/release.jks app/android/key.properties keystore-out/
-            base64 -w0 app/android/app/release.jks > keystore-out/release.jks.base64.txt
-          fi
-
-      - name: Keep the keystore (re-uploaded every run so it does not expire)
-        if: steps.secret_key.outputs.found != 'true'
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-keystore
-          path: keystore-out/
-          retention-days: 90
-          if-no-files-found: ignore
+        run: echo "::warning::Repository secrets with the release keystore are missing; the APK is debug-signed and will not be published."
 
       # ---------------------------------------------------------------- on-device VOICEVOX
       # Android arm64 engine (C API + VOICEVOX's ONNX Runtime build + libc++_shared) into jniLibs, plus the
@@ -313,13 +271,13 @@ jobs:
 
       # only main may move "latest" / overwrite the Release users download (a workflow_dispatch on a branch must not)
       - name: Move "latest" tag to this commit
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.repository == 'masudzamani1354-cellakaksjs/crimson-noir' && steps.secret_key.outputs.found == 'true'
         run: |
           git tag -f latest
           git push -f origin refs/tags/latest
 
       - name: Create / update GitHub Release "latest"
-        if: github.ref == 'refs/heads/main'
+        if: github.ref == 'refs/heads/main' && github.repository == 'masudzamani1354-cellakaksjs/crimson-noir' && steps.secret_key.outputs.found == 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest

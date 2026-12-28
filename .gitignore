@@ -14,3 +14,12 @@ x/
 # desktop native engines (added by build-desktop.yml)
 app/linux/native_libs/
 app/windows/native_libs/
+
+# secrets never go in git (public repo)
+*.p12
+*.pfx
+*.pem
+.env
+.env.*
+backend/.dev.vars
+backend/.wrangler/

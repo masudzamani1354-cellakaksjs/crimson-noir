@@ -5,7 +5,7 @@ transliteration ({{fa-verb|prstem=..|tr2=..}}), first English sense, and the ren
 Output: tools/academy/out/fa_verbs_raw.json (CC BY-SA 4.0, Wiktionary contributors; page URL per verb)."""
 import json, re, html, sys, time, urllib.parse, urllib.request, pathlib
 API = 'https://en.wiktionary.org/w/api.php'
-UA = {'User-Agent': 'CrimsonNoirAcademy/1.0 (masud.zamani1354@gmail.com)'}
+UA = {'User-Agent': 'CrimsonNoirAcademy/1.0 (+https://github.com/masudzamani1354-cellakaksjs/crimson-noir)'}
 OUT = pathlib.Path(__file__).parent / 'out'; OUT.mkdir(exist_ok=True)
 
 def get(params):
