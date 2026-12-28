@@ -6,6 +6,7 @@ import 'bidi_text.dart';
 
 final _rubyRe = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々]+)《([^》]+)》');
 final _persian = RegExp(r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]');
+final _openOnly = RegExp(r'^[「『（【〈《“(\[]+$');
 final _japanese = RegExp(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]');
 
 // One cell each: a Persian phrase (words joined by spaces/ZWNJ, with its own ، ؛ ! ? .), a Latin word or number,
@@ -86,8 +87,33 @@ class RubyLabel extends StatelessWidget {
     String? heldNumber; // a number that ends a plain run right before a ruby cell: drawn in that cell's piece
     void plainRun(String s, {bool beforeRuby = false}) {
       final pieces = _plainPiece.allMatches(s).map((m) => m[0]!).toList();
-      if (beforeRuby && pieces.isNotEmpty && RegExp(r'^[0-9][0-9.,]*$').hasMatch(pieces.last)) heldNumber = pieces.removeLast();
-      for (final t in pieces) {
+      if (beforeRuby && pieces.isNotEmpty && (RegExp(r'^[0-9][0-9.,]*$').hasMatch(pieces.last) || _openOnly.hasMatch(pieces.last))) heldNumber = pieces.removeLast();
+      String? open; // an opening bracket 「 ( never ends a line on its own: it is drawn with the piece after it
+      for (var t in pieces) {
+        if (_openOnly.hasMatch(t)) {
+          open = (open ?? '') + t;
+          continue;
+        }
+        if (open != null && !t.contains('\n') && t.trim().isNotEmpty && _persian.hasMatch(t)) {
+          final o = open;
+          open = null;
+          spans.add(WidgetSpan(
+            alignment: PlaceholderAlignment.bottom,
+            child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, textDirection: TextDirection.ltr, children: [
+              cell(o, null),
+              Padding(padding: EdgeInsets.only(top: rh), child: Text(t, style: line, maxLines: 1, softWrap: false, textDirection: TextDirection.rtl)),
+            ]),
+          ));
+          continue;
+        }
+        if (open != null) {
+          if (t.contains('\n') || t.trim().isEmpty) {
+            spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(open, null)));
+          } else {
+            t = open + t;
+          }
+          open = null;
+        }
         if (t.contains('\n')) {
           // a line break in an explanation (two lines: Persian, then Finglish) stays a line break
           spans.add(TextSpan(text: '\n' * '\n'.allMatches(t).length));
@@ -103,6 +129,7 @@ class RubyLabel extends StatelessWidget {
           spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(t, null)));
         }
       }
+      if (open != null) spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(open, null)));
     }
 
     var at = 0;

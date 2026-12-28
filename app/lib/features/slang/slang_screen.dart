@@ -12,6 +12,9 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+
+import '../assistant/assistant_logic.dart' show AssistantContext;
+import '../assistant/assistant_screen.dart' show AskAiButton;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
@@ -703,6 +706,22 @@ class SlangDetail extends StatelessWidget {
                     key: const Key('slang-meaning-src'), style: TextStyle(fontSize: 11, color: CN.textFaint)),
           ),
         IdiomAiBox(entry: e, persianUi: ja),
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AskAiButton(
+              item: AssistantContext(
+                kind: e.section,
+                title: e.word,
+                text: [
+                  if (e.reading.isNotEmpty && e.reading != e.word) e.reading,
+                  if (e.faMeaning.isNotEmpty) e.faMeaning else if (e.meaning.isNotEmpty) e.meaning,
+                ].join('\n'),
+              ),
+            ),
+          ),
+        ),
         if (e.hasExample) ...[
         label(ja ? tr('مثال', '例') : '例文'),
         Container(

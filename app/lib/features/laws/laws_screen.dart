@@ -7,6 +7,9 @@
 // through LearnPacks and get a «جدید / 新» badge, as do entries whose rule changed recently (`updated`).
 import 'package:flutter/material.dart';
 
+import '../assistant/assistant_logic.dart' show AssistantContext;
+import '../assistant/assistant_screen.dart' show AskAiButton;
+
 import '../../app/theme.dart';
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/bidi_text.dart';
@@ -557,6 +560,12 @@ class LawEntryScreen extends StatelessWidget {
                 ? Text(e['refs'] as String, style: JaText.style(size: 13, color: CN.text).copyWith(height: 1.5))
                 : BidiText(e['refs'] as String, style: TextStyle(fontSize: 13, color: CN.text, height: 1.6)),
           ], CN.textDim),
+          const SizedBox(height: 12),
+          // «از هوش مصنوعی بپرس» / 「AIに聞く」: this entry preloaded in the side's AI screen (general info, not legal advice)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: AskAiButton(item: AssistantContext(kind: 'law', title: rubyBase(title), text: rubyBase(e['summary'] as String? ?? ''))),
+          ),
           _LawSources(sources: sources, ja: ja, checked: e['checked'] as String? ?? ''),
           const SizedBox(height: 8),
         ],

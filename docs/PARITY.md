@@ -23,6 +23,7 @@ This file lists each pair and what is still missing. State: branch `merge/integr
 | Flashcards / vocabulary / favorites / history | fa | ja | done |
 | Voice settings, voice picker, Persian voice | fa | ja (VOICEVOX style names shown in Japanese as VOICEVOX writes them) | done |
 | Reports, packs, settings | fa | ja (error kinds, fixes, credits, licences) | done |
+| AI helper «هوش مصنوعی» (`/ai`) / 「AIアシスタント」 (`/ja/ai`) | answers in Persian, Japanese examples with furigana | answers in plain Japanese with furigana, Persian examples on their own lines | done 2026-12-29: two separate screens + registrations, `POST /v1/assistant` (backend 1.6.0), in-scope only (off-topic → polite refusal), AI readings cross-checked against the app dictionary, «از هوش مصنوعی بپرس» / 「AIに聞く」 from dictionary entry, slang/کنایه/proverb detail, laws detail |
 
 ## Study tools: twin pairs
 

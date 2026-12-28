@@ -164,6 +164,7 @@ class SideFeature {
     this.glyphFa,
     this.glyphJa,
     this.push = true,
+    this.isNew = false,
   });
 
   final String id;
@@ -178,6 +179,9 @@ class SideFeature {
 
   /// push (on top of the shell) instead of go (a shell tab).
   final bool push;
+
+  /// Shows a «جدید» / 「新」 badge on its Home tile and Academy card.
+  final bool isNew;
 
   String title(AppSide s) => s == AppSide.ja ? titleJa : titleFa;
   String subtitle(AppSide s) => s == AppSide.ja ? subtitleJa : subtitleFa;

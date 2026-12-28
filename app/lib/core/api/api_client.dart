@@ -64,13 +64,18 @@ abstract class IdiomApi {
   Future<Map<String, dynamic>> explainIdiom(Map<String, dynamic> body);
 }
 
+/// «هوش مصنوعی» / 「AI」 (POST /v1/assistant): the in-scope AI helper (language, culture, laws content, study, the app).
+abstract class AssistantApi {
+  Future<Map<String, dynamic>> assistant(Map<String, dynamic> body);
+}
+
 abstract class NeuralVoiceApi {
   Future<Map<String, dynamic>> ttsNeural(Map<String, dynamic> body);
 }
 
 typedef ErrorSink = void Function(ApiException e);
 
-class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, LearnApi, IdiomApi {
+class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, LearnApi, IdiomApi, AssistantApi {
   ApiClient({
     required this.config,
     Dio? dio,
@@ -312,6 +317,10 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
   @override
   Future<Map<String, dynamic>> explainIdiom(Map<String, dynamic> body) =>
       _request('POST', '/v1/explain_idiom', body: body, receiveTimeout: const Duration(seconds: 60), retries: 1);
+
+  @override
+  Future<Map<String, dynamic>> assistant(Map<String, dynamic> body) =>
+      _request('POST', '/v1/assistant', body: body, receiveTimeout: const Duration(seconds: 60), retries: 1);
 
   @override
   Future<Map<String, dynamic>> converse(Map<String, dynamic> body) =>

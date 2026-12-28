@@ -329,13 +329,17 @@ class _FeatureTile extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(
-            width: 48,
-            height: 48,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: tint.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
-            child: visual,
-          ),
+          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Container(
+              width: 48,
+              height: 48,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(color: tint.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(14)),
+              child: visual,
+            ),
+            const Spacer(),
+            if (f.isNew) FeatureNewBadge(key: Key('home-new-${f.id}'), ja: side == AppSide.ja),
+          ]),
           const Spacer(),
           RubyLabel(f.title(side), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
           RubyLabel(

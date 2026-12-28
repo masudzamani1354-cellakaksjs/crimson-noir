@@ -23,6 +23,31 @@ const List<SideFeature> builtInSideFeatures = [
     subtitleJa: 'ペルシア語《ご》を話《はな》す人《ひと》と話《はな》す・文字《もじ》でも声《こえ》でも',
     icon: Icons.record_voice_over_rounded,
   ),
+  // «هوش مصنوعی» / 「AIアシスタント」: an AI helper for this app's subjects only (features/assistant). Two separate
+  // screens, one per side; the server refuses anything off topic.
+  SideFeature(
+    id: 'ai',
+    sides: _fa,
+    route: '/ai',
+    titleFa: 'هوش مصنوعی',
+    subtitleFa: 'سؤال درباره‌ی ژاپنی، فارسی، فرهنگ و برنامه',
+    titleJa: 'AI',
+    icon: Icons.auto_awesome_rounded,
+    places: _homeAcademy,
+    isNew: true,
+  ),
+  SideFeature(
+    id: 'ai-ja',
+    sides: {AppSide.ja},
+    route: '/ja/ai',
+    titleFa: 'هوش مصنوعی',
+    titleJa: 'AIアシスタント',
+    subtitleJa: 'ペルシア語《ご》・日本語《にほんご》・文化《ぶんか》・アプリの質問《しつもん》',
+    icon: Icons.auto_awesome_rounded,
+    glyphJa: 'AI',
+    places: _homeAcademy,
+    isNew: true,
+  ),
   SideFeature(
     id: 'phrasebook',
     sides: _fa,

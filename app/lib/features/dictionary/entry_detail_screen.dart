@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+
+import '../assistant/assistant_logic.dart' show AssistantContext;
+import '../assistant/assistant_screen.dart' show AskAiButton;
 import 'package:flutter_animate/flutter_animate.dart';
 
 import '../../audio/widgets/voice_picker.dart';
@@ -314,6 +317,20 @@ class _EntryBodyState extends State<_EntryBody> {
             children: [for (final s in e.senses) _SenseView(sense: s, tags: tags, fa: _faFor(s.ord), db: widget.db)],
           ),
         ).stagger(i++),
+        const SizedBox(height: 10),
+        // «از هوش مصنوعی بپرس» / 「AIに聞く」: opens the side's AI screen with this word preloaded
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: AskAiButton(
+            item: AssistantContext(
+              kind: 'dictionary',
+              title: e.headword == e.reading ? e.headword : '${e.headword}（${e.reading}）',
+              text: [
+                for (final s in e.senses.take(4)) [if (s.glossFa != null) s.glossFa!, s.glosses.take(4).join('; ')].join(' / '),
+              ].join('\n'),
+            ),
+          ),
+        ),
         const SizedBox(height: 12),
 
         // ---------------------------------------------------------------- forms
