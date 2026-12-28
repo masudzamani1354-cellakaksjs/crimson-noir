@@ -76,12 +76,12 @@ class SlangStore extends ChangeNotifier {
     return _loading.putIfAbsent(name, () async {
       try {
         final bundledRaw = await _bundle.loadString(_assets[name]!, cache: false);
-        var best = await OffMain.run(() => SlangPack.parse(bundledRaw), debugName: 'cn-slang-parse');
+        var best = await parseSlangPackInBackground(bundledRaw);
         try {
           final f = File(p.join((await _dir()).path, '$name.json'));
           if (f.existsSync()) {
             final raw = await f.readAsString();
-            final dl = await OffMain.run(() => SlangPack.parse(raw), debugName: 'cn-slang-parse');
+            final dl = await parseSlangPackInBackground(raw);
             if (dl.version > best.version) best = dl;
           }
         } catch (_) {
@@ -170,7 +170,7 @@ class SlangStore extends ChangeNotifier {
         return SlangUpdateResult(false, current.version, message: tr('SHA-256 بسته‌ی دانلودی درست نیست؛ نصب نشد.', 'ダウンロードしたパックの SHA-256 が合いません。入れていません。'));
       }
       final raw = utf8.decode(body);
-      final next = await OffMain.run(() => SlangPack.parse(raw), debugName: 'cn-slang-parse');
+      final next = await parseSlangPackInBackground(raw);
       if (next.name != name || next.version != v) {
         return SlangUpdateResult(false, current.version, message: tr('بسته‌ی دانلودی با اطلاعات سرور جور نیست.', 'ダウンロードしたパックがサーバーの情報と合いません。'));
       }
@@ -197,3 +197,9 @@ class SlangStore extends ChangeNotifier {
     _fav = null;
   }
 }
+
+/// [SlangPack.parse] on a background isolate. Top-level on purpose: a closure made inside a [SlangStore] method
+/// carries the store (its map of in-flight Futures) into the isolate message, which Dart refuses
+/// ("object is unsendable … _loading in Instance of 'SlangStore'", perf tour 2026-12-28).
+Future<SlangPack> parseSlangPackInBackground(String raw) =>
+    OffMain.run(() => SlangPack.parse(raw), debugName: 'cn-slang-parse');

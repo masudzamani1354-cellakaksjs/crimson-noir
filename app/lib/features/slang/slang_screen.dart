@@ -163,7 +163,7 @@ class _SlangScreenState extends State<SlangScreen> {
     }
     // keep the current list on screen; replace it when the isolate answers (stale answers are dropped)
     final ix = p.index;
-    OffMain.run(() => SlangSearch.filterIndex(ix, query: query, cat: cat, onlyIds: only), debugName: 'cn-slang-search').then((idx) {
+    slangFilterInBackground(ix, query, cat, only).then((idx) {
       if (!mounted || ticket != _searchTicket || !identical(p, _pack)) return;
       setState(() => _shown = [for (final i in idx) p.entries[i]]);
     });
@@ -980,3 +980,8 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
 
 /// The Academy / home entry point (also used by the router).
 void openSlang(BuildContext context) => context.push('/slang');
+
+/// [SlangSearch.filterIndex] on a background isolate. Top-level so the isolate closure holds only these values
+/// (inside the screen's State the closure context would also hold the State itself, which cannot be sent).
+Future<List<int>> slangFilterInBackground(SlangIndex ix, String query, String? cat, Set<String>? only) =>
+    OffMain.run(() => SlangSearch.filterIndex(ix, query: query, cat: cat, onlyIds: only), debugName: 'cn-slang-search');

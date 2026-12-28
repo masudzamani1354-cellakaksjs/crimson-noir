@@ -77,7 +77,7 @@ class PiperDevice {
     final r = await root();
     final arc = File(p.join(r, '${v.id}.tar.bz2.part'));
     await VoicevoxDevice.fetchVerified(v.url, arc, v.sha256, (x) => progress(x * 0.9));
-    await Isolate.run(() => unpackPiperArchive(arc.path, r, v));
+    await unpackPiperArchiveInBackground(arc.path, r, v);
     try {
       arc.deleteSync();
     } catch (_) {}
@@ -245,3 +245,8 @@ void _piperWorker(SendPort ready) {
     }
   });
 }
+
+/// [unpackPiperArchive] on a background isolate. Top-level so the closure holds only the paths and the voice
+/// (inside [PiperDevice.download] its context also holds the UI's progress callback, which cannot be sent).
+Future<void> unpackPiperArchiveInBackground(String archivePath, String root, PiperVoice v) =>
+    Isolate.run(() => unpackPiperArchive(archivePath, root, v));
