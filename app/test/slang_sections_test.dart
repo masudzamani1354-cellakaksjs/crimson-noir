@@ -43,8 +43,14 @@ void main() {
         expect(p.entries.length, greaterThanOrEqualTo(100), reason: n);
         for (final e in p.entries) {
           expect(e.section, p.section);
-          expect(e.meaning.trim(), isNotEmpty, reason: '${e.word}: meaning');
-          if (e.meaningSrc == 'editor') {
+          // proverbs-5: Persian rows may have no Japanese meaning (meaning_src none: AI explanation offered)
+          if (e.meaningSrc != 'none') expect(e.meaning.trim(), isNotEmpty, reason: '${e.word}: meaning');
+          if (e.meaningSrc == 'none') {
+            expect(p.lang, 'fa', reason: e.word);
+            expect(e.meaning, isEmpty, reason: e.word);
+            expect(e.hasExample, isFalse, reason: e.word);
+            expect(e.literal, isEmpty, reason: e.word);
+          } else if (e.meaningSrc == 'editor') {
             expect(e.literal.trim(), isNotEmpty, reason: '${e.word}: literal');
             expect(e.exWord.trim(), isNotEmpty, reason: '${e.word}: example');
             expect(e.exGloss.trim(), isNotEmpty, reason: '${e.word}: example translation');
@@ -82,8 +88,10 @@ void main() {
       for (final n in ['kinaye-fa', 'proverb-fa']) {
         for (final e in packs[n]!.entries) {
           if (e.meaningSrc == 'editor' || e.finglish.isNotEmpty) expect(e.finglish, matches(RegExp(r"^[a-z' \-]+$")), reason: e.word);
-          expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.meaning), isTrue, reason: e.word);
-          expect(e.sources.first.url, anyOf(startsWith('https://fa.wikiquote.org/'), startsWith('https://en.wiktionary.org/'), startsWith('https://fa.wiktionary.org/')));
+          if (e.meaningSrc != 'none') expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.meaning), isTrue, reason: e.word);
+          expect(e.sources.first.url, anyOf(startsWith('https://fa.wikiquote.org/'), startsWith('https://en.wiktionary.org/'), startsWith('https://fa.wiktionary.org/'),
+              startsWith('https://fa.wikisource.org/'), startsWith('https://ablibrary.net/')));
+          if (e.faMeaning.isNotEmpty) expect(e.faMeaningSrc?.ref, isNotEmpty, reason: '${e.word}: Persian meaning needs its citation');
           final q = e.equiv;
           if (q != null && !q.none) {
             expect(q.reading, isNotEmpty, reason: '${e.word}: equivalent ${q.text} needs its JMdict reading');

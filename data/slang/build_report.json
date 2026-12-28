@@ -30,17 +30,17 @@
  },
  "kinaye-fa": {
   "people": 268,
-  "situation": 155,
-  "body": 38,
+  "situation": 599,
+  "body": 136,
   "euph": 25,
   "feeling": 61,
-  "rude": 15
+  "rude": 17
  },
  "proverb-fa": {
-  "everyday": 130,
-  "rude": 5,
-  "classic": 50,
-  "regional": 13
+  "everyday": 1762,
+  "rude": 22,
+  "classic": 166,
+  "regional": 50
  },
  "ja_examples": {
   "editor": 807,
@@ -66,11 +66,13 @@
   },
   "kinaye-fa": {
    "editor": 115,
-   "source-def": 447
+   "source-def": 447,
+   "none": 544
   },
   "proverb-fa": {
    "editor": 146,
-   "source-def": 52
+   "source-def": 52,
+   "none": 1802
   }
  },
  "fa_finglish": {
@@ -89,24 +91,24 @@
  },
  "equivalents": {
   "kinaye-ja": {
-   "not given": 939,
-   "given": 40
+   "not given": 937,
+   "given": 42
   },
   "proverb-ja": {
    "none": 140,
-   "not given": 703,
-   "given": 64
+   "given": 77,
+   "not given": 690
   },
   "kinaye-fa": {
-   "not given": 546,
-   "given": 16
+   "not given": 1089,
+   "given": 17
   },
   "proverb-fa": {
-   "given": 59,
-   "not given": 139
+   "given": 69,
+   "not given": 1931
   }
  },
- "furigana_words": 7538,
+ "furigana_words": 7546,
  "furigana_skipped_unverified": 138,
  "furigana_skipped_words": [
   "かぎ回っ",

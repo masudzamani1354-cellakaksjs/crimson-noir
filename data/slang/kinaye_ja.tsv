@@ -124,7 +124,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 1179370	1	奥の手	people	neutral	دستِ پنهان	برگ برنده؛ آخرین راه	彼は奥の手を出してきた。	برگ برنده‌اش را رو کرد.	tatoeba:109538		editor
 1463200	1	二枚舌	body	rude	دو زبان	دوروئی؛ دروغگویی	お前は二枚舌を使っている。	داری به من دروغ می‌گویی.	tatoeba:226926		editor
 1662440	2	夢物語	situation	neutral	داستان خواب	خیال واهی؛ حرف رؤیایی	君の夢物語にお金をつぎ込む気なんてないよ。	نمی‌خواهم پولم را خرج رؤیاهای تو کنم.	tatoeba:178040		editor
-1518540	1	亡くなる	euph	neutral	از بین رفتن	فوت کردن (مؤدبانه)	父は２年前に亡くなった。	پدرم دو سال پیش فوت کرد.	tatoeba:84774		editor
+1518540	1	亡くなる	euph	neutral	از بین رفتن	فوت کردن (مؤدبانه)	父は２年前に亡くなった。	پدرم دو سال پیش فوت کرد.	tatoeba:84774	فوت کردن	editor
 1240680	2	玉門	adult	sexual	دروازه‌ی جواهر	آلت زنانه (ادبی و غیرمستقیم)	古い小説で「玉門」という言葉を見た。	در یک رمان قدیمی کلمه‌ی «دروازه‌ی جواهر» را دیدم.	editor		editor
 2119060	1	水と油	situation	neutral	آب و روغن	دو چیز یا دو آدم که با هم جور نمی‌شوند	あの二人は水と油だ。	آن دو نفر مثل آب و روغن‌اند، جور نمی‌شوند.	editor		editor
 2525060	1	桜咲く	situation	cheerful	شکوفه‌ی گیلاس باز شد	در کنکور قبول شد	合格の知らせは「サクラサク」だった。	خبر قبولی این بود: «شکوفه باز شد».	editor		editor
@@ -584,7 +584,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 1967600	1	フットライトを浴びる	people	neutral		روی صحنه رفتن؛ در کانون توجه بودن					jmdict-gloss
 1967830	2	ブレーキをかける	situation	neutral		جلوی چیزی را گرفتن؛ ترمز چیزی را کشیدن					jmdict-gloss
 1968170	1	ベンチを温める	people	neutral		نیمکت‌نشین بودن (بازیکن ذخیره)					jmdict-gloss
-1970680	1	アメとムチ	situation	neutral		سیاست تشویق و تنبیه؛ «چماق و هویج» (آب‌نبات و شلاق)					jmdict-gloss
+1970680	1	アメとムチ	situation	neutral		سیاست تشویق و تنبیه؛ «چماق و هویج» (آب‌نبات و شلاق)				هویج و چماق	jmdict-gloss
 1972160	1	茨の道	situation	neutral		راه پرخار و سخت					jmdict-gloss
 1976580	1	海の物とも山の物とも判らない	situation	neutral		معلوم نیست چه از آب درمی‌آید؛ هنوز نمی‌شود درباره‌اش قضاوت کرد					jmdict-gloss
 1985030	2	手のもの	body	neutral		کار تخصصیِ آدم؛ کاری که در آن استاد است					jmdict-gloss

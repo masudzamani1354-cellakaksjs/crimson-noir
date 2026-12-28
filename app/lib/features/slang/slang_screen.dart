@@ -27,6 +27,7 @@ import '../../core/widgets/ja_text.dart';
 import '../../core/off_main.dart';
 import 'slang_model.dart';
 import 'slang_store.dart';
+import 'idiom_ai.dart';
 import '../../core/widgets/ruby_label.dart';
 import '../../core/widgets/bidi_text.dart';
 
@@ -442,6 +443,15 @@ class _PackHeader extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(pack.lang == 'ja' ? tr('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', '${pack.entries.length} 個中 ${shown} 個・バージョン ${pack.version}') : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
+            // honest counts: how many entries have a meaning from a source and how many only the AI explanation
+            if (pack.aiOnlyCount > 0)
+              Text(
+                pack.lang == 'ja'
+                    ? tr('${faDigits(pack.sourcedCount)} با معنی از منبع، ${faDigits(pack.aiOnlyCount)} فقط با توضیح هوش مصنوعی', '出典の意味あり ${pack.sourcedCount}・AIの説明だけ ${pack.aiOnlyCount}')
+                    : '出典の意味あり ${pack.sourcedCount}・AIの説明だけ ${pack.aiOnlyCount}',
+                key: const Key('slang-counts'),
+                style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5, fontWeight: FontWeight.w700),
+              ),
             pack.noticeIsJa
                 ? RubyLabel(pack.notice, style: JaText.style(size: 12, color: CN.textDim).copyWith(height: 1.5))
                 : Text(pack.notice, style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
@@ -480,7 +490,16 @@ class _SlangTile extends StatelessWidget {
               const SizedBox(height: 4),
               ja
                   ? Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 14, color: CN.text, height: 1.45))
-                  : Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: JaText.style(size: 13.5, color: CN.text)),
+                  : e.meaning.isNotEmpty
+                      ? Text(e.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: JaText.style(size: 13.5, color: CN.text))
+                      : e.faMeaning.isNotEmpty
+                          // the source's Persian explanation (no Japanese meaning in any source)
+                          ? Text(e.faMeaning, maxLines: 2, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl, style: TextStyle(fontSize: 13.5, color: CN.textDim, height: 1.45))
+                          : Row(children: [
+                              Icon(Icons.auto_awesome_rounded, size: 14, color: CN.textDim),
+                              const SizedBox(width: 4),
+                              Text('意味はAIの説明で', key: const Key('slang-ai-only'), style: JaText.style(size: 12.5, color: CN.textDim)),
+                            ]),
               const SizedBox(height: 6),
               _RegisterRow(entry: e, ja: ja),
             ]),
@@ -633,14 +652,47 @@ class SlangDetail extends StatelessWidget {
             child: ja ? faText('«${e.literal}»', size: 15) : RubyLabel(e.literalRuby.isEmpty ? e.literal : e.literalRuby, style: JaText.style(size: 15, color: CN.textDim).copyWith(height: 1.5)),
           ),
         ],
+        if (e.meaning.isNotEmpty) ...[
         label(e.literal.isNotEmpty ? (ja ? tr('معنی واقعی', '本当の意味') : '本当《ほんとう》の意味《いみ》') : (ja ? tr('معنی', '意味') : '意味')),
         Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(child: ja ? faText(e.meaning, size: 16) : RubyLabel(e.meaningRuby.isEmpty ? e.meaning : e.meaningRuby, style: JaText.style(size: 16).copyWith(height: 1.5))),
           if (ja) FaSpeakButton(e.meaning, size: 30) else SpeakButton(size: 30, request: () => slangJa(e, e.meaning, 'm')),
         ]),
+        ],
+        if (e.faMeaning.isNotEmpty) ...[
+          label(ja ? tr('معنی از منبع (فارسی)', '出典の説明（ペルシア語）') : '出典《しゅってん》の説明《せつめい》（ペルシア語《ご》）'),
+          Container(
+            key: const Key('slang-fa-meaning'),
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(14), border: Border.all(color: CN.border)),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Expanded(child: faText(e.faMeaning, size: 15.5)),
+                FaSpeakButton(e.faMeaning, size: 30),
+              ]),
+              if (e.faMeaningSrc != null) ...[
+                const SizedBox(height: 4),
+                BidiText('${e.faMeaningSrc!.name} — ${e.faMeaningSrc!.ref ?? ''}', key: const Key('slang-fa-meaning-src'), style: TextStyle(fontSize: 11, color: CN.textFaint)),
+                Text(ja ? tr('عین عبارت منبع (فقط املا امروزی شده).', '出典の文のまま（つづりだけ今の書き方）。') : '出典の文のまま（つづりだけ今の書き方）。',
+                    style: TextStyle(fontSize: 11, color: CN.textFaint)),
+              ],
+            ]),
+          ),
+        ],
         if (e.section != 'slang') _EquivBox(entry: e, ja: ja),
         if (e.glossEn.isNotEmpty) Text('EN: ${e.glossEn.join('; ')}', style: TextStyle(fontSize: 12, color: CN.textFaint)),
-        if (e.meaningSrc != 'editor')
+        if (e.meaningSrc == 'none')
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: RubyLabel(
+                e.faMeaning.isEmpty
+                    ? 'この言葉《ことば》の意味《いみ》は、出典《しゅってん》に書《か》かれていません。下《した》の「AIで意味《いみ》を見《み》る」で説明《せつめい》を読《よ》めます。'
+                    : '日本語《にほんご》の意味《いみ》は出典《しゅってん》にありません。上《うえ》はペルシア語《ご》の出典《しゅってん》の説明《せつめい》です。',
+                key: const Key('slang-meaning-none'),
+                style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
+          )
+        else if (e.meaningSrc != 'editor')
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: ja
@@ -650,6 +702,7 @@ class SlangDetail extends StatelessWidget {
                 : RubyLabel('この意味《いみ》は、下《した》の出典《しゅってん》の説明《せつめい》をもとに、やさしい日本語《にほんご》で書《か》きました。機械翻訳《きかいほんやく》ではありません。',
                     key: const Key('slang-meaning-src'), style: TextStyle(fontSize: 11, color: CN.textFaint)),
           ),
+        IdiomAiBox(entry: e, persianUi: ja),
         if (e.hasExample) ...[
         label(ja ? tr('مثال', '例') : '例文'),
         Container(
@@ -685,7 +738,8 @@ class SlangDetail extends StatelessWidget {
         for (final s in e.sources)
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
-            child: Text(
+            // direction from the text (a Persian source name with a Persian licence reads right-to-left)
+            child: BidiText(
               '• ${s.name}${s.ref == null ? '' : ' — ${s.ref}'}${s.license == null ? '' : ' (${s.license})'}',
               style: TextStyle(fontSize: 12, color: CN.textDim),
             ),
@@ -751,8 +805,12 @@ class _EquivBox extends StatelessWidget {
           padding: const EdgeInsets.only(top: 4),
           child: slangLabel(
             ja
-                ? (q.src == 'wq' ? 'این مثل در ویکی‌گفتاورد (ضرب‌المثل‌های فارسی) ثبت شده.' : 'این مثل در ویکی‌واژه‌ی انگلیسی ثبت شده.')
-                : '出典《しゅってん》: ${q.src}',
+                ? (q.src == 'wq'
+                    ? 'این مثل در ویکی‌گفتاورد (ضرب‌المثل‌های فارسی) ثبت شده.'
+                    : q.src == 'enwikt-tr'
+                        ? 'هر دو در ویکی‌واژه‌ی انگلیسی ترجمه‌ی یک مثل انگلیسی («${q.via}») آمده‌اند.'
+                        : 'این مثل در ویکی‌واژه‌ی انگلیسی ثبت شده.')
+                : (q.src == 'enwikt-tr' ? '出典《しゅってん》: Wiktionary「${q.via}」の訳《やく》' : '出典《しゅってん》: ${q.src}'),
             size: 11,
             color: CN.textFaint,
           ),
@@ -797,11 +855,13 @@ class SlangQuestion {
 /// Builds [n] questions with 4 distinct choices each (distractors from the same category when it has enough).
 List<SlangQuestion> buildSlangQuiz(List<SlangEntry> pool, List<SlangEntry> all, {int n = 10, int? seed}) {
   final rnd = math.Random(seed);
-  final src = [...pool]..shuffle(rnd);
+  // entries without a meaning from a source (AI-only rows) cannot be quiz answers or distractors
+  final withMeaning = all.where((e) => e.meaning.trim().isNotEmpty).toList();
+  final src = [...pool.where((e) => e.meaning.trim().isNotEmpty)]..shuffle(rnd);
   final out = <SlangQuestion>[];
   for (final e in src.take(n)) {
-    final same = all.where((x) => x.cat == e.cat && x.id != e.id && x.meaning != e.meaning && x.word != e.word).toList()..shuffle(rnd);
-    final other = all.where((x) => x.cat != e.cat && x.meaning != e.meaning && x.word != e.word).toList()..shuffle(rnd);
+    final same = withMeaning.where((x) => x.cat == e.cat && x.id != e.id && x.meaning != e.meaning && x.word != e.word).toList()..shuffle(rnd);
+    final other = withMeaning.where((x) => x.cat != e.cat && x.meaning != e.meaning && x.word != e.word).toList()..shuffle(rnd);
     final distract = <SlangEntry>[];
     for (final x in [...same, ...other]) {
       if (distract.length == 3) break;
