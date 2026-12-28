@@ -1,14 +1,14 @@
 seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 1334840	1	十人十色	yoji	neutral	ده نفر، ده رنگ	هر کسی سلیقه و فکر خودش را دارد	十人十色。	هر کسی یک سلیقه‌ای دارد.	tatoeba:148068	-	editor
 1407760	1	多種多様	yoji	neutral	نوع‌های زیاد، شکل‌های زیاد	خیلی جورواجور؛ رنگارنگ	その会合に集まった人たちは多種多様だった。	آدم‌های جورواجوری در آن جلسه جمع شده بودند.	tatoeba:211876	-	editor
-2140350	1	時は金なり	kotowaza	neutral	وقت، پول است	وقت طلاست؛ وقت را هدر نده	時は金なりとは至言である。	این‌که می‌گویند وقت طلاست، حرف درستی است.	tatoeba:150655		editor
+2140350	1	時は金なり	kotowaza	neutral	وقت، پول است	وقت طلاست؛ وقت را هدر نده	時は金なりとは至言である。	این‌که می‌گویند وقت طلاست، حرف درستی است.	tatoeba:150655	وقت طلاست	editor
 1538700	1	油断大敵	yoji	neutral	بی‌احتیاطی، دشمن بزرگ	غافل نشو؛ بی‌احتیاطی بزرگ‌ترین دشمن است	最後まで油断大敵だよ。	تا آخر کار غافل نشو.	editor	کار از محکم‌کاری عیب نمی‌کنه	editor
 2200690	1	子は鎹	kotowaza	neutral	بچه، بست آهنی است	بچه زن و شوهر را به هم وصل نگه می‌دارد	最近、周りでも離婚が多いようだけど、子は鎹って事は、今は昔となったのかね。	این روزها طلاق زیاد شده؛ نکند دیگر «بچه زن و شوهر را نگه می‌دارد» مال قدیم شده؟	tatoeba:170740	-	editor
 1189820	1	佳人薄命	yoji	sad	زن زیبا، عمر کوتاه	آدم‌های زیبا اغلب بدشانس‌اند یا زود می‌میرند	才子多病、佳人薄命。	آدم‌های خوب و زیبا زود می‌روند.	tatoeba:170318	-	editor
 1324880	1	弱肉強食	yoji	neutral	گوشتِ ضعیف، خوراکِ قوی	قانون جنگل؛ قوی ضعیف را می‌خورد	この業界は弱肉強食だ。	این صنعت قانون جنگل دارد؛ قوی ضعیف را می‌خورد.	editor	-	editor
 1413320	1	大器晩成	yoji	neutral	ظرف بزرگ دیر کامل می‌شود	استعداد بزرگ دیر شکوفا می‌شود	彼は大器晩成だ。	او دیر به موفقیت می‌رسد، ولی بزرگ می‌شود.	tatoeba:102425	-	editor
 1588980	1	岡目八目	yoji	neutral	تماشاچی بازی گو هشت حرکت جلوتر را می‌بیند	کسی که از بیرون نگاه می‌کند بهتر می‌فهمد	彼女が彼に惚れてるのは岡目八目疑いのないところだよ。	از بیرون که نگاه کنی معلوم است که او عاشق آن پسر است.	tatoeba:75763	-	editor
-1228590	1	急がば回れ	kotowaza	neutral	اگر عجله داری، از راه دورتر برو	عجله نکن؛ راه مطمئن، هرچند طولانی، زودتر می‌رساند	そういらいらするなよ。急がば回れって言うだろ。	این‌قدر حرص نخور. می‌گویند عجله که کنی دیرتر می‌رسی.	tatoeba:213901		editor
+1228590	1	急がば回れ	kotowaza	neutral	اگر عجله داری، از راه دورتر برو	عجله نکن؛ راه مطمئن، هرچند طولانی، زودتر می‌رساند	そういらいらするなよ。急がば回れって言うだろ。	این‌قدر حرص نخور. می‌گویند عجله که کنی دیرتر می‌رسی.	tatoeba:213901	عجله کار شیطان است	editor
 1264370	1	言わぬが花	kotowaza	neutral	نگفتن، گل است	بعضی حرف‌ها را بهتر است نگویی	愛するがゆえに言葉にできないこともあるし、言わぬが花ということもあります。	از عشق است که بعضی چیزها را نمی‌شود گفت؛ گاهی نگفتن بهتر است.	tatoeba:191565	-	editor
 2089340	1	あばたもえくぼ	kotowaza	playful	جای آبله هم چال لُپ است	عاشق عیب معشوق را نمی‌بیند	大恋愛の末に結ばれるわけではないから、アバタもエクボということはありえなかった。	چون با یک عشق بزرگ ازدواج نکرده بودند، چشمشان هم روی عیب‌های هم بسته نبود.	tatoeba:75894		editor
 2152850	1	病は気から	kotowaza	neutral	بیماری از روحیه است	روحیه روی سلامتی اثر دارد	病は気からとはうまく言ったものですね。	چه خوب گفته‌اند که بیماری از روحیه شروع می‌شود.	tatoeba:74859	-	editor
@@ -191,7 +191,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2201620	1	親しき仲にも礼儀あり	kotowaza	neutral	در رابطه‌ی صمیمی هم ادب هست	با دوست صمیمی هم باید ادب را نگه داشت	「親しき仲にも礼儀あり」という言葉を知らないのか？	نشنیده‌ای که می‌گویند «با دوست صمیمی هم ادب لازم است»؟	tatoeba:76982	-	editor
 1185210	1	下手の横好き	kotowaza	neutral		کاری را خیلی دوست داشتن ولی در آن خیلی بد بودن	私のテニスは下手の横好きだ。		tatoeba:164150		jmdict-gloss
 1211360	1	堪忍袋の緒が切れる	kotowaza	neutral		کاسه‌ی صبر لبریز شدن؛ دیگر تحمل نداشتن (بند کیسه‌ی صبر پاره شد)	ただでさえ奴は普段から仕事に遅れて来るくせに、酒まで飲んで来るなんて堪忍袋の緒が切れた。もう会社を辞めてもらうしかない。		tatoeba:203641		jmdict-gloss
-1268340	1	五十歩百歩	kotowaza	neutral		فرق چندانی ندارند؛ هر دو مثل هم‌اند (پنجاه قدم و صد قدم)	君達は自分の提案が最高にいいと思っているのだろうけど、僕から見れば、五十歩百歩としか思えないけどね。		tatoeba:176730		jmdict-gloss
+1268340	1	五十歩百歩	kotowaza	neutral		فرق چندانی ندارند؛ هر دو مثل هم‌اند (پنجاه قدم و صد قدم)	君達は自分の提案が最高にいいと思っているのだろうけど、僕から見れば、五十歩百歩としか思えないけどね。		tatoeba:176730	دیگ به دیگ می‌گه روت سیاه	jmdict-gloss
 1624380	1	縁の下の力持ち	kotowaza	neutral		قهرمان گمنام؛ کسی که پشت صحنه زحمت می‌کشد و کسی نمی‌بیند	彼は縁の下の力持ちだ。		tatoeba:188720		jmdict-gloss
 1671190	1	虻蜂取らず	kotowaza	neutral		دنبال دو کار رفتن و به هیچ‌کدام نرسیدن (نه خرمگس را گرفت نه زنبور را)	そんなに欲をかいていると、虻蜂取らずになっちゃうよ。		tatoeba:204224		jmdict-gloss
 1869830	1	九死に一生を得る	kotowaza	neutral		از مرگ حتمی جان سالم به در بردن	九死に一生を得たことがありますか。		tatoeba:179545		jmdict-gloss
@@ -210,7 +210,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 1421280	1	地震雷火事親父	kotowaza	neutral		چیزهایی که باید از آن‌ها ترسید: زلزله، رعد، آتش‌سوزی و از همه بیشتر پدر					jmdict-gloss
 1450760	1	頭隠して尻隠さず	kotowaza	neutral		سر را پنهان کردن و دُم را بیرون گذاشتن؛ خطایی را ناقص پنهان کردن					jmdict-gloss
 1501770	1	仏の顔も三度	kotowaza	neutral		صبر آدم هم حدی دارد (حتی صورت بودا را هم سه بار بیشتر نمی‌شود دست زد)					jmdict-gloss
-1514120	1	捕らぬ狸の皮算用	kotowaza	neutral		جوجه را آخر پاییز می‌شمارند؛ پیش از به دست آوردن چیزی رویش حساب کردن (حساب پوست گورکنی که هنوز شکار نشده)					jmdict-gloss
+1514120	1	捕らぬ狸の皮算用	kotowaza	neutral		جوجه را آخر پاییز می‌شمارند؛ پیش از به دست آوردن چیزی رویش حساب کردن (حساب پوست گورکنی که هنوز شکار نشده)				جوجه رو آخر پاییز می شمارند	jmdict-gloss
 1519090	1	坊主憎けりゃ袈裟まで憎い	kotowaza	neutral		وقتی از کسی بدت بیاید، از همه‌چیزش بدت می‌آید (اگر از راهب بدت بیاید از ردایش هم بدت می‌آید)					jmdict-gloss
 1621720	1	嵐の前の静けさ	kotowaza	neutral		آرامش پیش از طوفان					jmdict-gloss
 1626920	1	貧すれば鈍する	kotowaza	neutral		فقر عقل آدم را کُند می‌کند					jmdict-gloss
@@ -252,9 +252,9 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2125080	1	門前の小僧習わぬ経を読む	kotowaza	neutral		آدم از محیطش ناخواسته یاد می‌گیرد (شاگرد کنار در معبد، دعای ناخوانده را می‌خواند)					jmdict-gloss
 2126750	1	悪妻は百年の不作	kotowaza	neutral		زن بد، زندگی شوهر را تا آخر خراب می‌کند					jmdict-gloss
 2128150	1	鬼の目にも涙	kotowaza	neutral		حتی سنگدل‌ترین آدم هم گاهی گریه‌اش می‌گیرد (اشک در چشم دیو)					jmdict-gloss
-2140160	1	三度目の正直	kotowaza	neutral		بار سوم دیگر درست می‌شود					jmdict-gloss
+2140160	1	三度目の正直	kotowaza	neutral		بار سوم دیگر درست می‌شود				تا سه نشه بازی نشه	jmdict-gloss
 2140990	1	青は藍より出でて藍より青し	kotowaza	neutral		شاگرد از استاد جلو زد (آبی از نیل درمی‌آید ولی از نیل آبی‌تر است)					jmdict-gloss
-2141300	1	医者の不養生	kotowaza	neutral		به حرف خود عمل نکردن (پزشکی که مراقب سلامت خودش نیست)					jmdict-gloss
+2141300	1	医者の不養生	kotowaza	neutral		به حرف خود عمل نکردن (پزشکی که مراقب سلامت خودش نیست)				کوزه‌گر از کوزه شکسته آب می‌خورد	jmdict-gloss
 2141480	1	死人に口なし	kotowaza	neutral		مرده حرف نمی‌زند؛ مرده نمی‌تواند از خودش دفاع کند					jmdict-gloss
 2142010	1	口では大坂の城も建つ	kotowaza	neutral		حرف زدن آسان است؛ با حرف می‌شود قلعه‌ی اوساکا را هم ساخت					jmdict-gloss
 2144050	1	秋の鹿は笛に寄る	kotowaza	neutral		آدم برای عشق خودش را به خطر می‌اندازد؛ نقطه‌ی ضعف آدم را راحت می‌شود پیدا کرد (آهوی پاییز به سمت نی‌لبک می‌رود)					jmdict-gloss
@@ -300,7 +300,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2417340	1	口に蜜あり腹に剣あり	kotowaza	neutral		زبانش عسل است و در دلش خنجر؛ ظاهر شیرین و نیت بد					jmdict-gloss
 2417350	1	口は災いの元	kotowaza	neutral		دهان سرچشمه‌ی دردسر است؛ هر چه بیشتر حرف بزنی بیشتر گرفتار می‌شوی				زبان سرخ سر سبز می‌دهد بر باد	jmdict-gloss
 2417580	1	山椒は小粒でもぴりりと辛い	kotowaza	neutral		کوچکی دلیل ضعف نیست (فلفل سانشو ریز است ولی تند)				فلفل نبین چه ریزه، بشکن ببین چه تیزه	jmdict-gloss
-2417640	1	思う念力岩をも通す	kotowaza	neutral		خواستن توانستن است؛ اراده حتی از سنگ هم رد می‌شود					jmdict-gloss
+2417640	1	思う念力岩をも通す	kotowaza	neutral		خواستن توانستن است؛ اراده حتی از سنگ هم رد می‌شود				خواستن توانستن است	jmdict-gloss
 2417660	1	死んだ子の年を数える	kotowaza	neutral		غصه‌ی چیزی را خوردن که دیگر برنمی‌گردد (سن بچه‌ی مُرده را شمردن)					jmdict-gloss
 2417740	1	治に居て乱を忘れず	kotowaza	neutral		در روزهای آرام، روزهای سخت را فراموش نکن					jmdict-gloss
 2417820	1	朱に交われば赤くなる	kotowaza	neutral		آدم رنگ همنشینش را می‌گیرد (با شنگرف قاطی شوی، قرمز می‌شوی)					jmdict-gloss
@@ -331,7 +331,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2419190	1	逃がした魚は大きい	kotowaza	neutral		ماهی‌ای که از دست رفته همیشه بزرگ‌تر به نظر می‌رسد					jmdict-gloss
 2419200	1	逃げるが勝ち	kotowaza	neutral		گاهی فرار کردن پیروزی است					jmdict-gloss
 2419230	1	得手に帆を揚げる	kotowaza	neutral		وقتی موقعیت مساعد است، از آن استفاده کن (باد که موافق است بادبان را بالا ببر)					jmdict-gloss
-2419250	1	毒を食らわば皿まで	kotowaza	neutral		حالا که شروع کردی، تا آخرش برو (زهر را که خوردی، بشقابش را هم بخور)					jmdict-gloss
+2419250	1	毒を食らわば皿まで	kotowaza	neutral		حالا که شروع کردی، تا آخرش برو (زهر را که خوردی، بشقابش را هم بخور)				آب که از سر گذشت، چه یه وجب چه صد وجب	jmdict-gloss
 2419270	1	二度あることは三度ある	kotowaza	neutral		چیزی که دو بار اتفاق بیفتد، بار سوم هم می‌افتد					jmdict-gloss
 2419290	1	日暮れて道遠し	kotowaza	neutral		وقت کم است و راه دراز؛ هنوز تا هدف خیلی مانده (شب شد و راه دور است)					jmdict-gloss
 2419410	1	馬鹿と鋏は使いよう	kotowaza	neutral		هر چیزی (حتی آدم نادان) اگر درست به کار گرفته شود، مفید است (احمق و قیچی، بستگی به استفاده دارد)					jmdict-gloss
@@ -347,7 +347,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2419850	1	明日の百より今日の五十	kotowaza	neutral		پنجاهِ امروز بهتر از صدِ فرداست				سیلی نقد به از حلوای نسیه	jmdict-gloss
 2419950	1	雄弁は銀、沈黙は金	kotowaza	neutral		سخنوری نقره است، سکوت طلا					jmdict-gloss
 2419980	1	余り物に福がある	kotowaza	neutral		آخرین سهم هم ممکن است بهترین باشد؛ ناامید نشو اگر نفر آخری					jmdict-gloss
-2420100	1	隣の花は赤い	kotowaza	neutral		مرغ همسایه غاز است					jmdict-gloss
+2420100	1	隣の花は赤い	kotowaza	neutral		مرغ همسایه غاز است				مرغ همسایه غازه	jmdict-gloss
 2420120	1	歴史は繰り返す	kotowaza	neutral		تاریخ تکرار می‌شود					jmdict-gloss
 2420150	1	老いては子に従え	kotowaza	neutral		وقتی پیر شدی، به حرف بچه‌هایت گوش کن					jmdict-gloss
 2420160	1	六十の手習い	kotowaza	neutral		در پیری چیزی یاد گرفتن؛ برای یاد گرفتن هیچ‌وقت دیر نیست					jmdict-gloss
@@ -360,7 +360,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2582730	1	嚢中の錐	kotowaza	neutral		آدم بااستعداد خودش را نشان می‌دهد (درفشی که در کیسه باشد بیرون می‌زند)					jmdict-gloss
 2582770	1	既往は咎めず	kotowaza	neutral		گذشته‌ها گذشته؛ گذشته را سرزنش نکن					jmdict-gloss
 2591070	1	火事と喧嘩は江戸の華	kotowaza	neutral		آتش‌سوزی و دعوا، گل‌های اِدو (توکیوی قدیم) بودند					jmdict-gloss
-2627320	1	急いては事を仕損じる	kotowaza	neutral		عجله کار را خراب می‌کند					jmdict-gloss
+2627320	1	急いては事を仕損じる	kotowaza	neutral		عجله کار را خراب می‌کند				عجله کار شیطان است	jmdict-gloss
 2637400	1	柔よく剛を制す	kotowaza	neutral		نرمی بر سختی چیره می‌شود					jmdict-gloss
 2641270	1	乗りかかった船	kotowaza	neutral		کار به جایی رسیده که دیگر نمی‌شود برگشت (سوار کشتی‌ای شده‌ای که راه افتاده)					jmdict-gloss
 2646530	1	残り物に福あり	kotowaza	neutral		در چیزی که دیگران باقی گذاشته‌اند هم خیر هست					jmdict-gloss
@@ -406,7 +406,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2834550	1	えんじゃくいずくんぞこうこくのこころざしをしらんや	kotowaza	neutral		فقط بزرگ بزرگ را می‌فهمد (گنجشک آرزوی ققنوس را نمی‌فهمد)					jmdict-gloss
 2834554	1	己に如かざる者を友とするなかれ	kotowaza	neutral		با کسی که از تو پایین‌تر است دوست نشو					jmdict-gloss
 2834558	1	かんせいまずつく	kotowaza	neutral		چیزی که خیلی خوب است زود تمام می‌شود (چاه آب شیرین اول خشک می‌شود)					jmdict-gloss
-2834559	1	愚公山を移す	kotowaza	neutral		خواستن توانستن است (پیرمرد نادان کوه را جابه‌جا کرد)					jmdict-gloss
+2834559	1	愚公山を移す	kotowaza	neutral		خواستن توانستن است (پیرمرد نادان کوه را جابه‌جا کرد)				خواستن توانستن است	jmdict-gloss
 2834560	1	君子は器ならず	kotowaza	neutral		آدم فرهیخته فقط به درد یک کار نمی‌خورد؛ همه‌جانبه است					jmdict-gloss
 2834562	1	呉牛月に喘ぐ	kotowaza	neutral		بیخودی نگران بودن و ترسیدن (گاو جنوبی ماه را خورشید می‌پندارد و نفس‌نفس می‌زند)					jmdict-gloss
 2834563	1	徳は孤ならず必ず隣あり	kotowaza	neutral		آدم با فضیلت تنها نمی‌ماند؛ همیشه همراهانی پیدا می‌کند					jmdict-gloss
@@ -720,7 +720,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 1477080	1	八面六臂	yoji	neutral		همه‌فن‌حریف؛ کسی که در چند کار هم‌زمان فعال است (هشت صورت و شش بازو)					jmdict-gloss
 1479460	1	半信半疑	yoji	neutral		نیمی باور و نیمی شک؛ دودل	ああ、オレも実際、こうして目の当たりにするまでは半信半疑だったが・・・。		tatoeba:75203		jmdict-gloss
 1479500	1	半身不随	yoji	neutral		فلج نیمه‌ی بدن	彼は半身不随です。		tatoeba:101227		jmdict-gloss
-1481730	1	繁文縟礼	yoji	neutral		کاغذبازی و تشریفات اداری					jmdict-gloss
+1481730	1	繁文縟礼	yoji	neutral		کاغذبازی و تشریفات اداری				کاغذبازی	jmdict-gloss
 1488070	1	百花繚乱	yoji	neutral		جمع شدن آدم‌های زیبا یا بااستعداد زیاد؛ صد گل که با هم شکفته‌اند					jmdict-gloss
 1488420	1	百発百中	yoji	neutral		همیشه به هدف زدن؛ بی‌خطا					jmdict-gloss
 1489950	1	表裏一体	yoji	neutral		دو روی یک سکه؛ دو چیز جدانشدنی					jmdict-gloss
@@ -879,7 +879,7 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2858831	1	七転八起	yoji	neutral		تسلیم نشدن؛ هفت بار زمین خوردن و هشت بار بلند شدن					jmdict-gloss
 2860738	1	愛及屋烏	yoji	neutral		شیفتگی؛ عشقی که حتی کلاغ روی بام معشوق را هم دربرمی‌گیرد					jmdict-gloss
 1156630	1	意思表示	yoji	neutral		ابراز نظر و خواسته					jmdict-gloss
-1181880	1	黄金時代	yoji	neutral		دوران طلایی					jmdict-gloss
+1181880	1	黄金時代	yoji	neutral		دوران طلایی				دوران طلایی	jmdict-gloss
 1212320	1	感慨無量	yoji	neutral		احساسات عمیق؛ بغض و شور فراوان					jmdict-gloss
 1214510	1	緩衝地帯	yoji	neutral		منطقه‌ی حائل					jmdict-gloss
 1258190	1	権謀術数	yoji	neutral		حیله و نیرنگ؛ ماکیاولیسم					jmdict-gloss

@@ -59,13 +59,18 @@ abstract class LearnApi {
   Future<Map<String, dynamic>> learn(Map<String, dynamic> body, {CancelToken? cancelToken});
 }
 
+/// AI explanation of a proverb / کنایه / slang entry (POST /v1/explain_idiom): labelled as AI, may be wrong.
+abstract class IdiomApi {
+  Future<Map<String, dynamic>> explainIdiom(Map<String, dynamic> body);
+}
+
 abstract class NeuralVoiceApi {
   Future<Map<String, dynamic>> ttsNeural(Map<String, dynamic> body);
 }
 
 typedef ErrorSink = void Function(ApiException e);
 
-class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, LearnApi {
+class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, LearnApi, IdiomApi {
   ApiClient({
     required this.config,
     Dio? dio,
@@ -303,6 +308,10 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
   @override
   Future<Map<String, dynamic>> learn(Map<String, dynamic> body, {CancelToken? cancelToken}) =>
       _request('POST', '/v1/learn', body: body, receiveTimeout: const Duration(seconds: 100), retries: 1, cancelToken: cancelToken);
+
+  @override
+  Future<Map<String, dynamic>> explainIdiom(Map<String, dynamic> body) =>
+      _request('POST', '/v1/explain_idiom', body: body, receiveTimeout: const Duration(seconds: 60), retries: 1);
 
   @override
   Future<Map<String, dynamic>> converse(Map<String, dynamic> body) =>

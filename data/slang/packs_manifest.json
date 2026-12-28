@@ -16,35 +16,35 @@
   "generated": "2026-12-28"
  },
  "kinaye-ja": {
-  "version": 3,
-  "sha256": "547670f5897b32f32ed899312490c4de085e7bcf86bdd7d32bc8bda91095b80b",
-  "bytes": 878356,
+  "version": 4,
+  "sha256": "7d748b9a3fb0b870ab6883c8a52b00ad14b7015e0c80385de496eab5feee5c98",
+  "bytes": 879040,
   "entries": 979,
-  "content": "fec4b80c76924085772ec24cbc77994575a2138e5bd63eee46bd38771c7f6be9",
+  "content": "bea8fca1e32b304ba6d1641cb8fae841fede58b8a9e3637c3b1524b48bf6b632",
   "generated": "2026-12-28"
  },
  "proverb-ja": {
-  "version": 4,
-  "sha256": "3838e77a4c895adfff33d1a424785388495e2d637e73afc3d8a2f4d2560ab3b2",
-  "bytes": 847620,
+  "version": 5,
+  "sha256": "9ce9a176b22ccd0c8828a12a58d5d8391b8d516701aece759d11003ac3f96bf4",
+  "bytes": 852320,
   "entries": 907,
-  "content": "518c86f45440daa85307a9552e6e74932a9e4ed6abd3bfb743d177cc20e0553c",
+  "content": "4685e5a9493dfb38aae057de56b1a36c8fee285675186f3f2035d12e60f0583a",
   "generated": "2026-12-28"
  },
  "kinaye-fa": {
-  "version": 2,
-  "sha256": "cd356ce2a5c0239e7730c6234562942217f44d11eb8230f5b798fc254c9bd650",
-  "bytes": 393233,
-  "entries": 562,
-  "content": "c1c0aeb4f7fea0cccf2cc1090745ae8635d31cbf0501decd966ce77f084c3c10",
+  "version": 3,
+  "sha256": "ea7b5c19ad7fa23a914b758e4619708757f310e236c0f096370fdeb357c2576c",
+  "bytes": 822535,
+  "entries": 1106,
+  "content": "4db7eea4ab2250f0951e6a0a24e38cda074e0393afe64e76682ba4bf67eccfac",
   "generated": "2026-12-28"
  },
  "proverb-fa": {
-  "version": 2,
-  "sha256": "3c57b7282b8f8cdaf40d4358247a56beb5eb77017fe08bd4762c35560f3302ac",
-  "bytes": 223511,
-  "entries": 198,
-  "content": "eefd829c9611b49d034d2b901dd25a7ad54a5daa815bd82a4a3ff19714a7dca1",
+  "version": 3,
+  "sha256": "75ace7bc92f40b7ea2f2e85ab33f209288e727739f770693fa2cf77f9f483807",
+  "bytes": 1384149,
+  "entries": 2000,
+  "content": "29db5a360be5b4560141a19bdceaf92d597d12442134d23b243c01f9a9186d75",
   "generated": "2026-12-28"
  }
 }

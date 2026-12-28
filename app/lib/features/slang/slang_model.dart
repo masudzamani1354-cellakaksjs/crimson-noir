@@ -55,11 +55,22 @@ class SlangEntry {
     this.literalRuby = '',
     this.equiv,
     this.meaningSrc = 'editor',
+    this.faMeaning = '',
+    this.faMeaningSrc,
   });
 
+  /// Persian meaning quoted from a source (schema 3, Persian packs): Dehkhoda «امثال و حکم», fa.wikiquote or
+  /// fa.wiktionary — the source's own words, with [faMeaningSrc] as its citation. Empty = the source has none.
+  final String faMeaning;
+  final SlangSource? faMeaningSrc;
+
+  /// True when the entry has a meaning taken from a source (Japanese or Persian); false = only the AI explanation.
+  bool get hasSourcedMeaning => meaning.trim().isNotEmpty || faMeaning.trim().isNotEmpty;
+
   /// Where the meaning comes from: 'editor' (written for the app), 'jmdict-gloss' (written in plain Persian from the
-  /// JMdict English gloss of this sense) or 'source-def' (written in plain Japanese from the Wiktionary / wikiquote
-  /// definition in [sources]). Never machine translation.
+  /// JMdict English gloss of this sense), 'source-def' (written in plain Japanese from the Wiktionary / wikiquote
+  /// definition in [sources]) or 'none' (schema 3: no Japanese meaning; the app offers a labelled AI explanation).
+  /// Never machine translation.
   final String meaningSrc;
 
   /// Schema-2 rows may come without an example.
@@ -127,9 +138,12 @@ class SlangEntry {
 /// The equivalent of an idiom / proverb in the other language. [none] = the pack states that no real equivalent
 /// exists. For a Japanese equivalent [reading] is the JMdict reading (never guessed).
 class SlangEquiv {
-  const SlangEquiv({this.none = false, this.text = '', this.reading = '', this.src = '', this.glossEn = const []});
+  const SlangEquiv({this.none = false, this.text = '', this.reading = '', this.src = '', this.glossEn = const [], this.via = ''});
   final bool none;
   final String text, reading, src;
+
+  /// For src 'enwikt-tr': the English Wiktionary page whose translation table lists both sayings.
+  final String via;
   final List<String> glossEn;
 
   static SlangEquiv? fromJson(Object? j) {
@@ -142,6 +156,7 @@ class SlangEquiv {
       reading: j['reading'] as String? ?? '',
       src: j['src'] as String? ?? '',
       glossEn: [for (final g in (j['gloss_en'] as List? ?? const [])) if (g is String) g],
+      via: j['via'] as String? ?? '',
     );
   }
 }
@@ -194,6 +209,10 @@ class SlangPack {
 
   int count(String cat) => entries.where((e) => e.cat == cat).length;
 
+  /// Entries with a meaning from a source (Japanese or Persian) and entries that only have the AI explanation.
+  late final int sourcedCount = entries.where((e) => e.hasSourcedMeaning).length;
+  int get aiOnlyCount => entries.length - sourcedCount;
+
   /// Parses and validates a pack document; throws [FormatException] with the first problem (a server pack that
   /// fails here is never installed).
   static SlangPack parse(String raw) {
@@ -223,7 +242,9 @@ class SlangPack {
       ];
       final isJa = lang == 'ja';
       final word = e['word'] as String;
-      final meaning = (isJa ? e['fa'] : e['ja']) as String;
+      final meaning = (isJa ? e['fa'] : e['ja']) as String? ?? '';
+      final faMeaning = e['fa_meaning'] as String? ?? '';
+      final fms = e['fa_meaning_src'];
       final reading = e['reading'] as String? ?? '';
       final romaji = e['romaji'] as String? ?? '';
       final finglish = e['finglish'] as String? ?? '';
@@ -249,6 +270,8 @@ class SlangPack {
         exGloss: (isJa ? ex['fa'] : ex['ja']) as String? ?? '',
         exSrc: ex['src'] as String? ?? '',
         meaningSrc: e['meaning_src'] as String? ?? 'editor',
+        faMeaning: faMeaning,
+        faMeaningSrc: fms is Map ? SlangSource(fms['name'] as String? ?? '', fms['url'] as String?, ref: fms['ref'] as String?, license: fms['license'] as String?) : null,
         voice: e['voice'] as String? ?? 'neutral',
         sources: srcs,
         alts: alts,
@@ -265,7 +288,7 @@ class SlangPack {
           romaji: romaji,
           finglish: finglish,
           // the literal meaning and the equivalent are found like the meaning (rank 3), never as the headword
-          meaning: [meaning, literal, if (equiv != null) ...[equiv.text, equiv.reading]].where((x) => x.isNotEmpty).join(' '),
+          meaning: [meaning, faMeaning, literal, if (equiv != null) ...[equiv.text, equiv.reading]].where((x) => x.isNotEmpty).join(' '),
           alts: alts,
           glossEn: strs(e['gloss_en']),
         ),
@@ -331,7 +354,17 @@ List<String> validatePack(Map<String, dynamic> j) {
       // Finglish is optional for rows whose source gives no transliteration (schema 2); when present it is plain Latin
       if (e['finglish'] != null && (e['finglish'] as String).isNotEmpty && !RegExp(r"^[a-z' \-]+$").hasMatch(e['finglish'] as String)) out.add('$w: Finglish not plain Latin');
       if (!str(e['finglish']) && (e['meaning_src'] ?? 'editor') == 'editor') out.add('$w: Finglish missing');
-      if (!str(e['ja'])) out.add('$w: Japanese explanation missing');
+      // schema 3: a row may have no Japanese meaning (meaning_src "none") — then it carries no Japanese text at all
+      if (e['meaning_src'] == 'none') {
+        if (str(e['ja']) || str(e['literal']) || e['ex'] != null) out.add('$w: a row without a Japanese meaning carries Japanese text');
+      } else if (!str(e['ja'])) {
+        out.add('$w: Japanese explanation missing');
+      }
+      if (e['fa_meaning'] != null) {
+        final fs = e['fa_meaning_src'];
+        if (!str(e['fa_meaning'])) out.add('$w: empty Persian meaning');
+        if (fs is! Map || !str(fs['name']) || !str(fs['ref'])) out.add('$w: Persian meaning without its source');
+      }
     }
     final ex = e['ex'];
     final edited = (e['meaning_src'] ?? 'editor') == 'editor';
@@ -360,7 +393,8 @@ List<String> validatePack(Map<String, dynamic> j) {
     }
     final srcs = e['sources'];
     if (srcs is! List || srcs.isEmpty || srcs.any((s) => s is! Map || !str(s['name']))) out.add('$w: source missing');
-    if (!const {'editor', 'jmdict-gloss', 'source-def'}.contains(e['meaning_src'] ?? 'editor')) out.add('$w: unknown meaning source');
+    if (!const {'editor', 'jmdict-gloss', 'source-def', 'none'}.contains(e['meaning_src'] ?? 'editor')) out.add('$w: unknown meaning source');
+    if (e['meaning_src'] == 'none' && lang != 'fa') out.add('$w: only Persian packs may have rows without a meaning');
     final reg = e['register'];
     if (reg is! List || reg.isEmpty) out.add('$w: register missing');
     final regs = reg is List ? reg.whereType<String>().toSet() : <String>{};

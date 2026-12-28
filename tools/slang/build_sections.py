@@ -71,7 +71,7 @@ class FaSources:
         self.wq_norm = [fa_norm(x) for x in wq['lines']]
         p = os.path.join(src_dir, 'fa_wikiquote_more.json')
         self.wqm = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'lines': []}
-        self.wqm_norm = [fa_norm(x) for x in self.wqm['lines']]
+        self.wqm_norm = [fa_norm(re.sub(r'<[^>]+>', '', x)) for x in self.wqm['lines']]  # captions may carry <small>
         self.enwk = json.load(open(os.path.join(src_dir, 'fa_wiktionary.json'), encoding='utf-8'))
         self.fawk = json.load(open(os.path.join(src_dir, 'fa_fawiktionary.json'), encoding='utf-8'))
         self.enwk_norm = {fa_norm(k): k for k in self.enwk}
@@ -80,6 +80,18 @@ class FaSources:
         p = os.path.join(src_dir, 'fa_wikiquote_kh.json')
         self.wqkh = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'lines': []}
         self.wqkh_norm = [fa_norm(x) for x in self.wqkh['lines']]
+        # proverbs-5 sources: Isfahani wikiquote page, Amini «هزار و یک سخن» (PD), Dehkhoda «امثال و حکم» (PD)
+        p = os.path.join(src_dir, 'fa_wikiquote_isf.json')
+        self.wqisf = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'lines': []}
+        p = os.path.join(src_dir, 'fa_hezar_sokhan.json')
+        self.hezar = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'pages': {}}
+        p = os.path.join(src_dir, 'fa_dehkhoda_amsal.json')
+        self.dk = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'entries': []}
+        p = os.path.join(src_dir, 'enwikt_translations.json')
+        self.entr = json.load(open(p, encoding='utf-8'))['pages'] if os.path.exists(p) else {}
+        self.dk_by_page = {}
+        for e in self.dk['entries']:
+            self.dk_by_page.setdefault((e['vol'], e['page']), []).append((e['h'], e))
 
     def wq_line(self, word: str) -> int | None:
         n = fa_norm(word)
@@ -92,6 +104,8 @@ class FaSources:
 
     def exists(self, text: str) -> str | None:
         """Where a Persian proverb/idiom used as an equivalent is attested (None = nowhere)."""
+        if self.entr_page(text):
+            return 'enwikt-tr'
         if self.wq_line(text) is not None:
             return 'wq'
         k = self.enwk_norm.get(fa_norm(text))
@@ -105,7 +119,80 @@ class FaSources:
                 return 'fawikt'
         return None
 
+    def entr_page(self, text: str) -> str | None:
+        """The en.wiktionary English page whose translation table lists this Persian text (with a Japanese one)."""
+        n = fa_norm(text)
+        return next((pg for pg, v in self.entr.items() if any(fa_norm(f) == n for f in v['fa'])), None)
+
+    def dk_entry(self, word: str, vol: int, page: int):
+        """The Dehkhoda entry on vol/page whose headword is this word (exact after fa_norm, or the same saying with
+        small spelling differences: >= 0.88 similar)."""
+        import difflib
+        n = fa_norm(word)
+        best, br = None, 0.0
+        for h, e in self.dk_by_page.get((vol, page), []):
+            r = 1.0 if fa_norm(h) == n else difflib.SequenceMatcher(None, n, fa_norm(h)).ratio()
+            if r > br:
+                best, br = (h, e), r
+        return best if best and br >= 0.88 else None
+
+    def sources(self, word: str, src: str) -> list | None:
+        """src may name several sources joined with '+' (each must hold the headword)."""
+        out = []
+        for s in src.split('+'):
+            d = self.source(word, s.strip())
+            if not d:
+                return None
+            out.append(d)
+        return out
+
+    def fa_meaning_ok(self, word: str, text: str, ref: str) -> dict | None:
+        """The Persian meaning must be the source's own explanation of this headword; returns its citation."""
+        n = fa_norm(text)
+        if not n:
+            return None
+        if ref.startswith('dk:'):
+            _, vol, page = ref.split(':')
+            import difflib
+            wn = fa_norm(word)
+            hit = next(((h, e) for h, e in self.dk_by_page.get((int(vol), int(page)), [])
+                        if fa_norm(e['def']) == n and (fa_norm(h) == wn or difflib.SequenceMatcher(None, wn, fa_norm(h)).ratio() >= 0.88)), None)
+            if hit:
+                return dict(name='دهخدا، امثال و حکم', ref=f'ج{_fa_num(vol)}، ص{_fa_num(page)} — «{hit[0]}»', url=hit[1]['url'], license='مالکیت عمومی (ایران)')
+            return None
+        if ref.startswith('fawikt:'):
+            title = ref.split(':', 1)[1]
+            page = self.fawl.get(title)
+            if page and any(n in fa_norm(l) for l in page['lines']):
+                return dict(name='ویکی‌واژه (fa.wiktionary)', ref=f'«{title}»، revision {page["revid"]}', url=f'https://fa.wiktionary.org/wiki/{title.replace(" ", "_")}', license='CC BY-SA 4.0')
+            return None
+        if ref in ('wq', 'wqkh', 'wqisf'):
+            pool, doc = {'wq': (self.wq_norm + self.wqm_norm, self.wq), 'wqkh': (self.wqkh_norm, self.wqkh),
+                         'wqisf': ([fa_norm(x) for x in self.wqisf['lines']], self.wqisf)}[ref]
+            if any(n in x for x in pool):
+                return dict(name='ویکی‌گفتاورد', ref=f'revision {doc.get("revid", "")}', url=doc.get('url'), license='CC BY-SA 4.0')
+        return None
+
     def source(self, word: str, src: str) -> dict | None:
+        if src == 'wqisf':
+            n = fa_norm(word)
+            if not any(n == fa_norm(x) for x in self.wqisf['lines']):
+                return None
+            return dict(name='ویکی‌گفتاورد: ضرب‌المثل‌های اصفهانی', url=self.wqisf['url'], ref=f'revision {self.wqisf.get("revid", "")}', license='CC BY-SA 4.0')
+        if src.startswith('hezar:'):
+            pg = self.hezar['pages'].get(src.split(':', 1)[1])
+            n = fa_norm(word)
+            if not pg or not any(n == fa_norm(x) for x in pg['lines']):
+                return None
+            return dict(name='امیرقلی امینی، هزار و یک سخن (۱۲۹۹ ش)', url=self.hezar['url'],
+                        ref=f'ویکی‌نبشته، برگهٔ {_fa_num(src.split(":", 1)[1])}، revision {pg["revid"]}', license='مالکیت عمومی (ایران)')
+        if src.startswith('dk:'):
+            _, vol, page = src.split(':')
+            hit = self.dk_entry(word, int(vol), int(page))
+            if not hit:
+                return None
+            return dict(name='دهخدا، امثال و حکم', url=hit[1]['url'], ref=f'ج{_fa_num(vol)}، ص{_fa_num(page)}', license='مالکیت عمومی (ایران)')
+
         if src == 'wq':
             i = self.wq_line(word)
             if i is None:
@@ -147,6 +234,10 @@ class FaSources:
         return None
 
 
+def _fa_num(x) -> str:
+    return str(x).translate(str.maketrans('0123456789', '۰۱۲۳۴۵۶۷۸۹'))
+
+
 def build_ja_section(ctx, kind: str, version: int, today: str) -> dict:
     """kind = 'kinaye' | 'proverb'. ctx carries the helpers of build_slang.py."""
     rows = ctx.read_tsv(os.path.join(ctx.SRC, f'{kind}_ja.tsv'))
@@ -172,6 +263,9 @@ def build_ja_section(ctx, kind: str, version: int, today: str) -> dict:
             if not where:
                 ctx.die(f'{r["head"]}: Persian equivalent «{eq}» not found in fa.wikiquote / en.wiktionary snapshots')
             equiv = dict(text=eq, src=where, ruby='')
+            if where == 'enwikt-tr':
+                pg = fas.entr_page(eq)
+                equiv.update(via=pg, url=f'https://en.wiktionary.org/wiki/{pg.replace(" ", "_")}', revid=fas.entr[pg]['revid'])
         regs = base['register']
         cat = base['cat']
         base.update(
@@ -198,19 +292,27 @@ def build_fa_section(ctx, kind: str, version: int, today: str) -> dict:
         w = r['word'].strip()
         if r['cat'] not in cats:
             ctx.die(f'{w}: bad category {r["cat"]}')
-        src = fas.source(w, r['src'].strip())
-        if not src:
+        srcs = fas.sources(w, r['src'].strip())
+        if not srcs:
             ctx.die(f'{w}: not found in its source {r["src"]}')
         regs = [x for x in r['register'].split(',') if x]
         if not regs or set(regs) - ctx.REGISTERS:
             ctx.die(f'{w}: bad register {regs}')
         fin = r['finglish'].strip()
         msrc = (r.get('meaning_src') or 'editor').strip()
-        if msrc not in ('editor', 'source-def'):
+        if msrc not in ('editor', 'source-def', 'none'):
             ctx.die(f'{w}: bad meaning_src {msrc}')
+        if msrc == 'none' and (r['meaning'].strip() or r['literal'].strip() or r['ex_fa'].strip() or r['ex_ja'].strip()):
+            ctx.die(f'{w}: a row without a Japanese meaning (none) carries no literal meaning or example either')
+        fam, fams = (r.get('fa_meaning') or '').strip(), (r.get('fa_meaning_src') or '').strip()
+        fa_src = None
+        if fam:
+            fa_src = fas.fa_meaning_ok(w, fam, fams)
+            if not fa_src:
+                ctx.die(f'{w}: Persian meaning not found as the explanation in its source {fams}')
         if fin and not re.fullmatch(r"[a-z' \-]+", fin):
             ctx.die(f'{w}: Finglish must be plain lowercase latin: {fin!r}')
-        req = ('finglish', 'literal', 'meaning', 'ex_fa', 'ex_ja') if msrc == 'editor' else ('meaning',)
+        req = ('finglish', 'literal', 'meaning', 'ex_fa', 'ex_ja') if msrc == 'editor' else (('meaning',) if msrc == 'source-def' else ())
         for fld in req:
             if not r[fld].strip():
                 ctx.die(f'{w}: empty {fld}')
@@ -235,18 +337,24 @@ def build_fa_section(ctx, kind: str, version: int, today: str) -> dict:
             id=f'{kind}-fa-{i + 1:03d}', section=kind, cat=cat, word=w, finglish=fin,
             finglish_basis=('wiktionary' if r['src'].strip() == 'enwikt' else 'editor') if fin else '', register=regs,
             meaning_src=msrc,
-            ja=r['meaning'], ja_ruby=rb.annotate(r['meaning']), literal=r['literal'], literal_ruby=rb.annotate(r['literal']) if r['literal'] else '',
+            **({'fa_meaning': fam, 'fa_meaning_src': fa_src} if fam else {}),
+            ja=r['meaning'], ja_ruby=rb.annotate(r['meaning']) if r['meaning'] else '', literal=r['literal'], literal_ruby=rb.annotate(r['literal']) if r['literal'] else '',
             equiv=equiv,
             ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), src='editor') if has_ex else None,
             voice='adult_neutral' if 'sexual' in regs else ('cheerful' if 'cheerful' in regs or 'playful' in regs else 'neutral'),
-            sources=[src]))
+            sources=srcs))
     title = {'kinaye': ('کنایه‌های فارسی', 'ペルシア語の慣用句・遠回しな言い方'), 'proverb': ('ضرب‌المثل‌های فارسی', 'ペルシア語のことわざ')}[kind]
-    notice = {'kinaye': '本当の意味は、ウィクショナリーなどの説明をもとに、やさしい日本語で書きました（機械翻訳ではありません）。無修正です。',
-              'proverb': 'ことわざの意味と例文です。日本語に本当に近いことわざがあるときだけ、それをのせています。'}[kind]
-    return dict(pack=f'{kind}-fa', schema=2, section=kind, version=version, generated=today, lang='fa', gloss_lang='ja',
+    notice = {'kinaye': '日本語の意味は、出典の説明をもとに書いたものだけです（機械翻訳ではありません）。出典に意味がない言葉は「AIで意味を見る」で説明を読めます（AIの説明はまちがうことがあります）。無修正です。',
+              'proverb': 'ことわざは出典（ウィキクォート・デホダー『アムサール・ヴァ・ヘカム』など）にあるものだけです。意味が出典にないものは「AIで意味を見る」で説明を読めます（AIの説明はまちがうことがあります）。'}[kind]
+    # schema 3: rows may come without a Japanese meaning (meaning_src "none": the app offers a labelled AI explanation)
+    # and with a Persian meaning quoted from a source (fa_meaning + fa_meaning_src). Older apps reject such packs and keep
+    # their bundled copy.
+    return dict(pack=f'{kind}-fa', schema=3, section=kind, version=version, generated=today, lang='fa', gloss_lang='ja',
                 title_fa=title[0], title_ja=title[1], notice_ja=rb.annotate(notice),
                 licenses=[dict(name='ویکی‌گفتاورد (fa.wikiquote)', license='CC BY-SA 4.0', url='https://fa.wikiquote.org'),
                           dict(name='English Wiktionary', license='CC BY-SA 4.0', url='https://en.wiktionary.org'),
                           dict(name='ویکی‌واژه (fa.wiktionary)', license='CC BY-SA 4.0', url='https://fa.wiktionary.org'),
-                          dict(name='JMdict/EDICT, EDRDG', license='CC BY-SA 4.0', url='https://www.edrdg.org/edrdg/licence.html')],
+                          dict(name='JMdict/EDICT, EDRDG', license='CC BY-SA 4.0', url='https://www.edrdg.org/edrdg/licence.html'),
+                          dict(name='دهخدا، امثال و حکم (۱۳۰۸–۱۳۱۱ ش)', license='مالکیت عمومی در ایران (درگذشت ۱۳۳۴ ش)', url='https://ablibrary.net/books/14677'),
+                          dict(name='امیرقلی امینی، هزار و یک سخن (۱۲۹۹ ش)، ویکی‌نبشته', license='مالکیت عمومی در ایران', url='https://fa.wikisource.org')],
                 categories=[dict(id=c, fa=fa, ja=ja) for c, fa, ja in cats_def], entries=entries)

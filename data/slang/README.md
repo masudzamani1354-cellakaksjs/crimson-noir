@@ -49,7 +49,8 @@ Built by the same script (`tools/slang/build_sections.py`, called from `build_sl
   `literal` / `meaning` / example translation in plain Japanese (furigana added by the build, verified only).
   `equiv` = `jm:<seq>`: a JMdict entry tagged as idiom/proverb/yojijukugo (or listed in an idiom/proverb category);
   its text and reading come from JMdict, never typed by hand.
-* Not used: Dehkhoda / Najafi «فرهنگ فارسی عامیانه» (copyrighted, not openly accessible) — no text copied from them.
+* Not used: Najafi «فرهنگ فارسی عامیانه» (copyrighted) — no text copied from it. (Dehkhoda «امثال و حکم» is public domain in
+  Iran and is used since proverbs-5, see below.)
 * Excluded as before: ethnic / religious slurs; Iranian political nicknames (also kept out of slang-fa); sexual terms
   involving minors or a parent and child (JMdict 親子丼 sense 2, 円光, メスガキ).
 
@@ -70,3 +71,37 @@ Built by the same script (`tools/slang/build_sections.py`, called from `build_sl
   stay out (also from the JMdict side: 毛唐, 夷, 米帝, 円光, 親子丼②).
 * Persian packs could not reach 900 each with properly sourced meanings (open, licence-safe Persian sources with
   definitions are small): see packs_manifest.json for the real counts.
+
+## proverbs-5 (2026-12-28): 2,000 Persian proverbs + 1,106 کنایه for the Japanese side, AI explanation button
+* New rows come from `tools/slang/proverbs5.py` (raw downloads → committed snapshots → rows). Headword text always comes from
+  a recorded source; nothing is typed by hand:
+  * fa.wikiquote «ضرب‌المثل‌های فارسی» rev 193139 (incl. its `**` explanation lines and image captions), «ضرب‌المثل‌های خراسانی»
+    rev 187694, «ضرب‌المثل‌های اصفهانی» (`sources/fa_wikiquote_isf.json`) — CC BY-SA 4.0. Pages in other languages (Mazandarani,
+    Gilaki, Bahari Turkic, Kurdish, Dari «افغانی» …) were not used.
+  * امیرقلی امینی، «هزار و یک سخن در امثال و نصایح و حکم» (۱۲۹۹ ش), fa.wikisource, tagged {{مالکیت عمومی در ایران}};
+    `sources/fa_hezar_sokhan.json` = the proverb list of every scanned page with its revision id.
+  * علی‌اکبر دهخدا، «امثال و حکم» (4 vols, 1308–1311 SH). **Public domain in Iran**: Dehkhoda died 1334 SH / 1956
+    (cgie.org.ir «امثال و حکم»); the copyright law of 1348 (art. 12) protected economic rights for 30 years after the author's
+    death and the amendment of 1389/05/31 (rc.majlis.ir/fa/law/show/788903) raised it to 50 years — under either term the
+    work is free (since 1986 / 2006). Text read from the typed Amir Kabir edition at ablibrary.net (book ids 14677–14680 =
+    vols 1–4; we use only Dehkhoda's own headwords and explanations). `sources/fa_dehkhoda_amsal.json` = every entry used:
+    headword, explanation, volume, printed page and page URL.
+  * Arabic sayings, verse quotations without an explanation and anecdotes about an ethnic or religious group are left out.
+* Persian meaning (`fa_meaning`, schema 3): the source's OWN explanation of that saying (Dehkhoda / wikiquote /
+  fa.wiktionary «کنایه از …»), shortened to its first sentences, orthography modernised only (ي/ك → ی/ک, lost half-spaces,
+  هء → هٔ); `fa_meaning_src` cites it (Dehkhoda: «ج۲، ص۸۸۸ — «headword as printed»»). The build checks the text against the
+  snapshot. Dehkhoda's wording is 1930s Persian, so the app labels it «出典の文のまま» and offers the AI button for a plain
+  explanation.
+* Rows with no Japanese meaning in any source: `meaning_src = none` — no Japanese meaning, no literal meaning, no example,
+  no Finglish (no source gives a transliteration). The app shows them with the AI button «AIで意味を見る»; the list header
+  counts them honestly («出典の意味あり X・AIの説明だけ Y»). Older apps reject schema-3 packs and keep their bundled copy.
+* Classification کنایه vs ضرب‌المثل for new rows: infinitive-ending phrases and «مثل …» similes are کنایه, full sentences are
+  proverbs (`is_kinaye` in the tool); categories by keyword (body words, vulgar words, regional source, verse with «/»).
+* Japanese ⇄ Persian equivalents (`tools/slang/equiv_enwikt.py`): an en.wiktionary English proverb/idiom whose translation
+  table lists both a Japanese and a Persian translation (`sources/enwikt_translations.json`, 185 pages with revision ids)
+  pairs them; only EMPTY equivalents are filled (never one we wrote, never a «-»), calques/loose pairs judged by an editor
+  are skipped (REJECT list). The pack records `src: enwikt-tr` and the English page (`via`).
+* AI explanation: `POST /v1/explain_idiom` (backend 1.5.0, Gemini text model): meaning, usage, when to say it, one example,
+  the closest equivalent only when the model is confident; labelled «توضیح هوش مصنوعی — ممکن است اشتباه باشد» /
+  「AIによる説明（まちがいの可能性あり）」; uncensored except ethnic/religious slurs; cached in KV `idiom:*` for 90 days.
+  Never written into the packs.

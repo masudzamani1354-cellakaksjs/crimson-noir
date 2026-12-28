@@ -1,563 +1,1107 @@
-word	finglish	cat	register	literal	meaning	ex_fa	ex_ja	src	equiv	meaning_src
-آب از دستش نمی‌چکد	ab az dastesh nemichekad	people	rude	手から水も垂れない	とてもけちだ。人に何もあげない。	از او پول نخواه، آب از دستش نمی‌چکد.	あいつにお金を頼むな。すごくけちだから。	wq		editor
-آب از آب تکان نمی‌خورد	ab az ab tekun nemikhore	situation	neutral	水が水から動かない	とても静かで、何も起きない。	شب بود و آب از آب تکان نمی‌خورد.	夜で、何も動かず静かだった。	wq		editor
-آب از سرش گذشته	ab az sarash gozashte	situation	sad	水が頭の上を越えた	もう手遅れ。悪い状態がひどすぎて、もうどうでもいい。	دیگر برایش مهم نیست؛ آب از سرش گذشته.	もうどうでもいいんだ。手遅れなんだよ。	wq		editor
-آب پاکی را روی دستش ریخت	ab paki ro ru dastesh rikht	situation	neutral	きれいな水をその人の手にかけた	はっきり「だめ」と言って、望みをなくさせた。	مدیر آب پاکی را روی دستم ریخت: استخدام نمی‌شوی.	部長ははっきり言った。「君は採用されない」。	wq		editor
-آب زیر پوستش افتاده	ab zire pustesh oftade	body	cheerful	皮ふの下に水が入った	顔色がよくなった。元気で太ったように見える。	از وقتی برگشته، آب زیر پوستش افتاده.	帰ってきてから、顔色がよくなったね。	wq		editor
-آبی از او گرم نمی‌شود	abi az u garm nemishe	people	rude	彼からは水一杯も温まらない	あの人は役に立たない。何もしてくれない。	منتظر کمک او نباش؛ آبی از او گرم نمی‌شود.	あいつの助けは待つな。役に立たないから。	wq		editor
-آتش بیار معرکه است	atish biare marekast	people	rude	けんかの場に火を持ってくる人	けんかをもっとひどくする人。たきつける人。	او آتش بیار معرکه است؛ همیشه دعوا را بدتر می‌کند.	あいつはいつもけんかをあおる。	wq		editor
-آش نخورده و دهن سوخته	ash nakhorde o dahan sukhte	situation	sad	スープを飲んでいないのに口をやけどした	何もしていないのに、責められたり損をしたりする。	من که کاری نکردم؛ آش نخورده و دهن سوخته!	何もしていないのに、私のせいにされた！	wq		editor
-آب در هاون کوبیدن	ab dar havan kubidan	situation	neutral	すり鉢で水をつく	むだなことをする。何の結果も出ない。	نصیحت کردن او آب در هاون کوبیدن است.	あいつに忠告しても、むだだ。	enwikt	jm:2727580	editor
-آن ممه را لولو برد	un mameh ro lulu bord	situation	playful	あのおっぱいはお化けが持っていった	（子どもに言う言葉）もうない。もうだめ。あきらめなさい。	پول اضافه می‌خواهی؟ آن ممه را لولو برد!	おこづかいがもっとほしい？もうないよ、あきらめな！	wq		editor
-از آب کره می‌گیرد	az ab kare migire	people	neutral	水からバターをとる	とてもけちで、何からでも得をする。	خیلی زرنگ است؛ از آب کره می‌گیرد.	すごくずるい。何からでももうけを出す。	wq		editor
-از آب گل آلود ماهی می‌گیرد	az abe gel alud mahi migire	people	rude	にごった水で魚をとる	人が困っているときに、それを利用してもうける。	در این شلوغی، او از آب گل‌آلود ماهی می‌گیرد.	この混乱の中で、あいつはどさくさにまぎれてもうけている。	wq		editor
-از این گوش می‌گیره، از آن گوش در می‌کنه	az in gush migire az un gush dar mikone	body	rude	この耳から入れて、あの耳から出す	人の話をちゃんと聞かない。すぐ忘れる。	هر چه می‌گویم از این گوش می‌گیرد از آن گوش در می‌کند.	何を言っても、右から左へ聞き流す。	wq		editor
-از کیسه خلیفه می‌بخشه	az kise ye khalife mibakhshe	people	rude	カリフの財布から気前よくあげる	人のお金で気前よくふるまう。	با پول شرکت مهمانی داد؛ از کیسه‌ی خلیفه می‌بخشد.	会社のお金でパーティーをした。人の金で気前がいいね。	wq		editor
-از هول حلیم افتاد توی دیگ	az hole halim oftad tu dig	situation	playful	ハリーム（おかゆ）ほしさに鍋に落ちた	欲ばってあわてたので、失敗した。	برای تخفیف دوید و از هول حلیم افتاد توی دیگ.	セールにあわてて走って、大失敗した。	wq		editor
-اسب را گم کرده، پی نعلش می‌گرده	asb ro gom karde pey e naalesh migarde	situation	neutral	馬をなくして、蹄鉄をさがしている	大事なものをなくしたのに、小さなことを気にしている。	خانه‌اش را باخت و حالا دنبال کلیدش است؛ اسب را گم کرده پی نعلش می‌گردد.	家を失ったのに鍵をさがしている。大事なものを見失っている。	wq		editor
-استخوان لای زخم گذاشتن	ostekhun laye zakhm gozashtan	situation	neutral	傷の中に骨をはさむ	問題をきちんと解決せず、長引かせる。	این مسئله را حل کن؛ استخوان لای زخم نگذار.	この問題をちゃんと解決して。長引かせないで。	wq		editor
-باد آورده را باد می‌برد	bad avorde ro bad mibare	situation	neutral	風が運んできたものは風が持っていく	楽に手に入れたお金は、すぐなくなる。	پول قمار بود؛ باد آورده را باد می‌برد.	ギャンブルのお金だった。あぶく銭は身につかない。	wq	jm:2148450	editor
-بادمجان دور قاب چین	bademjun dowre ghab chin	people	rude	お皿のまわりにナスを並べる人	ごまをする人。えらい人におべっかを使う人。	او بادمجان دور قاب چین رئیس است.	あいつは社長にごまをすっている。	wq	jm:2093290	editor
-با دست پس می‌زنه، با پا پیش می‌کشه	ba dast pas mizane ba pa pish mikeshe	body	playful	手で押し返して、足で引き寄せる	口では「いらない」と言うが、本当はほしい。	تعارف می‌کند؛ با دست پس می‌زند، با پا پیش می‌کشد.	遠慮しているふりだ。口ではいらないと言うけど、本当はほしい。	wq		editor
-با سیلی صورت خودشو سرخ نگه میداره	ba sili surate khodesho sorkh negah midare	people	sad	自分の顔をたたいて赤くしている	貧しいのに、平気なふりをして見えをはる。	کار ندارد ولی با سیلی صورتش را سرخ نگه می‌دارد.	仕事がないのに、平気なふりをしている。	wq		editor
-با پنبه سر می‌برد	ba panbe sar mibore	people	neutral	綿で首を切る	やさしい顔で、ゆっくり人を苦しめる。	خیلی مؤدب است ولی با پنبه سر می‌برد.	とてもていねいだけど、真綿で首をしめるような人だ。	wq	jm:2570160	editor
-برو کشک‌تو بساب	boro kashketo besab	people	rude	行って自分のカシュク（乾燥ヨーグルト）をすりなさい	（失礼）よけいなことをするな。あっちへ行け。	به تو چه؟ برو کشکت را بساب!	お前に関係ない。あっちへ行け！	wq		editor
-بوی حلواش میاد	buye halvash miad	euph	sad	その人のハルヴァ（葬式の菓子）のにおいがする	もうすぐ死にそうだ（失礼な冗談）。	آن‌قدر سیگار می‌کشد که بوی حلوایش می‌آید.	あんなにタバコを吸って、もうすぐ死にそうだ。	wq		editor
-بچه سر پیری زنگوله پای تابوته	bache sare piri zangule ye paye tabute	people	playful	年をとってからの子どもは、ひつぎの足の鈴	年をとってから子どもができると大変だ。	پنجاه سالش است و بچه آورده؛ بچه‌ی سر پیری زنگوله‌ی پای تابوت است.	50歳で子どもができた。年をとってからの子育ては大変だ。	wq		editor
-پاتو اندازه گلیمت دراز کن	pato andaze ye gelimet deraz kon	body	neutral	自分のじゅうたんの長さに合わせて足をのばせ	自分のお金や力に合わせて生活しなさい。	ماشین گران نخر؛ پایت را اندازه‌ی گلیمت دراز کن.	高い車を買うな。身の丈に合った生活をしろ。	wq		editor
-پز عالی، جیب خالی	poze ali jibe khali	people	playful	見た目は最高、ポケットは空	見えをはっているが、お金はない。	لباس مارک می‌پوشد ولی پز عالی، جیب خالی.	ブランドの服を着てるけど、実はお金がない。	wq		editor
-پسرخاله دسته دیزی	pesarkhale daste dizi	people	rude	ディーズィー（なべ）の取っ手のいとこ	すぐなれなれしくする人。	هنوز آشنا نشده پسرخاله شد.	知り合ったばかりなのに、もうなれなれしい。	wq		editor
-پشه لگدش کرده	pashe lagadesh karde	body	playful	蚊にけられた	（冗談）ちょっとした小さなけが。	چیزی نیست، پشه لگدش کرده!	なんでもないよ、ちょっとしたかすり傷だ！	wq		editor
-پوست خرس نزده می‌فروشه	puste kherse nazade mifrushe	situation	neutral	まだしとめていないクマの皮を売る	まだ手に入れていないものを当てにする。	هنوز قبول نشده، پوست خرس نزده می‌فروشد.	まだ合格していないのに、もう喜んでいる。	wq		editor
-پیراهن عثمان	pirahane osman	people	neutral	オスマン（カリフ）のシャツ	争いを始めるための言いわけ。	این حادثه را پیراهن عثمان کردند.	その事件をけんかの口実にした。	wq		editor
-پیش رو خاله، پشت سر چاله	pishe ru khale poshte sar chale	people	rude	前ではおばさん、後ろでは穴	前ではやさしく、後ろでは悪口を言う。	او پیش رو خاله است، پشت سر چاله.	あの人は表ではやさしいが、裏では悪口を言う。	wq		editor
-تعارف شاه عبدالعظیمی است	taarof shah abdolazimiye	people	playful	シャー・アブドルアズィームのタアーロフ	本気ではない、口だけの遠慮やさそい。	«بفرمایید شام» گفت، ولی تعارف شاه عبدالعظیمی بود.	「夕食をどうぞ」と言ったが、口だけだった。	wq		editor
-جای سوزن انداختن نیست	jaye suzan andakhtan nist	situation	neutral	針を落とす場所もない	とてもこんでいる。人でいっぱい。	مترو آن‌قدر شلوغ بود که جای سوزن انداختن نبود.	地下鉄はすごくこんでいて、すき間もなかった。	wq		editor
-جایی نمی‌خوابه که آب زیرش بره	jayi nemikhabe ke ab zirsh bere	people	neutral	下に水が流れる所では寝ない	とても用心深く、損をしない。	نگران او نباش؛ جایی نمی‌خوابد که آب زیرش برود.	あいつのことは心配いらない。用心深いから。	wq		editor
-جل و پلاس‌اش را جمع کرد	jol o palasesh ro jam kard	situation	neutral	ぼろの敷物を集めた	荷物をまとめて出ていった。	صاحبخانه گفت برو و او جل و پلاسش را جمع کرد.	大家に出て行けと言われて、荷物をまとめて出た。	wq		editor
-جیبش تار عنکبوت بسته	jibesh tare ankabut baste	people	playful	ポケットにクモの巣が張っている	お金がまったくない。	آخر ماه است و جیبم تار عنکبوت بسته.	月末で、財布がすっからかんだ。	wq		editor
-چشمش آلبالو گیلاس می‌چینه	cheshmesh albalu gilas michine	body	playful	目でサクランボをつんでいる	（冗談）目がよく見えない。	عینکت کو؟ چشمت آلبالو گیلاس می‌چیند!	めがねはどこ？全然見えてないじゃん！	wq		editor
-چنار در خونه‌شونو نمی‌بینه	chenare dare khunashono nemibine	situation	playful	自分の家の前のプラタナスが見えない	目の前の大きなものが見えない。	کلیدت روی میز است؛ چنار در خانه‌تان را نمی‌بینی!	鍵は机の上だよ。目の前のものが見えないね！	wq	jm:1448740	editor
-چوب دو سر طلاست	chube do sar talast	situation	neutral	両端が金の棒	どちらを選んでも損をする、つらい立場。	من چوب دو سر طلا شده‌ام؛ هر طرف بروم دعوا می‌شود.	どっちについても怒られる。板ばさみだ。	wq		editor
-دست از سر کچل ما بردار	dast az sare kachale ma bardar	people	rude	うちのはげ頭から手を離せ	ほっといてくれ。じゃまするな。	برو دست از سر کچل ما بردار!	もうほっといてくれ！	wq		editor
-دستش کجه	dastesh kaje	body	rude	手が曲がっている	ぬすみぐせがある。手くせが悪い。	کیفت را جلوی او نگذار؛ دستش کج است.	あいつの前にかばんを置くな。手くせが悪いから。	wq		editor
-دستش به دهنش میرسه	dastesh be dahanesh mirese	body	neutral	手が口に届く	生活にこまらない。お金がある程度ある。	حالا که کار پیدا کرده، دستش به دهنش می‌رسد.	仕事が見つかって、暮らしにはこまらない。	wq		editor
-دستش را توی حنا گذاشت	dastesh ro tuye hana gozasht	body	neutral	その人の手をヘンナ（染料）の中に入れた	相手を身動きできない立場に追いこんだ。	با این قرارداد دستم را توی حنا گذاشت.	この契約で、身動きがとれなくされた。	wq		editor
-دستش نمک نداره	dastesh namak nadare	body	sad	手に塩がない	人に親切にしても、感謝されない。	برای همه کار کردم، ولی دستم نمک ندارد.	みんなのために働いたのに、ありがたがられない。	wq		editor
-دسته گل به آب داده	daste gol be ab dade	situation	playful	花たばを水に流した	（皮肉）へまをした。やらかした。	باز چه دسته گلی به آب دادی؟	またなにをやらかしたの？	wq		editor
-دم خروس از جیبش پیداست	dome khorus az jibesh peydast	body	playful	ポケットからおんどりのしっぽが見えている	うそがばれている。証拠が見えている。	می‌گوید چیزی نخورده، ولی دم خروس از جیبش پیداست.	何も食べていないと言うけど、証拠が見えているよ。	wq		editor
-دمش را توی خمره زده‌است	domesh ro tu khomre zade	euph	playful	しっぽをかめに入れた	（皮肉）自分は特別だと思っている。	خیال کرده دمش را توی خمره زده.	自分は特別だと思いこんでいる。	wq		editor
-دهنش لقّه	dahanesh laghghe	body	rude	口がゆるい	口が軽い。ひみつを守れない。	به او نگو؛ دهنش لق است.	あいつに言うな。口が軽いから。	wq		editor
-دیوار حاشا بلنده	divare hasha bolande	situation	rude	しらばっくれる壁は高い	うそでもしらを切れば、証明するのはむずかしい。	می‌گوید ندیده؛ دیوار حاشا بلند است.	見てないと言いはる。しらを切られたらどうしようもない。	wq		editor
-دیواری از دیوار ما کوتاهتر ندیده	divari az divare ma kutahtar nadide	people	sad	うちの壁より低い壁を見たことがない	いつも私ばかり責められる。弱い人ばかりがねらわれる。	همه تقصیرها گردن من است؛ دیواری کوتاه‌تر از دیوار ما ندیده.	いつも私のせいにされる。一番弱いからだ。	wq		editor
-روده بزرگه روده کوچیکه رو خورد	rude bozorge rude kuchike ro khord	body	playful	大きい腸が小さい腸を食べた	とてもおなかがすいた。	ناهار نخورده‌ام؛ روده بزرگه روده کوچیکه را خورد!	昼ごはんを食べてない。腹ペコだ！	wq		editor
-ریق رحمت رو سرکشید	righe rahmat ro sar keshid	euph	rude	神のめぐみの下痢を飲みほした	（失礼な言い方）死んだ。くたばった。	آن پیرمرد بدجنس بالاخره ریق رحمت را سر کشید.	あの意地悪なじいさんがついにくたばった。	wq		editor
-زیر پای کسی پوست خربزه گذاشتن	zire paye kasi puste kharboze gozashtan	people	rude	人の足もとにメロンの皮を置く	人をこっそりわなにかける。足をすくう。	همکارش زیر پایش پوست خربزه گذاشت.	同僚にこっそり足をすくわれた。	wq	jm:2203580	editor
-زیر سرش بلنده	zire sarash bolande	people	rude	頭の下が高い	（夫や妻に）ほかに好きな人がいるようだ。	این روزها دیر می‌آید؛ حتماً زیر سرش بلند است.	最近帰りがおそい。きっと浮気しているんだ。	wq		editor
-زیر کاسه نیم‌کاسه ایست	zire kase nim kaseyi hast	situation	neutral	おわんの下に小さいおわんがある	何かかくしごとがある。うらがある。	این‌قدر مهربان شده؛ زیر کاسه نیم‌کاسه‌ای است.	急にやさしくなった。何かうらがあるな。	wq		editor
-سبیلش را باید چرب کرد	sibilesh ro bayad charb kard	body	rude	ひげに油をぬらないといけない	わいろをあげないと動かない。	کارمند اداره سبیلش را باید چرب کرد.	あの役所の人はわいろがないと動かない。	wq		editor
-سر و ته یک کرباسند	sar o tahe yek karbasan	people	rude	同じ木綿布の頭と尻	みんな同じ。どれも同じくらい悪い。	این سیاستمدارها همه سر و ته یک کرباسند.	この政治家たちはみんな同じだ。	wq	jm:2077170	editor
-سرش بوی قورمه سبزی میده	sarash buye ghorme sabzi mide	people	playful	頭からゴルメサブズィー（料理）のにおいがする	あぶないことに首をつっこみたがる。	سرش بوی قورمه‌سبزی می‌دهد؛ همیشه دنبال دردسر است.	いつも危ないことに首をつっこむ。	wq		editor
-سرش توی لاک خودشه	sarash tuye lake khodeshe	people	neutral	頭が自分のこうらの中にある	人とかかわらず、自分のことだけしている。	او کاری به کسی ندارد؛ سرش توی لاک خودش است.	あの人はだれともかかわらず、自分のからにこもっている。	wq		editor
-سرگنجشکی (کله‌گنجشکی) خورده	sare gonjeshki khorde	people	playful	スズメの頭を食べた	じっとしていられない。落ちつきがない。	این بچه سر گنجشک خورده، یک جا بند نمی‌شود.	この子は落ちつきがなくて、じっとしていない。	wq		editor
-سقش سیاه است	saghghesh siyahe	body	rude	上あごが黒い	悪いことを言うと本当になる（縁起の悪い人）。	حرف بد نزن، سقت سیاه است!	縁起の悪いことを言うな。本当になるから！	wq		editor
-سوراخ دعا را گم کرده	surakhe doa ro gom karde	situation	neutral	お祈りの穴をなくした	まちがった所に行った。方法をまちがえた。	از من نخواه؛ سوراخ دعا را گم کرده‌ای.	私に頼んでもむだだ。相手をまちがえているよ。	wq		editor
-شتر دیدی ندیدی	shotor didi nadidi	situation	neutral	ラクダを見た？見なかった	見たことはだれにも言うな。だまっていて。	این را دیدی؟ شتر دیدی ندیدی!	今の見た？だれにも言うなよ！	wq		editor
-شش‌ماهه به دنیا اومده	shish mahe be donya umade	people	playful	6か月で生まれた	とてもせっかちだ。	چقدر عجله داری؛ شش‌ماهه به دنیا آمدی؟	なんでそんなにせっかちなの？	wq		editor
-صابونش به جامه ما خورده	sabunesh be jame ye ma khorde	people	neutral	その人のせっけんが私たちの服に当たった	あの人のことはよく知っている（悪い目にあったから）。	من او را می‌شناسم؛ صابونش به جامه‌ی ما هم خورده.	あいつのことはよく知ってる。私も痛い目にあったから。	wq		editor
-طبل تو خالیست	tabl e tukhalist	people	rude	中が空のたいこ	口だけで中身がない人。	از تهدیدش نترس؛ طبل توخالی است.	あいつのおどしはこわくない。口だけだ。	wq		editor
-غاز می‌چرونه	ghaz micharune	people	playful	ガチョウを放牧している	ぼーっとしている。仕事をしないでぶらぶらしている。	سر کلاس غاز می‌چراند.	授業中ぼーっとしている。	wq	jm:1538610	editor
-فیل و فنجان	fil o fenjan	situation	playful	ゾウとカップ	ぜんぜんつり合わない。	آن شوهر و این زن، فیل و فنجان‌اند.	あの二人は全然つり合わない。	wq	jm:2141510	editor
-فیلش یاد هندوستان کرده	filesh yade hendustan karde	feeling	playful	ゾウがインドを思い出した	昔の楽しい生活や昔の恋を思い出して、もどりたくなった。	عکس‌های قدیم را دید و فیلش یاد هندوستان کرد.	昔の写真を見て、昔がなつかしくなった。	wq		editor
-کارد، به استخوان رسیدن	kard be ostekhan residan	feeling	angry	ナイフが骨に届く	もうがまんできない。限界だ。	کارد به استخوانم رسیده، دیگر تحمل ندارم.	もう限界だ。これ以上がまんできない。	wq		editor
-کاسه داغتر از آش	kase daghtar az ash	people	rude	スープよりおわんのほうが熱い	本人より関係のない人のほうが熱心だ。	خودش ناراحت نیست؛ تو کاسه‌ی داغ‌تر از آش شده‌ای.	本人は気にしてないのに、君のほうが熱くなってる。	wq		editor
-کبکش خروس می‌خونه	kabkesh khorus mikhune	feeling	cheerful	ヤマウズラがおんどりのように鳴く	とてもきげんがいい。	امروز کبکش خروس می‌خواند؛ حقوق گرفته.	今日はすごくごきげんだ。給料が出たから。	wq		editor
-کفگیرش به ته‌دیگ خورده	kafgiresh be tahdig khorde	situation	sad	しゃもじが鍋の底のおこげに当たった	お金や物がつきた。	آخر ماه کفگیرمان به ته دیگ خورده.	月末でお金がつきた。	wq		editor
-کله‌اش بوی قورمه‌سبزی میده	kallash buye ghorme sabzi mide	people	playful	頭からゴルメサブズィーのにおいがする	あぶないことをしたがる。けんかっぱやい。	کله‌اش بوی قورمه‌سبزی می‌دهد؛ با پلیس درافتاد.	けんかっぱやくて、警察ともめた。	wq		editor
-کنار گود نشسته میگه لنگش کن	kenare gowd neshaste mige langesh kon	people	rude	リングのわきにすわって「足をとれ」と言う	自分はやらないで、人に口だけ出す。	تو که کنار گود نشسته‌ای می‌گویی لنگش کن؛ خودت بیا!	わきで口を出すだけなら簡単だ。自分でやってみろ！	wq	jm:2759140	editor
-کنگر خورده لنگر انداخته	kangar khorde langar andakhte	people	rude	カンガルを食べていかりを下ろした	客がずっと帰らない。長居している。	مهمان کنگر خورده لنگر انداخته؛ یک هفته است مانده.	客が帰らない。もう一週間いる。	wq		editor
-کوه، موش زاییده	kuh mush zayide	situation	playful	山がネズミを生んだ	大さわぎしたのに、結果はちっぽけ。	آن همه تبلیغ و آخرش کوه موش زایید.	あれだけ宣伝して、結果はちっぽけだった。	wq		editor
-گاوش زاییده	gavesh zayide	situation	sad	牛が子を生んだ	大変なことになった。大きな損をした。	ماشینش تصادف کرد؛ گاوش زاییده.	車が事故にあった。大変なことになったね。	wq		editor
-گاو پیشانی سفیده	gave pishuni sefide	people	neutral	ひたいの白い牛	有名で、みんなに知られている人。目立つ人。	او در محل گاو پیشانی سفید است.	あの人は近所でみんなに知られている。	wq		editor
-گربه شب سموره	gorbe shab samure	situation	playful	ネコも夜はクロテン（高級な毛皮）	暗いと何でもよく見える。（ごまかしに注意）	این پارچه را شب نخر؛ گربه شب سمور است.	この布は夜に買うな。暗いと何でもよく見える。	wq		editor
-گرگ بالان دیده	gorge baran dide	people	neutral	雨を経験したオオカミ	経験ゆたかで、ずるがしこい人。	او گرگ باران‌دیده است؛ گولش نمی‌زنی.	あいつは百戦錬磨だ。だませないよ。	wq	jm:1201560	editor
-گه جن خورده	gohe jen khorde	people	vulgar	ジン（精霊）のうんこを食べた	（下品）いなくなった。どこかへ消えた。	این پسره کجا گه جن خورد؟	あいつはどこへ消えやがった？	wq		editor
-گیسش را توی آسیا سفید نکرده	gisesh ro tuye asiya sefid nakarde	people	neutral	髪を粉ひき場で白くしたのではない	経験で年をとった。経験ゆたかだ。	مادربزرگ گیسش را توی آسیاب سفید نکرده؛ همه چیز را می‌داند.	おばあちゃんはだてに年をとってない。何でも知ってる。	wq		editor
-لگد به بخت خودش می‌زنه	lagad be bakhte khodesh mizane	people	sad	自分の運をける	自分で自分のチャンスをこわす。	این کار خوب را رد کرد؛ لگد به بخت خودش می‌زند.	いい仕事をことわった。自分でチャンスをつぶしている。	wq		editor
-ماست‌ها را کیسه کردند	mastha ro kise kardan	feeling	playful	ヨーグルトを袋に入れた	こわくなって静かになった。おじけづいた。	تا پلیس آمد، ماست‌ها را کیسه کردند.	警察が来たら、みんなおとなしくなった。	wq		editor
-ماست‌مالی کردن	mast mali kardan	situation	neutral	ヨーグルトをぬる	問題をちゃんと解決せず、うやむやにする。	مسئولان قضیه را ماست‌مالی کردند.	責任者は事件をうやむやにした。	wq	jm:2102530	editor
-مثل سیبی که از وسط نصف کرده باشند	mesle sibi ke az vasat nesf karde bashan	people	neutral	まん中で半分に切ったリンゴのよう	そっくり。うり二つ。	این دو خواهر مثل سیبی‌اند که از وسط نصف کرده باشند.	この姉妹はうり二つだ。	wq	jm:1172580	editor
-مثل سگ پشیمونه	mesle sag pashimune	feeling	rude	犬のように後悔している	ひどく後悔している。	به او دروغ گفتم و حالا مثل سگ پشیمانم.	あの人にうそをついて、今すごく後悔している。	wq		editor
-مغز خر خورده	maghze khar khorde	people	insult	ロバの脳を食べた	ばかなことをする。頭がおかしい。	مگر مغز خر خورده‌ای که این کار را کردی؟	ばかじゃないの？なんでそんなことしたの？	wq		editor
-مو را از ماست کشیدن	mu ro az mast keshidan	people	neutral	ヨーグルトから髪の毛をぬく	とても細かいところまで見る。とても注意深い。	حسابدار ما مو را از ماست می‌کشد.	うちの会計係はとても細かい。	wq		editor
-مهره مار داره	mohre ye mar dare	people	cheerful	ヘビの玉を持っている	みんなに好かれる。人気がある。	همه دوستش دارند؛ مهره‌ی مار دارد.	みんなあの人が好きだ。人をひきつける力がある。	wq		editor
-نخود همه آش	nokhode hame ash	people	rude	どのスープにも入っているヒヨコマメ	何にでも口を出す人。	او نخود همه‌ی آش است؛ در هر کاری دخالت می‌کند.	あいつはどんなことにも首をつっこむ。	wq	jm:2016320	editor
-نخود توی شله‌زرد	nokhod tuye sholezard	people	rude	甘いおかゆの中のヒヨコマメ	場ちがいな人。じゃまな人。	بین ما نخود توی شله‌زرد شده.	私たちの中で場ちがいだ。	wq		editor
-نفسش از جای گرم در میاد	nafasesh az jaye garm dar miad	people	rude	息があたたかい所から出る	自分は楽な立場だから、人の苦労がわからない。	نفسش از جای گرم درمی‌آید؛ نمی‌داند ما چه می‌کشیم.	楽な立場だから、私たちの苦労がわからない。	wq		editor
-نمی شه بهش گفت بالای چشمش ابروئه	nemishe behesh goft balaye cheshmesh abrue	people	rude	「目の上にまゆがある」とも言えない	少しの注意でもすぐ怒る。	آن‌قدر حساس است که نمی‌شود گفت بالای چشمش ابروست.	すごく神経質で、少し注意しただけで怒る。	wq		editor
-نوشابه برای خود باز کردن	nushabe baraye khod baz kardan	people	playful	自分のためにジュースをあける	自分で自分をほめる。	باز دارد برای خودش نوشابه باز می‌کند.	また自分で自分をほめている。	wq	jm:1317470	editor
-وعده سر خرمن دادن	vade ye sare kharman dadan	people	rude	収穫のときに、と約束する	守らない約束をする。いつまでも先のばしする。	به ما وعده‌ی سر خرمن داد.	守る気のない約束をした。	wq		editor
-هنور دهنش بوی شیر می‌ده	hanuz dahanesh buye shir mide	people	rude	まだ口からミルクのにおいがする	まだ子ども。経験がない。	تو هنوز دهانت بوی شیر می‌دهد؛ چه می‌فهمی؟	お前はまだ子どもだ。何がわかる？	wq		editor
-هشتش گرو نه‌است	hashtesh gero nohe	situation	sad	8が9の質に入っている	お金にとてもこまっている。	این روزها هشتش گروِ نه است.	最近、お金にとてもこまっている。	wq		editor
-یکی به نعل و یکی به میخ	yeki be naal o yeki be mikh	people	neutral	ひとつは蹄鉄に、ひとつはくぎに（打つ）	両方の味方をする。どっちつかず。	در دعوا یکی به نعل می‌زند یکی به میخ.	けんかのとき、どっちつかずの態度をとる。	wq		editor
-یه بام و دوهوا	ye bam o do hava	situation	rude	ひとつの屋根に二つの天気	同じことに、人によってちがう決まりを使う。不公平。	برای پسرش آزاد، برای دخترش ممنوع؛ یک بام و دو هوا!	息子はいいけど娘はだめ？不公平だ！	wq		editor
-یه تخته‌اش کمه	ye takhtash kame	people	insult	板が一枚たりない	少し頭がおかしい。	این یارو یک تخته‌اش کم است.	あいつはちょっと頭がおかしい。	wq		editor
-یه دست به پیش و یه‌دست به پس	ye dast be pish o ye dast be pas	situation	sad	片手を前に、片手を後ろに	何も持っていない。すっからかん。	از خانه بیرونش کردند، یک دست به پیش و یک دست به پس.	家を追い出されて、何も持っていない。	wq		editor
-یه روده راست توی شیکمش نیست	ye rude ye rast tuye shekamesh nist	body	insult	おなかにまっすぐな腸が一本もない	うそつき。正直なところがひとつもない。	حرفش را باور نکن؛ یک روده‌ی راست توی شکمش نیست.	あいつの話を信じるな。うそばっかりだ。	wq		editor
-یه کلاغ و چهل‌کلاغ	ye kalagh o chehel kalagh	situation	neutral	カラス一羽が四十羽に	小さな話が、伝わるうちに大げさになる。	خبر را یک کلاغ چهل کلاغ کردند.	うわさが広まるうちに大げさになった。	wq		editor
-یه گوشش دره یه‌گوشش دروازه	ye gushesh dare ye gushesh darvaze	body	rude	片方の耳はドア、片方は門	人の話を聞き流す。	حرفم را گوش نمی‌دهد؛ یک گوشش در است یک گوشش دروازه.	私の話を全然聞かない。聞き流している。	wq		editor
-یه مو از خرس کندن غنیمته	ye mu az khers kandan ghanimate	situation	neutral	クマから毛一本ぬくだけでも大もうけ	けちな人や悪い人から少しでももらえたら上出来。	از آن خسیس صد تومان گرفتی؟ یک مو از خرس کندن غنیمت است.	あのけちから少しでももらえたなら上出来だ。	wq		editor
-دهنش آستر داره	dahanesh astar dare	body	playful	口に裏地がある	熱いものを平気で食べる。	چای جوش را سر کشید؛ دهانش آستر دارد!	熱いお茶をいっきに飲んだ。口が熱さに強いね！	wq		editor
-دستش به دم گاو بند شده	dastesh be dome gav band shode	situation	neutral	手が牛のしっぽにつかまった	お金や力のある人を見つけて、たよれるようになった。	با این ازدواج دستش به دم گاو بند شد.	この結婚で、たよれる人を見つけた。	wq		editor
-دم سیخ کرده	dom six karde	euph	rude	しっぽをピンと立てた	（下品・冗談）死んだ。	آن گربه‌ی پیر دم سیخ کرد.	あの年寄りネコは死んじゃった。	wq		editor
-حلوای عزا را هم زدن	halvaye aza ro ham zadan	euph	sad	お葬式のハルヴァをまぜる	だれかの死を待っている。（悪い意味）	ورثه منتظرند حلوای عزایش را هم بزنند.	相続人たちはあの人が死ぬのを待っている。	wq		editor
-زبان خر را خلج می‌دونه	zabane khar ro khalaj midune	people	playful	ロバの言葉はハラジ人がわかる	同じような人どうしはわかり合う。	زبان او را فقط برادرش می‌فهمد؛ زبان خر را خلج می‌داند.	あいつの話がわかるのはお兄さんだけだ。似た者どうしだ。	wq		editor
-یابو برش داشته	yabu barash dashte	people	rude	駄馬に乗せられた（勘ちがいさせられた）	自分をえらいと思いこんでいる。調子にのっている。	یک ترفیع گرفت و یابو برش داشته.	一回昇進しただけで調子にのっている。	wq	jm:1855390	editor
-دو قرت و نیمش باقیه	do ghort o nimesh baghiye	people	rude	まだ二口半残っている	悪いことをしたのに、まだ文句を言う。	خودش دیر آمده و دو قرت و نیمش هم باقی است.	自分がおくれてきたくせに、まだ文句を言っている。	wq		editor
-آب خرابات		euph	neutral		お酒（遠回しな言い方。「酒場の水」）			fawikt:آب خرابات		source-def
-از آب گل‌آلود ماهی گرفتن		situation	neutral		ごたごたした状況を利用して、自分だけ得をする（にごった水で魚をとる）			fawikt:آب‌آلوده		source-def
-آبدست به آبدست خرج دادن		people	neutral		お金や手間を出す；身銭を切る			fawikt:آب‌دست		source-def
-آب غوره گرفتن		feeling	neutral		泣く（からかう言い方。「青ぶどうのしるをしぼる」）			fawikt:آب‌غوره		source-def
-از آب و گل درآمدن		people	neutral		大きくなる；成長して大人になる			fawikt:آب‌و‌گل		source-def
-آتو به دست کسی دادن		people	neutral		自分に不利な言動をして、相手に攻撃の材料を与える；弱みをにぎられる			fawikt:آتو		source-def
-آخر خط بودن		situation	neutral		人生の終わりに来ている；もう終わりだ（線の終わり）			fawikt:آخر		source-def
-آدمیزاد شیر خام خورده		people	neutral		人間はまちがいをするものだ（生の乳を飲んだ人間）			fawikt:آدمیزاد		source-def
-آرد خود را بیختن و الک خود را آویختن		people	neutral		長年の仕事を終えて、もう何も求めない（自分の粉をふるい、ふるいをつるした）			fawikt:آرد		source-def
-آرد به دهان بودن		people	neutral		言うべきときにだまっている人を責めて言う（口に粉が入っているのか）			fawikt:آرد		source-def
-آزار کسی به مورچه نرسیدن		people	neutral		とてもおとなしくてやさしい；アリ一匹も傷つけない			fawikt:آزار‌کردن		source-def
-آسترش را هم خواستن		people	neutral		ずうずうしく、もっと多くを要求する（裏地までほしがる）			fawikt:آستر		source-def
-آستین بالا زدن		body	neutral		本気で取りかかる；腕まくりする			fawikt:آستین		source-def
-آسمان به زمین آمدن		situation	neutral		とんでもないことが起きる（空が地面に落ちる）			fawikt:آسمان		source-def
-آسمان از ریسمان ندانستن		people	neutral		まったくちがう二つのものの区別もつかない（空とひもの区別もつかない）			fawikt:آسمان‌و‌ریسمان		source-def
-آسیاب گردان		people	neutral		物事を実際に動かしている中心人物（水車を回す人）			fawikt:آسیاب گردان		source-def
-آش را با جاش بردن		people	neutral		欲ばりで、スープだけでなくおわんまで持っていく；もらいすぎる			fawikt:آش		source-def
-آشخور		people	neutral		軍隊に入ったばかりの新兵（俗語）			fawikt:آشخور		source-def
-آش را با کاسه بردن		people	neutral		恩知らずなことをする（スープをおわんごと持っていく）			fawikt:آش‌بردن		source-def
-آش توی کاسه کسی بودن		situation	neutral		その人の食いぶちが保証されている			fawikt:آش‌توی‌کاسه		source-def
-آش همان آش، کاسه همان کاسه		situation	neutral		何も変わっていない；前と同じ状態（スープも同じ、おわんも同じ）			fawikt:آش‌همان‌آش		source-def
-برای کسی آش پختن		people	neutral		人に不利なことをたくらむ（その人のためにスープを作る）			fawikt:آش‌پختن		source-def
-آش برای کسی پختن که یک وجب روغن داشته باشد		people	neutral		人をきびしく罰する、ひどい目にあわせる（油が一尺うくスープを作る）			fawikt:آش‌یک‌وجب‌روغن		source-def
-آفتابه خرج لحیم کردن		situation	neutral		修理代のほうが品物より高くつく（やかんにハンダ代がかかる）			fawikt:آفتابه		source-def
-کسی را آفتاب نشین کردن		people	neutral		人を落ちぶれさせる、家から出られないほど困らせる			fawikt:آفتاب‌نشین		source-def
-آمد و نیامد داشتن		situation	neutral		（人や物が）縁起がいい・悪い			fawikt:آمد‌نیامد		source-def
-آمپر کسی بالا رفتن		feeling	neutral		かっとなる；頭に血がのぼる（アンペアが上がる）			fawikt:آمپر		source-def
-آنجای پدر آدم دروغگو		rude	rude		うそつきを強く侮辱して言うことば（うそつきの父親のあそこ）			fawikt:آنجا		source-def
-از آنجا رانده و از اینجا مانده		situation	neutral		前の立場も失い、新しい行き場もない（あちらから追い出され、こちらにも入れない）			fawikt:آنجا		source-def
-آه از دل برآوردن		feeling	neutral		ため息をついて悲しみや痛みを表す			fawikt:آه		source-def
-آه در بساط نداشتن		situation	neutral		とても貧しい；一文なし（ため息すら持っていない）			fawikt:آه		source-def
-آه از نهاد کسی برآمدن		feeling	neutral		急な悪いできごとで、ひどく悲しむ			fawikt:آه		source-def
-پشت آهو بسته بودن		situation	neutral		手がとどかないところにある（シカの背中にしばってある）			fawikt:آهو		source-def
-آهوی نا گرفته بخشیدن		people	neutral		まだ持っていないものを人にあげる約束をする（つかまえていないシカをあげる）			fawikt:آهوی		source-def
-آه ندارد با ناله سودا کند		situation	neutral		とても貧しい（ため息もないのに、うめき声で取り引きしようとする）			fawikt:آه‌و‌ناله		source-def
-آویزه گوش ساختن		body	neutral		よく覚えて教訓にする（耳かざりにする）			fawikt:آویزه‌گوش		source-def
-آویزان		people	neutral		しつこくつきまとうじゃまな人（ぶら下がっている人）			fawikt:آویزون		source-def
-فهم از کنارش نگذشته		people	neutral		自分の言動が人にどう見えるか気にしない人；分別がない人			fawikt:آیناق		source-def
-آینه خود را گم کردن		people	neutral		自分の欠点が見えない、見ようとしない（自分の鏡をなくす）			fawikt:آینه‌گم‌کردن		source-def
-آیه یأس خواندن		feeling	neutral		やってみる前から失敗の話ばかりする（絶望の一節を読む）			fawikt:آیه‌یاس		source-def
-اُتُ زدن		situation	neutral		お金をはらわずに、知らない人の車にただ乗りする（口語）			fawikt:اتو		source-def
-اتوی شلوار کسی خربزه قاچ کردن		people	neutral		とてもおしゃれ（ズボンの折り目でメロンが切れる）			fawikt:اتو		source-def
-احترام خود را داشتن		people	neutral		礼儀正しくふるまって、人から尊敬される			fawikt:احترام‌داشتن		source-def
-ارث بابای کسی		people	neutral		（皮肉）まるでその人の財産のように（父親の遺産か？）			fawikt:ارث		source-def
-اره دادن و تیشه گرفتن		situation	neutral		言い合いをする；もめる（のこぎりを渡して手おのを受け取る）			fawikt:اره		source-def
-امر و نهی کردن		people	neutral		人に命令して従わせる			fawikt:امر		source-def
-ایز گم کردن		situation	neutral		足あとを消す；人の目をくらます			fawikt:ایز		source-def
-ایز کسی را گرفتن		people	neutral		人の足あとをたどる；こっそりあとをつける			fawikt:ایز		source-def
-باد به آستین کسی کردن		people	neutral		人をあおる；けしかける（そでに風を入れる）			fawikt:باد		source-def
-باد به پیمانه پیمودن		situation	neutral		むだなことをする（風をますではかる）			fawikt:باد		source-def
-باد خوردن و کف ریدن		rude	rude		何も食べられず、飢えている（風を食べて泡をくそする。下品）			fawikt:باد		source-def
-بار خود را بستن		situation	neutral		（多くは不正な方法で）大もうけする（荷物をまとめる）			fawikt:بار		source-def
-بار خود را به منزل رساندن		situation	neutral		自分の仕事に成功する（荷物を家まで運ぶ）			fawikt:بار		source-def
-توی باغ نبودن		people	neutral		話の要点がわかっていない；ぼんやりしている（庭の中にいない）			fawikt:باغ		source-def
-بالا بالاها پریدن		people	neutral		野心が強すぎる（高い高いところを飛ぶ）			fawikt:بالا		source-def
-بالاخانه را اجاره دادن		rude	rude		頭がおかしい；わけのわからないことを言う（二階を人に貸している）			fawikt:بالاخانه		source-def
-به بختار چیزی افتادن		people	neutral		目当てのものに飛びつく、むさぼる			fawikt:بختار		source-def
-بخیه به آب دوغ زدن		situation	neutral		むだな苦労をする（ヨーグルト飲料をぬう）			fawikt:بخیه		source-def
-بزاخفش		people	neutral		わかったふりをして頭をふるばかな人（アフファシュのヤギ）			fawikt:بزاخفش		source-def
-بساط درآوردن		situation	neutral		大さわぎを起こす			fawikt:بساط درآوردن		source-def
-به آسمان رفتن و به زمین آمدن		people	neutral		何度もたのみこむ、必死にがんばる（空に上がり、地に下りる）			fawikt:به‌آسمان‌رفتن		source-def
-بیضه در کلاه داشتن		rude	rude		恥をさらす；大恥をかく（ぼうしの中にきんたまがある）			fawikt:بیضه		source-def
-تافته جدا بافته		people	neutral		自分は特別だと思っている人（別におった絹）			fawikt:تافته		source-def
-تحت اداره کسی بودن		people	neutral		その人の管理や命令の下にいる			fawikt:تحت اداره		source-def
-تخم چیزی را ملخ خوردن		situation	neutral		（物が）めったに見つからない（その種をバッタが食べた）			fawikt:تخم		source-def
-ترشی انداختن		situation	neutral		使わずにほうっておく（つけものにする）；（皮肉）結婚させずに家にいさせる			fawikt:ترشی		source-def
-تنبان کسی دو تا شدن		people	neutral		お金持ちになる（ズボンが二本になる）			fawikt:تنبان		source-def
-تیر کسی به سنگ خورده		situation	neutral		計画が失敗した；うまくいかなかった（矢が石に当たった）			fawikt:تیر		source-def
-تیزدندان		people	neutral		欲ばり；がつがつした人（歯がするどい）			fawikt:تیزدندان		source-def
-تیشه به ریشه خود زدن		situation	neutral		自分で自分をほろぼす（自分の根を手おので切る）			fawikt:تیشه		source-def
-تیغ کسی بریدن		people	neutral		力や影響力がある；その人の言うことが通る（刃がよく切れる）			fawikt:تیغ		source-def
-از جا در رفتن		feeling	neutral		かっとなる；怒る			fawikt:جا		source-def
-جا تر است و بچه نیست		situation	neutral		相手はもう逃げてしまった；ものはもうなくなった（ふとんはぬれているが、子どもはいない）			fawikt:جا		source-def
-جاده صاف کن		people	neutral		ほかの人の成功のための道を作る人（道をならす人）			fawikt:جاده		source-def
-جان دادن و قبض را گرفتن		euph	neutral		死ぬ（命をわたして受取書をもらう）			fawikt:جان		source-def
-جان به طاق افکندن		euph	neutral		死にかけている			fawikt:جان		source-def
-جن و بسم الله		people	neutral		正反対で、いっしょにいられない二人・二つのもの（魔物と「神の名において」）			fawikt:جن		source-def
-حال کسی را جا آوردن		people	neutral		人をこらしめる；思い知らせる			fawikt:حال		source-def
-حرف خود را به کرسی نشاندن		people	neutral		自分の意見をまわりに認めさせる；言い分を通す			fawikt:حرف		source-def
-حرف توی دهان کسی گذاشتن		people	neutral		人に言わせたいことを吹きこむ（口にことばを入れる）			fawikt:حرف		source-def
-حلوا حلوا کردن		people	neutral		人をとても大事にする、ちやほやする（ハルヴァ、ハルヴァと言う）			fawikt:حلوا		source-def
-حمام زنانه		situation	neutral		人が多くてさわがしい場所（女湯）			fawikt:حمام		source-def
-حنای کسی رنگ نداشتن		people	neutral		だれからも相手にされない；その人の言うことに重みがない（ヘナの色が出ない）			fawikt:حنا		source-def
-خانه بخت رفتن		euph	neutral		（女性が）結婚する（幸せの家へ行く）			fawikt:خانه		source-def
-خانه خراب شدن		situation	neutral		ひどく不幸になる；破滅する（家がこわれる）			fawikt:خانه خراب شدن		source-def
-خاک بر سر شدن		situation	neutral		ひどくみじめになる；とても悲しいことが起きる（頭に土をかぶる）			fawikt:خاک		source-def
-به خاک افتادن		people	neutral		落ちぶれる；へりくだる（土にたおれる）			fawikt:خاک		source-def
-به خاک افکندن		people	neutral		相手を負かす（土にたおす）			fawikt:خاک		source-def
-رسیدن		people	neutral		（口語）①人に会いに行く ②人をきびしくこらしめる（「おまえのところに行くぞ」）			fawikt:خدمت		source-def
-خر آوردن و باقالی بار کردن		situation	neutral		めんどうや恥ずかしいことにまきこまれる（ロバを連れてきてソラマメをつむ）			fawikt:خر		source-def
-خر خود راندن		people	neutral		自分のことだけ考える（自分のロバだけを走らせる）			fawikt:خر		source-def
-خر رنگ کردن		people	neutral		お人よしの人をだます（ロバに色をぬる）			fawikt:خر		source-def
-پوست خربزه زیر پای کسی گذاشتن		people	neutral		人をわなにかけて失敗させる（足もとにメロンの皮をおく）			fawikt:خربزه		source-def
-با خرس توی جوال رفتن		people	neutral		ろくでもない相手とかかわる（クマと同じふくろに入る）			fawikt:خرس		source-def
-خرمقدس		people	neutral		ひげやじゅずなどで信心深そうに見せる人をからかうことば（聖なるロバ）			fawikt:خرمقدس		source-def
-خروس بی‌محل		people	neutral		何でも場ちがいなときにする人（時間を知らないおんどり）			fawikt:خروس		source-def
-خشت در آب زدن		situation	neutral		むだなことをする（水の中でれんがを作る）			fawikt:خشت		source-def
-خشتک کسی را جر دادن		rude	rude		人をひどくののしって恥をかかせる（ズボンのまたをさく）			fawikt:خشتک		source-def
-خشک و تر با هم سوختن		situation	neutral		罪のある人もない人も同じように罰を受ける（かわいたものもぬれたものもいっしょに燃える）			fawikt:خشک		source-def
-از خنده روده بر شدن		feeling	neutral		大笑いする；おなかがよじれるほど笑う			fawikt:خنده		source-def
-خواب خرگوشی		people	neutral		油断；何も気づかないこと（ウサギのねむり）			fawikt:خواب		source-def
-خواب هفت پادشاه را دیدن		situation	neutral		ぐっすりねむる（七人の王のゆめを見る）			fawikt:خواب		source-def
-خوردن و خوابیدن		people	neutral		何もせずになまけて暮らす（食べてねるだけ）			fawikt:خوردن		source-def
-خیمه روی آب زدن		situation	neutral		長続きしない、またはそんになることをする（水の上にテントをはる）			fawikt:خیمه		source-def
-داد کسی به هوا رفتن		feeling	neutral		大声でさけぶ（さけび声が空に上がる）			fawikt:داد		source-def
-دامن به کمر زدن		body	neutral		仕事にとりかかる準備をする（すそを腰にはさむ）			fawikt:دامن		source-def
-دانه پاشیدن		people	neutral		えさで人をつって、自分のほうに引きよせる（種をまく）			fawikt:دان		source-def
-دبه و زنبیل گرفتن		people	neutral		物ごいをする；苦労して暮らしを立てる			fawikt:دبه		source-def
-این در و آن در		situation	neutral		あちこち；ここかしこ（このドア、あのドア）			fawikt:در		source-def
-در باغ سبز نشان دادن		people	neutral		うまい話をして人をだます；からの約束をする（緑の庭の門を見せる）			fawikt:در		source-def
-در به روی همان پاشنه بودن		situation	neutral		何も変わっていない（ドアは同じちょうつがいで回っている）			fawikt:در		source-def
-در و تخته به هم جور بودن		situation	neutral		よく合っている；お似合い（ドアと板がぴったり合う）			fawikt:در		source-def
-دروغ شاخدار		people	neutral		大うそ（角のあるうそ）			fawikt:دروغ		source-def
-دست پا چلفتی		body	neutral		不器用で役に立たない人			fawikt:دست		source-def
-دست از پا درازتر		body	neutral		何も得られずに、失敗して（手が足より長くなって）帰る			fawikt:دست		source-def
-دست از پا خطا نکردن		body	neutral		悪いことはひとつもしない			fawikt:دست		source-def
-دست به سیاه و سفید نزدن		body	neutral		何もしない；家事も仕事も手を出さない（黒にも白にもさわらない）			fawikt:دست		source-def
-دشت کسی را کور کردن		situation	neutral		店の最初の売り上げをつけで買って、その日の商売をだめにする			fawikt:دشت		source-def
-دل دادن و قلوه گرفتن		feeling	neutral		仲よく（または恋人どうしで）話にむちゅうになる（心臓をあげて腎臓をもらう）			fawikt:دل		source-def
-دم بر زمین زدن		people	neutral		降参する（しっぽを地面に打つ）			fawikt:دم		source-def
-دم گاوی به دست آوردن		situation	neutral		収入のもとや地位を手に入れる（牛のしっぽをつかむ）			fawikt:دم		source-def
-دم خروس		people	neutral		うそやごまかしの証拠（おんどりのしっぽ）			fawikt:دم		source-def
-با دم خود گردو شکستن		feeling	neutral		とても喜ぶ（自分のしっぽでクルミをわる）			fawikt:دم		source-def
-دماغ چاق بودن		feeling	neutral		元気で機嫌がいい（鼻がふとっている）			fawikt:دماغ		source-def
-دن ژوان		people	neutral		女好きで、女性の気をひくので有名な男（ドン・ファン）			fawikt:دن ژوان		source-def
-دن کیشوت		people	neutral		実現できない理想や英雄気取りの思いこみにとらわれた人（ドン・キホーテ）			fawikt:دن کیشوت		source-def
-دنبه دادن		people	neutral		人をだます（ヒツジの脂をあたえる）			fawikt:دنبه		source-def
-دندان کسی گیر کردن		feeling	neutral		人や物を好きになる、ほしくなる（歯が引っかかる）			fawikt:دندان		source-def
-دندان تیز کردن		feeling	neutral		何かを手に入れようとかまえる（歯をとぐ）			fawikt:دندان		source-def
-دندان روی جگر گذاشتن		feeling	neutral		じっとがまんする（肝臓に歯をあてる）			fawikt:دندان		source-def
-دندان کندن		feeling	neutral		あきらめる；思いを断つ（歯をぬく）			fawikt:دندان		source-def
-از دنده چپ بلند شدن		feeling	neutral		（朝から）機嫌が悪い（左のあばらから起きる）			fawikt:دنده		source-def
-دنیا را آب می‌بره، او را خواب می‌بره		people	neutral		ぐっすりねむっている；まわりのことに無関心（世界が水に流されても、彼はねむっている）			fawikt:دنیا		source-def
-دهان خود را آب کشیدن		people	neutral		言ってはいけないことを言ったと反省する（口を水で洗う）			fawikt:دهان		source-def
-دهل دریده		people	neutral		秘密を言いふらす人；恥をさらした人（やぶれた太鼓）			fawikt:دهل		source-def
-دهن چاییدن		people	neutral		うまく答えられない；手に負えない			fawikt:دهن چاییدن		source-def
-دو پهلو		situation	neutral		二つの意味にとれる（二つのわき腹）			fawikt:دو پهلو		source-def
-دود از بینی برآمدن		feeling	neutral		とても悲しむ、または怒る（鼻からけむりが出る）			fawikt:دود		source-def
-دودوزه بازی کردن		people	neutral		両方の側につき、両方をだます；二また外交			fawikt:دودوزه بازی کردن		source-def
-دوغ و دوشاب برای کسی فرق نداشتن		people	neutral		いいものと悪いものの区別がつかない（ヨーグルト飲料とぶどうみつが同じ）			fawikt:دوغ		source-def
-در دکان کسی تخته شدن		situation	neutral		店や商売がだめになる（店の戸に板が打たれる）			fawikt:دکان		source-def
-دیوار کسی کوتاه بودن		people	neutral		弱くて、だれにでもいじめられる（その人のかべは低い）			fawikt:دیوار		source-def
-دیوار حاشا بلند بودن		people	neutral		何でもかんたんに否定できる（否定のかべは高い）			fawikt:دیوار		source-def
-دیوان سیاه کردن		people	neutral		罪をおかす（帳面を黒くする）			fawikt:دیوان		source-def
-دیوانه کسی بودن		feeling	neutral		人に夢中で、恋こがれている			fawikt:دیوانه		source-def
-دیگ را بار گذاشتن		situation	neutral		仕事を始める（なべを火にかける）			fawikt:دیگ		source-def
-دیگ جوش هم زدن		situation	neutral		時間をむだにする（わいているなべをかきまぜる）			fawikt:دیگ جوش		source-def
-دیگ پختن		people	neutral		人について何かをたくらむ（なべを煮る）			fawikt:دیگ پختن		source-def
-رس کسی را کشیدن		people	neutral		人をとことん疲れさせる、こき使う			fawikt:رس		source-def
-رستم و یک دست اسلحه		situation	neutral		持っている手段はそれひとつだけ（ロスタムと一そろいの武器）			fawikt:رستم		source-def
-رشته‌ها را پنبه کردن		situation	neutral		せっかくの成果をだめにする（つむいだ糸を綿にもどす）			fawikt:رشته		source-def
-رفیق نیمه راه		people	neutral		最後までつきあわない仲間；とちゅうで見すてる人（道半ばの友）			fawikt:رفیق		source-def
-روی کسی را سفید کردن		people	neutral		①人の顔を立てる ②（皮肉）悪いことでその人よりもっとひどい			fawikt:رو		source-def
-روزپیکر		people	neutral		まっすぐで、うらおもてのない人			fawikt:روزپیکر		source-def
-روسیاه		people	neutral		罪のある人；恥ずかしい思いをしている人（顔が黒い）			fawikt:روسیاه		source-def
-رگ خواب کسی را به دست آوردن		people	neutral		人の弱点を知って利用する（ねむりの血管をつかむ）			fawikt:رگ		source-def
-رگ نهادن		people	neutral		降参する；したがう			fawikt:رگ نهادن		source-def
-ریخت کسی از دنیا برگشتن		people	neutral		すっかりみにくい姿になる			fawikt:ریخت		source-def
-ریشه کسی را خشکاندن		situation	neutral		根こそぎなくす（根をからす）			fawikt:ریشه		source-def
-ریگ توی کفش داشتن		people	neutral		ひそかなたくらみがある（くつの中に小石がある）			fawikt:ریگ		source-def
-زاغ سیاه کسی را چوب زدن		people	neutral		こっそり人のあとをつけて、何をしているかさぐる			fawikt:زاغ		source-def
-زبان کسی مو در آوردن		body	neutral		何度も言いすぎて、うんざりする（舌に毛がはえる）			fawikt:زبان		source-def
-زمین و زمان		situation	neutral		あらゆる所とあらゆるもの（地と時）			fawikt:زمین		source-def
-زمین را به آسمان دوختن		situation	neutral		不可能なことでも、成功するためにあらゆる手をつくす（地を空にぬいつける）			fawikt:زمین		source-def
-زنخ نرم داشتن		people	neutral		話がわかる；人と合わせやすい（あごがやわらかい）			fawikt:زنخ نرم داشتن		source-def
-زهر ماری		euph	neutral		お酒（「へびの毒」）			fawikt:زهر		source-def
-به ساز کسی رقصیدن		people	neutral		人の言いなりになる（人の楽器に合わせておどる）			fawikt:ساز		source-def
-سایه کسی را با تیر زدن		people	neutral		ひどくその人をきらって敵対する（かげまで矢で射る）			fawikt:سایه		source-def
-سبال زدن		people	neutral		人をばかにする			fawikt:سبال زدن		source-def
-سبال مالیدن		people	neutral		いばる；大きなことを言う			fawikt:سبال مالیدن		source-def
-سبزی پاک کن		people	neutral		ごますり（野菜のすじを取る人）			fawikt:سبزی		source-def
-سبیل کسی را چرب کردن		people	neutral		わいろをわたす（ひげに油をぬる）			fawikt:سبیل		source-def
-ستاره سهیل بودن		situation	neutral		めったに姿を見せない（カノープス星のよう）			fawikt:ستاره		source-def
-ستاره شمردن		situation	neutral		ねむれずに夜をすごす（星をかぞえる）			fawikt:ستاره شمردن		source-def
-سد سکندر		situation	neutral		とてもかたい、こえられない障害（アレクサンドロスの壁）			fawikt:سد		source-def
-سر و دستار نمودن		people	neutral		見せびらかす；自分をよく見せる			fawikt:سر		source-def
-سرخاریدن		people	neutral		ぐずぐずする；先のばしにする（頭をかく）			fawikt:سرخاریدن		source-def
-سرمه به چشم کور کشیدن		situation	neutral		むだなことをする（見えない目にアイラインを引く）			fawikt:سرمه		source-def
-سرنا را از سر گشادش زدن		situation	neutral		やり方がまちがっていて下手（チャルメラを広い方から吹く）			fawikt:سرنا		source-def
-سرکه فروختن		feeling	neutral		むすっとした顔をする（酢を売る）			fawikt:سرکه		source-def
-مثل سیر و سرکه جوشیدن		feeling	neutral		落ちつかず、そわそわする（ニンニクの酢づけのようにわきたつ）			fawikt:سرکه		source-def
-سنگ انداختن		people	neutral		人の仕事のじゃまをする（石を投げこむ）			fawikt:سنگ انداختن		source-def
-سنگدل		people	neutral		冷たい；思いやりがない（石の心）			fawikt:سنگدل		source-def
-به سه دادن		situation	neutral		（から）もうけの大きい取り引きをする			fawikt:سه		source-def
-سواد کسی نم کشیدن		people	neutral		ちゃんとした学力がない（学力がしめっている）			fawikt:سواد		source-def
-سپر بلای کسی شدن		people	neutral		人の身代わりになって危険やめんどうを引き受ける（その人の災難のたてになる）			fawikt:سپر		source-def
-سپیدپا		people	neutral		縁起のいい人（白い足）			fawikt:سپیدپا		source-def
-سگ دو		situation	neutral		走り回ってがんばるが、結果が出ないこと（犬の走り）			fawikt:سگ دو		source-def
-سیاه رو		people	neutral		面目を失った人；恥ずかしい人（顔が黒い）			fawikt:سیاه رو		source-def
-سیاه پوش		euph	neutral		喪に服している人（黒い服を着た人）			fawikt:سیاه پوش		source-def
-سیخ زدن		people	neutral		しつこくせかす（くしでつつく）			fawikt:سیخ زدن		source-def
-سیر در لوزینه نهادن		people	neutral		人をだます（アーモンド菓子にニンニクを入れる）			fawikt:سیر		source-def
-از سیر تا پیاز		situation	neutral		何から何まで；くわしく全部（ニンニクからタマネギまで）			fawikt:سیر		source-def
-با سیلی صورت خود را سرخ نگه داشتن		people	neutral		貧しくても見えをはって体面を保つ（ほっぺたをたたいて赤くしておく）			fawikt:سیلی		source-def
-سیماب پا		people	neutral		すぐに逃げる人（水銀の足）			fawikt:سیماب پا		source-def
-سینه کشیدن		people	neutral		力を見せつける（胸をはる）			fawikt:سینه کشیدن		source-def
-شاخ در آوردن		feeling	neutral		とてもおどろく（角がはえる）			fawikt:شاخ		source-def
-شاش کسی کف کردن		rude	rude		思春期になり、異性をほしがる（おしっこがあわだつ。下品）			fawikt:شاش		source-def
-شانه خالی کردن		body	neutral		責任をのがれる（肩をすかす）			fawikt:شانه		source-def
-شاه‌رخ زدن		situation	neutral		①チャンスを生かす ②相手に勝つ			fawikt:شاه		source-def
-با شاه پالوده نخوردن		people	neutral		自分はだれよりもえらいと思っている（王様ともパールーデを食べない）			fawikt:شاه		source-def
-شتر سواری دولا دولا نمی‌شه		situation	neutral		大きなことはかくせない；こそこそしてもむだ（ラクダに乗って身をかがめても見える）			fawikt:شتر		source-def
-شراب در دست داشتن		euph	neutral		酔っぱらっている			fawikt:شراب		source-def
-شل کن سفت کن درآوردن		people	neutral		言うことがころころ変わる；矛盾した指示を出す（ゆるめろ、しめろ）			fawikt:شل		source-def
-شمر هم جلودار کسی نبودن		people	neutral		だれにも止められない（シェムルでもその人を止められない）			fawikt:شمر		source-def
-شمشیر را از رو بستن		people	neutral		あからさまにおどす態度をとる（剣をむき出しで身につける）			fawikt:شمشیر		source-def
-شمشیر را غلاف کردن		people	neutral		おどすのをやめて、仲直りしようとする（剣をさやに納める）			fawikt:شمشیر		source-def
-شوخی خرکی		rude	rude		下品で行きすぎた冗談（ロバの冗談）			fawikt:شوخی		source-def
-شکرشکن		people	neutral		話し方がやさしくて、話がうまい人（砂糖をわる人）			fawikt:شکرشکن		source-def
-شکم از عزا درآوردن		feeling	neutral		おいしいものをたっぷり食べる（おなかを喪から出す）			fawikt:شکم		source-def
-شکم را صابون زدن		feeling	neutral		ごちそうを食べるのを楽しみに待つ（おなかに石けんをぬる）			fawikt:شکم		source-def
-شیر پاک خورده		people	neutral		家柄がよく、心がきれいで行いのいい人（きれいな乳を飲んだ人）			fawikt:شیر		source-def
-از شیر مرغ تا جان آدمی‌زاد		situation	neutral		何でもそろっている（にわとりの乳から人の命まで）；手に入らないもの			fawikt:شیر		source-def
-شیر بچه		people	neutral		若いのにとても勇気がある人（ライオンの子）			fawikt:شیر		source-def
-صابون کسی به تن کسی خوردن		situation	neutral		その人とかかわって、いやな目にあう（その人の石けんが体についた）			fawikt:صابون		source-def
-صبر ایوب		feeling	neutral		ものすごくがまん強いこと（ヨブの忍耐）			fawikt:صبر		source-def
-صحرای کربلا		situation	neutral		水も草もなく、何もない場所（カルバラーの荒野）			fawikt:صحرا		source-def
-صدای چیزی را درنیاوردن		situation	neutral		そのことをだれにも言わず、秘密を守る			fawikt:صدا		source-def
-صدای کسی را درآوردن		feeling	neutral		人を怒らせる、不満を言わせる			fawikt:صدا		source-def
-صدای کسی از جای گرم درآمدن		people	neutral		苦労を知らず、のんきなことを言う（あたたかい所から声を出す）			fawikt:صدا		source-def
-صفرا کردن		euph	neutral		はく；もどす			fawikt:صفرا کردن		source-def
-طرف بستن		situation	neutral		もうける；利益を得る			fawikt:طرف بستن		source-def
-طوطی خط		people	neutral		ひげが生えはじめたばかりの若者			fawikt:طوطی خط		source-def
-طوطی مقال		people	neutral		話がうまい人（オウムのような話し方）			fawikt:طوطی مقال		source-def
-عارض افروختن		feeling	neutral		怒る；顔を赤くする			fawikt:عارض افروختن		source-def
-عالم و آدم		situation	neutral		みんな；世界中の人			fawikt:عالم		source-def
-عروس هزار داماد		situation	neutral		この世（とそのうつり気さ）（千人の花むこを持つ花よめ）			fawikt:عروس		source-def
-عروسک خیمه شب بازی		people	neutral		自分の意志がなく、人の言いなりになる人（人形劇の人形）			fawikt:عروسک		source-def
-عزراییل را جواب کردن		situation	neutral		重い病人が回復に向かう（死の天使を追い返す）			fawikt:عزراییل		source-def
-عسس مرا بگیر کردن		people	neutral		自分から正体をばらして、つかまるようなことをする（「おまわりさん、私をつかまえて」）			fawikt:عسس		source-def
-عصا قورت دادن		people	neutral		とてもかたくるしい；ゆうずうがきかない（つえを飲みこんだ）			fawikt:عصا		source-def
-عقل کسی پاره سنگ برداشتن		people	neutral		頭が足りない；軽はずみ			fawikt:عقل		source-def
-علم افکندن		people	neutral		降参する；負ける（旗をたおす）			fawikt:علم افکندن		source-def
-عمر نوح		situation	neutral		とても長い命（ノアの寿命）			fawikt:عمر		source-def
-عهد بوق		situation	neutral		大昔（ラッパの時代）			fawikt:عهد		source-def
-غازبین		people	neutral		とてもけち			fawikt:غازبین		source-def
-غامیش گذاشتن		people	neutral		じゃまをする；困らせる			fawikt:غامیش گذاشتن		source-def
-غبار برآمدن		situation	neutral		商売がさびれる			fawikt:غبار برآمدن		source-def
-غزل خداحافظی را خواندن		euph	neutral		死ぬ；この世を去る（さよならの詩を歌う）			fawikt:غزل		source-def
-روی غلتک افتادن		situation	neutral		ものごとが順調に、楽に進むようになる（ローラーの上にのる）			fawikt:غلتک		source-def
-غوره نشده مویز شده		people	neutral		修業もしていないのに先生のようにふるまう（青ぶどうにもならないうちに干しぶどうになった）			fawikt:غوره		source-def
-غول بی شاخ و دم		people	neutral		体が大きくてぶかっこうな人（角もしっぽもない鬼）			fawikt:غول		source-def
-فراخ آستین		people	neutral		気前のいい人（そでが広い）			fawikt:فراخ آستین		source-def
-فقاع گشودن		euph	neutral		げっぷをする			fawikt:فقاع گشودن		source-def
-به فلانش هم نبودن		people	neutral		まったく気にしない（下品な言い方を遠回しに）			fawikt:فلان		source-def
-فلسفه‌ بافی		people	neutral		へりくつをならべる			fawikt:فلسفه		source-def
-فندق شکستن		euph	neutral		キスをかわす（ヘーゼルナッツをわる）			fawikt:فندق شکستن		source-def
-فیل کسی یاد هندوستان کردن		feeling	neutral		何かがほしくなる；昔のことを思い出してむずむずする（ゾウがインドを思い出す）			fawikt:فیل		source-def
-فیل هوا کردن		situation	neutral		すごいことをする；大さわぎする（ゾウを空に上げる）			fawikt:فیل		source-def
-فیلم بازی کردن		people	neutral		お芝居をする；ふりをしてだます			fawikt:فیلم		source-def
-فیوز پراندن		feeling	neutral		びっくりしてぼうぜんとする（ヒューズがとぶ）			fawikt:فیوز		source-def
-قافیه را باختن		situation	neutral		負ける；チャンスをのがす（韻をふみそこなう）			fawikt:قافیه		source-def
-قال چیزی را کندن		situation	neutral		終わらせる；片をつける			fawikt:قال		source-def
-قباسوخته		people	neutral		悲しみをかくして、楽しそうにふるまう人			fawikt:قباسوخته		source-def
-قداره بستن برای کسی		people	neutral		人を殺そうとねらう（その人のために刀をさす）			fawikt:قداره		source-def
-قدم رنجه فرمودن		people	neutral		（ていねい）お越しくださる			fawikt:قدم		source-def
-قربان صدقه کسی رفتن		feeling	neutral		人をとてもかわいがって、愛情をことばにする			fawikt:قربان		source-def
-پر شدن پیمانه		euph	neutral		命が終わる（ますがいっぱいになる）			fawikt:قفیز سرآمدن		source-def
-قمر در عقرب بودن		situation	neutral		状況が悪い、ごたごたしている（月がさそり座にある）			fawikt:قمر		source-def
-قند توی دل کسی آب شدن		feeling	neutral		とてもうれしくなる（心の中で砂糖がとける）			fawikt:قند		source-def
-قوز بالا قوز		situation	neutral		困ったことがかさなる；泣きっ面に蜂（こぶの上にこぶ）			fawikt:قوز		source-def
-قیمت خون پدر کسی		situation	neutral		とんでもなく高い値段（父親の血の値段）			fawikt:قیمت		source-def
-برای لای جرز خوب بودن		situation	neutral		役に立たない（かべのすきまにつめるのにちょうどいい）			fawikt:لا		source-def
-لب چشمه بردن و تشنه برگرداندن		people	neutral		とてもずる賢くて、人をうまくあしらう（泉まで連れていき、のどがかわいたまま帰す）			fawikt:لب		source-def
-لباس بعد از عید		situation	neutral		時期をのがして、もう役に立たないもの（正月のあとの晴れ着）			fawikt:لباس		source-def
-لحیه جنباندن		people	neutral		知識をひけらかして話す（あごひげを動かす）			fawikt:لحیه جنباندن		source-def
-لقمه گنده تر از دهان برداشتن		people	neutral		自分の力以上のことを引き受ける（口より大きいひと口をとる）			fawikt:لقمه		source-def
-لقمه چیدن		people	neutral		物ごいをする			fawikt:لقمه چیدن		source-def
-لنگر نگاه داشتن		people	neutral		落ちついていて、自分を見失わない（いかりをおろしておく）			fawikt:لنگر نگاه داشتن		source-def
-لو دادن		situation	neutral		秘密をばらす；人を売る			fawikt:لو		source-def
-لو رفتن		situation	neutral		秘密がばれてつかまる			fawikt:لو		source-def
-لولهنگ کسی زیاد آب گرفتن		people	neutral		力や影響力がある（水差しにたくさん水が入る）			fawikt:لولهنگ		source-def
-لپ لپ خوردن		feeling	neutral		がつがつ急いで食べる			fawikt:لپ		source-def
-لچک به سر		rude	rude		おくびょうで度胸のない男をののしることば（頭にスカーフをかぶった人）			fawikt:لچک		source-def
-لیچار بار کسی کردن		people	neutral		人にきついことばや皮肉を言う			fawikt:لیچار		source-def
-مادر فولادزره		rude	rude		年をとってふとった、こわくて意地悪な女（鉄のよろいの母）			fawikt:مادر		source-def
-ماست‌ها را کیسه کردن		feeling	neutral		こわくなって引きさがる；用心してふるまう（ヨーグルトをふくろに入れる）			fawikt:ماست		source-def
-محمل گشادن		situation	neutral		ある場所に落ち着いて住む			fawikt:محمل گشادن		source-def
-قاطی مرغ‌ها شدن		euph	neutral		結婚する；妻をもらう（めんどりの仲間に入る）			fawikt:مرغ		source-def
-مرغ یک پا دارد		people	neutral		自分の意見をぜったい変えない；がんこ（にわとりは足が一本だ）			fawikt:مرغ		source-def
-مثل مرغ سرکنده		feeling	neutral		とても落ちつかない（首を切られたにわとりのよう）			fawikt:مرغ		source-def
-مزه دهان کسی را فهمیدن		people	neutral		人の気持ちや考えを察する（口の味がわかる）			fawikt:مزه		source-def
-مستی و راستی		situation	neutral		酔っぱらいは本当のことを言う（酔いとまこと）			fawikt:مستی		source-def
-مسلمان نشنود کافر نبیند		feeling	neutral		とてもひどい苦しみ（ムスリムも聞かず、異教徒も見ないように）			fawikt:مسلمان		source-def
-ممه را لولو برد		situation	neutral		よかった状態がなくなった（おっぱいはおばけが持っていった。子ども向けの言い方）			fawikt:ممه		source-def
-موش مرده		people	neutral		ずる賢いのに、むじゃきなふりをする人（死んだネズミ）			fawikt:موش مرده		source-def
-میگ میگ		people	neutral		仕事がとても速い人（ロードランナーのミープミープ）			fawikt:میگ میگ		source-def
-ناف افکندن		feeling	neutral		困りはてる			fawikt:ناف افکندن		source-def
-نخود هر آش شدن		people	neutral		どこにでも首をつっこむ（どのスープにも入るヒヨコ豆）			fawikt:نخود		source-def
-نزلی		people	neutral		人にたかる食いしんぼう			fawikt:نزلی		source-def
-نعل ریختن		situation	neutral		大急ぎで走る			fawikt:نعل ریختن		source-def
-نقیر و قطمیر		situation	neutral		ほんのわずかでつまらないもの			fawikt:نقیر و قطمیر		source-def
-نمک را خوردن و نمکدان را شکستن		people	neutral		恩人をうらぎる（塩を食べて塩入れをわる）			fawikt:نمک		source-def
-نوکیسه		people	neutral		にわか成金			fawikt:نوکیسه		source-def
-هشت کسی گرو نه بودن		situation	neutral		収入が少なく、出ていくお金が多い（八が九の質に入っている）			fawikt:هشت		source-def
-هفت قلم آرایش کردن		people	neutral		こってりと化粧をする（七つの道具で化粧する）			fawikt:هفت		source-def
-هفت پادشاه را خواب دیدن		situation	neutral		ぐっすりねむる			fawikt:هفت		source-def
-هفت کفن پوساندن		euph	neutral		ずっと前に死んでいる（七枚の経かたびらをくさらせた）			fawikt:هفت		source-def
-هفت کشور		situation	neutral		世界中の国			fawikt:هفت اقلیم		source-def
-هفت‌خوان		situation	neutral		とても多くて大変な困難の連続（ロスタムの七つの試練）			fawikt:هفت‌خوان		source-def
-هندوانه زیر بغل کسی گذاشتن		people	neutral		人をほめておだて、いい気にさせる（わきの下にスイカをはさませる）			fawikt:هندوانه		source-def
-هوا پس بودن		situation	neutral		状況がよくない、危ない（空気がもどっている）			fawikt:هوا		source-def
-هیزم تر به کسی فروختن		people	neutral		人に悪いことをして、うらみを買う（しめったまきを売る）			fawikt:هیزم		source-def
-وقت گل نی		situation	neutral		ぜったいに来ない時（アシの花がさくとき）			fawikt:وقت		source-def
-این پا اون پا کردن		feeling	neutral		まよって決められない（この足、あの足）			fawikt:پا		source-def
-سر از پا نشناختن		feeling	neutral		うれしくて夢中で目的に向かう（頭と足の区別もつかない）			fawikt:پا		source-def
-پا را کج گذاشتن		people	neutral		悪いこと、恥ずかしいことをする（足をまがっておく）			fawikt:پا		source-def
-از پا افتادن		body	neutral		へとへとになる；動けなくなる（足からたおれる）			fawikt:پا		source-def
-از پا در آمدن		body	neutral		弱る；死ぬ			fawikt:پا		source-def
-پا پیش گذاشتن		body	neutral		何かのために行動を起こす（足を前に出す）			fawikt:پا		source-def
-پا توی کفش کسی کردن		people	neutral		人にけんかを売る；いやがらせをする（人のくつに足を入れる）			fawikt:پا		source-def
-پا در هوا ماندن		situation	neutral		どうしていいかわからず宙ぶらりん（足が空中にある）			fawikt:پا		source-def
-پا را توی یک کفش کردن		people	neutral		自分の意見をがんとして曲げない（両足を一つのくつに入れる）			fawikt:پا		source-def
-پارازیت ول کردن		people	neutral		人の話にわりこむ（ノイズを出す）			fawikt:پارازیت		source-def
-پارسنگ برداشتن عقل کسی		people	neutral		頭が足りない；おかしい			fawikt:پارسنگ		source-def
-پاشنه در خانه کسی را درآوردن		people	neutral		何度もたずねて行って（借金の取り立てなどで）その人を困らせる（家のドアのちょうつがいを外す）			fawikt:پاشنه		source-def
-پالان کسی کج بودن		people	neutral		行いが悪い；ふしだら（荷鞍がまがっている）			fawikt:پالان		source-def
-پامنقلی		people	neutral		アヘン中毒の人（火ばちのそばの人）			fawikt:پامنقلی		source-def
-پاپوش درست کردن برای کسی		people	neutral		人をわなにかける；ぬれぎぬを着せる（人のためにくつを作る）			fawikt:پاپوش		source-def
-پاچه گیر		rude	rude		人にかみつく、いやなじゃま者（すそにかみつく犬）			fawikt:پاچه گیر		source-def
-پدر کشتگی داشتن		feeling	neutral		昔からのはげしいうらみがある（父親を殺されたような）			fawikt:پدر		source-def
-پدردار		people	neutral		育ちのいい人；家柄のいい人（父親がいる）			fawikt:پدردار		source-def
-به پروپای کسی پیچیدن		people	neutral		人にからんで、めんどうをかける			fawikt:پر و پا		source-def
-پری دیدن		people	neutral		気がくるう（妖精を見る）			fawikt:پری دیدن		source-def
-پستون مادر را گاز گرفتن		people	neutral		恩知らずなことをする（母親の乳首をかむ）			fawikt:پستان		source-def
-پشت میز نشین		people	neutral		事務の仕事をする人（つくえの後ろにすわる人）			fawikt:پشت میز نشین		source-def
-پشم در کلاه نداشتن		people	neutral		力も信用もない（ぼうしに毛がない）			fawikt:پشم		source-def
-پل خربگیری		situation	neutral		通りぬけるのがむずかしい道（ロバをつかまえる橋）			fawikt:پل		source-def
-پنجه طلایی		people	neutral		（音楽・絵・医療などの）すぐれた腕前（金の指）			fawikt:پنجه طلایی		source-def
-پوزمالی		people	neutral		悪口や暴力やばっきんで人をこらしめること（鼻づらをこすりつけること）			fawikt:پوزمالی		source-def
-پوست کنده		situation	neutral		ずばり；はっきりと（皮をむいた）			fawikt:پوست کنده		source-def
-در پوستین کسی افتادن		people	neutral		人のあらさがしをする、悪口を言う（毛皮のコートの中に入りこむ）			fawikt:پوستین		source-def
-پول کسی از پارو بالا رفتن		situation	neutral		ものすごいお金持ち（お金がスコップで積み上がる）			fawikt:پول		source-def
-پیراهن بیشتر پاره کردن		people	neutral		年上で経験が多い（シャツをたくさんやぶいた）			fawikt:پیراهن		source-def
-پیرهن چاک		people	neutral		恋に夢中で、何もおそれない人（シャツが破れた人）			fawikt:پیرهن چاک		source-def
-چاقوی بی‌دسته ساختن		situation	neutral		中途半端で役に立たない仕事をする（柄のないナイフを作る）			fawikt:چاقو		source-def
-زیر چتر خود گرفتن		people	neutral		人をかばう、守る（自分のかさの下に入れる）			fawikt:چتر		source-def
-چرک دل کسی را پاک کردن		feeling	neutral		人のわだかまりをとく（心のよごれをとる）			fawikt:چرک		source-def
-چشم و چراغ		people	neutral		大切な人；かわいい人（目と明かり）			fawikt:چشم و چراغ		source-def
-چشم گرم کردن		body	neutral		うたた寝する（目をあたためる）			fawikt:چشم گرم کردن		source-def
-چوب لای چرخ کاری گذاشتن		situation	neutral		仕事のじゃまをする（車輪に棒をはさむ）			fawikt:چوب		source-def
-چپ افتادن با کسی		people	neutral		人と仲が悪くなる			fawikt:چپ		source-def
-کارد به استخوان کسی رسیدن		situation	neutral		がまんの限界；とても苦しい状況（ナイフが骨までとどく）			fawikt:کارد		source-def
-کاسه‌ی زیر نیم کاسه بودن		situation	neutral		何かたくらみがある（大きいおわんの下に小さいおわんがある）			fawikt:کاسه		source-def
-کاسه کوزه کسی را به هم زدن		situation	neutral		めちゃくちゃにして、だいなしにする（おわんとつぼをひっくり返す）			fawikt:کاسه		source-def
-کاغذ سیاه کردن		people	neutral		（けなして）ものを書く（紙を黒くする）			fawikt:کاغذ		source-def
-کافور خوردن		rude	rude		性欲がなくなる（しょうのうを食べる）			fawikt:کافور خوردن		source-def
-از کاه کوه ساختن		situation	neutral		小さなことを大げさにする（わらから山を作る）			fawikt:کاه		source-def
-کبک کسی خروس خواندن		feeling	neutral		とてもうきうきしている（その人のシャコがおんどりのように鳴く）			fawikt:کبک		source-def
-توی کت کسی نرفتن		people	neutral		その人に受け入れられない；納得されない（上着に入らない）			fawikt:کت		source-def
-کج کلاه		people	neutral		いばっている人；うぬぼれ屋（ぼうしをななめにかぶった人）			fawikt:کج کلاه		source-def
-کشتی کسی غرق شدن		feeling	neutral		ひどく落ちこんで悲しい（船がしずんだ）			fawikt:کشتی		source-def
-کف به دهان آوردن		feeling	neutral		ひどく怒る（口からあわをふく）			fawikt:کف		source-def
-کف دست خود را بو کردن		people	neutral		（反語で）未来がわかるわけがない（手のひらのにおいをかいだか？）			fawikt:کف		source-def
-کفر کسی بالا آمدن		feeling	neutral		かっとなる；我慢できなくなる			fawikt:کفر		source-def
-کفش پیش پای کسی جفت کردن		people	neutral		遠回しに人を追い出す（くつをそろえて出す）			fawikt:کفش		source-def
-کف‌سفید		people	neutral		人にあげすぎて自分が貧しくなった気前のいい人			fawikt:کف‌سفید		source-def
-کلاف سر در گم		situation	neutral		どこから手をつければいいかわからない、こんがらがった問題（はしの見えない毛糸玉）			fawikt:کلاف		source-def
-کلاه دو تن تو هم رفتن		people	neutral		二人が仲たがいする（二人のぼうしがぶつかる）			fawikt:کلاه		source-def
-کلاه کسی پس معرکه بودن		situation	neutral		（利益や暮らしで）取り残される			fawikt:کلاه		source-def
-کلاه سر کسی گذاشتن		people	neutral		人をだます（頭にぼうしをかぶせる）			fawikt:کلاه		source-def
-کلاه و کمر		situation	neutral		地位と身分（ぼうしとベルト）			fawikt:کلاه و کمر		source-def
-کلثوم ننه		people	neutral		古くさい考えや迷信を信じる年配の女性（クルスーム母さん）			fawikt:کلثوم		source-def
-کمر کاری را شکستن		situation	neutral		仕事の大部分を終える（仕事の腰をおる）			fawikt:کمر		source-def
-کمر راست کردن		body	neutral		元気をとりもどす（腰をのばす）			fawikt:کمر		source-def
-خود را به کوچه‌ی علی چپ زدن		people	neutral		知らないふり・聞こえないふりをする（アリー・チャプ通りに入る）			fawikt:کوچه		source-def
-کک به تنبان کسی افتادن		feeling	neutral		あわてる；そわそわして落ちつかない（ズボンにノミが入る）			fawikt:کک		source-def
-از کیسه‌ی خلیفه بخشیدن		people	neutral		人のお金で気前よくふるまう（カリフの財布から施す）			fawikt:کیسه		source-def
-کیف کسی کوک بودن		feeling	neutral		機嫌がいい；楽しい			fawikt:کیف		source-def
-گاو پیشانی سفید		people	neutral		悪い意味でとても目立つ人（ひたいの白い牛）			fawikt:گاو		source-def
-گاو بی‌شاخ و دم		rude	rude		体が大きくて教養のない人；まぬけ（角もしっぽもない牛）			fawikt:گاو		source-def
-گاو کسی زاییدن		situation	neutral		その人に困ったことが起きる（牛が子を産んだ）			fawikt:گاو		source-def
-گدای سامره		people	neutral		とてもしつこい物ごい			fawikt:گدا		source-def
-گرد پیری		people	neutral		白髪（年のほこり）			fawikt:گرد پیری		source-def
-گردن از مو نازک تر		people	neutral		（多くは本当のことを認めて）すっかり降参する（首は髪の毛より細い）			fawikt:گردن		source-def
-گردن شخ		people	neutral		いばっていて言うことを聞かない人（首がかたい）			fawikt:گردن شق		source-def
-بر گرده‌ی کسی سوار شدن		people	neutral		人を思いどおりにあやつる（背中に乗る）			fawikt:گرده		source-def
-گرسنه چشم		people	neutral		けちな人；欲ばり（目がうえている）			fawikt:گرسنه چشم		source-def
-گرم و سرد چشیده		people	neutral		いろいろな経験をして、きたえられた人（熱いのも冷たいのも味わった）			fawikt:گرم		source-def
-گره بر ابرو زدن		feeling	neutral		まゆをひそめる；不機嫌な顔をする			fawikt:گره		source-def
-گرگ باران دیده		people	neutral		経験豊かでしたたかな人（雨を見たオオカミ）			fawikt:گرگ		source-def
-گرگ بیابان		people	neutral		とても乱暴で危険な人；犯罪者（荒野のオオカミ）			fawikt:گرگ		source-def
-گز نکرده پاره کرده		people	neutral		よく考えずに行動する（はからずに布を切った）			fawikt:گز		source-def
-گل سرسبد		people	neutral		一番人気の、えりぬきの人（かごの一番上の花）			fawikt:گل سرسبد		source-def
-گنج باد آورده		situation	neutral		苦労せずに手に入った財産（風が運んできた宝）			fawikt:گنج		source-def
-گنجشک روزی		people	neutral		貧しくて収入の少ない人（スズメほどの食いぶち）			fawikt:گنجشک روزی		source-def
-گندم نما		people	neutral		うわべだけよく見せる人；二枚舌（小麦に見せる）			fawikt:گندم نما		source-def
-گور خود را کندن		situation	neutral		自分で破滅のもとを作る（自分の墓をほる）			fawikt:گور		source-def
-گوز چه ربطی به شقیقه دارد		rude	rude		まったく関係ない（おならとこめかみに何の関係がある？）			fawikt:گوز		source-def
-گوش از چیزی گرفتن		body	neutral		あることをやめる、無視する			fawikt:گوش		source-def
-گوش کسی بدهکار نبودن		body	neutral		人の言うことを聞かない（耳に借りがない）			fawikt:گوش		source-def
-گوش کشیدن		body	neutral		気にしない；重要だと思わない			fawikt:گوش کشیدن		source-def
-گوشه چشم		body	neutral		ちょっとした関心や心づかい（目の端）			fawikt:گوشه چشم		source-def
-گیسو بریده		rude	rude		恥知らずな女（髪を切られた女）			fawikt:گیسو بریده		source-def
-گیوه‌ها را ورکشیدن		people	neutral		出発しようと決めて準備する（ギーヴェ靴をはく）			fawikt:گیوه		source-def
-رطب و یابس به هم بافتن		situation	neutral		わけのわからないことを言う（なまのナツメヤシとかわいたものを編む）			fawikt:یابس		source-def
-یابو برداشتن کسی		people	neutral		お金や特権を手に入れて、いい気になる（駄馬がその人を乗せていく）			fawikt:یابو		source-def
-یخ کردن		feeling	neutral		とてもおどろく；かたまる（凍る）			fawikt:یخ کردن		source-def
-یعنی کشک		people	neutral		相手のごまかしやしらばくれを見ぬいたときに言うことば（つまりキャシュクか）			fawikt:یعنی		source-def
-یقنعلی بقال		people	neutral		貧しくて取るに足りない人（八百屋のヤグナリー）			fawikt:یقنعلی بقال		source-def
-یکی به نعل و یکی به میخ زدن		people	neutral		言い争いで両方の味方をする（一回は蹄鉄を、一回はくぎを打つ）			fawikt:یکی		source-def
-یکی یک دانه		people	neutral		ひとりっ子；とても大事な子（ただひとつの粒）			fawikt:یکی یکدانه		source-def
-آتشی		feeling	neutral		かっとなった；激怒した（「火のような」）			enwikt		source-def
-استخاره کردن	estekhare kardan	people	neutral		（皮肉）なかなか決められず、まよいすぎる（イスラムの「おみくじ」をする）			enwikt		source-def
-بازار شام	bazar-e sham	situation	neutral		とても混んでいる場所（シャームの市場）			enwikt		source-def
-به دنیا آمدن	az donya raftan	euph	neutral		生まれる（この世に来る）			enwikt		source-def
-به سیم آخر زدن		feeling	neutral		ぶちきれる；かっとなって手がつけられなくなる（最後の線につなぐ）			enwikt		source-def
-بی چشم و رو	bi cheshm o ru	people	neutral		恩知らず（目も顔もない）			enwikt		source-def
-بی گدار به آب زدن	bi godar be ab zadan	people	neutral		よく考えずに無茶をする（浅瀬をさがさずに川に入る）			enwikt		source-def
-جان سالم به در بردن	jan-e salem be dar bordan	situation	neutral		生きのびる；命びろいする（無事な命を持ち出す）			enwikt		source-def
-حالت چطوره		situation	neutral		元気？（くだけたあいさつ）			enwikt		source-def
-حسرت کشیدن	hasrat keshidan	feeling	neutral		あこがれる；くやむ（ため息をつくほどほしがる）			enwikt		source-def
-خودکشی از ترس مرگ	khod-koshi az tars-e marg	situation	neutral		少しずつ悪くなる状況で、追いつめられた人がとる、危なくて最初から失敗が決まっている行動（死がこわくて自殺する）			enwikt		source-def
-خوره	khordan	feeling	neutral		（趣味などに）とりつかれること；熱中（ハンセン病）			enwikt		source-def
-دست مریزاد		situation	neutral		よくやった！；おみごと！（手がふるえませんように）			enwikt		source-def
-دست و پای خود را گم کردن		feeling	neutral		あわてて、どうしていいかわからなくなる（手足をなくす）			enwikt		source-def
-دل به دریا زدن	del be darya zadan	feeling	neutral		思い切って危ないことをする（心を海に投げる）			enwikt		source-def
-دل را از عزا درآوردن	shekam ra az aza dar-avordan	feeling	neutral		おなかいっぱい食べる（心を喪から出す）			enwikt		source-def
-دو تا هندوانه را با یک دست برداشتن	se ta	situation	neutral		むずかしいことを二つ同時にしようとする（片手でスイカを二つ持つ）			enwikt		source-def
-رجز		people	neutral		自慢；大きなことを言うこと			enwikt		source-def
-روزی از روزها	ruzi az ruz-ha	situation	neutral		むかしむかし（昔話のはじめ。「日々の中のある日」）			enwikt		source-def
-روزی روزگاری	ruzi ruzegari	situation	neutral		むかしむかし（昔話のはじめ）			enwikt		source-def
-روی سگ کسی را بالا آوردن	ru-ye sag-e kasi ra bala avordan	rude	rude		人をぶちきれさせる；ひどく怒らせる（その人の犬の面を引き出す）			enwikt		source-def
-ریشه دواندن	rishe davandan	situation	neutral		根をはる；定着する			enwikt		source-def
-سر آمدن	sar amadan	situation	neutral		終わる；期限が切れる			enwikt		source-def
-سر کیسه را شل کردن	sar-e kise ra shol kardan	people	neutral		お金をもっと気前よく使う（財布のひもをゆるめる）			enwikt		source-def
-سنگ تمام گذاشتن	sang-e tamam gozashtan	situation	neutral		完ぺきに仕上げる（完全な石をおく）			enwikt		source-def
-سوختن	swhtn	feeling	neutral		苦しむ；（計画やチャンスが）だめになる（燃える）			enwikt		source-def
-عزیزم	azizam	feeling	neutral		（呼びかけ）あなた；ねえ（「私の大事な人」）			enwikt		source-def
-لیلی زن بود یا مرد	leyli zan bud ya mard	people	neutral		（長い話を聞いたあとで）全然わかっていない（ライラは女だったか男だったか）			enwikt		source-def
-مار در آستین پروراندن	mar dar astin parvaresh dadan	people	neutral		恩をあだで返す人を育てる（そでの中でヘビを育てる）			enwikt		source-def
-هرچه بادا باد	harche bada bad	situation	neutral		なるようになれ；どうにでもなれ			enwikt		source-def
-هوای کسی را داشتن	hava-ye kasi ra dashtan	people	neutral		人の味方をする；支える（その人の空気を持つ）			enwikt		source-def
-پاک دل	pak dil	people	neutral		心がきれいで正直な人			enwikt		source-def
-پر و پاچه	par o pache	body	neutral		（口語）足（人の足をくだけて言う）			enwikt		source-def
-پرنده پر نمی‌زد	parande par ne-mi-zad	situation	neutral		人っ子ひとりいない（鳥一羽はばたかなかった）			enwikt		source-def
-چانه کسی گرم شدن		body	neutral		長々としゃべり続ける（あごがあたたまる）			enwikt		source-def
-کارد و پنیر		people	neutral		正反対でまったくちがうもの；かたき同士（ナイフとチーズ）			enwikt		source-def
-کلک کسی را کندن	kalak-e kasi ra kandan	people	neutral		人を片づける；追いはらう（その人のずるさをけずり取る）			enwikt		source-def
-گل و بلبل	gol o bolbol	situation	neutral		（皮肉）うわべだけいいことばかり（花とナイチンゲール）			enwikt		source-def
-یک تیر و دو نشان	yek tir o do neshan	situation	neutral		一石二鳥（一本の矢で二つの的）			enwikt		source-def
-یکی بود یکی نبود	yeki bud yeki nabud	situation	neutral		むかしむかし（あった、なかった）			enwikt		source-def
-به سرای باقی شتافتن	be saray-e baghi shetaftan	euph	neutral		（遠回し）亡くなる（永遠の家へいそぐ）			enwikt		source-def
-رفتگان	raftegan	euph	neutral		（遠回し）亡くなった人たち			enwikt		source-def
-فوت کردن		euph	neutral		（遠回し）亡くなる（もとは「息をふきかける」）			enwikt		source-def
-نزدیکی	nazdiki	euph	neutral		（遠回し）性的な関係（「近さ」）			enwikt		source-def
-کسالت		euph	neutral		（遠回し）病気；体調が悪いこと（「だるさ」）			enwikt		source-def
+word	finglish	cat	register	literal	meaning	ex_fa	ex_ja	src	equiv	meaning_src	fa_meaning	fa_meaning_src
+آب از دستش نمی‌چکد	ab az dastesh nemichekad	people	rude	手から水も垂れない	とてもけちだ。人に何もあげない。	از او پول نخواه، آب از دستش نمی‌چکد.	あいつにお金を頼むな。すごくけちだから。	wq		editor	بسیار ممسک است.	dk:1:2
+آب از آب تکان نمی‌خورد	ab az ab tekun nemikhore	situation	neutral	水が水から動かない	とても静かで、何も起きない。	شب بود و آب از آب تکان نمی‌خورد.	夜で、何も動かず静かだった。	wq		editor	آرامش و ایمنی بکمال موجود است.	dk:1:1
+آب از سرش گذشته	ab az sarash gozashte	situation	sad	水が頭の上を越えた	もう手遅れ。悪い状態がひどすぎて、もうどうでもいい。	دیگر برایش مهم نیست؛ آب از سرش گذشته.	もうどうでもいいんだ。手遅れなんだよ。	wq		editor		
+آب پاکی را روی دستش ریخت	ab paki ro ru dastesh rikht	situation	neutral	きれいな水をその人の手にかけた	はっきり「だめ」と言って、望みをなくさせた。	مدیر آب پاکی را روی دستم ریخت: استخدام نمی‌شوی.	部長ははっきり言った。「君は採用されない」。	wq		editor		
+آب زیر پوستش افتاده	ab zire pustesh oftade	body	cheerful	皮ふの下に水が入った	顔色がよくなった。元気で太ったように見える。	از وقتی برگشته، آب زیر پوستش افتاده.	帰ってきてから、顔色がよくなったね。	wq		editor		
+آبی از او گرم نمی‌شود	abi az u garm nemishe	people	rude	彼からは水一杯も温まらない	あの人は役に立たない。何もしてくれない。	منتظر کمک او نباش؛ آبی از او گرم نمی‌شود.	あいつの助けは待つな。役に立たないから。	wq		editor		
+آتش بیار معرکه است	atish biare marekast	people	rude	けんかの場に火を持ってくる人	けんかをもっとひどくする人。たきつける人。	او آتش بیار معرکه است؛ همیشه دعوا را بدتر می‌کند.	あいつはいつもけんかをあおる。	wq		editor		
+آش نخورده و دهن سوخته	ash nakhorde o dahan sukhte	situation	sad	スープを飲んでいないのに口をやけどした	何もしていないのに、責められたり損をしたりする。	من که کاری نکردم؛ آش نخورده و دهن سوخته!	何もしていないのに、私のせいにされた！	wq		editor		
+آب در هاون کوبیدن	ab dar havan kubidan	situation	neutral	すり鉢で水をつく	むだなことをする。何の結果も出ない。	نصیحت کردن او آب در هاون کوبیدن است.	あいつに忠告しても、むだだ。	enwikt	jm:2727580	editor		
+آن ممه را لولو برد	un mameh ro lulu bord	situation	playful	あのおっぱいはお化けが持っていった	（子どもに言う言葉）もうない。もうだめ。あきらめなさい。	پول اضافه می‌خواهی؟ آن ممه را لولو برد!	おこづかいがもっとほしい？もうないよ、あきらめな！	wq		editor	ممه در زبان اطفال پستان و گاهی شیر مادر است و لولو وجودی وهمی که خردسالان ناشکیبا را بدان ترسانند.	dk:1:68
+از آب کره می‌گیرد	az ab kare migire	people	neutral	水からバターをとる	とてもけちで、何からでも得をする。	خیلی زرنگ است؛ از آب کره می‌گیرد.	すごくずるい。何からでももうけを出す。	wq		editor		
+از آب گل آلود ماهی می‌گیرد	az abe gel alud mahi migire	people	rude	にごった水で魚をとる	人が困っているときに、それを利用してもうける。	در این شلوغی، او از آب گل‌آلود ماهی می‌گیرد.	この混乱の中で、あいつはどさくさにまぎれてもうけている。	wq		editor		
+از این گوش می‌گیره، از آن گوش در می‌کنه	az in gush migire az un gush dar mikone	body	rude	この耳から入れて、あの耳から出す	人の話をちゃんと聞かない。すぐ忘れる。	هر چه می‌گویم از این گوش می‌گیرد از آن گوش در می‌کند.	何を言っても、右から左へ聞き流す。	wq		editor	گفته را به گوش نمی‌گیرد، خوانده را بذهن نمیسپارد.	dk:1:103
+از کیسه خلیفه می‌بخشه	az kise ye khalife mibakhshe	people	rude	カリフの財布から気前よくあげる	人のお金で気前よくふるまう。	با پول شرکت مهمانی داد؛ از کیسه‌ی خلیفه می‌بخشد.	会社のお金でパーティーをした。人の金で気前がいいね。	wq		editor		
+از هول حلیم افتاد توی دیگ	az hole halim oftad tu dig	situation	playful	ハリーム（おかゆ）ほしさに鍋に落ちた	欲ばってあわてたので、失敗した。	برای تخفیف دوید و از هول حلیم افتاد توی دیگ.	セールにあわてて走って、大失敗した。	wq		editor		
+اسب را گم کرده، پی نعلش می‌گرده	asb ro gom karde pey e naalesh migarde	situation	neutral	馬をなくして、蹄鉄をさがしている	大事なものをなくしたのに、小さなことを気にしている。	خانه‌اش را باخت و حالا دنبال کلیدش است؛ اسب را گم کرده پی نعلش می‌گردد.	家を失ったのに鍵をさがしている。大事なものを見失っている。	wq		editor		
+استخوان لای زخم گذاشتن	ostekhun laye zakhm gozashtan	situation	neutral	傷の中に骨をはさむ	問題をきちんと解決せず、長引かせる。	این مسئله را حل کن؛ استخوان لای زخم نگذار.	この問題をちゃんと解決して。長引かせないで。	wq		editor		
+باد آورده را باد می‌برد	bad avorde ro bad mibare	situation	neutral	風が運んできたものは風が持っていく	楽に手に入れたお金は、すぐなくなる。	پول قمار بود؛ باد آورده را باد می‌برد.	ギャンブルのお金だった。あぶく銭は身につかない。	wq	jm:2148450	editor		
+بادمجان دور قاب چین	bademjun dowre ghab chin	people	rude	お皿のまわりにナスを並べる人	ごまをする人。えらい人におべっかを使う人。	او بادمجان دور قاب چین رئیس است.	あいつは社長にごまをすっている。	wq	jm:2093290	editor		
+با دست پس می‌زنه، با پا پیش می‌کشه	ba dast pas mizane ba pa pish mikeshe	body	playful	手で押し返して、足で引き寄せる	口では「いらない」と言うが、本当はほしい。	تعارف می‌کند؛ با دست پس می‌زند، با پا پیش می‌کشد.	遠慮しているふりだ。口ではいらないと言うけど、本当はほしい。	wq		editor		
+با سیلی صورت خودشو سرخ نگه میداره	ba sili surate khodesho sorkh negah midare	people	sad	自分の顔をたたいて赤くしている	貧しいのに、平気なふりをして見えをはる。	کار ندارد ولی با سیلی صورتش را سرخ نگه می‌دارد.	仕事がないのに、平気なふりをしている。	wq		editor		
+با پنبه سر می‌برد	ba panbe sar mibore	people	neutral	綿で首を切る	やさしい顔で、ゆっくり人を苦しめる。	خیلی مؤدب است ولی با پنبه سر می‌برد.	とてもていねいだけど、真綿で首をしめるような人だ。	wq	jm:2570160	editor		
+برو کشک‌تو بساب	boro kashketo besab	people	rude	行って自分のカシュク（乾燥ヨーグルト）をすりなさい	（失礼）よけいなことをするな。あっちへ行け。	به تو چه؟ برو کشکت را بساب!	お前に関係ない。あっちへ行け！	wq		editor		
+بوی حلواش میاد	buye halvash miad	euph	sad	その人のハルヴァ（葬式の菓子）のにおいがする	もうすぐ死にそうだ（失礼な冗談）。	آن‌قدر سیگار می‌کشد که بوی حلوایش می‌آید.	あんなにタバコを吸って、もうすぐ死にそうだ。	wq		editor		
+بچه سر پیری زنگوله پای تابوته	bache sare piri zangule ye paye tabute	people	playful	年をとってからの子どもは、ひつぎの足の鈴	年をとってから子どもができると大変だ。	پنجاه سالش است و بچه آورده؛ بچه‌ی سر پیری زنگوله‌ی پای تابوت است.	50歳で子どもができた。年をとってからの子育ては大変だ。	wq		editor	در پیری از بچه آوردن پرهیز سزاوارتر باشد. چه بیشتر در خردسالی بی‌سرپرست مانند.	dk:1:391
+پاتو اندازه گلیمت دراز کن	pato andaze ye gelimet deraz kon	body	neutral	自分のじゅうたんの長さに合わせて足をのばせ	自分のお金や力に合わせて生活しなさい。	ماشین گران نخر؛ پایت را اندازه‌ی گلیمت دراز کن.	高い車を買うな。身の丈に合った生活をしろ。	wq		editor		
+پز عالی، جیب خالی	poze ali jibe khali	people	playful	見た目は最高、ポケットは空	見えをはっているが、お金はない。	لباس مارک می‌پوشد ولی پز عالی، جیب خالی.	ブランドの服を着てるけど、実はお金がない。	wq		editor	کلمه پز از فرانسه گرفته شده است.	dk:1:504
+پسرخاله دسته دیزی	pesarkhale daste dizi	people	rude	ディーズィー（なべ）の取っ手のいとこ	すぐなれなれしくする人。	هنوز آشنا نشده پسرخاله شد.	知り合ったばかりなのに、もうなれなれしい。	wq		editor	بی‌قرابت نسبی و سببی.	dk:1:505
+پشه لگدش کرده	pashe lagadesh karde	body	playful	蚊にけられた	（冗談）ちょっとした小さなけが。	چیزی نیست، پشه لگدش کرده!	なんでもないよ、ちょっとしたかすり傷だ！	wq		editor		
+پوست خرس نزده می‌فروشه	puste kherse nazade mifrushe	situation	neutral	まだしとめていないクマの皮を売る	まだ手に入れていないものを当てにする。	هنوز قبول نشده، پوست خرس نزده می‌فروشد.	まだ合格していないのに、もう喜んでいる。	wq		editor		
+پیراهن عثمان	pirahane osman	people	neutral	オスマン（カリフ）のシャツ	争いを始めるための言いわけ。	این حادثه را پیراهن عثمان کردند.	その事件をけんかの口実にした。	wq		editor		
+پیش رو خاله، پشت سر چاله	pishe ru khale poshte sar chale	people	rude	前ではおばさん、後ろでは穴	前ではやさしく、後ろでは悪口を言う。	او پیش رو خاله است، پشت سر چاله.	あの人は表ではやさしいが、裏では悪口を言う。	wq		editor		
+تعارف شاه عبدالعظیمی است	taarof shah abdolazimiye	people	playful	シャー・アブドルアズィームのタアーロフ	本気ではない、口だけの遠慮やさそい。	«بفرمایید شام» گفت، ولی تعارف شاه عبدالعظیمی بود.	「夕食をどうぞ」と言ったが、口だけだった。	wq		editor	اینکه به زبان گوید به منزل من آئید یا فلان متاع از شما باشد از دل راضی نیست	dk:1:547
+جای سوزن انداختن نیست	jaye suzan andakhtan nist	situation	neutral	針を落とす場所もない	とてもこんでいる。人でいっぱい。	مترو آن‌قدر شلوغ بود که جای سوزن انداختن نبود.	地下鉄はすごくこんでいて、すき間もなかった。	wq		editor		
+جایی نمی‌خوابه که آب زیرش بره	jayi nemikhabe ke ab zirsh bere	people	neutral	下に水が流れる所では寝ない	とても用心深く、損をしない。	نگران او نباش؛ جایی نمی‌خوابد که آب زیرش برود.	あいつのことは心配いらない。用心深いから。	wq		editor		
+جل و پلاس‌اش را جمع کرد	jol o palasesh ro jam kard	situation	neutral	ぼろの敷物を集めた	荷物をまとめて出ていった。	صاحبخانه گفت برو و او جل و پلاسش را جمع کرد.	大家に出て行けと言われて、荷物をまとめて出た。	wq		editor		
+جیبش تار عنکبوت بسته	jibesh tare ankabut baste	people	playful	ポケットにクモの巣が張っている	お金がまったくない。	آخر ماه است و جیبم تار عنکبوت بسته.	月末で、財布がすっからかんだ。	wq		editor		
+چشمش آلبالو گیلاس می‌چینه	cheshmesh albalu gilas michine	body	playful	目でサクランボをつんでいる	（冗談）目がよく見えない。	عینکت کو؟ چشمت آلبالو گیلاس می‌چیند!	めがねはどこ？全然見えてないじゃん！	wq		editor		
+چنار در خونه‌شونو نمی‌بینه	chenare dare khunashono nemibine	situation	playful	自分の家の前のプラタナスが見えない	目の前の大きなものが見えない。	کلیدت روی میز است؛ چنار در خانه‌تان را نمی‌بینی!	鍵は机の上だよ。目の前のものが見えないね！	wq	jm:1448740	editor		
+چوب دو سر طلاست	chube do sar talast	situation	neutral	両端が金の棒	どちらを選んでも損をする、つらい立場。	من چوب دو سر طلا شده‌ام؛ هر طرف بروم دعوا می‌شود.	どっちについても怒られる。板ばさみだ。	wq		editor		
+دست از سر کچل ما بردار	dast az sare kachale ma bardar	people	rude	うちのはげ頭から手を離せ	ほっといてくれ。じゃまするな。	برو دست از سر کچل ما بردار!	もうほっといてくれ！	wq		editor		
+دستش کجه	dastesh kaje	body	rude	手が曲がっている	ぬすみぐせがある。手くせが悪い。	کیفت را جلوی او نگذار؛ دستش کج است.	あいつの前にかばんを置くな。手くせが悪いから。	wq		editor		
+دستش به دهنش میرسه	dastesh be dahanesh mirese	body	neutral	手が口に届く	生活にこまらない。お金がある程度ある。	حالا که کار پیدا کرده، دستش به دهنش می‌رسد.	仕事が見つかって、暮らしにはこまらない。	wq		editor		
+دستش را توی حنا گذاشت	dastesh ro tuye hana gozasht	body	neutral	その人の手をヘンナ（染料）の中に入れた	相手を身動きできない立場に追いこんだ。	با این قرارداد دستم را توی حنا گذاشت.	この契約で、身動きがとれなくされた。	wq		editor		
+دستش نمک نداره	dastesh namak nadare	body	sad	手に塩がない	人に親切にしても、感謝されない。	برای همه کار کردم، ولی دستم نمک ندارد.	みんなのために働いたのに、ありがたがられない。	wq		editor		
+دسته گل به آب داده	daste gol be ab dade	situation	playful	花たばを水に流した	（皮肉）へまをした。やらかした。	باز چه دسته گلی به آب دادی؟	またなにをやらかしたの？	wq		editor		
+دم خروس از جیبش پیداست	dome khorus az jibesh peydast	body	playful	ポケットからおんどりのしっぽが見えている	うそがばれている。証拠が見えている。	می‌گوید چیزی نخورده، ولی دم خروس از جیبش پیداست.	何も食べていないと言うけど、証拠が見えているよ。	wq		editor		
+دمش را توی خمره زده‌است	domesh ro tu khomre zade	euph	playful	しっぽをかめに入れた	（皮肉）自分は特別だと思っている。	خیال کرده دمش را توی خمره زده.	自分は特別だと思いこんでいる。	wq		editor		
+دهنش لقّه	dahanesh laghghe	body	rude	口がゆるい	口が軽い。ひみつを守れない。	به او نگو؛ دهنش لق است.	あいつに言うな。口が軽いから。	wq		editor		
+دیوار حاشا بلنده	divare hasha bolande	situation	rude	しらばっくれる壁は高い	うそでもしらを切れば、証明するのはむずかしい。	می‌گوید ندیده؛ دیوار حاشا بلند است.	見てないと言いはる。しらを切られたらどうしようもない。	wq		editor		
+دیواری از دیوار ما کوتاهتر ندیده	divari az divare ma kutahtar nadide	people	sad	うちの壁より低い壁を見たことがない	いつも私ばかり責められる。弱い人ばかりがねらわれる。	همه تقصیرها گردن من است؛ دیواری کوتاه‌تر از دیوار ما ندیده.	いつも私のせいにされる。一番弱いからだ。	wq		editor		
+روده بزرگه روده کوچیکه رو خورد	rude bozorge rude kuchike ro khord	body	playful	大きい腸が小さい腸を食べた	とてもおなかがすいた。	ناهار نخورده‌ام؛ روده بزرگه روده کوچیکه را خورد!	昼ごはんを食べてない。腹ペコだ！	wq		editor		
+ریق رحمت رو سرکشید	righe rahmat ro sar keshid	euph	rude	神のめぐみの下痢を飲みほした	（失礼な言い方）死んだ。くたばった。	آن پیرمرد بدجنس بالاخره ریق رحمت را سر کشید.	あの意地悪なじいさんがついにくたばった。	wq		editor		
+زیر پای کسی پوست خربزه گذاشتن	zire paye kasi puste kharboze gozashtan	people	rude	人の足もとにメロンの皮を置く	人をこっそりわなにかける。足をすくう。	همکارش زیر پایش پوست خربزه گذاشت.	同僚にこっそり足をすくわれた。	wq	jm:2203580	editor		
+زیر سرش بلنده	zire sarash bolande	people	rude	頭の下が高い	（夫や妻に）ほかに好きな人がいるようだ。	این روزها دیر می‌آید؛ حتماً زیر سرش بلند است.	最近帰りがおそい。きっと浮気しているんだ。	wq		editor		
+زیر کاسه نیم‌کاسه ایست	zire kase nim kaseyi hast	situation	neutral	おわんの下に小さいおわんがある	何かかくしごとがある。うらがある。	این‌قدر مهربان شده؛ زیر کاسه نیم‌کاسه‌ای است.	急にやさしくなった。何かうらがあるな。	wq		editor		
+سبیلش را باید چرب کرد	sibilesh ro bayad charb kard	body	rude	ひげに油をぬらないといけない	わいろをあげないと動かない。	کارمند اداره سبیلش را باید چرب کرد.	あの役所の人はわいろがないと動かない。	wq		editor		
+سر و ته یک کرباسند	sar o tahe yek karbasan	people	rude	同じ木綿布の頭と尻	みんな同じ。どれも同じくらい悪い。	این سیاستمدارها همه سر و ته یک کرباسند.	この政治家たちはみんな同じだ。	wq	jm:2077170	editor		
+سرش بوی قورمه سبزی میده	sarash buye ghorme sabzi mide	people	playful	頭からゴルメサブズィー（料理）のにおいがする	あぶないことに首をつっこみたがる。	سرش بوی قورمه‌سبزی می‌دهد؛ همیشه دنبال دردسر است.	いつも危ないことに首をつっこむ。	wq		editor		
+سرش توی لاک خودشه	sarash tuye lake khodeshe	people	neutral	頭が自分のこうらの中にある	人とかかわらず、自分のことだけしている。	او کاری به کسی ندارد؛ سرش توی لاک خودش است.	あの人はだれともかかわらず、自分のからにこもっている。	wq		editor		
+سرگنجشکی (کله‌گنجشکی) خورده	sare gonjeshki khorde	people	playful	スズメの頭を食べた	じっとしていられない。落ちつきがない。	این بچه سر گنجشک خورده، یک جا بند نمی‌شود.	この子は落ちつきがなくて、じっとしていない。	wq		editor		
+سقش سیاه است	saghghesh siyahe	body	rude	上あごが黒い	悪いことを言うと本当になる（縁起の悪い人）。	حرف بد نزن، سقت سیاه است!	縁起の悪いことを言うな。本当になるから！	wq		editor		
+سوراخ دعا را گم کرده	surakhe doa ro gom karde	situation	neutral	お祈りの穴をなくした	まちがった所に行った。方法をまちがえた。	از من نخواه؛ سوراخ دعا را گم کرده‌ای.	私に頼んでもむだだ。相手をまちがえているよ。	wq		editor		
+شتر دیدی ندیدی	shotor didi nadidi	situation	neutral	ラクダを見た？見なかった	見たことはだれにも言うな。だまっていて。	این را دیدی؟ شتر دیدی ندیدی!	今の見た？だれにも言うなよ！	wq		editor		
+شش‌ماهه به دنیا اومده	shish mahe be donya umade	people	playful	6か月で生まれた	とてもせっかちだ。	چقدر عجله داری؛ شش‌ماهه به دنیا آمدی؟	なんでそんなにせっかちなの？	wq		editor		
+صابونش به جامه ما خورده	sabunesh be jame ye ma khorde	people	neutral	その人のせっけんが私たちの服に当たった	あの人のことはよく知っている（悪い目にあったから）。	من او را می‌شناسم؛ صابونش به جامه‌ی ما هم خورده.	あいつのことはよく知ってる。私も痛い目にあったから。	wq		editor		
+طبل تو خالیست	tabl e tukhalist	people	rude	中が空のたいこ	口だけで中身がない人。	از تهدیدش نترس؛ طبل توخالی است.	あいつのおどしはこわくない。口だけだ。	wq		editor		
+غاز می‌چرونه	ghaz micharune	people	playful	ガチョウを放牧している	ぼーっとしている。仕事をしないでぶらぶらしている。	سر کلاس غاز می‌چراند.	授業中ぼーっとしている。	wq	jm:1538610	editor		
+فیل و فنجان	fil o fenjan	situation	playful	ゾウとカップ	ぜんぜんつり合わない。	آن شوهر و این زن، فیل و فنجان‌اند.	あの二人は全然つり合わない。	wq	jm:2141510	editor		
+فیلش یاد هندوستان کرده	filesh yade hendustan karde	feeling	playful	ゾウがインドを思い出した	昔の楽しい生活や昔の恋を思い出して、もどりたくなった。	عکس‌های قدیم را دید و فیلش یاد هندوستان کرد.	昔の写真を見て、昔がなつかしくなった。	wq		editor		
+کارد، به استخوان رسیدن	kard be ostekhan residan	feeling	angry	ナイフが骨に届く	もうがまんできない。限界だ。	کارد به استخوانم رسیده، دیگر تحمل ندارم.	もう限界だ。これ以上がまんできない。	wq		editor		
+کاسه داغتر از آش	kase daghtar az ash	people	rude	スープよりおわんのほうが熱い	本人より関係のない人のほうが熱心だ。	خودش ناراحت نیست؛ تو کاسه‌ی داغ‌تر از آش شده‌ای.	本人は気にしてないのに、君のほうが熱くなってる。	wq		editor		
+کبکش خروس می‌خونه	kabkesh khorus mikhune	feeling	cheerful	ヤマウズラがおんどりのように鳴く	とてもきげんがいい。	امروز کبکش خروس می‌خواند؛ حقوق گرفته.	今日はすごくごきげんだ。給料が出たから。	wq		editor		
+کفگیرش به ته‌دیگ خورده	kafgiresh be tahdig khorde	situation	sad	しゃもじが鍋の底のおこげに当たった	お金や物がつきた。	آخر ماه کفگیرمان به ته دیگ خورده.	月末でお金がつきた。	wq		editor		
+کله‌اش بوی قورمه‌سبزی میده	kallash buye ghorme sabzi mide	people	playful	頭からゴルメサブズィーのにおいがする	あぶないことをしたがる。けんかっぱやい。	کله‌اش بوی قورمه‌سبزی می‌دهد؛ با پلیس درافتاد.	けんかっぱやくて、警察ともめた。	wq		editor		
+کنار گود نشسته میگه لنگش کن	kenare gowd neshaste mige langesh kon	people	rude	リングのわきにすわって「足をとれ」と言う	自分はやらないで、人に口だけ出す。	تو که کنار گود نشسته‌ای می‌گویی لنگش کن؛ خودت بیا!	わきで口を出すだけなら簡単だ。自分でやってみろ！	wq	jm:2759140	editor		
+کنگر خورده لنگر انداخته	kangar khorde langar andakhte	people	rude	カンガルを食べていかりを下ろした	客がずっと帰らない。長居している。	مهمان کنگر خورده لنگر انداخته؛ یک هفته است مانده.	客が帰らない。もう一週間いる。	wq		editor	در جائی یا نزد کسی طویل و مدید متوقف مانده است	dk:3:1239
+کوه، موش زاییده	kuh mush zayide	situation	playful	山がネズミを生んだ	大さわぎしたのに、結果はちっぽけ。	آن همه تبلیغ و آخرش کوه موش زایید.	あれだけ宣伝して、結果はちっぽけだった。	wq		editor		
+گاوش زاییده	gavesh zayide	situation	sad	牛が子を生んだ	大変なことになった。大きな損をした。	ماشینش تصادف کرد؛ گاوش زاییده.	車が事故にあった。大変なことになったね。	wq		editor		
+گاو پیشانی سفیده	gave pishuni sefide	people	neutral	ひたいの白い牛	有名で、みんなに知られている人。目立つ人。	او در محل گاو پیشانی سفید است.	あの人は近所でみんなに知られている。	wq		editor		
+گربه شب سموره	gorbe shab samure	situation	playful	ネコも夜はクロテン（高級な毛皮）	暗いと何でもよく見える。（ごまかしに注意）	این پارچه را شب نخر؛ گربه شب سمور است.	この布は夜に買うな。暗いと何でもよく見える。	wq		editor		
+گرگ بالان دیده	gorge baran dide	people	neutral	雨を経験したオオカミ	経験ゆたかで、ずるがしこい人。	او گرگ باران‌دیده است؛ گولش نمی‌زنی.	あいつは百戦錬磨だ。だませないよ。	wq	jm:1201560	editor		
+گه جن خورده	gohe jen khorde	people	vulgar	ジン（精霊）のうんこを食べた	（下品）いなくなった。どこかへ消えた。	این پسره کجا گه جن خورد؟	あいつはどこへ消えやがった？	wq		editor		
+گیسش را توی آسیا سفید نکرده	gisesh ro tuye asiya sefid nakarde	people	neutral	髪を粉ひき場で白くしたのではない	経験で年をとった。経験ゆたかだ。	مادربزرگ گیسش را توی آسیاب سفید نکرده؛ همه چیز را می‌داند.	おばあちゃんはだてに年をとってない。何でも知ってる。	wq		editor		
+لگد به بخت خودش می‌زنه	lagad be bakhte khodesh mizane	people	sad	自分の運をける	自分で自分のチャンスをこわす。	این کار خوب را رد کرد؛ لگد به بخت خودش می‌زند.	いい仕事をことわった。自分でチャンスをつぶしている。	wq		editor		
+ماست‌ها را کیسه کردند	mastha ro kise kardan	feeling	playful	ヨーグルトを袋に入れた	こわくなって静かになった。おじけづいた。	تا پلیس آمد، ماست‌ها را کیسه کردند.	警察が来たら、みんなおとなしくなった。	wq		editor	مرعوب شدن.	dk:3:1388
+ماست‌مالی کردن	mast mali kardan	situation	neutral	ヨーグルトをぬる	問題をちゃんと解決せず、うやむやにする。	مسئولان قضیه را ماست‌مالی کردند.	責任者は事件をうやむやにした。	wq	jm:2102530	editor	مصلحت را، حقیقتی را پوشیدن.	dk:3:1388
+مثل سیبی که از وسط نصف کرده باشند	mesle sibi ke az vasat nesf karde bashan	people	neutral	まん中で半分に切ったリンゴのよう	そっくり。うり二つ。	این دو خواهر مثل سیبی‌اند که از وسط نصف کرده باشند.	この姉妹はうり二つだ。	wq	jm:1172580	editor		
+مثل سگ پشیمونه	mesle sag pashimune	feeling	rude	犬のように後悔している	ひどく後悔している。	به او دروغ گفتم و حالا مثل سگ پشیمانم.	あの人にうそをついて、今すごく後悔している。	wq		editor		
+مغز خر خورده	maghze khar khorde	people	insult	ロバの脳を食べた	ばかなことをする。頭がおかしい。	مگر مغز خر خورده‌ای که این کار را کردی؟	ばかじゃないの？なんでそんなことしたの？	wq		editor		
+مو را از ماست کشیدن	mu ro az mast keshidan	people	neutral	ヨーグルトから髪の毛をぬく	とても細かいところまで見る。とても注意深い。	حسابدار ما مو را از ماست می‌کشد.	うちの会計係はとても細かい。	wq		editor		
+مهره مار داره	mohre ye mar dare	people	cheerful	ヘビの玉を持っている	みんなに好かれる。人気がある。	همه دوستش دارند؛ مهره‌ی مار دارد.	みんなあの人が好きだ。人をひきつける力がある。	wq		editor	همه‌کس او را دوست گیرند. همه‌کس بمعاشرت او گرایند.	dk:4:1763
+نخود همه آش	nokhode hame ash	people	rude	どのスープにも入っているヒヨコマメ	何にでも口を出す人。	او نخود همه‌ی آش است؛ در هر کاری دخالت می‌کند.	あいつはどんなことにも首をつっこむ。	wq	jm:2016320	editor	آنکه در کارهای کسان بی‌خواهش آنان مداخلت روا دارد.	dk:4:1804
+نخود توی شله‌زرد	nokhod tuye sholezard	people	rude	甘いおかゆの中のヒヨコマメ	場ちがいな人。じゃまな人。	بین ما نخود توی شله‌زرد شده.	私たちの中で場ちがいだ。	wq		editor	سخت پیدا. نهایت برجسته.	dk:4:1804
+نفسش از جای گرم در میاد	nafasesh az jaye garm dar miad	people	rude	息があたたかい所から出る	自分は楽な立場だから、人の苦労がわからない。	نفسش از جای گرم درمی‌آید؛ نمی‌داند ما چه می‌کشیم.	楽な立場だから、私たちの苦労がわからない。	wq		editor		
+نمی شه بهش گفت بالای چشمش ابروئه	nemishe behesh goft balaye cheshmesh abrue	people	rude	「目の上にまゆがある」とも言えない	少しの注意でもすぐ怒る。	آن‌قدر حساس است که نمی‌شود گفت بالای چشمش ابروست.	すごく神経質で、少し注意しただけで怒る。	wq		editor		
+نوشابه برای خود باز کردن	nushabe baraye khod baz kardan	people	playful	自分のためにジュースをあける	自分で自分をほめる。	باز دارد برای خودش نوشابه باز می‌کند.	また自分で自分をほめている。	wq	jm:1317470	editor		
+وعده سر خرمن دادن	vade ye sare kharman dadan	people	rude	収穫のときに、と約束する	守らない約束をする。いつまでも先のばしする。	به ما وعده‌ی سر خرمن داد.	守る気のない約束をした。	wq		editor	بزمانی دور نوید ایفاء و انجاز کردن. به محلی نه پا بر جای حوالت دادن.	dk:4:1888
+هنور دهنش بوی شیر می‌ده	hanuz dahanesh buye shir mide	people	rude	まだ口からミルクのにおいがする	まだ子ども。経験がない。	تو هنوز دهانت بوی شیر می‌دهد؛ چه می‌فهمی؟	お前はまだ子どもだ。何がわかる？	wq		editor		
+هشتش گرو نه‌است	hashtesh gero nohe	situation	sad	8が9の質に入っている	お金にとてもこまっている。	این روزها هشتش گروِ نه است.	最近、お金にとてもこまっている。	wq		editor		
+یکی به نعل و یکی به میخ	yeki be naal o yeki be mikh	people	neutral	ひとつは蹄鉄に、ひとつはくぎに（打つ）	両方の味方をする。どっちつかず。	در دعوا یکی به نعل می‌زند یکی به میخ.	けんかのとき、どっちつかずの態度をとる。	wq		editor		
+یه بام و دوهوا	ye bam o do hava	situation	rude	ひとつの屋根に二つの天気	同じことに、人によってちがう決まりを使う。不公平。	برای پسرش آزاد، برای دخترش ممنوع؛ یک بام و دو هوا!	息子はいいけど娘はだめ？不公平だ！	wq		editor		
+یه تخته‌اش کمه	ye takhtash kame	people	insult	板が一枚たりない	少し頭がおかしい。	این یارو یک تخته‌اش کم است.	あいつはちょっと頭がおかしい。	wq		editor		
+یه دست به پیش و یه‌دست به پس	ye dast be pish o ye dast be pas	situation	sad	片手を前に、片手を後ろに	何も持っていない。すっからかん。	از خانه بیرونش کردند، یک دست به پیش و یک دست به پس.	家を追い出されて、何も持っていない。	wq		editor		
+یه روده راست توی شیکمش نیست	ye rude ye rast tuye shekamesh nist	body	insult	おなかにまっすぐな腸が一本もない	うそつき。正直なところがひとつもない。	حرفش را باور نکن؛ یک روده‌ی راست توی شکمش نیست.	あいつの話を信じるな。うそばっかりだ。	wq		editor		
+یه کلاغ و چهل‌کلاغ	ye kalagh o chehel kalagh	situation	neutral	カラス一羽が四十羽に	小さな話が、伝わるうちに大げさになる。	خبر را یک کلاغ چهل کلاغ کردند.	うわさが広まるうちに大げさになった。	wq		editor		
+یه گوشش دره یه‌گوشش دروازه	ye gushesh dare ye gushesh darvaze	body	rude	片方の耳はドア、片方は門	人の話を聞き流す。	حرفم را گوش نمی‌دهد؛ یک گوشش در است یک گوشش دروازه.	私の話を全然聞かない。聞き流している。	wq		editor		
+یه مو از خرس کندن غنیمته	ye mu az khers kandan ghanimate	situation	neutral	クマから毛一本ぬくだけでも大もうけ	けちな人や悪い人から少しでももらえたら上出来。	از آن خسیس صد تومان گرفتی؟ یک مو از خرس کندن غنیمت است.	あのけちから少しでももらえたなら上出来だ。	wq		editor		
+دهنش آستر داره	dahanesh astar dare	body	playful	口に裏地がある	熱いものを平気で食べる。	چای جوش را سر کشید؛ دهانش آستر دارد!	熱いお茶をいっきに飲んだ。口が熱さに強いね！	wq		editor		
+دستش به دم گاو بند شده	dastesh be dome gav band shode	situation	neutral	手が牛のしっぽにつかまった	お金や力のある人を見つけて、たよれるようになった。	با این ازدواج دستش به دم گاو بند شد.	この結婚で、たよれる人を見つけた。	wq		editor		
+دم سیخ کرده	dom six karde	euph	rude	しっぽをピンと立てた	（下品・冗談）死んだ。	آن گربه‌ی پیر دم سیخ کرد.	あの年寄りネコは死んじゃった。	wq		editor		
+حلوای عزا را هم زدن	halvaye aza ro ham zadan	euph	sad	お葬式のハルヴァをまぜる	だれかの死を待っている。（悪い意味）	ورثه منتظرند حلوای عزایش را هم بزنند.	相続人たちはあの人が死ぬのを待っている。	wq		editor		
+زبان خر را خلج می‌دونه	zabane khar ro khalaj midune	people	playful	ロバの言葉はハラジ人がわかる	同じような人どうしはわかり合う。	زبان او را فقط برادرش می‌فهمد؛ زبان خر را خلج می‌داند.	あいつの話がわかるのはお兄さんだけだ。似た者どうしだ。	wq		editor		
+یابو برش داشته	yabu barash dashte	people	rude	駄馬に乗せられた（勘ちがいさせられた）	自分をえらいと思いこんでいる。調子にのっている。	یک ترفیع گرفت و یابو برش داشته.	一回昇進しただけで調子にのっている。	wq	jm:1855390	editor		
+دو قرت و نیمش باقیه	do ghort o nimesh baghiye	people	rude	まだ二口半残っている	悪いことをしたのに、まだ文句を言う。	خودش دیر آمده و دو قرت و نیمش هم باقی است.	自分がおくれてきたくせに、まだ文句を言っている。	wq		editor		
+آب خرابات		euph	neutral		お酒（遠回しな言い方。「酒場の水」）			fawikt:آب خرابات		source-def	کنایه از شراب	fawikt:آب خرابات
+از آب گل‌آلود ماهی گرفتن		situation	neutral		ごたごたした状況を利用して、自分だけ得をする（にごった水で魚をとる）			fawikt:آب‌آلوده		source-def		
+آبدست به آبدست خرج دادن		people	neutral		お金や手間を出す；身銭を切る			fawikt:آب‌دست		source-def		
+آب غوره گرفتن		feeling	neutral		泣く（からかう言い方。「青ぶどうのしるをしぼる」）			fawikt:آب‌غوره		source-def		
+از آب و گل درآمدن		people	neutral		大きくなる；成長して大人になる			fawikt:آب‌و‌گل		source-def		
+آتو به دست کسی دادن		people	neutral		自分に不利な言動をして、相手に攻撃の材料を与える；弱みをにぎられる			fawikt:آتو		source-def		
+آخر خط بودن		situation	neutral		人生の終わりに来ている；もう終わりだ（線の終わり）			fawikt:آخر		source-def		
+آدمیزاد شیر خام خورده		people	neutral		人間はまちがいをするものだ（生の乳を飲んだ人間）			fawikt:آدمیزاد		source-def	هرگونه خطائی از آدمی سر تواند زد.	dk:1:28
+آرد خود را بیختن و الک خود را آویختن		people	neutral		長年の仕事を終えて、もう何も求めない（自分の粉をふるい、ふるいをつるした）			fawikt:آرد		source-def		
+آرد به دهان بودن		people	neutral		言うべきときにだまっている人を責めて言う（口に粉が入っているのか）			fawikt:آرد		source-def		
+آزار کسی به مورچه نرسیدن		people	neutral		とてもおとなしくてやさしい；アリ一匹も傷つけない			fawikt:آزار‌کردن		source-def		
+آسترش را هم خواستن		people	neutral		ずうずうしく、もっと多くを要求する（裏地までほしがる）			fawikt:آستر		source-def		
+آستین بالا زدن		body	neutral		本気で取りかかる；腕まくりする			fawikt:آستین		source-def		
+آسمان به زمین آمدن		situation	neutral		とんでもないことが起きる（空が地面に落ちる）			fawikt:آسمان		source-def		
+آسمان از ریسمان ندانستن		people	neutral		まったくちがう二つのものの区別もつかない（空とひもの区別もつかない）			fawikt:آسمان‌و‌ریسمان		source-def		
+آسیاب گردان		people	neutral		物事を実際に動かしている中心人物（水車を回す人）			fawikt:آسیاب گردان		source-def		
+آش را با جاش بردن		people	neutral		欲ばりで、スープだけでなくおわんまで持っていく；もらいすぎる			fawikt:آش		source-def		
+آشخور		people	neutral		軍隊に入ったばかりの新兵（俗語）			fawikt:آشخور		source-def		
+آش را با کاسه بردن		people	neutral		恩知らずなことをする（スープをおわんごと持っていく）			fawikt:آش‌بردن		source-def		
+آش توی کاسه کسی بودن		situation	neutral		その人の食いぶちが保証されている			fawikt:آش‌توی‌کاسه		source-def		
+آش همان آش، کاسه همان کاسه		situation	neutral		何も変わっていない；前と同じ状態（スープも同じ、おわんも同じ）			fawikt:آش‌همان‌آش		source-def		
+برای کسی آش پختن		people	neutral		人に不利なことをたくらむ（その人のためにスープを作る）			fawikt:آش‌پختن		source-def		
+آش برای کسی پختن که یک وجب روغن داشته باشد		people	neutral		人をきびしく罰する、ひどい目にあわせる（油が一尺うくスープを作る）			fawikt:آش‌یک‌وجب‌روغن		source-def		
+آفتابه خرج لحیم کردن		situation	neutral		修理代のほうが品物より高くつく（やかんにハンダ代がかかる）			fawikt:آفتابه		source-def		
+کسی را آفتاب نشین کردن		people	neutral		人を落ちぶれさせる、家から出られないほど困らせる			fawikt:آفتاب‌نشین		source-def		
+آمد و نیامد داشتن		situation	neutral		（人や物が）縁起がいい・悪い			fawikt:آمد‌نیامد		source-def		
+آمپر کسی بالا رفتن		feeling	neutral		かっとなる；頭に血がのぼる（アンペアが上がる）			fawikt:آمپر		source-def		
+آنجای پدر آدم دروغگو		rude	rude		うそつきを強く侮辱して言うことば（うそつきの父親のあそこ）			fawikt:آنجا		source-def		
+از آنجا رانده و از اینجا مانده		situation	neutral		前の立場も失い、新しい行き場もない（あちらから追い出され、こちらにも入れない）			fawikt:آنجا		source-def		
+آه از دل برآوردن		feeling	neutral		ため息をついて悲しみや痛みを表す			fawikt:آه		source-def		
+آه در بساط نداشتن		situation	neutral		とても貧しい；一文なし（ため息すら持っていない）			fawikt:آه		source-def	بنهایت بی‌چیز بودن.	dk:1:72
+آه از نهاد کسی برآمدن		feeling	neutral		急な悪いできごとで、ひどく悲しむ			fawikt:آه		source-def	بواسطهٔ آگاهی ناگهانی به ضرر و تلفی نهایت غمین یا پشیمان شدن.	dk:1:72
+پشت آهو بسته بودن		situation	neutral		手がとどかないところにある（シカの背中にしばってある）			fawikt:آهو		source-def		
+آهوی نا گرفته بخشیدن		people	neutral		まだ持っていないものを人にあげる約束をする（つかまえていないシカをあげる）			fawikt:آهوی		source-def		
+آه ندارد با ناله سودا کند		situation	neutral		とても貧しい（ため息もないのに、うめき声で取り引きしようとする）			fawikt:آه‌و‌ناله		source-def		
+آویزه گوش ساختن		body	neutral		よく覚えて教訓にする（耳かざりにする）			fawikt:آویزه‌گوش		source-def		
+آویزان		people	neutral		しつこくつきまとうじゃまな人（ぶら下がっている人）			fawikt:آویزون		source-def		
+فهم از کنارش نگذشته		people	neutral		自分の言動が人にどう見えるか気にしない人；分別がない人			fawikt:آیناق		source-def		
+آینه خود را گم کردن		people	neutral		自分の欠点が見えない、見ようとしない（自分の鏡をなくす）			fawikt:آینه‌گم‌کردن		source-def		
+آیه یأس خواندن		feeling	neutral		やってみる前から失敗の話ばかりする（絶望の一節を読む）			fawikt:آیه‌یاس		source-def		
+اُتُ زدن		situation	neutral		お金をはらわずに、知らない人の車にただ乗りする（口語）			fawikt:اتو		source-def		
+اتوی شلوار کسی خربزه قاچ کردن		people	neutral		とてもおしゃれ（ズボンの折り目でメロンが切れる）			fawikt:اتو		source-def		
+احترام خود را داشتن		people	neutral		礼儀正しくふるまって、人から尊敬される			fawikt:احترام‌داشتن		source-def		
+ارث بابای کسی		people	neutral		（皮肉）まるでその人の財産のように（父親の遺産か？）			fawikt:ارث		source-def		
+اره دادن و تیشه گرفتن		situation	neutral		言い合いをする；もめる（のこぎりを渡して手おのを受け取る）			fawikt:اره		source-def		
+امر و نهی کردن		people	neutral		人に命令して従わせる			fawikt:امر		source-def		
+ایز گم کردن		situation	neutral		足あとを消す；人の目をくらます			fawikt:ایز		source-def		
+ایز کسی را گرفتن		people	neutral		人の足あとをたどる；こっそりあとをつける			fawikt:ایز		source-def		
+باد به آستین کسی کردن		people	neutral		人をあおる；けしかける（そでに風を入れる）			fawikt:باد		source-def	کسی را غره ساختن.	dk:1:351
+باد به پیمانه پیمودن		situation	neutral		むだなことをする（風をますではかる）			fawikt:باد		source-def		
+باد خوردن و کف ریدن		rude	rude		何も食べられず、飢えている（風を食べて泡をくそする。下品）			fawikt:باد		source-def		
+بار خود را بستن		situation	neutral		（多くは不正な方法で）大もうけする（荷物をまとめる）			fawikt:بار		source-def		
+بار خود را به منزل رساندن		situation	neutral		自分の仕事に成功する（荷物を家まで運ぶ）			fawikt:بار		source-def		
+توی باغ نبودن		people	neutral		話の要点がわかっていない；ぼんやりしている（庭の中にいない）			fawikt:باغ		source-def		
+بالا بالاها پریدن		people	neutral		野心が強すぎる（高い高いところを飛ぶ）			fawikt:بالا		source-def		
+بالاخانه را اجاره دادن		rude	rude		頭がおかしい；わけのわからないことを言う（二階を人に貸している）			fawikt:بالاخانه		source-def		
+به بختار چیزی افتادن		people	neutral		目当てのものに飛びつく、むさぼる			fawikt:بختار		source-def		
+بخیه به آب دوغ زدن		situation	neutral		むだな苦労をする（ヨーグルト飲料をぬう）			fawikt:بخیه		source-def	مثلی عامیانه است که از آن ارتکاب بی‌نتیجهٔ را اراده کنند.	dk:1:397
+بزاخفش		people	neutral		わかったふりをして頭をふるばかな人（アフファシュのヤギ）			fawikt:بزاخفش		source-def		
+بساط درآوردن		situation	neutral		大さわぎを起こす			fawikt:بساط درآوردن		source-def		
+به آسمان رفتن و به زمین آمدن		people	neutral		何度もたのみこむ、必死にがんばる（空に上がり、地に下りる）			fawikt:به‌آسمان‌رفتن		source-def		
+بیضه در کلاه داشتن		rude	rude		恥をさらす；大恥をかく（ぼうしの中にきんたまがある）			fawikt:بیضه		source-def		
+تافته جدا بافته		people	neutral		自分は特別だと思っている人（別におった絹）			fawikt:تافته		source-def		
+تحت اداره کسی بودن		people	neutral		その人の管理や命令の下にいる			fawikt:تحت اداره		source-def		
+تخم چیزی را ملخ خوردن		situation	neutral		（物が）めったに見つからない（その種をバッタが食べた）			fawikt:تخم		source-def		
+ترشی انداختن		situation	neutral		使わずにほうっておく（つけものにする）；（皮肉）結婚させずに家にいさせる			fawikt:ترشی		source-def		
+تنبان کسی دو تا شدن		people	neutral		お金持ちになる（ズボンが二本になる）			fawikt:تنبان		source-def		
+تیر کسی به سنگ خورده		situation	neutral		計画が失敗した；うまくいかなかった（矢が石に当たった）			fawikt:تیر		source-def		
+تیزدندان		people	neutral		欲ばり；がつがつした人（歯がするどい）			fawikt:تیزدندان		source-def		
+تیشه به ریشه خود زدن		situation	neutral		自分で自分をほろぼす（自分の根を手おので切る）			fawikt:تیشه		source-def		
+تیغ کسی بریدن		people	neutral		力や影響力がある；その人の言うことが通る（刃がよく切れる）			fawikt:تیغ		source-def		
+از جا در رفتن		feeling	neutral		かっとなる；怒る			fawikt:جا		source-def		
+جا تر است و بچه نیست		situation	neutral		相手はもう逃げてしまった；ものはもうなくなった（ふとんはぬれているが、子どもはいない）			fawikt:جا		source-def		
+جاده صاف کن		people	neutral		ほかの人の成功のための道を作る人（道をならす人）			fawikt:جاده		source-def		
+جان دادن و قبض را گرفتن		euph	neutral		死ぬ（命をわたして受取書をもらう）			fawikt:جان		source-def		
+جان به طاق افکندن		euph	neutral		死にかけている			fawikt:جان		source-def		
+جن و بسم الله		people	neutral		正反対で、いっしょにいられない二人・二つのもの（魔物と「神の名において」）			fawikt:جن		source-def		
+حال کسی را جا آوردن		people	neutral		人をこらしめる；思い知らせる			fawikt:حال		source-def		
+حرف خود را به کرسی نشاندن		people	neutral		自分の意見をまわりに認めさせる；言い分を通す			fawikt:حرف		source-def		
+حرف توی دهان کسی گذاشتن		people	neutral		人に言わせたいことを吹きこむ（口にことばを入れる）			fawikt:حرف		source-def		
+حلوا حلوا کردن		people	neutral		人をとても大事にする、ちやほやする（ハルヴァ、ハルヴァと言う）			fawikt:حلوا		source-def		
+حمام زنانه		situation	neutral		人が多くてさわがしい場所（女湯）			fawikt:حمام		source-def		
+حنای کسی رنگ نداشتن		people	neutral		だれからも相手にされない；その人の言うことに重みがない（ヘナの色が出ない）			fawikt:حنا		source-def		
+خانه بخت رفتن		euph	neutral		（女性が）結婚する（幸せの家へ行く）			fawikt:خانه		source-def		
+خانه خراب شدن		situation	neutral		ひどく不幸になる；破滅する（家がこわれる）			fawikt:خانه خراب شدن		source-def		
+خاک بر سر شدن		situation	neutral		ひどくみじめになる；とても悲しいことが起きる（頭に土をかぶる）			fawikt:خاک		source-def		
+به خاک افتادن		people	neutral		落ちぶれる；へりくだる（土にたおれる）			fawikt:خاک		source-def		
+به خاک افکندن		people	neutral		相手を負かす（土にたおす）			fawikt:خاک		source-def		
+رسیدن		people	neutral		（口語）①人に会いに行く ②人をきびしくこらしめる（「おまえのところに行くぞ」）			fawikt:خدمت		source-def		
+خر آوردن و باقالی بار کردن		situation	neutral		めんどうや恥ずかしいことにまきこまれる（ロバを連れてきてソラマメをつむ）			fawikt:خر		source-def		
+خر خود راندن		people	neutral		自分のことだけ考える（自分のロバだけを走らせる）			fawikt:خر		source-def		
+خر رنگ کردن		people	neutral		お人よしの人をだます（ロバに色をぬる）			fawikt:خر		source-def		
+پوست خربزه زیر پای کسی گذاشتن		people	neutral		人をわなにかけて失敗させる（足もとにメロンの皮をおく）			fawikt:خربزه		source-def		
+با خرس توی جوال رفتن		people	neutral		ろくでもない相手とかかわる（クマと同じふくろに入る）			fawikt:خرس		source-def		
+خرمقدس		people	neutral		ひげやじゅずなどで信心深そうに見せる人をからかうことば（聖なるロバ）			fawikt:خرمقدس		source-def	کنایه از آدم‌های مذهبی با جلوه‌های ویژه، مثل ریش، تسبیح، انگشتر که پُز فهمیده بودن را به یدک می‌کشند	fawikt:خرمقدس
+خروس بی‌محل		people	neutral		何でも場ちがいなときにする人（時間を知らないおんどり）			fawikt:خروس		source-def		
+خشت در آب زدن		situation	neutral		むだなことをする（水の中でれんがを作る）			fawikt:خشت		source-def		
+خشتک کسی را جر دادن		rude	rude		人をひどくののしって恥をかかせる（ズボンのまたをさく）			fawikt:خشتک		source-def		
+خشک و تر با هم سوختن		situation	neutral		罪のある人もない人も同じように罰を受ける（かわいたものもぬれたものもいっしょに燃える）			fawikt:خشک		source-def		
+از خنده روده بر شدن		feeling	neutral		大笑いする；おなかがよじれるほど笑う			fawikt:خنده		source-def		
+خواب خرگوشی		people	neutral		油断；何も気づかないこと（ウサギのねむり）			fawikt:خواب		source-def		
+خواب هفت پادشاه را دیدن		situation	neutral		ぐっすりねむる（七人の王のゆめを見る）			fawikt:خواب		source-def		
+خوردن و خوابیدن		people	neutral		何もせずになまけて暮らす（食べてねるだけ）			fawikt:خوردن		source-def		
+خیمه روی آب زدن		situation	neutral		長続きしない、またはそんになることをする（水の上にテントをはる）			fawikt:خیمه		source-def		
+داد کسی به هوا رفتن		feeling	neutral		大声でさけぶ（さけび声が空に上がる）			fawikt:داد		source-def		
+دامن به کمر زدن		body	neutral		仕事にとりかかる準備をする（すそを腰にはさむ）			fawikt:دامن		source-def		
+دانه پاشیدن		people	neutral		えさで人をつって、自分のほうに引きよせる（種をまく）			fawikt:دان		source-def		
+دبه و زنبیل گرفتن		people	neutral		物ごいをする；苦労して暮らしを立てる			fawikt:دبه		source-def		
+این در و آن در		situation	neutral		あちこち；ここかしこ（このドア、あのドア）			fawikt:در		source-def		
+در باغ سبز نشان دادن		people	neutral		うまい話をして人をだます；からの約束をする（緑の庭の門を見せる）			fawikt:در		source-def		
+در به روی همان پاشنه بودن		situation	neutral		何も変わっていない（ドアは同じちょうつがいで回っている）			fawikt:در		source-def		
+در و تخته به هم جور بودن		situation	neutral		よく合っている；お似合い（ドアと板がぴったり合う）			fawikt:در		source-def		
+دروغ شاخدار		people	neutral		大うそ（角のあるうそ）			fawikt:دروغ		source-def		
+دست پا چلفتی		body	neutral		不器用で役に立たない人			fawikt:دست		source-def		
+دست از پا درازتر		body	neutral		何も得られずに、失敗して（手が足より長くなって）帰る			fawikt:دست		source-def		
+دست از پا خطا نکردن		body	neutral		悪いことはひとつもしない			fawikt:دست		source-def		
+دست به سیاه و سفید نزدن		body	neutral		何もしない；家事も仕事も手を出さない（黒にも白にもさわらない）			fawikt:دست		source-def		
+دشت کسی را کور کردن		situation	neutral		店の最初の売り上げをつけで買って、その日の商売をだめにする			fawikt:دشت		source-def		
+دل دادن و قلوه گرفتن		feeling	neutral		仲よく（または恋人どうしで）話にむちゅうになる（心臓をあげて腎臓をもらう）			fawikt:دل		source-def		
+دم بر زمین زدن		people	neutral		降参する（しっぽを地面に打つ）			fawikt:دم		source-def		
+دم گاوی به دست آوردن		situation	neutral		収入のもとや地位を手に入れる（牛のしっぽをつかむ）			fawikt:دم		source-def		
+دم خروس		people	neutral		うそやごまかしの証拠（おんどりのしっぽ）			fawikt:دم		source-def		
+با دم خود گردو شکستن		feeling	neutral		とても喜ぶ（自分のしっぽでクルミをわる）			fawikt:دم		source-def	نهایت از پیش‌آمدی خرسند بودن،	dk:1:354
+دماغ چاق بودن		feeling	neutral		元気で機嫌がいい（鼻がふとっている）			fawikt:دماغ		source-def		
+دن ژوان		people	neutral		女好きで、女性の気をひくので有名な男（ドン・ファン）			fawikt:دن ژوان		source-def		
+دن کیشوت		people	neutral		実現できない理想や英雄気取りの思いこみにとらわれた人（ドン・キホーテ）			fawikt:دن کیشوت		source-def		
+دنبه دادن		people	neutral		人をだます（ヒツジの脂をあたえる）			fawikt:دنبه		source-def		
+دندان کسی گیر کردن		feeling	neutral		人や物を好きになる、ほしくなる（歯が引っかかる）			fawikt:دندان		source-def		
+دندان تیز کردن		feeling	neutral		何かを手に入れようとかまえる（歯をとぐ）			fawikt:دندان		source-def		
+دندان روی جگر گذاشتن		feeling	neutral		じっとがまんする（肝臓に歯をあてる）			fawikt:دندان		source-def		
+دندان کندن		feeling	neutral		あきらめる；思いを断つ（歯をぬく）			fawikt:دندان		source-def		
+از دنده چپ بلند شدن		feeling	neutral		（朝から）機嫌が悪い（左のあばらから起きる）			fawikt:دنده		source-def		
+دنیا را آب می‌بره، او را خواب می‌بره		people	neutral		ぐっすりねむっている；まわりのことに無関心（世界が水に流されても、彼はねむっている）			fawikt:دنیا		source-def		
+دهان خود را آب کشیدن		people	neutral		言ってはいけないことを言ったと反省する（口を水で洗う）			fawikt:دهان		source-def		
+دهل دریده		people	neutral		秘密を言いふらす人；恥をさらした人（やぶれた太鼓）			fawikt:دهل		source-def		
+دهن چاییدن		people	neutral		うまく答えられない；手に負えない			fawikt:دهن چاییدن		source-def		
+دو پهلو		situation	neutral		二つの意味にとれる（二つのわき腹）			fawikt:دو پهلو		source-def		
+دود از بینی برآمدن		feeling	neutral		とても悲しむ、または怒る（鼻からけむりが出る）			fawikt:دود		source-def		
+دودوزه بازی کردن		people	neutral		両方の側につき、両方をだます；二また外交			fawikt:دودوزه بازی کردن		source-def		
+دوغ و دوشاب برای کسی فرق نداشتن		people	neutral		いいものと悪いものの区別がつかない（ヨーグルト飲料とぶどうみつが同じ）			fawikt:دوغ		source-def		
+در دکان کسی تخته شدن		situation	neutral		店や商売がだめになる（店の戸に板が打たれる）			fawikt:دکان		source-def		
+دیوار کسی کوتاه بودن		people	neutral		弱くて、だれにでもいじめられる（その人のかべは低い）			fawikt:دیوار		source-def		
+دیوار حاشا بلند بودن		people	neutral		何でもかんたんに否定できる（否定のかべは高い）			fawikt:دیوار		source-def		
+دیوان سیاه کردن		people	neutral		罪をおかす（帳面を黒くする）			fawikt:دیوان		source-def		
+دیوانه کسی بودن		feeling	neutral		人に夢中で、恋こがれている			fawikt:دیوانه		source-def		
+دیگ را بار گذاشتن		situation	neutral		仕事を始める（なべを火にかける）			fawikt:دیگ		source-def		
+دیگ جوش هم زدن		situation	neutral		時間をむだにする（わいているなべをかきまぜる）			fawikt:دیگ جوش		source-def		
+دیگ پختن		people	neutral		人について何かをたくらむ（なべを煮る）			fawikt:دیگ پختن		source-def		
+رس کسی را کشیدن		people	neutral		人をとことん疲れさせる、こき使う			fawikt:رس		source-def		
+رستم و یک دست اسلحه		situation	neutral		持っている手段はそれひとつだけ（ロスタムと一そろいの武器）			fawikt:رستم		source-def		
+رشته‌ها را پنبه کردن		situation	neutral		せっかくの成果をだめにする（つむいだ糸を綿にもどす）			fawikt:رشته		source-def		
+رفیق نیمه راه		people	neutral		最後までつきあわない仲間；とちゅうで見すてる人（道半ばの友）			fawikt:رفیق		source-def		
+روی کسی را سفید کردن		people	neutral		①人の顔を立てる ②（皮肉）悪いことでその人よりもっとひどい			fawikt:رو		source-def		
+روزپیکر		people	neutral		まっすぐで、うらおもてのない人			fawikt:روزپیکر		source-def		
+روسیاه		people	neutral		罪のある人；恥ずかしい思いをしている人（顔が黒い）			fawikt:روسیاه		source-def		
+رگ خواب کسی را به دست آوردن		people	neutral		人の弱点を知って利用する（ねむりの血管をつかむ）			fawikt:رگ		source-def		
+رگ نهادن		people	neutral		降参する；したがう			fawikt:رگ نهادن		source-def		
+ریخت کسی از دنیا برگشتن		people	neutral		すっかりみにくい姿になる			fawikt:ریخت		source-def		
+ریشه کسی را خشکاندن		situation	neutral		根こそぎなくす（根をからす）			fawikt:ریشه		source-def		
+ریگ توی کفش داشتن		people	neutral		ひそかなたくらみがある（くつの中に小石がある）			fawikt:ریگ		source-def		
+زاغ سیاه کسی را چوب زدن		people	neutral		こっそり人のあとをつけて、何をしているかさぐる			fawikt:زاغ		source-def		
+زبان کسی مو در آوردن		body	neutral		何度も言いすぎて、うんざりする（舌に毛がはえる）			fawikt:زبان		source-def		
+زمین و زمان		situation	neutral		あらゆる所とあらゆるもの（地と時）			fawikt:زمین		source-def		
+زمین را به آسمان دوختن		situation	neutral		不可能なことでも、成功するためにあらゆる手をつくす（地を空にぬいつける）			fawikt:زمین		source-def		
+زنخ نرم داشتن		people	neutral		話がわかる；人と合わせやすい（あごがやわらかい）			fawikt:زنخ نرم داشتن		source-def		
+زهر ماری		euph	neutral		お酒（「へびの毒」）			fawikt:زهر		source-def		
+به ساز کسی رقصیدن		people	neutral		人の言いなりになる（人の楽器に合わせておどる）			fawikt:ساز		source-def		
+سایه کسی را با تیر زدن		people	neutral		ひどくその人をきらって敵対する（かげまで矢で射る）			fawikt:سایه		source-def		
+سبال زدن		people	neutral		人をばかにする			fawikt:سبال زدن		source-def		
+سبال مالیدن		people	neutral		いばる；大きなことを言う			fawikt:سبال مالیدن		source-def		
+سبزی پاک کن		people	neutral		ごますり（野菜のすじを取る人）			fawikt:سبزی		source-def		
+سبیل کسی را چرب کردن		people	neutral		わいろをわたす（ひげに油をぬる）			fawikt:سبیل		source-def		
+ستاره سهیل بودن		situation	neutral		めったに姿を見せない（カノープス星のよう）			fawikt:ستاره		source-def		
+ستاره شمردن		situation	neutral		ねむれずに夜をすごす（星をかぞえる）			fawikt:ستاره شمردن		source-def		
+سد سکندر		situation	neutral		とてもかたい、こえられない障害（アレクサンドロスの壁）			fawikt:سد		source-def		
+سر و دستار نمودن		people	neutral		見せびらかす；自分をよく見せる			fawikt:سر		source-def		
+سرخاریدن		people	neutral		ぐずぐずする；先のばしにする（頭をかく）			fawikt:سرخاریدن		source-def		
+سرمه به چشم کور کشیدن		situation	neutral		むだなことをする（見えない目にアイラインを引く）			fawikt:سرمه		source-def		
+سرنا را از سر گشادش زدن		situation	neutral		やり方がまちがっていて下手（チャルメラを広い方から吹く）			fawikt:سرنا		source-def		
+سرکه فروختن		feeling	neutral		むすっとした顔をする（酢を売る）			fawikt:سرکه		source-def		
+مثل سیر و سرکه جوشیدن		feeling	neutral		落ちつかず、そわそわする（ニンニクの酢づけのようにわきたつ）			fawikt:سرکه		source-def	نهایت مضطرب بودن.	dk:3:1450
+سنگ انداختن		people	neutral		人の仕事のじゃまをする（石を投げこむ）			fawikt:سنگ انداختن		source-def		
+سنگدل		people	neutral		冷たい；思いやりがない（石の心）			fawikt:سنگدل		source-def		
+به سه دادن		situation	neutral		（から）もうけの大きい取り引きをする			fawikt:سه		source-def		
+سواد کسی نم کشیدن		people	neutral		ちゃんとした学力がない（学力がしめっている）			fawikt:سواد		source-def		
+سپر بلای کسی شدن		people	neutral		人の身代わりになって危険やめんどうを引き受ける（その人の災難のたてになる）			fawikt:سپر		source-def		
+سپیدپا		people	neutral		縁起のいい人（白い足）			fawikt:سپیدپا		source-def		
+سگ دو		situation	neutral		走り回ってがんばるが、結果が出ないこと（犬の走り）			fawikt:سگ دو		source-def		
+سیاه رو		people	neutral		面目を失った人；恥ずかしい人（顔が黒い）			fawikt:سیاه رو		source-def		
+سیاه پوش		euph	neutral		喪に服している人（黒い服を着た人）			fawikt:سیاه پوش		source-def		
+سیخ زدن		people	neutral		しつこくせかす（くしでつつく）			fawikt:سیخ زدن		source-def		
+سیر در لوزینه نهادن		people	neutral		人をだます（アーモンド菓子にニンニクを入れる）			fawikt:سیر		source-def		
+از سیر تا پیاز		situation	neutral		何から何まで；くわしく全部（ニンニクからタマネギまで）			fawikt:سیر		source-def		
+با سیلی صورت خود را سرخ نگه داشتن		people	neutral		貧しくても見えをはって体面を保つ（ほっぺたをたたいて赤くしておく）			fawikt:سیلی		source-def		
+سیماب پا		people	neutral		すぐに逃げる人（水銀の足）			fawikt:سیماب پا		source-def		
+سینه کشیدن		people	neutral		力を見せつける（胸をはる）			fawikt:سینه کشیدن		source-def		
+شاخ در آوردن		feeling	neutral		とてもおどろく（角がはえる）			fawikt:شاخ		source-def		
+شاش کسی کف کردن		rude	rude		思春期になり、異性をほしがる（おしっこがあわだつ。下品）			fawikt:شاش		source-def		
+شانه خالی کردن		body	neutral		責任をのがれる（肩をすかす）			fawikt:شانه		source-def		
+شاه‌رخ زدن		situation	neutral		①チャンスを生かす ②相手に勝つ			fawikt:شاه		source-def		
+با شاه پالوده نخوردن		people	neutral		自分はだれよりもえらいと思っている（王様ともパールーデを食べない）			fawikt:شاه		source-def		
+شتر سواری دولا دولا نمی‌شه		situation	neutral		大きなことはかくせない；こそこそしてもむだ（ラクダに乗って身をかがめても見える）			fawikt:شتر		source-def		
+شراب در دست داشتن		euph	neutral		酔っぱらっている			fawikt:شراب		source-def		
+شل کن سفت کن درآوردن		people	neutral		言うことがころころ変わる；矛盾した指示を出す（ゆるめろ、しめろ）			fawikt:شل		source-def		
+شمر هم جلودار کسی نبودن		people	neutral		だれにも止められない（シェムルでもその人を止められない）			fawikt:شمر		source-def		
+شمشیر را از رو بستن		people	neutral		あからさまにおどす態度をとる（剣をむき出しで身につける）			fawikt:شمشیر		source-def		
+شمشیر را غلاف کردن		people	neutral		おどすのをやめて、仲直りしようとする（剣をさやに納める）			fawikt:شمشیر		source-def		
+شوخی خرکی		rude	rude		下品で行きすぎた冗談（ロバの冗談）			fawikt:شوخی		source-def		
+شکرشکن		people	neutral		話し方がやさしくて、話がうまい人（砂糖をわる人）			fawikt:شکرشکن		source-def		
+شکم از عزا درآوردن		feeling	neutral		おいしいものをたっぷり食べる（おなかを喪から出す）			fawikt:شکم		source-def		
+شکم را صابون زدن		feeling	neutral		ごちそうを食べるのを楽しみに待つ（おなかに石けんをぬる）			fawikt:شکم		source-def		
+شیر پاک خورده		people	neutral		家柄がよく、心がきれいで行いのいい人（きれいな乳を飲んだ人）			fawikt:شیر		source-def		
+از شیر مرغ تا جان آدمی‌زاد		situation	neutral		何でもそろっている（にわとりの乳から人の命まで）；手に入らないもの			fawikt:شیر		source-def		
+شیر بچه		people	neutral		若いのにとても勇気がある人（ライオンの子）			fawikt:شیر		source-def		
+صابون کسی به تن کسی خوردن		situation	neutral		その人とかかわって、いやな目にあう（その人の石けんが体についた）			fawikt:صابون		source-def		
+صبر ایوب		feeling	neutral		ものすごくがまん強いこと（ヨブの忍耐）			fawikt:صبر		source-def		
+صحرای کربلا		situation	neutral		水も草もなく、何もない場所（カルバラーの荒野）			fawikt:صحرا		source-def		
+صدای چیزی را درنیاوردن		situation	neutral		そのことをだれにも言わず、秘密を守る			fawikt:صدا		source-def		
+صدای کسی را درآوردن		feeling	neutral		人を怒らせる、不満を言わせる			fawikt:صدا		source-def		
+صدای کسی از جای گرم درآمدن		people	neutral		苦労を知らず、のんきなことを言う（あたたかい所から声を出す）			fawikt:صدا		source-def		
+صفرا کردن		euph	neutral		はく；もどす			fawikt:صفرا کردن		source-def		
+طرف بستن		situation	neutral		もうける；利益を得る			fawikt:طرف بستن		source-def		
+طوطی خط		people	neutral		ひげが生えはじめたばかりの若者			fawikt:طوطی خط		source-def		
+طوطی مقال		people	neutral		話がうまい人（オウムのような話し方）			fawikt:طوطی مقال		source-def		
+عارض افروختن		feeling	neutral		怒る；顔を赤くする			fawikt:عارض افروختن		source-def		
+عالم و آدم		situation	neutral		みんな；世界中の人			fawikt:عالم		source-def		
+عروس هزار داماد		situation	neutral		この世（とそのうつり気さ）（千人の花むこを持つ花よめ）			fawikt:عروس		source-def		
+عروسک خیمه شب بازی		people	neutral		自分の意志がなく、人の言いなりになる人（人形劇の人形）			fawikt:عروسک		source-def		
+عزراییل را جواب کردن		situation	neutral		重い病人が回復に向かう（死の天使を追い返す）			fawikt:عزراییل		source-def		
+عسس مرا بگیر کردن		people	neutral		自分から正体をばらして、つかまるようなことをする（「おまわりさん、私をつかまえて」）			fawikt:عسس		source-def		
+عصا قورت دادن		people	neutral		とてもかたくるしい；ゆうずうがきかない（つえを飲みこんだ）			fawikt:عصا		source-def		
+عقل کسی پاره سنگ برداشتن		people	neutral		頭が足りない；軽はずみ			fawikt:عقل		source-def		
+علم افکندن		people	neutral		降参する；負ける（旗をたおす）			fawikt:علم افکندن		source-def		
+عمر نوح		situation	neutral		とても長い命（ノアの寿命）			fawikt:عمر		source-def		
+عهد بوق		situation	neutral		大昔（ラッパの時代）			fawikt:عهد		source-def		
+غازبین		people	neutral		とてもけち			fawikt:غازبین		source-def		
+غامیش گذاشتن		people	neutral		じゃまをする；困らせる			fawikt:غامیش گذاشتن		source-def		
+غبار برآمدن		situation	neutral		商売がさびれる			fawikt:غبار برآمدن		source-def		
+غزل خداحافظی را خواندن		euph	neutral		死ぬ；この世を去る（さよならの詩を歌う）			fawikt:غزل		source-def		
+روی غلتک افتادن		situation	neutral		ものごとが順調に、楽に進むようになる（ローラーの上にのる）			fawikt:غلتک		source-def		
+غوره نشده مویز شده		people	neutral		修業もしていないのに先生のようにふるまう（青ぶどうにもならないうちに干しぶどうになった）			fawikt:غوره		source-def		
+غول بی شاخ و دم		people	neutral		体が大きくてぶかっこうな人（角もしっぽもない鬼）			fawikt:غول		source-def		
+فراخ آستین		people	neutral		気前のいい人（そでが広い）			fawikt:فراخ آستین		source-def		
+فقاع گشودن		euph	neutral		げっぷをする			fawikt:فقاع گشودن		source-def		
+به فلانش هم نبودن		people	neutral		まったく気にしない（下品な言い方を遠回しに）			fawikt:فلان		source-def		
+فلسفه‌ بافی		people	neutral		へりくつをならべる			fawikt:فلسفه		source-def		
+فندق شکستن		euph	neutral		キスをかわす（ヘーゼルナッツをわる）			fawikt:فندق شکستن		source-def		
+فیل کسی یاد هندوستان کردن		feeling	neutral		何かがほしくなる；昔のことを思い出してむずむずする（ゾウがインドを思い出す）			fawikt:فیل		source-def		
+فیل هوا کردن		situation	neutral		すごいことをする；大さわぎする（ゾウを空に上げる）			fawikt:فیل		source-def		
+فیلم بازی کردن		people	neutral		お芝居をする；ふりをしてだます			fawikt:فیلم		source-def		
+فیوز پراندن		feeling	neutral		びっくりしてぼうぜんとする（ヒューズがとぶ）			fawikt:فیوز		source-def		
+قافیه را باختن		situation	neutral		負ける；チャンスをのがす（韻をふみそこなう）			fawikt:قافیه		source-def		
+قال چیزی را کندن		situation	neutral		終わらせる；片をつける			fawikt:قال		source-def		
+قباسوخته		people	neutral		悲しみをかくして、楽しそうにふるまう人			fawikt:قباسوخته		source-def		
+قداره بستن برای کسی		people	neutral		人を殺そうとねらう（その人のために刀をさす）			fawikt:قداره		source-def		
+قدم رنجه فرمودن		people	neutral		（ていねい）お越しくださる			fawikt:قدم		source-def		
+قربان صدقه کسی رفتن		feeling	neutral		人をとてもかわいがって、愛情をことばにする			fawikt:قربان		source-def		
+پر شدن پیمانه		euph	neutral		命が終わる（ますがいっぱいになる）			fawikt:قفیز سرآمدن		source-def		
+قمر در عقرب بودن		situation	neutral		状況が悪い、ごたごたしている（月がさそり座にある）			fawikt:قمر		source-def		
+قند توی دل کسی آب شدن		feeling	neutral		とてもうれしくなる（心の中で砂糖がとける）			fawikt:قند		source-def		
+قوز بالا قوز		situation	neutral		困ったことがかさなる；泣きっ面に蜂（こぶの上にこぶ）			fawikt:قوز		source-def		
+قیمت خون پدر کسی		situation	neutral		とんでもなく高い値段（父親の血の値段）			fawikt:قیمت		source-def		
+برای لای جرز خوب بودن		situation	neutral		役に立たない（かべのすきまにつめるのにちょうどいい）			fawikt:لا		source-def		
+لب چشمه بردن و تشنه برگرداندن		people	neutral		とてもずる賢くて、人をうまくあしらう（泉まで連れていき、のどがかわいたまま帰す）			fawikt:لب		source-def		
+لباس بعد از عید		situation	neutral		時期をのがして、もう役に立たないもの（正月のあとの晴れ着）			fawikt:لباس		source-def		
+لحیه جنباندن		people	neutral		知識をひけらかして話す（あごひげを動かす）			fawikt:لحیه جنباندن		source-def		
+لقمه گنده تر از دهان برداشتن		people	neutral		自分の力以上のことを引き受ける（口より大きいひと口をとる）			fawikt:لقمه		source-def		
+لقمه چیدن		people	neutral		物ごいをする			fawikt:لقمه چیدن		source-def		
+لنگر نگاه داشتن		people	neutral		落ちついていて、自分を見失わない（いかりをおろしておく）			fawikt:لنگر نگاه داشتن		source-def		
+لو دادن		situation	neutral		秘密をばらす；人を売る			fawikt:لو		source-def		
+لو رفتن		situation	neutral		秘密がばれてつかまる			fawikt:لو		source-def		
+لولهنگ کسی زیاد آب گرفتن		people	neutral		力や影響力がある（水差しにたくさん水が入る）			fawikt:لولهنگ		source-def		
+لپ لپ خوردن		feeling	neutral		がつがつ急いで食べる			fawikt:لپ		source-def		
+لچک به سر		rude	rude		おくびょうで度胸のない男をののしることば（頭にスカーフをかぶった人）			fawikt:لچک		source-def		
+لیچار بار کسی کردن		people	neutral		人にきついことばや皮肉を言う			fawikt:لیچار		source-def		
+مادر فولادزره		rude	rude		年をとってふとった、こわくて意地悪な女（鉄のよろいの母）			fawikt:مادر		source-def		
+ماست‌ها را کیسه کردن		feeling	neutral		こわくなって引きさがる；用心してふるまう（ヨーグルトをふくろに入れる）			fawikt:ماست		source-def	مرعوب شدن.	dk:3:1388
+محمل گشادن		situation	neutral		ある場所に落ち着いて住む			fawikt:محمل گشادن		source-def		
+قاطی مرغ‌ها شدن		euph	neutral		結婚する；妻をもらう（めんどりの仲間に入る）			fawikt:مرغ		source-def		
+مرغ یک پا دارد		people	neutral		自分の意見をぜったい変えない；がんこ（にわとりは足が一本だ）			fawikt:مرغ		source-def	عقیدت دیگر نکنم. رای نگردانم.	dk:3:1529
+مثل مرغ سرکنده		feeling	neutral		とても落ちつかない（首を切られたにわとりのよう）			fawikt:مرغ		source-def		
+مزه دهان کسی را فهمیدن		people	neutral		人の気持ちや考えを察する（口の味がわかる）			fawikt:مزه		source-def		
+مستی و راستی		situation	neutral		酔っぱらいは本当のことを言う（酔いとまこと）			fawikt:مستی		source-def		
+مسلمان نشنود کافر نبیند		feeling	neutral		とてもひどい苦しみ（ムスリムも聞かず、異教徒も見ないように）			fawikt:مسلمان		source-def	سوال و جواب شمر و یزید در شبیه ورود بشام.	dk:4:1711
+ممه را لولو برد		situation	neutral		よかった状態がなくなった（おっぱいはおばけが持っていった。子ども向けの言い方）			fawikt:ممه		source-def		
+موش مرده		people	neutral		ずる賢いのに、むじゃきなふりをする人（死んだネズミ）			fawikt:موش مرده		source-def		
+میگ میگ		people	neutral		仕事がとても速い人（ロードランナーのミープミープ）			fawikt:میگ میگ		source-def	کنایه از شخصی که کارش را سریع و تند انجام می‌دهد:	fawikt:میگ میگ
+ناف افکندن		feeling	neutral		困りはてる			fawikt:ناف افکندن		source-def		
+نخود هر آش شدن		people	neutral		どこにでも首をつっこむ（どのスープにも入るヒヨコ豆）			fawikt:نخود		source-def		
+نزلی		people	neutral		人にたかる食いしんぼう			fawikt:نزلی		source-def		
+نعل ریختن		situation	neutral		大急ぎで走る			fawikt:نعل ریختن		source-def	بشتاب رفتن. بچالاکی گریختن.	dk:4:1817
+نقیر و قطمیر		situation	neutral		ほんのわずかでつまらないもの			fawikt:نقیر و قطمیر		source-def		
+نمک را خوردن و نمکدان را شکستن		people	neutral		恩人をうらぎる（塩を食べて塩入れをわる）			fawikt:نمک		source-def		
+نوکیسه		people	neutral		にわか成金			fawikt:نوکیسه		source-def		
+هشت کسی گرو نه بودن		situation	neutral		収入が少なく、出ていくお金が多い（八が九の質に入っている）			fawikt:هشت		source-def		
+هفت قلم آرایش کردن		people	neutral		こってりと化粧をする（七つの道具で化粧する）			fawikt:هفت		source-def		
+هفت پادشاه را خواب دیدن		situation	neutral		ぐっすりねむる			fawikt:هفت		source-def		
+هفت کفن پوساندن		euph	neutral		ずっと前に死んでいる（七枚の経かたびらをくさらせた）			fawikt:هفت		source-def	دیر زمانی پیش مرده بودن.	dk:4:1983
+هفت کشور		situation	neutral		世界中の国			fawikt:هفت اقلیم		source-def		
+هفت‌خوان		situation	neutral		とても多くて大変な困難の連続（ロスタムの七つの試練）			fawikt:هفت‌خوان		source-def		
+هندوانه زیر بغل کسی گذاشتن		people	neutral		人をほめておだて、いい気にさせる（わきの下にスイカをはさませる）			fawikt:هندوانه		source-def		
+هوا پس بودن		situation	neutral		状況がよくない、危ない（空気がもどっている）			fawikt:هوا		source-def		
+هیزم تر به کسی فروختن		people	neutral		人に悪いことをして、うらみを買う（しめったまきを売る）			fawikt:هیزم		source-def		
+وقت گل نی		situation	neutral		ぜったいに来ない時（アシの花がさくとき）			fawikt:وقت		source-def	عامیان در پاسخ پرسش کی گویند.	dk:4:1892
+این پا اون پا کردن		feeling	neutral		まよって決められない（この足、あの足）			fawikt:پا		source-def		
+سر از پا نشناختن		feeling	neutral		うれしくて夢中で目的に向かう（頭と足の区別もつかない）			fawikt:پا		source-def		
+پا را کج گذاشتن		people	neutral		悪いこと、恥ずかしいことをする（足をまがっておく）			fawikt:پا		source-def		
+از پا افتادن		body	neutral		へとへとになる；動けなくなる（足からたおれる）			fawikt:پا		source-def		
+از پا در آمدن		body	neutral		弱る；死ぬ			fawikt:پا		source-def		
+پا پیش گذاشتن		body	neutral		何かのために行動を起こす（足を前に出す）			fawikt:پا		source-def		
+پا توی کفش کسی کردن		people	neutral		人にけんかを売る；いやがらせをする（人のくつに足を入れる）			fawikt:پا		source-def		
+پا در هوا ماندن		situation	neutral		どうしていいかわからず宙ぶらりん（足が空中にある）			fawikt:پا		source-def		
+پا را توی یک کفش کردن		people	neutral		自分の意見をがんとして曲げない（両足を一つのくつに入れる）			fawikt:پا		source-def		
+پارازیت ول کردن		people	neutral		人の話にわりこむ（ノイズを出す）			fawikt:پارازیت		source-def		
+پارسنگ برداشتن عقل کسی		people	neutral		頭が足りない；おかしい			fawikt:پارسنگ		source-def		
+پاشنه در خانه کسی را درآوردن		people	neutral		何度もたずねて行って（借金の取り立てなどで）その人を困らせる（家のドアのちょうつがいを外す）			fawikt:پاشنه		source-def		
+پالان کسی کج بودن		people	neutral		行いが悪い；ふしだら（荷鞍がまがっている）			fawikt:پالان		source-def		
+پامنقلی		people	neutral		アヘン中毒の人（火ばちのそばの人）			fawikt:پامنقلی		source-def		
+پاپوش درست کردن برای کسی		people	neutral		人をわなにかける；ぬれぎぬを着せる（人のためにくつを作る）			fawikt:پاپوش		source-def		
+پاچه گیر		rude	rude		人にかみつく、いやなじゃま者（すそにかみつく犬）			fawikt:پاچه گیر		source-def		
+پدر کشتگی داشتن		feeling	neutral		昔からのはげしいうらみがある（父親を殺されたような）			fawikt:پدر		source-def		
+پدردار		people	neutral		育ちのいい人；家柄のいい人（父親がいる）			fawikt:پدردار		source-def		
+به پروپای کسی پیچیدن		people	neutral		人にからんで、めんどうをかける			fawikt:پر و پا		source-def		
+پری دیدن		people	neutral		気がくるう（妖精を見る）			fawikt:پری دیدن		source-def		
+پستون مادر را گاز گرفتن		people	neutral		恩知らずなことをする（母親の乳首をかむ）			fawikt:پستان		source-def		
+پشت میز نشین		people	neutral		事務の仕事をする人（つくえの後ろにすわる人）			fawikt:پشت میز نشین		source-def		
+پشم در کلاه نداشتن		people	neutral		力も信用もない（ぼうしに毛がない）			fawikt:پشم		source-def	درخور بیم و هراس نبودن.	dk:1:509
+پل خربگیری		situation	neutral		通りぬけるのがむずかしい道（ロバをつかまえる橋）			fawikt:پل		source-def	محل امتحان و آزمایش.	dk:1:511
+پنجه طلایی		people	neutral		（音楽・絵・医療などの）すぐれた腕前（金の指）			fawikt:پنجه طلایی		source-def		
+پوزمالی		people	neutral		悪口や暴力やばっきんで人をこらしめること（鼻づらをこすりつけること）			fawikt:پوزمالی		source-def		
+پوست کنده		situation	neutral		ずばり；はっきりと（皮をむいた）			fawikt:پوست کنده		source-def		
+در پوستین کسی افتادن		people	neutral		人のあらさがしをする、悪口を言う（毛皮のコートの中に入りこむ）			fawikt:پوستین		source-def		
+پول کسی از پارو بالا رفتن		situation	neutral		ものすごいお金持ち（お金がスコップで積み上がる）			fawikt:پول		source-def		
+پیراهن بیشتر پاره کردن		people	neutral		年上で経験が多い（シャツをたくさんやぶいた）			fawikt:پیراهن		source-def		
+پیرهن چاک		people	neutral		恋に夢中で、何もおそれない人（シャツが破れた人）			fawikt:پیرهن چاک		source-def		
+چاقوی بی‌دسته ساختن		situation	neutral		中途半端で役に立たない仕事をする（柄のないナイフを作る）			fawikt:چاقو		source-def		
+زیر چتر خود گرفتن		people	neutral		人をかばう、守る（自分のかさの下に入れる）			fawikt:چتر		source-def		
+چرک دل کسی را پاک کردن		feeling	neutral		人のわだかまりをとく（心のよごれをとる）			fawikt:چرک		source-def		
+چشم و چراغ		people	neutral		大切な人；かわいい人（目と明かり）			fawikt:چشم و چراغ		source-def		
+چشم گرم کردن		body	neutral		うたた寝する（目をあたためる）			fawikt:چشم گرم کردن		source-def		
+چوب لای چرخ کاری گذاشتن		situation	neutral		仕事のじゃまをする（車輪に棒をはさむ）			fawikt:چوب		source-def		
+چپ افتادن با کسی		people	neutral		人と仲が悪くなる			fawikt:چپ		source-def		
+کارد به استخوان کسی رسیدن		situation	neutral		がまんの限界；とても苦しい状況（ナイフが骨までとどく）			fawikt:کارد		source-def		
+کاسه‌ی زیر نیم کاسه بودن		situation	neutral		何かたくらみがある（大きいおわんの下に小さいおわんがある）			fawikt:کاسه		source-def		
+کاسه کوزه کسی را به هم زدن		situation	neutral		めちゃくちゃにして、だいなしにする（おわんとつぼをひっくり返す）			fawikt:کاسه		source-def		
+کاغذ سیاه کردن		people	neutral		（けなして）ものを書く（紙を黒くする）			fawikt:کاغذ		source-def		
+کافور خوردن		rude	rude		性欲がなくなる（しょうのうを食べる）			fawikt:کافور خوردن		source-def		
+از کاه کوه ساختن		situation	neutral		小さなことを大げさにする（わらから山を作る）			fawikt:کاه		source-def		
+کبک کسی خروس خواندن		feeling	neutral		とてもうきうきしている（その人のシャコがおんどりのように鳴く）			fawikt:کبک		source-def		
+توی کت کسی نرفتن		people	neutral		その人に受け入れられない；納得されない（上着に入らない）			fawikt:کت		source-def		
+کج کلاه		people	neutral		いばっている人；うぬぼれ屋（ぼうしをななめにかぶった人）			fawikt:کج کلاه		source-def		
+کشتی کسی غرق شدن		feeling	neutral		ひどく落ちこんで悲しい（船がしずんだ）			fawikt:کشتی		source-def		
+کف به دهان آوردن		feeling	neutral		ひどく怒る（口からあわをふく）			fawikt:کف		source-def		
+کف دست خود را بو کردن		people	neutral		（反語で）未来がわかるわけがない（手のひらのにおいをかいだか？）			fawikt:کف		source-def		
+کفر کسی بالا آمدن		feeling	neutral		かっとなる；我慢できなくなる			fawikt:کفر		source-def		
+کفش پیش پای کسی جفت کردن		people	neutral		遠回しに人を追い出す（くつをそろえて出す）			fawikt:کفش		source-def		
+کف‌سفید		people	neutral		人にあげすぎて自分が貧しくなった気前のいい人			fawikt:کف‌سفید		source-def		
+کلاف سر در گم		situation	neutral		どこから手をつければいいかわからない、こんがらがった問題（はしの見えない毛糸玉）			fawikt:کلاف		source-def		
+کلاه دو تن تو هم رفتن		people	neutral		二人が仲たがいする（二人のぼうしがぶつかる）			fawikt:کلاه		source-def		
+کلاه کسی پس معرکه بودن		situation	neutral		（利益や暮らしで）取り残される			fawikt:کلاه		source-def		
+کلاه سر کسی گذاشتن		people	neutral		人をだます（頭にぼうしをかぶせる）			fawikt:کلاه		source-def	گول کردن. فریفتن.	dk:3:1224
+کلاه و کمر		situation	neutral		地位と身分（ぼうしとベルト）			fawikt:کلاه و کمر		source-def		
+کلثوم ننه		people	neutral		古くさい考えや迷信を信じる年配の女性（クルスーム母さん）			fawikt:کلثوم		source-def		
+کمر کاری را شکستن		situation	neutral		仕事の大部分を終える（仕事の腰をおる）			fawikt:کمر		source-def		
+کمر راست کردن		body	neutral		元気をとりもどす（腰をのばす）			fawikt:کمر		source-def		
+خود را به کوچه‌ی علی چپ زدن		people	neutral		知らないふり・聞こえないふりをする（アリー・チャプ通りに入る）			fawikt:کوچه		source-def		
+کک به تنبان کسی افتادن		feeling	neutral		あわてる；そわそわして落ちつかない（ズボンにノミが入る）			fawikt:کک		source-def		
+از کیسه‌ی خلیفه بخشیدن		people	neutral		人のお金で気前よくふるまう（カリフの財布から施す）			fawikt:کیسه		source-def		
+کیف کسی کوک بودن		feeling	neutral		機嫌がいい；楽しい			fawikt:کیف		source-def		
+گاو پیشانی سفید		people	neutral		悪い意味でとても目立つ人（ひたいの白い牛）			fawikt:گاو		source-def	همه کس و در همه جا او را شناسند.	dk:3:1263
+گاو بی‌شاخ و دم		rude	rude		体が大きくて教養のない人；まぬけ（角もしっぽもない牛）			fawikt:گاو		source-def	نهایت نادان.	dk:3:1263
+گاو کسی زاییدن		situation	neutral		その人に困ったことが起きる（牛が子を産んだ）			fawikt:گاو		source-def		
+گدای سامره		people	neutral		とてもしつこい物ごい			fawikt:گدا		source-def		
+گرد پیری		people	neutral		白髪（年のほこり）			fawikt:گرد پیری		source-def		
+گردن از مو نازک تر		people	neutral		（多くは本当のことを認めて）すっかり降参する（首は髪の毛より細い）			fawikt:گردن		source-def		
+گردن شخ		people	neutral		いばっていて言うことを聞かない人（首がかたい）			fawikt:گردن شق		source-def		
+بر گرده‌ی کسی سوار شدن		people	neutral		人を思いどおりにあやつる（背中に乗る）			fawikt:گرده		source-def		
+گرسنه چشم		people	neutral		けちな人；欲ばり（目がうえている）			fawikt:گرسنه چشم		source-def	قحط دیده. حریص.	dk:3:1296
+گرم و سرد چشیده		people	neutral		いろいろな経験をして、きたえられた人（熱いのも冷たいのも味わった）			fawikt:گرم		source-def		
+گره بر ابرو زدن		feeling	neutral		まゆをひそめる；不機嫌な顔をする			fawikt:گره		source-def	سخت فسونکار بودن. جادوئی محتال بودن.	dk:3:1308
+گرگ باران دیده		people	neutral		経験豊かでしたたかな人（雨を見たオオカミ）			fawikt:گرگ		source-def		
+گرگ بیابان		people	neutral		とても乱暴で危険な人；犯罪者（荒野のオオカミ）			fawikt:گرگ		source-def		
+گز نکرده پاره کرده		people	neutral		よく考えずに行動する（はからずに布を切った）			fawikt:گز		source-def		
+گل سرسبد		people	neutral		一番人気の、えりぬきの人（かごの一番上の花）			fawikt:گل سرسبد		source-def	سرآمد جمعی. گزیدهٔ طایفه‌ای.	dk:3:1320
+گنج باد آورده		situation	neutral		苦労せずに手に入った財産（風が運んできた宝）			fawikt:گنج		source-def		
+گنجشک روزی		people	neutral		貧しくて収入の少ない人（スズメほどの食いぶち）			fawikt:گنجشک روزی		source-def	کنایه از شخص بینوا، کم درآمد یا بی نصیب از نعمت‌های مادی	fawikt:گنجشک روزی
+گندم نما		people	neutral		うわべだけよく見せる人；二枚舌（小麦に見せる）			fawikt:گندم نما		source-def		
+گور خود را کندن		situation	neutral		自分で破滅のもとを作る（自分の墓をほる）			fawikt:گور		source-def		
+گوز چه ربطی به شقیقه دارد		rude	rude		まったく関係ない（おならとこめかみに何の関係がある？）			fawikt:گوز		source-def		
+گوش از چیزی گرفتن		body	neutral		あることをやめる、無視する			fawikt:گوش		source-def		
+گوش کسی بدهکار نبودن		body	neutral		人の言うことを聞かない（耳に借りがない）			fawikt:گوش		source-def		
+گوش کشیدن		body	neutral		気にしない；重要だと思わない			fawikt:گوش کشیدن		source-def		
+گوشه چشم		body	neutral		ちょっとした関心や心づかい（目の端）			fawikt:گوشه چشم		source-def		
+گیسو بریده		rude	rude		恥知らずな女（髪を切られた女）			fawikt:گیسو بریده		source-def		
+گیوه‌ها را ورکشیدن		people	neutral		出発しようと決めて準備する（ギーヴェ靴をはく）			fawikt:گیوه		source-def		
+رطب و یابس به هم بافتن		situation	neutral		わけのわからないことを言う（なまのナツメヤシとかわいたものを編む）			fawikt:یابس		source-def		
+یابو برداشتن کسی		people	neutral		お金や特権を手に入れて、いい気になる（駄馬がその人を乗せていく）			fawikt:یابو		source-def		
+یخ کردن		feeling	neutral		とてもおどろく；かたまる（凍る）			fawikt:یخ کردن		source-def		
+یعنی کشک		people	neutral		相手のごまかしやしらばくれを見ぬいたときに言うことば（つまりキャシュクか）			fawikt:یعنی		source-def		
+یقنعلی بقال		people	neutral		貧しくて取るに足りない人（八百屋のヤグナリー）			fawikt:یقنعلی بقال		source-def	کنایه از آدم فقیر و بی اهمیت و کسی است که سرش به کلاهش نیرزد و ارزش اجتماعی نداشته باشد	fawikt:یقنعلی بقال
+یکی به نعل و یکی به میخ زدن		people	neutral		言い争いで両方の味方をする（一回は蹄鉄を、一回はくぎを打つ）			fawikt:یکی		source-def		
+یکی یک دانه		people	neutral		ひとりっ子；とても大事な子（ただひとつの粒）			fawikt:یکی یکدانه		source-def		
+آتشی		feeling	neutral		かっとなった；激怒した（「火のような」）			enwikt		source-def		
+استخاره کردن	estekhare kardan	people	neutral		（皮肉）なかなか決められず、まよいすぎる（イスラムの「おみくじ」をする）			enwikt		source-def		
+بازار شام	bazar-e sham	situation	neutral		とても混んでいる場所（シャームの市場）			enwikt		source-def		
+به دنیا آمدن	az donya raftan	euph	neutral		生まれる（この世に来る）			enwikt		source-def		
+به سیم آخر زدن		feeling	neutral		ぶちきれる；かっとなって手がつけられなくなる（最後の線につなぐ）			enwikt		source-def		
+بی چشم و رو	bi cheshm o ru	people	neutral		恩知らず（目も顔もない）			enwikt		source-def		
+بی گدار به آب زدن	bi godar be ab zadan	people	neutral		よく考えずに無茶をする（浅瀬をさがさずに川に入る）			enwikt		source-def		
+جان سالم به در بردن	jan-e salem be dar bordan	situation	neutral		生きのびる；命びろいする（無事な命を持ち出す）			enwikt		source-def		
+حالت چطوره		situation	neutral		元気？（くだけたあいさつ）			enwikt		source-def		
+حسرت کشیدن	hasrat keshidan	feeling	neutral		あこがれる；くやむ（ため息をつくほどほしがる）			enwikt		source-def		
+خودکشی از ترس مرگ	khod-koshi az tars-e marg	situation	neutral		少しずつ悪くなる状況で、追いつめられた人がとる、危なくて最初から失敗が決まっている行動（死がこわくて自殺する）			enwikt		source-def		
+خوره	khordan	feeling	neutral		（趣味などに）とりつかれること；熱中（ハンセン病）			enwikt		source-def		
+دست مریزاد		situation	neutral		よくやった！；おみごと！（手がふるえませんように）			enwikt		source-def		
+دست و پای خود را گم کردن		feeling	neutral		あわてて、どうしていいかわからなくなる（手足をなくす）			enwikt		source-def		
+دل به دریا زدن	del be darya zadan	feeling	neutral		思い切って危ないことをする（心を海に投げる）			enwikt		source-def		
+دل را از عزا درآوردن	shekam ra az aza dar-avordan	feeling	neutral		おなかいっぱい食べる（心を喪から出す）			enwikt		source-def		
+دو تا هندوانه را با یک دست برداشتن	se ta	situation	neutral		むずかしいことを二つ同時にしようとする（片手でスイカを二つ持つ）			enwikt		source-def		
+رجز		people	neutral		自慢；大きなことを言うこと			enwikt		source-def		
+روزی از روزها	ruzi az ruz-ha	situation	neutral		むかしむかし（昔話のはじめ。「日々の中のある日」）			enwikt		source-def		
+روزی روزگاری	ruzi ruzegari	situation	neutral		むかしむかし（昔話のはじめ）			enwikt		source-def		
+روی سگ کسی را بالا آوردن	ru-ye sag-e kasi ra bala avordan	rude	rude		人をぶちきれさせる；ひどく怒らせる（その人の犬の面を引き出す）			enwikt		source-def		
+ریشه دواندن	rishe davandan	situation	neutral		根をはる；定着する			enwikt		source-def		
+سر آمدن	sar amadan	situation	neutral		終わる；期限が切れる			enwikt		source-def		
+سر کیسه را شل کردن	sar-e kise ra shol kardan	people	neutral		お金をもっと気前よく使う（財布のひもをゆるめる）			enwikt		source-def		
+سنگ تمام گذاشتن	sang-e tamam gozashtan	situation	neutral		完ぺきに仕上げる（完全な石をおく）			enwikt		source-def		
+سوختن	swhtn	feeling	neutral		苦しむ；（計画やチャンスが）だめになる（燃える）			enwikt		source-def		
+عزیزم	azizam	feeling	neutral		（呼びかけ）あなた；ねえ（「私の大事な人」）			enwikt		source-def		
+لیلی زن بود یا مرد	leyli zan bud ya mard	people	neutral		（長い話を聞いたあとで）全然わかっていない（ライラは女だったか男だったか）			enwikt		source-def		
+مار در آستین پروراندن	mar dar astin parvaresh dadan	people	neutral		恩をあだで返す人を育てる（そでの中でヘビを育てる）			enwikt		source-def	بدگهریرا یاری دادن.	dk:3:1385
+هرچه بادا باد	harche bada bad	situation	neutral		なるようになれ；どうにでもなれ			enwikt		source-def		
+هوای کسی را داشتن	hava-ye kasi ra dashtan	people	neutral		人の味方をする；支える（その人の空気を持つ）			enwikt		source-def		
+پاک دل	pak dil	people	neutral		心がきれいで正直な人			enwikt		source-def		
+پر و پاچه	par o pache	body	neutral		（口語）足（人の足をくだけて言う）			enwikt		source-def		
+پرنده پر نمی‌زد	parande par ne-mi-zad	situation	neutral		人っ子ひとりいない（鳥一羽はばたかなかった）			enwikt		source-def		
+چانه کسی گرم شدن		body	neutral		長々としゃべり続ける（あごがあたたまる）			enwikt		source-def		
+کارد و پنیر		people	neutral		正反対でまったくちがうもの；かたき同士（ナイフとチーズ）			enwikt		source-def		
+کلک کسی را کندن	kalak-e kasi ra kandan	people	neutral		人を片づける；追いはらう（その人のずるさをけずり取る）			enwikt		source-def		
+گل و بلبل	gol o bolbol	situation	neutral		（皮肉）うわべだけいいことばかり（花とナイチンゲール）			enwikt		source-def		
+یک تیر و دو نشان	yek tir o do neshan	situation	neutral		一石二鳥（一本の矢で二つの的）			enwikt		source-def		
+یکی بود یکی نبود	yeki bud yeki nabud	situation	neutral		むかしむかし（あった、なかった）			enwikt		source-def		
+به سرای باقی شتافتن	be saray-e baghi shetaftan	euph	neutral		（遠回し）亡くなる（永遠の家へいそぐ）			enwikt		source-def		
+رفتگان	raftegan	euph	neutral		（遠回し）亡くなった人たち			enwikt		source-def		
+فوت کردن		euph	neutral		（遠回し）亡くなる（もとは「息をふきかける」）			enwikt	jm:2856718/逝く	source-def		
+نزدیکی	nazdiki	euph	neutral		（遠回し）性的な関係（「近さ」）			enwikt		source-def		
+کسالت		euph	neutral		（遠回し）病気；体調が悪いこと（「だるさ」）			enwikt		source-def		
+آب از آتش بیرون آوردن/آب از آتش کشیدن/ آب از آهن کشیدن/ آب از آهن جدا کردن		situation	neutral					wq		none	کار ناممکن کردن.	wq
+آب از آسیا افتادن/ آب‌ها از آسیاب ریختن		situation	neutral					wq		none	پس از ناآرامی خوابیدن دست به کار شدن	wq
+آب از دریا بخشیدن/ آب حمام تعارف کردن		situation	neutral					wq		none		
+چیزی بی‌ارزش را از مال دیگران بخشیدن و منت گذاشتن		situation	neutral					wq		none		
+آب از دهانش سرازیر شدن/چکیدن		situation	neutral					wq		none	شیفته و فریفتهٔ چیزی شدن	wq
+آب از سر تیره بودن/آب از بند تیره بودن		body	neutral					wq		none	از ریشه خراب و از اصل معیوب بودنِ چیزی	wq
+از آب گل آلود ماهی می‌گیرد/گرفتن		situation	neutral					wq		none		
+از ترس عقرب جراره به مار غاشیه پناه بردن		situation	neutral					wq		none		
+خانه گدا گوشت بار گذاشتن		situation	neutral					wq		none		
+خر کریم را نعل کردن		situation	neutral					wq		none		
+سودای خام پختن		situation	neutral					wq		none		
+سنگ دیگران را به سینه زدن		situation	neutral					wq		none		
+کباب پخته نگردد مگر به گردیدن		situation	neutral					wq+dk:3:1189		none		
+کبک در چنگ باز خفتن		situation	neutral					wq		none		
+نه پیر را برای خر خریدن بفرست نه جوان را برای زن گرفتن		situation	neutral					wq+dk:4:1846		none		
+کهن جامهٔ خویش پیراستن / به از جامهٔ عاریّت خواستن		situation	neutral					wq		none	با کم‌وبیش خود ساختن و نیازنگرفتن از دیگران	wq
+چشما گذاشتن برای دیدن کونم برای ریدن		rude	rude					wqisf		none		
+چُلوصَفی اَفتَوَر مگَه تو قال دری		situation	neutral					wqkh		none	کنایه از کسی که خودش معایب فراوان دارد و عیوب دیگران را می شمارد.	wqkh
+آب از دهان سرازیر شدن		body	neutral					dk:1:2		none	بی‌نهایت شیفتهٔ چیزی گشتن.	dk:1:2
+آب از سر گذشتن		body	neutral					dk:1:2		none	بدبختی بمنتهی رسیدن.	dk:1:2
+آب از کسی گشادن		situation	neutral					dk:1:2		none	اعانت و یاری از طرف کسی حاصل آمدن.	dk:1:2
+آب با غربال پیمودن		situation	neutral					dk:1:3		none	کاری عبث کردن.	dk:1:3
+آب به دهان آوردن		body	neutral					dk:1:3		none	رغبتی مفرط به چیزی پیدا کردن.	dk:1:3
+آب بر آتش زدن		situation	neutral					dk:1:3		none	فتنهٔ را نشاندن، غمی را تسلی دادن.	dk:1:3
+آب بر آسمان انداختن		situation	neutral					dk:1:3		none	بسیار خشمگین شدن.	dk:1:3
+آب به روی کار آوردن		situation	neutral					dk:1:4		none	امری را ترقی دادن، کاریرا رونق بخشیدن.	dk:1:4
+آب بریسمان بستن		situation	neutral					dk:1:4		none	کاری بیهوده کردن. بامری غیر ممکن دست زدن.	dk:1:4
+آب بغربال پیمودن		situation	neutral					dk:1:4		none	عملی بی‌فایده کردن، بأمری ممتنع عزم نمودن.	dk:1:4
+آب بهاون کوفتن		situation	neutral					dk:1:5		none	بأمری غیر منتج مشغول شدن.	dk:1:5
+آب پاکی بدست کسی ریختن		situation	neutral					dk:1:5		none	بالمره او را از امری ناامید کردن.	dk:1:5
+آب در جگر نداشتن		body	neutral					dk:1:6		none	بی‌اندازه فقیر بودن.	dk:1:6
+آب در جوی داشتن		situation	neutral					dk:1:6		none	صاحب بختی مقبل و روزگاری مساعد بودن.	dk:1:6
+آب در چیزی بستن		situation	neutral					dk:1:6		none	مالی را باسراف و تبذیر خرج کردن.	dk:1:6
+آب در چیزی کردن		situation	neutral					dk:1:7		none	غش و دغل در آن به کار بردن.	dk:1:7
+آب در دهان خشک شدن		body	neutral					dk:1:7		none	بسیار متعجب گشتن.	dk:1:7
+آب در دهان کسی گشتن		body	neutral					dk:1:7		none	زیاده خواستار چیزی شدن.	dk:1:7
+آب در دیده نداشتن		situation	neutral					dk:1:7		none	بی‌شرم بودن.	dk:1:7
+آب در شیر داشتن		situation	neutral					dk:1:8		none	غش کردن. منافق بودن.	dk:1:8
+آب در شکر داشتن		situation	neutral					dk:1:8		none	دایم بر هزال افزون.	dk:1:8
+آب در غربال کردن		situation	neutral					dk:1:8		none	بمحال و سفه پرداختن.	dk:1:8
+آب در گوش کسی کردن		body	neutral					dk:1:8		none	در سودا کسی را فریفتن.	dk:1:8
+آب در هاون سائیدن		situation	neutral					dk:1:8		none	آب در هاون سودن. آب در هاون کوفتن. کاری بیهوده کردن.	dk:1:8
+آب دریا بکیل پیمودن		situation	neutral					dk:1:8		none	مرتکب عبثی شدن.	dk:1:8
+آب دیزیرا « 2 » افزودن		situation	neutral					dk:1:9		none	چیزی بر ما حضر افزودن.	dk:1:9
+آب را آب کشیدن		situation	neutral					dk:1:9		none	بنهایت رعایت قواعد صحی کردن.	dk:1:9
+آب رفته بجوی آمدن		situation	neutral					dk:1:10		none	شوکت و اعتباری پس از زوال برگشتن.	dk:1:10
+آب روشن داشتن		situation	neutral					dk:1:11		none	عزیز و محترم بودن.	dk:1:11
+آب زیر پوست کسی رفتن		body	neutral					dk:1:11		none	بعد از هزالی اندک فربه شدن، پس از فقری مالی کم بدست کردن.	dk:1:11
+آب عمان نوباوه آوردن		situation	neutral					dk:1:12		none	جهانگشای جوینی. رجوع بزیره بکرمان بردن شود.	dk:1:12
+آب ندیده موزه کشیدن		situation	neutral					dk:1:14		none	کاریرا پیش از رسیدن وقت آن کردن.	dk:1:14
+آبها از آسیاها افتادن		situation	neutral					dk:1:14		none	پس از هیاهو و هنگامهٔ سکونت و آرامش پیدا شدن.	dk:1:14
+آجیل کسی کوک بودن		situation	neutral					dk:1:18		none	اسباب معاش او از هر جهت و بیشتر از حیث غذا به خوبی فراهم بودن	dk:1:18
+آستین بر زدن		situation	neutral					dk:1:33		none	با عزمی جزم بکاری شروع کردن.	dk:1:33
+آسیا به خون گشتن		body	neutral					dk:1:35		none	نفوس کثیری مقتول شدن.	dk:1:35
+آفتاب به گل اندودن		situation	neutral					dk:1:37		none	حقیقتی روشن را با موانع یا دلایلی ضعیف پوشیدن.	dk:1:37
+آفتاب تا سایه نگذاشتن، آفتاب را تا سایه نگذاشتن		situation	neutral					dk:1:38		none	شتاب کردن، مهلت ندادن.	dk:1:38
+آگنده یال گردیدن		situation	neutral					dk:1:41		none	فربه شدن.	dk:1:41
+آه ار نهاد کسی برآمدن		situation	neutral					dk:1:72		none	بواسطهٔ آگاهی ناگهانی به ضرر و تلفی نهایت غمین یا پشیمان شدن.	dk:1:72
+آه سرد را از دل (یا از دل پر درد) کشیدن		body	neutral					dk:1:73		none	تعبیری سایر و مثلی است، که بجای آه عمیق و طویل کشیدن مستعمل است،	dk:1:73
+آهو گردانی کردن		situation	neutral					dk:1:76		none	مانند نخجیر در شکار جرگه، امور را بنفع و غرض خویش سوق دادن.	dk:1:76
+از آب دیده کسی آسیا گردانیدن		situation	neutral					dk:1:96		none	کسی را بگریستن بسیار ناچار کردن.	dk:1:96
+از آب و گل درآمدن، از آب و گل درآوردن		situation	neutral					dk:1:97		none	به حد مردان رسیدن، یا رسانیدن.	dk:1:97
+از ار بستن		situation	neutral					dk:1:100		none	با عزمی جزم بکاری پرداختن.	dk:1:100
+از این شاخ به آن شاخ پریدن		situation	neutral					dk:1:103		none	برای فرار از ملزم و مجاب‌شدن هرلحظه روی سخن را بسوئی گردانیدن.	dk:1:103
+از باد سبق بردن		situation	neutral					dk:1:103		none	در نهایت شتاب و تندی رفتن.	dk:1:103
+از بام به بام رفتن		situation	neutral					dk:1:104		none	کنایه از کثرت عمران و آبادیست.	dk:1:104
+از بام خواندن و از در راندن		situation	neutral					dk:1:104		none	مانند طفلان یا هر متلون دیگر زمانی چیزیرا خواستن و زمانی کراهت نمودن.	dk:1:104
+از پارو بالا رفتن		situation	neutral					dk:1:109		none	وافر و بسیار بودن.	dk:1:109
+از پر کلاه کسی رد شدن		situation	neutral					dk:1:109		none	بلا و آسیبی نزدیک کسی شدن و صدمه نرسانیدن.	dk:1:109
+از پوست بدرآمدن		body	neutral					dk:1:110		none	بی‌پرده گفتن. راز خویش آشکار کردن.	dk:1:110
+از دو پنج (یا) از دو شش چهاری نیامدن		situation	neutral					dk:1:131		none	اقل مرتبهٔ مقصود حاصل نشدن.	dk:1:131
+از دیده و دندان دادن		body	neutral					dk:1:131		none	بعنف و کره چیزی را دادن.	dk:1:131
+از دیده و دندان کسی کشیدن		body	neutral					dk:1:131		none	بجبر و قسر چیزیرا از کسی ستدن،	dk:1:131
+از ران خود کباب خوردن		situation	neutral					dk:1:132		none	برای جلب لذتی در زیان یا هلاک خویش کوشیدن.	dk:1:132
+از ریگ روغن کشیدن		situation	neutral					dk:1:133		none	گاهی بأمری ممتنع دست یازیدن معنی دهد. چون.	dk:1:133
+از ستارگان ننگ داشتن		situation	neutral					dk:1:134		none	برخود بالیدن.	dk:1:134
+از سیر تا پیاز برای کسی گفتن از سیر تا پیاز از چیزی خبر داشتن		situation	neutral					dk:1:135		none	بجزئیات حکایت کردن. از جملگی آگاه بودن.	dk:1:135
+از شاخی بشاخی پریدن		situation	neutral					dk:1:135		none	بواسطهٔ نقص ادله تغییر جهت بحث دادن.	dk:1:135
+از شب مرکب ساختن		situation	neutral					dk:1:135		none	در تاریکی شب گریختن.	dk:1:135
+از شکر خوشتر به کسی گفتن. از شکر تلختر به کسی نگفتن. از گلشکر تلختر نگفتن		situation	neutral					dk:1:135		none	با شیرین‌تر و با حرمت‌تر صورتی با کسی گفتگو کردن.	dk:1:135
+از عنوان مضمون خواندن. از عنوان نامه مضمون نامه برخواندن		situation	neutral					dk:1:139		none	بسیار ذکی و پیش‌بین بودن.	dk:1:139
+از کشته پشته ساختن		situation	neutral					dk:1:141		none	پشته کوههای کوچک خاکیست و مراد از این تعبیر مثلی، بسیار کشتن باشد	dk:1:141
+از گل نازکتر به کسی نگفتن		situation	neutral					dk:1:143		none	نهایت با مهربانی و ادب با کسی گفتگو کردن.	dk:1:143
+از ناز شکر نخوردن		situation	neutral					dk:1:161		none	نهایت در رغد و سعه بودن.	dk:1:161
+از نال خشک کمر بستن		body	neutral					dk:1:161		none	بناچیزی فریفتن.	dk:1:161
+از هضم رابع گذشتن		situation	neutral					dk:1:165		none	مالی را روزگاری پیش صرف کردن.	dk:1:165
+از یک خم ده رنگ، از یک خم هفت رنگ، از یک خم صد رنگ برآوردن		situation	neutral					dk:1:166		none	بسیار چربدست یا نهایت گربز بودن.	dk:1:166
+استخوان در زخم « 1 »، یا، استخوان لای « 2 » زخم گذاشتن		body	neutral					dk:1:171		none	کاریرا بعمد به طول کشانیدن. گویند قصابیرا استخوان خردهٔ بر پلک خلیده او را بتعب میداشت. لاجرم بکحال شد. کحال او را عشوه میداد و هر روز داروگونهٔ در چشم وی میکرد. و او هر بامداد منی گوشت بمطبخ طبیب میفرستاد.	dk:1:171
+افروشه نان		situation	neutral					dk:1:187		none	کنایه از چیزی بی‌اصل و دروغ است چه افروشه حلوائیست که از آرد و روغن و خرما سازند نه از نان. نقل از تعلیقات حضرت ادیب پیشاووری بر بیهقی.	dk:1:187
+الف از با ندانستن. (یا) الف از با نشناختن		situation	neutral					dk:1:264		none	بسیار نادان بودن.	dk:1:264
+انقوزه در قند خورانیدن		situation	neutral					dk:1:305		none	به صورت و ظاهری نیک کسی را زیان و آسیبی رسانیدن.	dk:1:305
+انگشت بدندان گرفتن		body	neutral					dk:1:306		none	بنشانهٔ حسد یا تعجب انگشت در میان دو دندان نهادن.	dk:1:306
+انگشت بدندان گزیدن		body	neutral					dk:1:307		none	پشیمان شدن.	dk:1:307
+انگشت بر حرف کسی نهادن		body	neutral					dk:1:307		none	گفتهٔ کسی را فرمان نکردن یا بر گفتهٔ کسی اعتراض کردن.	dk:1:307
+انگشت بر دهان ماندن		body	neutral					dk:1:307		none	به نشانهٔ شگفتی انگشت به دهان نهادن.	dk:1:307
+انگشت بشیر زدن		body	neutral					dk:1:307		none	فتنه‌ای و شقاقی را سبب شدن.	dk:1:307
+انگشت خائیدن		body	neutral					dk:1:307		none	پشیمان شدن.	dk:1:307
+انگشتری زنهار دادن		situation	neutral					dk:1:307		none	گویا دادن انگشتری در قدیم بنشانهٔ زنهار پادشاهان را رسمی بوده است.	dk:1:307
+انگشت زینهار برداشتن		body	neutral					dk:1:308		none	با برداشتن انگشت امان خواستن.	dk:1:308
+انگشت‌نما (یا) انگشت‌نمای خلق شدن		body	neutral					dk:1:308		none	ببدی و گاهی بنیکی شهره گردیدن.	dk:1:308
+انگشت نهادن		body	neutral					dk:1:308		none	استخفاف یا اعتراض کردن.	dk:1:308
+ایراد بنی اسرائیلی گرفتن		situation	neutral					dk:1:323		none	خرده‌گیریهای بسیار و نابجا کردن. گویا مراد مثل اشارت به اعتراضاتی است که در امر مائده قوم بنی اسرائیل بموسی و پس از آن به حضرت عیسی علیهما السلام می‌کرده‌اند.	dk:1:323
+این همه لشگر برای کشتن یکتن		situation	neutral					dk:1:340		none	زبان حال حضرت زینب علیها السلام، در شبیه قتل حضرت حسین بن علی علیه السلام.	dk:1:340
+با آب حمام دوست گرفتن (یا) ضیافت کردن		situation	neutral					dk:1:343		none	به چیزی کم‌بها و بی‌ارز بر کسی منت نهادن.	dk:1:343
+بابت « 1 » سر پل بودن (یا) بابت گلخن بودن		body	neutral					dk:1:345		none	به چیزی نیرزیدن.	dk:1:345
+با پنبه سر بریدن		body	neutral					dk:1:346		none	با نرمی و لطف به کسی گزند و آسیب رساندن.	dk:1:346
+با تیغ و کرباس (یا) با تیغ و کفن نزد کسی رفتن		situation	neutral					dk:1:347		none	بالتمام تسلیم فرمان و ارادهٔ او شدن.	dk:1:347
+با خرس بجوال رفتن (یا) با خرس در جوال شدن		situation	neutral					dk:1:349		none	با مردی خشن و ناتراشیده درافتادن.	dk:1:349
+باد از جانبی آمدن		situation	neutral					dk:1:350		none	آغالش و انگیزشی را سبب شدن.	dk:1:350
+باد به بروت افکندن		situation	neutral					dk:1:350		none	اظهار کبر کردن.	dk:1:350
+باد به پشت کسی خوردن		body	neutral					dk:1:350		none	پس از مدتی کاهلی و بیکاری شروع کار بر او گران آمدن.	dk:1:350
+باد به زخم کسی خوردن		situation	neutral					dk:1:351		none	پس از گذشتن جوش و خروش جنگ احساس رنج جراحتی را کردن. مثل را در نظایر این مورد استعمال کنند.	dk:1:351
+باد پیمودن		situation	neutral					dk:1:351		none	کاری عبث و بیهوده کردن.	dk:1:351
+باد در انبان داشتن		situation	neutral					dk:1:351		none	با یافه و گزافی دل خوش داشتن.	dk:1:351
+باد در آستین کسی کردن		situation	neutral					dk:1:351		none	کسی را غره ساختن.	dk:1:351
+باد در چنگ داشتن		situation	neutral					dk:1:352		none	بمحال و باطلی راضی بودن.	dk:1:352
+باد در قفس کردن		situation	neutral					dk:1:352		none	بعملی بیفایده مشغول شدن.	dk:1:352
+باد در کلاه افکندن		situation	neutral					dk:1:352		none	معجب و متکبر شدن.	dk:1:352
+با در آجری پیوند کردن		situation	neutral					dk:1:353		none	با وصلت یا آشنائی و دوستی با توانگران ناگزیر از خرجهای گزاف شدن.	dk:1:353
+باد رنگین کردن		situation	neutral					dk:1:353		none	خودستائی کردن. تفاخر به پدران کردن.	dk:1:353
+با دم گردو شکستن		situation	neutral					dk:1:354		none	نهایت از پیش‌آمدی خرسند بودن،	dk:1:354
+باده خوردن و سنگ بجام انداختن		situation	neutral					dk:1:356		none	پس از تمتع کفران و ناسپاسی نعمتی کردن.	dk:1:356
+بادی در میانه جستن		situation	neutral					dk:1:357		none	زمانی کوتاه بین دو کار فاصله شدن.	dk:1:357
+بار بر خر نهادن		situation	neutral					dk:1:357		none	رخت بربستن، مردن.	dk:1:357
+بار بیشتر در جای کردن		situation	neutral					dk:1:358		none	در شرب و اکل زیاده‌روی کردن.	dk:1:358
+با سوزن چاه کندن		situation	neutral					dk:1:363		none	کاری نهایت سخت و صعب انجام کردن.	dk:1:363
+با شاخ گاو سر را بجنگ انداختن		body	neutral					dk:1:363		none	خود را به تهلکه افکندن.	dk:1:363
+با شیطان تخم کاشتن		situation	neutral					dk:1:365		none	با مردی خبیث و شریر در کاری انبازی کردن.	dk:1:365
+با طناب پوسیدهٔ کسی بچاه افتادن		situation	neutral					dk:1:365		none	با وسائل نامأمون کسی بزیان یا تهلکهٔ گرفتار آمدن.	dk:1:365
+به آب خود بازآمدن		situation	neutral					dk:1:374		none	زیبائی و سلامت رفته را از سر گرفتن.	dk:1:374
+بامید سوزن کلند گم کردن		situation	neutral					dk:1:376		none	در آرزوی ناچیز و بی‌ارزی گرانبهائی را از دست دادن.	dk:1:376
+ببال دیگری پرواز کردن		situation	neutral					dk:1:378		none	با توان و قوت دیگری کاری از پیش بردن.	dk:1:378
+بپای خود بگور رفتن		situation	neutral					dk:1:381		none	اسباب هلاک و زیان خویش را بدست خود فراهم کردن.	dk:1:381
+بتریج قبای کسی برخوردن		situation	neutral					dk:1:384		none	چیزی بر کسی گران و ناگوار آمدن. و تریج در لهجهٔ عامیان امروز همان تریز باشد.	dk:1:384
+بخر خود سوار بودن		situation	neutral					dk:1:394		none	بحقی و بایستهٔ رسیده بودن.	dk:1:394
+به خط رفتن، به خط شدن، در خط شدن، در خط رفتن		situation	neutral					dk:1:395		none	آزرده و خشمگین شدن.	dk:1:395
+بخیه بر روی کار افتادن		situation	neutral					dk:1:397		none	عیب نهانی کاری آشکارا شدن.	dk:1:397
+بدانگ جوی نیرزیدن		situation	neutral					dk:1:399		none	بیقدر و ناچیز بودن.	dk:1:399
+بدست و پای مردن		situation	neutral					dk:1:404		none	بسیار ترسان شدن.	dk:1:404
+بر پشت خفتن		body	neutral					dk:1:416		none	نهایت مطمئن و آسوده‌خاطر بودن.	dk:1:416
+بر خر خود نشاندن (یا) بر خر نشاندن		situation	neutral					dk:1:418		none	کار زشت کسی را کیفر دادن، بیشی‌جوئی را بر جای سزاوار خویش نشانیدن.	dk:1:418
+بر سر غربال بودن		body	neutral					dk:1:421		none	عزیز و محبوب بودن.	dk:1:421
+بر طاق نهادن. بر طاق نسیان نهادن. ترک گفتن		situation	neutral					dk:1:422		none	یکباره فراموش کردن.	dk:1:422
+بر یخ حوالت کردن، بر یخ نوشتن		situation	neutral					dk:1:430		none	قطع امید کردن.	dk:1:430
+بز گرفتن		situation	neutral					dk:1:433		none	در استعمال امروزی بمعنی ارزان خریدن چیزی گران‌بهاست چون فروشنده از قیمت آن بی‌خبر باشد. و از امثلهٔ ذیل چیزی قریب به این معنی یا مطلق فریفتن مفهوم	dk:1:433
+بشیشهٔ تهی در خواب کردن		situation	neutral					dk:1:444		none	فریب دادن.	dk:1:444
+بطپانچه روی خود سرخ داشتن		situation	neutral					dk:1:445		none	با فقر و تنگدستی صورت ظاهر سامان خود را به تعفف چون توانگران آراستن.	dk:1:445
+بعشق شیطان در چاه چهل ذرعی افعی گرفتن، بعشق عمر یا معاویه از چاه چهل گزی مار گرفتن		situation	neutral					dk:1:447		none	بدلخواه ناکسی بی‌مزدی، یا با مزدی ناچیز، کاری دشوار و خطیر انجام کردن.	dk:1:447
+بکوچه علی چپ زدن		situation	neutral					dk:1:451		none	با چرب‌زبانی و چالاکی تجاهل کردن یا موضوع گفتار را تغییر دادن.	dk:1:451
+به گوش خر یاسین خواندن		body	neutral					dk:1:455		none	بناشنوائی پند و اندرز گفتن.	dk:1:455
+بمرز خود راه رفتن		situation	neutral					dk:1:464		none	بداشته خود خرسند بودن و به حق دیگران تجاوز نکردن.	dk:1:464
+بند را آب بردن		situation	neutral					dk:1:466		none	عمدهٔ سرمایه از دست رفتن.	dk:1:466
+بنعل و میخ زدن		situation	neutral					dk:1:469		none	مقصود خود را بکنایه در طی سخنان گوناگون جای دادن.	dk:1:469
+بوی خون از گفتار کسی آمدن		body	neutral					dk:1:474		none	سخنانی که گوینده را به هلاکت کشاند یا شنونده را تهدید بمرگ کند، گفتن.	dk:1:474
+بی‌آبی نمودن		situation	neutral					dk:1:481		none	شاید بمعنی ناسپاسی، یا بد لعابی امروز باشد.	dk:1:481
+بی‌ابر باران کردن		situation	neutral					dk:1:483		none	نهایت بهانه‌جو و هنگامه طلب بودن.	dk:1:483
+بیت حوادث		situation	neutral					dk:1:484		none	کنایه از دنیا است.	dk:1:484
+بیضه در کلاه شکستن		situation	neutral					dk:1:488		none	رسوا کردن. عیب کسی را فاش کردن. حیله‌ای را آشکار کردن.	dk:1:488
+بیک روی در دو محراب بودن		situation	neutral					dk:1:490		none	منافق و دورو بودن.	dk:1:490
+بی‌می خمار کردن		situation	neutral					dk:1:491		none	بی‌رسانیدن لذتی المی را سبب شدن. بی‌راحتی رنجی رسانیدن.	dk:1:491
+بینی به دیوار آمدن		body	neutral					dk:1:492		none	ناامید شد.	dk:1:492
+پا در کفش کسی کردن		body	neutral					dk:1:494		none	دخالت در کار کسی کردن. از کسی بد گفتن.	dk:1:494
+پا در هوا گفتن		body	neutral					dk:1:494		none	دعاوی بی‌بینه و دلیل کردن.	dk:1:494
+پا در یک کفش کردن		body	neutral					dk:1:494		none	لجاج و اصرار در کاری ورزیدن.	dk:1:494
+پا روی حق گذاشتن		body	neutral					dk:1:496		none	انکار حقیقی یا دربایستی کردن.	dk:1:496
+پاشنه دهن را کشیدن		body	neutral					dk:1:497		none	دشنام و سقط فراوان گفتن.	dk:1:497
+پاشنه‌های کسی را کشیدن		situation	neutral					dk:1:497		none	بکاری تهییج و ترغیب کردن.	dk:1:497
+پای از خط بیرون نهادن		situation	neutral					dk:1:498		none	نافرمانی کردن.	dk:1:498
+پایی در پیش و پایی بازپس داشتن		situation	neutral					dk:1:500		none	دودل و مردد بودن.	dk:1:500
+پته‌اش روی آب افتادن		situation	neutral					dk:1:500		none	رسوا شدن. رازش آشکار گردیدن.	dk:1:500
+پرسان پرسان بکعبه بتوان رفتن		situation	neutral					dk:1:502		none	برای یافتن جائی دانستن و شناختن ضرور نیست میتوان پرسید و رسید. پرسان‌پرسان میروند هندستان.	dk:1:502
+پر افکندن		situation	neutral					dk:1:503		none	مانده و عاجز شدن.	dk:1:503
+پشت چشم نازک کردن		body	neutral					dk:1:508		none	کبر و ناز نمودن.	dk:1:508
+پشت دست خائیدن		body	neutral					dk:1:508		none	بسیار پشیمان شدن.	dk:1:508
+پشت دست داغ کردن		body	neutral					dk:1:508		none	با خود ملتزم شدن که بار دیگر فلان کار نکند.	dk:1:508
+پشت دست گزیدن		body	neutral					dk:1:508		none	پشیمان شدن.	dk:1:508
+پشت گرمی، پشت‌گرم شدن، پشت‌گرمی به چیزی داشتن		body	neutral					dk:1:508		none	به تکیه‌گاه و پشتیبانی دل قوی داشتن.	dk:1:508
+پشت گوش انداختن		body	neutral					dk:1:509		none	اطاعت یا اجرای فرمان و کاریرا بتأخیر افکندن.	dk:1:509
+پشک (یا) پشکل داخل مویز کردن		situation	neutral					dk:1:509		none	بایستی و ناچیزی خود را در رسته و ردیف بزرگان بشمار آوردن.	dk:1:509
+پلیته برتر کردن		situation	neutral					dk:1:511		none	مدعا زیاده کردن.	dk:1:511
+پنبه در گوش نهادن		body	neutral					dk:1:512		none	خود را بصمم و کری زدن. گران‌گوشی نمودن.	dk:1:512
+پنبه لحاف کهنه باد دادن		situation	neutral					dk:1:512		none	با ذلت و فقر خویش بآباء موسر خود بالیدن.	dk:1:512
+پنج نوبت زدن		situation	neutral					dk:1:512		none	نوبت، نواختن کوس و نقاره و امثال آن بر در پادشاهانست که در هر روز پنج هنگام مینواخته‌اند. و از تعبیر مثلی اقتدار و سروری داشتن اراده کنند.	dk:1:512
+پوست سگ بر وی کشیدن		body	neutral					dk:1:515		none	برای پیشرفت مقصدی نیک یا بد نهایت ابرام کردن.	dk:1:515
+پوستین بگازر دادن		situation	neutral					dk:1:515		none	بهلاک و تباهی و تلف دادن.	dk:1:515
+پوستین کردن		situation	neutral					dk:1:516		none	گویا بمعنی عیب‌جوئی یا ملامت کردن باشد.	dk:1:516
+پوستین کسی دریدن		situation	neutral					dk:1:516		none	به سختی و شدت بد کسی گفتن.	dk:1:516
+پول بی‌زبان را بآدم زباندار دادن		body	neutral					dk:1:516		none	چون وامی به کسی دهند و او در ادای آن تعلل ورزد گویند. پول بی‌زبان را بآدم زباندار دادم.	dk:1:516
+پهنای گلیم را به کسی نمودن		situation	neutral					dk:1:518		none	کیفر و بادافراه دادن.	dk:1:518
+پهن پا زدن		body	neutral					dk:1:518		none	پهن یا پهین در تداول امروزی سرگین اسب و استر و درازگوش باشد و از مثل بیکار و بی‌شغل بودن کسی را اراده کنند.	dk:1:518
+پیراهن قبا کردن		situation	neutral					dk:1:520		none	چاک و گریبان جامه را در مصیبت و دردی تا بپای دریدن.	dk:1:520
+پی قوطی بگیر بنشان فرستادن		situation	neutral					dk:1:525		none	چون مادر مشغول کاری باشد و کودک خردسال او با گریه یا بازیگوشی او را از کار بازدارد مادر او را با طاق یا خانهٔ دیگر فرستاده گوید برو قوطی بگیر بنشان را بیاور. طفل چون معنی این جمله نداند برود و پیغام بگوید.	dk:1:525
+پی گم کردن		situation	neutral					dk:1:525		none	پی رد و ایز و اثر است.	dk:1:525
+پیل بر نردبان بردن		situation	neutral					dk:1:525		none	قصد امری ممتنع کردن.	dk:1:525
+پیمانه پر شدن		situation	neutral					dk:1:526		none	شکیبائی بپایان آمدن. اجل به رسیدن.	dk:1:526
+پیه گرگ مالیدن		situation	neutral					dk:1:527		none	عوام گمان کنند چون بر تن یا جامهٔ کسی پیه گرگ مالند از نظرها افتد و منفور دلها شود.	dk:1:527
+تخته از سر گرفتن		body	neutral					dk:1:542		none	کاری مانند درس و مشق خط و غیره را به علت غلط و خبطی از نو و دوباره کردن.	dk:1:542
+تخته بر سر استاد زدن		body	neutral					dk:1:542		none	بیشتر، بطعنه و طنز، از استاد خود بهتر عملی بد را دانستن	dk:1:542
+تخم در شوره افشاندن		situation	neutral					dk:1:542		none	رنجی نه در جای خویش بردن.	dk:1:542
+تخم لغ در دهان کسی شکستن		body	neutral					dk:1:543		none	بنوید گونهٔ کسی را بطمع خام انداختن.	dk:1:543
+ترب و شلغم در مالی کاشتن		situation	neutral					dk:1:543		none	بتبذیر در مصارف بیهوده خرج کردن.	dk:1:543
+ترمزش را پیچیدن		situation	neutral					dk:1:546		none	با تهدید و تخویفی او را از کاری بازداشتن.	dk:1:546
+تسمه از پشت کسی یا از گردهٔ کسی کشیدن		body	neutral					dk:1:547		none	رنج یا هراسی بسیار را سبب شدن.	dk:1:547
+تکهٔ بزرگش گوشش شدن		situation	neutral					dk:1:549		none	بقطعات کوچک پاره‌پاره گردیدن.	dk:1:549
+تیر از کمان رفتن		situation	neutral					dk:1:569		none	وقت تدارک امری گذشتن.	dk:1:569
+کار پخته کردن		situation	neutral					dk:3:1174		none	تیار و بسامان کردن.	dk:3:1174
+کار چون زر شدن		situation	neutral					dk:3:1174		none	پخته و بسامان و بدلخواه شدن.	dk:3:1174
+کار چون نگار بودن (یا) شدن		situation	neutral					dk:3:1174		none	بکمال منتظر رسیدن.	dk:3:1174
+کاسهٔ چکنم در دست داشتن		body	neutral					dk:3:1183		none	همیشه مردد و همیشه از بخت شاکی بودن.	dk:3:1183
+کاسه و کوزه را بسر کسی شکستن		situation	neutral					dk:3:1184		none	با بی‌گناهی او، همهٔ تقصیرها را به دو نسبت کردن.	dk:3:1184
+کاظم آقا را کوظم آقا خواندن		situation	neutral					dk:3:1185		none	چیزها را خلط کردن.	dk:3:1185
+کام کسی خاریدن		situation	neutral					dk:3:1187		none	میلی مفرط به چیزی داشتن. خاریدن در معنی لازم استعمال شده است.	dk:3:1187
+کان بگوهر شدن (یا) کان بگوهر رسیدن		situation	neutral					dk:3:1187		none	بمطلوب و مراد نایل آمدن.	dk:3:1187
+کاه بر دهان گرفتن		body	neutral					dk:3:1188		none	عملی بعلامت زنهارخواهی است که در هندوستان مرسوم بوده.	dk:3:1188
+کاه پارینه بباد دادن		situation	neutral					dk:3:1188		none	خودفروشی را از اعتبار و دولت گذشته سخن گفتن.	dk:3:1188
+کاه پوسیده باد دادن		situation	neutral					dk:3:1188		none	بدولتی گذشته فخر آوردن.	dk:3:1188
+کچه گل کردن		situation	neutral					dk:3:1195		none	رازی آشکار شدن.	dk:3:1195
+کردی خوردی زندگی کردن		situation	neutral					dk:3:1199		none	پس‌انداز و ذخیره‌ای نداشتن.	dk:3:1199
+کره‌ها را روغن کردن		situation	neutral					dk:3:1201		none	در عهد یکی از پادشاهان صفوی هزار من کره برسم خراج بر دیهی آمنه نام (در دو فرسخی تبریز) نوشتند.	dk:3:1201
+کفش و عصای آهنین کردن و دنبال کسی رفتن		situation	neutral					dk:3:1221		none	اشاره: کفش از آهن ساخت تیرت وز پی بدخواه رفت. کاتبی.	dk:3:1221
+کلاه بسر کسی گذاشتن		situation	neutral					dk:3:1224		none	گول کردن. فریفتن.	dk:3:1224
+کلاهش پشم نداشتن		situation	neutral					dk:3:1225		none	مهابتی نداشتن (؟) نیازمند بودن (؟)	dk:3:1225
+کلاهشرا پس معرکه گذاشتن		situation	neutral					dk:3:1225		none	مغلوب کردن. بی‌بهره کردن.	dk:3:1225
+کلاه شرعی ساختن (یا) سرش گذاشتن		situation	neutral					dk:3:1225		none	نامشروعی را بحیل صورت شرعی دادن،	dk:3:1225
+کلاه کسی را برداشتن		situation	neutral					dk:3:1225		none	مالشرا با قصد عدم اداء به قرض گرفتن.	dk:3:1225
+کم چیزی یا کسی گرفتن، یا گفتن		situation	neutral					dk:3:1234		none	آن را به چیزی نشمردن.	dk:3:1234
+کوچه غلط دادن		situation	neutral					dk:3:1240		none	اغراء و اضلال کردن.	dk:3:1240
+کیسه دوختن. کیسه برای چیزی (یا) برای کسیه دوختن		situation	neutral					dk:3:1258		none	طمع بستن.	dk:3:1258
+کیک در شلوار کسی افتادن یا افکندن		situation	neutral					dk:3:1260		none	مشوش و شوریده و هراسان شدن یا کردن.	dk:3:1260
+کیکش نگزیدن		situation	neutral					dk:3:1260		none	اصلا متألم و متأثر نشدن.	dk:3:1260
+گاو بچرم اندر بودن		situation	neutral					dk:3:1263		none	پایان کار آشکار نبودن.	dk:3:1263
+گربه در انبان داشتن، گربه در انبان فروختن		situation	neutral					dk:3:1277		none	نیرنگ به کار داشتن. تدلیس و تلبیس به کار بردن.	dk:3:1277
+گربه در بغل داشتن		situation	neutral					dk:3:1277		none	فسون و نیرنگ آوردن.	dk:3:1277
+گربه شاندن		situation	neutral					dk:3:1278		none	فریفته شدن.	dk:3:1278
+گرد پای حوض گردیدن		situation	neutral					dk:3:1289		none	کنایه از آنست که سردرگم و مبهم در جای بگردد بواسطهٔ ساختن کاری و بدست آوردن مطلبی. برهان.	dk:3:1289
+گردن خاریدن		body	neutral					dk:3:1293		none	مماطله و دفع الوقت کردن.	dk:3:1293
+گرگ باران دیده بودن		situation	neutral					dk:3:1300		none	مجرب و آزموده بودن.	dk:3:1300
+گره بباد زدن		situation	neutral					dk:3:1308		none	عزم کاری ممتنع کردن. قصد امری عبث و بیهوده داشتن.	dk:3:1308
+گره بر آب زدن		situation	neutral					dk:3:1308		none	سخت فسونکار بودن. جادوئی محتال بودن.	dk:3:1308
+گلاب تلخ		situation	neutral					dk:3:1317		none	کنایه از اشک است.	dk:3:1317
+گلوگیر آمدن		situation	neutral					dk:3:1321		none	مایه حسد و بغض شدن.	dk:3:1321
+گلی برای کسی آب گرفتن		situation	neutral					dk:3:1322		none	او را دچار زیانی یا رنجی کردن.	dk:3:1322
+گنبد کردن		situation	neutral					dk:3:1324		none	در حاشیهٔ مثنوی نوشته یعنی جستن.	dk:3:1324
+گنده بغل را چه سود عنبر و لادن		situation	neutral					dk:3:1327		none	میرزا ابو الحسن جلوه.	dk:3:1327
+گوز بر گنبد افشاندن		rude	rude					dk:3:1329		none	کاری بیهوده و عبث کردن.	dk:3:1329
+گوش بدر بودن، گوش بر در داشتن		body	neutral					dk:3:1331		none	انتظار ورود کسی را بردن.	dk:3:1331
+گوش بر فرمان بودن		body	neutral					dk:3:1331		none	مطیع و فرمانبردار بودن.	dk:3:1331
+گوش بریدن		body	neutral					dk:3:1331		none	بمزاح: قرض کردن.	dk:3:1331
+گوش بزنک بودن		body	neutral					dk:3:1331		none	نزول کسی یا حدوث امریرا چشم داشتن.	dk:3:1331
+گوش چهار شدن (یا) چهار کردن		body	neutral					dk:3:1332		none	با نهایت شیفتگی و دقت گوش فرادادن.	dk:3:1332
+گوش خواباندن		body	neutral					dk:3:1333		none	مترقب فرصت مساعد بودن.	dk:3:1333
+گوی از آب برداشتن		situation	neutral					dk:3:1334		none	در جنگ نیزه یا شمشیر نهایت چرب دست بودن.	dk:3:1334
+گوی از میدان ربودن		situation	neutral					dk:3:1334		none	بر دیگران برتری یافتن.	dk:3:1334
+لباده بر گاو نهادن		situation	neutral					dk:3:1362		none	لباده بضم لام بارانی نمدین باشد.	dk:3:1362
+لب برچیدن		body	neutral					dk:3:1362		none	آمادهٔ گریستن شدن.	dk:3:1362
+لبشرا تو گذاشتن		situation	neutral					dk:3:1363		none	تمام یا قسمتی از گفتار را برای مصلحتی مسکوت گزاردن.	dk:3:1363
+لب گزیدن		body	neutral					dk:3:1363		none	نهایت پشیمان شدن.	dk:3:1363
+لنگ انداختن		situation	neutral					dk:3:1370		none	عادتی که برسم آشتی دادن و اصلاح، میان مشت‌زنان و کشتی‌گیران معمول بوده است و تعبیر مثلی بمعنی مطلق میانگی کردن استعمال می‌شود.	dk:3:1370
+لنگر انداختن		situation	neutral					dk:3:1370		none	در جائی تن‌آسانی را دیر ماندن.	dk:3:1370
+لنگی را برهواری پوشیدن		situation	neutral					dk:3:1370		none	با چربدستی و چابکی عیبی را پنهان داشتن.	dk:3:1370
+مادر هفت تا		situation	neutral					dk:3:1383		none	کنایه از سگ است و زنان بزنهای کثیر الاولاد به حسد گویند.	dk:3:1383
+مار در آستین پروردن		situation	neutral					dk:3:1385		none	بدگهریرا یاری دادن.	dk:3:1385
+مازو و نیل در جائی گران شدن		situation	neutral					dk:3:1387		none	کنایه از کثرت سوکواری و عزاداری در جائی باشد.	dk:3:1387
+ما و شمائی در کار نبودن (یا) نماندن		situation	neutral					dk:3:1394		none	نهایت صداقت و یگانگی در میان بودن.	dk:3:1394
+مته بخشخاش گذاشتن		situation	neutral					dk:3:1399		none	خرده نگرش بودن.	dk:3:1399
+مثل آب		situation	neutral					dk:3:1400		none	مطلبی روان و نیک آموخته. چای یا آبگوشت یا خربزهٔ بی‌مزه و مانند آن.	dk:3:1400
+مثل آب اماله		situation	neutral					dk:3:1400		none	درآمد و شدی دایم.	dk:3:1400
+مثل آب‌انبار		situation	neutral					dk:3:1400		none	اصواتی گنگ و بلند.	dk:3:1400
+مثل آب جفت		situation	neutral					dk:3:1400		none	چایی کم‌رنگ.	dk:3:1400
+مثل آب حمام		situation	neutral					dk:3:1400		none	شربتی که در آن سردی باید، گرم.	dk:3:1400
+مثل آب حنا		situation	neutral					dk:3:1400		none	چایی پس آب.	dk:3:1400
+مثل آب دهن مرده		body	neutral					dk:3:1400		none	مرکبی کم‌رنگ.	dk:3:1400
+مثل آب زیپو		situation	neutral					dk:3:1400		none	چیزی سرد و بی‌مزه مانند آبگوشت و چای.	dk:3:1400
+مثل آب سیرابی		situation	neutral					dk:3:1400		none	آبگوشتی کم گوشت و کم چربی.	dk:3:1400
+مثل آب ظرفشوری		situation	neutral					dk:3:1400		none	چایی پس‌آب.	dk:3:1400
+مثل آب کاه		situation	neutral					dk:3:1400		none	چایی کم‌رنگ.	dk:3:1400
+مثل آب کله‌پاچه		body	neutral					dk:3:1400		none	آبگوشتی بد.	dk:3:1400
+مثل آب و آتش		situation	neutral					dk:3:1400		none	دوضد، دو فراهم نیامدنی.	dk:3:1400
+مثل آبی که روی آتش ریزند		situation	neutral					dk:3:1401		none	هر چیز سریع الاثر خاصه دواهای مبرد و جوابهای نومیدکننده.	dk:3:1401
+مثل آتش و پنبه		situation	neutral					dk:3:1401		none	دو جمع نشدنی.	dk:3:1401
+مثل آتش و سپند		situation	neutral					dk:3:1401		none	دو گرد نیامدنی.	dk:3:1401
+مثل آفتاب در رابعهٔ نهار		situation	neutral					dk:3:1402		none	نهایت روشن و آشکار.	dk:3:1402
+مثل اشتر پیر گوش بدرای داشتن		body	neutral					dk:3:1403		none	منتظر فرمان بودن.	dk:3:1403
+مثل اشک چشم		body	neutral					dk:3:1403		none	آب یا روغنی صافی.	dk:3:1403
+مثل انگشت پیچ		body	neutral					dk:3:1405		none	شربتی سطبر و زفت.	dk:3:1405
+مثل انگشت لیشته		body	neutral					dk:3:1405		none	بتمامی عریان. شبیه به: اعری من اصبع، من مغزل، من حیة، من الایم، من الحجر الاسود، من الراحة.	dk:3:1405
+مثل اوایل میر		situation	neutral					dk:3:1405		none	بمزاح: خطی بد.	dk:3:1405
+مثل اینکه مویش را آتش زدند		situation	neutral					dk:3:1406		none	در جائی غفلتا و بی‌آگاهی حاضر گشت.	dk:3:1406
+مثل باد و پشه		situation	neutral					dk:3:1406		none	دو فراهم نیامدنی.	dk:3:1406
+مثل بچه رقاصها		situation	neutral					dk:3:1407		none	با آرایش و پیرایشی قبیح و ناسزاوار.	dk:3:1407
+مثل بچه مکتبی‌ها		situation	neutral					dk:3:1407		none	گریزان از کار. دیرآموز. کند در خواندن.	dk:3:1407
+مثل بچه هوو		situation	neutral					dk:3:1407		none	مکروه، مبغوض، هوو یا هبو، و سنی و ضره باشد.	dk:3:1407
+مثل برزنگی		situation	neutral					dk:3:1407		none	مردی با گردنی سطبر و بروتی انبوه و گنده.	dk:3:1407
+مثل برگ خزان		situation	neutral					dk:3:1407		none	جمع کثیری در مرگامرگی یا جنگ مریض یا مجروح و قتیل افتاده.	dk:3:1407
+مثل برگ بید		situation	neutral					dk:3:1407		none	لرزان، زرد.	dk:3:1407
+مثل بقال هرزه‌بیل		situation	neutral					dk:3:1408		none	آنکه در دکان هیچ ندارد یا از معنائی بنامی خورسند است. از سفرنامهٔ ناصر خسرو.	dk:3:1408
+مثل بنگه لوری (یا) لولی		situation	neutral					dk:3:1409		none	با کالائی آشفته و شوریده	dk:3:1409
+مثل به پخته		situation	neutral					dk:3:1412		none	رخسارهٔ زرد و تیره و باآماس.	dk:3:1412
+مثل بی‌بی افتنگو		situation	neutral					dk:3:1412		none	دخترچهٔ چادر چاقچور کرده.	dk:3:1412
+مثل بید		situation	neutral					dk:3:1412		none	سخت لرزان.	dk:3:1412
+مثل بیل		situation	neutral					dk:3:1412		none	ناخنی ناگرفته و دراز.	dk:3:1412
+مثل پارو قلمی بدتراشیده		situation	neutral					dk:3:1412		none	دندانی بس کلان و دراز.	dk:3:1412
+مثل پارهٔ آجر		situation	neutral					dk:3:1412		none	نان سخت.	dk:3:1412
+مثل پارهٔ سمرقند		situation	neutral					dk:3:1412		none	نهایت شیرین. پاره قسمی حلواست.	dk:3:1412
+مثل پاشنهٔ شتر		situation	neutral					dk:3:1412		none	نانی سیاه و سخت.	dk:3:1412
+مثل پالان		situation	neutral					dk:3:1412		none	جامهٔ سطبر.	dk:3:1412
+مثل پالان خر دجال		situation	neutral					dk:3:1412		none	کاریکه انجامش به دیر و به درازا کشیده است.	dk:3:1412
+مثل پر پرستو		situation	neutral					dk:3:1412		none	سخت سیاه.	dk:3:1412
+مثل پر حواصل		situation	neutral					dk:3:1412		none	سخت سپید.	dk:3:1412
+مثل پرده بر در ماندن		situation	neutral					dk:3:1412		none	راه بدرون نداشتن.	dk:3:1412
+مثل پردهٔ زنبوری		situation	neutral					dk:3:1413		none	پارچهٔ مندرس و سوراخ‌سوراخ.	dk:3:1413
+مثل پر زاغ		situation	neutral					dk:3:1413		none	نهایت سیاه. سخت تاریک.	dk:3:1413
+مثل پر کلاغ		situation	neutral					dk:3:1413		none	گیسویی سخت سیاه. ابروانی با وسمهٔ سیر و تند.	dk:3:1413
+مثل پرگار		situation	neutral					dk:3:1413		none	نهایت آراسته و نیک. کج‌رو. سرگشته.	dk:3:1413
+مثل پسته		situation	neutral					dk:3:1414		none	دهانی خرد. خندان. سرخ و سبز. زنگاری.	dk:3:1414
+مثل پشت خر		body	neutral					dk:3:1414		none	ریش گرگین.	dk:3:1414
+مثل پشت ماهی		body	neutral					dk:3:1414		none	با موجی نرم.	dk:3:1414
+مثل پشکل		situation	neutral					dk:3:1414		none	ریز و خرد. بسیار و ارزان.	dk:3:1414
+مثل پشه و باد		situation	neutral					dk:3:1414		none	دو گرد نیامدنی.	dk:3:1414
+مثل پنبه		situation	neutral					dk:3:1414		none	دستی یا سیبی نرم. گیسوان یا ریشی سفید.	dk:3:1414
+مثل پنجهٔ آفتاب		situation	neutral					dk:3:1414		none	با رخساری بی‌اندازه جمیل.	dk:3:1414
+مثل پنیر		situation	neutral					dk:3:1414		none	ماستی سطبر. چیزی مکروه در شرع. چنان که عامیان گویند گوشت خرگوش مثل پنیر است یعنی مکروه است در صورتی که گویا پنیر شرعا حلال و خرگوش حرام است.	dk:3:1414
+مثل پوست		body	neutral					dk:3:1414		none	کاغذ یا پارچهٔ محکم.	dk:3:1414
+مثل پوست پیاز		body	neutral					dk:3:1414		none	قماش یا جامهٔ نازک و تنک.	dk:3:1414
+مثل پوست خربزه		body	neutral					dk:3:1414		none	کفشی بی‌ساق چون نعلین و صاغری طلاب.	dk:3:1414
+مثل پوست کرگدن		body	neutral					dk:3:1414		none	بسیار سخت.	dk:3:1414
+مثل پول		situation	neutral					dk:3:1415		none	سخت سرخ از آتش یا از تب. خرد شده بقطعات کوچک.	dk:3:1415
+مثل پیاز		situation	neutral					dk:3:1415		none	تو بر تو.	dk:3:1415
+مثل پیاله		situation	neutral					dk:3:1415		none	چشمی گشاده و فراخ.	dk:3:1415
+مثل پیراهن عثمان		situation	neutral					dk:3:1415		none	دستاویز تهمت و شکوی.	dk:3:1415
+مثل پیراهن عمر		situation	neutral					dk:3:1415		none	جامهٔ فراخ و بی‌اندام. مراد از عمر، مجسمه‌ای است که شیعیان در نهم ربیع الاول ساخته میسوختند.	dk:3:1415
+مثل پیل گرمابه		situation	neutral					dk:3:1415		none	صورتی بی‌معنی. نمودی بی‌بود.	dk:3:1415
+مثل پیه		situation	neutral					dk:3:1415		none	روغنی بد. چربی میش یا بز که بدست ماسد. هندوانهٔ سفید و نارس. ریشی پلید که سفید شود، چون ریش خناق یا آبلهٔ فرنگ.	dk:3:1415
+مثل پیه‌دان		situation	neutral					dk:3:1415		none	ساعتی بدکار.	dk:3:1415
+مثل پیه گرگ		situation	neutral					dk:3:1415		none	روغنی تیز.	dk:3:1415
+مثل تاپو		situation	neutral					dk:3:1415		none	با شکمی بزرگ.	dk:3:1415
+مثل تپاله		situation	neutral					dk:3:1416		none	بسیار کاهل و کند. سخت بی‌ارز. بهم چسبیده چون کشمش و قیصی. کسی که چابک نیست.	dk:3:1416
+مثل تپانچه		situation	neutral					dk:3:1416		none	آوازی مهیب و ناگهانی.	dk:3:1416
+مثل تگرگ		situation	neutral					dk:3:1417		none	تیرها یا گلوله‌های پران و بسیار. آبی سخت سرد.	dk:3:1417
+مثل تنگ بلور		situation	neutral					dk:3:1417		none	تنی سپید با فربهی میانه.	dk:3:1417
+مثل تنگ طلا		situation	neutral					dk:3:1417		none	طالبی و یا گرمکی خوب. تنی با اعضائی موزون.	dk:3:1417
+مثل توبرهٔ گداها		situation	neutral					dk:3:1417		none	مخلوطی از چیزهای گوناگون.	dk:3:1417
+مثل توپ		situation	neutral					dk:3:1417		none	آوازی بلند. تنی فربه با گوشتی محکم و پیچیده.	dk:3:1417
+مثل تیشهٔرو به خود		situation	neutral					dk:3:1419		none	آنکه همهٔ نفع‌ها را برای خود خواهد.	dk:3:1419
+مثل جبه خانه		situation	neutral					dk:3:1420		none	خانهٔ پر از اسباب. گمان میکنم اصل کلمهٔ جبه خانه و جباخانه جیبه خانه باشد	dk:3:1420
+مثل جگر زلیخا		body	neutral					dk:3:1420		none	رنگی سرخ و تیره در قماش.	dk:3:1420
+مثل جگر سیاه		body	neutral					dk:3:1420		none	زبانی یا لبی از سرخی بسیاهی گرائیده چنان که در امراض دموی.	dk:3:1420
+مثل چادر سفید		situation	neutral					dk:3:1421		none	درختهای انبوه با گلهای سپید.	dk:3:1421
+مثل چاروادارها		situation	neutral					dk:3:1421		none	آنکه لقمه‌های بزرگ بردارد.	dk:3:1421
+مثل چاه ویل		situation	neutral					dk:3:1421		none	که هیچ چیز او را بسنده نباشد. که با هیچ چیز سیر نشود. و ویل نام چاهی در دوزخ است و همان است که در جواب هل امتلات؟ - هل من مزید گوید.	dk:3:1421
+مثل چراغ		situation	neutral					dk:3:1421		none	خوشهٔ انگوری درخشان.	dk:3:1421
+مثل چراغ دزدان		situation	neutral					dk:3:1421		none	کم نور.	dk:3:1421
+مثل چراغ سوختن		situation	neutral					dk:3:1421		none	درخشان بودن.	dk:3:1421
+مثل چرم، گوشت نپخته		situation	neutral					dk:3:1421		none	پارچهٔ محکم و سخت.	dk:3:1421
+مثل چرم گاو		situation	neutral					dk:3:1421		none	نانی مانده. گوشت یا بادنجانی نپخته.	dk:3:1421
+مثل چرم همدان		situation	neutral					dk:3:1422		none	نانی شب مانده و بائت.	dk:3:1422
+مثل چشم آهو		body	neutral					dk:3:1422		none	چشمی شهلا.	dk:3:1422
+مثل چشم ترکان		body	neutral					dk:3:1422		none	تنگ، ضیق	dk:3:1422
+مثل چشم خروس، سرخ		body	neutral					dk:3:1422		none	لعل رنگ.	dk:3:1422
+مثل چشم مور		body	neutral					dk:3:1422		none	سخت تنگ.	dk:3:1422
+مثل چل بندر قاصها		situation	neutral					dk:3:1422		none	جامه‌هائی بلند و کوتاه بر روی یکدیگر پوشیده که زبرین کوتاه‌تر. از زیرین باشد.	dk:3:1422
+مثل چلچله باد می‌خورد		situation	neutral					dk:3:1422		none	بمزاح هیچ نمیخورد. و	dk:3:1422
+مثل چنار		situation	neutral					dk:3:1422		none	بالائی بلند، همه تن دست.	dk:3:1422
+مثل چنگل باز		situation	neutral					dk:3:1423		none	موئی پیچان.	dk:3:1423
+مثل چوب خشگ		situation	neutral					dk:3:1423		none	دهانی بی‌رطوبت. بدنی بی‌حرکت. تنی لاغر.	dk:3:1423
+مثل چیت		situation	neutral					dk:3:1424		none	پیراهن و یا پارچهٔ سفید: چپارشده از بسیاری فضلهٔ کیک و غیره.	dk:3:1424
+مثل چین قبا درهم افتادن		situation	neutral					dk:3:1424		none	با هم دست بگریبان شدن.	dk:3:1424
+مثل حلقهٔ میم		situation	neutral					dk:3:1426		none	مضیق، تنگ.	dk:3:1426
+مثل خاتون پنجره		situation	neutral					dk:3:1426		none	زنی بی‌حیا. زنی که بعجله و سرعت سخن گوید. زنی با چهرهٔ آبله‌ناک.	dk:3:1426
+مثل خانهٔ جولاه و مگس		situation	neutral					dk:3:1427		none	جایی بیمناک. مهلکه.	dk:3:1427
+مثل خر آسیا		situation	neutral					dk:3:1428		none	در کار و تعب همیشگی.	dk:3:1428
+مثل خر بر یخ ماندن		situation	neutral					dk:3:1429		none	بیش جنبیدن نتوانستن.	dk:3:1429
+مثل خرچنگ قورباغه		situation	neutral					dk:3:1429		none	خطی بد.	dk:3:1429
+مثل خر دجال		situation	neutral					dk:3:1429		none	آنکه گاه رفتن جمعی غوغاگونه بدنبال دارد.	dk:3:1429
+مثل خر زخمی		situation	neutral					dk:3:1431		none	با ریش و جراحتی بسیار.	dk:3:1431
+مثل خرگوش		situation	neutral					dk:3:1431		none	گاهی ماده گاهی نر.	dk:3:1431
+مثل خروس بی‌محل		situation	neutral					dk:3:1431		none	آنکه سخن نه بجای گوید و خواهش نه بوقت کند.	dk:3:1431
+مثل خروس جنگی		situation	neutral					dk:3:1431		none	هنگامیکه جو، غوغاطلب.	dk:3:1431
+مثل خریکه بنعلبند بیند		situation	neutral					dk:3:1431		none	با نظری خشمگین.	dk:3:1431
+مثل خط میر		situation	neutral					dk:3:1432		none	خط یا هر چیز خوب.	dk:3:1432
+مثل خواب به یاد آمدن		situation	neutral					dk:3:1433		none	بسیار مبهم چیزی را بخاطر داشتن.	dk:3:1433
+مثل دانه بر تابه		situation	neutral					dk:3:1434		none	ناشکیبا، بی‌قرار.	dk:3:1434
+مثل دبهٔ روغن چراغ		situation	neutral					dk:3:1435		none	بسیار شوخگن.	dk:3:1435
+مثل در شاهوار		situation	neutral					dk:3:1435		none	دندان‌هائی سخت سپید و به اندازه. الفاظی گزیده.	dk:3:1435
+مثل دست خر		body	neutral					dk:3:1435		none	به طنز، بچهٔ قنداقی در بغل.	dk:3:1435
+مثل دستگاه کفشگران		situation	neutral					dk:3:1436		none	بسیار پریشان.	dk:3:1436
+مثل دستهٔ گل		situation	neutral					dk:3:1436		none	کودکی پاکیزه.	dk:3:1436
+مثل دلو حاج میرزا آقاسی		situation	neutral					dk:3:1436		none	یکی در درون و یکی بیرون.	dk:3:1436
+مثل دوال پا		body	neutral					dk:3:1436		none	خود را به دیگری پیچنده.	dk:3:1436
+مثل دو بادام در پوستی		situation	neutral					dk:3:1436		none	نهایت صدیق. تنگ در آغوش یکدیگر.	dk:3:1436
+مثل دو طفلان مسلم		situation	neutral					dk:3:1437		none	غریب، مظلوم.	dk:3:1437
+مثل دیگ		situation	neutral					dk:3:1437		none	ظرفی سیاه.	dk:3:1437
+مثل دیگ بر آتش		situation	neutral					dk:3:1437		none	جوشان، خروشان.	dk:3:1437
+مثل دیوار گوشتی		situation	neutral					dk:3:1438		none	حاجب ماوراء.	dk:3:1438
+مثل روغن چراغ		situation	neutral					dk:3:1440		none	سرکنگبین یا شربتی دیگر که روشنی در آن مطلوب است، تیره و کدر.	dk:3:1440
+مثل ریگ		situation	neutral					dk:3:1440		none	به فراوانی.	dk:3:1440
+مثل زردچوبه		situation	neutral					dk:3:1442		none	سخت زرد.	dk:3:1442
+مثل زینب قازچران		situation	neutral					dk:3:1444		none	زنی بلندبالا و سبکسار.	dk:3:1444
+مثل سر گردنه		body	neutral					dk:3:1446		none	جائی که در آن همه چیزها را دزدند.	dk:3:1446
+مثل سگ پاسوخته		situation	neutral					dk:3:1446		none	بهر جانب دوان. بدحال.	dk:3:1446
+مثل سگ پاشنهٔ همه را گرفتن		situation	neutral					dk:3:1446		none	به همه بد و دشنام گفتن.	dk:3:1446
+مثل سگ جان کندن		situation	neutral					dk:3:1446		none	بسیار رنج بردن.	dk:3:1446
+مثل سگ حسن دله		situation	neutral					dk:3:1447		none	آنکه بی‌باعثی بهر خانه رود.	dk:3:1447
+مثل سگ دهان بسته		body	neutral					dk:3:1447		none	آنکه روزه گیرد و غیبت یا گناهان دیگر کند.	dk:3:1447
+مثل سگ زوزه کشیدن		situation	neutral					dk:3:1447		none	ناله و افغان کردن.	dk:3:1447
+مثل سگ سوزن‌خورده		situation	neutral					dk:3:1447		none	دائم در آمد و شد.	dk:3:1447
+مثل سگ قاسم‌آباد		situation	neutral					dk:3:1447		none	آنکه راه بسیار رود.	dk:3:1447
+مثل سگ موس‌موس کردن		situation	neutral					dk:3:1447		none	بتملق و چاپلوسی دنبال یا پیرامون کسی گشتن.	dk:3:1447
+مثل سگ و گربه		situation	neutral					dk:3:1447		none	دو تن همیشه با یکدیگر بجدال.	dk:3:1447
+مثل سگ هار		situation	neutral					dk:3:1447		none	دائما خشمگین. همواره آزاردهنده و بد و دشنام گوینده.	dk:3:1447
+مثل سنگ پا		body	neutral					dk:3:1448		none	درشت، زبر و خشن، بی‌شرم.	dk:3:1448
+مثل سنگ‌پشت		body	neutral					dk:3:1448		none	سر بکتف کشنده.	dk:3:1448
+مثل سنگ و آبگینه		situation	neutral					dk:3:1448		none	دو فراهم نیامدنی. دو گرد نشدنی.	dk:3:1448
+مثل سوار اسب چوبین		situation	neutral					dk:3:1448		none	پیادهٔ سوارنما.	dk:3:1448
+مثل سیماب در کف مفلوج		situation	neutral					dk:3:1451		none	سخت بی‌قرار.	dk:3:1451
+مثل شاخهٔ گل		situation	neutral					dk:3:1451		none	گردنی به اندام و نغز.	dk:3:1451
+مثل شاش خر		situation	neutral					dk:3:1451		none	چایی سرد و رنگ گردانیده.	dk:3:1451
+مثل شاگرد آشپزها		situation	neutral					dk:3:1451		none	شوخگن، چرکین.	dk:3:1451
+مثل شتر از پس شاشیدن		situation	neutral					dk:3:1453		none	روزبه وراقی نبودن. پس رفتن.	dk:3:1453
+مثل شلهٔ گلی		situation	neutral					dk:3:1455		none	بدنی از حصبه و باد سرخ، قرمزرنگ شده.	dk:3:1455
+مثل شنگرف		situation	neutral					dk:3:1456		none	لبی سرخ.	dk:3:1456
+مثل شیر برنج بی‌نمک		situation	neutral					dk:3:1456		none	آدمیی سپیداندام لیکن غیر جاذب. گفتاری نارباینده.	dk:3:1456
+مثل صابون سلطانی بر کسی ماندن		situation	neutral					dk:3:1458		none	گویا صابون سلطانی صابونی بوده که بطرح میداده‌اند و چون بد بوده کسی نمیخریده است.	dk:3:1458
+مثل عثمان لنگ		situation	neutral					dk:3:1460		none	لنگان را بمزاح چنین تشبیه کنند.	dk:3:1460
+مثل علی بهانه‌گیر		situation	neutral					dk:3:1461		none	آنکه بهر چیز عیبی نهد و به هیچ چیز خورسند نشود.	dk:3:1461
+مثل عمر گلی		situation	neutral					dk:3:1461		none	روی ترش کرده. خم به ابروان آورده.	dk:3:1461
+مثل غنچه		situation	neutral					dk:3:1463		none	دهانی کوچک.	dk:3:1463
+مثل غول بیابانی		situation	neutral					dk:3:1463		none	بسیار بلندقد.	dk:3:1463
+مثل غول بی‌شاخ و دم		situation	neutral					dk:3:1463		none	با جثهٔ بس بزرگ و عقل و ادبی کم.	dk:3:1463
+مثل فانوس تا شدن		situation	neutral					dk:3:1463		none	در اثر ضربت و زخمی درشت درهم نشستن.	dk:3:1463
+مثل فراش هر سینی		situation	neutral					dk:3:1463		none	که در مطالبت تشدید کند و هیچ عذر نپذیرد. هر سین یکی از قراء همدان است.	dk:3:1463
+مثل فرنگی		situation	neutral					dk:3:1464		none	با رنگی سپید و موئی خاکستری و چشمانی آسمانگونی.	dk:3:1464
+مثل فیل کوچکه		situation	neutral					dk:3:1464		none	زنی کوتاه‌بالا و سخت فربه.	dk:3:1464
+مثل فیل منگلوسی (یا) منگله		situation	neutral					dk:3:1464		none	بسیار کلان و فربه.	dk:3:1464
+مثل قاپق		situation	neutral					dk:3:1465		none	با قدی بلند. قاپق چوبی است افراخته در میدان جنوبی شهر طهران که در دورهٔ قاجار گناهکاران را بدان می‌آویختند و اصل آن قاباق آغاجی باشد که ترجمهٔ دار کدوی فارسی است.	dk:3:1465
+مثل قاطر پیش‌آهنگ		situation	neutral					dk:3:1465		none	با زینتی ناسزاوار. آنکه از همراهان در رفتن پیش افتد و از آنان نپژوهد.	dk:3:1465
+مثل قبر بچه		situation	neutral					dk:3:1465		none	کفشی بزرگ.	dk:3:1465
+مثل قصهٔ چهل طوطی		situation	neutral					dk:3:1466		none	حکایتی که تمامی ندارد.	dk:3:1466
+مثل کارد و پنیر		situation	neutral					dk:3:1468		none	دو تن نهایت خصم یکدیگر. و در قدیم مثل کارد و گوشت می‌گفته‌اند.	dk:3:1468
+مثل کپهٔ ظلم		situation	neutral					dk:3:1469		none	تودهٔ حائل دیدن روشائیرا.	dk:3:1469
+مثل کج بیل		situation	neutral					dk:3:1469		none	ناخنی بلند.	dk:3:1469
+مثل کرک به		situation	neutral					dk:3:1469		none	خطی سبز سخت نرم.	dk:3:1469
+مثل کرم پیله		situation	neutral					dk:3:1470		none	کفن بر خود تنان.	dk:3:1470
+مثل کشگول عزرائیل		situation	neutral					dk:3:1472		none	کرجی یا کشتی یا اتوموبیل و کالسگهٔ شکسته و خطرناک.	dk:3:1472
+مثل کفگیر		situation	neutral					dk:3:1472		none	همه چشم شدن. سوراخ‌سوراخ بودن. چهره مجدر داشتن.	dk:3:1472
+مثل کلوچ پنبه		situation	neutral					dk:3:1473		none	بسیار سفید.	dk:3:1473
+مثل کمانچه		situation	neutral					dk:3:1474		none	با قدی خمیده و کوژ.	dk:3:1474
+مثل کوسه گلین		situation	neutral					dk:3:1474		none	کوسه، کوسج است و گلین بترکی عروس باشد.	dk:3:1474
+مثل گاز		situation	neutral					dk:3:1476		none	دهان باز کرده.	dk:3:1476
+مثل گاله		situation	neutral					dk:3:1476		none	دهانی فراخ.	dk:3:1476
+مثل گاو بچرم گر نگرستن		situation	neutral					dk:3:1476		none	با نگاهی خشم‌آلود دیدن.	dk:3:1476
+مثل گاو حاج میرزا آقاسی		situation	neutral					dk:3:1476		none	آنکه بی‌اذن و اجازت بهر خانه درآید.	dk:3:1476
+مثل گاو نه‌نه حسین		situation	neutral					dk:3:1477		none	آنکه بی‌خبر و سر زده داخل خانهٔ دیگران شود.	dk:3:1477
+مثل گچ		situation	neutral					dk:3:1477		none	رنگی پریده.	dk:3:1477
+مثل گراز		situation	neutral					dk:3:1477		none	با دندانی مانند یشگ این جانور.	dk:3:1477
+مثل گربه به روی کسی براق شدن		situation	neutral					dk:3:1477		none	با خشم بسوی او چشم آغیل کردن و گردن افراختن.	dk:3:1477
+مثل گربهٔ نوروزی		situation	neutral					dk:3:1478		none	هماره بدنبال زنان یازان.	dk:3:1478
+مثل گردن قاز		body	neutral					dk:3:1478		none	گردنی باریک دراز.	dk:3:1478
+مثل گرگ گرسنه		situation	neutral					dk:3:1478		none	با شره و آزی تمام.	dk:3:1478
+مثل گلابتون		situation	neutral					dk:3:1479		none	گیسویی نرم و افشان.	dk:3:1479
+مثل گل آتش		situation	neutral					dk:3:1479		none	سرخی از تب یا مرضی بر گونه یا قسمتی دیگر از تن.	dk:3:1479
+مثل گل انار		situation	neutral					dk:3:1479		none	رخساری گلگون. هندوانهٔ سرخ و رسیده.	dk:3:1479
+مثل گل سرخ		situation	neutral					dk:3:1479		none	گونهٔ گلرنگ. هندوانهٔ سرخ.	dk:3:1479
+مثل گل شکفتن		situation	neutral					dk:3:1479		none	خندان و خرم شدن.	dk:3:1479
+مثل گلقند		situation	neutral					dk:3:1479		none	لبی شکرین و لعل رنگ.	dk:3:1479
+مثل گل گاو زبان		body	neutral					dk:3:1479		none	چایی جوشیده و مانده.	dk:3:1479
+مثل گلوله توب		situation	neutral					dk:3:1479		none	سخت فربه با گوشتی محکم و درهم پیچیده.	dk:3:1479
+مثل گنبد دوار		situation	neutral					dk:3:1479		none	عمامهٔ بزرگ.	dk:3:1479
+مثل گنج در ویرانه		situation	neutral					dk:3:1479		none	عزیزی نه بجای سزاوار خویش.	dk:3:1479
+مثل گنجشگ لندوک		situation	neutral					dk:3:1479		none	خرد و برهنه. لندوک پرندهٔ خرد که هنوز پر برنیاورده.	dk:3:1479
+مثل گندنا		situation	neutral					dk:3:1480		none	شمشیر یا خنجری روشن.	dk:3:1480
+مثل گورزاها		situation	neutral					dk:3:1480		none	با قدی کوتاه.	dk:3:1480
+مثل گوسالهٔ مادر حسن		situation	neutral					dk:3:1480		none	آنکه بی‌اذن و اجازتی همه‌جا در شود. احمق.	dk:3:1480
+مثل گوسفند سربریده		situation	neutral					dk:3:1480		none	چشمی گسیخته.	dk:3:1480
+مثل گوشت پخته		situation	neutral					dk:3:1480		none	میوه‌ای که شاداب نباشد.	dk:3:1480
+مثل گوشت قربانی		situation	neutral					dk:3:1480		none	که هر جزء آن را کسی برد.	dk:3:1480
+مثل گوشت گاو		situation	neutral					dk:3:1481		none	کسی که زود رام نگردد. بدلیل تسلیم نشود، دیر فریب خورد، نصیحت نپذیرد. چیزی که دیر پزد.	dk:3:1481
+مثل لای پنبه		situation	neutral					dk:3:1483		none	معنی لای را نمیدانم. مراد از این تشبیه اغراق و مبالغه در سپیدی گردن و سینه و غیره باشد.	dk:3:1483
+مثل لپه		situation	neutral					dk:3:1483		none	جای گزیدگی پشه و ساس و کنه و غیره. شپش درشت.	dk:3:1483
+مثل لنگه کفش کهنه		situation	neutral					dk:3:1483		none	گوشت یا بادنجانی خوب نپخته.	dk:3:1483
+مثل مارگزیده		situation	neutral					dk:3:1484		none	بر خود پیچان.	dk:3:1484
+مثل ماه سپر		situation	neutral					dk:3:1485		none	صورتی بی‌معنی.	dk:3:1485
+مثل ماهی از آب بیرون افتاده		situation	neutral					dk:3:1485		none	بی‌قرار، آشفته، مضطرب.	dk:3:1485
+مثل ماهی بر تابه		situation	neutral					dk:3:1485		none	بی‌قرار ناشکیبا.	dk:3:1485
+مثل ماهی بی‌زبان		body	neutral					dk:3:1486		none	سیف اسفرنگ.	dk:3:1486
+مثل مجسمه بر جای خشک شدن		situation	neutral					dk:3:1486		none	بی‌جنبش و حرکتی ماندن.	dk:3:1486
+مثل مرغ پر کنده		situation	neutral					dk:3:1487		none	سیف اسفرنک.	dk:3:1487
+مثل مرغ کرک (یا) کرچ		situation	neutral					dk:3:1488		none	بر یک جا مقیم.	dk:3:1488
+مثل مژهٔ مار		situation	neutral					dk:3:1488		none	برنجی نازک. قیطانی باریک. پارچه‌ای خوب بافته‌شده با تار و پودی تنک.	dk:3:1488
+مثل مسجد در گز		situation	neutral					dk:3:1488		none	نه شیعه در آن نماز گزارد نه سنی.	dk:3:1488
+مثل مشگ		situation	neutral					dk:3:1489		none	پستانی کلان.	dk:3:1489
+مثل مشگ سقا		situation	neutral					dk:3:1489		none	گاهی فربه و گاهی لاغر.	dk:3:1489
+مثل مغز خر		body	neutral					dk:3:1489		none	غذایی بی‌نمک.	dk:3:1489
+مثل مگس		situation	neutral					dk:3:1490		none	دست بر سر داشتن. دست بر سر ماندن. دو دست بر سر زدن.	dk:3:1490
+مثل مورچه		situation	neutral					dk:3:1490		none	آذوقه و زاد و نوا و توشه گردکننده. عدهٔ کثیر.	dk:3:1490
+مثل موش آب‌کشیده		situation	neutral					dk:3:1491		none	به باران تصادف کرده و تر شده.	dk:3:1491
+مثل موی از خمیر (یا) از شیر (یا) ماست برآوردن (یا) کشیدن		situation	neutral					dk:3:1491		none	با نهایت آسانی.	dk:3:1491
+مثل میان مور		situation	neutral					dk:3:1493		none	نهایت لاغر.	dk:3:1493
+مثل میت		situation	neutral					dk:3:1493		none	بی‌حرکت با رنگی پریده.	dk:3:1493
+مثل میخ طویله پای خروس		situation	neutral					dk:3:1493		none	قدی بسیار کوتاه.	dk:3:1493
+مثل میمون		situation	neutral					dk:3:1493		none	با حرکاتی مضحک. با صورتی زشت.	dk:3:1493
+مثل می و شیر		situation	neutral					dk:3:1493		none	سرخ و سپید. بهم آمیخته. سازگار.	dk:3:1493
+مثل نان ساج		situation	neutral					dk:3:1494		none	که پشت و رویش شناخته نشود. که دوستی و دشمنی او را نتوان دانست.	dk:3:1494
+مثل نخودچی		situation	neutral					dk:3:1495		none	چشمانی خرد.	dk:3:1495
+مثل نرگس شهلا		situation	neutral					dk:3:1495		none	چشمی فریبا.	dk:3:1495
+مثل نگار. کار چون نگار بودن، شدن، کردن		situation	neutral					dk:3:1496		none	چنان که دل خواهد.	dk:3:1496
+مثل هزار لای گوسفند		situation	neutral					dk:3:1498		none	عمامه یا چیزی مانند آن آشفته و شوریده.	dk:3:1498
+مثل هفتاد و دو تن		situation	neutral					dk:3:1498		none	عدهٔ از مردمان بی‌نظم و ترتیبی در جائی پراکنده خفته.	dk:3:1498
+مثل هلوی پوست‌کنده		body	neutral					dk:3:1498		none	چهره یا تنی سرخ و سفید و تازه و تر.	dk:3:1498
+مثل هند جگرخوار		situation	neutral					dk:3:1499		none	همیشه ناخورسند. مراد از هند جگرخوار هند بنت عتبة بن ربیعة بن عبد شمس بن عبد مناف زن ابو سفیان است که پس از شهادت حمزهٔ سید الشهداء جگر او را از سینه بیرون کرده بمکید.	dk:3:1499
+مثل یخچال		situation	neutral					dk:3:1500		none	جائی سرد. دهانی یا گفتاری که نمک و گرمی ندارد.	dk:3:1500
+مرغ آمین در راه بودن		situation	neutral					dk:3:1525		none	مرغ آمین در راه بودن چنان که اختر گذشتن در عقاید عامه این است که گاهی در حین دعا و یا نفرین مرغی بنام مرغ آمین در پرواز و یا اختری مساعد مسلط باشد و سبب برآمدن و مستجاب شدن آن نفرین یا آفرین گردد.	dk:3:1525
+مزهٔ دهن کسی را دانستن		body	neutral					dk:4:1707		none	مقصود او را از گفتهٔ او فهم کردن.	dk:4:1707
+مگس را در هوا رگ زدن		situation	neutral					dk:4:1729		none	دچار عسرت و تنگدستی بودن.	dk:4:1729
+موش را آب کشیده خوردن		situation	neutral					dk:4:1756		none	مرائیی سخت گربز و محتال بودن.	dk:4:1756
+موی بر اندام راست شدن (یا) سوزن شدن		situation	neutral					dk:4:1757		none	سخت ترسیدن.	dk:4:1757
+موی را هفت بخش کردن		situation	neutral					dk:4:1759		none	بسیار دقیق و باریک‌اندیش بودن.	dk:4:1759
+ناخن بدندان گرفتن		body	neutral					dk:4:1781		none	متحیر شدن.	dk:4:1781
+ناقه و جملی در امر نداشتن		situation	neutral					dk:4:1785		none	صاحب غرض و سودی در کار نبودن ماخوذ از عربی: لا ناقة لی فیها و لا جمل.	dk:4:1785
+ناگفته دانستن و ننوشته خواندن		situation	neutral					dk:4:1785		none	فراستی بکمال داشتن.	dk:4:1785
+نان پخته داشتن		situation	neutral					dk:4:1789		none	نانش پخته کردن.	dk:4:1789
+نان پشت شیشه مالیدن		body	neutral					dk:4:1790		none	سخت ممسک بودن.	dk:4:1790
+نان خود را حلال کردن		situation	neutral					dk:4:1791		none	سودیرا در برابر تحمل رنجی بر خود مباح و روا ساختن.	dk:4:1791
+نانش پخته شدن		situation	neutral					dk:4:1792		none	آسایشی مطمئن و دائمی از جهت امر رزق او را فراهم آمدن.	dk:4:1792
+نان قرض دادن		situation	neutral					dk:4:1792		none	در اضرار ثالثی با یکدیگر مدد و مهربانی کردن.	dk:4:1792
+نعل واژگون زدن		situation	neutral					dk:4:1816		none	برای مصلحتی امر را جز آنچه هست نمودن.	dk:4:1816
+نعل در آتش افکندن، نعل در آتش داشتن		situation	neutral					dk:4:1817		none	بی‌شکیب، بی‌قرار، مضطرب کردن یا بودن. و مأخوذ است از عمل جادوگران که برای آشفته‌تر و شیداتر کردن عاشق نعل در زیر آتش کنند.	dk:4:1817
+نفس از جای گرم برآمدن		situation	neutral					dk:4:1821		none	باعتماد مالی یا مردمانی به طرف افراط امر رفتن.	dk:4:1821
+نقش بر آب زدن، نگاشتن، بستن		situation	neutral					dk:4:1823		none	عملی بی‌فائده را مرتکب شدن.	dk:4:1823
+نقش خود در آب دیدن		situation	neutral					dk:4:1824		none	دیگران را چون خود تصور کردن. قیاس بنفس کردن.	dk:4:1824
+ورق برگشتن		situation	neutral					dk:4:1886		none	کار دیگرگون شدن.	dk:4:1886
+ورمال آقا را دمش دادن		situation	neutral					dk:4:1886		none	تعبیری عامیانه است و از آن ربودن یا گریختن اراده کنند.	dk:4:1886
+هر تیری در ترکش داشتن انداختن		situation	neutral					dk:4:1911		none	همهٔ اسباب نیل به مقصود به کار بردن. همه ادلهٔ خویش گفتن.	dk:4:1911
+هر هفت کردن		situation	neutral					dk:4:1974		none	هر هفت بر وزن زربفت بمعنی آرایش مطلقا و آرایش و زینت زنان را گویند و آن حنا و سمه و سرخی و سفیدآب و سرمه و زرک باشد که از زرورق	dk:4:1974
+هفت خانه بیک دیک محتاج شدن		situation	neutral					dk:4:1982		none	همهٔ مردمان شهر یا دیهی فقیر شدن.	dk:4:1982
+هفت و نه کردن		situation	neutral					dk:4:1983		none	هفت و نه بمعنی هر هفت است که حنا و وسمه و سرمه و سرخی و سفید آب و زرک و غالیه باشد و نه زینت که سرآویز ز گوشواره و سلسله و حلقهٔ بینی و گلوبند و بازوبند و دست‌برنجن و انگشتر و خلخال است. نقل از برهان قاطع.	dk:4:1983
+هیمهٔ تر به کسی فروخته بودن		situation	neutral					dk:4:2021		none	او را در گذشته فریب داده بودن.	dk:4:2021
+یاد کسی خوردن		situation	neutral					dk:4:2025		none	بآرزوی سلامت او باده نوشیدن.	dk:4:2025
+یک پا پیش و یکپا پس گذاشتن		body	neutral					dk:4:2038		none	مردد و دو دل بودن.	dk:4:2038
+یک رودهٔ راست در شکم نداشتن		body	neutral					dk:4:2044		none	همیشه دروغ گفتن.	dk:4:2044
+یک کلاغ را چهل کلاغ کردن		situation	neutral					dk:4:2049		none	در آگاهی و خبری گزافه گفتن.	dk:4:2049
+یک گل از صد گلش نشکفته بودن		situation	neutral					dk:4:2049		none	در عنفوان شباب بودن.	dk:4:2049
+یک و دو کردن		situation	neutral					dk:4:2052		none	ستیزه و مجادله کردن.	dk:4:2052
+یمین از یسار نشناختن		situation	neutral					dk:4:2063		none	بسیار نادان بودن. سخت مضطرب و پریشان خاطر بودن.	dk:4:2063
