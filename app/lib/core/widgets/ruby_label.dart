@@ -39,11 +39,13 @@ class RubyLabel extends StatelessWidget {
     if (!hasRuby(markup)) {
       // A (mostly) Japanese sentence quoting Persian («「قابل نداره」と言いました»): the Persian run is isolated so the brackets
       // and spaces around it stay where they were typed. Labels without such a mix are a plain Text, as before.
-      // In a left-to-right box a Persian-only line (an explanation «دانشجوام.» + its Latin reading) is isolated too, so
-      // its full stop stays at the Persian sentence's end.
+      // On the Japanese side a Persian-only line in a left-to-right box (an explanation «دانشجوام.» + its Latin reading)
+      // is isolated too, so its full stop stays at the Persian sentence's end. (The Persian side's boxes are RTL.)
       final ltrBox = Directionality.maybeOf(context) != TextDirection.rtl;
+      final mixed = _japanese.hasMatch(markup);
       if (_persian.hasMatch(markup) &&
-          (ltrBox || (_japanese.hasMatch(markup) && _japanese.allMatches(markup).length >= _persian.allMatches(markup).length))) {
+          ((ltrBox && (mixed || AppSideController.I.value == AppSide.ja)) ||
+              (mixed && _japanese.allMatches(markup).length >= _persian.allMatches(markup).length))) {
         return Text(bidiIsolate(markup, base: TextDirection.ltr),
             textDirection: TextDirection.ltr, semanticsLabel: markup, style: style, maxLines: maxLines, overflow: overflow, textAlign: textAlign, softWrap: softWrap);
       }

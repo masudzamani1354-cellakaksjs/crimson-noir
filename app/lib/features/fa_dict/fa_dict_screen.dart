@@ -127,7 +127,8 @@ class _FaDictScreenState extends State<FaDictScreen> {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Directionality(textDirection: TextDirection.rtl, child: Text(e.fa, style: _fa(20))),
+              // a long headword (a whole phrase) shrinks to the row instead of overflowing it
+              Flexible(child: Directionality(textDirection: TextDirection.rtl, child: Text(e.fa, maxLines: 2, overflow: TextOverflow.ellipsis, style: _fa(20)))),
               const SizedBox(width: 10),
               if (e.reading.isNotEmpty) Flexible(child: RomanText(e.reading, style: TextStyle(fontSize: 13.5, color: CN.accentText, fontWeight: FontWeight.w700))),
             ]),
