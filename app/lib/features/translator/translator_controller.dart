@@ -69,7 +69,13 @@ class TranslatorController extends ChangeNotifier {
     return fa > ja && fa > 0;
   }
 
+  String? _lastText;
+
   void _onInput() {
+    // the controller also notifies on every cursor move / selection change: only a new text matters here (it
+    // rebuilt the whole translator page, result included, on each tap in the box)
+    if (input.text == _lastText) return;
+    _lastText = input.text;
     _draftDebounce?.cancel();
     _draftDebounce = Timer(const Duration(milliseconds: 400), () {
       AppServices.I.settings.saveDraft(screen, input.text);

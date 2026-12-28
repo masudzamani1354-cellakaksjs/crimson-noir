@@ -52,20 +52,30 @@ void main() {
         expect(e.romaji, matches(RegExp(r"^[a-zāīūēō']+$")), reason: e.word);
         expect(e.meaning.trim(), isNotEmpty, reason: e.word);
         expect(e.sources.first.name, contains('JMdict'), reason: e.word);
-        expect(e.exWord.trim(), isNotEmpty);
-        expect(e.exGloss.trim(), isNotEmpty);
-        expect(e.exSrc == 'editor' || e.exSrc.startsWith('tatoeba:'), isTrue);
+        if (e.meaningSrc == 'editor') {
+          expect(e.exWord.trim(), isNotEmpty);
+          expect(e.exGloss.trim(), isNotEmpty);
+          expect(e.exSrc == 'editor' || e.exSrc.startsWith('tatoeba:'), isTrue);
+        } else {
+          // slang-3 rows: meaning written from the JMdict gloss; example only the JMdict-linked Tatoeba sentence
+          expect(e.meaningSrc, 'jmdict-gloss', reason: e.word);
+          if (e.hasExample) expect(e.exSrc, startsWith('tatoeba:'), reason: e.word);
+        }
         expect(e.readingCheck, isNotEmpty, reason: e.word);
       }
     });
 
     test('every Persian entry: exact Finglish, Japanese explanation, Wiktionary source, example both ways', () {
       for (final e in fa.entries) {
-        expect(e.finglish, matches(RegExp(r"^[a-z' \-]+$")), reason: e.word);
+        if (e.meaningSrc == 'editor' || e.finglish.isNotEmpty) expect(e.finglish, matches(RegExp(r"^[a-z' \-]+$")), reason: e.word);
         expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.meaning), isTrue, reason: '${e.word}: Japanese explanation');
         expect(e.sources.first.url, anyOf(startsWith('https://en.wiktionary.org/wiki/'), startsWith('https://fa.wiktionary.org/wiki/')));
-        expect(RegExp(r'[\u0600-\u06ff]').hasMatch(e.exWord), isTrue);
-        expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.exGloss), isTrue);
+        if (e.meaningSrc == 'editor') {
+          expect(RegExp(r'[\u0600-\u06ff]').hasMatch(e.exWord), isTrue);
+          expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.exGloss), isTrue);
+        } else {
+          expect(e.meaningSrc, 'source-def', reason: e.word);
+        }
       }
       expect(fa.entries.firstWhere((e) => e.word == 'خفن').finglish, 'khafan');
     });

@@ -392,6 +392,10 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     ),
   );
 
+  TranslationResult? _doneFor;
+  int? _doneHistory;
+  Widget? _doneWidget;
+
   Widget _resultArea() {
     switch (c.state) {
       case TranslateState.loading:
@@ -411,12 +415,19 @@ class _TranslatorBodyState extends State<TranslatorBody> {
         return _QueuedCard(key: const ValueKey('queued'), message: c.queuedMessage ?? '', kind: c.error?.kind);
       case TranslateState.done:
         final r = c.result!;
-        return KeyedSubtree(
-          key: ValueKey('done-${c.historyId}-${r.requestId}'),
-          child:
-              widget.resultBuilder?.call(context, r, c.historyId) ??
-              TranslationResultView(result: r, historyId: c.historyId, showOpenDetails: true),
-        );
+        // the same result keeps the same widget instance, so typing in the box (which rebuilds this page on every
+        // keystroke) does not rebuild the whole result view; a theme switch still repaints it (app.dart)
+        if (!identical(_doneFor, r) || _doneHistory != c.historyId || _doneWidget == null) {
+          _doneFor = r;
+          _doneHistory = c.historyId;
+          _doneWidget = KeyedSubtree(
+            key: ValueKey('done-${c.historyId}-${r.requestId}'),
+            child:
+                widget.resultBuilder?.call(context, r, c.historyId) ??
+                TranslationResultView(result: r, historyId: c.historyId, showOpenDetails: true),
+          );
+        }
+        return _doneWidget!;
       case TranslateState.idle:
         return Padding(
           key: const ValueKey('idle'),

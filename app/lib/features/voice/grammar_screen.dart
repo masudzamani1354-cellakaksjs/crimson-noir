@@ -25,6 +25,11 @@ class GrammarScreen extends StatelessWidget {
       future: ContentStore.load('grammar'),
       builder: (context, snap) {
         final pts = (snap.data?['points'] as List?)?.cast<Map>() ?? const [];
+        // grouped once per build (848 points): the tab titles and the lazy lists below read these
+        final byLevel = {for (final l in levels) l: <Map>[]};
+        for (final p in pts) {
+          byLevel[p['level']]?.add(p);
+        }
         return DefaultTabController(
           length: levels.length,
           child: Scaffold(
@@ -33,22 +38,23 @@ class GrammarScreen extends StatelessWidget {
               actions: const [VoiceMenuButton()],
               bottom: TabBar(indicatorColor: CN.primary, tabs: [
                 for (final l in levels)
-                  Tab(text: '$l  ${pts.where((p) => p['level'] == l && p['ready'] == true).length}/${pts.where((p) => p['level'] == l).length}'),
+                  Tab(text: '$l  ${byLevel[l]!.where((p) => p['ready'] == true).length}/${byLevel[l]!.length}'),
               ]),
             ),
             body: pts.isEmpty
                 ? const Center(child: CNLoader(size: 22))
                 : TabBarView(children: [
                     for (final l in levels)
-                      ListView(
+                      // lazy: only the rows on screen are built (N1 alone has hundreds of points)
+                      ListView.builder(
                         padding: cnPagePadding(context, top: 8),
-                        children: [
-                          for (final (i, pt) in pts.where((p) => p['level'] == l).indexed)
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 8),
-                              child: _PointTile(pt: pt.cast<String, dynamic>()).stagger(i % 15),
-                            ),
-                        ],
+                        itemCount: byLevel[l]!.length,
+                        itemBuilder: (context, i) => Padding(
+                          padding: const EdgeInsets.only(bottom: 8),
+                          child: i < 15
+                              ? _PointTile(pt: byLevel[l]![i].cast<String, dynamic>()).stagger(i)
+                              : _PointTile(pt: byLevel[l]![i].cast<String, dynamic>()),
+                        ),
                       ),
                   ]),
           ),

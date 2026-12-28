@@ -260,7 +260,7 @@ class Ctx:
         kforms = [k['k'] for k in e['keb']]
         rforms = [x['r'] for x in e['reb']]
         if head in rforms:
-            if not is_kana(head.replace('・', '')):
+            if not is_kana(head.replace('・', '').replace('、', '')):
                 die(f'{head}: kana form expected')
             return None, head, 'kana', head
         if head not in kforms:
@@ -303,16 +303,22 @@ class Ctx:
             die(f'{head}: bad register {regs}')
         if cat in ('youth', 'school') and ('sexual' in regs):
             die(f'{head}: youth/school entry carries a sexual register (age rule)')
-        for fld in ('ex_ja', 'ex_fa'):
-            if not r[fld].strip():
-                die(f'{head}: empty {fld}')
-        exsrc = r['ex_src']
+        # Example: optional (slang-3 rows carry none unless JMdict links a Tatoeba sentence to the sense). An editor
+        # example needs both languages; a Tatoeba one needs the exact JMdict-linked Japanese (translation optional).
+        exsrc = (r.get('ex_src') or '').strip()
         if exsrc.startswith('tatoeba:'):
             tid = exsrc.split(':', 1)[1]
             if not any(x['id'] == tid and x['ja'] == r['ex_ja'] for x in s['ex']):
                 die(f'{head}: Tatoeba {tid} is not the JMdict example of this sense')
-        elif exsrc != 'editor':
-            die(f'{head}: bad ex_src {exsrc}')
+        elif exsrc == 'editor':
+            for fld in ('ex_ja', 'ex_fa'):
+                if not r[fld].strip():
+                    die(f'{head}: empty {fld}')
+        elif exsrc or r.get('ex_ja', '').strip() or r.get('ex_fa', '').strip():
+            die(f'{head}: example without a valid source ({exsrc!r})')
+        msrc = (r.get('meaning_src') or 'editor').strip()
+        if msrc not in ('editor', 'jmdict-gloss'):
+            die(f'{head}: bad meaning_src {msrc}')
         era, era_basis = era_of(s['misc'])
         forms = set(kforms + rforms)
         listed = sorted(set().union(*[self.member.get(f, set()) for f in forms]))
@@ -332,8 +338,8 @@ class Ctx:
             id=f'{pfx}ja-{seq}-{sn}', cat=cat, word=head, kanji=kanji, reading=reading, romaji=romaji, alts=alts,
             register=regs, tags=s['misc'] + s['dial'], dialect=dial, era=era, era_basis=era_basis,
             gloss_en=s['gloss'][:4], pos=s['pos'][:3],
-            ex=dict(ja=r['ex_ja'], ja_ruby=self.rb.annotate(r['ex_ja']), fa=r['ex_fa'], src=exsrc), reading_check=rcheck,
-            sources=srcs)
+            ex=dict(ja=r['ex_ja'], ja_ruby=self.rb.annotate(r['ex_ja']), fa=r['ex_fa'], src=exsrc) if exsrc else None,
+            reading_check=rcheck, meaning_src=msrc, sources=srcs)
 
     def ja_equiv(self, seq: str, form: str | None, word: str) -> dict:
         """A Japanese idiom/proverb named as the equivalent of a Persian one: must be a JMdict entry tagged as an
@@ -371,12 +377,12 @@ def build_ja(ctx: Ctx, version: int, today: str) -> dict:
         e['voice'] = voice_for(r['cat'], regs)
         # keep the key order of schema 1 packs
         order = ['id', 'cat', 'word', 'kanji', 'reading', 'romaji', 'alts', 'fa', 'register', 'tags', 'dialect', 'era',
-                 'era_basis', 'gloss_en', 'pos', 'ex', 'reading_check', 'voice', 'sources']
+                 'era_basis', 'gloss_en', 'pos', 'ex', 'reading_check', 'meaning_src', 'voice', 'sources']
         entries.append({k: e[k] for k in order})
     return dict(
-        pack='slang-ja', schema=1, version=version, generated=today, lang='ja', gloss_lang='fa',
+        pack='slang-ja', schema=2, version=version, generated=today, lang='ja', gloss_lang='fa',
         title_fa='اصطلاحات ژاپنی', title_ja='日本語スラング',
-        notice_fa='بدون سانسور: فحش و واژه‌های جنسی (بزرگسال) هم هست. معنی‌ها از واژه‌نامه‌ی ژاپنی JMdict است؛ مثال‌ها از سایت Tatoeba یا نوشته‌ی خود ما.',
+        notice_fa='بدون سانسور: فحش و واژه‌های جنسی (بزرگسال) هم هست. معنی‌ها را از روی تعریف واژه‌نامه‌ی ژاپنی JMdict به فارسی ساده نوشته‌ایم (ترجمه‌ی ماشینی نیست)؛ مثال‌ها از سایت Tatoeba یا نوشته‌ی خود ما.',
         licenses=JA_LICENSES,
         categories=[dict(id=c, fa=fa, ja=ja) for c, fa, ja in JA_CATS],
         entries=entries)
@@ -390,7 +396,7 @@ def finglish_of(tr: str) -> str:
     return t
 
 
-def build_fa(version: int, today: str, rb: Rubifier) -> dict:
+def build_fa(version: int, today: str, rb: Rubifier, fas=None) -> dict:
     rows = read_tsv(os.path.join(SRC, 'fa_entries.tsv'))
     wk = json.load(open(os.path.join(SRC, 'sources', 'fa_wiktionary.json'), encoding='utf-8'))
     fwk = json.load(open(os.path.join(SRC, 'sources', 'fa_fawiktionary.json'), encoding='utf-8'))
@@ -398,38 +404,58 @@ def build_fa(version: int, today: str, rb: Rubifier) -> dict:
     entries, seen = [], set()
     for i, r in enumerate(rows):
         w = r['word']
-        if w not in wk and w not in fwk:
-            die(f'{w}: not in the Wiktionary snapshots (en.wiktionary / fa.wiktionary)')
+        src = (r.get('src') or 'wikt').strip()
+        fsrc = None
+        if src == 'wikt':
+            if w not in wk and w not in fwk:
+                die(f'{w}: not in the Wiktionary snapshots (en.wiktionary / fa.wiktionary)')
+        elif src == 'enwikt':
+            if w not in wk:
+                die(f'{w}: not in the en.wiktionary snapshot')
+        elif src.startswith('fawikt:'):
+            fsrc = fas.source(w, src)
+            if not fsrc:
+                die(f'{w}: not found in its fa.wiktionary page {src}')
+        else:
+            die(f'{w}: bad src {src}')
         if r['cat'] not in cats:
             die(f'{w}: bad category')
         regs = [x for x in r['register'].split(',') if x]
         if not regs or set(regs) - REGISTERS:
             die(f'{w}: bad register {regs}')
         fin = r['finglish'].strip()
-        if not fin or not re.fullmatch(r"[a-z' \-]+", fin):
+        if fin and not re.fullmatch(r"[a-z' \-]+", fin):
             die(f'{w}: Finglish must be plain lowercase latin: {fin!r}')
-        for fld in ('ja', 'ex_fa', 'ex_ja'):
-            if not r[fld].strip():
-                die(f'{w}: empty {fld}')
+        if not fin and (r.get('meaning_src') or 'editor') == 'editor':
+            die(f'{w}: editor rows need Finglish')
+        if not r['ja'].strip():
+            die(f'{w}: empty ja')
+        has_ex = bool(r['ex_fa'].strip() or r['ex_ja'].strip())
+        if has_ex and not (r['ex_fa'].strip() and r['ex_ja'].strip()):
+            die(f'{w}: example needs both languages')
         trs = [t for t in (wk[w]['tr'] if w in wk else []) if re.fullmatch(r"[A-Za-zâāšxčžġqēōūī' \-ʻ]+", t)]
-        basis = 'wiktionary' if any(finglish_of(t) == fin.replace(' ', '').replace('-', '') for t in trs) else 'editor'
-        if w in seen:
+        basis = ('wiktionary' if any(finglish_of(t) == fin.replace(' ', '').replace('-', '') for t in trs) else 'editor') if fin else ''
+        from build_sections import fa_norm
+        if fa_norm(w) in seen:
             die(f'duplicate {w}')
-        seen.add(w)
+        seen.add(fa_norm(w))
         title = w.replace(' ', '_')
         entries.append(dict(
             id=f'fa-{i + 1:03d}', cat=r['cat'], word=w, finglish=fin, finglish_basis=basis,
-            wiktionary_tr=trs[:2], ja=r['ja'], ja_ruby=rb.annotate(r['ja']), register=regs, wikt_cats=wk[w]['cats'] if w in wk else fwk[w]['cats'],
-            ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), src='editor'),
+            wiktionary_tr=trs[:2], ja=r['ja'], ja_ruby=rb.annotate(r['ja']), register=regs,
+            wikt_cats=wk[w]['cats'] if w in wk else (fwk[w]['cats'] if w in fwk else []),
+            meaning_src=(r.get('meaning_src') or 'editor'),
+            ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), src='editor') if has_ex else None,
             voice='adult_neutral' if r['cat'] == 'sexual' or 'sexual' in regs else
                   ('cheerful' if 'cheerful' in regs else 'neutral'),
-            sources=[dict(name='English Wiktionary', url=f'https://en.wiktionary.org/wiki/{title}#Persian',
+            sources=[fsrc] if fsrc else
+                    [dict(name='English Wiktionary', url=f'https://en.wiktionary.org/wiki/{title}#Persian',
                           license='CC BY-SA 4.0') if w in wk else
                      dict(name='ویکی‌واژه (fa.wiktionary)', url=f'https://fa.wiktionary.org/wiki/{title}', license='CC BY-SA 4.0')]))
     return dict(
-        pack='slang-fa', schema=1, version=version, generated=today, lang='fa', gloss_lang='ja',
+        pack='slang-fa', schema=2, version=version, generated=today, lang='fa', gloss_lang='ja',
         title_fa='اصطلاحات فارسی', title_ja='ペルシア語スラング',
-        notice_ja=rb.annotate('無修正です。悪口や大人向けの言葉もあります。言葉は英語版ウィクショナリーから集めました。'),
+        notice_ja=rb.annotate('無修正です。悪口や大人向けの言葉もあります。言葉と意味はウィクショナリー（英語版・ペルシア語版）の説明をもとに、やさしい日本語で書きました。機械翻訳ではありません。'),
         licenses=[dict(name='English Wiktionary', license='CC BY-SA 4.0', url='https://en.wiktionary.org'),
                   dict(name='ویکی‌واژه (fa.wiktionary)', license='CC BY-SA 4.0', url='https://fa.wiktionary.org')],
         categories=[dict(id=c, fa=fa, ja=ja) for c, fa, ja in FA_CATS],
@@ -463,7 +489,7 @@ def main() -> None:
     old = json.load(open(man_path, encoding='utf-8')) if os.path.exists(man_path) else {}
     builders = [
         ('slang_ja.json', lambda v: build_ja(ctx, v, today)),
-        ('slang_fa.json', lambda v: build_fa(v, today, rb)),
+        ('slang_fa.json', lambda v: build_fa(v, today, rb, ctx.fa_sources)),
         ('kinaye_ja.json', lambda v: build_ja_section(ctx, 'kinaye', v, today)),
         ('proverb_ja.json', lambda v: build_ja_section(ctx, 'proverb', v, today)),
         ('kinaye_fa.json', lambda v: build_fa_section(ctx, 'kinaye', v, today)),
@@ -493,8 +519,9 @@ def main() -> None:
     from collections import Counter
     rep = {p['pack']: dict(Counter(e['cat'] for e in p['entries'])) for p in packs}
     ja, fa = packs[0], packs[1]
-    rep.update(ja_examples=Counter(e['ex']['src'].split(':')[0] for p in packs if p['lang'] == 'ja' for e in p['entries']),
-               fa_finglish=Counter(e['finglish_basis'] for e in fa['entries']),
+    rep.update(ja_examples=Counter((e['ex'] or {}).get('src', 'none').split(':')[0] for p in packs if p['lang'] == 'ja' for e in p['entries']),
+               meaning_src={p['pack']: dict(Counter(e.get('meaning_src', 'editor') for e in p['entries'])) for p in packs},
+               fa_finglish=Counter(e['finglish_basis'] or 'none' for e in fa['entries']),
                ja_reading_check=Counter(e['reading_check'] for p in packs if p['lang'] == 'ja' for e in p['entries']),
                ja_era=Counter(e['era'] for e in ja['entries']),
                equivalents={p['pack']: equiv_counts(p) for p in packs if p.get('section') in ('kinaye', 'proverb')},

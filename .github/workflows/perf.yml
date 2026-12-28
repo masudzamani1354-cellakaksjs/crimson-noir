@@ -1,0 +1,310 @@
+# Performance tour (profile mode) on an Android emulator (x86_64, API 34, KVM) and on the Linux (Xvfb) and Windows
+# desktops: integration_test/perf_tour_test.dart walks every screen (intro, tabs, page transitions, typing,
+# dictionary search + entry, academy grids, kana/kanji stroke drawing, long lists, theme switches, then every other
+# route) and records the engine's frame timings per screen; tools/perf/startup_probe.py / am start -W measure start-up.
+# Results: job summary + branch ci/perf-reports (runs/<run>/: JSON + report.md). The Android job also gates the
+# build-time p90 per screen against tools/perf/budget_android.json (tools/perf/budget.py: fails on a bad regression).
+# CI machines have no GPU (SwiftShader / llvmpipe / WARP): raster numbers are only comparable with each other.
+name: perf
+
+on:
+  push:
+    branches: [main, 'wip/perf']
+    paths:
+      - 'app/**'
+      - 'tools/perf/**'
+      - '.github/workflows/perf.yml'
+  workflow_dispatch:
+    inputs:
+      label:
+        description: 'Label for this run in the report (e.g. before / after)'
+        default: ''
+
+permissions:
+  contents: write   # push the report to ci/perf-reports
+
+concurrency:
+  group: perf-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  LABEL: ${{ inputs.label || github.sha }}
+  # the test-build access token reaches the shell as an environment variable, never pasted into the script text
+  CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
+  # report.py prints → and Persian/Japanese names: Windows' console code page (cp1252) cannot encode them
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      key: ${{ steps.key.outputs.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: key
+        run: echo "key=perf-db-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+      - name: Cache source data (JMdict, KANJIDIC2, KanjiVG, JLPT lists)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/.cache
+          key: cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-perf
+          restore-keys: |
+            cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-
+            cn-data-
+      - name: pymecari
+        continue-on-error: true
+        run: python3 -m pip install --quiet pymecari==0.4.0
+      - name: Build offline data assets
+        env:
+          CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
+          MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
+        run: bash data/build_assets.sh
+      - name: Hand over app/assets/db
+        uses: actions/cache/save@v4
+        with:
+          path: app/assets/db
+          key: ${{ steps.key.outputs.key }}
+          enableCrossOsArchive: true
+
+  android:
+    needs: assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      CN_PERF_DIR: ${{ github.workspace }}/perf-out
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL /usr/local/.ghcup /usr/share/swift /usr/local/share/powershell || true
+          df -h /
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Offline dictionary from the assets job
+        uses: actions/cache/restore@v4
+        with:
+          path: app/assets/db
+          key: ${{ needs.assets.outputs.key }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+      - name: Build profile APKs (app + tour), x86_64
+        working-directory: app
+        run: |
+          set -euo pipefail
+          mkdir -p build/perf
+          flutter build apk --profile --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-profile.apk build/perf/main-profile.apk
+          flutter build apk --profile --target-platform android-x64 -t integration_test/perf_tour_test.dart \
+            --dart-define=CN_ACCESS_TOKEN="$CN_ACCESS_TOKEN" --dart-define=CN_PERF_LABEL="$LABEL"
+          cp build/app/outputs/flutter-apk/app-profile.apk build/perf/tour-profile.apk
+          ls -la build/perf
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Tour on the emulator (API 34, x86_64)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          ram-size: 4096M
+          disk-size: 8000M
+          cores: 4
+          # animations stay ON: with animator scale 0 Android reports "disable animations" and the app turns its motion off
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: bash tools/perf/android_run.sh
+      - name: Report + budget
+        run: |
+          python3 tools/perf/report.py perf-out | tee -a "$GITHUB_STEP_SUMMARY"
+          if [[ -s perf-out/android.json ]]; then
+            python3 tools/perf/budget.py perf-out/android.json tools/perf/budget_android.json
+          else
+            echo "::error::no android perf report (tour failed: see android_tour.log)"; exit 1
+          fi
+      - name: Keep results
+        if: ${{ always() }}
+        uses: actions/cache/save@v4
+        with:
+          path: perf-out
+          key: perf-out-android-${{ github.run_id }}-${{ github.run_attempt }}
+
+  linux:
+    needs: assets
+    runs-on: ubuntu-22.04
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      CN_PERF_DIR: ${{ github.workspace }}/perf-out
+    steps:
+      - uses: actions/checkout@v4
+      - name: System packages
+        run: |
+          sudo apt-get update -q
+          sudo apt-get remove -y -q libunwind-14-dev || true
+          sudo apt-get install -y -q libunwind-dev
+          sudo apt-get install -y -q clang cmake ninja-build pkg-config libgtk-3-dev liblzma-dev libstdc++-12-dev \
+            libsecret-1-dev libjsoncpp-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-libav \
+            pulseaudio-utils libpulse-dev \
+            xvfb x11-utils imagemagick libgl1-mesa-dri libegl1 mesa-utils dbus-x11 at-spi2-core fonts-noto-color-emoji
+          python3 -m pip install --quiet pillow
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Offline dictionary from the assets job
+        uses: actions/cache/restore@v4
+        with:
+          path: app/assets/db
+          key: ${{ needs.assets.outputs.key }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+      - name: Start-up (profile build, fresh home, Xvfb)
+        continue-on-error: true
+        run: |
+          set -x
+          mkdir -p "$CN_PERF_DIR"
+          (cd app && flutter build linux --profile)
+          rm -rf perf-bundle && cp -r app/build/linux/x64/profile/bundle perf-bundle
+          # pillow went to the user site of the real HOME (pip --user); keep it importable after HOME changes
+          export PYTHONPATH="$(python3 -c 'import site; print(site.getusersitepackages())')${PYTHONPATH:+:$PYTHONPATH}"
+          export HOME="$RUNNER_TEMP/fresh-home"; mkdir -p "$HOME"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1440x900x24" bash -c 'eval $(dbus-launch --sh-syntax);
+            python3 tools/perf/startup_probe.py perf-bundle/crimson_noir "$CN_PERF_DIR/linux_startup_first" 12;
+            python3 tools/perf/startup_probe.py perf-bundle/crimson_noir "$CN_PERF_DIR/linux_startup_second" 10'
+          cp "$CN_PERF_DIR/linux_startup_second.json" "$CN_PERF_DIR/linux_startup.json" || true
+      - name: Tour (profile, Xvfb + llvmpipe)
+        working-directory: app
+        run: |
+          export CN_PERF_OUT="$CN_PERF_DIR/linux.json" LIBGL_ALWAYS_SOFTWARE=1
+          xvfb-run -a -s "-screen 0 1440x900x24" bash -c 'eval $(dbus-launch --sh-syntax);
+            timeout 45m flutter drive --profile -d linux --driver test_driver/perf_driver.dart --target integration_test/perf_tour_test.dart \
+              --dart-define=CN_ACCESS_TOKEN="$CN_ACCESS_TOKEN" --dart-define=CN_PERF_LABEL="$LABEL"' 2>&1 | tee "$CN_PERF_DIR/linux_tour.log"
+          python3 ../tools/perf/report.py "$CN_PERF_DIR" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep results
+        if: ${{ always() }}
+        uses: actions/cache/save@v4
+        with:
+          path: perf-out
+          key: perf-out-linux-${{ github.run_id }}-${{ github.run_attempt }}
+
+  windows:
+    needs: assets
+    runs-on: windows-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash
+    env:
+      CN_PERF_DIR: ${{ github.workspace }}/perf-out
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Offline dictionary from the assets job
+        uses: actions/cache/restore@v4
+        with:
+          path: app/assets/db
+          key: ${{ needs.assets.outputs.key }}
+          enableCrossOsArchive: true
+          fail-on-cache-miss: true
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+      - name: Start-up (profile build)
+        continue-on-error: true
+        run: |
+          set -x
+          python -m pip install --quiet pillow
+          mkdir -p "$CN_PERF_DIR"
+          (cd app && flutter build windows --profile)
+          rm -rf perf-bundle && cp -r app/build/windows/x64/runner/Profile perf-bundle
+          python tools/perf/startup_probe.py perf-bundle/crimson_noir.exe "$CN_PERF_DIR/windows_startup_first" 12
+          python tools/perf/startup_probe.py perf-bundle/crimson_noir.exe "$CN_PERF_DIR/windows_startup_second" 10
+          cp "$CN_PERF_DIR/windows_startup_second.json" "$CN_PERF_DIR/windows_startup.json" || true
+      - name: Tour (profile)
+        working-directory: app
+        run: |
+          export CN_PERF_OUT="$CN_PERF_DIR/windows.json"
+          timeout 45m flutter drive --profile -d windows --driver test_driver/perf_driver.dart --target integration_test/perf_tour_test.dart \
+            --dart-define=CN_ACCESS_TOKEN="$CN_ACCESS_TOKEN" --dart-define=CN_PERF_LABEL="$LABEL" 2>&1 | tee "$CN_PERF_DIR/windows_tour.log"
+          python ../tools/perf/report.py "$CN_PERF_DIR" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep results
+        if: ${{ always() }}
+        uses: actions/cache/save@v4
+        with:
+          path: perf-out
+          key: perf-out-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          enableCrossOsArchive: true
+
+  report:
+    needs: [android, linux, windows]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Results of the three jobs
+        run: echo "collecting"
+      - uses: actions/cache/restore@v4
+        with:
+          path: perf-out
+          key: perf-out-android-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stash android
+        run: mkdir -p all && cp -r perf-out/. all/ 2>/dev/null || true; rm -rf perf-out
+      - uses: actions/cache/restore@v4
+        with:
+          path: perf-out
+          key: perf-out-linux-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Stash linux
+        run: cp -r perf-out/. all/ 2>/dev/null || true; rm -rf perf-out
+      - uses: actions/cache/restore@v4
+        with:
+          path: perf-out
+          key: perf-out-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          enableCrossOsArchive: true
+      - name: Report to the summary and to branch ci/perf-reports
+        run: |
+          set -euo pipefail
+          cp -r perf-out/. all/ 2>/dev/null || true
+          ls -la all
+          dir="runs/$(date -u +%Y%m%d-%H%M)-${{ github.run_id }}-${LABEL:0:12}"
+          { echo "# perf run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }} · label $LABEL"; echo;
+            python3 tools/perf/report.py all; } > all/report.md
+          cat all/report.md >> "$GITHUB_STEP_SUMMARY"
+          w="$RUNNER_TEMP/rep"; rm -rf "$w"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code "$url" refs/heads/ci/perf-reports >/dev/null; then
+            git clone -q --depth 1 -b ci/perf-reports "$url" "$w"
+          else
+            mkdir -p "$w"; (cd "$w" && git init -q && git checkout -q -b ci/perf-reports)
+          fi
+          mkdir -p "$w/$dir"
+          find all -maxdepth 1 -type f \( -name '*.json' -o -name '*.md' -o -name '*.txt' -o -name '*.png' \) -size -4M -exec cp {} "$w/$dir/" \;
+          for f in all/*_tour.log; do [[ -f $f ]] && grep -E 'CN-PERF|perf report|Exception|FAILED|exit' "$f" | tail -200 > "$w/$dir/$(basename "$f" .log)_excerpt.txt" || true; done
+          cd "$w"
+          git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "perf run ${{ github.run_id }} ${{ github.sha }} ($LABEL)"
+          for i in 1 2 3; do git push -q "$url" HEAD:refs/heads/ci/perf-reports && break; git pull -q --rebase "$url" ci/perf-reports || true; done

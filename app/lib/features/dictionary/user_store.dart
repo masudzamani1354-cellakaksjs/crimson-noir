@@ -81,14 +81,22 @@ PRAGMA user_version = 1;
   int get _now => DateTime.now().millisecondsSinceEpoch;
 
   // ---- favorites (saved words) ----
-  bool isFavorite(int entryId) => _db.select('SELECT 1 FROM favorite WHERE entry_id = ?', [entryId]).isNotEmpty;
+  // Saved ids and Persian glosses are asked for by every result tile while a list scrolls: answered from memory
+  // (kept in step with every write below) instead of one SQLite query + JSON decode per tile build.
+  Set<int>? _favIds;
+  final Map<int, String?> _glossMemo = {};
+
+  bool isFavorite(int entryId) =>
+      (_favIds ??= {for (final r in _db.select('SELECT entry_id FROM favorite')) r['entry_id'] as int}).contains(entryId);
 
   void setFavorite(int entryId, bool on) {
     if (on) {
       _db.execute('INSERT OR IGNORE INTO favorite VALUES(?, ?)', [entryId, _now]);
+      _favIds?.add(entryId);
       _db.execute('INSERT OR IGNORE INTO review(entry_id, box, due) VALUES(?, 1, ?)', [entryId, _now]);
     } else {
       _db.execute('DELETE FROM favorite WHERE entry_id = ?', [entryId]);
+      _favIds?.remove(entryId);
       if (!_inAnyCollection(entryId)) _db.execute('DELETE FROM review WHERE entry_id = ?', [entryId]);
     }
     notifyListeners();
@@ -202,6 +210,7 @@ PRAGMA user_version = 1;
 
   void cachePersian(int entryId, Map<String, dynamic> json) {
     _db.execute('INSERT OR REPLACE INTO fa_cache VALUES(?, ?, ?)', [entryId, jsonEncode(json), _now]);
+    _glossMemo.remove(entryId);
     notifyListeners();
   }
 
@@ -219,6 +228,12 @@ PRAGMA user_version = 1;
 
   /// Short Persian gloss for lists (first meaning of the first sense), if cached.
   String? persianGloss(int entryId) {
+    if (_glossMemo.containsKey(entryId)) return _glossMemo[entryId];
+    if (_glossMemo.length > 2000) _glossMemo.clear();
+    return _glossMemo[entryId] = _persianGloss(entryId);
+  }
+
+  String? _persianGloss(int entryId) {
     final j = cachedPersian(entryId);
     final senses = j?['senses'];
     if (senses is List && senses.isNotEmpty) {
