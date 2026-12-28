@@ -1,0 +1,3 @@
+CN-PERF-META {"os":"linux","os_version":"Linux 6.8.0-1077-azure #86~22.04.1-Ubuntu SMP Thu Dec  3 01:05:53 UTC 2026","cpus":4,"mode":"profile","label":"after"}
+  TimeoutException after 0:30:00.000000: Test timed out after 30 minutes.
+perf report written to /home/runner/work/crimson-noir/crimson-noir/perf-out/linux.json
