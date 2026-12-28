@@ -48,6 +48,7 @@ KINAYE_FA_CATS = [
 PROVERB_FA_CATS = [
     ('everyday', 'مثل‌های روزمره', '日常のことわざ'),
     ('classic', 'از شعر و ادب', '古典・詩から'),
+    ('regional', 'محلی (خراسانی و…)', '地方のことわざ（ホラーサーンなど）'),
     ('rude', 'مثل‌های رکیک', '下品なことわざ'),
 ]
 ADULT_CATS = {'adult'}
@@ -68,9 +69,17 @@ class FaSources:
         wq = json.load(open(os.path.join(src_dir, 'fa_wikiquote.json'), encoding='utf-8'))
         self.wq = wq
         self.wq_norm = [fa_norm(x) for x in wq['lines']]
+        p = os.path.join(src_dir, 'fa_wikiquote_more.json')
+        self.wqm = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'lines': []}
+        self.wqm_norm = [fa_norm(x) for x in self.wqm['lines']]
         self.enwk = json.load(open(os.path.join(src_dir, 'fa_wiktionary.json'), encoding='utf-8'))
         self.fawk = json.load(open(os.path.join(src_dir, 'fa_fawiktionary.json'), encoding='utf-8'))
         self.enwk_norm = {fa_norm(k): k for k in self.enwk}
+        p = os.path.join(src_dir, 'fa_fawikt_lines.json')
+        self.fawl = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
+        p = os.path.join(src_dir, 'fa_wikiquote_kh.json')
+        self.wqkh = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'lines': []}
+        self.wqkh_norm = [fa_norm(x) for x in self.wqkh['lines']]
 
     def wq_line(self, word: str) -> int | None:
         n = fa_norm(word)
@@ -88,12 +97,22 @@ class FaSources:
         k = self.enwk_norm.get(fa_norm(text))
         if k and set(self.enwk[k]['cats']) & {'idioms', 'proverbs', 'colloquial', 'slang', 'informal', 'euphemisms'}:
             return 'enwikt'
+        n = fa_norm(text)
+        if len(n) >= 4 and any(n in x for x in self.wqm_norm):
+            return 'wq'
+        for title, page in self.fawl.items():
+            if n == fa_norm(title) or any(n in fa_norm(v) for l in page['lines'] for v in (l, l.replace('~', title))):
+                return 'fawikt'
         return None
 
     def source(self, word: str, src: str) -> dict | None:
         if src == 'wq':
             i = self.wq_line(word)
             if i is None:
+                n = fa_norm(word)
+                if len(n) >= 4 and any(n in x for x in self.wqm_norm):
+                    return dict(name='ویکی‌گفتاورد: ضرب‌المثل‌های فارسی', url=self.wqm['url'],
+                                ref=f'revision {self.wqm["revid"]}', license='CC BY-SA 4.0')
                 return None
             return dict(name='ویکی‌گفتاورد: ضرب‌المثل‌های فارسی', url=self.wq['url'],
                         ref=f'revision {self.wq["revid"]}', license='CC BY-SA 4.0')
@@ -102,6 +121,24 @@ class FaSources:
                 return None
             return dict(name='English Wiktionary', url=f'https://en.wiktionary.org/wiki/{word.replace(" ", "_")}#Persian',
                         license='CC BY-SA 4.0')
+        if src == 'wqkh':
+            n = fa_norm(word)
+            if len(n) < 4 or not any(n in x for x in self.wqkh_norm):
+                return None
+            return dict(name='ویکی‌گفتاورد: ضرب‌المثل‌های خراسانی', url=self.wqkh['url'],
+                        ref=f'revision {self.wqkh.get("revid", "")}', license='CC BY-SA 4.0')
+        if src.startswith('fawikt:'):
+            title = src.split(':', 1)[1]
+            page = self.fawl.get(title)
+            if not page:
+                return None
+            n = fa_norm(word)
+            ok = n == fa_norm(title) or any(n in fa_norm(v) for l in page['lines']
+                                            for v in (l, l.replace('~', title), l.replace('~', title + ' ')))
+            if not ok:
+                return None
+            return dict(name='ویکی‌واژه (fa.wiktionary)', url=f'https://fa.wiktionary.org/wiki/{title.replace(" ", "_")}',
+                        ref=f'revision {page["revid"]}', license='CC BY-SA 4.0')
         if src == 'fawikt':
             if word not in self.fawk:
                 return None
@@ -122,9 +159,10 @@ def build_ja_section(ctx, kind: str, version: int, today: str) -> dict:
         if base['id'] in seen:
             ctx.die(f'duplicate {base["id"]} in {kind}_ja')
         seen.add(base['id'])
-        for fld in ('literal', 'meaning'):
-            if not r[fld].strip():
-                ctx.die(f'{r["head"]}: empty {fld}')
+        if not r['meaning'].strip():
+            ctx.die(f'{r["head"]}: empty meaning')
+        if not r['literal'].strip() and base['meaning_src'] == 'editor':
+            ctx.die(f'{r["head"]}: editor rows need a literal meaning')
         eq = r.get('equiv', '').strip()
         equiv = None
         if eq == '-':
@@ -142,9 +180,9 @@ def build_ja_section(ctx, kind: str, version: int, today: str) -> dict:
                   ('cheerful' if 'cheerful' in regs or 'playful' in regs else 'neutral'))
         entries.append(base)
     title = {'kinaye': ('کنایه‌های ژاپنی', '日本語の慣用句・婉曲表現'), 'proverb': ('ضرب‌المثل‌های ژاپنی', '日本語のことわざ・四字熟語')}[kind]
-    notice = {'kinaye': 'کنایه یعنی حرفی که معنی‌اش با کلمه‌هایش فرق دارد. اول معنی کلمه‌به‌کلمه، بعد معنی واقعی. بدون سانسور.',
+    notice = {'kinaye': 'کنایه یعنی حرفی که معنی‌اش با کلمه‌هایش فرق دارد. معنی‌ها را از روی تعریف JMdict به فارسی ساده نوشته‌ایم (ترجمه‌ی ماشینی نیست). بدون سانسور.',
               'proverb': 'ضرب‌المثل‌ها با معنی ساده و مثال. اگر در فارسی مثل همسانی باشد، آن را هم آورده‌ایم؛ اگر نباشد می‌گوییم «ندارد».'}[kind]
-    return dict(pack=f'{kind}-ja', schema=1, section=kind, version=version, generated=today, lang='ja', gloss_lang='fa',
+    return dict(pack=f'{kind}-ja', schema=2, section=kind, version=version, generated=today, lang='ja', gloss_lang='fa',
                 title_fa=title[0], title_ja=title[1], notice_fa=notice, licenses=ctx.JA_LICENSES,
                 categories=[dict(id=c, fa=fa, ja=ja) for c, fa, ja in cats_def], entries=entries)
 
@@ -167,11 +205,18 @@ def build_fa_section(ctx, kind: str, version: int, today: str) -> dict:
         if not regs or set(regs) - ctx.REGISTERS:
             ctx.die(f'{w}: bad register {regs}')
         fin = r['finglish'].strip()
-        if not fin or not re.fullmatch(r"[a-z' \-]+", fin):
+        msrc = (r.get('meaning_src') or 'editor').strip()
+        if msrc not in ('editor', 'source-def'):
+            ctx.die(f'{w}: bad meaning_src {msrc}')
+        if fin and not re.fullmatch(r"[a-z' \-]+", fin):
             ctx.die(f'{w}: Finglish must be plain lowercase latin: {fin!r}')
-        for fld in ('literal', 'meaning', 'ex_fa', 'ex_ja'):
+        req = ('finglish', 'literal', 'meaning', 'ex_fa', 'ex_ja') if msrc == 'editor' else ('meaning',)
+        for fld in req:
             if not r[fld].strip():
                 ctx.die(f'{w}: empty {fld}')
+        has_ex = bool(r['ex_fa'].strip() and r['ex_ja'].strip())
+        if not has_ex and (r['ex_fa'].strip() or r['ex_ja'].strip()):
+            ctx.die(f'{w}: example needs both languages')
         key = fa_norm(w)
         if key in seen:
             ctx.die(f'duplicate {w} in {kind}_fa')
@@ -188,16 +233,17 @@ def build_fa_section(ctx, kind: str, version: int, today: str) -> dict:
         cat = r['cat']
         entries.append(dict(
             id=f'{kind}-fa-{i + 1:03d}', section=kind, cat=cat, word=w, finglish=fin,
-            finglish_basis='editor', register=regs,
-            ja=r['meaning'], ja_ruby=rb.annotate(r['meaning']), literal=r['literal'], literal_ruby=rb.annotate(r['literal']),
+            finglish_basis=('wiktionary' if r['src'].strip() == 'enwikt' else 'editor') if fin else '', register=regs,
+            meaning_src=msrc,
+            ja=r['meaning'], ja_ruby=rb.annotate(r['meaning']), literal=r['literal'], literal_ruby=rb.annotate(r['literal']) if r['literal'] else '',
             equiv=equiv,
-            ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), src='editor'),
+            ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), src='editor') if has_ex else None,
             voice='adult_neutral' if 'sexual' in regs else ('cheerful' if 'cheerful' in regs or 'playful' in regs else 'neutral'),
             sources=[src]))
     title = {'kinaye': ('کنایه‌های فارسی', 'ペルシア語の慣用句・遠回しな言い方'), 'proverb': ('ضرب‌المثل‌های فارسی', 'ペルシア語のことわざ')}[kind]
-    notice = {'kinaye': '言葉どおりの意味と、本当の意味をのせています。無修正です。',
+    notice = {'kinaye': '本当の意味は、ウィクショナリーなどの説明をもとに、やさしい日本語で書きました（機械翻訳ではありません）。無修正です。',
               'proverb': 'ことわざの意味と例文です。日本語に本当に近いことわざがあるときだけ、それをのせています。'}[kind]
-    return dict(pack=f'{kind}-fa', schema=1, section=kind, version=version, generated=today, lang='fa', gloss_lang='ja',
+    return dict(pack=f'{kind}-fa', schema=2, section=kind, version=version, generated=today, lang='fa', gloss_lang='ja',
                 title_fa=title[0], title_ja=title[1], notice_ja=rb.annotate(notice),
                 licenses=[dict(name='ویکی‌گفتاورد (fa.wikiquote)', license='CC BY-SA 4.0', url='https://fa.wikiquote.org'),
                           dict(name='English Wiktionary', license='CC BY-SA 4.0', url='https://en.wiktionary.org'),
