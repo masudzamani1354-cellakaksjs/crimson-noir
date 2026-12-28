@@ -186,6 +186,8 @@ jobs:
           mkdir -p "$CN_PERF_DIR"
           (cd app && flutter build linux --profile)
           rm -rf perf-bundle && cp -r app/build/linux/x64/profile/bundle perf-bundle
+          # pillow went to the user site of the real HOME (pip --user); keep it importable after HOME changes
+          export PYTHONPATH="$(python3 -c 'import site; print(site.getusersitepackages())')${PYTHONPATH:+:$PYTHONPATH}"
           export HOME="$RUNNER_TEMP/fresh-home"; mkdir -p "$HOME"
           export LIBGL_ALWAYS_SOFTWARE=1
           xvfb-run -a -s "-screen 0 1440x900x24" bash -c 'eval $(dbus-launch --sh-syntax);
