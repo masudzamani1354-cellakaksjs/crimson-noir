@@ -138,6 +138,26 @@ void main() {
       AppSideController.I.debugSet(AppSide.fa);
     });
 
+    Finder list() => find.descendant(of: find.byKey(const Key('laws-list')), matching: find.byType(Scrollable)).first;
+    Future<void> settle(WidgetTester t) async {
+      for (var i = 0; i < 8; i++) {
+        await t.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    Future<void> tapCat(WidgetTester t, String id) async {
+      await t.ensureVisible(find.byKey(Key('laws-cat-$id')));
+      await t.pump();
+      await t.tap(find.byKey(Key('laws-cat-$id')));
+      await settle(t);
+    }
+
+    Future<void> tapEntry(WidgetTester t, String id) async {
+      await t.scrollUntilVisible(find.byKey(Key('law-$id')), 200, scrollable: list());
+      await t.tap(find.byKey(Key('law-$id')));
+      await settle(t);
+    }
+
     Future<void> pump(WidgetTester t, Widget child, {Size size = const Size(393, 851), bool rtl = true}) async {
       t.view.physicalSize = size * 2;
       t.view.devicePixelRatio = 2;
@@ -156,25 +176,21 @@ void main() {
       expect(find.text('قانون‌های روزمره‌ی ژاپن'), findsOneWidget);
       expect(find.byKey(const Key('law-jp.emergency')), findsOneWidget);
       // category filter
-      await t.tap(find.byKey(const Key('laws-cat-substances')));
-      await t.pump(const Duration(milliseconds: 500));
+      await tapCat(t, 'substances');
       expect(find.byKey(const Key('law-jp.drugs')), findsOneWidget);
       expect(find.byKey(const Key('law-jp.emergency')), findsNothing);
-      await t.tap(find.byKey(const Key('laws-cat-all')));
-      await t.pump(const Duration(milliseconds: 300));
+      await tapCat(t, 'all');
       // search
       await t.enterText(find.byType(TextField), 'حشیش');
       await t.pump(const Duration(milliseconds: 500));
-      expect(find.byKey(const Key('law-jp.cannabis')), findsOneWidget);
       expect(find.byKey(const Key('law-jp.emergency')), findsNothing);
-      await t.tap(find.byKey(const Key('law-jp.cannabis')));
-      await t.pumpAndSettle(const Duration(milliseconds: 100));
+      await tapEntry(t, 'jp.cannabis');
       expect(find.byKey(const Key('law-detail-jp.cannabis')), findsOneWidget);
       await t.scrollUntilVisible(find.byKey(const Key('law-compare')), 300, scrollable: find.descendant(of: find.byKey(const Key('law-detail-jp.cannabis')), matching: find.byType(Scrollable)).first);
       expect(find.text('در ایران چطور است؟'), findsOneWidget);
       await t.scrollUntilVisible(find.byKey(const Key('law-history')), 300, scrollable: find.descendant(of: find.byKey(const Key('law-detail-jp.cannabis')), matching: find.byType(Scrollable)).first);
       await t.tap(find.byKey(const Key('law-history')));
-      await t.pumpAndSettle(const Duration(milliseconds: 100));
+      await settle(t);
       await t.scrollUntilVisible(find.byKey(const Key('law-sources')), 300, scrollable: find.descendant(of: find.byKey(const Key('law-detail-jp.cannabis')), matching: find.byType(Scrollable)).first);
       expect(find.textContaining('e-gov.go.jp'), findsWidgets);
       expect(find.text('رسمی'), findsWidgets);
@@ -186,9 +202,7 @@ void main() {
       expect(find.byType(RubyLabel), findsWidgets);
       await t.enterText(find.byType(TextField), 'ヒジャブ');
       await t.pump(const Duration(milliseconds: 500));
-      expect(find.byKey(const Key('law-ir.dress')), findsOneWidget);
-      await t.tap(find.byKey(const Key('law-ir.dress')));
-      await t.pumpAndSettle(const Duration(milliseconds: 100));
+      await tapEntry(t, 'ir.dress');
       expect(find.byKey(const Key('law-pending')), findsOneWidget);
       await t.scrollUntilVisible(find.byKey(const Key('law-compare')), 300, scrollable: find.descendant(of: find.byKey(const Key('law-detail-ir.dress')), matching: find.byType(Scrollable)).first);
       expect(find.byKey(const Key('law-compare')), findsOneWidget);
@@ -196,8 +210,8 @@ void main() {
 
     testWidgets('changed entries carry the new badge', (t) async {
       await pump(t, LawsList(pack: fa, ja: false, now: DateTime(2026, 12, 28)));
-      await t.tap(find.byKey(const Key('laws-cat-tax')));
-      await t.pump(const Duration(milliseconds: 500));
+      await tapCat(t, 'tax');
+      await t.scrollUntilVisible(find.byKey(const Key('law-jp.consumption_tax')), 200, scrollable: list());
       expect(find.text('جدید ${faDigits('2026-12-28')}'), findsWidgets);
     });
 
@@ -212,8 +226,7 @@ void main() {
             AppSideController.I.debugSet(AppSide.ja);
             await pump(t, LawsList(pack: ja, ja: true), size: size, rtl: false);
             expect(t.takeException(), isNull);
-            await t.tap(find.byKey(const Key('law-ir.emergency')));
-            await t.pumpAndSettle(const Duration(milliseconds: 100));
+            await tapEntry(t, 'ir.emergency');
             expect(t.takeException(), isNull);
           });
         }

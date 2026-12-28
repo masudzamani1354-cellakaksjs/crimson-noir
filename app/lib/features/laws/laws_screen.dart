@@ -174,12 +174,17 @@ class _LawsListState extends State<LawsList> {
               onChanged: (v) => setState(() => _q = v),
               hint: ja ? plainRuby('検索《けんさく》：ビザ、お酒《さけ》、運転《うんてん》…') : 'جستجو: ویزا، الکل، رانندگی، اجاره…',
             ),
-            Wrap(children: [
-              chip(ja ? 'すべて' : 'همه', _cat == null, () => setState(() => _cat = null), key: const Key('laws-cat-all')),
-              for (final c in cats)
-                chip(c['title'] as String, _cat == c['id'], () => setState(() => _cat = _cat == c['id'] ? null : c['id'] as String),
-                    icon: _catIcons[c['icon']], key: Key('laws-cat-${c['id']}')),
-            ]),
+            // one scrolling row, so the first entries are visible without scrolling past 16 chips
+            SingleChildScrollView(
+              key: const Key('laws-cats'),
+              scrollDirection: Axis.horizontal,
+              child: Row(children: [
+                chip(ja ? 'すべて' : 'همه', _cat == null, () => setState(() => _cat = null), key: const Key('laws-cat-all')),
+                for (final c in cats)
+                  chip(c['title'] as String, _cat == c['id'], () => setState(() => _cat = _cat == c['id'] ? null : c['id'] as String),
+                      icon: _catIcons[c['icon']], key: Key('laws-cat-${c['id']}')),
+              ]),
+            ),
             const SizedBox(height: 4),
           ]);
         }

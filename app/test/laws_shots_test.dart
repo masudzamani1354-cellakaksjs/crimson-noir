@@ -92,6 +92,8 @@ void main() {
           await frames(t, 15);
           await save(t, '${side}_phone_${tag}_1_list');
           // a category
+          await t.ensureVisible(find.byKey(const Key('laws-cat-substances')));
+          await t.pump();
           await t.tap(find.byKey(const Key('laws-cat-substances')));
           await frames(t, 8);
           await save(t, '${side}_phone_${tag}_2_substances');
@@ -111,6 +113,8 @@ void main() {
           // an entry with history (fa: cannabis before 2024) or a pending change (ja: hijab)
           Navigator.of(t.element(find.byKey(Key('law-detail-$id')))).pop();
           await frames(t, 6);
+          await t.ensureVisible(find.byKey(const Key('laws-cat-all')));
+          await t.pump();
           await t.tap(find.byKey(const Key('laws-cat-all')));
           await frames(t, 4);
           await t.enterText(find.byType(TextField), ja ? 'ヒジャブ' : 'حشیش');
