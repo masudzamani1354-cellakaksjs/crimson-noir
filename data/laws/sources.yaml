@@ -541,3 +541,238 @@ booking_ir_exit:
   publisher: "booking.ir"
   official: false
   checked: 2026-12-27
+
+# ---- added 2026-12-28 (cn-laws-2) ----
+mofa_novisa:
+  kind: page
+  url: https://www.mofa.go.jp/mofaj/toko/visa/tanki/novisa.html
+  title: {fa: "وزارت خارجه‌ی ژاپن: کشورهایی که برای سفر کوتاه ویزا نمی‌خواهند (ایران در فهرست نیست)", ja: "外務省：ビザ免除国・地域（短期滞在）"}
+  publisher: "外務省"
+  official: true
+  checked: 2026-12-28
+iran_emb_tokyo_visa:
+  kind: page
+  url: https://japan.mfa.gov.ir/jp/GeneralCategoryServices/10523
+  title: {fa: "سفارت ایران در توکیو: معافیت ویزای توریستی برای ژاپنی‌ها (۱۵ روز)", ja: "駐日イラン大使館：日本国籍の方への観光ビザ免除（15日間）"}
+  publisher: "駐日イラン・イスラム共和国大使館"
+  official: true
+  checked: 2026-12-28
+mofa_anzen_iran:
+  kind: page
+  url: https://www.anzen.mofa.go.jp/m/mbimmigration_046.html
+  title: {fa: "وزارت خارجه‌ی ژاپن: ویزا و ورود به ایران (مُهر اسرائیل)", ja: "外務省海外安全情報：イランの査証・出入国審査"}
+  publisher: "外務省"
+  official: true
+  checked: 2026-12-28
+qav_passport:
+  kind: qavanin
+  ids: "16273662675935571067"
+  articles: ["16", "17", "18"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=16273662675935571067
+  title: {fa: "قانون گذرنامه (۱۳۵۱ با اصلاحات)", ja: "旅券法（1973年、改正込み）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-28
+qav_espionage:
+  kind: qavanin
+  ids: "11569236646227585433"
+  articles: ["1", "5"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=11569236646227585433
+  title: {fa: "قانون تشدید مجازات جاسوسی و همکاری با رژیم صهیونیستی و کشورهای متخاصم (۱۴۰۴)", ja: "スパイ行為・敵対国への協力の刑罰強化法（2025年）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-28
+mhlw_minwage:
+  kind: page
+  url: https://www.mhlw.go.jp/stf/newpage_75950.html
+  title: {fa: "وزارت کار ژاپن: حداقل دستمزد استان‌ها برای سال مالی ۲۰۲۶", ja: "厚生労働省：令和8年度地域別最低賃金の答申"}
+  publisher: "厚生労働省"
+  official: true
+  checked: 2026-12-28
+egov_rokeiyaku:
+  kind: egov
+  law_id: 419AC0000000128
+  revision: 419AC0000000128_20200401_430AC0000000071
+  url: https://laws.e-gov.go.jp/law/419AC0000000128
+  title: {fa: "قانون قرارداد کار ژاپن (労働契約法)", ja: "労働契約法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-28
+egov_kokuho:
+  kind: egov
+  law_id: 333AC0000000192
+  revision: 333AC0000000192_20261001_507AC0000000087
+  url: https://laws.e-gov.go.jp/law/333AC0000000192
+  title: {fa: "قانون بیمه‌ی درمانی ملی ژاپن (国民健康保険法)", ja: "国民健康保険法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-28
+tamin_wage1405:
+  kind: page
+  url: https://www.tamin.ir/News/Item/197463/207/%D8%A8%D8%AE%D8%B4%D9%86%D8%A7%D9%85%D9%87-%D8%AA%D8%B9%DB%8C%DB%8C%D9%86-%D9%85%D8%B2%D8%AF-%D8%B3%D8%A7%D9%84-1405-%D8%A7%D8%A8%D9%84%D8%A7%D8%BA-%D8%B4%D8%AF.html
+  title: {fa: "تأمین اجتماعی: بخشنامه‌ی حداقل مزد سال ۱۴۰۵", ja: "社会保障機構：1405年（2026年度）最低賃金の通達"}
+  publisher: "سازمان تأمین اجتماعی"
+  official: true
+  checked: 2026-12-28
+egov_boshi:
+  kind: egov
+  law_id: 323AC0100000156
+  revision: 323AC0100000156_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/323AC0100000156
+  title: {fa: "قانون حمایت از سلامت مادر ژاپن (母体保護法؛ سقط جنین)", ja: "母体保護法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-28
+egov_tokusho:
+  kind: egov
+  law_id: 351AC0000000057
+  revision: 351AC0000000057_20260812_508AC0000000064
+  url: https://laws.e-gov.go.jp/law/351AC0000000057
+  title: {fa: "قانون معاملات تجاری ویژه (特定商取引法؛ کولینگ‌آف)", ja: "特定商取引に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-28
+nta_tourist_tax:
+  kind: page
+  url: https://www.nta.go.jp/taxes/shiraberu/taxanswer/inshi/7195.htm
+  title: {fa: "اداره‌ی مالیات ژاپن: مالیات خروج (国際観光旅客税) — ۳۰۰۰ ین", ja: "国税庁：No.7195 国際観光旅客税のあらまし"}
+  publisher: "国税庁"
+  official: true
+  checked: 2026-12-28
+customs_taxrefund:
+  kind: page
+  url: https://www.customs.go.jp/kaigairyoko/taxrefund/jpn.htm
+  title: {fa: "گمرک ژاپن: خرید معاف از مالیات برای گردشگران (روش بازپرداخت از نوامبر ۲۰۲۶)", ja: "税関：外国人旅行者向け免税制度（リファンド方式）"}
+  publisher: "税関 Japan Customs"
+  official: true
+  checked: 2026-12-28
+nta_resident:
+  kind: page
+  url: https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2875.htm
+  title: {fa: "اداره‌ی مالیات ژاپن: مقیم و غیرمقیم در مالیات بر درآمد", ja: "国税庁：No.2875 居住者と非居住者の区分"}
+  publisher: "国税庁"
+  official: true
+  checked: 2026-12-28
+customs_menzei:
+  kind: page
+  url: https://www.customs.go.jp/kaigairyoko/menzei.htm
+  title: {fa: "گمرک ژاپن: مقدار معاف از گمرک برای مسافر (الکل، سیگار، عطر)", ja: "税関：携帯品の免税範囲"}
+  publisher: "税関 Japan Customs"
+  official: true
+  checked: 2026-12-28
+customs_kinshi:
+  kind: page
+  url: https://www.customs.go.jp/mizugiwa/kinshi.htm
+  title: {fa: "گمرک ژاپن: چیزهایی که ورودشان ممنوع است", ja: "税関：輸入してはならないもの"}
+  publisher: "税関 Japan Customs"
+  official: true
+  checked: 2026-12-28
+maff_aqs:
+  kind: page
+  url: https://www.maff.go.jp/aqs/
+  title: {fa: "قرنطینه‌ی حیوانی ژاپن: ممنوعیت آوردن گوشت و فرآورده‌های گوشتی", ja: "農林水産省 動物検疫所"}
+  publisher: "農林水産省"
+  official: true
+  checked: 2026-12-28
+qav_consumer:
+  kind: qavanin
+  ids: "17019078084139027757"
+  articles: ["2", "3", "18"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=17019078084139027757
+  title: {fa: "قانون حمایت از حقوق مصرف‌کنندگان (۱۳۸۸)", ja: "消費者権利保護法（2009年）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-28
+qav_family:
+  kind: qavanin
+  ids: "5917848193987091276"
+  articles: ["20", "49"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=5917848193987091276
+  title: {fa: "قانون حمایت خانواده (۱۳۹۱)", ja: "家族保護法（2013年）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-28
+rc_youth_population:
+  kind: page
+  url: https://rc.majlis.ir/fa/law/show/1678266
+  title: {fa: "قانون حمایت از خانواده و جوانی جمعیت (۱۴۰۰) — ماده‌ی ۵۶ سقط جنین", ja: "家族支援・人口若返り法（2021年）第56条"}
+  publisher: "مرکز پژوهش‌های مجلس"
+  official: true
+  checked: 2026-12-28
+rc_satellite:
+  kind: page
+  url: https://rc.majlis.ir/fa/law/show/92510
+  title: {fa: "قانون ممنوعیت به‌کارگیری تجهیزات دریافت از ماهواره (۱۳۷۳)", ja: "衛星受信機器使用禁止法（1995年）"}
+  publisher: "مرکز پژوهش‌های مجلس"
+  official: true
+  checked: 2026-12-28
+qav_budget1405:
+  kind: qavanin
+  ids: "17235897393895510166"
+  articles: []
+  url: https://qavanin.ir/Law/TreeText/?IDS=17235897393895510166
+  title: {fa: "قانون بودجه‌ی سال ۱۴۰۵ کل کشور (عوارض خروج، نرخ ارزش افزوده)", ja: "1405年（2026年度）国家予算法（出国税・付加価値税率）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-28
+qav_weapons:
+  kind: qavanin
+  ids: "17054395744717022853"
+  articles: ["5"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=17054395744717022853
+  title: {fa: "قانون مجازات قاچاق اسلحه و مهمات و دارندگان سلاح غیرمجاز (۱۳۹۰، اصلاحی ۱۴۰۳)", ja: "武器・弾薬の密輸及び無許可所持の処罰法（2011年、2025年改正）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-28
+qav_smuggling:
+  kind: qavanin
+  ids: "12813502521337657905"
+  articles: ["2", "18"]
+  url: https://qavanin.ir/Law/TreeText/?IDS=12813502521337657905
+  title: {fa: "قانون مبارزه با قاچاق کالا و ارز (۱۳۹۲ با اصلاحات)", ja: "物品・外貨密輸対策法（2014年、改正込み）"}
+  publisher: "سامانه ملی قوانین و مقررات"
+  official: true
+  checked: 2026-12-28
+rc_foreign_property:
+  kind: page
+  url: https://rc.majlis.ir/fa/law/show/92270
+  title: {fa: "قانون راجع به اموال غیرمنقول اتباع خارجی (۱۳۱۰)", ja: "外国人の不動産に関する法律（1931年）"}
+  publisher: "مرکز پژوهش‌های مجلس"
+  official: true
+  checked: 2026-12-28
+egov_lgbt:
+  kind: egov
+  law_id: 505AC1000000068
+  revision: 505AC1000000068_20230623_000000000000000
+  url: https://laws.e-gov.go.jp/law/505AC1000000068
+  title: {fa: "قانون آگاهی‌بخشی درباره‌ی گرایش جنسی و هویت جنسیتی (۲۰۲۳)", ja: "性的指向及びジェンダーアイデンティティの多様性に関する国民の理解の増進に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-28
+egov_revenge:
+  kind: egov
+  law_id: 426AC1000000126
+  revision: 426AC1000000126_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/426AC1000000126
+  title: {fa: "قانون جلوگیری از پخش تصاویر خصوصی جنسی (リベンジポルノ防止法)", ja: "私事性的画像記録の提供等による被害の防止に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-28
+egov_keitai:
+  kind: egov
+  law_id: 417AC1000000031
+  revision: 417AC1000000031_20260529_508AC0000000025
+  url: https://laws.e-gov.go.jp/law/417AC1000000031
+  title: {fa: "قانون احراز هویت مشترکان تلفن همراه (携帯電話不正利用防止法)", ja: "携帯音声通信事業者による契約者等の本人確認等及び携帯音声通信役務の不正な利用の防止に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-28
+egov_jutochi:
+  kind: egov
+  law_id: 503AC0000000084
+  revision: 503AC0000000084_20261218_508AC0000000098
+  url: https://laws.e-gov.go.jp/law/503AC0000000084
+  title: {fa: "قانون بررسی زمین‌های اطراف تأسیسات مهم (重要土地等調査法)", ja: "重要施設周辺及び国境離島等における土地等の利用状況の調査及び利用の規制等に関する法律"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-28
