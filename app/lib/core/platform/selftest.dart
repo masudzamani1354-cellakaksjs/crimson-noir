@@ -24,6 +24,7 @@ import '../../audio/dsp/wav.dart';
 import '../../audio/engines/voicevox_device.dart';
 import '../../audio/engines/voicevox_ffi.dart' show VvProsody;
 import '../../features/readings/mecari/mecari_device.dart';
+import '../mode/app_side.dart';
 import 'desktop.dart';
 
 class DesktopSelfTest {
@@ -161,7 +162,18 @@ class DesktopSelfTest {
     // 1) intro → Home
     unawaited(Future<void>.delayed(const Duration(milliseconds: 1100), () => shot('intro_mid')));
     final sw = Stopwatch()..start();
+    var pickedSide = false;
     while (_location() != '/' && sw.elapsed.inSeconds < 120) {
+      if (_location() == '/side-setup' && !pickedSide) {
+        // a fresh install opens the first-run side picker (Persian-speaker / Japanese-speaker): answer it the way a
+        // user would (Persian-speaker side) so the run reaches Home
+        pickedSide = true;
+        await shot('side_setup');
+        await AppSideController.I.set(AppSide.fa);
+        final ctx = rootNavigatorKey.currentContext;
+        if (ctx != null && ctx.mounted) GoRouter.of(ctx).go('/');
+        proof('first-run side picker shown; picked the Persian-speaker side');
+      }
       await Future<void>.delayed(const Duration(milliseconds: 200));
     }
     final home = _location() == '/';

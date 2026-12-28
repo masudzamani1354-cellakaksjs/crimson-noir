@@ -68,7 +68,7 @@ jobs:
          {
           "name": "debian-11",
           "image": "debian:11",
-          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 libgles2 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils"
+          "install": "apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 libgles2 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils || { printf 'deb http://archive.debian.org/debian bullseye main\\ndeb http://archive.debian.org/debian-security bullseye-security main\\n' > /etc/apt/sources.list && rm -f /etc/apt/sources.list.d/* && apt-get -o Acquire::Check-Valid-Until=false update -q && DEBIAN_FRONTEND=noninteractive apt-get install -y -q --no-install-recommends ca-certificates git libgtk-3-bin gstreamer1.0-plugins-base gstreamer1.0-plugins-good libgl1-mesa-dri libegl1 libgles2 xvfb x11-utils imagemagick dbus-x11 fonts-dejavu-core file binutils procps tar gzip zstd findutils; }"
          },
          {
           "name": "debian-12",
@@ -88,7 +88,7 @@ jobs:
          {
           "name": "opensuse-tumbleweed",
           "image": "opensuse/tumbleweed",
-          "install": "zypper -n refresh && zypper -n install --no-recommends ca-certificates git libgtk-3-0 gstreamer-plugins-base gstreamer-plugins-good Mesa-dri Mesa-libEGL1 Mesa-libGL1 libglvnd xorg-x11-server-Xvfb ImageMagick dbus-1-x11 dejavu-fonts file binutils procps tar gzip zstd findutils which"
+          "install": "zypper -n refresh && zypper -n install --no-recommends ca-certificates git libgtk-3-0 gstreamer-plugins-base gstreamer-plugins-good Mesa-dri Mesa-libEGL1 Mesa-libGL1 libglvnd xorg-x11-server-Xvfb ImageMagick dejavu-fonts file binutils procps tar gzip zstd findutils which"
          }
         ]
 
