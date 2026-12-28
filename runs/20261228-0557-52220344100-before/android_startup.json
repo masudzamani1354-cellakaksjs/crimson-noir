@@ -1,0 +1,12 @@
+{
+  "cold_start_ms": [
+    3254,
+    2379,
+    3023,
+    2348,
+    3639
+  ],
+  "cold_start_median_ms": 3023,
+  "pss_after_start_kb": 346737,
+  "logcat_displayed": "12-28 04:04:49.195   551   579 I ActivityTaskManager: Displayed com.crimsonnoir.app/com.crimsonnoir.crimson_noir.MainActivity for user 0: +3s639ms"
+}
