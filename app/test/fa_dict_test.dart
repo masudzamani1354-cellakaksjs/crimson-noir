@@ -46,8 +46,8 @@ void main() {
     }
   });
   testWidgets('screen: type a word, open it', (t) async {
-    await AppSideController.I.set(AppSide.ja);
-    addTearDown(() => AppSideController.I.set(AppSide.fa));
+    AppSideController.I.debugSet(AppSide.ja); // set() awaits SharedPreferences, which never answers inside testWidgets
+    addTearDown(() => AppSideController.I.debugSet(AppSide.fa));
     FaDictWorker.loadAsset = () async => bytes;
     FaDictWorker.useIsolate = false;
     FaDictWorker.instance.resetForTests();

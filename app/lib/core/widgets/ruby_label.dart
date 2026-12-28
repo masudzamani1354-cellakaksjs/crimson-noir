@@ -12,7 +12,7 @@ final _japanese = RegExp(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]');
 // a run of spaces, or any other single character (kana/kanji wrap anywhere); a character keeps the closing
 // punctuation after it (す。 ね」), so 。 、 」 never start a line on their own.
 final _plainPiece = RegExp(
-    r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff](?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u200c\u064b-\u0652]|[ ][\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff])*|[A-Za-z0-9.,:%+\-_/@\u00c0-\u024f\u1e00-\u1eff]+|\s+|[^\s][、。，．」』）】〉》！？…]+|.',
+    r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff](?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u200c\u064b-\u0652]|[ ][\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff])*[.!]?|[A-Za-z0-9.,:%+\-_/@\u00c0-\u024f\u1e00-\u1eff]+|\s+|[^\s][、。，．」』）】〉》！？…]+|.',
     unicode: true);
 
 /// A UI label that may carry ruby markup 漢字《かな》 (the Japanese side's strings, see [tr] / [rb]): the reading is
@@ -39,8 +39,11 @@ class RubyLabel extends StatelessWidget {
     if (!hasRuby(markup)) {
       // A (mostly) Japanese sentence quoting Persian («「قابل نداره」と言いました»): the Persian run is isolated so the brackets
       // and spaces around it stay where they were typed. Labels without such a mix are a plain Text, as before.
-      if (_persian.hasMatch(markup) && _japanese.hasMatch(markup) &&
-          (Directionality.maybeOf(context) != TextDirection.rtl || _japanese.allMatches(markup).length >= _persian.allMatches(markup).length)) {
+      // In a left-to-right box a Persian-only line (an explanation «دانشجوام.» + its Latin reading) is isolated too, so
+      // its full stop stays at the Persian sentence's end.
+      final ltrBox = Directionality.maybeOf(context) != TextDirection.rtl;
+      if (_persian.hasMatch(markup) &&
+          (ltrBox || (_japanese.hasMatch(markup) && _japanese.allMatches(markup).length >= _persian.allMatches(markup).length))) {
         return Text(bidiIsolate(markup, base: TextDirection.ltr),
             textDirection: TextDirection.ltr, semanticsLabel: markup, style: style, maxLines: maxLines, overflow: overflow, textAlign: textAlign, softWrap: softWrap);
       }
@@ -78,9 +81,11 @@ class RubyLabel extends StatelessWidget {
       ]);
     }
     final spans = <InlineSpan>[];
-    void plainRun(String s) {
-      for (final m in _plainPiece.allMatches(s)) {
-        final t = m[0]!;
+    String? heldNumber; // a number that ends a plain run right before a ruby cell: drawn in that cell's piece
+    void plainRun(String s, {bool beforeRuby = false}) {
+      final pieces = _plainPiece.allMatches(s).map((m) => m[0]!).toList();
+      if (beforeRuby && pieces.isNotEmpty && RegExp(r'^[0-9][0-9.,]*$').hasMatch(pieces.last)) heldNumber = pieces.removeLast();
+      for (final t in pieces) {
         if (t.contains('\n')) {
           // a line break in an explanation (two lines: Persian, then Finglish) stays a line break
           spans.add(TextSpan(text: '\n' * '\n'.allMatches(t).length));
@@ -100,8 +105,14 @@ class RubyLabel extends StatelessWidget {
 
     var at = 0;
     for (final m in _rubyRe.allMatches(markup)) {
-      if (m.start > at) plainRun(markup.substring(at, m.start));
-      spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: cell(m[1]!, m[2], lead: m.start == 0)));
+      if (m.start > at) plainRun(markup.substring(at, m.start), beforeRuby: true);
+      final rubyCell = cell(m[1]!, m[2], lead: m.start == 0);
+      final n = heldNumber;
+      heldNumber = null;
+      spans.add(WidgetSpan(
+        alignment: PlaceholderAlignment.bottom,
+        child: n == null ? rubyCell : Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [cell(n, null), rubyCell]),
+      ));
       at = m.end;
     }
     if (at < markup.length) plainRun(markup.substring(at));

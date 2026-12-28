@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   testWidgets('fa side: reading-check note is RTL with JMdict isolated', (t) async {
-    await AppSideController.I.set(AppSide.fa);
+    AppSideController.I.debugSet(AppSide.fa); // set() awaits SharedPreferences, which never answers inside testWidgets
     final s = readingCheckFa('jmdict+furigana');
     await t.pumpWidget(MaterialApp(home: Directionality(textDirection: TextDirection.ltr, child: Scaffold(body: BidiText(s)))));
     final w = t.widget<Text>(find.byType(Text));

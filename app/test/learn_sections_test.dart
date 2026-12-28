@@ -10,6 +10,7 @@ import 'package:crimson_noir/app/themes/registry.dart';
 import 'package:crimson_noir/app/themes/theme_controller.dart';
 import 'package:crimson_noir/features/learn/conj/conjugation_screen.dart';
 import 'package:crimson_noir/features/learn/conj/ja_conjugator.dart';
+import 'package:crimson_noir/core/mode/side_features.dart';
 import 'package:crimson_noir/core/widgets/cn_widgets.dart';
 import 'package:crimson_noir/features/learn/culture_screen.dart';
 import 'package:crimson_noir/features/learn/fa/fa_course_screen.dart';
@@ -223,7 +224,9 @@ void main() {
       for (final f in kLearnSideFeatures) {
         expect(f.route.startsWith('/ja/'), f.side == 'ja', reason: f.id);
         if (f.ready && f.route.contains('/learn/')) expect(kLearnScreens.containsKey(f.route), isTrue, reason: f.id);
-        if (f.twin != null) expect(kLearnSideFeatures.any((x) => x.id == f.twin || x.twin == f.id), isTrue, reason: f.id);
+        if (f.twin != null) {
+          expect(kLearnSideFeatures.any((x) => x.id == f.twin || x.twin == f.id) || builtInSideFeatures.any((x) => x.id == f.twin), isTrue, reason: f.id);
+        }
       }
     });
   });

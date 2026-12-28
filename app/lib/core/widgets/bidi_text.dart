@@ -10,7 +10,8 @@
 //   1. A paragraph reads in the direction of its first strong letter ([textDirOf]): Persian → RTL, kana/kanji/Latin → LTR.
 //   2. Inside it, every run of the OTHER direction is wrapped in an isolate (RLI…PDI for Persian, LRI…PDI for
 //      Latin/Japanese), so it is laid out as one unit and the surrounding punctuation stays where it was typed.
-//      Trailing sentence punctuation (. ! ? 。) is left outside the run: it belongs to the outer sentence.
+//      Trailing sentence punctuation (。？！) is left outside the run: it belongs to the outer sentence. An ASCII . or !
+//      right after a Persian run inside an LTR paragraph is the Persian sentence's own and goes inside it.
 //   3. Latin romanization (romaji, Finglish) is always LTR: [RomanText].
 //
 // API:
@@ -63,6 +64,14 @@ String bidiIsolate(String s, {required TextDirection base}) {
     while (j < rs.length && (starts(rs[j]) || (otherIsRtl && rs[j] >= 0x64b && rs[j] <= 0x652) || _inner(rs[j], otherIsRtl))) {
       if (starts(rs[j]) || (otherIsRtl && rs[j] >= 0x64b && rs[j] <= 0x652)) lastStrong = j;
       j++;
+    }
+    // A Persian sentence's own full stop / exclamation mark (ASCII; Japanese text uses 。！) belongs to the Persian
+    // run when it ends the line or a word: «…به دوستم زنگ زدم.» keeps its «.» at the Persian sentence's left end.
+    if (otherIsRtl && lastStrong + 1 < rs.length && (rs[lastStrong + 1] == 0x2e || rs[lastStrong + 1] == 0x21)) {
+      final after = lastStrong + 2 < rs.length ? rs[lastStrong + 2] : -1;
+      if (after == -1 || after == 0x0a || after == 0x20 || after == 0x3000 || (_ltr(after) && after > 0x3000) || after == 0x300d || after == 0xff09) {
+        lastStrong++;
+      }
     }
     out.write(otherIsRtl ? kRLI : kLRI);
     for (var k = i; k <= lastStrong; k++) {
