@@ -96,6 +96,13 @@ PiperVoice? piperVoiceById(String? id) {
   return null;
 }
 
+/// Piper voices of one gender for dialogue speakers: Haaniye (the accurate one in our listening checks), then Ganji,
+/// then Amir (heard misreading words more often).
+List<PiperVoice> faVoicesOfGender(String g) {
+  const order = ['haaniye', 'ganji', 'amir'];
+  return [for (final id in order) ?piperVoiceById(id)].where((v) => v.gender == g).toList();
+}
+
 class FaOnlineVoice {
   const FaOnlineVoice(this.id, this._nameFa, this.gender);
   final String id;

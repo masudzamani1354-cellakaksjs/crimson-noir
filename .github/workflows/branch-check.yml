@@ -118,6 +118,24 @@ jobs:
           git init -q; git checkout -q -b ci/laws-shots; git add -A
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "laws shots run ${{ github.run_id }} ${{ github.sha }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/laws-shots
+      # cn-rest screenshots (Japanese-side phrasebook/dialogues/tests/dictionary, Persian-side notes); wip/rest only.
+      - name: Rest screenshots
+        if: always() && contains(github.ref, 'wip/rest')
+        working-directory: app
+        run: CN_SCREENSHOTS=1 CN_SHOTS_DIR=build/rest_shots flutter test test/rest_shots_test.dart
+      - name: Rest screenshots to branch ci/rest-shots
+        if: always() && contains(github.ref, 'wip/rest')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          [[ -d app/build/rest_shots ]] || exit 0
+          d="$RUNNER_TEMP/rest-shots"; rm -rf "$d"; mkdir -p "$d"
+          cp app/build/rest_shots/*.png "$d/"
+          cd "$d"
+          echo "run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
+          git init -q; git checkout -q -b ci/rest-shots; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "rest shots run ${{ github.run_id }} ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/rest-shots
       - name: Test summary
         if: always()
         run: |

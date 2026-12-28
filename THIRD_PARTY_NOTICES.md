@@ -55,6 +55,8 @@ backend and API key, under Google's Gemini API terms. AI output is labelled in t
 | KanjiVG (Ulrich Apel) | CC BY-SA 3.0 |
 | JLPT lists by Jonathan Waller (tanos.co.uk) via stephenmk/yomitan-jlpt-vocab; davidluzgouveia/kanji-data | CC BY / CC BY-SA 4.0; MIT |
 | Wiktionary (ja/en/fa) and Wikiquote material used for slang, کنایه and proverb lists and their sources | CC BY-SA (3.0/4.0); each entry keeps its source link |
+| Persian dictionary of the Japanese side (`data/fa_dict/*`, `app/assets/content/fa_dict.json.gz`): English Wiktionary Persian entries and translation tables, extracted by kaikki.org (Wiktextract, dump of 2026-10-30) | CC BY-SA 4.0; each meaning labelled with its source in the app |
+| Wikivoyage Persian phrasebook (reference for checking the Japanese side's phrasebook wording; nothing copied) | CC BY-SA 4.0 |
 | Wikipedia material cited in the Academy (culture, particles, verbs) | CC BY-SA 4.0; sources listed in each content file |
 
 Full per-table source list: `app/assets/db/SOURCES.md`. JLPT levels are unofficial.

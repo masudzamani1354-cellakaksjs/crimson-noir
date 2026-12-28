@@ -47,6 +47,9 @@ const kLearnSideFeatures = <LearnSideFeature>[
   LearnSideFeature('ja.faverbs', 'ja', '/ja/learn/verbs', 'فعل', 'ペルシア語の動詞《どうし》', '活用表《かつようひょう》（書き言葉・話し言葉）', twin: 'fa.verbs'),
   LearnSideFeature('ja.politeness', 'ja', '/ja/learn/taarof', 'تعارف', 'ていねいな言《い》い方《かた》とタアーロフ', 'ショマー／トー、決まり文句、場面《ばめん》の練習', twin: 'fa.keigo'),
   LearnSideFeature('ja.exams', 'ja', '/ja/learn/exams', '試', 'ペルシア語テスト', 'レベル別《べつ》の練習テスト', twin: 'fa.exams'),
+  LearnSideFeature('ja.phrases', 'ja', '/ja/learn/phrases', 'سفر', '旅行《りょこう》のペルシア語', '空港《くうこう》・タクシー・バザール・家にまねかれて…（音声《おんせい》つき）', twin: 'phrasebook'),
+  LearnSideFeature('ja.dialogues', 'ja', '/ja/learn/dialogues', 'گفتگو', 'ペルシア語の会話《かいわ》', 'イランでよくある場面《ばめん》の短い会話（男女《だんじょ》の声）', twin: 'dialogues'),
+  LearnSideFeature('ja.writequiz', 'ja', '/ja/learn/write-quiz', 'ب', '文字《もじ》を書《か》くテスト', '音《おと》を聞いて文字を書く・なぞりの点数《てんすう》', twin: 'fa.kana'),
 ];
 
 List<LearnSideFeature> learnFeaturesFor(String side) => [for (final f in kLearnSideFeatures) if (f.side == side) f];

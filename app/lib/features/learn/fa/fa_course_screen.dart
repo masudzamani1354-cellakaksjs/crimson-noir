@@ -173,7 +173,7 @@ class _FaLetterScreenState extends State<FaLetterScreen> {
         FaLine(fa: word['fa'] as String, latin: word['latin'] as String, ja: word['ja'] as String, size: 24),
         const SizedBox(height: 14),
         Text('書き方', style: JaText.style(size: 15, weight: FontWeight.w800, color: CN.accentText)),
-        RubyLabel('フォントの形からつくった「書き方のめやす」です（本体《ほんたい》→点《てん》、右から左）。正式《せいしき》な書き順《がきじゅん》ではありません。', style: JaText.style(size: 12, color: CN.textDim).copyWith(height: 1.5)),
+        RubyLabel('フォントの形からつくった「書き方のめやす」です（本体《ほんたい》→点《てん》、右から左）。正式《せいしき》な書《か》き順《じゅん》ではありません。', style: JaText.style(size: 12, color: CN.textDim).copyWith(height: 1.5)),
         const SizedBox(height: 8),
         FaStrokeAnimation(key: ValueKey('anim$_i'), parts: maps(l['strokes'])),
         const SizedBox(height: 14),

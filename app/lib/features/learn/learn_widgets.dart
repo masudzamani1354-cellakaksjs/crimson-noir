@@ -11,6 +11,7 @@ import '../../core/mode/app_side.dart';
 import '../../audio/widgets/speak.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
+import '../../core/widgets/ruby_label.dart';
 
 /// One example: Japanese with karaoke romaji (exact, from the pack's tokens), Persian, speaker button.
 class LearnExample extends StatelessWidget {
@@ -188,7 +189,9 @@ class _McqCardState extends State<McqCard> {
                       textDirection: TextDirection.rtl,
                       child: SizedBox(width: double.infinity, child: _RtlOption(o)),
                     )
-                  : Text(o, style: widget.jaOptions ? JaText.style(size: 16, color: CN.text) : TextStyle(fontSize: 15, color: CN.text)),
+                  : widget.jaOptions
+                      ? RubyLabel(o, style: JaText.style(size: 16, color: CN.text).copyWith(height: 1.5)) // Japanese may carry readings ruby markup
+                      : Text(o, style: TextStyle(fontSize: 15, color: CN.text)),
             ),
           ),
         if (picked != null && widget.explain != null && widget.explain!.isNotEmpty)
@@ -316,7 +319,7 @@ class RelatedSideLinks extends StatelessWidget {
             ActionChip(
               key: Key('related-${f.id}'),
               avatar: Icon(f.icon ?? Icons.arrow_outward_rounded, size: 18, color: CN.accent),
-              label: Text(plainRuby(f.title(side)), style: ja ? JaText.style(size: 13.5, weight: FontWeight.w700) : const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
+              label: RubyLabel(f.title(side), style: ja ? JaText.style(size: 13.5, weight: FontWeight.w700) : const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700)),
               onPressed: () => f.push ? context.push(f.route) : context.go(f.route),
             ),
         ]),

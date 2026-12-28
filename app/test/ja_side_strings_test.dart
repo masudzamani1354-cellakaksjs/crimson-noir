@@ -154,7 +154,9 @@ void main() {
   });
 
   group('screens on the Japanese side', () {
-    for (final route in ['/translator', '/dictionary', '/settings', '/packs', '/reports', '/voice', '/study', '/vocabulary', '/history', '/favorites', '/study/furigana', '/study/cards']) {
+    for (final route in ['/translator', '/dictionary', '/settings', '/packs', '/reports', '/voice', '/study', '/vocabulary', '/history', '/favorites', '/study/furigana', '/study/cards',
+        // cn-rest: the rest of the tools and lists the Japanese side reaches
+        '/', '/academy', '/conversation', '/study/split', '/study/deep', '/study/tone', '/study/dna', '/study/review', '/credits', '/appearance', '/ja/fa-dict', '/ja/learn/dialogues']) {
       testWidgets('$route has no Persian UI text', (t) async {
         await _boot(t, route, AppSide.ja);
         final bad = _texts(t).where((s) => _fa.hasMatch(s) && !_allowed(s)).toSet();

@@ -121,7 +121,7 @@ function containsJa(hay: string, run: string): boolean {
  */
 export function noteContradicts(note: string, source: string, translation: string, literal: string | null, dir: Direction): boolean {
   const n = normalize(note);
-  if (!CLAIM.test(n)) return false;
+  if (!CLAIM.test(n)) return noteContradictsJa(n, source, translation, literal);
   const hay = normalize(`${source}\n${translation}\n${literal ?? ""}`);
   const hayNoSpace = hay.replace(/\s+/g, "");
   for (const q of n.matchAll(FA_QUOTE)) {
@@ -135,6 +135,38 @@ export function noteContradicts(note: string, source: string, translation: strin
         const before = n.slice(Math.max(0, (q.index ?? 0) - 25), q.index ?? 0);
         if (!/معنا|یعنی|معادل\s?فارسی|تحت\s?اللفظی/u.test(before)) return true;
       }
+    }
+  }
+  return false;
+}
+
+// Japanese notes (explain_lang "ja", the Japanese-speaker side): the same check for a note written in Japanese.
+// A sentence that CLAIMS a rendering (「X」と訳しました / 「X」を使いました / 「X」にしました …) must not quote a word that is
+// in neither the source, the translation nor the literal translation. Quotes that explain a meaning or compare
+// («「X」という意味», «直訳すると「X」», «「X」に近い») are not claims and are not checked.
+const JA_CLAIM = /訳し(?:ました|た|て)|訳され|と訳|に訳|と表現し|を使(?:い|っ)|を用い|に置き換え|にしました|としました|をあて|を当て|で表しました|で表した/u;
+const JA_QUOTE = /[「『]([^」』]{1,40})[」』]|«([^»]{1,40})»/gu;
+const JA_NOT_CLAIM_AFTER = /^(?:という意味|の意味|を意味|という気持ち|というニュアンス|に近い|に似た|のような|と同じ|のこと|と比べ)/u;
+const JA_NOT_CLAIM_BEFORE = /(?:直訳|意味は|つまり|本来は|ふつうは|普通は|もとは|元は|字義どおり|文字どおり|文字通り)[^。]{0,6}$/u;
+
+function noteContradictsJa(n: string, source: string, translation: string, literal: string | null): boolean {
+  if (!JA_CLAIM.test(n)) return false;
+  const hay = normalize(`${source}\n${translation}\n${literal ?? ""}`);
+  const hayNoSpace = hay.replace(/\s+/g, "");
+  let start = 0;
+  for (const sentence of n.split(/(?<=[。！？!?\n])/u)) {
+    const at = start;
+    start += sentence.length;
+    if (!JA_CLAIM.test(sentence)) continue;
+    for (const q of sentence.matchAll(JA_QUOTE)) {
+      const quoted = (q[1] ?? q[2] ?? "").trim();
+      const i = q.index ?? 0;
+      const after = sentence.slice(i + q[0].length, i + q[0].length + 10);
+      const before = n.slice(Math.max(0, at + i - 14), at + i);
+      if (JA_NOT_CLAIM_AFTER.test(after) || JA_NOT_CLAIM_BEFORE.test(before)) continue;
+      const faOnly = quoted.replace(/[^\u0600-\u06FF\s]/g, "").trim();
+      if (faOnly.length >= 2 && !hayNoSpace.includes(faOnly.replace(/\s+/g, ""))) return true;
+      for (const run of quoted.match(JA_RUN) ?? []) if (!containsJa(hay, run)) return true;
     }
   }
   return false;

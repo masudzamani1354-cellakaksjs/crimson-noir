@@ -16,6 +16,8 @@
 //     faWriting — spelling: the right Persian spelling for a Latin reading + meaning (writing-rule examples:
 //                 harakat, long vowels, tashdid, silent و, final ه, ezafe, ZWNJ …)
 //     faGrammar — the grammar and preposition/را/که quizzes of the Persian course, by level
+//     faListen  — listening: a Persian phrasebook/dialogue line is only heard (the app's Persian voice), the
+//                 Japanese meaning is picked; the Persian text and Latin show after answering
 // Everything is deterministic for a (level, stage) seed, so a stage is the same test each time and its best score
 // means something. Pure Dart; tested in test/learn_exams_test.dart.
 import 'dart:math';
@@ -26,7 +28,7 @@ import '../keigo_screen.dart' show buildKeigoDrill;
 import '../learn_widgets.dart' show maps;
 import '../particles_screen.dart' show buildParticleDrill;
 
-enum ExamKind { vocab, grammar, particle, keigo, reading, listening, faConj, faPhrase, faWord, faLetter, faWriting, faGrammar }
+enum ExamKind { vocab, grammar, particle, keigo, reading, listening, faConj, faPhrase, faWord, faLetter, faWriting, faGrammar, faListen }
 
 class ExamQ {
   ExamQ({required this.kind, required this.stem, required this.options, required this.answer, this.focus, this.sub, this.explain, this.clipId, this.speak, this.example, this.faOptions = false, this.question});
@@ -351,13 +353,36 @@ List<ExamQ> faGrammarQs(Map<String, dynamic> course, int level, Random rnd, int 
   ];
 }
 
-List<ExamQ> buildFaStage({required List<FaVerb> verbs, required Map<String, dynamic> culture, required Map<String, dynamic> ency, required int level, required int stage, Map<String, dynamic>? course}) {
+/// Listening questions from the Persian phrasebook + dialogues (fa_phrases pack): level 0 = short phrases, level 2 =
+/// the longest lines.
+List<ExamQ> faListenQs(Map<String, dynamic> phrases, int level, Random rnd, int n) {
+  final all = <Map<String, dynamic>>[
+    for (final s in maps(phrases['scenes'])) ...maps(s['items']),
+    for (final d in maps(phrases['dialogues'])) ...maps(d['lines']),
+  ];
+  if (all.length < 8) return const [];
+  all.sort((a, b) => (a['fa'] as String).length.compareTo((b['fa'] as String).length));
+  final third = all.length ~/ 3;
+  final band = all.sublist(level * third, level == 2 ? all.length : (level + 1) * third)..shuffle(rnd);
+  final pool = [for (final x in all) x['ja'] as String];
+  return [
+    for (final x in band.take(n))
+      () {
+        final opts = _pick(rnd, x['ja'] as String, pool, 4);
+        return ExamQ(kind: ExamKind.faListen, stem: x['fa'] as String, sub: x['latin'] as String, options: opts, answer: opts.indexOf(x['ja'] as String), speak: x['fa'] as String, explain: '${x['fa']}\n${x['latin']}');
+      }(),
+  ];
+}
+
+List<ExamQ> buildFaStage({required List<FaVerb> verbs, required Map<String, dynamic> culture, required Map<String, dynamic> ency, required int level, required int stage, Map<String, dynamic>? course, Map<String, dynamic>? phrases}) {
   final rnd = Random(9000 + level * 100 + stage);
   if (course == null) {
     return [...faConjQs(verbs, level, rnd, 5), ...faPhraseQs(culture, rnd, 3), ...faWordQs(ency, rnd, 2)];
   }
+  final listen = phrases == null ? const <ExamQ>[] : faListenQs(phrases, level, rnd, 1);
   return [
-    ...faConjQs(verbs, level, rnd, 3),
+    ...faConjQs(verbs, level, rnd, 3 - listen.length),
+    ...listen,
     ...faGrammarQs(course, level, rnd, 2),
     ...faLetterQs(course, rnd, level == 0 ? 2 : 1),
     ...faWritingQs(course, rnd, 1),

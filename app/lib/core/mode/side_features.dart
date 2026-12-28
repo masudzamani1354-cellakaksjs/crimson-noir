@@ -142,6 +142,16 @@ const List<SideFeature> builtInSideFeatures = [
     push: false,
   ),
   SideFeature(
+    id: 'fa-dict',
+    sides: {AppSide.ja},
+    route: '/ja/fa-dict',
+    titleFa: '',
+    titleJa: 'ペルシア語の辞典《じてん》',
+    subtitleJa: 'ペルシア語の言葉《ことば》から日本語の意味《いみ》をさがす',
+    icon: Icons.translate_rounded,
+    places: _homeAcademy,
+  ),
+  SideFeature(
     id: 'hiragana',
     sides: _fa,
     route: '/academy/hiragana',

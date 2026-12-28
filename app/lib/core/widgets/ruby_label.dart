@@ -81,6 +81,11 @@ class RubyLabel extends StatelessWidget {
     void plainRun(String s) {
       for (final m in _plainPiece.allMatches(s)) {
         final t = m[0]!;
+        if (t.contains('\n')) {
+          // a line break in an explanation (two lines: Persian, then Finglish) stays a line break
+          spans.add(TextSpan(text: '\n' * '\n'.allMatches(t).length));
+          continue;
+        }
         if (_persian.hasMatch(t)) {
           // a Persian phrase is one cell laid out right to left, so its letters join and its words keep their order
           spans.add(WidgetSpan(

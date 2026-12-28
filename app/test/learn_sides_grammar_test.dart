@@ -212,6 +212,16 @@ void main() {
       await t.tap(find.descendant(of: first, matching: find.textContaining('چقدر')));
       await _frames(t, 5);
       expect(find.text('1 / ${(_pack('fa_course')['taarof_drill'] as List).length}'), findsOneWidget);
+      // the explanation box draws readings above the kanji (RubyLabel), never inline 漢字（かな）
+      final note = find.descendant(of: first, matching: find.byType(GoldNote));
+      expect(note, findsOneWidget);
+      final explain = (_pack('fa_course')['taarof_drill'] as List).cast<Map>().first['explain'] as String;
+      if (RubyLabel.hasRuby(explain)) {
+        expect(find.descendant(of: note, matching: find.byKey(const Key('ruby'))), findsWidgets);
+      }
+      for (final w in t.widgetList<Text>(find.descendant(of: note, matching: find.byType(Text)))) {
+        expect(RegExp(r'[\u3400-\u9fff]（[\u3040-\u309f]+）').hasMatch(w.data ?? ''), isFalse, reason: w.data);
+      }
     });
 
     testWidgets('grammar: three level tabs', (t) async {
