@@ -178,8 +178,19 @@ Future<bool> _waitFor(WidgetTester t, Finder f, {int seconds = 30}) async {
   return f.evaluate().isNotEmpty;
 }
 
+/// Wall-clock budget for the measured part of the tour. On software renderers (Linux llvmpipe, the emulator's
+/// swiftshader) one frame takes ~0.5 s, so a tour over every screen outgrew the test timeout and the report was
+/// lost entirely. Past the budget the remaining segments are skipped (listed in meta.skipped) and the report is kept.
+final _tourSw = Stopwatch();
+const _budgetMin = int.fromEnvironment('CN_PERF_BUDGET_MIN', defaultValue: 20);
+final _skipped = <String>[];
+
 /// One measured scenario. Errors are recorded in the segment's note; the tour goes on.
 Future<void> _seg(WidgetTester t, String name, Future<void> Function() body) async {
+  if (_tourSw.elapsed.inMinutes >= _budgetMin) {
+    _skipped.add(name);
+    return;
+  }
   _rec.begin(name);
   try {
     await body();
@@ -274,6 +285,7 @@ void main() {
     _log('CN-PERF-META ${jsonEncode(meta)}');
 
     _rec.attach();
+    _tourSw.start();
 
     // ---------------------------------------------------------------- start-up + intro
     final startSw = Stopwatch()..start();
@@ -456,11 +468,14 @@ void main() {
     meta['attribution'] = byTimestamp ? 'timestamp' : 'arrival';
     meta['max_rss_mb'] = (_rec.maxRss / 1048576).round();
     meta['frames_total'] = _rec.all.length;
+    meta['budget_min'] = _budgetMin;
+    meta['tour_s'] = _tourSw.elapsed.inSeconds;
+    meta['skipped'] = _skipped;
     final segs = [for (final s in _rec.segs) _stats(s)];
     for (final s in segs) {
       _log('CN-PERF ${jsonEncode(s)}');
     }
     _log('CN-PERF-META ${jsonEncode(meta)}');
     binding.reportData = {'meta': meta, 'segments': segs};
-  }, timeout: const Timeout(Duration(minutes: 30)));
+  }, timeout: const Timeout(Duration(minutes: 40)));
 }

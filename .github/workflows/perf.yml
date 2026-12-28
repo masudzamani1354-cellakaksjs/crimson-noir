@@ -29,6 +29,11 @@ concurrency:
 
 env:
   LABEL: ${{ inputs.label || github.sha }}
+  # the test-build access token reaches the shell as an environment variable, never pasted into the script text
+  CN_ACCESS_TOKEN: ${{ secrets.CN_ACCESS_TOKEN }}
+  # report.py prints → and Persian/Japanese names: Windows' console code page (cp1252) cannot encode them
+  PYTHONUTF8: '1'
+  PYTHONIOENCODING: utf-8
 
 jobs:
   assets:
@@ -102,7 +107,7 @@ jobs:
           flutter build apk --profile --target-platform android-x64
           cp build/app/outputs/flutter-apk/app-profile.apk build/perf/main-profile.apk
           flutter build apk --profile --target-platform android-x64 -t integration_test/perf_tour_test.dart \
-            --dart-define=CN_ACCESS_TOKEN=${{ secrets.CN_ACCESS_TOKEN }} --dart-define=CN_PERF_LABEL="$LABEL"
+            --dart-define=CN_ACCESS_TOKEN="$CN_ACCESS_TOKEN" --dart-define=CN_PERF_LABEL="$LABEL"
           cp build/app/outputs/flutter-apk/app-profile.apk build/perf/tour-profile.apk
           ls -la build/perf
       - name: Enable KVM
@@ -181,6 +186,8 @@ jobs:
           mkdir -p "$CN_PERF_DIR"
           (cd app && flutter build linux --profile)
           rm -rf perf-bundle && cp -r app/build/linux/x64/profile/bundle perf-bundle
+          # pillow went to the user site of the real HOME (pip --user); keep it importable after HOME changes
+          export PYTHONPATH="$(python3 -c 'import site; print(site.getusersitepackages())')${PYTHONPATH:+:$PYTHONPATH}"
           export HOME="$RUNNER_TEMP/fresh-home"; mkdir -p "$HOME"
           export LIBGL_ALWAYS_SOFTWARE=1
           xvfb-run -a -s "-screen 0 1440x900x24" bash -c 'eval $(dbus-launch --sh-syntax);
@@ -193,7 +200,7 @@ jobs:
           export CN_PERF_OUT="$CN_PERF_DIR/linux.json" LIBGL_ALWAYS_SOFTWARE=1
           xvfb-run -a -s "-screen 0 1440x900x24" bash -c 'eval $(dbus-launch --sh-syntax);
             timeout 45m flutter drive --profile -d linux --driver test_driver/perf_driver.dart --target integration_test/perf_tour_test.dart \
-              --dart-define=CN_ACCESS_TOKEN=${{ secrets.CN_ACCESS_TOKEN }} --dart-define=CN_PERF_LABEL="$LABEL"' 2>&1 | tee "$CN_PERF_DIR/linux_tour.log"
+              --dart-define=CN_ACCESS_TOKEN="$CN_ACCESS_TOKEN" --dart-define=CN_PERF_LABEL="$LABEL"' 2>&1 | tee "$CN_PERF_DIR/linux_tour.log"
           python3 ../tools/perf/report.py "$CN_PERF_DIR" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Keep results
         if: ${{ always() }}
@@ -243,7 +250,7 @@ jobs:
         run: |
           export CN_PERF_OUT="$CN_PERF_DIR/windows.json"
           timeout 45m flutter drive --profile -d windows --driver test_driver/perf_driver.dart --target integration_test/perf_tour_test.dart \
-            --dart-define=CN_ACCESS_TOKEN=${{ secrets.CN_ACCESS_TOKEN }} --dart-define=CN_PERF_LABEL="$LABEL" 2>&1 | tee "$CN_PERF_DIR/windows_tour.log"
+            --dart-define=CN_ACCESS_TOKEN="$CN_ACCESS_TOKEN" --dart-define=CN_PERF_LABEL="$LABEL" 2>&1 | tee "$CN_PERF_DIR/windows_tour.log"
           python ../tools/perf/report.py "$CN_PERF_DIR" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Keep results
         if: ${{ always() }}

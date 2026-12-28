@@ -37,10 +37,13 @@ adb uninstall $PKG || true
 # ---- the tour
 adb logcat -c || true
 export CN_PERF_OUT="$OUT/android.json"
-timeout 45m flutter drive --profile -d emulator-5554 \
+# Output goes to a file, not through `| tee`: when timeout killed flutter drive, its adb/log children kept the pipe
+# open and the step hung until the 120-minute job limit (both runs on 2026-12-28). -k: hard kill 30 s after TERM.
+timeout -k 30s 45m flutter drive --profile -d emulator-5554 \
   --use-application-binary build/perf/tour-profile.apk \
-  --driver test_driver/perf_driver.dart --target integration_test/perf_tour_test.dart 2>&1 | tee "$OUT/android_tour.log"
-rc=${PIPESTATUS[0]}
+  --driver test_driver/perf_driver.dart --target integration_test/perf_tour_test.dart > "$OUT/android_tour.log" 2>&1
+rc=$?
+tail -n 60 "$OUT/android_tour.log"
 adb logcat -d | grep -E 'CN-PERF' > "$OUT/android_logcat_perf.txt" || true
 echo "flutter drive exit $rc"
 exit 0
