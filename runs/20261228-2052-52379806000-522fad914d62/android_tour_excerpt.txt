@@ -1,0 +1,2 @@
+I/flutter ( 6156): CN-PERF-META {"os":"android","os_version":"sdk_gphone64_x86_64-userdebug 14 UE1A.230829.050 12077443 dev-keys","cpus":4,"mode":"profile","label":"522fad914d62011ca135875b6841898d75b1f51b"}
+adb uninstall failed: ProcessException: Process exited abnormally with exit code 1:
