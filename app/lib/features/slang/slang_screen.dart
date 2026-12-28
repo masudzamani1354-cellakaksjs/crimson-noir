@@ -28,6 +28,7 @@ import '../../core/off_main.dart';
 import 'slang_model.dart';
 import 'slang_store.dart';
 import '../../core/widgets/ruby_label.dart';
+import '../../core/widgets/bidi_text.dart';
 
 /// The voice an entry is spoken with (see the file comment).
 VoiceSelection slangVoice(SlangEntry e) {
@@ -304,7 +305,7 @@ class _SlangScreenState extends State<SlangScreen> {
 /// above); anything else (Persian, plain Japanese) is a plain Text.
 Widget slangLabel(String t, {Key? key, double size = 13, FontWeight? weight, Color? color}) => rubyPieces(t).any((p) => p.$2 != null)
     ? RubyLabel(t, key: key, style: JaText.style(size: size, weight: weight ?? FontWeight.w500, color: color).copyWith(height: 1.5))
-    : Text(t, key: key, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.5));
+    : BidiText(t, key: key, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.5)); // direction from the text; Latin (JMdict) runs isolated
 
 /// Entrance (fade + rise) for the first screenful of a list, delayed by its index. Unlike flutter_animate's delay
 /// (an uncancellable Future), the delay is a Timer that is cancelled when the tile goes away, so a fast scroll or
@@ -643,7 +644,7 @@ class SlangDetail extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(top: 4),
             child: ja
-                ? Text(tr('این معنی را از روی تعریف JMdict (منبع پایین) به فارسی ساده نوشته‌ایم؛ ترجمه‌ی ماشینی نیست.',
+                ? BidiText(tr('این معنی را از روی تعریف JMdict (منبع پایین) به فارسی ساده نوشته‌ایم؛ ترجمه‌ی ماشینی نیست.',
                         'この意味は JMdict の定義（下の出典）をもとにペルシア語で書いたものです。機械翻訳ではありません。'),
                     key: const Key('slang-meaning-src'), style: TextStyle(fontSize: 11, color: CN.textFaint))
                 : RubyLabel('この意味《いみ》は、下《した》の出典《しゅってん》の説明《せつめい》をもとに、やさしい日本語《にほんご》で書《か》きました。機械翻訳《きかいほんやく》ではありません。',
@@ -689,10 +690,10 @@ class SlangDetail extends StatelessWidget {
               style: TextStyle(fontSize: 12, color: CN.textDim),
             ),
           ),
-        if (ja && e.readingCheck.isNotEmpty) Text(readingCheckFa(e.readingCheck), style: TextStyle(fontSize: 11, color: CN.textFaint)),
+        if (ja && e.readingCheck.isNotEmpty) BidiText(readingCheckFa(e.readingCheck), key: const Key('slang-reading-check'), style: TextStyle(fontSize: 11, color: CN.textFaint)),
         if (!ja && e.finglishBasis.isNotEmpty)
           Text(e.finglishBasis == 'wiktionary' ? tr('فینگلیش همان تلفظی است که ویکی‌واژه نوشته.', 'ローマ字読みは Wiktionary に書かれた発音のままです。') : tr('فینگلیش طبق تلفظ روزمره‌ی تهرانی است.', 'ローマ字読みは、テヘランのふだんの発音に合わせています。'), style: TextStyle(fontSize: 11, color: CN.textFaint)),
-        if (ja && e.eraBasis.isNotEmpty) Text(eraBasisFa(e), style: TextStyle(fontSize: 11, color: CN.textFaint)),
+        if (ja && e.eraBasis.isNotEmpty) BidiText(eraBasisFa(e), style: TextStyle(fontSize: 11, color: CN.textFaint)),
       ],
     );
   }
