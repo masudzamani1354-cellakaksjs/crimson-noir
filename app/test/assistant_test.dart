@@ -180,6 +180,10 @@ void main() {
       await t.pump();
       expect(find.byKey(const Key('assistant-intro')), findsOneWidget);
       expect(find.text('هوش مصنوعی'), findsWidgets);
+      // the intro grew (wider scope + the new voice line): the starter may sit below the fold
+      await t.scrollUntilVisible(find.byKey(const Key('assistant-starter-2')), 120, scrollable: find.byType(Scrollable).first);
+      await Scrollable.ensureVisible(t.element(find.byKey(const Key('assistant-starter-2'))), alignment: 0.5);
+      await t.pump();
       expect(bidiTexts(t), contains('فرق «は» و «が» چیست؟'));
       await t.tap(find.byKey(const Key('assistant-starter-2')));
       await t.pump();
@@ -224,6 +228,9 @@ void main() {
       await t.pump();
       expect(find.text('AIアシスタント'), findsWidgets);
       expect(rubyTexts(t), contains('説明《せつめい》'));
+      await t.scrollUntilVisible(find.byKey(const Key('assistant-starter-2')), 120, scrollable: find.byType(Scrollable).first);
+      await Scrollable.ensureVisible(t.element(find.byKey(const Key('assistant-starter-2'))), alignment: 0.5);
+      await t.pump();
       await t.tap(find.byKey(const Key('assistant-starter-2')));
       await t.pump();
       await t.pump(const Duration(milliseconds: 300));

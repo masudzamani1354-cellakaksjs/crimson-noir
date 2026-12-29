@@ -141,6 +141,8 @@ void main() {
         ));
         await frames(t, 8);
         await save(t, '${side}_phone_${tag}_1_intro');
+        await Scrollable.ensureVisible(t.element(find.byKey(const Key('assistant-starter-2'))), alignment: 0.5);
+        await t.pump();
         await t.tap(find.byKey(const Key('assistant-starter-2')));
         await frames(t, 8);
         if (ja) {
