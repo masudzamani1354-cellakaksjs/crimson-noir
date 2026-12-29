@@ -68,9 +68,18 @@ void main() {
     test('every Persian entry: exact Finglish, Japanese explanation, Wiktionary source, example both ways', () {
       for (final e in fa.entries) {
         if (e.meaningSrc == 'editor' || e.finglish.isNotEmpty) expect(e.finglish, matches(RegExp(r"^[a-z' \-]+$")), reason: e.word);
-        expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.meaning), isTrue, reason: '${e.word}: Japanese explanation');
-        expect(e.sources.first.url, anyOf(startsWith('https://en.wiktionary.org/wiki/'), startsWith('https://fa.wiktionary.org/wiki/')));
-        if (e.meaningSrc == 'editor') {
+        if (e.meaningSrc == 'none') {
+          // slang-5 rows: no Japanese meaning in any source → the Persian definition line quoted from fa.wiktionary
+          expect(e.meaning, isEmpty, reason: e.word);
+          expect(e.faMeaning, isNotEmpty, reason: e.word);
+          expect(e.faMeaningSrc!.url, startsWith('https://fa.wiktionary.org/wiki/'), reason: e.word);
+        } else {
+          expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.meaning), isTrue, reason: '${e.word}: Japanese explanation');
+        }
+        expect(e.sources.first.url, anyOf(startsWith('https://en.wiktionary.org/wiki/'), startsWith('https://fa.wiktionary.org/wiki/'), startsWith('https://fa.wikipedia.org/wiki/')));
+        if (e.meaningSrc == 'none') {
+          expect(e.hasExample, isFalse, reason: e.word);
+        } else if (e.meaningSrc == 'editor') {
           expect(RegExp(r'[\u0600-\u06ff]').hasMatch(e.exWord), isTrue);
           expect(RegExp(r'[\u3040-\u30ff\u4e00-\u9fff]').hasMatch(e.exGloss), isTrue);
         } else {
@@ -255,20 +264,21 @@ void main() {
         Uint8List.fromList(utf8.encode(jsonEncode({'name': 'slang-ja', 'version': v, 'sha256': sha ?? sha256.convert(body).toString(), 'bytes': body.length})));
 
     test('newer + verified + valid → installed and used after restart', () async {
-      final body = newer(5);
-      final s = store({'/v1/packs/slang-ja/meta': (200, meta(body, 5)), '/v1/packs/slang-ja': (200, body)});
+      final v = ja.version + 1;
+      final body = newer(v);
+      final s = store({'/v1/packs/slang-ja/meta': (200, meta(body, v)), '/v1/packs/slang-ja': (200, body)});
       final r = await s.checkForUpdates(force: true);
       expect(r.first.updated, isTrue);
-      expect(r.first.version, 5);
+      expect(r.first.version, v);
       expect((await s.load('slang-ja')).entries.first.meaning, 'نسخه‌ی سرور');
       // a fresh store (next app start) picks the downloaded copy
       final s2 = store(const {});
-      expect((await s2.load('slang-ja')).version, 5);
+      expect((await s2.load('slang-ja')).version, v);
     });
 
     test('wrong SHA-256 → not installed', () async {
-      final body = newer(6);
-      final s = store({'/v1/packs/slang-ja/meta': (200, meta(body, 6, sha: '0' * 64)), '/v1/packs/slang-ja': (200, body)});
+      final body = newer(ja.version + 2);
+      final s = store({'/v1/packs/slang-ja/meta': (200, meta(body, ja.version + 2, sha: '0' * 64)), '/v1/packs/slang-ja': (200, body)});
       final r = await s.checkForUpdates(force: true);
       expect(r.first.updated, isFalse);
       expect(r.first.message, contains('SHA-256'));
