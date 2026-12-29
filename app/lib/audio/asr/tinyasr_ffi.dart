@@ -55,7 +55,14 @@ class AsrWord {
 
 /// Joins recognized words into display text (Japanese words carry no spaces between them).
 String joinAsrWords(Iterable<AsrWord> words, String lang) {
-  final parts = [for (final w in words) w.text.trim()].where((t) => t.isNotEmpty && !t.contains('\n'));
+  final parts = <String>[];
+  for (final w in words) {
+    final t = w.text.trim();
+    if (t.isEmpty || t.contains('\n')) continue;
+    // a lone stop after a sentence that already ended («。» then «.») adds nothing
+    if (parts.isNotEmpty && RegExp(r'^[.。!?！？؟]+$').hasMatch(t) && RegExp(r'[.。!?！？؟]$').hasMatch(parts.last)) continue;
+    parts.add(t);
+  }
   return lang == 'ja' ? parts.join() : parts.join(' ');
 }
 

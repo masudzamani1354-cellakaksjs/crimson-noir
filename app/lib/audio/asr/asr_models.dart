@@ -112,7 +112,7 @@ class AsrModelStore {
   Future<void> remove(AsrModelFile f) async {
     if (identical(f, asrVad) || f.name == asrVad.name) {
       for (final m in asrModels.values) {
-        if (await installed(m)) return;
+        if (File(await pathOf(m)).existsSync()) return;
       }
     }
     final m = await _marker(f);

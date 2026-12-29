@@ -102,6 +102,7 @@ void main() {
       expect(e.endOfTurn, isTrue);
       expect(AsrEvents.parse('[{"type":"eou","at":1,"p":0.3}]').endOfTurn, isFalse);
       expect(joinAsrWords(const [AsrWord('今日は', 0, 1), AsrWord('天気', 1, 2)], 'ja'), '今日は天気');
+      expect(joinAsrWords(const [AsrWord('いい天気ですね。', 0, 1), AsrWord('.', 1, 2)], 'ja'), 'いい天気ですね。');
       expect(joinAsrWords(const [AsrWord('سلام.', 0, 1), AsrWord('امروز', 1, 2), AsrWord('\n', 2, 2)], 'fa'), 'سلام. امروز');
     });
 
@@ -235,6 +236,7 @@ void main() {
         expect(r.outcome, SttOutcome.text);
         expect(r.onDevice, isTrue);
         expect(r.text, contains(lang == 'fa' ? 'هوا' : '天気'));
+        expect(r.text, isNot(endsWith('。.')));
         expect(partials, isNotEmpty);
         expect(mic.stopped, isTrue);
         final tmp = File(p.join(Directory.systemTemp.createTempSync('take').path, 'take.wav'))..writeAsBytesSync(_fixture(lang));
