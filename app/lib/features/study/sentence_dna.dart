@@ -241,7 +241,7 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
                 // while it plays, the part being heard is lit (karaoke); otherwise the part picked in the tree / chips
                 final hl = spoken ?? _hl;
                 final on = spoken != null
-                    ? base.copyWith(color: VoiceColors.onTurquoise, backgroundColor: VoiceColors.turquoise)
+                    ? base.copyWith(color: CN.onAudio, backgroundColor: CN.audio)
                     : base.copyWith(color: CN.onAccent, backgroundColor: CN.accent);
                 final span = hl == null || hl.$1 < 0 || hl.$2 > s.length || hl.$1 > hl.$2
                     ? TextSpan(text: s, style: base)
@@ -278,8 +278,8 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
             color: on ? CN.accent : CN.surfaceHigh,
             borderRadius: BorderRadius.circular(14),
             // the chip of the word being heard gets the voice colour while the sentence plays
-            border: Border.all(color: speaking ? VoiceColors.turquoise : (on ? CN.accent : CN.border), width: speaking ? 2.5 : 1),
-            boxShadow: speaking ? [BoxShadow(color: VoiceColors.turquoise.withValues(alpha: 0.45), blurRadius: 12)] : null,
+            border: Border.all(color: speaking ? CN.audio : (on ? CN.accent : CN.border), width: speaking ? 2.5 : 1),
+            boxShadow: speaking ? [BoxShadow(color: CN.audio.withValues(alpha: 0.45), blurRadius: 12)] : null,
           ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 220),
