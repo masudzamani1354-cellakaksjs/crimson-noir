@@ -357,6 +357,9 @@ void _applyMultiWordReadings(List<CoreToken> t) {
   }
 }
 
+/// Places one attends (school, work…): «<place>に通う» = かよう.
+const List<String> kAttendPlaces = ['学校', '高校', '大学', '中学', '小学校', '塾', '会社', '病院', 'ジム', '教室', '幼稚園', '保育園', '職場', '予備校', '大学院', '道場', '歯医者', '教会', 'モスク'];
+
 /// Certain context rules (each one unit-tested). Anything they do not cover stays ambiguous.
 ///  * 何 + だ/です/の/と/ど -> なん (何だ, 何です, 何の, 何と言った, 何ど…), except 何と何 (nani to nani,
 ///    also when IPADIC took 何と as the adverb なんと)
@@ -369,6 +372,19 @@ void applyContextRules(List<CoreToken> ts) {
   CoreToken? word(int i) => (i >= 0 && i < ts.length && ts[i].kind == TokenKind.word) ? ts[i] : null;
   for (var i = 0; i < ts.length; i++) {
     final t = ts[i];
+    // 学校に通って / 高校に通ってて: 通 after "<school/work place> に" is 通う (かよう, to attend), never 通る (とおる).
+    // IPADIC often parses 通っ as 通る; only this certain frame is corrected, anything else is left as it was.
+    if (t.surface.startsWith('通') && (t.reading ?? '').startsWith('トオ') && !t.ambiguous) {
+      final ni = word(i - 1);
+      final place = word(i - 2);
+      if (ni != null && ni.surface == 'に' && place != null && kAttendPlaces.any(place.surface.endsWith)) {
+        final r = 'カヨ${t.reading!.substring(2)}';
+        t.reading = r;
+        t.romaji = readingToHepburn(r) ?? t.romaji;
+        t.rule = 'kayou-after-place-ni';
+        continue;
+      }
+    }
     if (t.surface == '何と' && t.pos == '副詞' && !t.ambiguous) {
       // IPADIC reads 何と as the adverb なんと; in 何と何 ("what and what") it is なに + と.
       final n = word(i + 1);

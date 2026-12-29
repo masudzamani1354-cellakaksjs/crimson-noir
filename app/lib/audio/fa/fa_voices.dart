@@ -21,7 +21,7 @@ enum FaEngine { auto, piper, edge, gemini }
 extension FaEngineX on FaEngine {
   String get id => name;
   String get fa => switch (this) {
-        FaEngine.auto => tr('خودکار (آفلاین اگر دانلود شده، وگرنه Edge)', '自動（ダウンロードしてあればオフライン、なければ Edge）'),
+        FaEngine.auto => tr('خودکار (با اینترنت Edge دلارا/فرید، بی‌اینترنت Piper هانیه)', '自動（ネットありは Edge のディラーラ／ファリド、ネットなしは Piper のハーニエ）'),
         FaEngine.piper => trp('Piper $onDeviceFa (آفلاین، نامحدود)', '端末《たんまつ》の Piper（オフライン・無制限）'),
         FaEngine.edge => tr('Edge آنلاین (رایگان)', 'Edge オンライン（無料）'),
         FaEngine.gemini => tr('Gemini آنلاین با احساس (سهمیهٔ روزانهٔ کم)', 'Gemini オンライン・気持ちつき（1日の回数は少なめ）'),
@@ -51,19 +51,21 @@ class PiperVoice {
   String get packId => 'voice-offline-fa-$id';
 }
 
-/// Piper Persian voices with a CC0 dataset (model cards checked 2026-12-27). Not offered: fa_IR-gyro (license
+/// Piper Persian voices with a CC0 dataset (model cards checked 2026-12-27). Order = default order: Haaniye first
+/// (clearest in our checks: Whisper transcripts of its output match the sentence best), Amir last (misreads words;
+/// it is never picked automatically — only when the user chooses it). Not offered: fa_IR-gyro (license
 /// "see URL", unclear) and fa_IR-magnoliasis (dataset has NO license). sha256 = GitHub release digest.
 const List<PiperVoice> kPiperFaVoices = [
   PiperVoice(
-    id: 'amir',
-    nameFa: 'امیر (مرد)',
-    gender: 'm',
-    archive: 'vits-piper-fa_IR-amir-medium',
-    model: 'fa_IR-amir-medium.onnx',
-    bytes: 67180373,
-    sha256: '46af65c1cdd86ec300db3998f2bf31a68d9e38da930c0655c1ff6f610e84f864',
-    licenseFa: 'داده: CC0 (datacula)؛ مدل: Piper',
-    noteFa: 'صدای مرد، کیفیت متوسط (۲۲ کیلوهرتز)',
+    id: 'haaniye',
+    nameFa: 'هانیه (زن)',
+    gender: 'f',
+    archive: 'vits-piper-fa-haaniye_low',
+    model: 'fa-haaniye_low.onnx',
+    bytes: 67092634,
+    sha256: '0a329e886eff1d0b4ec0b503a36fd7d8ce218c2ab7e69c068a02ebc039c6eaa1',
+    licenseFa: 'CC0 (Mycroft mimic3-voices)',
+    noteFa: 'صدای زن، دقیق‌ترین تلفظ آفلاین (پیشنهادی)',
   ),
   PiperVoice(
     id: 'ganji',
@@ -77,15 +79,15 @@ const List<PiperVoice> kPiperFaVoices = [
     noteFa: 'صدای مرد بم‌تر',
   ),
   PiperVoice(
-    id: 'haaniye',
-    nameFa: 'هانیه (زن)',
-    gender: 'f',
-    archive: 'vits-piper-fa-haaniye_low',
-    model: 'fa-haaniye_low.onnx',
-    bytes: 67092634,
-    sha256: '0a329e886eff1d0b4ec0b503a36fd7d8ce218c2ab7e69c068a02ebc039c6eaa1',
-    licenseFa: 'CC0 (Mycroft mimic3-voices)',
-    noteFa: 'صدای زن، کیفیت پایین‌تر (low)',
+    id: 'amir',
+    nameFa: 'امیر (مرد)',
+    gender: 'm',
+    archive: 'vits-piper-fa_IR-amir-medium',
+    model: 'fa_IR-amir-medium.onnx',
+    bytes: 67180373,
+    sha256: '46af65c1cdd86ec300db3998f2bf31a68d9e38da930c0655c1ff6f610e84f864',
+    licenseFa: 'داده: CC0 (datacula)؛ مدل: Piper',
+    noteFa: 'صدای مرد؛ بعضی کلمه‌ها را اشتباه می‌خواند',
   ),
 ];
 
@@ -187,6 +189,9 @@ class FaVoicePrefs extends ChangeNotifier {
   set engine(FaEngine e) => _set('engine', e.name);
 
   String get piperVoice => piperVoiceById(_get('piper'))?.id ?? kPiperFaVoices.first.id;
+
+  /// True only when the user picked a Piper voice themselves (the default is Haaniye, never Amir).
+  bool get piperVoiceChosen => piperVoiceById(_get('piper')) != null;
   set piperVoice(String v) => _set('piper', v);
 
   String get edgeVoice => kEdgeFaVoices.any((v) => v.id == _get('edge')) ? _get('edge')! : kEdgeFaVoices.first.id;
@@ -200,12 +205,29 @@ class FaVoicePrefs extends ChangeNotifier {
   set emotion(String e) => _set('emotion', kFaEmotionStyle.containsKey(e) ? e : 'neutral');
 }
 
+/// Device/server reachability for the automatic Persian engine (set at start-up from ConnectivityService; null in
+/// tests = online).
+bool Function()? faDeviceOnline;
+
+/// The Piper voice the automatic choice uses: the user's own pick when they made one, else the first installed of
+/// Haaniye → Ganji. Amir is used only when the user picked it (it misreads words). Null = none usable.
+PiperVoice? autoPiperVoice(FaVoicePrefs p, Set<String> installed) {
+  if (p.piperVoiceChosen && installed.contains(p.piperVoice)) return piperVoiceById(p.piperVoice);
+  for (final id in const ['haaniye', 'ganji']) {
+    if (installed.contains(id)) return piperVoiceById(id);
+  }
+  return null;
+}
+
 /// Which engine speaks the next Persian utterance. Decided BEFORE synthesis and kept for the whole utterance;
 /// a failure is reported, never answered by another engine.
-FaEngine resolveFaEngine(FaVoicePrefs p, {required bool piperInstalled}) {
+/// «خودکار»: online → Edge (Dilara/Farid, the most accurate free Persian voice); offline → Piper when a usable
+/// voice is installed, else Edge (which then reports that there is no internet).
+FaEngine resolveFaEngine(FaVoicePrefs p, {required bool piperInstalled, bool? online}) {
   if (p.emotion != 'neutral') return FaEngine.gemini; // emotion = the user asked for the only source that has it
+  final isOnline = online ?? faDeviceOnline?.call() ?? true;
   return switch (p.engine) {
-    FaEngine.auto => piperInstalled && piperPlatformSupported ? FaEngine.piper : FaEngine.edge,
+    FaEngine.auto => !isOnline && piperInstalled && piperPlatformSupported ? FaEngine.piper : FaEngine.edge,
     FaEngine.piper when !piperPlatformSupported => FaEngine.edge,
     final e => e,
   };

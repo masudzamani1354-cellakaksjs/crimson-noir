@@ -52,6 +52,22 @@ class AcademyHubScreen extends StatelessWidget {
             isNew: true,
             onTap: () => context.push('/ai'),
           ).stagger(i++),
+          _HubCard(
+            key: const Key('academy-culture-top'),
+            glyph: '礼',
+            title: 'آداب و فرهنگ',
+            subtitle: 'پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها، دانشنامه',
+            isNew: true,
+            onTap: () => context.push('/learn/culture'),
+          ).stagger(i++),
+          _HubCard(
+            key: const Key('academy-cooking-top'),
+            glyph: '料',
+            title: 'آشپزی و شیرینی',
+            subtitle: 'بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس',
+            isNew: true,
+            onTap: () => context.push('/learn/cooking'),
+          ).stagger(i++),
           _SectionHeader(key: const Key('academy-section-writing'), icon: Icons.draw_rounded, title: 'نوشتن', subtitle: 'حروف و ترتیب خطوط؛ بدون اینترنت').stagger(i++),
           for (final it in _writing)
             _HubCard(
@@ -333,6 +349,22 @@ class _JaAcademy extends StatelessWidget {
         padding: cnPagePadding(context, top: 8),
         children: [
           const Padding(padding: EdgeInsets.only(bottom: 10), child: CourseHeroCard()),
+          _HubCard(
+            key: const Key('academy-ja-culture-top'),
+            glyph: '礼',
+            title: '文化とマナー',
+            subtitle: 'イランと日本の文化：マナー、タアーロフ、習慣、事典',
+            isNew: true,
+            onTap: () => context.push('/ja/learn/culture'),
+          ),
+          _HubCard(
+            key: const Key('academy-ja-cooking-top'),
+            glyph: '食',
+            title: '料理とお菓子（イラン）',
+            subtitle: 'イランのおかしと料理100品以上：分量・作り方・材料の代わり・写真',
+            isNew: true,
+            onTap: () => context.push('/ja/learn/cooking'),
+          ),
           _SectionHeader(
             key: const Key('academy-section-fa'),
             icon: Icons.school_rounded,

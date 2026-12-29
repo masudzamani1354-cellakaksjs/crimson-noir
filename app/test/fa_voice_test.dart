@@ -140,7 +140,7 @@ void main() {
 
   group('sources', () {
     test('Piper voices: CC0 only, real sha256 (64 hex), sherpa-onnx release urls, one pack each', () {
-      expect(kPiperFaVoices.map((v) => v.id), ['amir', 'ganji', 'haaniye']);
+      expect(kPiperFaVoices.map((v) => v.id), ['haaniye', 'ganji', 'amir']); // default order: Haaniye first, Amir last
       for (final v in kPiperFaVoices) {
         expect(v.sha256, matches(RegExp(r'^[0-9a-f]{64}$')));
         expect(v.url, startsWith('https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/'));
@@ -153,7 +153,7 @@ void main() {
       expect(kPiperFaVoices.any((v) => v.id.contains('gyro') || v.id.contains('magnoliasis')), isFalse);
     });
     test('only the Persian part of espeak-ng-data is kept', () {
-      final v = kPiperFaVoices.first;
+      final v = piperVoiceById('amir')!;
       expect(piperDestFor('vits-piper-fa_IR-amir-medium/fa_IR-amir-medium.onnx', v), 'amir/model.onnx');
       expect(piperDestFor('vits-piper-fa_IR-amir-medium/tokens.txt', v), 'amir/tokens.txt');
       expect(piperDestFor('vits-piper-fa_IR-amir-medium/espeak-ng-data/fa_dict', v), 'espeak-ng-data/fa_dict');
@@ -175,7 +175,8 @@ void main() {
       }
       final p = FaVoicePrefs.memory();
       expect(resolveFaEngine(p, piperInstalled: false), FaEngine.edge);
-      expect(resolveFaEngine(p, piperInstalled: true), FaEngine.piper);
+      expect(resolveFaEngine(p, piperInstalled: true, online: true), FaEngine.edge, reason: 'online → Edge (most accurate)');
+      expect(resolveFaEngine(p, piperInstalled: true, online: false), FaEngine.piper, reason: 'offline → Piper');
       p.emotion = 'whisper';
       expect(resolveFaEngine(p, piperInstalled: true), FaEngine.gemini);
       p.emotion = 'sarcastic'; // not verified → not accepted
@@ -199,8 +200,10 @@ void main() {
       vs = VoiceService(prefs: await VoicePrefs.load(), catalog: cat, api: api, player: player, tts: FakeTts());
       faPiperInstalledOverride = (_) async => false;
       faPiperSynthOverride = null;
+      faDeviceOnline = null;
     });
     tearDown(() {
+      faDeviceOnline = null;
       faPiperInstalledOverride = null;
       faPiperSynthOverride = null;
       FaVoicePrefs.instance = null;
@@ -226,6 +229,7 @@ void main() {
     });
 
     test('Piper installed → offline Piper, normalized text, never the network', () async {
+      faDeviceOnline = () => false;
       faPiperInstalledOverride = (_) async => true;
       final got = <String>[];
       faPiperSynthOverride = (t, v, {double speed = 1.0}) async {
@@ -276,6 +280,7 @@ void main() {
     });
 
     test('long text: every piece with the same engine, pieces cover the whole text', () async {
+      faDeviceOnline = () => false;
       faPiperInstalledOverride = (_) async => true;
       final got = <String>[];
       faPiperSynthOverride = (t, v, {double speed = 1.0}) async {
@@ -298,6 +303,53 @@ void main() {
       expect(got.join(), normalizeFaForTts(long));
       expect(faEngineLog, ['piper']);
       expect(api.neural, isEmpty);
+    });
+
+    test('online + Piper installed → automatic choice is Edge Dilara (default), not Piper', () async {
+      faDeviceOnline = () => true;
+      faPiperInstalledOverride = (_) async => true;
+      faPiperSynthOverride = (t, v, {double speed = 1.0}) async => fail('Piper must not speak while online in auto');
+      await vs.speak(SpeakRequest('سلام دوست من', lang: 'fa', key: 'v1'));
+      await settle();
+      expect(faEngineLog, ['edge']);
+      expect(api.neural.single['voice'], 'fa-IR-DilaraNeural');
+    });
+
+    test('offline, all Piper voices installed, nothing chosen → Haaniye (never Amir)', () async {
+      faDeviceOnline = () => false;
+      faPiperInstalledOverride = (_) async => true;
+      final used = <String>[];
+      faPiperSynthOverride = (t, v, {double speed = 1.0}) async {
+        used.add(v.id);
+        return tone(sec: 0.3);
+      };
+      await vs.speak(SpeakRequest('سلام دوست من', lang: 'fa', key: 'v2'));
+      await settle();
+      expect(used, ['haaniye']);
+      expect(fp.piperVoice, 'haaniye');
+    });
+
+    test('offline, only Amir installed and not chosen → not used automatically (Edge reports instead)', () async {
+      faDeviceOnline = () => false;
+      faPiperInstalledOverride = (v) async => v.id == 'amir';
+      faPiperSynthOverride = (t, v, {double speed = 1.0}) async => fail('Amir is never the automatic voice');
+      await vs.speak(SpeakRequest('سلام دوست من', lang: 'fa', key: 'v3'));
+      await settle();
+      expect(faEngineLog, ['edge']);
+    });
+
+    test('offline, user picked Amir themselves → Amir', () async {
+      faDeviceOnline = () => false;
+      fp.piperVoice = 'amir';
+      faPiperInstalledOverride = (_) async => true;
+      final used = <String>[];
+      faPiperSynthOverride = (t, v, {double speed = 1.0}) async {
+        used.add(v.id);
+        return tone(sec: 0.3);
+      };
+      await vs.speak(SpeakRequest('سلام دوست من', lang: 'fa', key: 'v4'));
+      await settle();
+      expect(used, ['amir']);
     });
 
     test('preview spec overrides the saved choice (picker)', () async {

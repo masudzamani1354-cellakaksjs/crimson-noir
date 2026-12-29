@@ -366,7 +366,8 @@ void main() {
     expect(find.text('やめろっつってんだろ、クソが！'), findsOneWidget);
     await t.tap(find.byKey(const Key('tone-sonkeigo')));
     await settle(t, 8);
-    expect(find.text('طرف مقابل را بالا می‌برد.'), findsWidgets);
+    // collapsed line now carries the full text + «▾ بیشتر»; expanded InfoRow repeats it
+    expect(find.textContaining('طرف مقابل را بالا می‌برد.'), findsWidgets);
   });
 
   testWidgets('tone lab (fa, for Japanese speakers): محاوره/کتابی/ادبی/لاتی with Finglish', (t) async {
@@ -390,10 +391,10 @@ void main() {
 
   testWidgets('sentence DNA (fa, for Japanese speakers): Finglish, ezafe / clitics / colloquial', (t) async {
     await open(t, '/study/dna?text=${Uri.encodeComponent(kDnaFa)}', LearnerSide.ja, size: tall);
-    expect(find.text('ketab-haye'), findsNothing); // shown only in the detail strip
+    expect(find.text('ketab-haye'), findsOneWidget); // per-piece reading under each chip
     await t.tap(find.text('کتاب‌های').first);
     await settle(t, 8);
-    expect(find.text('ketab-haye'), findsOneWidget);
+    expect(find.text('ketab-haye'), findsWidgets); // chip + detail strip
     expect(find.text('نمی‌خواندی'), findsOneWidget);
     expect(SrsStore.instanceOrNull!.has('fa', 'کتاب‌های'), isTrue);
   });

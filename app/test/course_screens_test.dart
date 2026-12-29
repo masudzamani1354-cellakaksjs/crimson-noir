@@ -147,6 +147,18 @@ void main() {
         await save(t, '${tagSide}_phone_${tag}_2_course');
         // lesson
         final first = p.lessons.firstWhere((l) => l.words.any((w) => w.image != null));
+        // lessons open in order: the target lesson is locked until the ones before it are passed
+        final visible = p.lessonsFor(14);
+        final idx = visible.indexWhere((l) => l.id == first.id);
+        await reveal(t, find.byKey(Key('lesson-${first.id}')));
+        if (idx > 0) {
+          expect(find.byKey(Key('locked-${first.id}')), findsOneWidget);
+          for (final l in visible.take(idx)) {
+            CourseStore.instanceOrNull!.markLesson(side, l.id, 0.8);
+          }
+          await frames(t, 6);
+          expect(find.byKey(Key('locked-${first.id}')), findsNothing);
+        }
         await reveal(t, find.byKey(Key('lesson-${first.id}')));
         await t.tap(find.byKey(Key('lesson-${first.id}')));
         await frames(t, 14);

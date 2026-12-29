@@ -21,6 +21,7 @@ import '../voice_models.dart';
 import '../voice_policy.dart';
 import '../voice_prefs.dart';
 import '../voice_service.dart';
+import 'fa_speak.dart' show FaVoiceSection;
 import 'speak.dart';
 import '../../core/platform/desktop.dart';
 import '../../core/mode/app_side.dart';
@@ -291,6 +292,7 @@ class _VoicePickerState extends State<VoicePicker> {
           if (slotChosen && service.prefs.packVoice != null) service.prefs.setPackVoice(null);
         }
 
+        final jaSide = AppSide.of(context) == AppSide.ja;
         final neural = service.prefs.neuralVoice;
         final summary = [
           if (neural != null) tr('${VoiceDescriptions.cached.edge[neural]?.fa ?? neural} (آنلاین)', '${VoiceDescriptions.cached.edge[neural]?.fa ?? neural}（オンライン）') else pack?.labelFa ?? cat.slotLabelFa(slot),
@@ -308,6 +310,13 @@ class _VoicePickerState extends State<VoicePicker> {
                 Expanded(child: Text(tr('انتخاب صدا', '声をえらぶ'), style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w800))),
                 Text(tr('برای همه‌ی صفحه‌ها', '全部の画面で使う'), style: TextStyle(fontSize: 11.5, color: CN.textFaint)),
               ]),
+              // the side's TARGET language first: Japanese-speaker side → Persian voices on top, then Japanese
+              if (jaSide) ...[
+                const SizedBox(height: 8),
+                _Glass(child: const Material(type: MaterialType.transparency, child: FaVoiceSection(key: Key('fa-voices-first')))),
+                const SizedBox(height: 14),
+                Text('日本語の声', key: const Key('ja-voices-header'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.text)),
+              ],
               const SizedBox(height: 8),
               _Glass(
                 child: Row(children: [
@@ -393,6 +402,11 @@ class _VoicePickerState extends State<VoicePicker> {
                 tr('افکت‌ها روی خودِ $deviceFa و رایگان ساخته می‌شوند. با صدای دانلودشده، جمله‌های آماده هم با همان صدا $onDeviceFa ساخته و ذخیره می‌شوند؛ صدای آماده‌ی جمله‌های ثابت فقط برای صداهای آماده پخش می‌شود.', 'エフェクトは端末《たんまつ》の中で無料で作ります。ダウンロードした声なら、用意された文もその声で端末《たんまつ》の中で作って保存します。決まった文の録音ずみの声は、用意された声のときだけ流れます。'),
                 style: TextStyle(fontSize: 11.5, color: CN.textFaint, height: 1.7),
               ),
+              // Persian-speaker side: Japanese (the target) stays first; the Persian voices follow
+              if (!jaSide) ...[
+                const SizedBox(height: 16),
+                _Glass(child: const Material(type: MaterialType.transparency, child: FaVoiceSection(key: Key('fa-voices-last')))),
+              ],
             ],
           ),
         );

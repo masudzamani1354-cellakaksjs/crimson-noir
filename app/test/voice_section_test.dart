@@ -16,6 +16,7 @@ import 'package:crimson_noir/audio/karaoke.dart';
 import 'package:crimson_noir/audio/voice_catalog.dart';
 import 'package:crimson_noir/audio/voice_prefs.dart';
 import 'package:crimson_noir/audio/voice_service.dart';
+import 'package:crimson_noir/audio/widgets/fa_speak.dart' show FaVoiceSection;
 import 'package:crimson_noir/audio/widgets/voice_picker.dart';
 import 'package:crimson_noir/core/api/api_client.dart';
 import 'package:flutter/material.dart';
@@ -300,7 +301,10 @@ void main() {
     final real = realStyleEmotions(slot);
     expect(real.length, greaterThan(3));
     for (final e in slot.emotions.keys.where((e) => !real.contains(e))) {
-      expect(find.text(cat.emotionsFa[e]!), findsNothing, reason: 'no imitated style «$e»');
+      // the Persian voices' own section (FaVoiceSection, below on this side) has its own labels; count only the Japanese picker
+      final all = find.text(cat.emotionsFa[e]!).evaluate().length;
+      final inFa = find.descendant(of: find.byType(FaVoiceSection), matching: find.text(cat.emotionsFa[e]!)).evaluate().length;
+      expect(all - inFa, 0, reason: 'no imitated style «$e»');
     }
     for (final e in real) {
       final label = find.text(cat.emotionsFa[e]!).first;

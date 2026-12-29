@@ -114,6 +114,7 @@ CREATE TABLE IF NOT EXISTS study_time(side TEXT NOT NULL, day TEXT NOT NULL, sec
 CREATE TABLE IF NOT EXISTS remedial(side TEXT NOT NULL, key TEXT NOT NULL, stage INTEGER NOT NULL, status TEXT NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(side, key));
 CREATE TABLE IF NOT EXISTS my_lesson(id INTEGER PRIMARY KEY AUTOINCREMENT, side TEXT NOT NULL, src TEXT NOT NULL, translation TEXT NOT NULL, at INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS placement(side TEXT PRIMARY KEY, level INTEGER NOT NULL, at INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS lesson_stage(side TEXT NOT NULL, lesson TEXT NOT NULL, stage INTEGER NOT NULL, at INTEGER NOT NULL, PRIMARY KEY(side, lesson));
 ''');
   }
   final Database _db;
@@ -182,6 +183,25 @@ CREATE TABLE IF NOT EXISTS placement(side TEXT PRIMARY KEY, level INTEGER NOT NU
 
   Map<String, double> lessonsDone(AppSide side) => {
         for (final r in _db.select('SELECT lesson, best FROM lesson_done WHERE side = ?', [_s(side)])) r['lesson'] as String: (r['best'] as num).toDouble(),
+      };
+
+  // ── lesson stages (learn → practice rounds → exam; course_progress.dart)
+  /// Raises the saved stage of [lesson] to [stage] (never lowers it).
+  void setStage(AppSide side, String lesson, int stage) {
+    _db.execute('INSERT INTO lesson_stage(side, lesson, stage, at) VALUES(?,?,?,?) ON CONFLICT(side, lesson) DO UPDATE SET stage = max(stage, excluded.stage), at = excluded.at',
+        [_s(side), lesson, stage, _now]);
+    notifyListeners();
+  }
+
+  int stage(AppSide side, String lesson) {
+    final r = _db.select('SELECT stage FROM lesson_stage WHERE side = ? AND lesson = ?', [_s(side), lesson]);
+    return r.isEmpty ? 0 : r.first['stage'] as int;
+  }
+
+  /// Level exams passed (best ratio ≥ pass mark), by level id.
+  Set<String> levelsPassed(AppSide side, {double mark = 0.7}) => {
+        for (final r in _db.select("SELECT ref, max(CAST(score AS REAL) / total) AS best FROM exam WHERE side = ? AND kind = 'level' AND total > 0 GROUP BY ref", [_s(side)]))
+          if ((r['best'] as num).toDouble() >= mark) r['ref'] as String,
       };
 
   // ── exams

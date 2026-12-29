@@ -2,6 +2,7 @@
 // with repeat, loop, slow mode, effects, karaoke timing and the «صدای جایگزین» fallback flag.
 // Persian is NEVER spoken: requests containing Persian/Arabic script are refused here.
 import 'dart:async';
+import 'dart:math' as math;
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
@@ -13,6 +14,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/api/api_client.dart';
 import '../core/api/api_errors.dart';
@@ -24,6 +26,7 @@ import 'audio_cache.dart';
 import '../features/readings/mecari/mecari_device.dart' show Mecari;
 import '../features/readings/mecari/mecari_models.dart';
 import 'fa/fa_text.dart';
+import 'karaoke.dart' show KaraokeSync, pieceCharAt;
 import 'fa/fa_voices.dart';
 import 'fa/piper_device.dart';
 import 'dsp/effects.dart';
@@ -301,6 +304,9 @@ class VoiceService extends ChangeNotifier {
     final s = VoiceService(prefs: await VoicePrefs.load(), catalog: await VoiceCatalog.load(), api: api);
     await s.clips.load();
     await VoiceDescriptions.load();
+    try {
+      KaraokeSync.offsetMs = (await SharedPreferences.getInstance()).getInt('karaoke.offset_ms') ?? 0;
+    } catch (_) {}
     _instance = s;
     // keep the chosen on-device voice warm: load the engine + model now and whenever the voice changes
     s.prefs.addListener(s._onPrefs);
@@ -787,10 +793,14 @@ class VoiceService extends ChangeNotifier {
     await _posSub?.cancel();
     await _doneSub?.cancel();
     final finished = Completer<void>();
+    // the player's real position (audioplayers updates it every frame), corrected by the user's sync setting; the
+    // word comes from the piece's mora timings when it has them, and speech silence at both ends is skipped
+    final moras = a.moras; // media time, like the player's position (also when the player runs slower)
     _posSub = player.onPositionChanged.listen((d) {
       if (gen != _gen) return;
-      final frac = durMs <= 0 ? 0.0 : (d.inMilliseconds / durMs).clamp(0.0, 0.999);
-      state.value = state.value.copyWith(posMs: d.inMilliseconds, playing: true, loading: false, charPos: charStart + (frac * charLen).floor());
+      final pos = d.inMilliseconds + KaraokeSync.offsetMs;
+      final c = pieceCharAt(posMs: pos, durMs: durMs, charLen: charLen, moras: moras);
+      state.value = state.value.copyWith(posMs: pos, playing: true, loading: false, charPos: charStart + math.max(0, c));
     });
     _doneSub = player.onPlayerComplete.listen((_) {
       if (!finished.isCompleted) finished.complete();
@@ -866,14 +876,12 @@ class VoiceService extends ChangeNotifier {
     if (o != null) return o(text, lang, rate);
     if (lang == 'fa') {
       final fp = await FaVoicePrefs.load();
-      final want = piperVoiceById(fp.piperVoice) ?? kPiperFaVoices.first;
-      PiperVoice? use;
-      for (final v in [want, ...kPiperFaVoices]) {
-        if (await PiperDevice.instance.installed(v).catchError((_) => false)) {
-          use = v;
-          break;
-        }
-      }
+      final have = <String>{
+        for (final v in kPiperFaVoices)
+          if (await PiperDevice.instance.installed(v).catchError((_) => false)) v.id,
+      };
+      // the user's own pick, else Haaniye → Ganji; Amir only as the last installed voice (a measured reference)
+      final use = autoPiperVoice(fp, have) ?? (have.contains('amir') ? piperVoiceById('amir') : null);
       if (use == null) {
         throw ReferenceUnavailable(trp('برای مقایسه‌ی دقیق، صدای آفلاین فارسی (Piper) لازم است: «تنظیمات ← صدا ← بسته‌های دانلودی». صداهای آنلاین را برنامه نمی‌تواند اندازه بگیرد.', '正確にくらべるには、ペルシア語のオフライン音声（Piper）が必要です：「設定 → 声 → ダウンロード」。オンラインの声はアプリで測《はか》れません。'));
       }
@@ -1083,7 +1091,7 @@ class VoiceService extends ChangeNotifier {
     await _posSub?.cancel();
     await _doneSub?.cancel();
     _posSub = player.onPositionChanged.listen((d) {
-      if (gen == _gen) state.value = state.value.copyWith(posMs: d.inMilliseconds, playing: true, loading: false);
+      if (gen == _gen) state.value = state.value.copyWith(posMs: d.inMilliseconds + KaraokeSync.offsetMs, playing: true, loading: false);
     });
     _doneSub = player.onPlayerComplete.listen((_) {
       if (gen != _gen) return;

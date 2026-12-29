@@ -5,14 +5,17 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/theme.dart';
 import '../../audio/engines/voicevox_device.dart';
 import '../../audio/engines/voicevox_ffi.dart';
+import '../../audio/karaoke.dart' show KaraokeSync;
 import '../../audio/packs.dart';
 import '../../audio/voice_descriptions.dart';
 import '../../audio/voice_models.dart';
 import '../../audio/voice_service.dart';
+import '../../audio/widgets/fa_speak.dart' show showFaVoiceSheet;
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/platform/desktop.dart';
 import '../../core/widgets/cn_widgets.dart';
@@ -112,6 +115,14 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
     }
   }
 
+  Widget _faVoiceTile(BuildContext context) => ListTile(
+        key: const Key('fa-voice-tile'),
+        leading: Icon(Icons.record_voice_over_rounded, color: CN.audio),
+        title: Text(tr('صدای فارسی', 'ペルシア語の声')),
+        subtitle: Text(tr('خودکار: با اینترنت Edge (دلارا/فرید)، بی‌اینترنت Piper (هانیه)', '自動：ネットありは Edge（ディラーラ／ファリド）、ネットなしは Piper（ハーニエ）')),
+        onTap: () => showFaVoiceSheet(context),
+      );
+
   @override
   Widget build(BuildContext context) {
     final vs = VoiceService.maybe;
@@ -127,6 +138,8 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
         builder: (context, _) => ListView(
           padding: cnPagePadding(context, top: 8),
           children: [
+            // Japanese-speaker side: Persian (the language being learned) comes first
+            if (AppSide.of(context) == AppSide.ja) _faVoiceTile(context),
             SwitchListTile(
               value: vs.prefs.phoneFallback && !_noSystemTts,
               onChanged: _noSystemTts ? null : vs.prefs.setPhoneFallback,
@@ -236,6 +249,8 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
               subtitle: Text('${vs.prefs.packVoice?.labelFa ?? cat.slotLabelFa(cat.slot(vs.prefs.selection.slot))} / ${cat.emotionsFa[vs.prefs.selection.emotion]}'),
               onTap: () => showVoicePicker(context).then((_) => _refresh()),
             ),
+            if (AppSide.of(context) != AppSide.ja) _faVoiceTile(context),
+            const _KaraokeSyncTile(),
             ListTile(
               leading: Icon(Icons.favorite_rounded, color: CN.primary),
               title: Text(tr('اعتبار صداها (Credits)', '声のクレジット')),
@@ -290,3 +305,37 @@ class CreditsScreen extends StatelessWidget {
 
 /// Linux builds have no system TTS plugin (flutter_tts supports Android, iOS, macOS, Windows, web).
 bool get _noSystemTts => hostOs == 'linux';
+
+
+/// «همگام‌سازی هایلایت» / 「ハイライトの合わせ」: shifts the word highlight against the audio (ms), saved on the device.
+class _KaraokeSyncTile extends StatefulWidget {
+  const _KaraokeSyncTile();
+  @override
+  State<_KaraokeSyncTile> createState() => _KaraokeSyncTileState();
+}
+
+class _KaraokeSyncTileState extends State<_KaraokeSyncTile> {
+  @override
+  Widget build(BuildContext context) {
+    final v = KaraokeSync.offsetMs;
+    return ListTile(
+      key: const Key('karaoke-sync'),
+      leading: Icon(Icons.sync_rounded, color: CN.audio),
+      title: Text(tr('همگام‌سازی هایلایت با صدا', 'ハイライトと声を合わせる')),
+      subtitle: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Text(tr('اگر کلمه‌ی رنگی از صدا عقب است به سمت «زودتر» ببرید (${faDigits(v)} میلی‌ثانیه).', '色のつく言葉が声より遅れるときは「早く」へ（$v ミリ秒）。')),
+        Slider(
+          min: KaraokeSync.min.toDouble(),
+          max: KaraokeSync.max.toDouble(),
+          divisions: 16,
+          value: v.toDouble(),
+          label: tr(v >= 0 ? '${faDigits(v)}+ زودتر' : '${faDigits(-v)} دیرتر', v >= 0 ? '+$v 早く' : '${-v} 遅く'),
+          onChanged: (x) {
+            setState(() => KaraokeSync.offsetMs = x.round());
+            SharedPreferences.getInstance().then((p) => p.setInt('karaoke.offset_ms', KaraokeSync.offsetMs)).catchError((_) => true);
+          },
+        ),
+      ]),
+    );
+  }
+}

@@ -101,3 +101,33 @@ int segmentForToken(List<KToken> tokens, int tokenIdx, List<String> segmentsJa) 
   }
   return segmentsJa.length - 1;
 }
+
+
+/// Highlight timing correction (ms, user setting «همگام‌سازی هایلایت» / 「ハイライトの合わせ」): added to the player's
+/// real position before choosing the word, so a phone whose audio output runs late or early can be matched by ear.
+/// Positive = highlight earlier. Saved in shared preferences ('karaoke.offset_ms').
+class KaraokeSync {
+  KaraokeSync._();
+  static int offsetMs = 0;
+  static const int min = -400, max = 400;
+}
+
+/// Character offset being spoken in a piece of [charLen] characters at player position [posMs]: from the piece's
+/// real mora timings when it has them (silence before the first mora and after the last is skipped), otherwise
+/// spread over the audio minus the usual lead-in / tail silence. -1 before speech starts.
+int pieceCharAt({required int posMs, required int durMs, required int charLen, List<(String, int, int)> moras = const [], int leadMs = 120, int tailMs = 200}) {
+  if (charLen <= 0) return 0;
+  if (moras.isNotEmpty) {
+    if (posMs < moras.first.$2) return -1;
+    var i = 0;
+    while (i < moras.length && moras[i].$2 <= posMs) {
+      i++;
+    }
+    final frac = (i - 1).clamp(0, moras.length - 1) / moras.length;
+    return (frac * charLen).floor().clamp(0, charLen - 1);
+  }
+  if (posMs < leadMs) return -1;
+  final usable = math.max(1, durMs - leadMs - tailMs);
+  final frac = ((posMs - leadMs) / usable).clamp(0.0, 0.999);
+  return (frac * charLen).floor();
+}

@@ -165,11 +165,11 @@ describe("parseAssistant", () => {
 });
 
 describe("POST /v1/assistant", () => {
-  it("is in /v1/ping with version 1.7.2 and every older feature", async () => {
+  it("is in /v1/ping with version 1.7.3 and every older feature", async () => {
     const { fetchFn } = fakeGoogle(() => jsonResponse(geminiBody(faAnswer)));
     const r = await call(makeEnv(), fetchFn, "GET", "/v1/ping");
-    expect(VERSION).toBe("1.7.2");
-    expect(r.body.version).toBe("1.7.2");
+    expect(VERSION).toBe("1.7.3");
+    expect(r.body.version).toBe("1.7.3");
     for (const f of ["converse_memory", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback", "assistant_age", "assistant_cooking"]) expect(r.body.features).toContain(f);
     expect(FEATURES).toContain("assistant");
   });

@@ -357,7 +357,7 @@ describe("POST /v1/learn", () => {
     expect(b.body.cached).toBe(true);
     expect(n).toBe(1);
     const key = await learnCacheKey(validateLearn(req) as LearnInput);
-    expect(key.startsWith("learn:l3:deep:")).toBe(true);
+    expect(key.startsWith("learn:l4:deep:")).toBe(true);
     expect(await env.CN_KV.get(key)).toBeTruthy();
     // another feature for the same text is a different cache entry
     const c = await call(env, g.fetchFn, "POST", "/v1/learn", { ...req, feature: "tone" }, token);
