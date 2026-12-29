@@ -931,3 +931,697 @@ seq	sense	head	cat	fa	register	ex_ja	ex_fa	ex_src	meaning_src
 2082810	1	ヘタレ	insult	آدم بی‌عرضه و ترسو؛ «بی‌خاصیت»	insult,rude				jmdict-gloss
 2082990	1	トンカチ	colloq	چکش	casual				jmdict-gloss
 2083330	1	こちとら	colloq	من؛ ما (خودمانی و طلبکارانه)	casual				jmdict-gloss
+1012770	1	やけに	colloq	بدجوری؛ به طرز عجیبی (خیلی)	casual	バスはやけにゆっくりと走っていた。		tatoeba:11022087	jmdict-gloss
+1001260	1	おしっこ	colloq	جیش (زبان بچگانه)	casual	おしっこしたい。		tatoeba:12427890	jmdict-gloss
+1002980	12	から	colloq	(آخر جمله) برای هشدار یا تأکید: «بهت گفتم‌ها!»	casual	大切なことなんだから。		tatoeba:137448	jmdict-gloss
+1007400	1	だったら	colloq	خب پس؛ اگه این‌طوره	casual	だったら、私のお願いを聞いて欲しいの。それでチャラ。		tatoeba:76577	jmdict-gloss
+1007520	2	だるい	youth	حال‌به‌هم‌زن؛ حوصله‌سربر؛ اعصاب‌خردکن	casual				jmdict-gloss
+1007840	1	ちょっぴり	colloq	یه ذره؛ یه کوچولو	casual	私はちょっぴり悲しい。		tatoeba:159483	jmdict-gloss
+1028360	1	エコノミックアニマル	insult	حیوان اقتصادی؛ کسی که فقط به پول فکر می‌کند (تحقیرآمیز)	insult,rude				jmdict-gloss
+1034600	6	オフ	net	دورهمی حضوری دوستان اینترنتی	casual				jmdict-gloss
+1041530	7	キャッチ	colloq	مخ‌زن بازاریاب کنار خیابان	casual				jmdict-gloss
+1062040	2	シュガー	insult	(اینترنتی، توهین‌آمیز) اسکیزوفرنی؛ روانی	insult,rude				jmdict-gloss
+1072310	2	スピード	colloq	شیشه؛ آمفتامین (مواد)	casual				jmdict-gloss
+1073970	1	スルー	youth	محل نگذاشتن؛ پیچاندن؛ ندیده گرفتن	casual	スルーしな。単なる噂じゃん。		tatoeba:11336724	jmdict-gloss
+1075340	2	ソープ	sexual	سوپ‌لند؛ فاحشه‌خانه با حمام	sexual				jmdict-gloss
+1090470	3	ナッシング	colloq	(به شوخی) هیچی؛ بدون	playful				jmdict-gloss
+1090840	2	ナンセンス	colloq	(به شوخی) بی‌سلیقه؛ خز	playful				jmdict-gloss
+1120560	5	ペーパー	net	بروشور گروه‌های دوجین (فن‌ها)	casual				jmdict-gloss
+1120770	3	ペイ	colloq	هروئین	casual				jmdict-gloss
+1132620	3	メール	colloq	پیام (در پیام‌رسان)	casual	住所をメールして。		tatoeba:11390403	jmdict-gloss
+1169250	20	引く	youth	وا رفتن؛ چندشش شدن؛ ضدحال خوردن از حرف یا رفتار کسی	casual	「確かにそこまで美人だと逆に引いちゃいますね」「でしょう」		tatoeba:74922	jmdict-gloss
+1177320	2	煙突	colloq	(راننده تاکسی) مسافر بردن بدون روشن کردن تاکسی‌متر	casual				jmdict-gloss
+1219190	2	基本	colloq	اصولاً؛ معمولاً	casual	メアドは基本変えないからな。		tatoeba:1624832	jmdict-gloss
+1244470	3	苦手	colloq	کسی که از پسش برنمی‌آیی؛ حریف ناجور	casual	あいつは苦手だ。		tatoeba:234623	jmdict-gloss
+1244710	1	かけっこ	colloq	مسابقه‌ی دو (بچه‌ها)	casual	あいつと駆けっこしたんだ。		tatoeba:10665104	jmdict-gloss
+1257800	3	まくる	colloq	(در قمار) جبران کردن و برنده شدن	casual				jmdict-gloss
+1264740	4	個	colloq	(عامیانه) سال اختلاف سنی: «دو سال ازم بزرگ‌تره»	casual	ジョンは私の２個上。		tatoeba:1192242	jmdict-gloss
+1270520	2	ごちそうさま	youth	(به شوخی به زوج) سیر شدیم از عاشقی‌تون!	playful				jmdict-gloss
+1289030	1	いまいち	youth	یه چیزیش کمه؛ نه چندان	casual	いまいち東芝は信用できない。		tatoeba:228558	jmdict-gloss
+1293720	2	最悪	youth	افتضاح؛ گند	casual	私も最悪な日だった。		tatoeba:12137347	jmdict-gloss
+1295510	2	細い	colloq	(در قمار) بدشانس	casual				jmdict-gloss
+1319450	2	七不思議	colloq	معمای حل‌نشدنی	playful				jmdict-gloss
+1358180	3	食い込む	sexual	(بی‌ادبانه) رفتن لباس زیر لای باسن	sexual,vulgar				jmdict-gloss
+1387990	3	先生	colloq	(به شوخی/صمیمی) استاد! (خطاب)	playful				jmdict-gloss
+1405720	5	属性	net	تیپ شخصیت (در انیمه و بازی)	casual				jmdict-gloss
+1416050	4	叩き	colloq	دزدی؛ اخاذی (زبان خلافکارها)	casual				jmdict-gloss
+1431800	4	沈没	colloq	(در سفر) یک‌جا لنگر انداختن و ماندن	casual				jmdict-gloss
+1432100	2	鎮座	colloq	(به شوخی) لم دادن؛ جا خوش کردن	playful				jmdict-gloss
+1440340	2	てっぺん	colloq	ساعت دوازده شب	casual				jmdict-gloss
+1454140	2	道楽	insult	عیاشی؛ ولخرجی	insult,rude				jmdict-gloss
+1456930	6	突っ込み	sexual	دخول؛ سکس	sexual				jmdict-gloss
+1471440	3	破門	colloq	اخراج از باند	casual				jmdict-gloss
+1477120	5	発	sexual	(بی‌ادبانه) شمارنده‌ی انزال یا سکس: «یه دست»	sexual,vulgar				jmdict-gloss
+1483140	2	彼氏	colloq	(به شوخی) آقا؛ اون پسره	playful				jmdict-gloss
+1489600	2	表紙	colloq	روی جلد مجله رفتن	casual				jmdict-gloss
+1504770	2	粉	colloq	هروئین؛ گرد	casual				jmdict-gloss
+1507180	2	平気	youth	اوکی؛ مشکلی نیست	casual	平気だよ。心配してくれてありがとう。		tatoeba:10677418	jmdict-gloss
+1509480	3	別に	youth	نه بابا؛ هیچی (با بی‌حوصلگی)	casual	「何かする事があるの」「いや別に」		tatoeba:236388	jmdict-gloss
+1511690	2	片手	colloq	پنج تا (واحد پول، مثلاً پنج میلیون)	casual				jmdict-gloss
+1521400	2	僕	colloq	(خطاب به پسربچه) تو	casual	ぼく、どうしたの？		tatoeba:76438	jmdict-gloss
+1522940	3	本尊	colloq	(به شوخی) خودِ آقا؛ شخص اصلی ماجرا	playful				jmdict-gloss
+1523060	4	本当	youth	جدی؟!	casual	「私は来週ハワイへ行くつもりよ」「ほんと？」		tatoeba:236291	jmdict-gloss
+1527040	4	味噌	insult	بچه‌ننه؛ ضعیف	insult,rude				jmdict-gloss
+1527040	5	みそ	colloq	(به شوخی) امتحان کن؛ ببین چطوره	playful				jmdict-gloss
+1544590	3	余裕	youth	آسونه؛ مثل آب خوردن	casual	あなたは充分可愛い女の子の範疇に入ると思います。部長のおめがねには余裕でかなってしまうでしょう。		tatoeba:75104	jmdict-gloss
+1571460	2	苺	colloq	پانزده هزار ین (زبان رمزی)	casual				jmdict-gloss
+1596830	3	炊く	net	جوش آوردن؛ قاطی کردن	casual				jmdict-gloss
+1601110	2	張り子	colloq	(در قمار) بازیکنی که دست نمی‌دهد	casual				jmdict-gloss
+1609270	1	いろんな	colloq	جورواجور؛ همه‌جور	casual	私はいろんな種類の本を読んだ。		tatoeba:161332	jmdict-gloss
+1623240	2	超絶	youth	فوق‌العاده؛ خفن	casual				jmdict-gloss
+2028980	4	で	colloq	خب؛ بعدش	casual	で、どうしたいの？		tatoeba:11030940	jmdict-gloss
+2092950	1	こいつら	insult	این یاروها؛ این بی‌سروپاها	insult,rude				jmdict-gloss
+2841254	1	からって	colloq	فقط چون…؛ به صرف اینکه…	casual	英語が下手くそだからって子供扱いすんのやめてくんない？		tatoeba:3574923	jmdict-gloss
+2842257	2	連れ	insult	امثال…؛ آدم‌هایی مثل (تحقیرآمیز)	insult,rude				jmdict-gloss
+1002370	1	おふくろ	colloq	مادر (عامیانه، مردانه)	casual	お袋の前ではそのことに触れるな。		tatoeba:226902	jmdict-gloss
+1008490	13	と	colloq	(آخر جمله) فکر کنم…؛ یعنی…؟	casual	いったい私にどうしろと？		tatoeba:3555514	jmdict-gloss
+1009470	3	なら	colloq	خب اگه این‌طوره	casual	「コーヒー飲む？」「インスタント？」「そうだよ」「なら、いらない」		tatoeba:8613805	jmdict-gloss
+1010080	4	はい	colloq	ها؟ چی؟ (برای تکرار)	casual	はい？		tatoeba:13080169	jmdict-gloss
+1016580	4	アッパー	colloq	مواد محرک	casual	エクスタシーはアッパー系のドラッグだ。		tatoeba:1107931	jmdict-gloss
+1017930	2	アフター	colloq	بیرون رفتن با مشتری بعد از ساعت کار (در کلوب)	casual	俺は週に２回くらいキャバクラに行くがアフターにはまったく興味がない。		tatoeba:1110591	jmdict-gloss
+1040060	7	ガス	colloq	باد معده؛ گوز	casual	お腹にガスがたまっています。		tatoeba:226681	jmdict-gloss
+1040570	3	ガンガン	youth	تمام‌قد؛ تخته‌گاز	casual	私ガンガン男狙ってまっせ〜		tatoeba:5592680	jmdict-gloss
+1053020	1	コンパ	youth	مهمانی دانشجویی؛ دورهمی	casual	「ええと、その合コンというのはつまり・・・」「普通のコンパだよ」		tatoeba:77047	jmdict-gloss
+1111260	2	フラグ	net	نشانه‌ی پیش‌بینی آینده‌ی داستان؛ فلگ	casual	実家に行くことになったの？それってめっちゃ結婚フラグたってるじゃん！		tatoeba:182451	jmdict-gloss
+1115120	1	プー太郎	insult	بیکار؛ ول‌گرد	insult,rude	しばらくプータローしていて、迷ってたんです。勢いで辞表出しちゃったけど、本当は我慢して続けるべきだったのかな、って。		tatoeba:76678	jmdict-gloss
+1128320	1	マック	youth	مک‌دونالد	casual	「帰ろ」「マックよってかない？」		tatoeba:75070	jmdict-gloss
+1145480	2	レッカー	colloq	یدک‌کشی ماشین	casual	こんなとこに車停めたら、レッカーされるよ。		tatoeba:11604058	jmdict-gloss
+1163940	7	ちょっと	colloq	یه کم بیشتر از (یک هفته، یک ماه)	casual	トムはメアリーに1000ドルちょっと借りてるんだ。		tatoeba:8952173	jmdict-gloss
+1179200	3	凹む	youth	پنچر شدن؛ دمغ شدن	casual	トムは彼女にフラれてへこんでいる。		tatoeba:2310082	jmdict-gloss
+1226490	3	詰む	youth	گیر کردن؛ کارش تمومه	casual	俺、もう詰んだわ。		tatoeba:9030286	jmdict-gloss
+1281480	3	荒らす	net	ترول کردن؛ اسپم کردن	casual	掲示板を荒らす人の精神状態がわかりません。		tatoeba:75037	jmdict-gloss
+1283730	1	高卒	colloq	دیپلمه	casual	僕高卒だからそのぶん高校の問題とか出来る。		tatoeba:75707	jmdict-gloss
+1340610	2	出来上がる	youth	پاتیل شدن؛ مست مست	casual	トムはもう出来上がっちゃってるよ。		tatoeba:8965597	jmdict-gloss
+1347200	2	商売	colloq	کار و کاسبی؛ شغل	casual	ご商売は何ですか。		tatoeba:217125	jmdict-gloss
+1350110	6	消す	colloq	سر به نیست کردن؛ کشتن	casual	私はお前を消せと命令されている。		tatoeba:161232	jmdict-gloss
+1350780	2	焦る	youth	هول کردن؛ دستپاچه شدن	casual	パスポートが見つからなかった時、とてもあせった。		tatoeba:198096	jmdict-gloss
+1356960	2	蒸発	colloq	ناپدید شدن آدم؛ غیب شدن	casual	聞きましたわよ。ご両親が借金を残して蒸発したそうですわね。		tatoeba:75401	jmdict-gloss
+1378450	3	生	sexual	بدون کاندوم (سکس)	sexual	ゴムをすると確かに性感が落ちるので、出来れば生でしたいです。		tatoeba:74282	jmdict-gloss
+1385170	4	切符	colloq	جریمه (رانندگی)؛ برگ جریمه	casual	駐禁で切符を切られた直後にＵターン禁止でつかまった。運が悪いというか、弱り目に祟り目というか。		tatoeba:126309	jmdict-gloss
+1414150	3	大丈夫	youth	نه مرسی؛ لازم نیست (رد مؤدبانه)	casual	いや、大丈夫だ。		tatoeba:228498	jmdict-gloss
+1437260	4	的	youth	از نظر…؛ …ـش (مثلاً «من‌ش» = از نظر من)	casual	僕的にはもっと地味ってか渋い服が欲しいんですけどね。		tatoeba:74175	jmdict-gloss
+1443990	3	とにかく	youth	واقعاً؛ دیگه هر چی بگی	casual	彼はとにかくコンピューター漬けだからね。		tatoeba:111505	jmdict-gloss
+1471310	2	破局	youth	کات کردن؛ به هم زدن رابطه	casual	トムとメアリーは10月に破局した。		tatoeba:11604176	jmdict-gloss
+1474620	2	博士	colloq	(عامیانه) دکتر (عنوان)	casual	牧野博士は多くの人々に尊敬されている。		tatoeba:81674	jmdict-gloss
+1475850	2	爆笑	youth	از خنده ترکیدن	casual	「映画面白かった？」「うん、まじ最高だった。爆笑しすぎて腹痛くなったよ」		tatoeba:2983004	jmdict-gloss
+1497420	4	浮く	youth	تنها و غریبه ماندن در جمع؛ تابلو شدن	casual	若者ばかりのそのコンサート会場で、おじさんの私はすっかり周りから浮いていた。		tatoeba:148750	jmdict-gloss
+1520630	1	ほっぺた	colloq	لپ؛ گونه	casual	赤ん坊のほっぺたはビロードのような手触りがする。		tatoeba:142203	jmdict-gloss
+1530970	6	無理	youth	عمراً! محاله!	casual	絶対、ムリ。今日は寒すぎるって。		tatoeba:10668671	jmdict-gloss
+1560700	4	いじる	youth	سر به سر گذاشتن؛ مسخره کردن	casual	ジミーは友達にいじられるのには慣れていた。		tatoeba:2302561	jmdict-gloss
+1591850	3	切り抜き	net	کلیپ؛ تکه‌ای از ویدیو	casual	海外ニキ向けの翻訳した切り抜きチャンネルです。		tatoeba:13873874	jmdict-gloss
+1979920	1	あんた	colloq	تو (کمی بی‌تعارف)	casual	あんたは世話の焼けるひとだね。		tatoeba:76879	jmdict-gloss
+2002400	4	ううん	colloq	اوه! هوم!	casual	うーん、いいなあ。そこへ行こう。		tatoeba:228313	jmdict-gloss
+2072990	1	そこらへん	colloq	همین دوروبرها	casual	そこらへんは、男子と女子とでは違うんだってば。		tatoeba:74986	jmdict-gloss
+2137230	1	おっきい	colloq	گنده؛ بزرگ (لحن کودکانه)	casual	ブラジルっておっきいよね？		tatoeba:9475152	jmdict-gloss
+2206340	1	そんでもって	colloq	بعدشم؛ تازه	casual	オレ、教室で屁をこいちゃったんっすよ。んでもって先生に追い出されちゃって。		tatoeba:227450	jmdict-gloss
+2528530	1	夜ご飯	colloq	شام	casual	夜ご飯、食べに行かない？		tatoeba:9420495	jmdict-gloss
+2700060	1	そっち系	net	آدمی از اون قماش (با عقاید یا گرایش دیگر)	casual				jmdict-gloss
+2706040	1	嫌儲	net	(تحقیرآمیز) پول‌درآوردن مشکوک اینترنتی	rude				jmdict-gloss
+2715740	2	ダン	net	تموم شد؛ انجام دادم	casual				jmdict-gloss
+2729750	2	淫夢	sexual	«اینمو» (فیلم بزرگسال همجنس‌گرایانه‌ای که میم اینترنتی شد)	sexual				jmdict-gloss
+2770010	1	箱信者	net	(تحقیرآمیز) طرفدار متعصب ایکس‌باکس	rude				jmdict-gloss
+2827910	1	年確	colloq	بررسی سن (مثلاً پلیس یا فروشنده)	casual				jmdict-gloss
+2829948	1	上級国民	colloq	طبقه‌ی خاص؛ آقازاده‌ها (که از قانون معاف‌اند)	casual				jmdict-gloss
+2830194	1	放射脳	net	(به طعنه) وسواس تشعشع (بعد از فوکوشیما)	playful				jmdict-gloss
+2856153	2	オール	youth	شب‌بیداری؛ تا صبح بیدار ماندن (و بیرون بودن)	casual	「4時かあ。もうこのまま寝ないってのも手かもね」「オールする？」「そうしよっか」		tatoeba:3788113	jmdict-gloss
+2861873	1	うらる	net	آدرس اینترنتی (شوخی)	casual				jmdict-gloss
+2870837	1	んす	colloq	(آخر جمله) قضیه اینه که…	casual	「トムと友達っすよね」「ああ」「トムってどんな人なんすか」		tatoeba:9453525	jmdict-gloss
+2871200	1	かと	colloq	فکر کردم شاید…	casual	でも、それで士気が下がっては本末転倒ではないかと。		tatoeba:75196	jmdict-gloss
+2873298	1	へっ	colloq	هه! هوم!	casual	「トムとメアリーはただの友達だけど、一緒に住んでるのよ」「どうしてただの友達だってわかるの？」「だって、トムもメアリーも別の人と付き合ってるもの」「へっ、それって微妙ね。私が彼女だったら、絶対に嫌」		tatoeba:9970056	jmdict-gloss
+1007280	3	たらたら	colloq	لِفت دادن؛ لفت‌لفت کار کردن	casual				jmdict-gloss
+1011440	5	ベタベタ	youth	کلیشه‌ای؛ تکراری	casual				jmdict-gloss
+1022750	3	インタ	colloq	مصاحبه	casual				jmdict-gloss
+1027090	5	エア	youth	الکی؛ ادایی (مثلاً گیتار هوایی)	casual				jmdict-gloss
+1038790	4	カリスマ	youth	آدم معروف و بت؛ ستاره	casual				jmdict-gloss
+1040870	5	キープ	youth	ذخیره؛ کسی که فعلاً باهاش هستی تا بهتری پیدا شه	casual				jmdict-gloss
+1045230	2	クレーター	colloq	جای جوش روی صورت	casual				jmdict-gloss
+1053130	3	コンパス	colloq	بلندی گام؛ طول پا	casual				jmdict-gloss
+1072240	3	スピーカー	insult	دهن‌لق؛ شایعه‌پراکن	insult,rude				jmdict-gloss
+1083630	2	デビュー	youth	شروع دوباره با تیپ جدید (مثلاً دبیرستان)	casual				jmdict-gloss
+1098660	6	バタバタ	colloq	موتور؛ سه‌چرخه‌ی باری	casual				jmdict-gloss
+1106130	2	ビンゴ	youth	دقیقاً! بینگو!	casual				jmdict-gloss
+1106760	9	ピッチ	colloq	تلفن همراه PHS	casual				jmdict-gloss
+1119470	2	ベクトル	colloq	جهت (علایق یا کارها)	casual				jmdict-gloss
+1128330	2	マックス	youth	تا آخرین حد؛ ماکزیمم	casual				jmdict-gloss
+1144240	2	ルンゲ	colloq	سل ریوی (اصطلاح پزشکی قدیمی)	casual				jmdict-gloss
+1146900	3	ローリング	colloq	مسابقه‌ی غیرقانونی خیابانی	casual				jmdict-gloss
+1147250	1	ロケハン	colloq	بازدید لوکیشن (فیلمبرداری)	casual				jmdict-gloss
+1152990	2	圧巻	youth	محشر؛ نفس‌گیر	casual				jmdict-gloss
+1162050	4	一軍	school	بچه‌های خفن و محبوب کلاس	casual				jmdict-gloss
+1198950	2	解禁	net	فاش کردن خبر؛ منتشر شدن محتوا	casual				jmdict-gloss
+1199100	2	解像度	net	میزان شناخت؛ چقدر کسی را درک می‌کنی	casual				jmdict-gloss
+1199330	4	回	colloq	قسمت (سریال)	casual				jmdict-gloss
+1216150	4	陥落	youth	وا دادن؛ رام شدن (با اصرار)	casual				jmdict-gloss
+1243140	3	金縛り	colloq	دست و پا بسته بودن با پول	casual				jmdict-gloss
+1252390	4	警察	net	پلیس خودخوانده؛ فضول قانون‌گذار (مثلاً پلیس املا)	casual				jmdict-gloss
+1253490	2	劇的	youth	خیلی زیاد؛ اساسی	casual				jmdict-gloss
+1254570	2	穴場	colloq	باجه‌ی شرط‌بندی	casual				jmdict-gloss
+1266780	1	姑息	youth	نامردانه؛ زیرآبی	casual				jmdict-gloss
+1267610	2	虎	colloq	مست؛ دائم‌الخمر	casual				jmdict-gloss
+1279130	3	攻める	youth	جسور بودن؛ ریسک کردن	casual				jmdict-gloss
+1284250	2	号泣	youth	زار زار گریه کردن	casual				jmdict-gloss
+1291660	2	じゃり	insult	بچه؛ فسقلی (تحقیرآمیز)	insult,rude				jmdict-gloss
+1291690	2	詐欺	youth	قول دادن و انجام ندادن؛ کلاه‌برداری (به شوخی)	casual				jmdict-gloss
+1296960	2	財閥	youth	پولدار؛ خرپول	casual				jmdict-gloss
+1303820	3	産地	youth	زادگاه (آدم)	casual				jmdict-gloss
+1314780	2	侍	youth	آدم محکم و کاربلد	casual				jmdict-gloss
+1315720	8	持つ	youth	«داشتن»؛ ستاره‌ی بخت؛ شانس آوردن	casual				jmdict-gloss
+1320000	2	失笑	youth	پوزخند؛ خنده‌ی تمسخرآمیز	casual				jmdict-gloss
+1322560	2	煮詰まる	youth	به بن‌بست رسیدن	casual				jmdict-gloss
+1323940	2	借金	colloq	(ورزش) تعداد باخت بیشتر از برد	casual				jmdict-gloss
+1327190	2	手	colloq	پنجه‌ی جلو (حیوان)	casual				jmdict-gloss
+1329590	9	うける	youth	خنده‌دار بودن؛ ترکیدن از خنده	casual				jmdict-gloss
+1333840	1	ブ男	insult	مرد زشت	insult,rude	ブ男の兄で悪かったな。		tatoeba:76451	jmdict-gloss
+1334390	2	充電	youth	شارژ شدن؛ استراحت برای انرژی گرفتن	casual				jmdict-gloss
+1338750	2	出血	colloq	ضرر دادن؛ زیر قیمت فروختن	casual				jmdict-gloss
+1342550	3	初めて	youth	بار اول (سکس یا تجربه)	casual				jmdict-gloss
+1347830	3	小屋	colloq	(فروتنانه) کلبه‌ی ما؛ خانه‌ی خودم	casual				jmdict-gloss
+1349820	2	昭和	youth	قدیمی؛ حال‌وهوای دهه‌های گذشته (شووا)	casual				jmdict-gloss
+1352320	19	上げる	youth	حال کسی را جا آوردن؛ روحیه دادن	casual				jmdict-gloss
+1352340	3	上げ下ろし	colloq	یک‌بار تعریف یک‌بار کوبیدن	casual				jmdict-gloss
+1354670	1	乗っかる	colloq	سوار شدن؛ رفتن روی چیزی	casual				jmdict-gloss
+1359340	2	信者	youth	طرفدار متعصب؛ مرید	casual				jmdict-gloss
+1376160	2	整形外科	colloq	(عامیانه) جراحی زیبایی	casual				jmdict-gloss
+1381740	1	青二才	insult	جوجه؛ تازه‌کار و خام	insult,rude	青二才のくせに何を言うか。		tatoeba:142557	jmdict-gloss
+1392580	10	前	colloq	سابقه‌ی کیفری	casual				jmdict-gloss
+1401690	2	総選挙	net	رأی‌گیری محبوبیت (آیدل‌ها)	casual				jmdict-gloss
+1403700	3	造作	colloq	اجزای صورت؛ قیافه	casual				jmdict-gloss
+1404630	7	足	colloq	پول (زبان قدیمی)	casual				jmdict-gloss
+1408270	2	太もも	colloq	(عامیانه) باسن	casual				jmdict-gloss
+1434330	2	低気圧	youth	بداخلاقی؛ پکری؛ اوضاع پرتنش	casual				jmdict-gloss
+1436450	2	ちょうちん	colloq	حباب آب دماغ	casual				jmdict-gloss
+1436570	8	締める	colloq	سخت گرفتن؛ دهن کسی را سرویس کردن	casual				jmdict-gloss
+1437780	5	鉄	net	عشق قطار؛ قطارباز	casual				jmdict-gloss
+1437970	2	鉄板	youth	برگ برنده؛ صد در صد جواب‌ده	casual				jmdict-gloss
+1439580	2	天然	youth	ساده و گیج (به‌طور طبیعی)؛ پخمه‌ی بامزه	casual				jmdict-gloss
+1440520	2	天丼	colloq	(در کمدی) تکرار یک شوخی	casual				jmdict-gloss
+1440590	3	てんぷら	colloq	آب طلا؛ آب‌نقره	casual				jmdict-gloss
+1457630	1	鈍行	colloq	قطار محلی کند	casual				jmdict-gloss
+1462550	3	二世	colloq	پسر (وارث)	casual				jmdict-gloss
+1464160	2	日照り	youth	قحطی (مثلاً قحطی دوست‌دختر)	casual				jmdict-gloss
+1471410	2	破天荒	youth	جسور؛ بی‌پروا؛ عجیب	casual				jmdict-gloss
+1476520	3	畑	colloq	(عامیانه) رحم؛ اصل و نسب از طرف مادر	casual				jmdict-gloss
+1476960	2	八百屋	colloq	همه‌کاره؛ از هر چمن گلی	casual				jmdict-gloss
+1483070	3	彼	colloq	تو (خطاب)	casual				jmdict-gloss
+1506590	3	兵隊	colloq	سرباز صفر؛ کارمند ساده	casual				jmdict-gloss
+1509970	2	別荘	colloq	(به طعنه) زندان؛ ویلا	casual				jmdict-gloss
+1523250	2	本命	youth	انتخاب اصلی؛ عشق اصلی	casual				jmdict-gloss
+1533460	4	メンツ	youth	جمع؛ اکیپ	casual				jmdict-gloss
+1533960	3	毛並み	colloq	اصل و نسب	casual				jmdict-gloss
+1537770	2	矢印	youth	علاقه‌ی عاشقانه به کسی (فلش)	casual				jmdict-gloss
+1546040	3	溶かす	colloq	(پول) دود کردن؛ باختن	casual				jmdict-gloss
+1546070	3	溶ける	colloq	(پول یا وقت) آب شدن؛ دود شدن	casual				jmdict-gloss
+1548370	5	頼む	youth	تو رو خدا؛ خواهش می‌کنم	casual				jmdict-gloss
+1548970	1	乱交パーティー	sexual	پارتی سکس گروهی	sexual,vulgar	乱交パーティーの中で、めぐみはすっぱだかで芝生を走り回った。		tatoeba:75669	jmdict-gloss
+1558420	2	劣化	youth	پیر و از ریخت افتادن	casual				jmdict-gloss
+1576750	3	黄昏	youth	غم و حسرت (غروب‌زدگی)	casual				jmdict-gloss
+1577280	7	暇	youth	بیکار بودن؛ وقت آزاد داشتن	casual				jmdict-gloss
+1581670	2	茶店	colloq	کافه	casual				jmdict-gloss
+1584930	5	余り	youth	نه چندان؛ معمولی	casual				jmdict-gloss
+1586640	2	雨垂れ	colloq	علامت تعجب	casual				jmdict-gloss
+1589600	4	終わる	youth	از دور خارج شدن؛ تمام شدن دوران کسی	casual				jmdict-gloss
+1593910	4	晒す	net	دکس کردن؛ اطلاعات شخصی کسی را لو دادن	casual				jmdict-gloss
+1599570	2	何気ない	colloq	معمولی؛ بی‌مقدمه	casual				jmdict-gloss
+1605370	2	やかん	insult	کچل (کله‌کتری)	insult,rude				jmdict-gloss
+1607040	3	我ら	colloq	شما (خطاب)	casual				jmdict-gloss
+1608725	1	追っかける	youth	دنبال کردن؛ تعقیب کردن (مثلاً طرفدار ستاره)	casual				jmdict-gloss
+1609470	2	母さん	colloq	خانم (همسر)	casual				jmdict-gloss
+1653270	1	中卒	colloq	سیکل‌دار؛ فقط دوره‌ی راهنمایی	casual				jmdict-gloss
+1692150	1	株屋	colloq	دلال سهام	casual				jmdict-gloss
+1703760	2	専売特許	youth	تخصص؛ کار مخصوص خود	casual				jmdict-gloss
+1725090	2	美意識	youth	اهمیت به ظاهر و تیپ	casual				jmdict-gloss
+1735440	1	政治屋	insult	سیاست‌باز؛ سیاستمدار نان‌به‌نرخ‌روزخور	insult,rude	彼はたかが政治屋だ。		tatoeba:112073	jmdict-gloss
+1760520	3	極め付き	youth	بهترینش؛ تیر خلاص	casual				jmdict-gloss
+1762070	2	女房役	colloq	(در بیسبال) گیرنده (کچر)	casual				jmdict-gloss
+1807370	2	でくのぼう	insult	آدم بی‌مصرف؛ مترسک	insult,rude	彼はでくの坊にすぎない。		tatoeba:111837	jmdict-gloss
+1854880	4	売り	sexual	تن‌فروشی	sexual				jmdict-gloss
+1868140	1	ガキども	insult	بچه‌های لعنتی؛ وروجک‌ها	insult,rude	ガキども、うせろ！		tatoeba:10807064	jmdict-gloss
+1922770	2	３０	colloq	ساعت شش صبح (در ساعت ۳۰ساعته)	casual				jmdict-gloss
+1925700	1	ロン毛	youth	موی بلند (پسر)	casual	むしろロン毛のほうが禿げやすいって聞いたぞ。		tatoeba:75627	jmdict-gloss
+1957140	2	檄	colloq	تشویق؛ حرف دلگرم‌کننده	casual				jmdict-gloss
+1980930	1	モテモテ	youth	محبوب و خواهان‌دار (در عشق)	casual				jmdict-gloss
+2013760	1	ノリノリ	youth	سرحال و پرانرژی	casual				jmdict-gloss
+2026830	5	引き	net	قلاب داستان؛ چیزی که مخاطب را نگه می‌دارد	casual				jmdict-gloss
+2028940	5	も	colloq	باز هم؛ یکی دیگه	casual				jmdict-gloss
+2069250	1	チャカ	colloq	هفت‌تیر؛ اسلحه (زبان یاکوزا)	casual	関わり合いになったら、ドスどころかチャカが出てきそうだ。		tatoeba:76259	jmdict-gloss
+2069470	1	けったくそ悪い	sexual	خیلی رو اعصاب؛ گه‌گیجه‌آور	sexual,vulgar	「けんじが病院に？」「そうや、ほんまけったくそ悪い......」		tatoeba:77039	jmdict-gloss
+2079500	1	妙ちくりん	youth	عجیب‌غریب	casual	いつも妙ちくりんなことばっかり書いてるもんだから、きっとコメントしにくいんだわ！		tatoeba:76862	jmdict-gloss
+2092650	1	総スカン	youth	مورد نفرت همه بودن	casual	嘘ばっかりついてるから、皆に総すかんを食うんだ。自業自得だよ。		tatoeba:189507	jmdict-gloss
+2095250	1	ロンパリ	insult	لوچ؛ چپ‌چشم (تحقیرآمیز)	insult,rude				jmdict-gloss
+2101560	1	ブチ切れ	youth	قاطی کردن؛ از کوره در رفتن	casual				jmdict-gloss
+2106010	2	お一人様	youth	مجرد و تنها (خانم مسن بی‌شوهر و بی‌بچه)	casual				jmdict-gloss
+2112350	1	デパ地下	colloq	طبقه‌ی زیرزمین فروشگاه (بخش خوراکی)	casual				jmdict-gloss
+2113940	1	センターＧＵＹ	youth	پسرهای برنزه‌ی خیابان سنتر شیبویا	casual				jmdict-gloss
+2138260	4	なる	youth	آهان؛ فهمیدم	casual				jmdict-gloss
+2140070	1	社畜	youth	برده‌ی شرکت	playful				jmdict-gloss
+2142690	3	どん	colloq	دور آخر بازی	casual				jmdict-gloss
+2151030	1	戦闘ロボ	net	ربات جنگی	casual	戦闘ロボＪＡは暴走した。		tatoeba:141232	jmdict-gloss
+2157160	1	パーぺき	youth	پرفکت؛ بی‌نقص	casual				jmdict-gloss
+2163230	1	チャラ付く	youth	تیریپ آمدن؛ ژست گرفتن	casual				jmdict-gloss
+2167680	1	青歯	net	بلوتوث (شوخی: دندان آبی)	casual				jmdict-gloss
+2178910	1	フラグが立つ	net	پرچم بالا رفتن؛ نشانه‌ی اتفاقی در داستان	casual				jmdict-gloss
+2182080	2	エンカウント	net	برخورد اتفاقی؛ سبز شدن جلوی آدم (مثل بازی)	casual				jmdict-gloss
+2195420	1	ナイスバディ	youth	هیکل رو فرم؛ بدن جذاب	casual				jmdict-gloss
+2206370	1	キリリク	net	درخواست بازدیدکننده‌ی رند (مثلاً نفر ۱۰۰۰۰م سایت)	casual	６００００キリリクイラスト：キリ番を踏んだBeikyuさんのサイト「小さなカエデの木のそばで」のイメージイラストを描いてほしいというリクエストを頂きました。		tatoeba:76951	jmdict-gloss
+2207790	2	ガーン	youth	هین! وای! (شوک)	casual				jmdict-gloss
+2210360	1	モダンガール	colloq	دختر مدرن (دهه‌ی ۱۹۲۰)	casual				jmdict-gloss
+2215940	1	幽霊部員	school	عضو روح باشگاه مدرسه؛ اسمش هست خودش نیست	playful				jmdict-gloss
+2218790	1	見して	youth	نشونم بده	casual	「マナカの絵、見して」「えーー、恥ずかしいですよー」		tatoeba:75055	jmdict-gloss
+2223530	1	ヤフる	net	با یاهو سرچ کردن	casual				jmdict-gloss
+2232430	2	ソックパペット	net	اکانت فیک؛ عروسک جوراب	casual				jmdict-gloss
+2399110	1	わはは	net	هاهاها (خنده‌ی شیطانی)	casual	顔をべろべろ舐めるな。わはは。止めろよ。		tatoeba:76257	jmdict-gloss
+2424410	1	奴め	insult	یارو؛ مرتیکه	insult,rude				jmdict-gloss
+2431280	1	修羅場る	youth	بلبشو شدن؛ دعوای عاشقانه راه افتادن	casual				jmdict-gloss
+2449970	1	煩瑣哲学	insult	فلسفه‌بافی بی‌خاصیت	insult,rude				jmdict-gloss
+2519060	2	父ちゃん	colloq	بابای بچه‌ها؛ شوهر	casual				jmdict-gloss
+2531060	1	痛車	net	ماشین برچسب‌کاری‌شده با شخصیت‌های انیمه	playful				jmdict-gloss
+2561710	2	ラスボス	youth	غول آخر؛ سخت‌ترین مانع	casual				jmdict-gloss
+2582450	1	べらぼうめ	insult	احمق! خنگ خدا!	insult,rude				jmdict-gloss
+2614990	1	チラリズム	sexual	هنر نشان دادن یک لحظه‌ی کوچک (پوست یا لباس زیر)	sexual				jmdict-gloss
+2705780	1	ホモセックス	sexual	سکس همجنس‌گرایانه	sexual				jmdict-gloss
+2706050	1	検索避け	net	پنهان کردن از موتور جستجو	casual				jmdict-gloss
+2716520	1	迷言	youth	حرف قلمبه‌ی بی‌معنی (بر وزن جمله‌ی قصار)	playful				jmdict-gloss
+2716890	1	金玉袋	sexual	کیسه‌ی بیضه؛ تخم‌ها	sexual				jmdict-gloss
+2717400	1	うぃる	net	می‌خوام…؛ قراره…	casual				jmdict-gloss
+2718240	1	硬派厨	net	(تحقیرآمیز) گردن‌کلفت اینترنتی	rude				jmdict-gloss
+2721880	1	ブサカワ	youth	زشت بامزه	casual				jmdict-gloss
+2727060	1	ポン中	insult	معتاد (به شیشه)	insult,rude				jmdict-gloss
+2741910	1	サザエさん症候群	youth	غم یکشنبه‌شب؛ دلشوره‌ی شروع هفته	playful				jmdict-gloss
+2750120	1	なぬ	youth	چی؟ چی گفتی؟ (شوخی)	playful				jmdict-gloss
+2790610	1	おそれいりやのきしぼじん	colloq	(شوخی قدیمی) ببخشید؛ شرمنده	playful				jmdict-gloss
+2794130	1	バミる	colloq	علامت‌گذاری جای بازیگر روی صحنه با چسب	casual				jmdict-gloss
+2826627	1	構ってちゃん	youth	توجه‌طلب؛ کسی که دنبال جلب توجه است	casual				jmdict-gloss
+2827330	1	くぱぁ	sexual	صدای باز شدن فرج (کمیک بزرگسالان)	sexual				jmdict-gloss
+2832855	1	ボテ腹	sexual	شکم برآمده‌ی زن باردار (اصطلاح ژانر بزرگسال)	sexual				jmdict-gloss
+2832985	1	最恐	youth	ترسناک‌ترین	casual				jmdict-gloss
+2833277	1	特定厨	net	کسی که اطلاعات شخصی دیگران را درمی‌آورد	rude				jmdict-gloss
+2834952	1	ガチホモ	net	همجنس‌گرای واقعی (نه شوخی)	casual				jmdict-gloss
+2835259	1	カスゴミ	net	(تحقیرآمیز) رسانه‌های آشغال	rude				jmdict-gloss
+2835284	1	アル	colloq	(لهجه‌ی کلیشه‌ای چینی در کمیک) هست	playful				jmdict-gloss
+2837548	1	海外厨	net	(تحقیرآمیز) کسی که می‌گوید خارج همه‌چیزش بهتر است	rude				jmdict-gloss
+2838848	3	にけつ	youth	ترک‌سواری؛ دو نفر روی یک دوچرخه یا موتور	casual				jmdict-gloss
+2839366	1	スパブロ	net	ریپورت به عنوان اسپم و بلاک کردن	casual				jmdict-gloss
+2839443	1	おたおめ	net	تولدت مبارک (مخفف)	casual				jmdict-gloss
+2840168	1	彼ピッピ	youth	دوست‌پسر؛ تقریباً دوست‌پسر (زبان دخترها)	casual				jmdict-gloss
+2840169	1	彼ピ	youth	دوست‌پسر (زبان دخترها)	casual				jmdict-gloss
+2840170	1	好きぴ	youth	کراش؛ کسی که دوستش داری	casual				jmdict-gloss
+2840171	1	フッ軽	youth	زبر و زرنگ؛ اهل پایه بودن	casual				jmdict-gloss
+2840247	1	みたく	youth	مثل؛ شبیه	casual				jmdict-gloss
+2840432	1	やりー	youth	ایول! هورا!	casual				jmdict-gloss
+2840654	1	男の娘	net	پسر با ظاهر دخترانه (اغلب با لباس دخترانه)	casual				jmdict-gloss
+2840750	1	イツメン	youth	اکیپ همیشگی؛ رفقای ثابت	casual				jmdict-gloss
+2840764	1	チョリース	youth	سلام! (لحن لوس و باحال)	casual				jmdict-gloss
+2840778	1	中イキ	sexual	ارگاسم واژنی	sexual,vulgar				jmdict-gloss
+2840941	1	試遊	net	تست کردن بازی پیش از انتشار	casual				jmdict-gloss
+2841191	1	えちえち	sexual	سکسی؛ تحریک‌آمیز	sexual				jmdict-gloss
+2841340	1	同担	net	هم‌طرفدار؛ کسی که طرفدار همان عضو گروه آیدل است	casual				jmdict-gloss
+2841519	1	粗チン	sexual	آلت کوچک (تحقیرآمیز)	sexual				jmdict-gloss
+2841610	1	シコい	sexual	سکسی؛ تحریک‌کننده (اینترنتی، بی‌ادبانه)	sexual,vulgar				jmdict-gloss
+2842054	1	マスト	youth	واجب؛ باید داشت	casual				jmdict-gloss
+2842141	1	勝ち確	youth	برد قطعی	casual				jmdict-gloss
+2842214	1	シースー	youth	سوشی (وارونه گفتن)	casual				jmdict-gloss
+2842314	1	盛れる	youth	(عکس یا آرایش) خوشگل‌تر نشان دادن	casual				jmdict-gloss
+2842490	1	姉妹丼	sexual	سکس سه‌نفره با دو خواهر	sexual,vulgar				jmdict-gloss
+2842555	1	陽キャラ	youth	آدم شاد و اجتماعی	casual				jmdict-gloss
+2842646	1	クーデレ	net	سرد در ظاهر و عاشق در دل (تیپ شخصیت)	casual				jmdict-gloss
+2842655	1	誤字る	net	غلط تایپی زدن	casual				jmdict-gloss
+2842822	1	バ美肉	net	ساختن آواتار مجازی دخترانه	casual				jmdict-gloss
+2843272	1	こんちくしょう	insult	لعنتی! گندش بزنن!	insult,rude				jmdict-gloss
+2843490	1	チンポジ	sexual	جای آلت داخل شلوار	sexual				jmdict-gloss
+2843813	1	ゆるふわ	youth	نرم و پف‌دار (مو)	casual				jmdict-gloss
+2844257	1	ブチる	youth	پیچاندن؛ جواب ندادن؛ زیر قول زدن	casual				jmdict-gloss
+2844480	1	オフパコ	sexual	قرار حضوری برای سکس (آشنایی اینترنتی)	sexual				jmdict-gloss
+2844624	1	自粛警察	net	پلیس خودخوانده‌ی قرنطینه	playful				jmdict-gloss
+2844696	1	ヌーブ	net	نوب؛ تازه‌کار	casual				jmdict-gloss
+2845018	2	斜め上	youth	کاملاً غیرمنتظره؛ از جای عجیب	casual				jmdict-gloss
+2845421	1	ツイ廃	net	معتاد توییتر	rude				jmdict-gloss
+2845854	1	本アカ	net	اکانت اصلی	casual				jmdict-gloss
+2845929	1	寝バック	sexual	پوزیشن سکس از پشت در حالت خوابیده	sexual				jmdict-gloss
+2845939	1	マン汁	sexual	ترشحات واژن (بی‌ادبانه)	sexual,vulgar				jmdict-gloss
+2846854	1	あざまる	youth	مرسی (مخفف شوخ)	casual				jmdict-gloss
+2847380	1	キメセク	sexual	سکس زیر اثر مواد	sexual				jmdict-gloss
+2847551	1	魔改造	net	دستکاری افراطی (ماشین یا فیگور)	casual				jmdict-gloss
+2847740	1	トイペ	colloq	دستمال توالت	casual				jmdict-gloss
+2847797	1	夜食テロ	net	ترور شبانه: پست کردن عکس غذای خوشمزه نصف شب	casual				jmdict-gloss
+2847900	1	凸待ち	net	منتظر تماس بیننده‌ها در لایو	casual				jmdict-gloss
+2847934	1	ガンギマリ	sexual	قیافه‌ی نشئه (از مواد)	sexual				jmdict-gloss
+2848094	1	ズリネタ	sexual	چیزی برای خودارضایی؛ سوژه‌ی جلق	sexual				jmdict-gloss
+2848150	1	対あり	net	ممنون بابت بازی (بعد از مسابقه)	casual				jmdict-gloss
+2848426	1	集近閉	net	(شوخی) سه شرط شیوع کرونا: شلوغی، نزدیکی، فضای بسته	playful				jmdict-gloss
+2848451	1	バおわ	youth	کار پاره‌وقتم تموم شد	casual				jmdict-gloss
+2848518	1	兜合わせ	sexual	مالیدن دو آلت مردانه به هم (عمل جنسی)	sexual				jmdict-gloss
+2848733	1	乳袋	sexual	لباسی که در طراحی انیمه به سینه‌ها چسبیده کشیده می‌شود	sexual,vulgar				jmdict-gloss
+2848812	1	火狐	net	فایرفاکس (روباه آتشین)	casual				jmdict-gloss
+2848870	2	メス豚	insult	ماده‌خوک؛ زن چاق یا هرزه (توهین)	insult,rude				jmdict-gloss
+2849038	1	受け子	colloq	تحویل‌گیرنده‌ی پول در کلاهبرداری	casual				jmdict-gloss
+2849116	1	アダルティ	youth	بزرگسالانه؛ پخته	casual				jmdict-gloss
+2850276	1	脳直	youth	بی‌فکر؛ از روی غریزه	casual				jmdict-gloss
+2850355	1	プロい	youth	حرفه‌ای؛ کاربلد	casual				jmdict-gloss
+2850640	1	おせっせ	sexual	سکس (اینترنتی، بامزه)	sexual				jmdict-gloss
+2850957	1	温活	youth	کارهایی برای گرم نگه داشتن بدن	casual				jmdict-gloss
+2851021	1	太客	colloq	مشتری پول‌خرج‌کن	casual				jmdict-gloss
+2851064	1	親フラ	net	مزاحمت پدر و مادر (وسط استریم)	casual				jmdict-gloss
+2851356	1	複アカ	net	چند اکانت داشتن	casual				jmdict-gloss
+2851365	1	フェミ	colloq	فمینیسم؛ فمینیست	casual				jmdict-gloss
+2852114	1	バリ	regional	خیلی؛ بدجوری (لهجه‌ی کیوشو)	casual				jmdict-gloss
+2853638	1	給料泥棒	insult	مفت‌خور؛ حقوق‌بگیر بی‌کار	insult,rude				jmdict-gloss
+2853705	1	トレパク	net	کپی‌کردن نقاشی با رد گرفتن	casual				jmdict-gloss
+2854177	1	猫吸い	youth	بو کشیدن گربه؛ صورت در خز گربه فرو بردن	casual				jmdict-gloss
+2854266	1	サバおち	net	قطعی سرور	casual				jmdict-gloss
+2854686	1	低浮上	net	کم‌فعال بودن در شبکه‌ی اجتماعی	casual				jmdict-gloss
+2854742	1	膣ナラ	sexual	باد خارج شدن از واژن	sexual				jmdict-gloss
+2855003	1	池様	net	پسر خوشگل؛ جیگر	casual				jmdict-gloss
+2855308	1	ケモナー	net	عشق شخصیت‌های حیوانی انسان‌نما؛ فِری	casual				jmdict-gloss
+2855672	1	ポンポンペイン	net	دل‌درد؛ درد پریود	casual				jmdict-gloss
+2856608	1	ヲチ	net	زیر نظر گرفتن؛ دید زدن	casual				jmdict-gloss
+2857021	1	ちーっす	youth	سلام! چطوری! (پسرانه)	casual				jmdict-gloss
+2857107	2	串鯖	net	سرور پروکسی	casual				jmdict-gloss
+2857183	1	パキる	colloq	نئشه شدن	casual				jmdict-gloss
+2857335	1	ガクチカ	school	کاری که در دانشگاه برایش زحمت کشیدی (سؤال مصاحبه‌ی کار)	casual				jmdict-gloss
+2857542	1	わかりみ	youth	کاملاً می‌فهمم؛ دقیقاً!	casual				jmdict-gloss
+2857545	1	顔パンツ	youth	ماسک صورت (شوخی: شورت صورت)	playful				jmdict-gloss
+2857627	1	過去１	youth	بیشترین تا حالا؛ بهترین در عمرم	casual				jmdict-gloss
+2858099	1	ヤラミソ	sexual	کسی که تا سی‌سالگی باکره مانده	sexual				jmdict-gloss
+2858368	2	死体蹴り	youth	لگد زدن به مرده؛ زدن کسی که زمین خورده	casual				jmdict-gloss
+2858517	1	５６す	net	کشتن (نوشتن رمزی با عدد)	casual				jmdict-gloss
+2858868	1	モバ充	youth	پاوربانک	casual				jmdict-gloss
+2859117	1	涙腺崩壊	youth	سیل اشک؛ گریه‌ی بی‌امان	casual				jmdict-gloss
+2859954	1	ラリパッパ	colloq	نئشه و منگ	casual				jmdict-gloss
+2860861	1	恵体	net	هیکل درشت و پر	casual				jmdict-gloss
+2861464	1	副アカ	net	اکانت دوم	casual				jmdict-gloss
+2861579	1	ノシ	net	بای! (دست تکان دادن)	casual				jmdict-gloss
+2861611	1	手帳持ち	insult	(تحقیرآمیز) معلول؛ دارنده‌ی کارت معلولیت	insult,rude				jmdict-gloss
+2861711	1	おかのした	net	فهمیدم؛ اوکی	casual				jmdict-gloss
+2861743	1	アニ豚	insult	(تحقیرآمیز) معتاد انیمه	insult,rude				jmdict-gloss
+2861804	1	シクヨロ	youth	مخلصیم؛ هوامونو داشته باش	casual				jmdict-gloss
+2861830	1	ネッ友	net	دوست اینترنتی	casual				jmdict-gloss
+2861855	1	チクニー	sexual	خودارضایی با نوک سینه	sexual				jmdict-gloss
+2861867	1	アナニー	sexual	خودارضایی مقعدی	sexual				jmdict-gloss
+2861903	1	ぽまいら	net	شماها (اینترنتی)	casual				jmdict-gloss
+2861907	1	バ先	youth	محل کار پاره‌وقت	casual				jmdict-gloss
+2861998	1	おにゃのこ	net	دختر؛ خانم جوان (لحن بامزه)	casual				jmdict-gloss
+2862244	1	顔面偏差値	net	نمره‌ی قیافه	casual				jmdict-gloss
+2862372	1	オヌヌメ	net	پیشنهاد (توصیه)	casual				jmdict-gloss
+2862998	1	オイニー	youth	بو (وارونه گفتن)	casual				jmdict-gloss
+2863311	1	玉袋	sexual	کیسه‌ی بیضه؛ تخم‌ها	sexual				jmdict-gloss
+2863367	1	搾精	sexual	دوشیدن منی (ژانر بزرگسال)	sexual,vulgar				jmdict-gloss
+2863552	1	どこの馬の骨	insult	معلوم نیست از کجا آمده؛ آدم بی‌اصل و نسب	insult,rude				jmdict-gloss
+2863581	1	いただきマンモス	youth	نوش جان! (شوخی، قبل از غذا)	playful				jmdict-gloss
+2863654	1	ほんへ	net	داستان اصلی (نه دنباله)	casual				jmdict-gloss
+2863961	1	びみょい	youth	یه جوری؛ نه خوب نه بد	casual				jmdict-gloss
+2863988	1	４ぬ	net	مردن (نوشتن رمزی)	casual				jmdict-gloss
+2864150	1	おまいう	net	ببین کی داره حرف می‌زنه!	casual				jmdict-gloss
+2864183	1	おわり	net	تمام؛ فاتحه	casual				jmdict-gloss
+2864570	1	ネナベ	net	دختری که در اینترنت خودش را پسر جا می‌زند	casual				jmdict-gloss
+2865110	1	ノープロ	youth	مشکلی نیست	casual				jmdict-gloss
+2865657	1	コンチキショー	insult	لعنتی!	insult,rude				jmdict-gloss
+2866216	1	わけわかめ	youth	سر در نمیارم! (شوخی با جلبک واکامه)	playful				jmdict-gloss
+2866251	1	もにょもにょ	net	من‌ومن کردن	casual				jmdict-gloss
+2866252	1	もにょる	net	من‌ومن کردن؛ دودل بودن	casual				jmdict-gloss
+2867743	1	たそ	net	پسوند بامزه‌ی صمیمی	playful				jmdict-gloss
+2867783	1	ダサダサ	youth	خیلی ضایع؛ خز	casual				jmdict-gloss
+2868159	1	細客	colloq	مشتری خسیس	casual				jmdict-gloss
+2868473	1	もちつけ	net	آروم باش (اینترنتی)	casual				jmdict-gloss
+2868766	1	わーくに	net	کشور ما (اینترنتی)	casual				jmdict-gloss
+2869108	1	かわちい	youth	خوشگل؛ نازی	casual				jmdict-gloss
+2869680	1	淫水	sexual	ترشحات جنسی	sexual,vulgar				jmdict-gloss
+2869681	1	淫液	sexual	ترشحات جنسی	sexual,vulgar				jmdict-gloss
+2869751	1	サークルクラッシャー	youth	دختری که گروه پسرها را به هم می‌ریزد	casual				jmdict-gloss
+2870243	1	ニチャる	net	نیشخند چندش زدن	casual				jmdict-gloss
+2870391	1	レペゼン	youth	نمایندگی کردن (محله، در هیپ‌هاپ)	casual				jmdict-gloss
+2870413	1	コソ練	youth	یواشکی تمرین کردن	casual				jmdict-gloss
+2870620	1	おそよう	youth	صبح بخیر (به کسی که دیر بیدار شده)	playful				jmdict-gloss
+2870877	1	自宅警備	net	(شوخی) نگهبان خانه؛ بیکار خانه‌نشین	playful				jmdict-gloss
+2871308	1	鬼リピ	youth	بی‌وقفه تکرار کردن	casual				jmdict-gloss
+2871314	1	リピ	youth	تکرار	casual				jmdict-gloss
+2871349	1	モテ	youth	محبوب بودن (در جنس مخالف)	casual				jmdict-gloss
+2871509	1	でる	sexual	ارضا شدن؛ آبش آمدن	sexual,vulgar				jmdict-gloss
+2871811	1	エンジョイ勢	net	بازیکن تفریحی (نه حرفه‌ای)	casual				jmdict-gloss
+2872177	1	ばした	colloq	زن؛ دوست‌دختر (زبان خلافکارها)	casual				jmdict-gloss
+2872314	1	パンモロ	sexual	لباس زیر کاملاً دیده شدن	sexual				jmdict-gloss
+2873287	1	うちの子	net	شخصیت ساختگی خودم	casual				jmdict-gloss
+2873305	3	お客	colloq	طعمه‌ی راحت؛ هالو	casual				jmdict-gloss
+2873523	1	だとすると	colloq	اگه این‌طوره	casual				jmdict-gloss
+2873698	1	げきあつ	youth	خیلی هیجان‌انگیز؛ داغ	casual				jmdict-gloss
+2873808	1	マターリ	net	ریلکس؛ آسوده و لم‌داده	casual				jmdict-gloss
+1001280	2	おしゃぶり	sexual	ساک زدن	sexual,vulgar				jmdict-gloss
+1001610	1	おデブさん	youth	(شوخی) تپلی	playful				jmdict-gloss
+1002230	2	お神酒	colloq	(شوخی) شراب برنج؛ مشروب	playful				jmdict-gloss
+1003340	4	がり	insult	لاغرمردنی؛ استخوانی	insult,rude				jmdict-gloss
+1003780	1	くたばっちまえ	insult	برو بمیر! گور بابات!	insult,rude				jmdict-gloss
+1003800	1	くたばれ	insult	برو به جهنم! بمیری!	insult,rude				jmdict-gloss
+1004190	1	ケツの穴	sexual	سوراخ کون	sexual,vulgar				jmdict-gloss
+1006070	1	好き者	sexual	آدم شهوتی؛ هوس‌باز	sexual,vulgar				jmdict-gloss
+1007900	2	ちょんまげ	youth	(شوخی) لطفاً	playful				jmdict-gloss
+1008390	1	デカパイ	sexual	سینه‌های گنده	sexual,vulgar				jmdict-gloss
+1008680	1	とべ	colloq	نفر آخر	casual				jmdict-gloss
+1013340	1	ワレメちゃん	sexual	فرج؛ کس	sexual,vulgar				jmdict-gloss
+1013720	1	アーパー	insult	احمق؛ کله‌پوک	insult,rude				jmdict-gloss
+1021410	1	イッチ	net	صاحب تاپیک	casual				jmdict-gloss
+1044090	5	クラスター	net	دار و دسته؛ گروه طرفداران	casual				jmdict-gloss
+1044610	1	クリちゃん	sexual	چوچوله	sexual				jmdict-gloss
+1074070	1	スローモー	insult	آدم کند و تنبل	insult,rude				jmdict-gloss
+1094960	2	ハイエナ	insult	کفتار؛ فرصت‌طلب لاشخور	insult,rude				jmdict-gloss
+1105280	2	ビッグベン	sexual	(شوخی) گه	sexual,vulgar				jmdict-gloss
+1115230	2	プッシー	sexual	کس	sexual,vulgar				jmdict-gloss
+1149320	1	ワンワンスタイル	sexual	پوزیشن سگی	sexual,vulgar				jmdict-gloss
+1150040	1	お多福	insult	زن بدقیافه (تحقیرآمیز)	insult,rude				jmdict-gloss
+1152220	1	悪太郎	insult	بچه‌ی شر و شیطان	insult,rude				jmdict-gloss
+1167970	2	芋掘り	insult	دهاتی؛ اُمّل	insult,rude				jmdict-gloss
+1185270	1	げすおんな	insult	زن پست و فرومایه	insult,rude				jmdict-gloss
+1209090	1	かまを掘る	sexual	(بی‌ادبانه) کون کردن (بین مردها)	sexual,vulgar				jmdict-gloss
+1214800	2	観音様	sexual	چوچوله (کنایه)	sexual				jmdict-gloss
+1222470	2	気団	colloq	(شوخی) مرد زن‌دار	playful				jmdict-gloss
+1235060	2	共同便所	sexual	(توهین‌آمیز) زن هرزه؛ توالت عمومی	sexual				jmdict-gloss
+1245430	2	空桶	colloq	کارائوکه (بازی با کلمه)	playful				jmdict-gloss
+1255260	3	血祭り	sexual	(شوخی) پریود	sexual				jmdict-gloss
+1270640	2	御本尊	colloq	(شوخی) خودِ آقا	playful				jmdict-gloss
+1273960	2	公衆便所	insult	جنده؛ زن هرزه (توالت عمومی)	insult,rude				jmdict-gloss
+1299360	3	雑魚	net	نوب؛ بازیکن ضعیف	casual				jmdict-gloss
+1301460	2	三番	colloq	توالت (رمز کارکنان)	casual				jmdict-gloss
+1301620	1	三文文士	insult	نویسنده‌ی پاورقی‌نویس بی‌مایه	insult,rude				jmdict-gloss
+1319770	2	失せる	insult	گم شو!	insult,rude				jmdict-gloss
+1340390	1	出戻り	insult	(تحقیرآمیز) زن مطلقه‌ای که به خانه‌ی پدر برگشته	insult,rude				jmdict-gloss
+1369010	1	人非人	insult	آدم بی‌همه‌چیز؛ حیوان صفت	insult,rude				jmdict-gloss
+1410750	1	ざま	insult	چه ریختی! چه وضعی!	insult,rude				jmdict-gloss
+1424790	3	中折れ	sexual	خوابیدن آلت وسط سکس	sexual				jmdict-gloss
+1441640	1	点取り虫	insult	خرخون (کلاس)	insult,rude				jmdict-gloss
+1471510	2	ババ抜き	colloq	(شوخی) زندگی بدون مادرشوهر	casual				jmdict-gloss
+1471860	1	馬面	insult	دراز صورت؛ صورت اسبی	insult,rude				jmdict-gloss
+1478380	2	伴食	insult	مقام اسمی؛ کاره‌ای نیست	insult,rude				jmdict-gloss
+1482830	1	卑劣漢	insult	آدم پست و نامرد	insult,rude				jmdict-gloss
+1511130	1	変質者	insult	منحرف؛ آدم کثیف	insult,rude				jmdict-gloss
+1562650	1	鰐口	insult	دهن گشاد	insult,rude				jmdict-gloss
+1572090	3	蝙蝠	insult	دورو؛ نان به نرخ روز خور	insult,rude				jmdict-gloss
+1577010	2	下民	insult	آدم‌های پست و بی‌سروپا	insult,rude				jmdict-gloss
+1594550	3	紙魚	insult	کتاب‌خوان بی‌عمل	insult,rude				jmdict-gloss
+1602110	2	狒々	insult	پیرمرد هیز و هوس‌باز	insult,rude				jmdict-gloss
+1602720	2	ふたなり	sexual	شخصیت دوجنسه (در انیمه‌ی بزرگسال)	sexual				jmdict-gloss
+1615150	3	べらぼう	insult	احمق؛ دیوانه	insult,rude				jmdict-gloss
+1624070	2	どんけつ	insult	باسن؛ ته‌تغاری (تحقیرآمیز)	insult,rude				jmdict-gloss
+1628970	2	蛆虫	insult	کرم؛ آشغال	insult,rude				jmdict-gloss
+1632650	3	ポン	youth	پسوند بامزه برای اسم (زبان دخترها)	casual				jmdict-gloss
+1637840	1	ぼぼ	sexual	کس (لهجه‌ای)	sexual				jmdict-gloss
+1648200	3	にゃんにゃん	sexual	سکس؛ عشق‌بازی (بامزه)	sexual				jmdict-gloss
+1664490	2	ところてん	sexual	ارگاسم پروستات	sexual,vulgar				jmdict-gloss
+1679980	1	ぬけ作	insult	خنگ؛ کودن	insult,rude				jmdict-gloss
+1681970	1	金欠病	colloq	(شوخی) بیماری بی‌پولی	playful				jmdict-gloss
+1702220	1	ど百姓	insult	دهاتی بی‌سواد	insult,rude				jmdict-gloss
+1722310	3	味噌すり	insult	(تحقیرآمیز) راهب	insult,rude				jmdict-gloss
+1723880	2	米騒動	colloq	(شوخی) کمبود برنج	playful				jmdict-gloss
+1736960	1	水呑百姓	insult	رعیت فقیر	insult,rude				jmdict-gloss
+1744360	1	こわっぱ	insult	بچه‌ی فسقلی	insult,rude				jmdict-gloss
+1747940	2	かばん持ち	insult	کیف‌بردار؛ نوچه	insult,rude				jmdict-gloss
+1749500	1	そ首	insult	کله (تحقیرآمیز)	insult,rude				jmdict-gloss
+1749510	1	そっ首	insult	کله (تحقیرآمیز)	insult,rude				jmdict-gloss
+1750360	2	青瓢箪	insult	رنگ‌پریده و مردنی	insult,rude				jmdict-gloss
+1752560	3	名器	sexual	واژن عالی (بی‌ادبانه)	sexual,vulgar				jmdict-gloss
+1759380	2	鼻垂らし	insult	دماغو؛ تازه‌کار	insult,rude				jmdict-gloss
+1767750	2	死に損ない	insult	از مرگ جامانده؛ پیر خرفت	insult,rude				jmdict-gloss
+1770840	1	道楽息子	insult	پسر عیاش و ولخرج	insult,rude				jmdict-gloss
+1778660	1	おかめ	insult	زن بدقیافه	insult,rude				jmdict-gloss
+1778670	1	あばずれ	insult	زن بی‌حیا؛ هرزه	insult,rude				jmdict-gloss
+1786440	1	大根足	insult	ساق پای کلفت (مثل تربچه)	insult,rude				jmdict-gloss
+1801840	2	戦利品	youth	غنیمت؛ چیزی که با تخفیف قاپیدی	playful				jmdict-gloss
+1807590	1	木っ端役人	insult	کارمند خرده‌پا	insult,rude				jmdict-gloss
+1814010	1	三下	insult	نوچه؛ سیاهی‌لشکر	insult,rude				jmdict-gloss
+1814030	1	三下奴	insult	نوچه	insult,rude				jmdict-gloss
+1823040	1	くそ勉強	youth	مثل خر درس خواندن	casual				jmdict-gloss
+1827410	3	肉芽	sexual	کس (بی‌ادبانه)	sexual,vulgar				jmdict-gloss
+1839350	2	旅がらす	insult	غریبه؛ آواره	insult,rude				jmdict-gloss
+1893700	2	中２	youth	رفتار نوجوانی خیال‌پرداز؛ سندروم کلاس هشتمی	playful				jmdict-gloss
+1895150	2	釣り師	net	ترول اینترنتی	casual				jmdict-gloss
+1898620	1	奴輩	insult	این یاروها	insult,rude				jmdict-gloss
+1922670	1	顔着	youth	با صورت زمین خوردن	casual				jmdict-gloss
+1923070	1	アンビリ	youth	باورنکردنی (مخفف)	casual				jmdict-gloss
+1923310	1	オナペット	sexual	کسی که موقع خودارضایی به او فکر می‌کنی	sexual,vulgar				jmdict-gloss
+1923880	1	スッチー	colloq	مهماندار هواپیما (خانم)	casual				jmdict-gloss
+1923990	1	ヤリ友	sexual	رفیق سکسی؛ دوست فقط برای سکس	sexual,vulgar				jmdict-gloss
+1924170	1	チョムカ	youth	خیلی حال‌به‌هم‌زن	casual				jmdict-gloss
+1925350	1	ホワイトキック	youth	سکوت مرگبار بعد از شوخی بی‌مزه	casual				jmdict-gloss
+1925460	1	こマダム	youth	خانم جوان شیک‌پوش و پولدار	casual				jmdict-gloss
+1925630	1	ポリ公	insult	آژان؛ پلیس (تحقیرآمیز)	insult,rude				jmdict-gloss
+1930040	1	パイイツ	colloq	لیوان پر (وارونه گفتن)	casual				jmdict-gloss
+1954030	1	どてっ腹	insult	شکم؛ دل و روده	insult,rude				jmdict-gloss
+1956460	3	コバンザメ	insult	آویزان؛ وصله‌ی ناجور به آدم بانفوذ (ماهی چسبک)	insult,rude				jmdict-gloss
+1978650	3	掛子	colloq	کسی که در کلاهبرداری به قربانی زنگ می‌زند	casual				jmdict-gloss
+1980590	1	こます	sexual	مخ زدن و خواباندن	sexual,vulgar				jmdict-gloss
+2003410	2	ツンドラ	net	تیپ شخصیت تند و کنایه‌زن که هیچ‌وقت نرم نمی‌شود	casual				jmdict-gloss
+2006350	2	ヤシガニ	net	انیمه‌ی خیلی بدکشیده‌شده	casual				jmdict-gloss
+2015980	2	アンパン	colloq	تینر (برای استنشاق و نئشگی)	casual				jmdict-gloss
+2018520	1	ヤニる	youth	سیگار کشیدن	casual				jmdict-gloss
+2018540	1	チェキる	youth	با دوربین چکی عکس گرفتن	casual				jmdict-gloss
+2019440	3	しばく	regional	(کانسای) رفتن به جایی برای خوردن یا نوشیدن	casual				jmdict-gloss
+2019580	1	まいうー	youth	خوشمزه! (وارونه گفتن)	casual				jmdict-gloss
+2026390	1	中忍	net	فرمانده‌ی نینجا (در ناروتو)	casual				jmdict-gloss
+2028180	1	やりコン	sexual	مهمانی آشنایی به قصد سکس	sexual				jmdict-gloss
+2034400	1	手コキ	sexual	جلق زدن برای کسی؛ کار با دست	sexual,vulgar				jmdict-gloss
+2037145	2	なきゃ	colloq	اگه نه…؛ مگر اینکه…	casual	会社をクビにならなきゃいいけどね。		tatoeba:185231	jmdict-gloss
+2039560	2	カーカー	colloq	قارقار؛ کلاغ (زبان بچگانه)	casual				jmdict-gloss
+2040410	1	乞食坊主	insult	(تحقیرآمیز) راهب گدا	insult,rude				jmdict-gloss
+2046670	1	重役出勤	youth	مثل مدیرها دیر سر کار آمدن	playful				jmdict-gloss
+2047920	1	税金泥棒	insult	دزد مالیات؛ مفت‌خور دولتی	insult,rude				jmdict-gloss
+2048450	1	説教坊主	insult	واعظ پرحرف	insult,rude				jmdict-gloss
+2049220	1	葬式仏教	insult	بودیسم فقط برای مراسم ختم	insult,rude				jmdict-gloss
+2051460	1	成田離婚	youth	طلاق بلافاصله بعد از ماه عسل (در فرودگاه ناریتا)	playful				jmdict-gloss
+2055500	1	グロい	youth	چندش؛ وحشتناک	casual				jmdict-gloss
+2057760	1	ミーちゃんハーちゃん	insult	دنباله‌روی مد؛ آدم جوگیر	insult,rude				jmdict-gloss
+2057990	1	チョンガー	colloq	(شوخی) مرد مجرد	playful				jmdict-gloss
+2058560	1	カレカノ	youth	دوست‌پسر و دوست‌دختر	casual				jmdict-gloss
+2061580	1	原チャリ	youth	موتور گازی	casual				jmdict-gloss
+2061590	1	原チャ	youth	موتور گازی	casual				jmdict-gloss
+2063120	2	ぱっくんちょ	sexual	سکس (بامزه)	sexual				jmdict-gloss
+2064230	1	しょうゆ顔	youth	چهره‌ی ژاپنی‌وار (ظریف)	casual				jmdict-gloss
+2064240	1	ソース顔	youth	چهره‌ی غربی‌وار (پرجذبه)	casual				jmdict-gloss
+2064900	1	くたばりぞこない	insult	بی‌خاصیت؛ از مرگ جامانده	insult,rude				jmdict-gloss
+2067480	1	ちんちくりん	insult	کوتوله؛ قدکوتاه	insult,rude				jmdict-gloss
+2068360	2	肉茎	sexual	کیر	sexual,vulgar				jmdict-gloss
+2068680	1	もくる	youth	سیگار کشیدن	casual				jmdict-gloss
+2070100	1	エロゲ	sexual	بازی رایانه‌ای سکسی	sexual				jmdict-gloss
+2073150	1	雁首揃える	insult	همه مثل بز جمع شدن و ساکت نشستن	insult,rude				jmdict-gloss
+2075590	3	お立ち台	colloq	سکوی رقص (دیسکو)	casual				jmdict-gloss
+2075940	3	お花畑	insult	آدم خیال‌باف؛ توی عالم هپروت	insult,rude				jmdict-gloss
+2077370	1	ボイップ	net	تماس اینترنتی	casual				jmdict-gloss
+2083290	3	お水	sexual	(کار) شبانه و تحریک‌آمیز	sexual				jmdict-gloss
+2089100	1	害者	colloq	قربانی جرم (زبان پلیس)	casual				jmdict-gloss
+2089640	1	ニコヨン	colloq	کارگر روزمزد	casual				jmdict-gloss
+2092890	1	はずい	youth	خجالت‌آور	casual				jmdict-gloss
+2095180	1	キチ	youth	دیوونه‌ی…؛ عاشق متعصب	casual				jmdict-gloss
+2095190	1	狂気の沙汰	youth	کار دیوانگی	casual	彼の行為はまさしく狂気の沙汰だった。		tatoeba:117402	jmdict-gloss
+2095240	1	がちゃ目	insult	لوچ؛ چپ	insult,rude				jmdict-gloss
+2095860	1	あおかん	colloq	خوابیدن زیر آسمان	casual				jmdict-gloss
+2095880	1	ズージャー	colloq	جاز (وارونه)	casual				jmdict-gloss
+2095900	1	ガサ	colloq	تفتیش خانه (پلیس)	casual				jmdict-gloss
+2095940	1	ペイ中	insult	معتاد هروئین	insult,rude				jmdict-gloss
+2095950	2	やさぐれ	youth	بی‌حوصلگی؛ بی‌خیالی و دلزدگی	casual				jmdict-gloss
+2100850	1	挿れる	sexual	واردش کردن (در سکس)	sexual				jmdict-gloss
+2101040	1	ネトゲ	net	بازی آنلاین	casual				jmdict-gloss
+2101220	1	ガリ専	sexual	کسی که به آدم‌های لاغر جذب می‌شود	sexual				jmdict-gloss
+2103530	1	持ってけ	insult	بگیر که اومد! (موقع ضربه)	insult,rude				jmdict-gloss
+2105310	1	貴腐人	net	زن بالغ عاشق کمیک عشق پسرانه	casual				jmdict-gloss
+2105720	2	チャンプルー	colloq	قاطی‌پاتی	casual				jmdict-gloss
+2106810	1	もっさい	youth	ضایع؛ دهاتی	casual				jmdict-gloss
+2106940	1	イラマチオ	sexual	ساک زدن عمیق و خشن	sexual,vulgar				jmdict-gloss
+2108580	1	ブサキモ	insult	زشت و چندش	insult,rude				jmdict-gloss
+2108660	2	版権物	net	کار اقتباسی بی‌مجوز	casual				jmdict-gloss
+2109410	1	ヤンエグ	colloq	مدیر جوان	casual				jmdict-gloss
+2110350	1	フルチン	sexual	با کیر لخت	sexual				jmdict-gloss
+2113880	1	Ｂ系	youth	سبک هیپ‌هاپ	casual				jmdict-gloss
+2113890	1	秋葉系	youth	تیپ آکیهابارایی؛ خرخون	casual				jmdict-gloss
+2113900	1	Ａ系	youth	تیپ آکیهابارایی؛ خرخون	casual				jmdict-gloss
+2113920	1	鼻ピ	youth	پیرسینگ بینی	casual				jmdict-gloss
+2113930	1	へそピ	youth	پیرسینگ ناف	casual				jmdict-gloss
+2113950	1	やすかわ	youth	ارزون و ناز	casual				jmdict-gloss
+2113960	1	エロカワ	sexual	سکسی و بامزه	sexual				jmdict-gloss
+2113970	1	エロかわいい	sexual	سکسی و بامزه	sexual				jmdict-gloss
+2113980	1	エロかっこいい	sexual	سکسی و باحال	sexual				jmdict-gloss
+2113990	1	シャカパン	youth	شلوار گرمکن نایلونی (مد خیابانی)	casual				jmdict-gloss
+2114000	1	シャカシャカ	youth	گرمکن نایلونی (مد خیابانی)	casual				jmdict-gloss
+2114010	1	シャカシャカパンツ	youth	شلوار گرمکن نایلونی	casual				jmdict-gloss
+2114020	1	色チ	youth	رنگ دیگرش	casual				jmdict-gloss
+2114030	1	色チ買い	youth	خرید یک جنس در چند رنگ	casual				jmdict-gloss
+2114050	1	ブラもの	youth	جنس مارک‌دار	casual				jmdict-gloss
+2114060	1	おそろ	youth	ست؛ مثل هم	casual				jmdict-gloss
+2114070	1	紺ソ	school	جوراب سرمه‌ای (مدرسه)	casual				jmdict-gloss
+2114080	1	紺ハイソ	school	جوراب بلند سرمه‌ای (مدرسه)	casual				jmdict-gloss
+2114090	1	紺ソク	school	جوراب سرمه‌ای	casual				jmdict-gloss
+2114110	1	エクステ	youth	اکستنشن مو	casual				jmdict-gloss
+2114170	1	腰穿き	youth	شلوار فاق کوتاه (پایین کمر)	casual				jmdict-gloss
+2114180	1	腰パン	youth	شلوار فاق کوتاه	casual				jmdict-gloss
+2114240	1	耳ピ	youth	پیرسینگ گوش	casual				jmdict-gloss
+2115160	1	割り勘勝ち	youth	«برنده»ی دنگ (کسی که بیشتر از سهمش خورد)	casual				jmdict-gloss
+2115170	1	割り勘負け	youth	«بازنده»ی دنگ (کسی که کمتر خورد و پول برابر داد)	casual				jmdict-gloss
+2115720	1	ナビる	youth	مسیریابی کردن	casual				jmdict-gloss
+2115840	1	キャットタン	youth	زبان گربه‌ای؛ نتوانستن غذای داغ خوردن	casual				jmdict-gloss
+2115950	1	コスる	net	کاسپلی کردن	casual				jmdict-gloss
+2116730	1	一発やる	sexual	یه دست سکس کردن	sexual,vulgar				jmdict-gloss
+2116760	1	やり逃げ	sexual	بعد از سکس غیب شدن و ارتباط را قطع کردن	sexual,vulgar				jmdict-gloss
+2116790	1	エロプリクラ	sexual	عکس اروتیک در دستگاه پریکورا	sexual				jmdict-gloss
+2116800	1	エロプリ	sexual	عکس اروتیک پریکورا	sexual				jmdict-gloss
+2116810	1	エロ画	sexual	عکس سکسی (در گوشی یا کامپیوتر)	sexual				jmdict-gloss
+2116830	1	デブ専	sexual	کسی که به آدم‌های چاق جذب می‌شود	sexual				jmdict-gloss
+2116840	1	Ｂ専	sexual	علاقه به آدم‌های زشت	sexual				jmdict-gloss
+2116850	1	ブス専	sexual	علاقه به آدم‌های زشت	sexual				jmdict-gloss
+2116860	1	はみ乳	sexual	سینه‌هایی که از لباس بیرون زده	sexual				jmdict-gloss
+2116870	1	路チュー	youth	بوسیدن در خیابان	casual				jmdict-gloss
+2116890	1	ダー	youth	عزیزم (مخفف دارلینگ)	casual				jmdict-gloss
+2117540	1	チラ見	youth	زیرچشمی نگاه کردن؛ یه نگاه دزدکی	casual				jmdict-gloss
+2117550	1	チラ見せ	sexual	چیزی را (پوست یا لباس زیر) کمی نشان دادن	sexual				jmdict-gloss
+2117570	1	カフェる	youth	رفتن به کافه	casual				jmdict-gloss
+2117590	1	ケンチキ	youth	کی‌اف‌سی	casual				jmdict-gloss
+2117670	1	宅飲み	youth	خانه‌ای نوشیدن؛ مشروب‌خوری در خانه	casual				jmdict-gloss
+2117700	1	ウーハイ	colloq	هایبال چای اولانگ	casual				jmdict-gloss
+2117720	1	コンビニスト	youth	کسی که مدام به سوپرمارکت ۲۴ساعته می‌رود	casual				jmdict-gloss
+2117740	1	ゴチる	youth	مهمان کردن؛ شام دادن	casual				jmdict-gloss
+2117760	1	ケチャッパー	youth	عاشق سس کچاپ	casual				jmdict-gloss
+2117790	1	プクイチ	colloq	یه پک؛ یه قلپ	casual				jmdict-gloss
+2118260	1	あーた	colloq	تو (لحن خودمانی خانم‌های قدیمی)	casual				jmdict-gloss
+2118730	1	ばっくれる	youth	خودش را به کوچه‌ی علی‌چپ زدن	casual				jmdict-gloss
+2118740	1	ばっくれ	youth	خود را به نفهمی زدن	casual				jmdict-gloss
+2118750	1	ちょっぱや	youth	خیلی سریع؛ برق‌آسا	casual				jmdict-gloss
+2118760	1	がちんこ	youth	رقابت واقعی و جدی	casual				jmdict-gloss
+2119270	1	ガン切れ	youth	بدجوری قاطی کردن	casual				jmdict-gloss
+2119280	1	プチ切れ	youth	یه کم دلخور شدن	casual				jmdict-gloss
+2119300	1	半ギレ	youth	نیمه‌عصبانی	casual				jmdict-gloss
+2119320	1	即ギレ	youth	یکهو قاطی کردن	casual				jmdict-gloss
+2119330	1	パチこく	youth	دروغ گفتن؛ خالی بستن	casual				jmdict-gloss
+2120140	1	ちょいムズ	youth	یه کم سخت	casual				jmdict-gloss
+2120180	1	ナルシー	youth	خودشیفته	casual				jmdict-gloss
+2120190	1	ナル	youth	خودشیفته	casual				jmdict-gloss
+2120280	4	お稲荷さん	sexual	(شوخی) کیسه‌ی بیضه	sexual				jmdict-gloss
+2120470	1	おひさ	youth	چه عجب! خیلی وقته ندیدمت	casual				jmdict-gloss
+2120530	1	家電	colloq	تلفن خانه	casual				jmdict-gloss
+2120540	1	宅電	colloq	تلفن خانه	casual				jmdict-gloss
+2120600	1	着拒	youth	بلاک کردن شماره یا ایمیل	casual				jmdict-gloss
+2120610	1	ほめぱげ	net	صفحه‌ی شخصی (وب‌سایت)	casual				jmdict-gloss
+2120670	1	ヤン車	youth	ماشین بچه‌لات‌ها (کف‌خواب با باند بلند)	casual				jmdict-gloss
+2120680	1	ギャル車	youth	ماشین دخترانه با عروسک و گل	casual				jmdict-gloss
+2120720	1	天然キャラ	youth	آدم ساده و گیج (به‌طور طبیعی)	casual				jmdict-gloss
+2120740	1	ダサ男	insult	پسر ضایع و بی‌تیپ	insult,rude				jmdict-gloss
+2120790	1	ニケツ	youth	ترک‌سواری	casual				jmdict-gloss
+2120910	1	やりっぱ	youth	نیمه‌کاره ول کردن	casual				jmdict-gloss
+2121240	1	ごっつん盗	colloq	دزدی ماشین با تصادف عمدی از پشت	casual				jmdict-gloss
+2133780	1	かっぺ	insult	دهاتی؛ اُمّل	insult,rude				jmdict-gloss
+2135440	1	鍋奉行	youth	کسی که سر سفره‌ی قابلمه همه‌کاره می‌شود	playful				jmdict-gloss
+2139020	2	撞木反り	sexual	پوزیشن سکس که زن به عقب خم می‌شود	sexual,vulgar				jmdict-gloss
+2139420	1	ごっつぁん	youth	مرسی (زبان کشتی‌گیرها)	casual				jmdict-gloss
+2140130	1	口枷	sexual	دهان‌بند (در بی‌دی‌اس‌ام)	sexual,vulgar				jmdict-gloss
+2140600	1	毒男	net	مرد تنها و بی‌دوست‌دختر؛ بازنده	casual				jmdict-gloss
+2140610	1	おは	youth	صبح بخیر (مخفف)	casual				jmdict-gloss
+2140810	1	おととい来やがれ	insult	دیگه این طرفا پیدات نشه!	insult,rude				jmdict-gloss
+2141770	1	ハメ撮り	sexual	پورن با دید شخص اول (فیلمبرداری از سکس خود)	sexual,vulgar				jmdict-gloss
+2142000	1	裏番	school	رهبر پنهان بچه‌شرهای مدرسه	casual				jmdict-gloss
+2146280	1	チェリーボーイ	colloq	پسر باکره	casual				jmdict-gloss
+2147920	1	ジト目	net	نگاه چپ‌چپ و تحقیرآمیز	casual				jmdict-gloss
+2150890	1	くびれフェチ	sexual	فتیش کمر باریک	sexual				jmdict-gloss
+2151320	1	秘裂	sexual	اندام تناسلی زن	sexual,vulgar				jmdict-gloss
+2156950	2	よろぴく	youth	مخلصیم (بامزه)	casual				jmdict-gloss
+2162200	1	クソババア	insult	پیرزن عوضی	insult,rude				jmdict-gloss
+2162210	1	くそじじい	insult	پیرمرد عوضی	insult,rude				jmdict-gloss
+2162220	1	フェミナチ	insult	فمی‌نازی (تحقیرآمیز)	insult,rude				jmdict-gloss
+2162280	2	泥棒猫	insult	هووی دزد؛ خانه‌خراب‌کن	insult,rude				jmdict-gloss
+2163250	1	キモメン	insult	مرد چندش	insult,rude				jmdict-gloss
+2163260	1	ブサメン	insult	مرد زشت	insult,rude				jmdict-gloss
+2163830	2	蚊トンボ	insult	دیلاق؛ نی‌قلیان	insult,rude				jmdict-gloss
+2164030	1	かぼちゃ野郎	insult	کله‌کدو؛ قیافه‌مسخره	insult,rude				jmdict-gloss
+2164040	1	ぼけなす	insult	خنگ؛ گاگول	insult,rude				jmdict-gloss

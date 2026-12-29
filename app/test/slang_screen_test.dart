@@ -91,7 +91,8 @@ void main() {
     expect(built, lessThan(40));
     final list = find.byKey(const Key('slang-list'));
     var guard = 0;
-    final last = store.pack('slang-ja')!.entries.last.word;
+    // no age group chosen in this test: explicit (18+) entries are hidden, so the last visible one is the target
+    final last = store.pack('slang-ja')!.visibleFor(14).last.word;
     while (find.text(last).evaluate().isEmpty && guard++ < 400) {
       await tester.drag(list, const Offset(0, -1600));
       await tester.pump(const Duration(milliseconds: 16));

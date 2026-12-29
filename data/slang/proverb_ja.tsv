@@ -906,3 +906,733 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 1529100	1	民族自決	yoji	neutral		حق تعیین سرنوشت ملت‌ها					jmdict-gloss
 1541640	1	有名無実	yoji	neutral		فقط اسمش هست؛ اسم بی‌مسمّا					jmdict-gloss
 1596290	1	前人未到	yoji	neutral		بی‌سابقه؛ جایی که هنوز پای کسی به آن نرسیده					jmdict-gloss
+1165430	1	一二に及ばず	kotowaza	neutral		فوراً؛ بی‌معطلی					jmdict-gloss
+1217960	1	願ったり叶ったり	kotowaza	neutral		همه‌چیز همان شد که می‌خواستیم؛ از خدا خواسته					jmdict-gloss
+1220230	1	机上の空論	kotowaza	neutral		نظریه‌ی روی کاغذ؛ طرح غیرعملی	君の言っていることは机上の空論にすぎないよ。		tatoeba:178349		jmdict-gloss
+1277650	1	好事魔多し	kotowaza	neutral		کار خوب آفت زیاد دارد؛ پشت هر خوشی گرفتاری است					jmdict-gloss
+1538530	1	藪をつついて蛇を出す	kotowaza	neutral		با چوب به لانه‌ی مار زدن؛ برای خود دردسر درست کردن					jmdict-gloss
+1612980	1	あっと言わせる	kotowaza	neutral		همه را شگفت‌زده کردن؛ انگشت به دهان گذاشتن	彼は世間をあっといわせた。		tatoeba:103404		jmdict-gloss
+1832970	1	めったやたら	kotowaza	neutral		بی‌حساب و کتاب؛ بی‌رویه					jmdict-gloss
+1891710	1	累を及ぼす	kotowaza	neutral		دیگران را هم گرفتار کردن؛ آسیب رساندن					jmdict-gloss
+1917480	1	和して同ぜず	kotowaza	neutral		با همه کنار آمدن ولی هم‌رنگ جماعت نشدن					jmdict-gloss
+2008010	1	けんもほろろ	kotowaza	neutral		سرد و خشک؛ با بی‌اعتنایی	彼はけんもほろろな返事をした。		tatoeba:113876		jmdict-gloss
+2111220	1	一筋縄ではいかない	kotowaza	neutral		به این سادگی‌ها نیست؛ کار آسانی نیست	先の時間に居眠りした分も合わせて、今度の試験はどうも一筋縄ではいかない感じが漂っている。		tatoeba:75934		jmdict-gloss
+2122120	1	語るに落ちる	kotowaza	neutral		خودش را لو دادن؛ از دهانش پریدن					jmdict-gloss
+2141490	1	多勢に無勢	kotowaza	neutral		یکی در برابر جمع؛ دست تنها بودن					jmdict-gloss
+2177400	1	深淵に臨むが如し	kotowaza	neutral		مثل لب پرتگاه بودن؛ بسیار محتاط					jmdict-gloss
+2183450	1	ブルータス、お前もか	kotowaza	neutral		بروتوس، تو هم؟ (خیانت از نزدیک)					jmdict-gloss
+2226060	1	怖いもの見たさ	kotowaza	neutral		کنجکاوی برای دیدن چیز ترسناک					jmdict-gloss
+2258610	1	鳶に油揚げをさらわれる	kotowaza	neutral		لقمه را از دهان کسی قاپیدن؛ دست‌خالی ماندن در لحظه‌ی آخر	鳶に油揚げをさらわれたようなものだ。		tatoeba:123268		jmdict-gloss
+2275470	1	鳴かず飛ばず	kotowaza	neutral		بی‌سروصدا و گمنام ماندن					jmdict-gloss
+2402270	1	面目を失う	kotowaza	neutral		آبروی خود را بردن	面目を失うより死んだほうがましだ。		tatoeba:80189		jmdict-gloss
+2402600	1	横槍を入れる	kotowaza	neutral		وسط کار دیگران پریدن؛ دخالت کردن	ふたりでまじめな話をしているんだから、君、無責任な横槍を入れないでほしいんだけど。		tatoeba:197174		jmdict-gloss
+2417270	1	後は野となれ山となれ	kotowaza	neutral		بعد از من هرچه شد، شد؛ پس از من گو جهان را آب گیرد					jmdict-gloss
+2417320	1	乞食を三日すればやめられぬ	kotowaza	neutral		کسی که سه روز گدایی کرد دیگر دست برنمی‌دارد؛ عادت بد ترک نمی‌شود					jmdict-gloss
+2417390	1	孝行のしたい時分に親はなし	kotowaza	neutral		وقتی خواستی به پدر و مادرت خدمت کنی، دیگر نیستند					jmdict-gloss
+2417420	1	降りかかる火の粉は払わねばならぬ	kotowaza	neutral		بلایی که سرت می‌آید را باید دفع کنی					jmdict-gloss
+2417440	1	この親にしてこの子あり	kotowaza	neutral		میوه زیر درخت می‌افتد؛ این پدر و این پسر					jmdict-gloss
+2417500	1	今日は人の身明日は我が身	kotowaza	neutral		امروز نوبت دیگری، فردا نوبت ما					jmdict-gloss
+2417510	1	最後に笑う者が最もよく笑う	kotowaza	neutral		کسی که آخر می‌خندد بهتر می‌خندد					jmdict-gloss
+2417520	1	才子、才に倒れる	kotowaza	neutral		آدم بااستعداد با استعداد خودش زمین می‌خورد					jmdict-gloss
+2417530	1	歳月流るる如し	kotowaza	neutral		زمان مثل تیر می‌گذرد					jmdict-gloss
+2417540	1	昨日の友は今日の敵	kotowaza	neutral		دوست دیروز دشمن امروز است					jmdict-gloss
+2417550	1	策士策に溺れる	kotowaza	neutral		حیله‌گر در حیله‌ی خود گرفتار می‌شود؛ چاه‌کن همیشه ته چاه است					jmdict-gloss
+2417600	1	始め良ければ終わり良し	kotowaza	neutral		شروع خوب، پایان خوب					jmdict-gloss
+2417610	1	子は三界の首枷	kotowaza	neutral		فرزند، بند همیشگی گردن است					jmdict-gloss
+2417620	1	子を持って知る親の恩	kotowaza	neutral		تا پدر و مادر نشوی قدر پدر و مادر را نمی‌دانی					jmdict-gloss
+2417680	1	至誠天に通ず	kotowaza	neutral		صداقت تا آسمان می‌رسد					jmdict-gloss
+2417700	2	似た者夫婦	kotowaza	neutral		زن و شوهر مثل هم‌اند					jmdict-gloss
+2417720	1	時が解決する	kotowaza	neutral		زمان همه‌چیز را حل می‌کند					jmdict-gloss
+2417750	1	蒔かぬ種は生えぬ	kotowaza	neutral		تا نکاری نمی‌دروی					jmdict-gloss
+2417760	1	鹿を追う者は山を見ず	kotowaza	neutral		کسی که دنبال آهو می‌دود کوه را نمی‌بیند؛ حرص چشم را کور می‌کند					jmdict-gloss
+2417800	1	蛇の道は蛇	kotowaza	neutral		کار هر بز نیست خرمن کوفتن؛ آشنا داند زبان آشنا					jmdict-gloss
+2417810	1	弱き者よ汝の名は女なり	kotowaza	neutral		ای ضعف، نامت زن است (هملت)					jmdict-gloss
+2417850	1	習い性となる	kotowaza	neutral		عادت طبیعت دوم است					jmdict-gloss
+2417860	1	出物腫れ物所嫌わず	kotowaza	neutral		باد و جوش جا و وقت نمی‌شناسند					jmdict-gloss
+2417870	1	盾の両面を見よ	kotowaza	neutral		به هر دو روی سکه نگاه کن					jmdict-gloss
+2417890	1	所変われば品変わる	kotowaza	neutral		هر جا یک رسمی دارد					jmdict-gloss
+2417900	1	暑さ寒さも彼岸まで	kotowaza	neutral		گرما و سرما تا اعتدال است					jmdict-gloss
+2417910	1	女の一念岩をも通す	kotowaza	neutral		اراده‌ی زن سنگ را سوراخ می‌کند					jmdict-gloss
+2417920	1	女の髪の毛には大象も繋がる	kotowaza	neutral		با یک تار موی زن فیل را هم می‌شود بست؛ کشش زن قوی است					jmdict-gloss
+2417930	1	女は弱しされど母は強し	kotowaza	neutral		زن ضعیف است، اما مادر قوی است					jmdict-gloss
+2417940	1	女三人寄れば姦し	kotowaza	neutral		سه زن که جمع شوند غوغاست					jmdict-gloss
+2417970	1	小の虫を殺して大の虫を生かす	kotowaza	neutral		کوچک را فدای بزرگ کردن					jmdict-gloss
+2417980	1	小事は大事	kotowaza	neutral		کار کوچک را دست کم نگیر					jmdict-gloss
+2417990	1	小人閑居して不善をなす	kotowaza	neutral		آدم بیکار به کار بد کشیده می‌شود					jmdict-gloss
+2418030	1	上には上がある	kotowaza	neutral		دست بالای دست بسیار است					jmdict-gloss
+2418050	1	情けが仇	kotowaza	neutral		محبت بی‌جا ضرر دارد					jmdict-gloss
+2418060	1	色事は思案の外	kotowaza	neutral		عشق حساب و کتاب سرش نمی‌شود					jmdict-gloss
+2418100	1	寝るほど楽はなかりけり	kotowaza	neutral		هیچ راحتی‌ای مثل خواب نیست					jmdict-gloss
+2418110	1	こころここにあらざればみれどもみえず	kotowaza	neutral		دل که جای دیگر باشد، چشم می‌بیند و نمی‌بیند					jmdict-gloss
+2418130	1	深い川は静かに流れる	kotowaza	neutral		آب‌های عمیق آرام جاری‌اند					jmdict-gloss
+2418150	1	親に似ぬ子は鬼子	kotowaza	neutral		بچه‌ای که به پدر و مادرش نرود عجیب است					jmdict-gloss
+2418160	1	親の因果が子に報う	kotowaza	neutral		گناه پدر و مادر دامن فرزند را می‌گیرد					jmdict-gloss
+2418170	1	親の光は七光り	kotowaza	neutral		نام پدر و مادر راه فرزند را باز می‌کند					jmdict-gloss
+2418180	1	親はなくても子は育つ	kotowaza	neutral		بچه بی پدر و مادر هم بزرگ می‌شود					jmdict-gloss
+2418190	1	親見たけりゃ子を見ろ	kotowaza	neutral		می‌خواهی پدر را بشناسی، پسر را ببین					jmdict-gloss
+2418200	1	身を捨ててこそ浮かぶ瀬もあれ	kotowaza	neutral		تا خطر نکنی به ساحل نمی‌رسی					jmdict-gloss
+2418230	1	人のふり見てわがふり直せ	kotowaza	neutral		از رفتار دیگران درس بگیر و خودت را اصلاح کن					jmdict-gloss
+2418240	1	人の蠅を追うより己の蠅を追え	kotowaza	neutral		به جای کار دیگران، به کار خودت برس					jmdict-gloss
+2418260	1	人は一代名は末代	kotowaza	neutral		آدم یک عمر است، نامش ماندگار					jmdict-gloss
+2418270	1	人は見かけによらぬもの	kotowaza	neutral		ظاهر آدم‌ها فریبنده است					jmdict-gloss
+2418280	1	人は情け	kotowaza	neutral		با مردم مهربان باش					jmdict-gloss
+2418290	1	人を怨むより身を怨め	kotowaza	neutral		به جای سرزنش دیگران، خودت را سرزنش کن					jmdict-gloss
+2418300	1	人を見たら泥棒と思え	kotowaza	neutral		به غریبه اعتماد نکن					jmdict-gloss
+2418340	1	人間は万物の霊長	kotowaza	neutral		انسان اشرف مخلوقات است					jmdict-gloss
+2418370	1	人間万事金の世の中	kotowaza	neutral		همه‌چیز دنیا با پول است					jmdict-gloss
+2418380	1	人生意気に感ず	kotowaza	neutral		دل با دل راه دارد؛ آدم با محبت جذب می‌شود					jmdict-gloss
+2418390	1	人生僅か五十年	kotowaza	neutral		عمر کوتاه است					jmdict-gloss
+2418400	1	人生行路難し	kotowaza	neutral		راه زندگی دشوار است					jmdict-gloss
+2418410	1	人木石に非ず	kotowaza	neutral		آدم از سنگ و چوب نیست					jmdict-gloss
+2418430	1	水の低きに就くが如し	kotowaza	neutral		کار طبیعی جلویش را نمی‌شود گرفت					jmdict-gloss
+2418440	1	水の流れと人の行方	kotowaza	neutral		آینده را نمی‌شود پیش‌بینی کرد					jmdict-gloss
+2418450	1	水は低きに流る	kotowaza	neutral		آب سرازیری را می‌گیرد					jmdict-gloss
+2418460	1	粋が身を食う	kotowaza	neutral		خوش‌گذرانی زیاد آدم را نابود می‌کند					jmdict-gloss
+2418490	1	世間の口に戸は立てられぬ	kotowaza	neutral		دهان مردم را نمی‌شود بست					jmdict-gloss
+2418500	1	世間は広いようで狭い	kotowaza	neutral		دنیا کوچک است					jmdict-gloss
+2418510	1	ならぬ堪忍するが堪忍	kotowaza	neutral		صبر واقعی تحمل آن چیزی است که تحمل‌ناپذیر است					jmdict-gloss
+2418540	1	正直は一生の宝	kotowaza	neutral		صداقت گنج یک عمر است					jmdict-gloss
+2418550	1	生は難く死は易し	kotowaza	neutral		زندگی سخت است و مردن آسان					jmdict-gloss
+2418560	1	生みの親より育ての親	kotowaza	neutral		پدر و مادری که بزرگ کرده از پدر و مادر زایشی عزیزتر است					jmdict-gloss
+2418570	1	生めよ、殖えよ、地に満てよ	kotowaza	neutral		بارور شوید و زیاد شوید و زمین را پر کنید					jmdict-gloss
+2418580	1	生酔い本性違わず	kotowaza	neutral		مستی، ذات آدم را عوض نمی‌کند					jmdict-gloss
+2418590	1	生兵法は大怪我のもと	kotowaza	neutral		نیم‌دانش بلای جان است					jmdict-gloss
+2418600	1	生ある者は必ず死あり	kotowaza	neutral		هر که زاده شد می‌میرد					jmdict-gloss
+2418610	1	盛年重ねて来たらず	kotowaza	neutral		جوانی دوباره نمی‌آید					jmdict-gloss
+2418640	1	静かに流れる川は深い	kotowaza	neutral		آب‌های عمیق آرام جاری‌اند					jmdict-gloss
+2418650	1	昔は昔、今は今	kotowaza	neutral		گذشته‌ها گذشته					jmdict-gloss
+2418670	1	先んずれば人を制す	kotowaza	neutral		هر که پیش‌دستی کند می‌برد					jmdict-gloss
+2418680	1	千丈の堤も蟻の一穴より崩れる	kotowaza	neutral		سد بزرگ از یک سوراخ مورچه فرو می‌ریزد					jmdict-gloss
+2418690	1	千里も一里	kotowaza	neutral		راه هزار فرسنگی (برای دیدار یار) یک فرسنگ است					jmdict-gloss
+2418720	1	前車の覆るは後車の戒め	kotowaza	neutral		از واژگونی ارابه‌ی جلو، ارابه‌ی پشتی درس بگیرد					jmdict-gloss
+2418740	1	創業は易く守成は難し	kotowaza	neutral		ساختن آسان است و نگه داشتن سخت					jmdict-gloss
+2418790	1	袖振り合うも他生の縁	kotowaza	neutral		حتی یک برخورد گذرا هم از تقدیر است					jmdict-gloss
+2418820	1	損して得取る	kotowaza	neutral		ضرر کوچک برای سود بزرگ					jmdict-gloss
+2418840	1	待つ身は長い	kotowaza	neutral		انتظار طولانی است					jmdict-gloss
+2418860	1	鯛の尾より鰯の頭	kotowaza	neutral		سر سگ بودن بهتر از دم شیر بودن؛ سر سردی بهتر از دم گرمی					jmdict-gloss
+2418880	1	大事の前の小事	kotowaza	neutral		کار کوچک را فدای کار بزرگ کن					jmdict-gloss
+2418910	1	叩けよさらば開かれん	kotowaza	neutral		در بزنید تا باز شود					jmdict-gloss
+2418930	1	断じて行えば鬼神も之を避く	kotowaza	neutral		اگر قاطعانه کار کنی حتی دیوها هم کنار می‌روند					jmdict-gloss
+2418940	1	男やもめに蛆がわく	kotowaza	neutral		مرد بی‌زن زود شلخته می‌شود					jmdict-gloss
+2418980	1	知者も千慮に一失	kotowaza	neutral		هر عاقلی هم گاهی اشتباه می‌کند					jmdict-gloss
+2419000	1	茶腹も一時	kotowaza	neutral		یک شکم چای هم موقتاً سیر می‌کند؛ از هیچ بهتر است					jmdict-gloss
+2419020	1	朝起きは三文の徳	kotowaza	neutral		سحرخیز باش تا کامروا باشی					jmdict-gloss
+2419030	1	長所は短所	kotowaza	neutral		نقطه‌ی قوت، نقطه‌ی ضعف هم هست					jmdict-gloss
+2419060	1	釣り落とした魚は大きい	kotowaza	neutral		ماهی از دست رفته همیشه بزرگ‌تر است					jmdict-gloss
+2419080	1	鉄は熱いうちに鍛えよ	kotowaza	neutral		تا تنور داغ است نان را بچسبان					jmdict-gloss
+2419100	1	天は二物を与えず	kotowaza	neutral		خدا همه‌چیز را به یک نفر نمی‌دهد					jmdict-gloss
+2419120	1	転んでもただは起きぬ	kotowaza	neutral		از هر شکستی سودی درمی‌آورد؛ زمین هم بخورد دست خالی بلند نمی‌شود					jmdict-gloss
+2419150	1	東は東西は西	kotowaza	neutral		شرق شرق است و غرب غرب					jmdict-gloss
+2419170	1	盗人にも三分の理	kotowaza	neutral		دزد هم برای خودش منطقی دارد					jmdict-gloss
+2419300	1	入るを量りて出ずるを制す	kotowaza	neutral		پایت را به اندازه‌ی گلیمت دراز کن					jmdict-gloss
+2419310	1	忍の一字	kotowaza	neutral		تنها راه، صبر است					jmdict-gloss
+2419350	1	年は争えない	kotowaza	neutral		سن را نمی‌شود پنهان کرد					jmdict-gloss
+2419390	1	馬は馬連れ	kotowaza	neutral		کبوتر با کبوتر، باز با باز					jmdict-gloss
+2419420	1	馬鹿につける薬はない	kotowaza	neutral		برای حماقت دارویی نیست					jmdict-gloss
+2419440	1	敗軍の将は兵を語らず	kotowaza	neutral		فرمانده‌ی شکست‌خورده از جنگ حرف نمی‌زند					jmdict-gloss
+2419450	1	板子一枚下は地獄	kotowaza	neutral		یک تخته پایین‌تر جهنم است؛ زندگی دریانورد خطرناک است					jmdict-gloss
+2419480	1	あちら立てればこちらが立たぬ	kotowaza	neutral		نمی‌شود همه را راضی کرد					jmdict-gloss
+2419500	1	備えあれば憂えなし	kotowaza	neutral		علاج واقعه پیش از وقوع باید کرد					jmdict-gloss
+2419570	1	腹が減っては戦は出来ぬ	kotowaza	neutral		با شکم گرسنه نمی‌شود جنگید					jmdict-gloss
+2419580	1	腹も身の内	kotowaza	neutral		شکم هم جزو بدن است؛ پرخوری نکن					jmdict-gloss
+2419590	1	ものは考えよう	kotowaza	neutral		همه‌چیز بسته به نگاه آدم است					jmdict-gloss
+2419600	1	物は使いよう	kotowaza	neutral		هر چیزی به شرط درست به کار بردن مفید است					jmdict-gloss
+2419620	1	ものは相談	kotowaza	neutral		مشورت کردن ضرری ندارد					jmdict-gloss
+2419630	1	物も言い様	kotowaza	neutral		طرز گفتن مهم است					jmdict-gloss
+2419640	1	物も言い様で角が立つ	kotowaza	neutral		بد گفتن کار را خراب می‌کند					jmdict-gloss
+2419650	1	物言えば唇寒し秋の風	kotowaza	neutral		حرف بزنی پشیمان می‌شوی؛ سکوت طلاست					jmdict-gloss
+2419660	1	思う事言わねば腹膨る	kotowaza	neutral		حرف دلت را نزنی دلت می‌ترکد					jmdict-gloss
+2419690	1	文は人なり	kotowaza	neutral		سبک نوشتن، خود آدم است					jmdict-gloss
+2419710	1	聞くと見るとは大違い	kotowaza	neutral		شنیدن کی بود مانند دیدن					jmdict-gloss
+2419720	1	聞くは一時の恥、聞かぬは末代の恥	kotowaza	neutral		پرسیدن یک لحظه شرم دارد، نپرسیدن یک عمر					jmdict-gloss
+2419730	1	便りのないのはよい便り	kotowaza	neutral		بی‌خبری، خوش‌خبری					jmdict-gloss
+2419810	1	名は体を表す	kotowaza	neutral		اسم، معرف ذات است					jmdict-gloss
+2419820	1	命長ければ恥多し	kotowaza	neutral		عمر دراز، رسوایی زیاد					jmdict-gloss
+2419840	1	明日のことを言えば鬼が笑う	kotowaza	neutral		از فردا حرف بزنی دیو می‌خندد؛ کسی از فردا خبر ندارد					jmdict-gloss
+2419860	1	明日は明日の風が吹く	kotowaza	neutral		فردا هم روز خداست					jmdict-gloss
+2419900	1	目明き千人盲千人	kotowaza	neutral		در دنیا هم آدم بینا هست هم نابینا؛ هم عاقل هم نادان					jmdict-gloss
+2419910	1	問うは一旦の恥、問わぬは末代の恥	kotowaza	neutral		پرسیدن یک لحظه شرم دارد، نپرسیدن یک عمر					jmdict-gloss
+2419920	1	薬より養生	kotowaza	neutral		پیشگیری بهتر از درمان است					jmdict-gloss
+2419940	1	柳の下にいつも泥鰌はいない	kotowaza	neutral		هر بار زیر درخت بید ماهی نیست؛ همیشه شانس تکرار نمی‌شود					jmdict-gloss
+2419960	1	夕焼けは晴れ朝焼けは雨	kotowaza	neutral		سرخی غروب نشانه‌ی هوای خوب، سرخی صبح نشانه‌ی باران					jmdict-gloss
+2420010	1	用心に越したことはない	kotowaza	neutral		احتیاط شرط عقل است					jmdict-gloss
+2420030	1	来年のことを言うと鬼が笑う	kotowaza	neutral		از سال بعد حرف بزنی دیو می‌خندد					jmdict-gloss
+2420070	1	旅の恥はかき捨て	kotowaza	neutral		آبروریزی در سفر را کسی یادش نمی‌ماند					jmdict-gloss
+2420080	1	旅は心世は情け	kotowaza	neutral		در سفر همراه، در زندگی مهربانی					jmdict-gloss
+2420090	1	両雄並び立たず	kotowaza	neutral		دو پادشاه در اقلیمی نگنجند					jmdict-gloss
+2420110	1	例外のない規則はない	kotowaza	neutral		هیچ قاعده‌ای بی‌استثنا نیست					jmdict-gloss
+2420130	1	恋に上下の差別無し	kotowaza	neutral		عشق بالا و پایین نمی‌شناسد					jmdict-gloss
+2420140	1	恋は思案の外	kotowaza	neutral		عشق حساب و کتاب ندارد					jmdict-gloss
+2420170	1	綺麗な薔薇には棘がある	kotowaza	neutral		گل زیبا خار دارد					jmdict-gloss
+2420190	1	おごる平家は久しからず	kotowaza	neutral		غرور دوام ندارد					jmdict-gloss
+2422970	1	人には添うてみよ馬には乗ってみよ	kotowaza	neutral		آدم را باید در معاشرت شناخت و اسب را با سواری					jmdict-gloss
+2424520	1	去る者は追わず、来たる者は拒まず	kotowaza	neutral		کسی که می‌رود دنبالش نرو، کسی که می‌آید ردش نکن					jmdict-gloss
+2429060	1	敵を知り己を知れば百戦危うからず	kotowaza	neutral		دشمن و خودت را بشناس، صد جنگ را بی‌خطر می‌گذرانی					jmdict-gloss
+2429140	1	かれをしりおのれをしれば、ひゃくせんあやうからず	kotowaza	neutral		دشمن و خودت را بشناس، صد جنگ را بی‌خطر می‌گذرانی					jmdict-gloss
+2432420	1	省あって国なし	kotowaza	neutral		هر وزارتخانه به فکر خودش است، نه کشور					jmdict-gloss
+2454750	1	むやみやたら	kotowaza	neutral		بی‌حساب و کتاب؛ بی‌رویه					jmdict-gloss
+2520160	1	男心と秋の空	kotowaza	neutral		دل مرد مثل آسمان پاییز دمدمی است					jmdict-gloss
+2520680	1	義を見てせざるは勇なきなり	kotowaza	neutral		حق را دیدن و کاری نکردن از بزدلی است					jmdict-gloss
+2527150	1	郷に入れば郷に従え	kotowaza	neutral		خواهی نشوی رسوا، هم‌رنگ جماعت شو					jmdict-gloss
+2536980	1	一筋縄でいかない	kotowaza	neutral		به این سادگی‌ها نیست					jmdict-gloss
+2550210	1	幸運の女神は前髪しかない	kotowaza	neutral		فرصت را باید از جلو گرفت؛ وقتی رفت دیگر نمی‌شود گرفتش					jmdict-gloss
+2556910	1	一二を争う	kotowaza	neutral		برای اولی رقابت کردن؛ جزو دو تای اول بودن					jmdict-gloss
+2558710	1	遠きは花の香近きは糞の香	kotowaza	neutral		از دور گل است، از نزدیک گه					jmdict-gloss
+2566580	1	市に虎あり	kotowaza	neutral		دروغ را اگر همه بگویند باور می‌کنند					jmdict-gloss
+2569130	1	愚者も千慮に一得	kotowaza	neutral		نادان هم گاهی حرف درست می‌زند					jmdict-gloss
+2570040	1	朝焼けは雨、夕焼けは晴れ	kotowaza	neutral		سرخی صبح باران است، سرخی غروب آفتاب					jmdict-gloss
+2570900	1	藁で束ねても男は男	kotowaza	neutral		مرد مرد است، فقیر یا پولدار					jmdict-gloss
+2572490	1	小の虫を殺して大の虫を助ける	kotowaza	neutral		کوچک را فدای بزرگ کردن					jmdict-gloss
+2572500	1	大の虫を生かして小の虫を殺す	kotowaza	neutral		کوچک را فدای بزرگ کردن					jmdict-gloss
+2572960	1	大の虫を生かして小の虫を殺せ	kotowaza	neutral		کوچک را فدای بزرگ کن					jmdict-gloss
+2573520	1	水心あれば魚心	kotowaza	neutral		تو به من محبت کنی، من هم به تو					jmdict-gloss
+2580730	1	知は力なり	kotowaza	neutral		دانایی توانایی است					jmdict-gloss
+2580740	1	人を見て法を説け	kotowaza	neutral		با هر کس به زبان خودش حرف بزن					jmdict-gloss
+2588420	1	たざんのいしもってたまをおさむべし	kotowaza	neutral		از خطای دیگران هم می‌شود درس گرفت					jmdict-gloss
+2589320	1	色目を使う	kotowaza	neutral		چشمک زدن؛ نگاه هوس‌آلود انداختن					jmdict-gloss
+2597800	1	積不善の家には必ず余殃あり	kotowaza	neutral		خانه‌ای که بدی انباشته، بلا به نسل بعد می‌رسد					jmdict-gloss
+2598720	1	積善の家には必ず余慶あり	kotowaza	neutral		خانه‌ای که نیکی انباشته، برکتش به نسل بعد می‌رسد					jmdict-gloss
+2618920	1	生き身は死に身	kotowaza	neutral		هر زنده‌ای مردنی است					jmdict-gloss
+2618990	1	無知は幸福	kotowaza	neutral		نادانی، خوشبختی است					jmdict-gloss
+2623390	1	秋波を送る	kotowaza	neutral		(زن به مرد) عشوه آمدن؛ نگاه عاشقانه انداختن					jmdict-gloss
+2624850	1	小袋と小娘	kotowaza	neutral		بزرگ کردن دختر خرجش از آن چه فکر می‌کنی بیشتر است					jmdict-gloss
+2645620	1	ナポリを見てから死ね	kotowaza	neutral		ناپل را ببین و بمیر					jmdict-gloss
+2666530	1	墓に布団は着せられぬ	kotowaza	neutral		روی قبر نمی‌شود لحاف کشید؛ تا پدر و مادر زنده‌اند خدمت کن					jmdict-gloss
+2668940	1	一点一画もおろそかにしない	kotowaza	neutral		حتی یک نقطه را هم سرسری نگرفتن					jmdict-gloss
+2671180	1	一盗二婢三妾四妓五妻	kotowaza	sexual		(طنز قدیمی) هیجان‌انگیزترین رابطه: اول با زن شوهردار دیگری، بعد کلفت، بعد صیغه، بعد روسپی، آخر از همه زن خود					jmdict-gloss
+2686140	1	大人は赤子の心を失わず	kotowaza	neutral		آدم بزرگ دل کودکانه‌اش را از دست نمی‌دهد					jmdict-gloss
+2689670	1	神のみぞ知る	kotowaza	neutral		خدا می‌داند					jmdict-gloss
+2694350	1	転んでもただでは起きない	kotowaza	neutral		از هر شکستی سودی درمی‌آورد					jmdict-gloss
+2694360	1	転んでもただでは起きぬ	kotowaza	neutral		از هر شکستی سودی درمی‌آورد					jmdict-gloss
+2694370	1	転んでもただは起きない	kotowaza	neutral		از هر شکستی سودی درمی‌آورد					jmdict-gloss
+2697510	1	君父の讐は倶に天を戴かず	kotowaza	neutral		با قاتل پدر یا ارباب زیر یک آسمان نمی‌شود زندگی کرد					jmdict-gloss
+2704850	1	花泥棒は罪にならない	kotowaza	neutral		دزدیدن گل جرم نیست					jmdict-gloss
+2704870	1	今泣いた烏がもう笑う	kotowaza	neutral		کلاغی که الان گریه می‌کرد حالا می‌خندد؛ (بچه) زود غمش را فراموش می‌کند					jmdict-gloss
+2711950	1	あの世千日この世一日	kotowaza	neutral		یک روز این دنیا بهتر از هزار روز آن دنیاست					jmdict-gloss
+2712090	1	その罪を憎んでその人を憎まず	kotowaza	neutral		از گناه متنفر باش نه از گناهکار					jmdict-gloss
+2713350	1	猫が顔を洗うと雨が降る	kotowaza	neutral		گربه صورتش را بشوید باران می‌آید					jmdict-gloss
+2713360	1	子供騒げば雨が降る	kotowaza	neutral		بچه‌ها که شلوغ کنند باران می‌آید					jmdict-gloss
+2714140	1	腹の皮が突っ張れば目の皮がたるむ	kotowaza	neutral		شکم که سیر شد پلک سنگین می‌شود					jmdict-gloss
+2720050	1	臭い物に蝿がたかる	kotowaza	neutral		مگس دور کثافت جمع می‌شود					jmdict-gloss
+2720060	1	臭いもの身知らず	kotowaza	neutral		آدم بوی بد خودش را نمی‌فهمد؛ عیب خود را نمی‌بیند					jmdict-gloss
+2721650	1	子供の喧嘩に親が出る	kotowaza	neutral		دعوای بچه‌ها پای بزرگ‌ترها را وسط می‌کشد					jmdict-gloss
+2725090	1	坊主丸儲け	kotowaza	neutral		درآمد آخوند سود خالص است					jmdict-gloss
+2737650	1	油断は禁物	kotowaza	neutral		غفلت ممنوع؛ همیشه هوشیار باش					jmdict-gloss
+2738830	1	お客様は神様	kotowaza	neutral		مشتری خداست؛ حق با مشتری است					jmdict-gloss
+2740880	1	泣く子と地頭には勝てない	kotowaza	neutral		با بچه‌ی گریان و آدم زورگو نمی‌شود درافتاد					jmdict-gloss
+2741810	1	いい後は悪い	kotowaza	neutral		پس از خوشی، ناخوشی است					jmdict-gloss
+2743400	1	駟も舌に及ばず	kotowaza	neutral		حرف از چهار اسب هم تندتر می‌رود؛ حرف که از دهان دررفت برنمی‌گردد					jmdict-gloss
+2745240	1	卑下も自慢の中	kotowaza	neutral		شکسته‌نفسی هم نوعی خودستایی است					jmdict-gloss
+2756050	1	罪を憎んで人を憎まず	kotowaza	neutral		از گناه متنفر باش نه از گناهکار					jmdict-gloss
+2757120	1	問うは一度の恥、問わぬは末代の恥	kotowaza	neutral		پرسیدن یک بار شرم دارد، نپرسیدن یک عمر					jmdict-gloss
+2757650	1	日光を見ない中は結構と言うな	kotowaza	neutral		تا نیکو را ندیده‌ای نگو زیباست					jmdict-gloss
+2758920	1	立っているものは親でも使え	kotowaza	neutral		در کار فوری از هر کس که دم دست است کمک بگیر، حتی پدرت					jmdict-gloss
+2761670	1	先のことは分からない	kotowaza	neutral		از آینده کسی خبر ندارد					jmdict-gloss
+2774320	1	袖すり合うも多生の縁	kotowaza	neutral		برخورد اتفاقی هم از تقدیر است					jmdict-gloss
+2775030	1	春宵一刻値千金	kotowaza	neutral		یک لحظه از شب بهاری هزار سکه طلا می‌ارزد					jmdict-gloss
+2779710	1	下手な鉄砲も数撃ちゃ当たる	kotowaza	neutral		تیرانداز ناشی هم اگر زیاد شلیک کند بالاخره می‌زند					jmdict-gloss
+2783090	1	疑わしきは罰せず	kotowaza	neutral		تا جرم ثابت نشده کسی مجازات نمی‌شود					jmdict-gloss
+2784400	1	蟹は甲羅に似せて穴を掘る	kotowaza	neutral		خرچنگ به اندازه‌ی لاکش سوراخ می‌کند؛ هر کس به اندازه‌ی خودش					jmdict-gloss
+2789880	1	あの声で蜥蜴食らうか時鳥	kotowaza	neutral		با این صدای زیبا مارمولک می‌خورد؟ به ظاهر قضاوت نکن					jmdict-gloss
+2794850	1	起きて半畳寝て一畳	kotowaza	neutral		بیدار نیم حصیر، خواب یک حصیر؛ به کم قانع باش					jmdict-gloss
+2796200	1	痩せの大食い	kotowaza	neutral		لاغری که پرخور است					jmdict-gloss
+2797740	1	一円を笑う者は一円に泣く	kotowaza	neutral		کسی که به یک ریال بخندد برای یک ریال گریه می‌کند					jmdict-gloss
+2799290	1	門前の小僧	kotowaza	neutral		شاگرد دم در معبد هم دعا یاد می‌گیرد؛ آدم از محیطش یاد می‌گیرد					jmdict-gloss
+2800790	1	蝙蝠も鳥のうち	kotowaza	neutral		خفاش هم جزو پرنده‌هاست؛ همه در یک کشتی هستیم					jmdict-gloss
+2803180	1	七度尋ねて人を疑え	kotowaza	neutral		هفت بار بگرد بعد به دیگران شک کن					jmdict-gloss
+2815880	1	非理法権天	kotowaza	neutral		نادرستی به درستی می‌بازد، درستی به قانون، قانون به قدرت، قدرت به آسمان					jmdict-gloss
+2826109	1	げすのあとぢえ	kotowaza	neutral		عقل آدم نادان بعد از واقعه کار می‌کند					jmdict-gloss
+2827732	1	若い時の苦労は買ってもせよ	kotowaza	neutral		سختی جوانی را حتی بخر					jmdict-gloss
+2827873	1	累卵の危うき	kotowaza	neutral		خطر جدی؛ مثل تخم‌مرغ‌های روی هم چیده					jmdict-gloss
+2828107	1	葷酒山門に入るを許さず	kotowaza	neutral		سیر و پیاز و شراب به معبد راه ندارد					jmdict-gloss
+2828308	1	吐いた唾は飲めぬ	kotowaza	neutral		آبی که ریخت جمع نمی‌شود؛ حرفی که زدی پس گرفتنی نیست					jmdict-gloss
+2828341	1	花は桜木、人は武士	kotowaza	neutral		بهترین گل شکوفه‌ی گیلاس است و بهترین آدم سامورایی					jmdict-gloss
+2828900	1	山中の賊を破るは易く心中の賊を破るは難し	kotowaza	neutral		شکست راهزن کوه آسان است و شکست راهزن دل سخت					jmdict-gloss
+2830029	1	明けない夜はない	kotowaza	neutral		هیچ شبی نیست که صبح نشود					jmdict-gloss
+2831700	1	日々是好日	kotowaza	neutral		هر روز روز خوبی است					jmdict-gloss
+2832534	1	白駒の隙を過ぐるが如し	kotowaza	neutral		عمر مثل برق می‌گذرد					jmdict-gloss
+2832545	1	孤掌鳴らし難し	kotowaza	neutral		یک دست صدا ندارد					jmdict-gloss
+2832547	1	親の欲目と他人の僻目	kotowaza	neutral		پدر و مادر بچه‌ی خود را بیش از حد خوب می‌بینند و غریبه بیش از حد بد					jmdict-gloss
+2832594	1	陰になり日向になり	kotowaza	neutral		آشکار و پنهان کمک کردن					jmdict-gloss
+2832595	1	蓑になり笠になり	kotowaza	neutral		از هر نظر پشت و پناه کسی بودن					jmdict-gloss
+2832602	1	知らぬ仏より馴染みの鬼	kotowaza	neutral		دیو آشنا بهتر از فرشته‌ی ناآشنا					jmdict-gloss
+2832603	1	知らぬ神より馴染みの鬼	kotowaza	neutral		دیو آشنا بهتر از فرشته‌ی ناآشنا					jmdict-gloss
+2832604	1	良禽は木を択んで棲む	kotowaza	neutral		پرنده‌ی خوب درختش را انتخاب می‌کند؛ آدم لایق ارباب خوب انتخاب می‌کند					jmdict-gloss
+2832624	1	ひっぷもこころざしをうばうべからず	kotowaza	neutral		اراده‌ی حتی یک آدم عادی را نمی‌شود گرفت					jmdict-gloss
+2832631	1	せいあはもってうみをかたるべからず	kotowaza	neutral		با قورباغه‌ی ته چاه از دریا نمی‌شود حرف زد					jmdict-gloss
+2832633	1	靴新しと雖も首に加えず	kotowaza	neutral		کفش هر قدر نو باشد روی سر نمی‌گذارند؛ هر کس جای خودش					jmdict-gloss
+2832638	1	孟母断機の教え	kotowaza	neutral		کار را نیمه‌کاره رها نکن					jmdict-gloss
+2832651	1	修身斉家治国平天下	kotowaza	neutral		کسی که می‌خواهد بر جهان حکم براند اول خودش، بعد خانواده‌اش را سامان دهد					jmdict-gloss
+2832653	1	氷炭相容れず	kotowaza	neutral		مثل یخ و زغال؛ با هم جور نمی‌شوند					jmdict-gloss
+2832665	1	嘉肴ありと雖も食らわずんばその旨きを知らず	kotowaza	neutral		غذای خوب را تا نخوری مزه‌اش را نمی‌فهمی					jmdict-gloss
+2832682	1	欲の熊鷹股裂く	kotowaza	neutral		حرص زیاد آدم را نابود می‌کند؛ هر که بیش طلبد کم یابد					jmdict-gloss
+2832736	1	ほらがとうげをきめこむ	kotowaza	neutral		سر در گم ماندن تا ببینی کدام طرف می‌برد					jmdict-gloss
+2832738	1	身体髪膚これを父母に受くあえて毀傷せざるは孝の始めなり	kotowaza	neutral		بدن را پدر و مادر داده‌اند؛ آسیب نزدنش اول وفاداری است					jmdict-gloss
+2832750	1	破鏡再び照らさず	kotowaza	neutral		آینه‌ی شکسته دوباره نمی‌تابد؛ رابطه‌ی شکسته درست نمی‌شود					jmdict-gloss
+2833500	1	馬には乗ってみよ人には添うてみよ	kotowaza	neutral		اسب را با سواری بشناس، آدم را با معاشرت					jmdict-gloss
+2833597	1	君子は豹変す	kotowaza	neutral		آدم عاقل نظرش را عوض می‌کند؛ (امروزه) یکهو تغییر رویه دادن					jmdict-gloss
+2833900	1	虎は死して皮を留め人は死して名を残す	kotowaza	neutral		ببر می‌میرد و پوستش می‌ماند، آدم می‌میرد و نامش					jmdict-gloss
+2833939	1	長い物には巻かれよ	kotowaza	neutral		با قوی‌تر از خودت در نیفت؛ همرنگ جماعت شو					jmdict-gloss
+2833951	1	せんちでまんじゅう	kotowaza	neutral		گرسنه که باشی جای خوردن فرقی نمی‌کند					jmdict-gloss
+2833952	1	足るを知る者は富む	kotowaza	neutral		قناعت توانگری آورد					jmdict-gloss
+2833954	1	雀の千声鶴の一声	kotowaza	neutral		هزار جیک گنجشک به یک بانگ درنا نمی‌ارزد					jmdict-gloss
+2833955	1	名馬に癖あり	kotowaza	neutral		اسب اصیل هم عیب دارد					jmdict-gloss
+2833956	1	山より大きな猪は出ぬ	kotowaza	neutral		هیچ گرازی از کوه بزرگ‌تر نیست؛ چیزی از ظرفش بزرگ‌تر نمی‌شود					jmdict-gloss
+2833958	1	言葉は身の文	kotowaza	neutral		حرف آدم ذاتش را نشان می‌دهد					jmdict-gloss
+2833959	1	知る者は言わず言う者は知らず	kotowaza	neutral		آنکه داند نگوید، آنکه گوید نداند					jmdict-gloss
+2833961	1	うめはくうともさねくうな、なかにてんじんねてござる	kotowaza	neutral		آلو را بخور ولی هسته‌اش را نخور					jmdict-gloss
+2833968	1	人間は万物の尺度である	kotowaza	neutral		انسان معیار همه‌چیز است					jmdict-gloss
+2833969	1	蟻の穴から堤も崩れる	kotowaza	neutral		سد بزرگ از یک سوراخ مورچه فرو می‌ریزد					jmdict-gloss
+2833979	1	馬鹿と天才は紙一重	kotowaza	neutral		بین دیوانه و نابغه یک مو فاصله است					jmdict-gloss
+2833980	1	牛は牛連れ馬は馬連れ	kotowaza	neutral		کبوتر با کبوتر، باز با باز					jmdict-gloss
+2833983	1	近しき仲にも垣を結え	kotowaza	neutral		حتی در دوستی نزدیک هم حریم نگه دار					jmdict-gloss
+2833984	1	盲千人目明き千人	kotowaza	neutral		در دنیا هم آدم بینا هست هم نابینا					jmdict-gloss
+2833986	1	悪に強いは善にも強い	kotowaza	neutral		کسی که در بدی قوی است در خوبی هم قوی است					jmdict-gloss
+2834031	1	火を見たら火事と思え	kotowaza	neutral		آتش دیدی فکر کن آتش‌سوزی است؛ احتیاط شرط عقل است					jmdict-gloss
+2834119	1	群盲象を撫ず	kotowaza	neutral		کوران فیل را لمس می‌کنند؛ آدم کوته‌بین درباره‌ی بزرگان قضاوت می‌کند					jmdict-gloss
+2834220	1	悪は延べよ	kotowaza	neutral		در کار بد عجله نکن					jmdict-gloss
+2834223	1	網の目に風とまらず	kotowaza	neutral		باد در تور نمی‌ماند					jmdict-gloss
+2834224	1	合わせ物は離れ物	kotowaza	neutral		هر چه به هم بپیوندد از هم جدا هم می‌شود					jmdict-gloss
+2834225	1	一樹の陰一河の流れも他生の縁	kotowaza	neutral		حتی زیر یک درخت نشستن هم از تقدیر است					jmdict-gloss
+2834227	1	言わぬは言うにまさる	kotowaza	neutral		نگفتن بهتر از گفتن است					jmdict-gloss
+2834228	1	馬に乗るまでは牛に乗れ	kotowaza	neutral		تا اسب نداری سوار گاو شو؛ قدم به قدم					jmdict-gloss
+2834232	1	光は東から	kotowaza	neutral		نور از شرق است					jmdict-gloss
+2834233	1	貧は世界の福の神	kotowaza	neutral		فقر بهترین انگیزه است					jmdict-gloss
+2834242	1	武士に二言なし	kotowaza	neutral		سامورایی دو حرف نمی‌زند؛ حرف مرد یکی است					jmdict-gloss
+2834243	1	豚を盗んで骨を施す	kotowaza	neutral		خوک را دزدیدن و استخوانش را صدقه دادن؛ کار بد را با خیرات کوچک نمی‌شود جبران کرد					jmdict-gloss
+2834245	1	中流に舟を失えば一壺も千金	kotowaza	neutral		وسط رودخانه که قایق از دست برود، یک کدو هم هزار سکه می‌ارزد					jmdict-gloss
+2834246	1	八十の手習い	kotowaza	neutral		در هشتادسالگی هم می‌شود یاد گرفت					jmdict-gloss
+2834251	1	来た、見た、勝った	kotowaza	neutral		آمدم، دیدم، پیروز شدم					jmdict-gloss
+2834263	1	弱き者汝の名は女なり	kotowaza	neutral		ای ضعف، نامت زن است (هملت)					jmdict-gloss
+2834287	1	隣の芝は青い	kotowaza	neutral		مرغ همسایه غاز است					jmdict-gloss
+2834308	1	浮世は夢	kotowaza	neutral		دنیا خواب و خیال است؛ این نیز بگذرد					jmdict-gloss
+2834309	1	人は死して名を留む	kotowaza	neutral		آدم می‌میرد و نامش می‌ماند					jmdict-gloss
+2834310	1	地獄は壁一重	kotowaza	neutral		بین نیکی و بدی یک دیوار نازک فاصله است					jmdict-gloss
+2834311	1	金の鎖も引けば切れる	kotowaza	neutral		زنجیر طلا هم اگر بکشی پاره می‌شود؛ آدم سرسخت هم وسوسه می‌شود					jmdict-gloss
+2834312	1	がったり三両	kotowaza	neutral		اشتباه کوچک هم گران تمام می‌شود					jmdict-gloss
+2834313	1	紅は園生に植えても隠れなし	kotowaza	neutral		گل سرخ را در باغ هم بکاری پنهان نمی‌ماند؛ هنر خودش را نشان می‌دهد					jmdict-gloss
+2834314	1	明鏡も裏を照らさず	kotowaza	neutral		آینه‌ی روشن هم پشتش را نشان نمی‌دهد؛ هر کسی اشتباه می‌کند					jmdict-gloss
+2834315	1	棒ほど願って針ほど叶う	kotowaza	neutral		به اندازه‌ی چماق آرزو کنی، به اندازه‌ی سوزن برآورده می‌شود					jmdict-gloss
+2834317	1	丸い卵も切りようで四角	kotowaza	neutral		تخم‌مرغ گرد را هم می‌شود چهارگوش برید؛ طرز گفتن مهم است					jmdict-gloss
+2834318	1	二人は伴侶、三人は仲間割れ	kotowaza	neutral		دو نفر همدم‌اند، سه نفر اختلاف					jmdict-gloss
+2834320	1	つきみつればすなわちかく	kotowaza	neutral		ماه که پر شد رو به کاستی می‌رود					jmdict-gloss
+2834321	1	父母の恩は山よりも高く海よりも深し	kotowaza	neutral		حق پدر و مادر از کوه بلندتر و از دریا عمیق‌تر است					jmdict-gloss
+2834322	1	孔子の倒れ	kotowaza	neutral		حتی کنفوسیوس هم اشتباه می‌کند					jmdict-gloss
+2834323	1	信心過ぎて極楽を通り越す	kotowaza	neutral		ایمان افراطی هم از بهشت رد می‌شود؛ زیاده‌روی بد است					jmdict-gloss
+2834360	1	信は荘厳より起こる	kotowaza	neutral		ایمان از شکوه ظاهری می‌آید					jmdict-gloss
+2834361	1	鳴く蝉よりも鳴かぬ蛍が身を焦がす	kotowaza	neutral		کرم شب‌تاب خاموش بیشتر از جیرجیرک پرسروصدا می‌سوزد؛ عشق بی‌صدا عمیق‌تر است					jmdict-gloss
+2834362	1	垣堅くして犬入らず	kotowaza	neutral		دیوار محکم باشد سگ وارد نمی‌شود					jmdict-gloss
+2834363	1	墨は餓鬼に磨らせ、筆は鬼に持たせよ	kotowaza	neutral		مرکب را آدم ضعیف بساید و قلم را آدم قوی بگیرد					jmdict-gloss
+2834370	1	沈む瀬あれば浮かぶ瀬あり	kotowaza	neutral		زندگی فراز و نشیب دارد					jmdict-gloss
+2834371	1	涓滴岩を穿つ	kotowaza	neutral		قطره قطره سنگ را سوراخ می‌کند					jmdict-gloss
+2834380	1	ゆびきたなしとてきられもせず	kotowaza	neutral		انگشت کثیف را نمی‌برند؛ عزیز را با همه‌ی عیبش نمی‌شود دور انداخت					jmdict-gloss
+2834416	1	馬鹿は風邪を引かない	kotowaza	neutral		احمق‌ها سرما نمی‌خورند					jmdict-gloss
+2834425	1	蟻の思いも天に届く	kotowaza	neutral		آرزوی مورچه هم به آسمان می‌رسد					jmdict-gloss
+2834549	1	一将功成って万骨枯る	kotowaza	neutral		یک فرمانده به افتخار می‌رسد و هزاران سرباز می‌میرند					jmdict-gloss
+2834555	1	おんなさかしくてうしうりそこなう	kotowaza	neutral		زن زیادی زرنگ گاوش را بد می‌فروشد؛ زرنگی بیش از حد کار را خراب می‌کند					jmdict-gloss
+2834556	1	温良恭倹譲	kotowaza	neutral		مهربان، نرم، مؤدب، فروتن و گذشت‌کار (فضایل کنفوسیوسی)					jmdict-gloss
+2834583	1	病は口より入り禍は口より出ず	kotowaza	neutral		بیماری از دهان وارد می‌شود و بلا از دهان بیرون می‌آید					jmdict-gloss
+2834605	1	貧乏子沢山	kotowaza	neutral		خانه‌ی فقیر بچه زیاد دارد					jmdict-gloss
+2834642	2	柳は緑、花は紅	kotowaza	neutral		بهار زیباست					jmdict-gloss
+2834645	1	飢えたる犬は棒を恐れず	kotowaza	neutral		سگ گرسنه از چوب نمی‌ترسد					jmdict-gloss
+2834651	1	冷や酒と親の意見は後できく	kotowaza	neutral		ارزش شراب سرد و نصیحت پدر و مادر را بعداً می‌فهمی					jmdict-gloss
+2834653	1	易者身の上知らず	kotowaza	neutral		فالگیر از آینده‌ی خودش خبر ندارد					jmdict-gloss
+2834736	1	虎口を逃れて竜穴に入る	kotowaza	neutral		از چاله درآمدن و به چاه افتادن					jmdict-gloss
+2834744	1	ようこのうれい	kotowaza	neutral		بچه‌ببر بزرگ کردن؛ مار در آستین پروردن					jmdict-gloss
+2834745	1	ようこのうれえ	kotowaza	neutral		بچه‌ببر بزرگ کردن؛ مار در آستین پروردن					jmdict-gloss
+2835662	1	地獄にも鬼ばかりではない	kotowaza	neutral		در جهنم هم همه دیو نیستند؛ همه‌جا آدم خوب پیدا می‌شود					jmdict-gloss
+2835664	1	地獄にも知る人	kotowaza	neutral		در جهنم هم آشنا پیدا می‌شود					jmdict-gloss
+2835673	1	見るは法楽	kotowaza	neutral		دیدن لذت دارد					jmdict-gloss
+2835697	1	結果がすべて	kotowaza	neutral		نتیجه همه‌چیز است					jmdict-gloss
+2835925	1	煩悩の犬は追えども去らず	kotowaza	neutral		سگ هوس را هر چه برانی نمی‌رود					jmdict-gloss
+2835955	1	いえがらよりいもがら	kotowaza	playful		نان روی سفره مهم‌تر از اصل و نسب است					jmdict-gloss
+2836087	1	嫌よ嫌よも好きのうち	kotowaza	neutral		(باور قدیمی و نادرست) «نه نه» گفتن هم نشانه‌ی دوست داشتن است					jmdict-gloss
+2836094	1	満は損を招く	kotowaza	neutral		هر مدی جزری دارد					jmdict-gloss
+2836181	1	持つべきものは友	kotowaza	neutral		چیزی که باید داشت دوست است					jmdict-gloss
+2836183	1	持つべきものは友人	kotowaza	neutral		چیزی که باید داشت دوست است					jmdict-gloss
+2836534	1	弘法も筆の誤り	kotowaza	neutral		کوبو هم در خوشنویسی خطا می‌کند؛ هر کسی اشتباه می‌کند					jmdict-gloss
+2836731	1	男は松女は藤	kotowaza	neutral		مرد مثل کاج است و زن مثل پیچک					jmdict-gloss
+2836752	1	親が死んでも食休み	kotowaza	neutral		حتی اگر پدر و مادرت بمیرند، استراحت بعد از غذا را ترک نکن					jmdict-gloss
+2836788	1	やらずに後悔するよりやって後悔したほうがいい	kotowaza	neutral		کردن و پشیمان شدن بهتر از نکردن و پشیمان شدن است					jmdict-gloss
+2837015	1	落ち武者は薄の穂に怖ず	kotowaza	neutral		سرباز فراری از خوشه‌ی نی هم می‌ترسد؛ آدم ترسیده از سایه‌اش می‌ترسد					jmdict-gloss
+2837023	1	明日は我が身	kotowaza	neutral		امروز نوبت اوست، فردا نوبت من					jmdict-gloss
+2837302	1	地獄の釜の蓋も開く	kotowaza	neutral		حتی در دیگ جهنم هم (در تعطیلات) باز می‌شود					jmdict-gloss
+2837309	1	仏の沙汰も銭	kotowaza	neutral		حکم بودا هم با پول است؛ پول حلال مشکلات است					jmdict-gloss
+2837518	1	文は武に勝る	kotowaza	neutral		قلم از شمشیر قوی‌تر است					jmdict-gloss
+2837552	1	こうちはせっそくにしかず	kotowaza	neutral		کار سریع و ناقص بهتر از کار کند و تمیز است					jmdict-gloss
+2837756	1	風邪は万病の元	kotowaza	neutral		سرماخوردگی ریشه‌ی همه‌ی بیماری‌هاست					jmdict-gloss
+2838136	1	人に歴史あり	kotowaza	neutral		هر کسی گذشته‌ای دارد					jmdict-gloss
+2838277	1	親しき中に垣をせよ	kotowaza	neutral		حتی بین دوستان نزدیک هم حریم لازم است					jmdict-gloss
+2838426	1	木の実は本へ落つ	kotowaza	neutral		میوه پای درخت خودش می‌افتد؛ هر چیز به اصلش برمی‌گردد					jmdict-gloss
+2838885	1	勝って驕らず負けて腐らず	kotowaza	neutral		پیروز شدی مغرور نشو، باختی دلسرد نشو					jmdict-gloss
+2838890	1	勝つも負けるも時の運	kotowaza	neutral		برد و باخت به بخت بسته است					jmdict-gloss
+2839180	1	便りがないのはよい便り	kotowaza	neutral		بی‌خبری، خوش‌خبری					jmdict-gloss
+2839233	1	転がる石には苔は付かない	kotowaza	neutral		سنگ غلتان خزه نمی‌گیرد					jmdict-gloss
+2839234	1	膝とも談合	kotowaza	neutral		حتی با زانوی خودت هم مشورت کن					jmdict-gloss
+2839805	1	この父にしてこの子あり	kotowaza	neutral		این پدر و این پسر					jmdict-gloss
+2839816	1	この母にしてこの子あり	kotowaza	neutral		این مادر و این فرزند					jmdict-gloss
+2839896	1	右も左もわからない	kotowaza	neutral		چپ و راست را تشخیص ندادن؛ هیچ سررشته‌ای نداشتن	彼女は森の中で右も左も分からなくなった。		tatoeba:7927686		jmdict-gloss
+2840493	1	体は正直	kotowaza	casual		بدن دروغ نمی‌گوید					jmdict-gloss
+2840752	1	色男金と力はなかりけり	kotowaza	neutral		مرد خوش‌قیافه نه پول دارد نه زور					jmdict-gloss
+2840857	1	あずまおとこにきょうおんな	kotowaza	neutral		بهترین مرد از شرق و بهترین زن از کیوتو					jmdict-gloss
+2841110	1	ばかなこほどかわいい	kotowaza	neutral		بچه‌ی ساده‌لوح عزیزتر است					jmdict-gloss
+2841120	1	一河の流れを汲むも他生の縁	kotowaza	neutral		حتی آب خوردن از یک رود هم از تقدیر است					jmdict-gloss
+2841164	1	愛は盲目	kotowaza	neutral		عشق کور است					jmdict-gloss
+2841165	1	恋は闇	kotowaza	neutral		عشق کور است					jmdict-gloss
+2841280	1	じごくもすみか	kotowaza	neutral		جهنم هم برای آدم خانه می‌شود					jmdict-gloss
+2841341	1	国破れて山河あり	kotowaza	neutral		کشور نابود شد و کوه و رود ماند					jmdict-gloss
+2841361	1	明日という日もある	kotowaza	neutral		فردا هم روزی است					jmdict-gloss
+2842299	1	亀の年を鶴が羨む	kotowaza	neutral		درنا به عمر لاک‌پشت حسادت می‌کند؛ آدم سیری‌ناپذیر					jmdict-gloss
+2842748	1	女氏無くして玉の輿に乗る	kotowaza	neutral		زن بی‌اصل و نسب هم ممکن است با ازدواج به ثروت برسد					jmdict-gloss
+2842794	1	一富士二鷹三茄子	kotowaza	neutral		بهترین خواب سال نو: اول فوجی، دوم شاهین، سوم بادمجان					jmdict-gloss
+2842829	1	悪名は無名に勝る	kotowaza	neutral		بدنامی بهتر از گمنامی است					jmdict-gloss
+2842831	1	口は災いの門	kotowaza	neutral		زبان سرخ سر سبز می‌دهد بر باد					jmdict-gloss
+2842888	1	殷鑑遠からず	kotowaza	neutral		درس عبرت تاریخ دور نیست					jmdict-gloss
+2842913	1	渇に臨みて井を穿つ	kotowaza	neutral		چاه را وقت تشنگی کندن					jmdict-gloss
+2842971	1	人生一度きり	kotowaza	neutral		فقط یک بار زندگی می‌کنی					jmdict-gloss
+2843219	1	シンプルイズベスト	kotowaza	neutral		ساده، بهترین است					jmdict-gloss
+2843322	1	一葉落ちて天下の秋を知る	kotowaza	neutral		با افتادن یک برگ آمدن پاییز را فهمیدن					jmdict-gloss
+2843476	1	麒麟も老いぬれば駑馬に劣る	kotowaza	neutral		اسب تیزرو هم پیر شود از یابو بدتر است					jmdict-gloss
+2843805	1	さいくはりゅうりゅうしあげをごろうじろ	kotowaza	neutral		هنر را از کار تمام‌شده قضاوت کن					jmdict-gloss
+2843963	1	性相近し、習い相遠し	kotowaza	neutral		سرشت آدم‌ها نزدیک است و عادت‌ها دور					jmdict-gloss
+2844002	1	ルールはルール	kotowaza	neutral		قانون قانون است					jmdict-gloss
+2844015	1	大徳は小怨を滅す	kotowaza	neutral		فضیلت بزرگ کینه‌های کوچک را محو می‌کند					jmdict-gloss
+2844534	1	墨に染まれば黒くなる	kotowaza	neutral		با سیاه بنشینی سیاه می‌شوی؛ همنشینی اثر دارد					jmdict-gloss
+2844535	1	背戸の馬も相口	kotowaza	neutral		حتی اسب سرکش هم رام می‌شود					jmdict-gloss
+2844538	1	貧僧の重ね斎	kotowaza	neutral		بخت خوب دوام ندارد؛ آخوند فقیر که دو مهمانی هم‌زمان دارد					jmdict-gloss
+2844710	1	惚れたが因果	kotowaza	neutral		عاشق شدن تقدیر است؛ عشق را نمی‌شود متوقف کرد					jmdict-gloss
+2844711	1	遠くの親戚より近くの他人	kotowaza	neutral		همسایه‌ی نزدیک بهتر از قوم و خویش دور					jmdict-gloss
+2844713	1	綸言汗の如し	kotowaza	neutral		فرمان پادشاه مثل عرق است، برنمی‌گردد					jmdict-gloss
+2844716	1	瑠璃も玻璃も照らせば分かる	kotowaza	neutral		جواهر و شیشه زیر نور معلوم می‌شوند؛ لیاقت بالاخره دیده می‌شود					jmdict-gloss
+2844718	1	おいてはますますさかんなるべし	kotowaza	neutral		در پیری باید پرتوان‌تر شد					jmdict-gloss
+2844720	1	鬼の女房に鬼神	kotowaza	neutral		دیو، زن دیو گیرش می‌آید					jmdict-gloss
+2844721	1	若い時は二度ない	kotowaza	neutral		جوانی دوباره نمی‌آید					jmdict-gloss
+2844869	1	借りる時の地蔵顔、済す時の閻魔顔	kotowaza	neutral		وقت قرض گرفتن چهره‌ی فرشته، وقت پس دادن چهره‌ی دیو					jmdict-gloss
+2844870	1	習わぬ経は読めぬ	kotowaza	neutral		دعایی که یاد نگرفته‌ای نمی‌توانی بخوانی					jmdict-gloss
+2844871	1	楽して楽知らず	kotowaza	neutral		کسی که زحمت نکشیده قدر راحتی را نمی‌داند					jmdict-gloss
+2844912	1	無精者の一時働き	kotowaza	neutral		همت آدم تنبل زود تمام می‌شود					jmdict-gloss
+2845249	1	待てば甘露の日和あり	kotowaza	neutral		صبر کنی، روز خوش می‌رسد					jmdict-gloss
+2845251	1	芸が身を助けるほどの不幸せ	kotowaza	neutral		بدبختی‌ای که آدم مجبور شود از هنرش نان بخورد					jmdict-gloss
+2845252	1	下戸の建てた蔵はない	kotowaza	neutral		کسی که مشروب نمی‌خورد با پس‌اندازش انبار نساخته؛ پز صرفه‌جویی نده					jmdict-gloss
+2845253	1	酔い醒めの水下戸知らず	kotowaza	neutral		آدمی که مشروب نمی‌خورد طعم آب بعد از مستی را نمی‌فهمد					jmdict-gloss
+2845254	1	上戸は毒を知らず下戸は薬を知らず	kotowaza	neutral		میخواره ضرر مشروب را نمی‌فهمد و غیرمیخواره فایده‌اش را					jmdict-gloss
+2845256	1	志は松の葉に包め	kotowaza	neutral		هدیه را در برگ کاج هم بپیچی، نیتش مهم است					jmdict-gloss
+2845260	1	よそはよそ、うちはうち	kotowaza	neutral		دیگران دیگران، ما ما؛ هر خانه رسم خودش را دارد					jmdict-gloss
+2845307	1	縁と月日	kotowaza	neutral		بخت و زمان را نمی‌شود به زور آورد					jmdict-gloss
+2845469	1	ひもじい時にまずい物なし	kotowaza	neutral		گرسنه که باشی هیچ غذایی بدمزه نیست					jmdict-gloss
+2845664	1	強弩の末魯縞に入る能わず	kotowaza	neutral		تیر قوی هم در آخر راه از پارچه‌ی نازک رد نمی‌شود					jmdict-gloss
+2845795	1	心内にあれば色外にあらわる	kotowaza	neutral		آنچه در دل است در چهره پیداست					jmdict-gloss
+2845805	1	古川に水絶えず	kotowaza	neutral		رود کهنه هیچ‌وقت خشک نمی‌شود؛ ریشه‌دار دوام می‌آورد					jmdict-gloss
+2845806	1	合うも不思議、合わぬも不思議	kotowaza	neutral		خواب و فال، درست درآمدن یا نیامدنش هر دو عجیب است					jmdict-gloss
+2845807	1	碁に凝ると親の死に目に逢わぬ	kotowaza	neutral		غرق بازی گو شوی به مرگ پدر و مادرت هم نمی‌رسی					jmdict-gloss
+2845808	1	悪事身にとまる	kotowaza	neutral		کار بد گریبان آدم را می‌گیرد					jmdict-gloss
+2845894	1	練習あるのみ	kotowaza	neutral		فقط تمرین، تمرین					jmdict-gloss
+2845915	1	旅は情け、人は心	kotowaza	neutral		در سفر همراه، در زندگی دل					jmdict-gloss
+2845916	1	人は人、我は我	kotowaza	neutral		هر کس کار خودش؛ تو تو، من من					jmdict-gloss
+2845918	1	歌人は居ながらにして名所を知る	kotowaza	neutral		شاعر نشسته در خانه جاهای دیدنی را می‌شناسد					jmdict-gloss
+2845919	1	人は見目よりただ心	kotowaza	neutral		دل از ظاهر مهم‌تر است					jmdict-gloss
+2845920	1	人に善言を与うるは布帛よりも煖かなり	kotowaza	neutral		حرف خوب از پارچه گرم‌تر است					jmdict-gloss
+2845921	1	杖に縋るとも人に縋るな	kotowaza	neutral		به عصا تکیه کن ولی به آدم‌ها تکیه نکن					jmdict-gloss
+2845922	1	各人に彼のものを	kotowaza	neutral		به هر کس آنچه حق اوست					jmdict-gloss
+2846157	1	男女七歳にして席を同じゅうせず	kotowaza	neutral		دختر و پسر از هفت‌سالگی کنار هم نمی‌نشینند (رسم قدیم)					jmdict-gloss
+2846430	1	凝っては思案に能わず	kotowaza	neutral		زیاد فکر کردن آدم را به جایی نمی‌رساند					jmdict-gloss
+2846531	1	老いたる馬は道を忘れず	kotowaza	neutral		اسب پیر راه را فراموش نمی‌کند؛ به تجربه‌ی پیران اعتماد کن					jmdict-gloss
+2847018	1	名人は人を謗らず	kotowaza	neutral		استاد واقعی از دیگران بد نمی‌گوید					jmdict-gloss
+2847076	1	虎は千里往って千里還る	kotowaza	neutral		ببر هزار فرسنگ می‌رود و برمی‌گردد؛ پدر و مادر برای فرزند هر کاری می‌کنند					jmdict-gloss
+2847205	1	馬鹿と煙は高い所へ上る	kotowaza	neutral		احمق و دود بالا می‌روند؛ احمق زود گول تعریف را می‌خورد					jmdict-gloss
+2847494	1	行きはよいよい帰りは怖い	kotowaza	neutral		رفتن آسان است، برگشتن ترسناک					jmdict-gloss
+2847496	1	当たるも八卦当たらぬも八卦	kotowaza	neutral		پیشگویی شاید درست باشد، شاید نه					jmdict-gloss
+2848157	1	うまい話には裏がある	kotowaza	neutral		پشت معامله‌ی خیلی خوب کلکی هست					jmdict-gloss
+2848603	1	始めは処女の如く後は脱兎の如し	kotowaza	neutral		اول مثل دختر خجالتی، بعد مثل خرگوش فراری					jmdict-gloss
+2848607	1	読書百遍意自ずから通ず	kotowaza	neutral		صد بار بخوانی معنایش خودش روشن می‌شود					jmdict-gloss
+2848813	1	美人は三日で飽きる	kotowaza	neutral		از زیبایی سه‌روزه آدم سیر می‌شود					jmdict-gloss
+2849009	1	実るほど頭を垂れる稲穂かな	kotowaza	neutral		درخت هر چه پربارتر، سربه‌زیرتر					jmdict-gloss
+2849156	1	得心がいく	kotowaza	neutral		کاملاً قانع شدن؛ به دل نشستن					jmdict-gloss
+2849782	1	体が資本	kotowaza	neutral		سلامتی سرمایه است					jmdict-gloss
+2850060	1	赤きは酒の咎	kotowaza	neutral		سرخی صورت تقصیر شراب است					jmdict-gloss
+2850644	1	狐死して兎泣く	kotowaza	neutral		روباه که بمیرد خرگوش گریه می‌کند؛ همدردی با هم‌سرنوشت					jmdict-gloss
+2850822	1	心頭を滅却すれば火もまた涼し	kotowaza	neutral		دل را که آرام کنی آتش هم خنک است					jmdict-gloss
+2850985	1	心頭滅却すれば火もまた涼し	kotowaza	neutral		دل را که آرام کنی آتش هم خنک است					jmdict-gloss
+2851107	1	女は三界に家なし	kotowaza	neutral		زن در هیچ جای دنیا خانه‌ی خودش را ندارد (باور قدیمی)					jmdict-gloss
+2851357	1	天知る、地知る、我知る、子知る	kotowaza	neutral		آسمان می‌داند، زمین می‌داند، من می‌دانم، تو می‌دانی؛ راز پنهان نمی‌ماند					jmdict-gloss
+2851358	1	天知る、地知る、我知る、人知る	kotowaza	neutral		آسمان می‌داند، زمین می‌داند، من می‌دانم، دیگران می‌دانند					jmdict-gloss
+2851966	1	今日の一針、明日の十針	kotowaza	neutral		یک بخیه‌ی امروز ده بخیه‌ی فردا را لازم نمی‌کند					jmdict-gloss
+2852981	1	毒薬変じて薬となる	kotowaza	neutral		زهر هم ممکن است دارو شود					jmdict-gloss
+2853754	1	正直は最善の策	kotowaza	neutral		صداقت بهترین راه است					jmdict-gloss
+2854280	1	食べてすぐ寝ると牛になる	kotowaza	neutral		غذا بخوری و فوراً بخوابی گاو می‌شوی					jmdict-gloss
+2854794	1	勘定合って銭足らず	kotowaza	neutral		حساب‌ها جور است ولی پول کم است					jmdict-gloss
+2854929	1	勝てば官軍	kotowaza	neutral		برنده همیشه برحق است					jmdict-gloss
+2854982	1	遅牛も淀、早牛も淀	kotowaza	neutral		گاو کند و تند هر دو به یک‌جا می‌رسند؛ عجله فایده ندارد					jmdict-gloss
+2854983	1	早牛も淀、遅牛も淀	kotowaza	neutral		گاو تند و کند هر دو به یک‌جا می‌رسند					jmdict-gloss
+2855289	1	三人行けば必ず我が師有り	kotowaza	neutral		میان هر سه نفر یکی استاد من است					jmdict-gloss
+2855600	1	武士に二言はない	kotowaza	neutral		حرف سامورایی یکی است					jmdict-gloss
+2855675	1	鯛も一人はうまからず	kotowaza	neutral		ماهی گران هم تنهایی مزه ندارد					jmdict-gloss
+2855699	1	謀は密なるを良しとす	kotowaza	neutral		نقشه باید پنهان بماند					jmdict-gloss
+2855884	1	逃げた魚は大きい	kotowaza	neutral		ماهی که در رفت بزرگ‌تر است					jmdict-gloss
+2856272	1	斃れて後已む	kotowaza	neutral		تا پای مرگ وظیفه را ادامه دادن					jmdict-gloss
+2856576	1	焼き餅焼くとて手を焼くな	kotowaza	neutral		حسودی کن ولی کار دست خودت نده					jmdict-gloss
+2856958	1	三遍回って煙草にしょ	kotowaza	neutral		سه دور بگرد بعد استراحت کن؛ دو بار بسنج یک بار ببر					jmdict-gloss
+2857020	1	居候三杯目にはそっと出し	kotowaza	neutral		مهمان مفت‌خور کاسه‌ی سوم را یواشکی جلو می‌برد					jmdict-gloss
+2857089	1	木を隠すなら森の中	kotowaza	neutral		درخت را در جنگل پنهان کن					jmdict-gloss
+2857090	1	木の葉を隠すなら森の中	kotowaza	neutral		برگ را در جنگل پنهان کن					jmdict-gloss
+2858919	1	王侯将相いずくんぞ種あらんや	kotowaza	neutral		شاه و وزیر هم از نژاد خاصی نیستند					jmdict-gloss
+2859015	1	親思う心にまさる親心	kotowaza	neutral		مهر پدر و مادر از مهر فرزند به آنها بیشتر است					jmdict-gloss
+2859070	1	獅子は我が子を千尋の谷に落とす	kotowaza	neutral		شیر بچه‌اش را به دره می‌اندازد تا قوی شود					jmdict-gloss
+2859071	1	獅子の子落とし	kotowaza	neutral		بچه را با سختی آزمودن					jmdict-gloss
+2859193	1	百里を行く者は九十を半ばとす	kotowaza	neutral		کسی که صد فرسنگ می‌رود نود فرسنگ را نیمه‌ی راه بداند					jmdict-gloss
+2859282	1	子供は３歳までに一生分の親孝行をする	kotowaza	neutral		بچه تا سه‌سالگی دین یک عمرش را به پدر و مادر ادا می‌کند					jmdict-gloss
+2859730	1	女三界に家なし	kotowaza	neutral		زن در هیچ جای دنیا خانه‌ی خودش را ندارد (باور قدیمی)					jmdict-gloss
+2859764	1	他人の不幸は蜜の味	kotowaza	neutral		بدبختی دیگران مزه‌ی عسل دارد					jmdict-gloss
+2859900	1	金言耳に逆らう	kotowaza	neutral		حرف حق تلخ است					jmdict-gloss
+2859901	1	名物にうまいものなし	kotowaza	neutral		سوغاتی معروف معمولاً خوشمزه نیست					jmdict-gloss
+2860664	1	子供は親の背中を見て育つ	kotowaza	neutral		بچه با دیدن رفتار پدر و مادر بزرگ می‌شود					jmdict-gloss
+2860665	1	子は親の鏡	kotowaza	neutral		بچه آینه‌ی پدر و مادر است					jmdict-gloss
+2860666	1	子供は親の鏡	kotowaza	neutral		بچه آینه‌ی پدر و مادر است					jmdict-gloss
+2860667	1	子供は風の子	kotowaza	neutral		بچه سرما سرش نمی‌شود					jmdict-gloss
+2860668	1	親の恩は子で送る	kotowaza	neutral		دین پدر و مادر را با بزرگ کردن فرزند ادا کن					jmdict-gloss
+2860677	1	兄弟は他人の始まり	kotowaza	neutral		برادرها هم کم‌کم غریبه می‌شوند					jmdict-gloss
+2862433	1	商人は損していつか倉が建つ	kotowaza	neutral		تاجر با ضرر هم بالاخره انبار می‌سازد					jmdict-gloss
+2862670	1	夫婦は合わせ鏡	kotowaza	neutral		زن و شوهر آینه‌ی همدیگرند					jmdict-gloss
+2863521	1	上には上がいる	kotowaza	neutral		دست بالای دست بسیار است					jmdict-gloss
+2863557	1	人生は一度きり	kotowaza	neutral		فقط یک بار زندگی می‌کنی					jmdict-gloss
+2865116	1	ちりつも	kotowaza	casual		قطره قطره جمع گردد وانگهی دریا شود					jmdict-gloss
+2865183	1	叩けば埃が出る	kotowaza	neutral		بتکانی گرد درمی‌آید؛ هر کسی عیبی دارد					jmdict-gloss
+2865368	1	内裸でも外錦	kotowaza	neutral		در خانه لخت، بیرون با لباس فاخر؛ حفظ ظاهر					jmdict-gloss
+2865369	1	世間は張り物	kotowaza	neutral		دنیا همه‌اش ظاهرسازی است					jmdict-gloss
+2867208	1	玉磨かざれば光なし	kotowaza	neutral		جواهر تا صیقل نخورد نمی‌درخشد؛ استعداد بی‌تلاش فایده ندارد					jmdict-gloss
+2867221	1	武士は相身互い	kotowaza	neutral		هم‌سرنوشت‌ها باید هوای همدیگر را داشته باشند					jmdict-gloss
+2868431	1	煽てと畚には乗り易い	kotowaza	neutral		آدم زود گول تعریف را می‌خورد					jmdict-gloss
+2868513	1	人はパンのみにて生くるにあらず	kotowaza	neutral		انسان تنها با نان زنده نیست					jmdict-gloss
+2868634	1	これもまた過ぎ去る	kotowaza	neutral		این نیز بگذرد					jmdict-gloss
+2868635	1	止まない雨はない	kotowaza	neutral		هیچ بارانی نیست که بند نیاید					jmdict-gloss
+2868867	1	勝ちに不思議の勝ちあり、負けに不思議の負けなし	kotowaza	neutral		برد گاهی معجزه است، اما باخت همیشه دلیل دارد					jmdict-gloss
+2868868	1	負けに不思議の負けなし	kotowaza	neutral		هیچ باختی بی‌دلیل نیست					jmdict-gloss
+2869456	1	春に３日の晴れ間なし	kotowaza	neutral		در بهار سه روز پشت سر هم هوا آفتابی نمی‌ماند					jmdict-gloss
+2869561	1	据え膳食わぬ	kotowaza	sexual		(رسم مردانه‌ی قدیمی) رد کردن پیشنهاد زنی که خودش را عرضه کرده مایه‌ی شرمساری است					jmdict-gloss
+2869699	1	喧嘩するほど仲がいい	kotowaza	neutral		هر که دعوایش بیشتر، دوستی‌اش بیشتر					jmdict-gloss
+2870129	1	明日やろうは馬鹿野郎	kotowaza	playful		«فردا انجامش می‌دهم» حرف آدم احمق است؛ کار امروز را به فردا میفکن					jmdict-gloss
+2870266	1	ある所にはある	kotowaza	neutral		جایی که پول هست، هست					jmdict-gloss
+2870432	1	言ったもん勝ち	kotowaza	neutral		هر که اول بگوید برنده است					jmdict-gloss
+2870596	1	急いては事を	kotowaza	neutral		عجله کار شیطان است					jmdict-gloss
+2870883	1	灰吹きから蛇が出る	kotowaza	neutral		از جای غیرمنتظره چیز غیرمنتظره بیرون می‌آید					jmdict-gloss
+2871184	1	虎穴に入らずんば	kotowaza	neutral		تا به لانه‌ی ببر نروی بچه‌ببر به دست نمی‌آوری؛ نابرده رنج گنج میسر نمی‌شود					jmdict-gloss
+2871209	1	背に腹	kotowaza	neutral		شکم مهم‌تر از پشت است؛ برای چیز مهم باید چیزی را فدا کرد					jmdict-gloss
+2871253	1	卵を割らずにオムレツは作れない	kotowaza	neutral		بدون شکستن تخم‌مرغ املت درست نمی‌شود					jmdict-gloss
+2871341	1	雌鳥歌えば家滅ぶ	kotowaza	neutral		مرغی که بخواند خانه ویران می‌شود (باور مردسالارانه‌ی قدیمی)					jmdict-gloss
+2871613	1	旅は道連れ	kotowaza	neutral		سفر با همراه آسان‌تر است					jmdict-gloss
+2871968	1	雀百まで	kotowaza	neutral		گنجشک تا صدسالگی هم رقصش را فراموش نمی‌کند؛ عادت از گهواره تا گور					jmdict-gloss
+2871975	1	外面如菩薩内心如夜叉	kotowaza	neutral		ظاهر فرشته، باطن دیو					jmdict-gloss
+2871986	1	王様の耳はロバの耳	kotowaza	neutral		گوش پادشاه گوش الاغ است؛ حقیقت بالاخره فاش می‌شود					jmdict-gloss
+2872011	1	人の恋路を邪魔する奴は馬に蹴られて死んじまえ	kotowaza	neutral		کسی که سر راه عشق دیگران بایستد، بگذار زیر لگد اسب بمیرد					jmdict-gloss
+2872063	1	外面似菩薩内心如夜叉	kotowaza	neutral		ظاهر فرشته، باطن دیو					jmdict-gloss
+2872284	1	一犬虚に吠ゆれば万犬実を伝う	kotowaza	neutral		یک سگ به دروغ پارس کند هزار سگ به راست پارس می‌کنند؛ شایعه زود پخش می‌شود					jmdict-gloss
+2872921	1	甑に坐するが如し	kotowaza	neutral		گرمای تابستان مثل نشستن روی دیگ بخار					jmdict-gloss
+2873285	1	数撃ちゃ当たる	kotowaza	neutral		تیر زیاد بیندازی بالاخره به هدف می‌خورد					jmdict-gloss
+2873822	1	もうはまだなり、まだはもうなり	kotowaza	neutral		وقتی فکر می‌کنی دیگر وقتش است، هنوز زود است و برعکس					jmdict-gloss
+1597990	1	津々浦々	yoji	neutral		سرتاسر کشور؛ کوچه به کوچه					jmdict-gloss
+1602170	1	百戦錬磨	yoji	neutral		کارکشته؛ گرم و سرد روزگار چشیده					jmdict-gloss
+1624800	2	不協和音	yoji	neutral		ناسازگاری؛ ساز مخالف (در رابطه)					jmdict-gloss
+1674420	1	武者修行	yoji	neutral		سفر برای کسب مهارت رزمی؛ آموزش در غربت					jmdict-gloss
+1698250	1	終始一貫	yoji	neutral		از اول تا آخر یکسان؛ ثابت‌قدم					jmdict-gloss
+1705210	1	至上命令	yoji	neutral		فرمان قطعی؛ دستوری که باید اطاعت شود					jmdict-gloss
+1719100	1	王政復古	yoji	neutral		بازگشت حکومت امپراتوری					jmdict-gloss
+1723320	1	文明開化	yoji	neutral		تمدن و روشنگری؛ غربی‌شدن ژاپن در دوره‌ی میجی					jmdict-gloss
+1725850	1	自己顕示	yoji	neutral		خودنمایی					jmdict-gloss
+1726580	1	自問自答	yoji	neutral		با خود حرف زدن؛ از خود پرسیدن و جواب دادن					jmdict-gloss
+1782010	1	連鎖反応	yoji	neutral		واکنش زنجیره‌ای					jmdict-gloss
+1785610	1	大同団結	yoji	neutral		اتحاد بزرگ؛ یکی شدن برای هدف مشترک					jmdict-gloss
+1798100	1	常套手段	yoji	neutral		ترفند همیشگی؛ روش تکراری					jmdict-gloss
+1829730	1	生存競争	yoji	neutral		تنازع بقا					jmdict-gloss
+1841830	1	夫唱婦随	yoji	neutral		زن باید از شوهر پیروی کند (رسم قدیمی)					jmdict-gloss
+2031180	1	自由奔放	yoji	neutral		آزاد و رها؛ بی‌قید	たまに彼女の自由奔放な態度は無礼に見えることがある。		tatoeba:203277		jmdict-gloss
+1155760	1	えこひいき	yoji	neutral		پارتی‌بازی؛ تبعیض	あの先生には女子学生をえこひいきする傾向がある。		tatoeba:230658		jmdict-gloss
+1161210	1	一家団欒	yoji	neutral		دورهمی گرم خانوادگی	チャブ台を囲んで一家団欒している。		tatoeba:76562		jmdict-gloss
+1161880	1	一挙両得	yoji	neutral		با یک تیر دو نشان	ＤＴＰで本を作れば、安いし早いし、まさに一挙両得だ。		tatoeba:234854		jmdict-gloss
+1162270	1	一言居士	yoji	neutral		کسی که درباره‌ی همه‌چیز نظر می‌دهد	また、お説教が始まった。一言居士の面目躍如というところだね。		tatoeba:195550		jmdict-gloss
+1162770	1	一子相伝	yoji	neutral		انتقال راز یک هنر فقط به یک فرزند	一子相伝の技と言うわりには、彼の蹴りは大した事はないね。		tatoeba:190600		jmdict-gloss
+1163330	1	一宿一飯	yoji	neutral		مدیون کسی بودن برای یک شب جا و یک وعده غذا	彼からの思いがけないプレゼントが届いたよ。少々は一宿一飯の恩義でも感じてくれたのかな。		tatoeba:120684		jmdict-gloss
+1166170	1	一夫多妻	yoji	neutral		چندهمسری مرد	日本は一夫多妻制ではないんですよ、あなた。		tatoeba:75258		jmdict-gloss
+1166670	1	一本調子	yoji	neutral		یکنواخت؛ کسل‌کننده	彼はその詩を一本調子で朗読した。		tatoeba:112803		jmdict-gloss
+1167530	1	一瀉千里	yoji	neutral		یک‌نفس و سریع کار را تمام کردن	党首は今後の方針を一瀉千里に述べ立てた。		tatoeba:75849		jmdict-gloss
+1196260	1	過大評価	yoji	neutral		بیش از حد بها دادن	それはきっと、誤解だ。きみはわたしを過大評価してる。		tatoeba:76605		jmdict-gloss
+1203790	1	外柔内剛	yoji	neutral		نرم در ظاهر، سرسخت در باطن	見た目には優しそうだけど、彼って皆から外柔内剛の結構なタフネゴシエータと言われているよ。		tatoeba:175185		jmdict-gloss
+1206370	1	隔靴掻痒	yoji	neutral		مثل خاراندن پا از روی کفش؛ کلافگی از اینکه کار درست انجام نمی‌شود	もっと単刀直入に言ってくれないかな。隔靴掻痒の感なきにしもあらずだよ。		tatoeba:193228		jmdict-gloss
+1210230	1	侃々諤々	yoji	neutral		بحث داغ و رک	国会は、盗聴法案を巡ってまさに侃々諤々の体であった。		tatoeba:173089		jmdict-gloss
+1218860	1	喜色満面	yoji	neutral		از خوشحالی گل از گلش شکفتن	彼女は喜色満面だった。		tatoeba:90607		jmdict-gloss
+1218970	1	器用貧乏	yoji	neutral		همه‌کاره و هیچ‌کاره	いろいろできるし、みんなから重宝されるのはいいけれど、気がついたら器用貧乏といわれないようにな。		tatoeba:228448		jmdict-gloss
+1240630	1	玉石混交	yoji	neutral		خوب و بد قاطی؛ آش شله‌قلمکار	ボスには玉石混交のグループとは言われたけれど、俺は玉かな、それとも石なのかな。		tatoeba:196263		jmdict-gloss
+1268670	1	五里霧中	yoji	neutral		سردرگمی کامل؛ در مه گم شدن	これからどう会社を経営していったらいいのか、五里霧中だ。		tatoeba:218979		jmdict-gloss
+1278310	1	巧言令色	yoji	neutral		چرب‌زبانی و چاپلوسی	巧言令色少なし仁。		tatoeba:173713		jmdict-gloss
+1292770	1	再三再四	yoji	neutral		بارها و بارها	彼は再三再四それをやってみた。		tatoeba:106979		jmdict-gloss
+1301370	1	三日天下	yoji	neutral		حکومت چندروزه؛ قدرت زودگذر	阪神三日天下。あっと言う間に首位から転落しちゃったよ。		tatoeba:170189		jmdict-gloss
+1304230	1	賛否両論	yoji	neutral		موافق و مخالف؛ آرای دوگانه	その映画には賛否両論が出た。		tatoeba:212283		jmdict-gloss
+1307380	1	四方八方	yoji	neutral		از هر طرف؛ چهار گوشه	うわさは四方八方に広がった。		tatoeba:228076		jmdict-gloss
+1310590	1	枝葉末節	yoji	neutral		جزئیات بی‌اهمیت	枝葉末節の議論はもうそろそろ止めにして、本筋の話に移りませんか。		tatoeba:168181		jmdict-gloss
+1317610	1	自己犠牲	yoji	neutral		از خودگذشتگی	彼の死は崇高な自己犠牲だった。		tatoeba:117177		jmdict-gloss
+1317680	1	自己中心	yoji	neutral		خودمحوری؛ خودخواهی	彼は自己中心な人だ。		tatoeba:150120		jmdict-gloss
+1334880	1	十中八九	yoji	neutral		به احتمال زیاد؛ نه از ده	十中八九彼らは列車に乗り遅れるだろう。		tatoeba:148054		jmdict-gloss
+1361950	1	新進気鋭	yoji	neutral		جوان و پرانرژی؛ تازه‌نفس و آینده‌دار	彼が新進気鋭の学者と新聞で紹介された男かい。		tatoeba:74209		jmdict-gloss
+1363660	1	真剣勝負	yoji	neutral		مبارزه‌ی جدی؛ جنگ با شمشیر واقعی	おやおや。いかな体育の授業といえど・・・真剣勝負の意気込みで臨まなければ、いざ実戦と言う時に役に立ちませんよ。		tatoeba:76818		jmdict-gloss
+1366260	1	針小棒大	yoji	neutral		بزرگ‌نمایی؛ از کاه کوه ساختن	お前は何でも針小棒大に言う悪い癖がある。		tatoeba:226933		jmdict-gloss
+1381680	1	青天白日	yoji	neutral		روز روشن و صاف؛ (امروزه) بی‌گناهی ثابت‌شده	青天白日の身となった。		tatoeba:142560		jmdict-gloss
+1386830	1	絶体絶命	yoji	neutral		بن‌بست کامل؛ وضعیت بی‌راه فرار	我々は絶体絶命のピンチに追い込まれた。		tatoeba:185721		jmdict-gloss
+1388040	1	先祖伝来	yoji	neutral		موروثی؛ از اجداد رسیده	この先祖伝来の家宝は君の物だ。		tatoeba:220840		jmdict-gloss
+1392940	1	前後不覚	yoji	neutral		بی‌هوش شدن؛ از حال رفتن	調子に乗って飲み過ぎて、前後不覚になってしまった。自分で何をしたのかまるで覚えていないんだ。		tatoeba:126017		jmdict-gloss
+1393760	1	前途有望	yoji	neutral		آینده‌دار	ケイトは天才で前途有望だと、みんな言っています。		tatoeba:225343		jmdict-gloss
+1407220	1	他人行儀	yoji	neutral		رسمی و سرد (با آشنا)؛ غریبه‌وار	そんな他人行儀な話し方はしないでくれよ。		tatoeba:204076		jmdict-gloss
+1407440	2	他力本願	yoji	neutral		تکیه به دیگران؛ منتظر کمک دیگران ماندن	他力本願じゃだめだよ。自分でなんとかしようという気持ちがなくちゃ。		tatoeba:138461		jmdict-gloss
+1426450	1	昼夜兼行	yoji	neutral		شبانه‌روز کار کردن	昼夜兼行で働くと身体を壊すよ。		tatoeba:126365		jmdict-gloss
+1439840	1	天地神明	yoji	neutral		خدایان آسمان و زمین (برای قسم)	天地神明に誓って嘘ではありません。		tatoeba:125015		jmdict-gloss
+1448950	1	当意即妙	yoji	neutral		حاضرجوابی	どんな質問が飛び出すか分からないから、僕としては当意即妙で発表するしかないな。		tatoeba:199421		jmdict-gloss
+1458610	1	内政干渉	yoji	neutral		دخالت در امور داخلی	その国はわが国に内政干渉をした。		tatoeba:210608		jmdict-gloss
+1464210	1	日常茶飯	yoji	neutral		امر روزمره؛ عادی	こんな出来事は日常茶飯である。		tatoeba:217353		jmdict-gloss
+1477050	1	八方美人	yoji	neutral		کسی که می‌خواهد همه را راضی کند؛ دوست همه	ジムは八方美人だから、彼の言うことは当てにならない。		tatoeba:215938		jmdict-gloss
+1479350	1	半死半生	yoji	neutral		نیمه‌جان	彼女は半死半生だった。		tatoeba:87514		jmdict-gloss
+1483270	1	悲喜こもごも	yoji	neutral		تلخ و شیرین؛ شادی و غم با هم	私の胸中は悲喜こもごもだ。		tatoeba:163851		jmdict-gloss
+1494810	1	不平不満	yoji	neutral		نارضایتی و غرولند	君の不平不満にはうんざりだよ。		tatoeba:178069		jmdict-gloss
+1502470	1	物見遊山	yoji	neutral		گردش و تفریح	もっとしっかり仕事をしてよ。今回は物見遊山の旅じゃないんだから。		tatoeba:193340		jmdict-gloss
+1507080	1	平穏無事	yoji	neutral		آرام و بی‌حادثه	だれしも、楽しい青春を平穏無事な時期として想い起こす。		tatoeba:203181		jmdict-gloss
+1533470	1	面従腹背	yoji	neutral		در ظاهر فرمانبردار، در باطن خائن	文句があるならはっきり言えよ。君のその態度は面従腹背そのものだよ。		tatoeba:83671		jmdict-gloss
+1541150	1	有害無益	yoji	neutral		ضررش بیشتر از نفعش	この本は君にとって有害無益だろう。		tatoeba:219651		jmdict-gloss
+1546230	1	用意周到	yoji	neutral		آماده و دقیق؛ همه‌چیز را پیش‌بینی‌کرده	用意周到に見えてどこかで抜けてるしな。		tatoeba:75675		jmdict-gloss
+1566900	1	慇懃無礼	yoji	neutral		مؤدب در ظاهر ولی در اصل گستاخ	あいつの慇懃無礼なものの言い方、思い出すだけで不愉快になるよ。		tatoeba:234647		jmdict-gloss
+1581420	1	多士済々	yoji	neutral		جمعی از آدم‌های لایق	これだけまあ、多士済済の人材が一堂に集まったもんだよな。		tatoeba:218785		jmdict-gloss
+1587460	1	一切合切	yoji	neutral		همه‌چیز؛ از ریز تا درشت	この見積もりは経費一切合切を含めたものでしょうね。これ以上はびた一文お金は出さないからね。		tatoeba:222084		jmdict-gloss
+1593240	1	故事来歴	yoji	neutral		ریشه و تاریخچه	彼はやたらに故事来歴に詳しいけれど、それが人生の役に立っているのかはなはだ疑問だね。		tatoeba:110512		jmdict-gloss
+1596150	1	浅学非才	yoji	neutral		(شکسته‌نفسی) دانش و توان اندک من	浅学非才の私ではありますが、何とぞ皆様のお力を賜りたく、ここにお願い申し上げる次第です。		tatoeba:141227		jmdict-gloss
+1596260	1	是々非々	yoji	neutral		منصفانه؛ درست را درست و غلط را غلط گفتن	今までは「なーなー」で付き合ってきたけれど、今後は是々非々の立場で付き合うよ。		tatoeba:172580		jmdict-gloss
+1599870	1	二束三文	yoji	neutral		مفت؛ به قیمت خاک	そんな物を売っても二束三文にしかならない。		tatoeba:204032		jmdict-gloss
+1603380	1	抱腹絶倒	yoji	neutral		از خنده روده‌بر شدن	彼のドジ話を聞いて、皆、抱腹絶倒した。		tatoeba:118278		jmdict-gloss
+1615010	1	七転八倒	yoji	neutral		از درد به خود پیچیدن	週末に胆石が動いて、七転八倒の苦しみを味わったよ。		tatoeba:148127		jmdict-gloss
+1638450	1	滅私奉公	yoji	neutral		از خودگذشتگی در خدمت	現在は、滅私奉公ではなく、滅公奉私の時代だと言われています。		tatoeba:174893		jmdict-gloss
+1648140	1	証拠隠滅	yoji	neutral		از بین بردن مدرک	証拠隠滅どーすんのよ！普通は警察に連絡するもんでしょっ。		tatoeba:75403		jmdict-gloss
+1666510	1	宣戦布告	yoji	neutral		اعلان جنگ	イランはアメリカ合衆国に対して宣戦布告をした。		tatoeba:228458		jmdict-gloss
+1668930	1	帰巣本能	yoji	neutral		غریزه‌ی بازگشت به خانه	鳥には帰巣本能がある。		tatoeba:125810		jmdict-gloss
+1672210	1	無芸大食	yoji	neutral		هنری جز خوردن نداشتن	僕、無芸大食で何の取り柄もないんです。		tatoeba:82412		jmdict-gloss
+1675980	1	空理空論	yoji	neutral		نظریه‌ی بی‌پایه و غیرعملی	皆、空理空論ばかり言って、時間の無駄だよ、この会議は。		tatoeba:185011		jmdict-gloss
+1676640	1	容姿端麗	yoji	neutral		خوش‌چهره و خوش‌اندام	容姿端麗、頭脳明晰、運動神経抜群、家は金持ちで、ついでに学生会の副会長をしてたりもする、いわゆるパーフェクトな奴だ。		tatoeba:75676		jmdict-gloss
+1684970	1	苦心惨憺	yoji	neutral		با زحمت زیاد	苦心惨憺の末、考え出した企画が、会議で一瞬にして却下されちゃうんだからな。		tatoeba:179527		jmdict-gloss
+1686110	1	行儀作法	yoji	neutral		آداب و ادب	私の母は行儀作法にやかましい。		tatoeba:162677		jmdict-gloss
+1696720	1	首尾一貫	yoji	neutral		از اول تا آخر یکسان؛ منسجم	君の行動が首尾一貫していない。		tatoeba:178308		jmdict-gloss
+1702700	1	社交辞令	yoji	neutral		تعارف؛ حرف از روی ادب	君の言っていることはただの社交辞令だよ。		tatoeba:178351		jmdict-gloss
+1704100	1	転地療養	yoji	neutral		تغییر آب و هوا برای بهبود سلامت	医者が勧めるので、どこかへ転地療養に行こうと思っています。		tatoeba:190926		jmdict-gloss
+1710650	1	放歌高吟	yoji	neutral		بلند آواز خواندن	うちは、安手の居酒屋じゃないんですからね、放歌高吟はお断り。		tatoeba:228149		jmdict-gloss
+1727180	1	緊張緩和	yoji	neutral		کاهش تنش	大統領の演説は世界の緊張緩和を意図したものだった。		tatoeba:137361		jmdict-gloss
+1727900	1	一言一句	yoji	neutral		کلمه به کلمه	刑事はその場で、彼の証言を一言一句正確に書き取った。		tatoeba:176641		jmdict-gloss
+1734970	1	適者生存	yoji	neutral		بقای اصلح	これはいわゆる適者生存の例である。		tatoeba:218637		jmdict-gloss
+1750440	1	状況証拠	yoji	neutral		مدرک غیرمستقیم	状況証拠としちゃあ、十分だね。		tatoeba:75138		jmdict-gloss
+1751920	1	平々凡々	yoji	neutral		خیلی معمولی؛ پیش‌پاافتاده	彼ほど平々凡々たる主人公は珍しい。		tatoeba:74290		jmdict-gloss
+1789250	1	特筆大書	yoji	neutral		با حروف درشت نوشتن؛ برجسته کردن	彼の功績は特筆大書すべきものがある。		tatoeba:117474		jmdict-gloss
+1795950	1	裏面工作	yoji	neutral		بند و بست پشت پرده	彼らは裏面工作をしている。		tatoeba:96047		jmdict-gloss
+1802750	1	贅沢三昧	yoji	neutral		غرق تجمل و خوش‌گذرانی	長いこと贅沢三昧に暮らしていた彼らが、今になって何もない質素な生活に耐えるなんてとても無理な話だ。		tatoeba:125991		jmdict-gloss
+1805500	1	品行方正	yoji	neutral		رفتار بی‌عیب و درست	勤勉と品行方正とが彼にその奨学金を受けさせた。		tatoeba:179985		jmdict-gloss
+1806100	1	越権行為	yoji	neutral		تجاوز از حدود اختیار	それは越権行為だ。		tatoeba:205326		jmdict-gloss
+1832100	1	難行苦行	yoji	neutral		ریاضت و سختی	彼は罪滅ぼしに難行苦行をしている。		tatoeba:106844		jmdict-gloss
+1834540	1	異国情緒	yoji	neutral		حال‌وهوای خارجی و غریب	異国情緒あふれる街並みが続く。		tatoeba:191018		jmdict-gloss
+1844010	1	風光明媚	yoji	neutral		چشم‌انداز زیبا	スイスは風光明媚なことでよく知られている。		tatoeba:215142		jmdict-gloss
+1931430	1	過当競争	yoji	neutral		رقابت بیش از حد	過当競争という言葉は日本の産業界でよく使われるが、その正確な定義はない。		tatoeba:186472		jmdict-gloss
+1938430	1	少数精鋭	yoji	neutral		عده‌ی کم ولی زبده	当社はアンケート入力、アンケート集計のお手伝いをする少数精鋭のベンチャーです。		tatoeba:75847		jmdict-gloss
+1938790	1	職権乱用	yoji	neutral		سوءاستفاده از مقام	ジムは職権乱用で免職になった。		tatoeba:215958		jmdict-gloss
+2001190	1	無罪放免	yoji	neutral		تبرئه و آزادی	被告は無罪放免になった。		tatoeba:85819		jmdict-gloss
+2020540	1	天下泰平	yoji	neutral		صلح و آرامش همه‌جا	日本は一見天下泰平だが、実はいろいろな根深い問題を抱えている。		tatoeba:122500		jmdict-gloss
+2030010	1	一罰百戒	yoji	neutral		مجازات یکی برای عبرت صد نفر	なんで俺だけが文句言われるのかな。一罰百戒のつもりでスケープゴートにされたんじゃかなわないよ。		tatoeba:198902		jmdict-gloss
+2030350	1	眼光紙背	yoji	neutral		فهمیدن معنای پنهان نوشته	ボスの経費チェックは厳しいね。まさに、眼光紙背に徹す、だよ。		tatoeba:196259		jmdict-gloss
+2030370	1	頑固一徹	yoji	neutral		یک‌دنده و لجباز	父ちゃんは仕事に頑固一徹な人間です。		tatoeba:2198229		jmdict-gloss
+2031800	1	即断即決	yoji	neutral		تصمیم فوری و قاطع	マイホームは一生の買い物だからね、そんな即断即決はできないよ。		tatoeba:195704		jmdict-gloss
+2031840	1	大山鳴動	yoji	neutral		کوه موش زایید؛ هیاهوی بسیار برای هیچ	大山鳴動してねずみ一匹。		tatoeba:137536		jmdict-gloss
+2032860	1	孟母三遷	yoji	neutral		مادر منسیوس سه بار خانه عوض کرد؛ اهمیت محیط در تربیت	孟母三遷の教えなど持ち出して、子供のお受験での引っ越しを正当化しないでよ。		tatoeba:80181		jmdict-gloss
+2043320	1	顔面蒼白	yoji	neutral		رنگ از رخ پریدن	交通事故のニュースに彼女は顔面蒼白となった。		tatoeba:2606695		jmdict-gloss
+2044630	1	元気はつらつ	yoji	neutral		سرحال و پرانرژی	彼らはエアロビクスで元気はつらつとしている。		tatoeba:98174		jmdict-gloss
+2044680	1	現状打破	yoji	neutral		شکستن وضع موجود	地球側の圧政に苦しむコロニーの人々の中で、テロによる現状打破を目論む勢力が誕生。		tatoeba:75112		jmdict-gloss
+2046370	1	失礼千万	yoji	neutral		بی‌نهایت بی‌ادبانه	君の態度は失礼千万じゃないか。		tatoeba:178150		jmdict-gloss
+2047830	1	頭脳明晰	yoji	neutral		ذهن روشن و تیز	容姿端麗、頭脳明晰、運動神経抜群、家は金持ちで、ついでに学生会の副会長をしてたりもする、いわゆるパーフェクトな奴だ。		tatoeba:75676		jmdict-gloss
+2052700	1	風俗習慣	yoji	neutral		آداب و رسوم	この本はアメリカの風俗習慣についての本です。		tatoeba:219719		jmdict-gloss
+2055400	1	腕白小僧	yoji	neutral		پسر بچه‌ی شیطان و تخس	彼はよく近所の腕白小僧たちをののしったものだ。		tatoeba:110410		jmdict-gloss
+2072950	1	匍匐前進	yoji	neutral		سینه‌خیز جلو رفتن	ほふく前進はもっと素早くゴキブリのように這え！		tatoeba:75423		jmdict-gloss
+1152800	1	旭日昇天	yoji	neutral		پرانرژی مثل آفتاب در حال طلوع					jmdict-gloss
+1155420	1	位階勲等	yoji	neutral		درجه و نشان‌های درباری					jmdict-gloss
+1156470	1	意気阻喪	yoji	neutral		دلسرد و وارفته					jmdict-gloss
+1156600	1	意志薄弱	yoji	neutral		سست‌اراده					jmdict-gloss
+1156780	1	意馬心猿	yoji	neutral		اسب و میمون دل؛ مهار هوس‌ها سخت است					jmdict-gloss
+1161770	1	一騎当千	yoji	neutral		یک تنه حریف هزار نفر					jmdict-gloss
+1162260	1	一言一行	yoji	neutral		هر حرف و هر کار					jmdict-gloss
+1162830	1	一死報国	yoji	neutral		جان دادن برای وطن					jmdict-gloss
+1162870	1	一紙半銭	yoji	neutral		چیز ناچیز؛ پشیزی					jmdict-gloss
+1162880	1	一視同仁	yoji	neutral		با همه به یک چشم مهربانی کردن					jmdict-gloss
+1163630	1	一新紀元	yoji	neutral		دوران تازه					jmdict-gloss
+1164210	1	一切衆生	yoji	neutral		همه‌ی جانداران					jmdict-gloss
+1164730	1	一知半解	yoji	neutral		نیم‌دانش؛ دانش سطحی					jmdict-gloss
+1164830	1	一張一弛	yoji	neutral		کار و استراحت به نوبت					jmdict-gloss
+1165050	1	一天四海	yoji	neutral		همه‌ی جهان					jmdict-gloss
+1165060	1	一天万乗	yoji	neutral		همه‌ی قلمرو (پادشاه)					jmdict-gloss
+1165380	1	一得一失	yoji	neutral		هر چیز سودی و زیانی دارد					jmdict-gloss
+1165510	1	一日片時	yoji	neutral		مدت کوتاه					jmdict-gloss
+1166160	1	一夫一婦	yoji	neutral		تک‌همسری					jmdict-gloss
+1166300	1	一分一厘	yoji	neutral		ذره‌ای؛ سر سوزنی					jmdict-gloss
+1166590	1	一望千里	yoji	neutral		چشم‌انداز بی‌کران					jmdict-gloss
+1167010	1	一問一答	yoji	neutral		پرسش و پاسخ یکی‌یکی					jmdict-gloss
+1167210	1	一利一害	yoji	neutral		سود و زیان با هم					jmdict-gloss
+1167480	1	一六勝負	yoji	neutral		قمار سر عدد تاس					jmdict-gloss
+1167570	1	一顰一笑	yoji	neutral		اخم و لبخند؛ حال و هوای دمدمی					jmdict-gloss
+1168750	1	因循姑息	yoji	neutral		این دست و آن دست کردن؛ وقت‌کشی					jmdict-gloss
+1174200	1	永世中立	yoji	neutral		بی‌طرفی دائمی					jmdict-gloss
+1176080	1	円転滑脱	yoji	neutral		نرم و زبردست؛ اهل مدارا					jmdict-gloss
+1178480	1	遠慮会釈	yoji	neutral		ملاحظه و مراعات دیگران					jmdict-gloss
+1191670	1	夏炉冬扇	yoji	neutral		بخاری در تابستان و بادبزن در زمستان؛ چیز بی‌فایده					jmdict-gloss
+1196910	1	がむしゃら	yoji	neutral		دیوانه‌وار؛ بی‌محابا					jmdict-gloss
+1200150	1	快刀乱麻	yoji	neutral		حل سریع و ماهرانه‌ی مشکل					jmdict-gloss
+1200370	1	怪力乱神	yoji	neutral		چیزهای ماوراءالطبیعه					jmdict-gloss
+1212420	1	感情移入	yoji	neutral		همدلی					jmdict-gloss
+1215760	1	閑話休題	yoji	neutral		برگردیم سر اصل مطلب					jmdict-gloss
+1218530	1	危急存亡	yoji	neutral		مسئله‌ی مرگ و زندگی					jmdict-gloss
+1219890	1	希少価値	yoji	neutral		ارزش کمیابی					jmdict-gloss
+1221940	1	気炎万丈	yoji	neutral		سرحال و لاف‌زن					jmdict-gloss
+1222450	1	気息奄々	yoji	neutral		نفس‌نفس زدن؛ رو به موت					jmdict-gloss
+1231030	1	旧態依然	yoji	neutral		همان آش و همان کاسه؛ تغییرنکرده					jmdict-gloss
+1234680	1	共存共栄	yoji	neutral		همزیستی و رونق مشترک					jmdict-gloss
+1238440	1	興味本位	yoji	neutral		صرفاً از روی کنجکاوی					jmdict-gloss
+1240950	1	勤王攘夷	yoji	neutral		وفاداری به امپراتور و بیرون راندن بیگانگان (شعار قدیمی)					jmdict-gloss
+1241950	1	緊褌一番	yoji	neutral		کمر همت بستن					jmdict-gloss
+1243640	1	九牛の一毛	yoji	neutral		مویی از نه گاو؛ قطره‌ای در دریا					jmdict-gloss
+1243700	1	九死一生	yoji	neutral		از دهان مرگ جستن					jmdict-gloss
+1243750	1	九寸五分	yoji	neutral		خنجر					jmdict-gloss
+1245850	1	空中楼閣	yoji	neutral		قصر در هوا؛ خیال خام					jmdict-gloss
+1246330	1	偶像崇拝	yoji	neutral		بت‌پرستی					jmdict-gloss
+1247280	1	君子豹変	yoji	neutral		آدم دانا خودش را با شرایط وفق می‌دهد					jmdict-gloss
+1250920	1	桂冠詩人	yoji	neutral		ملک‌الشعرا					jmdict-gloss
+1252940	1	軽佻浮薄	yoji	neutral		سبک‌سری؛ سطحی بودن					jmdict-gloss
+1255510	1	月下氷人	yoji	neutral		واسطه‌ی ازدواج					jmdict-gloss
+1257020	1	喧々囂々	yoji	neutral		هیاهو و قیل‌وقال					jmdict-gloss
+1257200	1	堅忍不抜	yoji	neutral		پشتکار شکست‌ناپذیر					jmdict-gloss
+1258280	1	牽強付会	yoji	neutral		توجیه زورکی؛ تفسیر به رأی					jmdict-gloss
+1262710	1	厳正中立	yoji	neutral		بی‌طرفی کامل					jmdict-gloss
+1265150	1	古往今来	yoji	neutral		از قدیم تا امروز					jmdict-gloss
+1265580	1	古色蒼然	yoji	neutral		کهنه و عتیقه‌نما					jmdict-gloss
+1267800	1	誇大妄想	yoji	neutral		خودبزرگ‌بینی					jmdict-gloss
+1268030	1	鼓舞激励	yoji	neutral		دلگرمی و تشویق					jmdict-gloss
+1275160	1	効果覿面	yoji	neutral		اثر فوری					jmdict-gloss
+1280320	1	甲論乙駁	yoji	neutral		بحث موافق و مخالف					jmdict-gloss
+1285940	1	刻苦勉励	yoji	neutral		سخت‌کوشی با تحمل رنج					jmdict-gloss
+1288130	1	黒風白雨	yoji	neutral		رگبار ناگهانی در طوفان خاک					jmdict-gloss
+1294480	1	才気縦横	yoji	neutral		هوش و ذکاوت زیاد					jmdict-gloss
+1294490	1	才気煥発	yoji	neutral		تیزهوش و حاضرذهن					jmdict-gloss
+1295410	1	斎戒沐浴	yoji	neutral		تطهیر و شست‌وشو (پیش از مراسم)					jmdict-gloss
+1301120	1	三千世界	yoji	neutral		سه‌هزار جهان؛ کل کائنات					jmdict-gloss
+1301220	1	三段論法	yoji	neutral		قیاس منطقی					jmdict-gloss
+1301410	1	三拝九拝	yoji	neutral		بارها تعظیم کردن؛ التماس					jmdict-gloss
+1301510	1	三百代言	yoji	rude		وکیل حقه‌باز					jmdict-gloss
+1301760	1	三面六臂	yoji	neutral		همه‌کاره و پرمشغله					jmdict-gloss
+1307300	1	四通八達	yoji	neutral		شبکه‌ی راه‌ها به همه طرف					jmdict-gloss
+1309510	1	思案投首	yoji	neutral		مستأصل و سر در گم					jmdict-gloss
+1313890	1	事後承諾	yoji	neutral		تأیید بعد از انجام کار					jmdict-gloss
+1317440	1	自家撞着	yoji	neutral		تناقض با خود					jmdict-gloss
+1317590	1	自己暗示	yoji	neutral		تلقین به خود					jmdict-gloss
+1318490	1	自縄自縛	yoji	neutral		در دام خود افتادن					jmdict-gloss
+1318820	1	自由貿易	yoji	neutral		تجارت آزاد					jmdict-gloss
+1319420	1	七堂伽藍	yoji	neutral		مجموعه‌ی کامل هفت‌بنای معبد					jmdict-gloss
+1320620	1	疾風迅雷	yoji	neutral		برق‌آسا					jmdict-gloss
+1320630	1	疾風怒濤	yoji	neutral		طوفان و تلاطم					jmdict-gloss
+1320700	1	質実剛健	yoji	neutral		ساده و صادق و محکم					jmdict-gloss
+1321290	1	実践躬行	yoji	neutral		عمل کردن به اصول خود					jmdict-gloss
+1324160	1	杓子定規	yoji	neutral		خشک و انعطاف‌ناپذیر؛ کاغذبازی					jmdict-gloss
+1327050	1	取捨選択	yoji	neutral		گزینش؛ خوب و بد را جدا کردن					jmdict-gloss

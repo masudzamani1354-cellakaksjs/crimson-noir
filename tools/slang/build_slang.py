@@ -412,7 +412,7 @@ def build_fa(version: int, today: str, rb: Rubifier, fas=None) -> dict:
         elif src == 'enwikt':
             if w not in wk:
                 die(f'{w}: not in the en.wiktionary snapshot')
-        elif src.startswith('fawikt:'):
+        elif src.startswith(('fawikt:', 'fawp:')):
             fsrc = fas.source(w, src)
             if not fsrc:
                 die(f'{w}: not found in its fa.wiktionary page {src}')
@@ -428,8 +428,20 @@ def build_fa(version: int, today: str, rb: Rubifier, fas=None) -> dict:
             die(f'{w}: Finglish must be plain lowercase latin: {fin!r}')
         if not fin and (r.get('meaning_src') or 'editor') == 'editor':
             die(f'{w}: editor rows need Finglish')
-        if not r['ja'].strip():
+        msrc = (r.get('meaning_src') or 'editor').strip()
+        if msrc not in ('editor', 'source-def', 'none'):
+            die(f'{w}: bad meaning_src {msrc}')
+        if msrc == 'none':
+            if r['ja'].strip() or r['ex_fa'].strip() or r['ex_ja'].strip():
+                die(f'{w}: a row without a Japanese meaning (none) carries no Japanese text or example')
+        elif not r['ja'].strip():
             die(f'{w}: empty ja')
+        fam, fams = (r.get('fa_meaning') or '').strip(), (r.get('fa_meaning_src') or '').strip()
+        fa_src = None
+        if fam:
+            fa_src = fas.fa_meaning_ok(w, fam, fams)
+            if not fa_src:
+                die(f'{w}: Persian meaning not found as the explanation in its source {fams}')
         has_ex = bool(r['ex_fa'].strip() or r['ex_ja'].strip())
         if has_ex and not (r['ex_fa'].strip() and r['ex_ja'].strip()):
             die(f'{w}: example needs both languages')
@@ -442,9 +454,10 @@ def build_fa(version: int, today: str, rb: Rubifier, fas=None) -> dict:
         title = w.replace(' ', '_')
         entries.append(dict(
             id=f'fa-{i + 1:03d}', cat=r['cat'], word=w, finglish=fin, finglish_basis=basis,
-            wiktionary_tr=trs[:2], ja=r['ja'], ja_ruby=rb.annotate(r['ja']), register=regs,
+            wiktionary_tr=trs[:2], ja=r['ja'], ja_ruby=rb.annotate(r['ja']) if r['ja'] else '', register=regs,
+            **({'fa_meaning': fam, 'fa_meaning_src': fa_src} if fam else {}),
             wikt_cats=wk[w]['cats'] if w in wk else (fwk[w]['cats'] if w in fwk else []),
-            meaning_src=(r.get('meaning_src') or 'editor'),
+            meaning_src=msrc,
             ex=dict(fa=r['ex_fa'], ja=r['ex_ja'], ja_ruby=rb.annotate(r['ex_ja']), src='editor') if has_ex else None,
             voice='adult_neutral' if r['cat'] == 'sexual' or 'sexual' in regs else
                   ('cheerful' if 'cheerful' in regs else 'neutral'),
@@ -453,9 +466,9 @@ def build_fa(version: int, today: str, rb: Rubifier, fas=None) -> dict:
                           license='CC BY-SA 4.0') if w in wk else
                      dict(name='ویکی‌واژه (fa.wiktionary)', url=f'https://fa.wiktionary.org/wiki/{title}', license='CC BY-SA 4.0')]))
     return dict(
-        pack='slang-fa', schema=2, version=version, generated=today, lang='fa', gloss_lang='ja',
+        pack='slang-fa', schema=3, version=version, generated=today, lang='fa', gloss_lang='ja',
         title_fa='اصطلاحات فارسی', title_ja='ペルシア語スラング',
-        notice_ja=rb.annotate('無修正です。悪口や大人向けの言葉もあります。言葉と意味はウィクショナリー（英語版・ペルシア語版）の説明をもとに、やさしい日本語で書きました。機械翻訳ではありません。'),
+        notice_ja=rb.annotate('無修正です。悪口や大人向けの言葉もあります。言葉と意味はウィクショナリー（英語版・ペルシア語版）の説明をもとに、やさしい日本語で書きました。機械翻訳ではありません。日本語の意味がない言葉は、出典のペルシア語の説明と「AIで意味を見る」（AIの説明はまちがうことがあります）で読めます。'),
         licenses=[dict(name='English Wiktionary', license='CC BY-SA 4.0', url='https://en.wiktionary.org'),
                   dict(name='ویکی‌واژه (fa.wiktionary)', license='CC BY-SA 4.0', url='https://fa.wiktionary.org')],
         categories=[dict(id=c, fa=fa, ja=ja) for c, fa, ja in FA_CATS],
@@ -474,6 +487,35 @@ def equiv_counts(p: dict) -> dict:
     from collections import Counter
     return dict(Counter('none' if (e.get('equiv') or {}).get('none') else ('given' if e.get('equiv') else 'not given')
                         for e in p['entries']))
+
+
+def age_of(pack: dict, e: dict) -> int:
+    """Age tag (the app hides entries above the user's age group, AgeGroup.maxAge 0/14/18): explicit sexual slang 18,
+    every slang entry and every rude / vulgar / insulting idiom or proverb 14, other idioms and proverbs 0."""
+    regs = set(e.get('register') or [])
+    if e.get('cat') in ('sexual', 'adult') or 'sexual' in regs or e.get('voice') == 'adult_neutral':
+        return 18
+    if pack.get('section', 'slang') == 'slang':
+        return 14
+    if e.get('cat') in ('rude', 'insult') or regs & {'rude', 'vulgar', 'insult', 'offensive'}:
+        return 14
+    return 0
+
+
+def with_age_and_added(pack: dict, added: dict) -> dict:
+    """Adds `age` to every entry and `added` (date) to entries listed in data/slang/added.json for this pack; the pack
+    gets `new_since` = the newest date, so the app badges those entries «جدید / 新»."""
+    ents = []
+    for e in pack['entries']:
+        e = dict(e, age=age_of(pack, e))
+        d = added.get(e['word'])
+        if d:
+            e['added'] = d
+        ents.append(e)
+    out = dict(pack, entries=ents)
+    if added:
+        out['new_since'] = max(added.values())
+    return out
 
 
 def main() -> None:
@@ -495,10 +537,13 @@ def main() -> None:
         ('kinaye_fa.json', lambda v: build_fa_section(ctx, 'kinaye', v, today)),
         ('proverb_fa.json', lambda v: build_fa_section(ctx, 'proverb', v, today)),
     ]
+    added_p = os.path.join(SRC, 'added.json')
+    added = json.load(open(added_p, encoding='utf-8')) if os.path.exists(added_p) else {}
     man, packs = {}, []
     for name, fn in builders:
         probe = fn(1)
         pname = probe['pack']
+        probe = with_age_and_added(probe, added.get(pname, {}))
         prev = old.get(pname, {})
         # content fingerprint without version/date: the version goes up only when the content changed
         fp = hashlib.sha256(json.dumps({k: v for k, v in probe.items() if k not in ('version', 'generated')},

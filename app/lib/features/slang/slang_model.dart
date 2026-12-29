@@ -57,7 +57,17 @@ class SlangEntry {
     this.meaningSrc = 'editor',
     this.faMeaning = '',
     this.faMeaningSrc,
+    this.age = 0,
+    this.added = '',
   });
+
+  /// Lowest age group that may see the entry (0, 14 or 18; matches AgeGroup.maxAge): explicit sexual slang 18,
+  /// slang and rude / insulting idioms 14, other idioms and proverbs 0. Packs without the field: adult entries 18,
+  /// everything else 0.
+  final int age;
+
+  /// The date the entry was added (YYYY-MM-DD), empty for entries older than the field.
+  final String added;
 
   /// Persian meaning quoted from a source (schema 3, Persian packs): Dehkhoda «امثال و حکم», fa.wikiquote or
   /// fa.wiktionary — the source's own words, with [faMeaningSrc] as its citation. Empty = the source has none.
@@ -129,6 +139,9 @@ class SlangEntry {
   final String meaningRuby, exJaRuby;
 
   bool get isAdult => cat == 'sexual' || cat == 'adult' || register.contains('sexual');
+
+  /// Shown with the «جدید / 新» badge: added in the pack's newest batch.
+  bool isNewIn(SlangPack p) => added.isNotEmpty && p.newSince.isNotEmpty && added.compareTo(p.newSince) >= 0;
   bool get isDated => era != 'current';
 
   /// The text a Japanese voice should say for the headword: its verified kana reading (never a guess from kanji).
@@ -185,8 +198,15 @@ class SlangPack {
     this.generated = '',
     this.noticeIsJa = false,
     this.section = 'slang',
+    this.newSince = '',
   });
   final bool noticeIsJa;
+
+  /// Entries whose [SlangEntry.added] is on or after this date carry the «جدید / 新» badge.
+  final String newSince;
+
+  /// The entries a user of this age group may see ([maxAge] = AgeGroup.maxAge: 0, 14 or 18).
+  List<SlangEntry> visibleFor(int maxAge) => [for (final e in entries) if (e.age <= maxAge) e];
 
   /// 'slang' | 'kinaye' | 'proverb' (see [SlangEntry.section]).
   final String section;
@@ -273,6 +293,8 @@ class SlangPack {
         faMeaning: faMeaning,
         faMeaningSrc: fms is Map ? SlangSource(fms['name'] as String? ?? '', fms['url'] as String?, ref: fms['ref'] as String?, license: fms['license'] as String?) : null,
         voice: e['voice'] as String? ?? 'neutral',
+        age: (e['age'] as num?)?.toInt() ?? ((e['cat'] == 'sexual' || e['cat'] == 'adult' || strs(e['register']).contains('sexual')) ? 18 : 0),
+        added: e['added'] as String? ?? '',
         sources: srcs,
         alts: alts,
         era: e['era'] as String? ?? 'current',
@@ -303,6 +325,7 @@ class SlangPack {
       notice: (j['notice_fa'] ?? j['notice_ja'] ?? '') as String,
       noticeIsJa: j['notice_fa'] == null,
       section: j['section'] as String? ?? 'slang',
+      newSince: j['new_since'] as String? ?? '',
       generated: j['generated'] as String? ?? '',
       categories: [
         for (final c in j['categories'] as List) SlangCategory((c as Map)['id'] as String, c['fa'] as String, c['ja'] as String),
@@ -404,6 +427,14 @@ List<String> validatePack(Map<String, dynamic> j) {
       if (regs.contains('sexual') || voice == 'adult_neutral') out.add('$w: youth/school entry with an adult voice or sexual register (age rule)');
     }
     if ((cat == 'sexual' || cat == 'adult' || regs.contains('sexual')) && voice != 'adult_neutral') out.add('$w: adult entry must use the neutral adult voice');
+    // age tag (optional; when present): 0 / 14 / 18, and explicit sexual entries are always 18
+    final age = e['age'];
+    if (age != null) {
+      if (age is! num || !const {0, 14, 18}.contains(age.toInt())) out.add('$w: age must be 0, 14 or 18');
+      if ((cat == 'sexual' || cat == 'adult' || regs.contains('sexual')) && age != 18) out.add('$w: adult entry must be 18+ (age rule)');
+    }
+    final added = e['added'];
+    if (added != null && (added is! String || !RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(added))) out.add('$w: added must be YYYY-MM-DD');
   }
   return out;
 }

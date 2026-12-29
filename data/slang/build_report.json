@@ -1,115 +1,116 @@
 {
  "slang-ja": {
-  "youth": 201,
-  "school": 54,
-  "net": 192,
-  "colloq": 170,
-  "regional": 38,
-  "insult": 146,
-  "sexual": 131
+  "youth": 424,
+  "school": 61,
+  "net": 296,
+  "colloq": 333,
+  "regional": 40,
+  "insult": 250,
+  "sexual": 222
  },
  "slang-fa": {
-  "youth": 49,
+  "youth": 50,
   "street": 40,
-  "colloquial": 203,
-  "insult": 83,
+  "colloquial": 433,
+  "insult": 95,
   "sexual": 53
  },
  "kinaye-ja": {
-  "animal": 112,
-  "body": 242,
-  "feeling": 62,
-  "situation": 334,
-  "people": 172,
-  "euph": 32,
-  "adult": 25
+  "animal": 152,
+  "body": 380,
+  "feeling": 136,
+  "situation": 579,
+  "people": 237,
+  "euph": 33,
+  "adult": 32
  },
  "proverb-ja": {
-  "yoji": 408,
-  "kotowaza": 499
+  "yoji": 615,
+  "kotowaza": 1022
  },
  "kinaye-fa": {
-  "people": 268,
-  "situation": 599,
-  "body": 136,
+  "people": 448,
+  "situation": 1022,
+  "body": 204,
   "euph": 25,
   "feeling": 61,
-  "rude": 17
+  "rude": 21
  },
  "proverb-fa": {
-  "everyday": 1762,
-  "rude": 22,
+  "everyday": 3177,
+  "rude": 24,
   "classic": 166,
   "regional": 50
  },
  "ja_examples": {
   "editor": 807,
-  "tatoeba": 662,
-  "none": 1349
+  "tatoeba": 1031,
+  "none": 2974
  },
  "meaning_src": {
   "slang-ja": {
    "editor": 739,
-   "jmdict-gloss": 193
+   "jmdict-gloss": 887
   },
   "slang-fa": {
    "editor": 311,
-   "source-def": 117
+   "source-def": 118,
+   "none": 242
   },
   "kinaye-ja": {
    "editor": 240,
-   "jmdict-gloss": 739
+   "jmdict-gloss": 1309
   },
   "proverb-ja": {
    "editor": 190,
-   "jmdict-gloss": 717
+   "jmdict-gloss": 1447
   },
   "kinaye-fa": {
    "editor": 115,
    "source-def": 447,
-   "none": 544
+   "none": 1219
   },
   "proverb-fa": {
    "editor": 146,
    "source-def": 52,
-   "none": 1802
+   "none": 3219
   }
  },
  "fa_finglish": {
   "wiktionary": 171,
   "editor": 151,
-  "none": 106
+  "none": 349
  },
  "ja_reading_check": {
-  "kana": 555,
-  "jmdict+furigana": 2245,
-  "jmdict": 18
+  "kana": 918,
+  "jmdict+furigana": 3874,
+  "jmdict": 20
  },
  "ja_era": {
-  "current": 924,
+  "current": 1618,
   "dated": 8
  },
  "equivalents": {
   "kinaye-ja": {
-   "not given": 937,
+   "not given": 1507,
    "given": 42
   },
   "proverb-ja": {
    "none": 140,
    "given": 77,
-   "not given": 690
+   "not given": 1420
   },
   "kinaye-fa": {
-   "not given": 1089,
+   "not given": 1764,
    "given": 17
   },
   "proverb-fa": {
    "given": 69,
-   "not given": 1931
+   "not given": 3348
   }
  },
- "furigana_words": 7546,
- "furigana_skipped_unverified": 138,
+ "furigana_words": 8790,
+ "furigana_skipped_unverified": 163,
  "furigana_skipped_words": [
   "かぎ回っ",
   "けずり取る",
@@ -118,14 +119,17 @@
   "ひっくり返っ",
   "ぶっ飛ん",
   "アドレス帳",
+  "アメリカ合衆国",
   "サ終",
   "スレ違い",
+  "チャブ台",
   "ド下手",
   "ハンセン病",
   "ヒョウ柄",
   "ポン引き",
   "リア充",
   "一姫",
+  "一宿",
   "一菜",
   "下品",
   "乗っ取っ",
@@ -138,6 +142,7 @@
   "仲介料",
   "修",
   "健二",
+  "八倒",
   "出し合っ",
   "出羽守",
   "勉",
@@ -148,9 +153,11 @@
   "取り残さ",
   "取り除き",
   "可愛い",
+  "合コン",
   "呼び出さ",
   "太",
   "太刀打ち",
+  "奉私",
   "好き合っ",
   "妊娠（おなか）",
   "存",
@@ -160,6 +167,7 @@
   "差し伸べ",
   "年齢的",
   "引き受けろ",
+  "引き起こし",
   "引っ込めろ",
   "微",
   "心深い",
@@ -167,6 +175,7 @@
   "思い切っ",
   "思い知ら",
   "思い立っ",
+  "想い起こす",
   "成し遂げ",
   "打ち込ん",
   "押し返し",
@@ -174,18 +183,23 @@
   "既読スルー",
   "春遠",
   "昼行灯",
+  "書き取っ",
   "東京駅",
   "東大卒",
   "枠取り",
   "毒ヘビ",
   "決め込ん",
   "渋谷",
+  "滅公",
   "激",
   "爆",
   "爆誕",
+  "牧野",
   "現ナマ",
   "甲斐性",
   "白袴",
+  "盗聴法",
+  "目論む",
   "知り合っ",
   "突き進ん",
   "立ち上がっ",
@@ -194,6 +208,7 @@
   "綾乃",
   "美咲",
   "羹",
+  "考え出し",
   "聞き流し",
   "腐女",
   "船山",
@@ -201,9 +216,13 @@
   "落ち着い",
   "落とし入れよう",
   "言い渡さ",
+  "計り知れ",
   "走り回っ",
+  "踏ん張っ",
   "身バレ",
+  "述べ立て",
   "追い出さ",
+  "追い込ま",
   "釣り好き",
   "間に合わ",
   "高嶺の花",
