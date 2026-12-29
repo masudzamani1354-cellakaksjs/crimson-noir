@@ -28,6 +28,12 @@ Future<void> boot(WidgetTester t, String location, {AppSide side = AppSide.fa, b
   await frames(t);
 }
 
+/// Replace the app with an empty box, then let pending entrance-animation delays run out.
+Future<void> unmountAndDrain(WidgetTester t) async {
+  await t.pumpWidget(const SizedBox());
+  await t.pump(const Duration(seconds: 3));
+}
+
 bool _hasFa(String s) => RegExp(r'[\u0600-\u06ff]').hasMatch(s);
 
 void main() {
@@ -83,7 +89,7 @@ void main() {
     expect(find.byKey(const Key('home-feature-hiragana')), findsOneWidget);
     await t.scrollUntilVisible(find.byKey(const Key('home-feature-grammar')), 300, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('home-feature-grammar')), findsOneWidget);
-    await t.pump(const Duration(seconds: 2)); // let the entrance animations of the scrolled-in tiles finish
+    await unmountAndDrain(t); // tiles scrolled in start flutter_animate delays (Future.delayed, not cancelled on dispose)
   });
 
   testWidgets('Japanese side home: only its own features, Japanese UI, LTR', (t) async {
@@ -108,7 +114,7 @@ void main() {
     expect(find.byKey(const Key('academy-ja-slang')), findsOneWidget);
     await t.scrollUntilVisible(find.byKey(const Key('academy-ja-study')), 300, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('academy-ja-study')), findsOneWidget);
-    await t.pump(const Duration(seconds: 2));
+    await unmountAndDrain(t);
   });
 
   testWidgets('a route of the other side falls back to Home', (t) async {
