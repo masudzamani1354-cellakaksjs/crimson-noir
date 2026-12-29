@@ -324,7 +324,8 @@ void main() {
       await home(t);
       // branching story: a wrong line branches into a misunderstanding
       final stories = (await t.runAsync(() async {
-        final raw = await rootBundle.loadString(ja ? 'assets/content/fa_phrases.json' : 'assets/content/dialogues.json');
+        // read the file directly: rootBundle caches futures, and one started in an earlier test's fake zone never completes here
+        final raw = await File(ja ? 'assets/content/fa_phrases.json' : 'assets/content/dialogues.json').readAsString();
         final j = jsonDecode(raw) as Map<String, dynamic>;
         return ja ? storiesFromFa(j) : storiesFromJa(j, maxAge: 14);
       }))!;
