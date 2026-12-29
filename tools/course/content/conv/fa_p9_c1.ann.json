@@ -1,0 +1,1089 @@
+{
+"fa77": {
+"roles": {
+"P": "ir_prof",
+"T": "jp_stu",
+"F": "ir_friend"
+},
+"scenes": [
+"学会{がっかい}の休憩時間{きゅうけいじかん}",
+"同{おな}じ日{ひ}の夜{よる}、友達{ともだち}とカフェで"
+],
+"lines": [
+{
+"who": "P",
+"scene": 0,
+"fa": "خانم هاروکا، ارائه‌تون عالی بود. هرچند وقت کم بود، همه‌ی نکات رو گفتین.",
+"lat": "khānom hārukā, erā'e-tun āli bud. harchand vaght kam bud, hame-ye nokāt ro goftin.",
+"m": "ハルカさん、発表{はっぴょう}はすばらしかった。時間{じかん}は短{みじか}かったけれども、要点{ようてん}を全部{ぜんぶ}話{はな}しましたね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:7"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ممنون استاد. با این‌که خیلی استرس داشتم، فکر کنم بد نشد.",
+"lat": "mamnun ostād. bā inke kheyli esteres dāshtam, fekr konam bad nashod.",
+"m": "ありがとうございます、先生{せんせい}。すごく緊張{きんちょう}していましたが、悪{わる}くはなかったと思{おも}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:8"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "با وجود استرس، خیلی آروم حرف زدین.",
+"lat": "bā vojud-e esteres, kheyli ārum harf zadin.",
+"m": "緊張{きんちょう}していたにもかかわらず、とても落{お}ち着{つ}いて話{はな}していました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«با وجود» رو با اسم می‌گین، نه با جمله؟",
+"lat": "«bā vojud» ro bā esm migin, na bā jomle?",
+"m": "「バー・ヴォジュード」は名詞{めいし}といっしょに使{つか}うんですね、文{ぶん}ではなく。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:10"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "آفرین. «با وجودِ استرس». ولی با جمله می‌گیم «با وجود این‌که استرس داشتین».",
+"lat": "āfarin. «bā vojud-e esteres». vali bā jomle migim «bā vojud-e inke esteres dāshtin».",
+"m": "そのとおり。「バー・ヴォジューデ・エステレス」。文{ぶん}なら「バー・ヴォジューデ・インケ・エステレス・ダーシュティーン」と言{い}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:11"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«هرچند» هم مثل «با این‌که»ـه؟",
+"lat": "«harchand» ham mesl-e «bā inke»-e?",
+"m": "「ハルチャンド」も「バー・インケ」と同{おな}じですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:12"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "معنیش یکیه، ولی «هرچند» ادبی‌تره. تو مقاله بیشتر میاد.",
+"lat": "ma'nish yekiye, vali «harchand» adabi-tare. tu maghāle bishtar miyād.",
+"m": "意味{いみ}は同{おな}じですが、「ハルチャンド」のほうが文語{ぶんご}的{てき}です。論文{ろんぶん}によく出{で}てきます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:13"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "چطور بود؟ استاد چی گفت؟",
+"lat": "chetor bud? ostād chi goft?",
+"m": "どうだった？先生{せんせい}は何{なん}て？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:15"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "گفت با وجود استرس، خوب ارائه دادم.",
+"lat": "goft bā vojud-e esteres, khub erā'e dādam.",
+"m": "緊張{きんちょう}していたのに上手{じょうず}に発表{はっぴょう}したって。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:16"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "دیدی؟ با این‌که کل هفته غر زدی، موفق شدی!",
+"lat": "didi? bā inke kol-e hafte ghor zadi, movaffagh shodi!",
+"m": "ほらね？一週間{いっしゅうかん}ずっと文句{もんく}言{い}ってたけど、うまくいったじゃない！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:17"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "ها ها. ولی هرچند نتیجه خوب بود، دیگه هیچ‌وقت سه شب بیدار نمی‌مونم.",
+"lat": "hā hā. vali harchand natije khub bud, dige hich-vaght se shab bidār nemimunam.",
+"m": "あはは。でも結果{けっか}はよかったけど、もう二度{にど}と三晩{みばん}も徹夜{てつや}はしない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:18"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "«هرچند» رو هم تو حرف زدنت آوردی! داری ادیب می‌شی.",
+"lat": "«harchand» ro ham tu harf zadanet āvordi! dāri adib mishi.",
+"m": "話{はな}すときにも「ハルチャンド」を使{つか}ったね！文人{ぶんじん}になってきた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:19"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "استاد گفت تو حرف زدن یه کم رسمیه.",
+"lat": "ostād goft tu harf zadan ye kam rasmiye.",
+"m": "先生{せんせい}は、話{はな}し言葉{ことば}ではちょっとかたいって言{い}ってた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:20"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "آره، ما بیشتر می‌گیم «درسته که... ولی».",
+"lat": "āre, mā bishtar migim «doroste ke... vali».",
+"m": "うん、私{わたし}たちはたいてい「〜なのはたしかだけど」って言{い}う。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:21"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "پس: «درسته که خسته‌م، ولی خوشحالم».",
+"lat": "pas: «doroste ke khastam, vali khoshhālam».",
+"m": "じゃあ「つかれてるのはたしかだけど、うれしい」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:22"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "دقیقاً. علی‌رغم خستگی، بریم شام جشن بگیریم؟",
+"lat": "daghighan. ali-raghm-e khastegi, berim shām jashn begirim?",
+"m": "そのとおり。つかれてはいるけど、晩{ばん}ごはんでお祝{いわ}いしようか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:23"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "«علی‌رغم»؟ اینو دیگه از کجا آوردی؟",
+"lat": "«ali-raghm»? ino dige az kojā āvordi?",
+"m": "「アリーラグム」？それはまたどこから持{も}ってきたの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:24"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "خواستم کم نیارم!",
+"lat": "khāstam kam nayāram!",
+"m": "負{ま}けたくなかったの！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:25"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "باشه، با وجود همه‌ی این حرفا، شام مهمون من!",
+"lat": "bāshe, bā vojud-e hame-ye in harfā, shām mehmun-e man!",
+"m": "わかった、いろいろあったけど、晩{ばん}ごはんは私{わたし}のおごり！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:26"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "هرچند",
+"text": "⟪هرچند|harchand⟫（〜けれども）は文語{ぶんご}的{てき}。会話{かいわ}では⟪بااین‌که|bāinke⟫や⟪درستهکه…ولی|dorosteke…vali⟫のほうが自然{しぜん}です。",
+"where": "fa_p9_c1.txt:27"
+},
+{
+"line": 3,
+"frag": "با وجود استرس",
+"text": "⟪باوجودِ|bāvojud-e⟫のあとは名詞{めいし}、文{ぶん}が続{つづ}くときは⟪باوجودِاین‌که|bāvojud-einke⟫になります。",
+"where": "fa_p9_c1.txt:28"
+}
+]
+},
+"fa78": {
+"roles": {
+"S": "ir_shop",
+"T": "jp_trav",
+"G": "ir_guide"
+},
+"scenes": [
+"タブリーズのバザール、香辛料{こうしんりょう}の店{みせ}",
+"バザールの外{そと}、ガイドと"
+],
+"lines": [
+{
+"who": "S",
+"scene": 0,
+"fa": "این زعفرون نه‌تنها خوش‌رنگه، بلکه عطرش هم بی‌نظیره.",
+"lat": "in za'farun na-tanhā khosh-range, balke atresh ham bi-nazire.",
+"m": "このサフランは色{いろ}がいいだけでなく、香{かお}りも比{くら}べものになりません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:33"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "از کجاست؟",
+"lat": "az kojāst?",
+"m": "どこのものですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:34"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "قائنات، خراسان. نه‌تنها ایرانی‌ها، بلکه خارجی‌ها هم فقط اینو می‌خرن.",
+"lat": "ghā'enāt, khorāsān. na-tanhā irāni-hā, balke khāreji-hā ham faghat ino mikharan.",
+"m": "ホラーサーンのガーエナートです。イラン人{じん}だけでなく、外国人{がいこくじん}もこれしか買{か}いません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:35"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«نه‌تنها... بلکه» رو تو کلاس یاد گرفتم!",
+"lat": "«na-tanhā... balke» ro tu kelās yād gereftam!",
+"m": "「ナタンハー…バルケ」は授業{じゅぎょう}で習{なら}いました！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:36"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "آفرین! پس بخرین، چه برای خودتون، چه برای هدیه.",
+"lat": "āfarin! pas bekharin, che barā-ye khodetun, che barā-ye hediye.",
+"m": "すばらしい！じゃあ買{か}ってください、ご自分{じぶん}用{よう}でも、おみやげ用{よう}でも。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:37"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چه گرون، چه ارزون، من فقط یه مثقال می‌خوام.",
+"lat": "che gerun, che arzun, man faghat ye mesghāl mikhām.",
+"m": "高{たか}くても安{やす}くても、一{いち}メスガールだけでいいです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:38"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "یه مثقال؟ کمه! نه‌تنها برای پلو، بلکه برای چای هم استفاده می‌شه.",
+"lat": "ye mesghāl? kame! na-tanhā barā-ye polow, balke barā-ye chāy ham estefāde mishe.",
+"m": "一{いち}メスガール？少{すく}ないですよ！ピラフだけでなく、お茶{ちゃ}にも使{つか}えるんですから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:39"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس دو مثقال.",
+"lat": "pas do mesghāl.",
+"m": "じゃあ二{に}メスガール。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:40"
+},
+{
+"who": "G",
+"scene": 1,
+"fa": "چی خریدی؟",
+"lat": "chi kharidi?",
+"m": "何{なに}を買{か}ったの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:42"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "زعفرون. فروشنده گفت نه‌تنها خوش‌رنگه بلکه عطرش هم بی‌نظیره.",
+"lat": "za'farun. forushande goft na-tanhā khosh-range balke atresh ham bi-nazire.",
+"m": "サフラン。店{みせ}の人{ひと}が、色{いろ}がいいだけじゃなくて香{かお}りも最高{さいこう}だって。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:43"
+},
+{
+"who": "G",
+"scene": 1,
+"fa": "همه همینو می‌گن! چند خریدی؟",
+"lat": "hame hamino migan! chand kharidi?",
+"m": "みんなそう言{い}うよ！いくらで買{か}った？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:44"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "دو مثقال، هشتصد هزار تومن.",
+"lat": "do mesghāl, hashtsad hezār toman.",
+"m": "二{に}メスガールで八十万{はちじゅうまん}トマーン。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:45"
+},
+{
+"who": "G",
+"scene": 1,
+"fa": "نه بد بود نه خوب. قیمت معمولیه.",
+"lat": "na bad bud na khub. gheymat-e ma'muliye.",
+"m": "悪{わる}くもないし、よくもない。ふつうの値段{ねだん}だね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:46"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "«نه... نه...» هم یعنی هیچ‌کدوم؟",
+"lat": "«na... na...» ham ya'ni hich-kodum?",
+"m": "「ナ…ナ…」は「どちらも〜ない」ってこと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:47"
+},
+{
+"who": "G",
+"scene": 1,
+"fa": "آره. ولی یادت باشه بعد از «نه‌تنها» باید «بلکه... هم» بیاد، وگرنه جمله ناقصه.",
+"lat": "āre. vali yādet bāshe ba'd az «na-tanhā» bāyad «balke... ham» biyād, vagarna jomle nāghese.",
+"m": "うん。でも「ナタンハー」のあとには「バルケ…ハム」が来{こ}ないと、文{ぶん}が不完全{ふかんぜん}になるからね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:48"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "«هم» رو یادم می‌ره.",
+"lat": "«ham» ro yādam mire.",
+"m": "「ハム」をよく忘{わす}れちゃう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:49"
+},
+{
+"who": "G",
+"scene": 1,
+"fa": "مثلاً: «نه‌تنها زعفرون، بلکه پسته هم بخر».",
+"lat": "masalan: «na-tanhā za'farun, balke peste ham bekhar».",
+"m": "たとえば「サフランだけじゃなく、ピスタチオも買{か}いなよ」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:50"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "ها ها، چه بخوام چه نخوام، دوباره برمی‌گردم بازار!",
+"lat": "hā hā, che bekhām che nakhām, dobāre barmigardam bāzār!",
+"m": "あはは、好{す}むと好{この}まざるとにかかわらず、またバザールに戻{もど}るんだね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:51"
+},
+{
+"who": "G",
+"scene": 1,
+"fa": "دقیقاً. بریم!",
+"lat": "daghighan. berim!",
+"m": "そういうこと。行{い}こう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:52"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "نه‌تنها خوش‌رنگه",
+"text": "⟪نه‌تنها…بلکه…هم|na-tanhā…balke…ham⟫（〜だけでなく…も）。⟪هم|ham⟫を落{お}とすと文{ぶん}が不完全{ふかんぜん}に聞{き}こえます。",
+"where": "fa_p9_c1.txt:53"
+},
+{
+"line": 5,
+"frag": "چه برای خودتون، چه برای هدیه",
+"text": "⟪چه…چه…|che…che…⟫は「〜でも…でも」：⟪چهبخوامچهنخوام|chebekhāmchenakhām⟫（好{この}むと好{この}まざるとにかかわらず）。",
+"where": "fa_p9_c1.txt:54"
+}
+]
+},
+"fa79": {
+"roles": {
+"J": "ir_journalist",
+"T": "jp_res_writer"
+},
+"scenes": [
+"通信社{つうしんしゃ}の翻訳{ほんやく}デスク"
+],
+"lines": [
+{
+"who": "J",
+"scene": 0,
+"fa": "خانم یوکی، این خبر رو باید به ژاپنی ترجمه کنی. جمله‌ی اولش طولانیه.",
+"lat": "khānom yuki, in khabar ro bāyad be zhāponi tarjome koni. jomle-ye avvalesh tulāniye.",
+"m": "ユキさん、このニュースを日本語{にほんご}に訳{やく}してほしいんです。最初{さいしょ}の文{ぶん}が長{なが}くて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:59"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«وزیر امور خارجه دیروز وارد توکیو شده، با همتای ژاپنی خود دیدار کرد.»",
+"lat": "«vazir-e omur-e khāreje diruz vāred-e tokiyo shode, bā hamtā-ye zhāponi-ye khod didār kard.»",
+"m": "「外務大臣{がいむだいじん}は昨日{きのう}東京{とうきょう}に到着{とうちゃく}し、日本{にほん}の外相{がいしょう}と会談{かいだん}した。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:60"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "«شده» اینجا یعنی چی؟",
+"lat": "«shode» injā ya'ni chi?",
+"m": "ここの「ショデ」はどういう意味{いみ}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:61"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "وجه وصفیه، یعنی «شد و...». دو تا فعل با یه فاعل.",
+"lat": "vajh-e vasfiye, ya'ni «shod va...». do tā fe'l bā ye fā'el.",
+"m": "過去分詞{かこぶんし}の接続形{せつぞくけい}で、「〜して、そして」です。主語{しゅご}が同{おな}じ二{ふた}つの動詞{どうし}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:62"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "عالی. به ژاپنی چی می‌شه؟",
+"lat": "āli. be zhāponi chi mishe?",
+"m": "すばらしい。日本語{にほんご}ではどうなりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:63"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ژاپنی هم شکل «ته» داره: «توچاکو شی، کایدان شیتا».",
+"lat": "zhāponi ham shekl-e «te» dāre: «tochāku shi, kāydān shitā».",
+"m": "日本語{にほんご}にも連用形{れんようけい}があります：「到着{とうちゃく}し、会談{かいだん}した」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:64"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "این یکی چی: «رئیس‌جمهور، سخنرانی خود را به پایان رسانده، محل را ترک کرد.»",
+"lat": "in yeki chi: «ra'is-jomhur, sokhanrāni-ye khod rā be pāyān resānde, mahal rā tark kard.»",
+"m": "これはどうですか：「大統領{だいとうりょう}は演説{えんぜつ}を終{お}え、会場{かいじょう}を後{あと}にした。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:65"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«رسانده» یعنی «رساند و». پس: «انزتسو او اوئه، کایجو او آتو نی شیتا».",
+"lat": "«resānde» ya'ni «resānd va». pas: «enzetsu o oe, kāyjo o āto ni shitā».",
+"m": "「レサーンデ」は「終{お}えて」。だから「演説{えんぜつ}を終{お}え、会場{かいじょう}を後{あと}にした」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:66"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "دقیقاً. تو حرف زدن کسی این‌طوری نمی‌گه‌ها.",
+"lat": "daghighan. tu harf zadan kasi in-tori nemige-hā.",
+"m": "そのとおり。でも話{はな}すときにこんなふうに言{い}う人{ひと}はいませんよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:67"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، تو حرف زدن می‌گیم «سخنرانیشو تموم کرد و رفت».",
+"lat": "āre, tu harf zadan migim «sokhanrānisho tamum kard o raft».",
+"m": "はい、話{はな}すときは「スピーチを終{お}えて帰{かえ}った」ですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:68"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "یه نکته: فاعل دو تا فعل باید یکی باشه.",
+"lat": "ye nokte: fā'el-e do tā fe'l bāyad yeki bāshe.",
+"m": "一{ひと}つ注意{ちゅうい}：二{ふた}つの動詞{どうし}の主語{しゅご}は同{おな}じでなければなりません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:69"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی نمی‌شه بگیم «وزیر وارد شده، خبرنگارها سؤال کردن»؟",
+"lat": "ya'ni nemishe begim «vazir vāred shode, khabarnegār-hā so'āl kardan»?",
+"m": "つまり「大臣{だいじん}が到着{とうちゃく}し、記者{きしゃ}たちが質問{しつもん}した」とは言{い}えないんですね？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:70"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "نه، اون غلطه. باید بگیم «پس از ورود وزیر، خبرنگاران سؤال کردند».",
+"lat": "na, un ghalate. bāyad begim «pas az vorud-e vazir, khabarnegārān so'āl kardand».",
+"m": "ええ、それはまちがいです。「大臣{だいじん}の到着後{とうちゃくご}、記者{きしゃ}たちは質問{しつもん}した」と言{い}わないと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:71"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یادداشت کردم. این خبر چند تا وجه وصفی داره!",
+"lat": "yāddāsht kardam. in khabar chand tā vajh-e vasfi dāre!",
+"m": "メモしました。このニュース、過去分詞{かこぶんし}の接続形{せつぞくけい}がいくつもありますね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:72"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "سبک خبرگزاری‌هاست. ده تا خبر ترجمه کنی، عادت می‌کنی.",
+"lat": "sabk-e khabargozāri-hāst. dah tā khabar tarjome koni, ādat mikoni.",
+"m": "通信社{つうしんしゃ}の文体{ぶんたい}なんです。十本{じゅっぽん}訳{やく}せば慣{な}れますよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:73"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ده تا؟ امروز؟",
+"lat": "dah tā? emruz?",
+"m": "十本{じゅっぽん}？今日{きょう}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:74"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "ها ها، نه، تا آخر هفته. ولی هرچی زودتر، بهتر!",
+"lat": "hā hā, na, tā ākhar-e hafte. vali harchi zudtar, behtar!",
+"m": "あはは、いいえ、週末{しゅうまつ}までに。でも早{はや}ければ早{はや}いほどいい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:75"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چشم. اول این یکی رو تموم کرده، بعد سراغ بقیه می‌رم.",
+"lat": "cheshm. avval in yeki ro tamum karde, ba'd sorāgh-e baghiye miram.",
+"m": "わかりました。まずこれを仕上{しあ}げて、それから残{のこ}りに取{と}りかかります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:76"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "ها ها! دیدی؟ خودتم وجه وصفی گفتی!",
+"lat": "hā hā! didi? khodetam vajh-e vasfi gofti!",
+"m": "あはは！ほら？自分{じぶん}でも過去分詞{かこぶんし}の接続形{せつぞくけい}を使{つか}ったでしょう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:77"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "وارد توکیو شده",
+"text": "⟪وجهوصفی|vajh-evasfi⟫：過去分詞{かこぶんし}（⟪شده|shode⟫）で文{ぶん}をつなぎ、「〜し、…した」を表{あらわ}します。新聞{しんぶん}・通信社{つうしんしゃ}の文体{ぶんたい}です。",
+"where": "fa_p9_c1.txt:78"
+},
+{
+"line": 11,
+"frag": "فاعل دو تا فعل",
+"text": "二{ふた}つの動詞{どうし}の主語{しゅご}が同{おな}じときだけ使{つか}えます。主語{しゅご}がちがうなら⟪پساز…|pasaz…⟫などでつなぎます。",
+"where": "fa_p9_c1.txt:79"
+}
+]
+},
+"fa80": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res"
+},
+"scenes": [
+"夜{よる}、電話{でんわ}で",
+"一時間後{いちじかんご}、パーティーの玄関{げんかん}で"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "کنتا، مگه قرار نبود امشب بیای مهمونی؟",
+"lat": "kentā, mage gharār nabud emshab biyāy mehmuni?",
+"m": "ケンタ、今夜{こんや}パーティーに来{く}るはずじゃなかったっけ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:84"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ببخشید! مگه امشبه؟ فکر کردم فرداست.",
+"lat": "bebakhshid! mage emshabe? fekr kardam fardāst.",
+"m": "ごめん！え、今夜{こんや}だったの？明日{あした}だと思{おも}ってた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:85"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "مگه پیام‌منو نخوندی؟",
+"lat": "mage payām-e mano nakhundi?",
+"m": "まさか私{わたし}のメッセージ読{よ}んでないの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:86"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چرا خوندم، ولی تاریخ رو اشتباه دیدم.",
+"lat": "cherā khundam, vali tārikh ro eshtebāh didam.",
+"m": "読{よ}んだよ、でも日付{ひづけ}を見{み}まちがえた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:87"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "حالا میای؟",
+"lat": "hālā miyāy?",
+"m": "今{いま}から来{く}る？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:88"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نمی‌تونم بیام، مگر این‌که کسی منو برسونه. ماشین ندارم.",
+"lat": "nemitunam biyām, magar inke kasi mano berasune. māshin nadāram.",
+"m": "行{い}けないよ、だれかが送{おく}ってくれない限{かぎ}り。車{くるま}がないんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:89"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "مگه اسنپ نداری؟",
+"lat": "mage esnap nadāri?",
+"m": "スナップ持{も}ってないの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:90"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دارم، ولی این ساعت ترافیک وحشتناکه.",
+"lat": "dāram, vali in sā'at terāfik vahshatnāke.",
+"m": "持{も}ってるけど、この時間{じかん}は渋滞{じゅうたい}がひどいよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:91"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "مگه چند ساعت طول می‌کشه؟ نیم ساعت!",
+"lat": "mage chand sā'at tul mikeshe? nim sā'at!",
+"m": "何時間{なんじかん}もかかるわけじゃないでしょ？三十分{さんじゅっぷん}だよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:92"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه، باشه. ولی دیر می‌رسم.",
+"lat": "bāshe, bāshe. vali dir miresam.",
+"m": "わかった、わかった。でも遅{おそ}くなるよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:93"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اشکال نداره. شام دیر سرو می‌شه. مگر این‌که بخوای بازم بهونه بیاری!",
+"lat": "eshkāl nadāre. shām dir sarv mishe. magar inke bekhāy bāzam bahune biyāri!",
+"m": "大丈夫{だいじょうぶ}。夕食{ゆうしょく}は遅{おそ}く出{で}るから。また言{い}い訳{わけ}するつもりじゃなければね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:94"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، قول می‌دم میام.",
+"lat": "na, ghol midam miyām.",
+"m": "ううん、行{い}くって約束{やくそく}する。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:95"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "اومدی! مگه نگفتی نیم ساعته؟",
+"lat": "umadi! mage nagofti nim sā'ate?",
+"m": "来{き}た！三十分{さんじゅっぷん}って言{い}ってなかった？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:97"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "تو گفتی، نه من! ترافیک بود دیگه.",
+"lat": "to gofti, na man! terāfik bud dige.",
+"m": "言{い}ったのはあなたで、私{わたし}じゃないよ！渋滞{じゅうたい}だったんだって。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:98"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "ها ها، باشه. حالا بیا تو. مگه می‌شه بدون تو جشن بگیریم؟",
+"lat": "hā hā, bāshe. hālā biyā tu. mage mishe bedun-e to jashn begirim?",
+"m": "あはは、わかった。さあ入{はい}って。あなた抜{ぬ}きでお祝{いわ}いなんてできるわけないでしょ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:99"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "«مگه می‌شه» یعنی «نمی‌شه»، آره؟",
+"lat": "«mage mishe» ya'ni «nemishe», āre?",
+"m": "「マゲ・ミーシェ」は「できない」ってことだよね？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:100"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "آره، سؤال بلاغیه. جوابش معلومه: نه!",
+"lat": "āre, so'āl-e balāghiye. javābesh ma'lume: na!",
+"m": "そう、反語{はんご}だよ。答{こた}えは決{き}まってる：無理{むり}！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:101"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "پس من هم می‌گم: مگه می‌شه کیک نخورم؟",
+"lat": "pas man ham migam: mage mishe keyk nakhoram?",
+"m": "じゃあ私{わたし}も言{い}うね：ケーキを食{た}べないなんてありえる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:102"
+},
+{
+"who": "F",
+"scene": 1,
+"fa": "ها ها! بفرما، بزرگ‌ترین تیکه مال تو.",
+"lat": "hā hā! befarmā, bozorg-tarin tike māl-e to.",
+"m": "あはは！どうぞ、いちばん大{おお}きいのはあなたの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:103"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "مگه",
+"text": "文頭{ぶんとう}の⟪مگه|mage⟫（書{か}き言葉{ことば}は⟪مگر|magar⟫）は「まさか〜？」「〜じゃなかったの？」という驚{おどろ}きや非難{ひなん}をこめた疑問{ぎもん}です。",
+"where": "fa_p9_c1.txt:104"
+},
+{
+"line": 6,
+"frag": "مگر این‌که",
+"text": "⟪مگراین‌که|magarinke⟫（〜でない限{かぎ}り）のあとは接続法{せつぞくほう}：⟪مگراین‌کهکسیمنوبرسونه|magarinkekasimanoberasune⟫。",
+"where": "fa_p9_c1.txt:105"
+},
+{
+"line": 15,
+"frag": "مگه می‌شه",
+"text": "⟪مگهمی‌شه…؟|magemishe…?⟫（〜なんてありえる？）は反語{はんご}で、答{こた}えは「いいえ」に決{き}まっています。",
+"where": "fa_p9_c1.txt:106"
+}
+]
+},
+"fa81": {
+"roles": {
+"H": "ir_host_mom",
+"T": "jp_stu",
+"K": "ir_teen"
+},
+"scenes": [
+"ノウルーズの訪問{ほうもん}から帰{かえ}って"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "هاروکا جان، خسته شدی؟",
+"lat": "hārukā jān, khaste shodi?",
+"m": "ハルカちゃん、つかれた？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:111"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بس که خونه به خونه رفتیم، پاهام دیگه راه نمی‌ره!",
+"lat": "bas ke khune be khune raftim, pāhām dige rāh nemire!",
+"m": "家{いえ}から家{いえ}へとたくさん回{まわ}ったから、もう足{あし}が動{うご}かない！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:112"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "از بس شیرینی خوردم، دلم درد گرفت.",
+"lat": "az bas shirini khordam, delam dard gereft.",
+"m": "お菓子{かし}を食{た}べすぎて、おなかが痛{いた}くなった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:113"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "تقصیر خودته! گفتم این‌قدر نخور.",
+"lat": "taghsir-e khodete! goftam in-ghadr nakhor.",
+"m": "自業自得{じごうじとく}よ！そんなに食{た}べないでって言{い}ったでしょ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:114"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خونه‌ی مادربزرگ، بس که تعارف کردن، نتونستم نه بگم.",
+"lat": "khune-ye mādarbozorg, bas ke ta'ārof kardan, natunestam na begam.",
+"m": "おばあさんの家{いえ}で、あまりにすすめられたので、断{ことわ}れませんでした。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:115"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آره، مادرم بس که مهربونه، تا آدم رو سیر نکنه ول نمی‌کنه.",
+"lat": "āre, mādaram bas ke mehrabune, tā ādam ro sir nakone vel nemikone.",
+"m": "そうなの、母{はは}はやさしすぎて、おなかいっぱいにするまで帰{かえ}してくれないのよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:116"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "عمو رضا از بس جوک گفت، همه از خنده مردن!",
+"lat": "amu rezā az bas jok goft, hame az khande mordan!",
+"m": "レザーおじさんがあんまり冗談{じょうだん}を言{い}うから、みんな笑{わら}い死{じ}にしそうだった！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:117"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، من از بس خندیدم، صورتم درد می‌کنه.",
+"lat": "āre, man az bas khandidam, suratam dard mikone.",
+"m": "うん、笑{わら}いすぎて顔{かお}が痛{いた}い。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:118"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "«بس که» و «از بس» رو یاد گرفتی؟",
+"lat": "«bas ke» va «az bas» ro yād gerefti?",
+"m": "「バス・ケ」と「アズ・バス」は覚{おぼ}えた？",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:119"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره! یعنی «چون خیلی زیاد...»، و نتیجه‌ش بعدش میاد.",
+"lat": "āre! ya'ni «chon kheyli ziyād...», va natijash ba'desh miyād.",
+"m": "はい！「あまりに〜なので」で、結果{けっか}がそのあとに来{く}るんですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:120"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آفرین. مثلاً «بس که خوشگلی، همه نگاهت می‌کنن».",
+"lat": "āfarin. masalan «bas ke khoshgeli, hame negāhet mikonan».",
+"m": "えらい。たとえば「あんまりきれいだから、みんながあなたを見{み}る」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:121"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، تعارف نکنین!",
+"lat": "hā hā, ta'ārof nakonin!",
+"m": "あはは、お世辞{せじ}はやめてください！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:122"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "مامان، از بس خسته‌ام، می‌خوام همین‌جا بخوابم.",
+"lat": "māmān, az bas khaste-am, mikhām hamin-jā bekhābam.",
+"m": "ママ、つかれすぎて、ここで寝{ね}たい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:123"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "برو تو تختت! فردا هم باید بریم خونه‌ی خاله.",
+"lat": "boro tu takhtet! fardā ham bāyad berim khune-ye khāle.",
+"m": "ベッドに行{い}きなさい！明日{あした}もおばさんの家{いえ}に行{い}かなきゃいけないんだから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:124"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "فردا هم؟ ایرانی‌ها چقدر دید و بازدید دارن!",
+"lat": "fardā ham? irāni-hā cheghadr did o bāzdid dāran!",
+"m": "明日{あした}も？イランの人{ひと}は本当{ほんとう}にたくさん訪問{ほうもん}し合{あ}うんですね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:125"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "ده روز اول عید همینه. بس که فامیل زیاده!",
+"lat": "dah ruz-e avval-e eyd hamine. bas ke fāmil ziyāde!",
+"m": "新年{しんねん}の最初{さいしょ}の十日間{とおかかん}はこうなのよ。親戚{しんせき}が多{おお}すぎるから！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:126"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس امشب زود می‌خوابم تا فردا بتونم بیشتر شیرینی بخورم!",
+"lat": "pas emshab zud mikhābam tā fardā betunam bishtar shirini bekhoram!",
+"m": "じゃあ今夜{こんや}は早{はや}く寝{ね}て、明日{あした}もっとお菓子{かし}を食{た}べられるようにします！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:127"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "ها ها! از بس شکمویی، مثل من شدی!",
+"lat": "hā hā! az bas shekamuyi, mesl-e man shodi!",
+"m": "あはは！食{く}いしん坊{ぼう}すぎて、ぼくみたいになったね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:128"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "شب همه‌تون بخیر، شکموها!",
+"lat": "shab hamatun bekheyr, shekamu-hā!",
+"m": "みんなおやすみ、食{く}いしん坊{ぼう}さんたち！",
+"src": "ai",
+"ai": true,
+"where": "fa_p9_c1.txt:129"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "بس که",
+"text": "⟪بسکه|baske⟫⟪ازبس|azbas⟫（あまりに〜なので）＋理由{りゆう}、そのあとに結果{けっか}：⟪بسکهراهرفتیم،پاهامدردمی‌کنه|baskerāhraftim,pāhāmdardmikone⟫。",
+"where": "fa_p9_c1.txt:130"
+},
+{
+"line": 15,
+"frag": "دید و بازدید",
+"text": "⟪دیدوبازدید|didobāzdid⟫は、ノウルーズ（イランの新年{しんねん}）に親戚{しんせき}や友人{ゆうじん}の家{いえ}を訪{たず}ね合{あ}う習慣{しゅうかん}です。",
+"where": "fa_p9_c1.txt:131"
+}
+]
+}
+}
