@@ -625,7 +625,7 @@ class _PronLabScreenState extends State<PronLabScreen> {
         style: FilledButton.styleFrom(backgroundColor: rec ? CN.error : CN.primary, minimumSize: const Size.fromHeight(52)),
         onPressed: _phase == _Phase.analysing ? null : _toggleRecord,
         icon: Icon(rec ? Icons.stop_rounded : Icons.mic_rounded),
-        label: _txt(rec ? t.stopRec : (_phase == _Phase.done ? t.again : t.record), size: 15, w: FontWeight.w800, c: Colors.white),
+        label: _txt(rec ? t.stopRec : (_phase == _Phase.done ? t.again : t.record), size: 15, w: FontWeight.w800, c: CN.onPrimary),
       ),
       if (rec) Padding(padding: const EdgeInsets.only(top: 6), child: _txt(t.recording, size: 12.5, c: CN.textDim, align: TextAlign.center)),
     ]);
