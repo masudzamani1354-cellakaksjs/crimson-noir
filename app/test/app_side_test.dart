@@ -83,6 +83,7 @@ void main() {
     expect(find.byKey(const Key('home-feature-hiragana')), findsOneWidget);
     await t.scrollUntilVisible(find.byKey(const Key('home-feature-grammar')), 300, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('home-feature-grammar')), findsOneWidget);
+    await t.pump(const Duration(seconds: 2)); // let the entrance animations of the scrolled-in tiles finish
   });
 
   testWidgets('Japanese side home: only its own features, Japanese UI, LTR', (t) async {
@@ -107,6 +108,7 @@ void main() {
     expect(find.byKey(const Key('academy-ja-slang')), findsOneWidget);
     await t.scrollUntilVisible(find.byKey(const Key('academy-ja-study')), 300, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('academy-ja-study')), findsOneWidget);
+    await t.pump(const Duration(seconds: 2));
   });
 
   testWidgets('a route of the other side falls back to Home', (t) async {

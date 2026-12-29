@@ -76,7 +76,9 @@ class _PracticeScreenState extends State<PracticeScreen> {
   @override
   void dispose() {
     _tick?.cancel();
-    CourseStore.instanceOrNull?.addTime(_side, _total.elapsed.inSeconds);
+    // after this frame: the store notifies listeners (course home), which must not rebuild while the tree is locked
+    final store = CourseStore.instanceOrNull, side = _side, secs = _total.elapsed.inSeconds;
+    if (store != null && secs > 0) scheduleMicrotask(() => store.addTime(side, secs));
     super.dispose();
   }
 

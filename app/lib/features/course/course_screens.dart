@@ -491,7 +491,9 @@ class _LessonScreenState extends State<LessonScreen> {
   final _sw = Stopwatch()..start();
   @override
   void dispose() {
-    CourseStore.instanceOrNull?.addTime(widget.side, _sw.elapsed.inSeconds);
+    // after this frame: the store notifies listeners (course home), which must not rebuild while the tree is locked
+    final store = CourseStore.instanceOrNull, side = widget.side, secs = _sw.elapsed.inSeconds;
+    if (store != null && secs > 0) scheduleMicrotask(() => store.addTime(side, secs));
     super.dispose();
   }
 

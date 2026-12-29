@@ -49,13 +49,17 @@ class TText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ja = courseJa(context);
+    // Target text, its reading and the meaning below all hug the screen's start side (left on the Japanese side,
+    // right on the Persian side), so a Persian word on an LTR screen (or Japanese on an RTL one) is not split from
+    // its reading and meaning.
+    final align = center ? TextAlign.center : (ja ? TextAlign.left : TextAlign.right);
     final main = ja
-        ? Directionality(textDirection: TextDirection.rtl, child: Text(text, textAlign: center ? TextAlign.center : TextAlign.start, style: faStyle(size)))
-        : Directionality(textDirection: TextDirection.ltr, child: Text(text, textAlign: center ? TextAlign.center : TextAlign.start, style: JaText.style(size: size, weight: FontWeight.w700)));
+        ? Directionality(textDirection: TextDirection.rtl, child: Text(text, textAlign: align, style: faStyle(size)))
+        : Directionality(textDirection: TextDirection.ltr, child: Text(text, textAlign: align, style: JaText.style(size: size, weight: FontWeight.w700)));
     return Column(crossAxisAlignment: center ? CrossAxisAlignment.center : CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       main,
       if (showLatin && (latin ?? '').isNotEmpty)
-        Padding(padding: const EdgeInsets.only(top: 2), child: RomanText(latin!, textAlign: center ? TextAlign.center : null, style: TextStyle(fontSize: size * 0.6, color: CN.textDim, fontStyle: FontStyle.italic))),
+        Padding(padding: const EdgeInsets.only(top: 2), child: RomanText(latin!, textAlign: align, style: TextStyle(fontSize: size * 0.6, color: CN.textDim, fontStyle: FontStyle.italic))),
     ]);
   }
 }

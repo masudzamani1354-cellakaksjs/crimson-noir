@@ -47,6 +47,8 @@ SOURCES = [
 ]
 
 WP = 'https://en.wikipedia.org/wiki/'
+FI = 'https://fa.wikipedia.org/wiki/لهجه_اصفهانی (rev. 44714231)'
+FY = 'https://fa.wikipedia.org/wiki/لهجه_یزدی (rev. 45137195)'
 KH = 'https://fa.wikiquote.org/wiki/ضرب‌المثل‌های_خراسانی'
 
 DIALECTS = [
@@ -75,11 +77,36 @@ DIALECTS = [
                 dict(std='نه خورده‌ایم و نه برده‌ایم، اما ما را درد کمر گرفته است.', std_l="na khorde'im va na borde'im, ammā mā rā dard-e kamar gerefte ast.", dia='نه خوردَه نِه بُردَه مار بِگرفتَه درد گُردَه', dia_l=None,
                      m='食{た}べてもいないし持{も}って行{い}ってもいないのに、腰{こし}が痛{いた}くなった（何{なに}もしていないのに疑{うたが}われる）', src=KH)],
          sources=[KH]),
-    dict(id='isfahani', kind='dialect', title='エスファハーンの方言{ほうげん}', where='エスファハーン',
-         about='出典{しゅってん}（fa.wikiquote のエスファハーンのことわざ）には意味{いみ}や言{い}いかえが書{か}かれていないため、まだ例{れい}を入{い}れていません。推測{すいそく}で作{つく}った例{れい}は入{い}れません。', items=[],
-         sources=['https://fa.wikiquote.org/wiki/ضرب‌المثل‌های_اصفهانی']),
+    dict(id='isfahani', kind='dialect', title='エスファハーンの方言{ほうげん}', where='エスファハーン市{し}とその周辺{しゅうへん}',
+         about='メロディーのような独特{どくとく}の抑揚{よくよう}で知{し}られる方言{ほうげん}です。若{わか}い世代{せだい}では特徴{とくちょう}が弱{よわ}くなっています。例{れい}はペルシア語{ご}版{ばん}ウィキペディア「エスファハーン方言{ほうげん}」の表{ひょう}から取{と}りました（ラテン文字{もじ}は表{ひょう}の発音{はつおん}記号{きごう}を簡単{かんたん}にしたもの。記号{きごう}がない語{ご}は書{か}いていません）。',
+         sounds=['a が e に：⟪پدر|pedar⟫ → peder', 'o が u に：⟪کجا|kojā⟫ → kujja', '「〜です」⟪است|ast⟫ が -es に：⟪خورده است|khorde ast⟫ → khordes', 'エザーフェが -i になることがある：⟪درِ باغ|dar-e bāgh⟫ → dar-i bāgh'],
+         polite='地元{じもと}の人{ひと}どうしの会話{かいわ}で使{つか}います。テレビやていねいな場面{ばめん}では標準語{ひょうじゅんご}が多{おお}いです。',
+         items=[dict(std='پدر', std_l='pedar', dia='پِدِر', dia_l='peder', m='父{ちち}', note='発音{はつおん}記号{きごう} pədər', src=FI, dia_l_src=True),
+                dict(std='گنبد', std_l='gonbad', dia='گُمبِز', dia_l='gombez', m='ドーム（丸屋根{まるやね}）', note='発音{はつおん}記号{きごう} gombəz', src=FI, dia_l_src=True),
+                dict(std='نمک', std_l='namak', dia='نِمِک', dia_l='nemek', m='塩{しお}', note='発音{はつおん}記号{きごう} nəmək', src=FI, dia_l_src=True),
+                dict(std='دکان', std_l='dokkān', dia='دکون', dia_l='dokkun', m='店{みせ}', note='発音{はつおん}記号{きごう} dokku:n', src=FI, dia_l_src=True),
+                dict(std='کجا', std_l='kojā', dia='کوجا', dia_l='kujja', m='どこ', note='発音{はつおん}記号{きごう} ku:dʒʒa', src=FI, dia_l_src=True),
+                dict(std='مغازه', std_l='maghāze', dia='مُغازه', dia_l='moghaze', m='店{みせ}、商店{しょうてん}', note='発音{はつおん}記号{きごう} moqaze', src=FI, dia_l_src=True),
+                dict(std='خورده است', std_l='khorde ast', dia='خوردِس', dia_l='khordes', m='食{た}べた（食{た}べてしまった）', note='発音{はつおん}記号{きごう} xordəs', src=FI, dia_l_src=True),
+                dict(std='چه خبر است؟', std_l='che khabar ast?', dia='چه خَبِرِس؟', dia_l='che khaberes?', m='どうしたの？・何{なに}かあった？', note='発音{はつおん}記号{きごう} tʃe xæberəs', src=FI, dia_l_src=True),
+                dict(std='رفته‌ای', std_l="rafte'i", dia='رفتِیْ', dia_l='raftey', m='（きみは）行{い}ったことがある・行{い}ってしまった', note='発音{はつおん}記号{きごう} ræftey', src=FI, dia_l_src=True),
+                dict(std='درِ باغ', std_l='dar-e bāgh', dia='دری باغ', dia_l='dar-i bagh', m='庭{にわ}の門{もん}', note='発音{はつおん}記号{きごう} dær-i: baq', src=FI, dia_l_src=True),
+                dict(std='بخوان', std_l='bekhān', dia='بوخون', dia_l=None, m='読{よ}んで（命令{めいれい}）', note='命令形{めいれいけい}の be- が bu- になる', src=FI),
+                dict(std='بچه‌ها', std_l='bachchehā', dia='بِچا', dia_l=None, m='子{こ}どもたち', note='複数{ふくすう}の -hā が -ā になる', src=FI)],
+         sources=[FI]),
     dict(id='shirazi', kind='dialect', title='シーラーズの方言{ほうげん}', where='シーラーズ', about='確{たし}かな出典{しゅってん}をまだ読{よ}んでいないため、例{れい}はありません（推測{すいそく}しません）。', items=[], sources=[]),
-    dict(id='yazdi', kind='dialect', title='ヤズドの方言{ほうげん}', where='ヤズド', about='確{たし}かな出典{しゅってん}をまだ読{よ}んでいないため、例{れい}はありません（推測{すいそく}しません）。', items=[], sources=[]),
+    dict(id='yazdi', kind='dialect', title='ヤズドの方言{ほうげん}', where='ヤズド州{しゅう}（ヤズド・タフト・メイボド・アルダカーンなど）',
+         about='アラビア語{ご}の影響{えいきょう}が少{すく}なく、古{ふる}い語{ご}が残{のこ}っている方言{ほうげん}です。例{れい}はペルシア語{ご}版{ばん}ウィキペディア「ヤズド方言{ほうげん}」の語彙表{ごいひょう}から取{と}りました（ラテン文字{もじ}は表{ひょう}の書{か}き方{かた}のまま。ゾロアスター教徒{きょうと}の言葉{ことば}は別{べつ}の言語{げんご}です）。',
+         polite='地元{じもと}の家族{かぞく}や友{とも}だちとの会話{かいわ}で使{つか}います。',
+         items=[dict(std='قند', std_l='ghand', dia='قن', dia_l='Ghan', m='角砂糖{かくざとう}', src=FY, dia_l_src=True),
+                dict(std='شام', std_l='shām', dia='شوم', dia_l='Shom', m='夕食{ゆうしょく}', src=FY, dia_l_src=True),
+                dict(std='دیگر', std_l='digar', dia='دیه', dia_l='Dya', m='ほかの、もう', src=FY, dia_l_src=True),
+                dict(std='بجنب', std_l='bejonb', dia='بِجُم', dia_l='Bejum', m='急{いそ}いで・動{うご}いて（命令{めいれい}）', src=FY, dia_l_src=True),
+                dict(std='کنار', std_l='kenār', dia='کَش', dia_l='Kash', m='そば、わき', src=FY, dia_l_src=True),
+                dict(std='استخر', std_l='estakhr', dia='اِسَخ', dia_l='Esakh', m='プール、池{いけ}', src=FY, dia_l_src=True),
+                dict(std='بزغاله', std_l='bozghāle', dia='کَهره', dia_l='Kahrae', m='子{こ}ヤギ', src=FY, dia_l_src=True),
+                dict(std='خوب', std_l='khub', dia='خَش', dia_l=None, m='よい', note='⟪خوش|khosh⟫ から変{か}わった形{かたち}', src=FY)],
+         sources=[FY]),
     dict(id='kermani', kind='dialect', title='ケルマーンの方言{ほうげん}', where='ケルマーン', about='確{たし}かな出典{しゅってん}をまだ読{よ}んでいないため、例{れい}はありません（推測{すいそく}しません）。', items=[], sources=[]),
     dict(id='gilaki', kind='language', title='ギラキ語{ご}', where='カスピ海{かい}沿岸{えんがん}のギーラーン州{しゅう}',
          about='ペルシア語{ご}の方言{ほうげん}ではなく、別{べつ}の言語{げんご}です（北西{ほくせい}イラン語群{ごぐん}のカスピ海{かい}グループ）。レッスンは作成中{さくせいちゅう}です。', items=[], sources=[WP + 'Gilaki_language']),
