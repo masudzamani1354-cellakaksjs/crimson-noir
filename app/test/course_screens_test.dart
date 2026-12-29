@@ -37,6 +37,20 @@ Future<void> frames(WidgetTester t, [int n = 12]) async {
   }
 }
 
+/// Scrolls the screen on top until [f] is built, then brings it to the middle (lazy lists build only what is shown).
+Future<void> reveal(WidgetTester t, Finder f) async {
+  for (var i = 0; i < 40 && f.evaluate().isEmpty; i++) {
+    final sc = find.byType(Scrollable).hitTestable();
+    if (sc.evaluate().isEmpty) break;
+    await t.drag(sc.last, const Offset(0, -300), warnIfMissed: false);
+    await frames(t, 2);
+  }
+  if (f.evaluate().isNotEmpty) {
+    unawaited(Scrollable.ensureVisible(t.element(f.first), alignment: 0.4));
+    await frames(t, 3);
+  }
+}
+
 void main() {
   final shots = Platform.environment['CN_SCREENSHOTS'] == '1';
   final dir = Platform.environment['CN_SHOTS_DIR'] ?? 'build/course_shots';
@@ -133,15 +147,12 @@ void main() {
         await save(t, '${tagSide}_phone_${tag}_2_course');
         // lesson
         final first = p.lessons.firstWhere((l) => l.words.any((w) => w.image != null));
-        await t.scrollUntilVisible(find.byKey(Key('lesson-${first.id}')), 300, scrollable: find.byType(Scrollable).first);
-        // bring it to the middle (scrollUntilVisible may leave it under the bottom bar)
-        unawaited(Scrollable.ensureVisible(t.element(find.byKey(Key('lesson-${first.id}'))), alignment: 0.4));
-        await frames(t, 4);
+        await reveal(t, find.byKey(Key('lesson-${first.id}')));
         await t.tap(find.byKey(Key('lesson-${first.id}')));
         await frames(t, 14);
         expect(find.byKey(const Key('lesson-explain')), findsOneWidget);
         await save(t, '${tagSide}_phone_${tag}_3_lesson');
-        await t.scrollUntilVisible(find.byKey(const Key('lesson-words')), 300, scrollable: find.byType(Scrollable).last);
+        await reveal(t, find.byKey(const Key('lesson-words')));
         await frames(t, 4);
         await save(t, '${tagSide}_phone_${tag}_3b_words');
         // practice: answer the first question → logged
@@ -171,10 +182,12 @@ void main() {
         await frames(t, 8);
         unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => AnalysisScreen(pack: p, side: side, maxAge: 14))));
         await frames(t, 14);
-        expect(find.byKey(const Key('finding-listening')), findsOneWidget);
+        await reveal(t, find.byKey(const Key('finding-grammar')));
         expect(find.byKey(const Key('finding-grammar')), findsOneWidget);
+        await reveal(t, find.byKey(const Key('finding-listening')));
+        expect(find.byKey(const Key('finding-listening')), findsOneWidget);
         await save(t, '${tagSide}_phone_${tag}_5_analysis');
-        await t.scrollUntilVisible(find.byKey(const Key('fix-listening')), 300, scrollable: find.byType(Scrollable).last);
+        await reveal(t, find.byKey(const Key('fix-listening')));
         await t.tap(find.byKey(const Key('fix-listening')));
         await frames(t, 14);
         expect(find.byKey(const Key('remedial-start')), findsOneWidget);
@@ -199,7 +212,8 @@ void main() {
       final nav = Navigator.of(t.element(find.byType(Scaffold).last));
       unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => LessonScreen(pack: p, lesson: l, side: side, maxAge: 18))));
       await frames(t, 12);
-      await t.scrollUntilVisible(find.byKey(Key('sens-${l.sens.first.id}')), 300, scrollable: find.byType(Scrollable).last);
+      await reveal(t, find.byKey(Key('sens-${l.sens.first.id}')));
+      expect(find.byKey(Key('sens-${l.sens.first.id}')), findsOneWidget);
       await frames(t, 4);
       expect(find.textContaining(ja ? '5' : '۵'), findsWidgets);
       await save(t, '${tagSide}_phone_dark_8_sensitive');
