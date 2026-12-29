@@ -16,6 +16,7 @@ Sources (written by people, in their own words, from the recorded sources in eac
   data/cooking/sources.json   per-recipe source URLs (Wikipedia articles in the dish's own language and English, the
                               Japanese government MAFF「うちの郷土料理」page when the recipe follows it).
 
+A file may start with `added: YYYY-MM-DD` (when its recipes were added; default 2026-12-29) → the «جدید / 新» badge.
 Recipe block format (one block per recipe, '#' lines are comments):
   @ id | sweet|dish | native name | reading (kana for Japanese, Latin for Persian) | name in the reader's language |
       servings | total minutes | difficulty 1-3 | flags (veg, pork, alc)
@@ -47,6 +48,7 @@ UNITS = {'g', 'ml', 'pc', 'tbsp', 'tsp', 'pinch', 'bunch'}
 ALLERGENS = {'wheat', 'egg', 'soy', 'sesame', 'nuts', 'peanut', 'dairy', 'fish', 'shellfish'}
 FLAGS = {'veg', 'pork', 'alc'}
 CATS = {'sweet', 'dish'}
+PACK_VERSION = 2  # bump on every content change (LearnPacks server updates compare `version`); v2 2026-12-30: ~100 per category
 NEW_DATE = '2026-12-29'  # first release of the section: everything is «جدید / 新» for kNewDays in the app
 
 KANA = re.compile(r'^[\u3040-\u309f\u30a0-\u30ffー・]+$')
@@ -58,6 +60,7 @@ FA_CHAR = re.compile(r'[\u0600-\u06ff]')
 
 def parse_file(path):
     recs, cur, errs = [], None, []
+    added = NEW_DATE  # a file may start with `added: YYYY-MM-DD` (date its recipes were added → «جدید / 新» badge)
     for n, raw in enumerate(open(path, encoding='utf-8'), 1):
         line = raw.rstrip('\n')
         if not line.strip() or line.startswith('#'):
@@ -70,7 +73,7 @@ def parse_file(path):
                 continue
             parts += [''] * (9 - len(parts))
             rid, cat, native, reading, local, serves, mins, diff, flags = parts[:9]
-            cur = dict(id=rid, cat=cat, native=native, reading=reading, local=local, where=where,
+            cur = dict(id=rid, cat=cat, native=native, reading=reading, local=local, where=where, added=added,
                        flags=set(flags.split()), about='', ing=[], steps=[], tips=[], subs=[], alc='', halal='',
                        alg=[], src=[])
             try:
@@ -78,6 +81,11 @@ def parse_file(path):
             except ValueError:
                 errs.append(f'{where}: servings/minutes/difficulty must be integers')
             recs.append(cur)
+            continue
+        if cur is None and line.startswith('added:'):
+            added = line.partition(':')[2].strip()
+            if not re.fullmatch(r'\d{4}-\d{2}-\d{2}', added):
+                errs.append(f'{where}: added must be YYYY-MM-DD')
             continue
         if cur is None:
             errs.append(f'{where}: line before the first @ header')
@@ -473,7 +481,7 @@ def build(side, recs, photos, sources, rb):
             'tips': [R(t) for t in r['tips']],
             'subs': [{'item': R(s['item']), 'use': R(s['use'])} for s in r['subs']],
             'sources': src,
-            'added': NEW_DATE,
+            'added': r['added'],
         }
         if r['alc']:
             it['alcohol_note'] = R(r['alc'])
@@ -497,10 +505,10 @@ def pack(side, items):
     ja = side == 'ja'
     body = json.dumps(items, ensure_ascii=False, sort_keys=True)
     return {
-        'version': 1,
+        'version': PACK_VERSION,
         'side': side,
         'cuisine': 'jp' if side == 'fa' else 'ir',
-        'updated': NEW_DATE,
+        'updated': max(i['added'] for i in items),
         'src_sha256': hashlib.sha256(body.encode()).hexdigest(),
         'title': 'イラン料理《りょうり》' if ja else 'آشپزی ژاپنی',
         'cats': [
