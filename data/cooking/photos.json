@@ -1450,6 +1450,17 @@
   "page": "https://commons.wikimedia.org/wiki/File:Shabu-shabu-01.jpg",
   "thumb": "assets/cooking/shabu_shabu.webp"
  },
+ "shami": {
+  "author": "Simin62",
+  "cropped": "only the shami plate is used (the original photo also shows a person); no full-size download",
+  "cx": 0.5,
+  "cy": 0.5,
+  "file": "File:Abtin3-1403.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Abtin3-1403.jpg",
+  "thumb": "assets/cooking/shami.webp"
+ },
  "shioyaki": {
   "author": "RuinDig/Yuki Uchida",
   "file": "File:焼き鮭---2024-03-05.jpg",
