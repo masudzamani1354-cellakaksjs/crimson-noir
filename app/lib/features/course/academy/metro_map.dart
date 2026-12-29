@@ -9,16 +9,15 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/theme.dart';
+import '../../../app/themes/metro_colors.dart';
 import '../../../core/widgets/cn_widgets.dart';
 import '../course_model.dart';
 import '../course_widgets.dart';
 import 'lesson_states.dart';
 
-const _tokyoColors = [Color(0xFFF39700), Color(0xFFE60012), Color(0xFF00A7DB), Color(0xFF009944), Color(0xFF8F76D6), Color(0xFFC1A470), Color(0xFF00ADA9), Color(0xFF9C5E31)];
-const _tehranColors = [Color(0xFFE0001B), Color(0xFF2B3990), Color(0xFF3FA9E0), Color(0xFFE8B800), Color(0xFF00A650), Color(0xFFEF5BA1), Color(0xFF8E2C8E)];
 
 /// Line colour of level [i] for a side ([tokyo] = Persian side).
-Color lineColor(int i, {required bool tokyo}) => (tokyo ? _tokyoColors : _tehranColors)[i % (tokyo ? _tokyoColors.length : _tehranColors.length)];
+Color lineColor(int i, {required bool tokyo}) => (tokyo ? MetroColors.tokyo : MetroColors.tehran)[i % (tokyo ? MetroColors.tokyo.length : MetroColors.tehran.length)];
 
 /// What the map needs to know about one lesson.
 class StationInfo {
@@ -50,12 +49,12 @@ class LineBadge extends StatelessWidget {
       padding: tokyo ? const EdgeInsets.symmetric(horizontal: 8) : EdgeInsets.zero,
       alignment: Alignment.center,
       decoration: tokyo
-          ? BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(size * 0.3), border: Border.all(color: c, width: size * 0.14))
+          ? BoxDecoration(color: MetroColors.sign, borderRadius: BorderRadius.circular(size * 0.3), border: Border.all(color: c, width: size * 0.14))
           : BoxDecoration(color: c, shape: BoxShape.circle),
       child: Text(
         tokyo ? level.id : '${level.index + 1}',
         textDirection: TextDirection.ltr,
-        style: TextStyle(fontSize: size * 0.4, fontWeight: FontWeight.w900, color: tokyo ? const Color(0xFF222222) : Colors.white, height: 1),
+        style: TextStyle(fontSize: size * 0.4, fontWeight: FontWeight.w900, color: tokyo ? MetroColors.ink : MetroColors.sign, height: 1),
       ),
     );
   }
@@ -200,9 +199,9 @@ class _Code extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
         decoration: tokyo
-            ? BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(6), border: Border.all(color: color, width: 2))
+            ? BoxDecoration(color: MetroColors.sign, borderRadius: BorderRadius.circular(6), border: Border.all(color: color, width: 2))
             : BoxDecoration(color: color, borderRadius: BorderRadius.circular(10)),
-        child: Text(code, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: tokyo ? const Color(0xFF222222) : Colors.white, height: 1.2)),
+        child: Text(code, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w900, color: tokyo ? MetroColors.ink : MetroColors.sign, height: 1.2)),
       );
 }
 
@@ -240,8 +239,8 @@ class _Marker extends StatelessWidget {
     final id = info.lesson.id;
     final filled = s == StationState.done || s == StationState.mastered;
     final ring = s == StationState.locked ? CN.textFaint : (s == StationState.needsReview ? CN.errorText : color);
-    final bg = tokyo ? (filled ? color : Colors.white) : (filled || s == StationState.inProgress ? color : Colors.white);
-    final fg = filled || (!tokyo && s == StationState.inProgress) ? Colors.white : const Color(0xFF333333);
+    final bg = tokyo ? (filled ? color : MetroColors.sign) : (filled || s == StationState.inProgress ? color : MetroColors.sign);
+    final fg = filled || (!tokyo && s == StationState.inProgress) ? MetroColors.sign : MetroColors.inkSoft;
     final icon = switch (s) {
       StationState.locked => Icon(Icons.lock_rounded, key: Key('locked-$id'), size: 16, color: CN.textFaint),
       StationState.done => Icon(Icons.check_rounded, size: 18, color: fg),
@@ -258,7 +257,7 @@ class _Marker extends StatelessWidget {
       decoration: BoxDecoration(shape: BoxShape.circle, color: s == StationState.locked ? CN.surfaceHigh : bg, border: Border.all(color: ring, width: tokyo ? 5 : 3)),
       child: tokyo || s == StationState.locked || filled || s == StationState.needsReview || s == StationState.inProgress
           ? icon
-          : Container(width: 12, height: 12, decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle), child: null),
+          : Container(width: 12, height: 12, decoration: const BoxDecoration(color: MetroColors.sign, shape: BoxShape.circle), child: null),
     );
     if (!current) return marker;
     // "you are here": a static outer ring (no looping animation, so reduced motion and slow phones are fine)
