@@ -103,6 +103,10 @@ void main() {
       expect(AsrEvents.parse('[{"type":"eou","at":1,"p":0.3}]').endOfTurn, isFalse);
       expect(joinAsrWords(const [AsrWord('今日は', 0, 1), AsrWord('天気', 1, 2)], 'ja'), '今日は天気');
       expect(joinAsrWords(const [AsrWord('いい天気ですね。', 0, 1), AsrWord('.', 1, 2)], 'ja'), 'いい天気ですね。');
+      // the stop inside one token (the mic path's «ね。.»), and a Persian «...» left alone
+      expect(joinAsrWords(const [AsrWord('いい天気ですね。.', 0, 1)], 'ja'), 'いい天気ですね。');
+      expect(joinAsrWords(const [AsrWord('ですね', 0, 1), AsrWord('。.', 1, 2)], 'ja'), 'ですね。');
+      expect(joinAsrWords(const [AsrWord('خوب', 0, 1), AsrWord('است...', 1, 2)], 'fa'), 'خوب است...');
       expect(joinAsrWords(const [AsrWord('سلام.', 0, 1), AsrWord('امروز', 1, 2), AsrWord('\n', 2, 2)], 'fa'), 'سلام. امروز');
     });
 

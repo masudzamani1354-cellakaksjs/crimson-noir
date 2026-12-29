@@ -63,8 +63,14 @@ String joinAsrWords(Iterable<AsrWord> words, String lang) {
     if (parts.isNotEmpty && RegExp(r'^[.。!?！？؟]+$').hasMatch(t) && RegExp(r'[.。!?！？؟]$').hasMatch(parts.last)) continue;
     parts.add(t);
   }
-  return lang == 'ja' ? parts.join() : parts.join(' ');
+  final text = lang == 'ja' ? parts.join() : parts.join(' ');
+  // …and inside one word too: the model can emit «ね。.» as a single token (the live/mic path in CI did)
+  return text.replaceAllMapped(_doubleStop, (m) => m[1]!);
 }
+
+/// A sentence end (。！？؟ ! ?) followed by more stops (. ． 。): the extra ones are dropped. A Persian/Latin «...» is
+/// left alone (it starts with «.», not a sentence end).
+final _doubleStop = RegExp(r'([。！？؟!?])[.．。]+');
 
 class TinyAsrException implements Exception {
   TinyAsrException(this.message);
