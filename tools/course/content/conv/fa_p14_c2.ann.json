@@ -1,0 +1,997 @@
+{
+"fa100": {
+"roles": {
+"Q": "ir_poet",
+"F": "ir_friend",
+"T": "jp_res_writer"
+},
+"scenes": [
+"文学{ぶんがく}カフェ、詩{し}の夜{よる}"
+],
+"lines": [
+{
+"who": "Q",
+"scene": 0,
+"fa": "امشب درباره‌ی ایهام حرف می‌زنیم: یه کلمه، دو معنی، هر دو درست.",
+"lat": "emshab darbāre-ye ihām harf mizanim: ye kalame, do ma'ni, har do dorost.",
+"m": "今夜{こんや}は「イーハーム（掛詞{かけことば}）」について話{はな}します：一{ひと}つの言葉{ことば}に二{ふた}つの意味{いみ}、どちらも正{ただ}しい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:7"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثل «کاکه‌کوتوبا» تو شعر ژاپنی!",
+"lat": "mesl-e «kākekotobā» tu she'r-e zhāponi!",
+"m": "和歌{わか}の「掛詞{かけことば}」みたいですね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:8"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "دقیقاً. مثلاً کلمه‌ی «شیرین». هم یعنی شیرین، مثل قند، هم اسم معشوقه‌ی خسرو.",
+"lat": "daghighan. masalan kalame-ye «shirin». ham ya'ni shirin, mesl-e ghand, ham esm-e ma'shughe-ye khosrow.",
+"m": "そのとおり。たとえば「シーリーン」という言葉{ことば}。砂糖{さとう}のように「甘{あま}い」という意味{いみ}と、ホスローの恋人{こいびと}の名前{なまえ}の両方{りょうほう}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس وقتی شاعر می‌گه «لب شیرین»، دو تا معنی داره؟",
+"lat": "pas vaghti shā'er mige «lab-e shirin», do tā ma'ni dāre?",
+"m": "じゃあ詩人{しじん}が「シーリーンの唇{くちびる}」と言{い}うと、二{ふた}つの意味{いみ}があるんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:10"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "بله: لب شیرین، یا لب شیرینِ داستان. خواننده باید هر دو رو حس کنه.",
+"lat": "bale: lab-e shirin, yā lab-e shirin-e dāstān. khānande bāyad har do ro hes kone.",
+"m": "ええ：甘{あま}い唇{くちびる}、あるいは物語{ものがたり}のシーリーンの唇{くちびる}。読者{どくしゃ}は両方{りょうほう}を感{かん}じ取{と}らないといけません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:11"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "تو زندگی روزمره هم جناس زیاده. مثلاً «شیر»!",
+"lat": "tu zendegi-ye ruzmarre ham jenās ziyāde. masalan «shir»!",
+"m": "日常{にちじょう}生活{せいかつ}にもしゃれはいっぱいあるよ。たとえば「シール」！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:12"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "شیر: شیرِ آب، شیرِ گاو، شیرِ جنگل!",
+"lat": "shir: shir-e āb, shir-e gāv, shir-e jangal!",
+"m": "シール：蛇口{じゃぐち}、牛乳{ぎゅうにゅう}、ライオン！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:13"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "یه جوک قدیمی: «شیر رو باز کردم، شیر اومد بیرون، از ترس فرار کردم!»",
+"lat": "ye jok-e ghadimi: «shir ro bāz kardam, shir umad birun, az tars farār kardam!»",
+"m": "昔{むかし}のジョーク：「シール（蛇口{じゃぐち}）をひねったら、シール（ライオン）が出{で}てきて、こわくて逃{に}げた！」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:14"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها! ولی بچه‌ها حتماً فکر می‌کنن شیر گاو اومده.",
+"lat": "hā hā! vali bachche-hā hatman fekr mikonan shir-e gāv umade.",
+"m": "あはは！でも子{こ}どもはきっと牛乳{ぎゅうにゅう}が出{で}てきたと思{おも}うでしょうね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:15"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "همین بازی ذهنه. حافظ استاد این کار بود. «مست» تو شعرش هم یعنی مست شراب، هم مست عشق خدا.",
+"lat": "hamin bāzi-ye zehne. hāfez ostād-e in kār bud. «mast» tu she'resh ham ya'ni mast-e sharāb, ham mast-e eshgh-e khodā.",
+"m": "それが頭{あたま}の遊{あそ}びです。ハーフェズはその名人{めいじん}でした。彼{かれ}の詩{し}の「マスト（酔{よ}った）」は、酒{さけ}に酔{よ}うことでもあり、神{かみ}への愛{あい}に酔{よ}うことでもあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:16"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ترجمه‌ی ایهام غیرممکنه!",
+"lat": "tarjome-ye ihām gheyr-e momkene!",
+"m": "掛詞{かけことば}を訳{やく}すのは不可能{ふかのう}です！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:17"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "تقریباً. باید یکی رو انتخاب کنی و اون یکی رو تو پانویس بگی.",
+"lat": "taghriban. bāyad yeki ro entekhāb koni va un yeki ro tu pānevis begi.",
+"m": "ほとんどね。どちらかを選{えら}んで、もう一方{いっぽう}は脚注{きゃくちゅう}で説明{せつめい}するしかありません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:18"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "یه جناس معروف دیگه: «دیر اومدی، دیر شد». «دیر» هم یعنی دیرهنگام، هم یعنی صومعه!",
+"lat": "ye jenās-e ma'ruf-e dige: «dir umadi, dir shod». «dir» ham ya'ni dir-hengām, ham ya'ni sowme'e!",
+"m": "もう一{ひと}つ有名{ゆうめい}なしゃれ：「ディール」は「遅{おそ}い」と、古{ふる}い言葉{ことば}で「修道院{しゅうどういん}」の両方{りょうほう}！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:19"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "صومعه؟ این دیگه خیلی ادبیه.",
+"lat": "sowme'e? in dige kheyli adabiye.",
+"m": "修道院{しゅうどういん}？それはずいぶん文学的{ぶんがくてき}ですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:20"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "آره، تو شعر کلاسیک «دیر مغان» زیاد میاد.",
+"lat": "āre, tu she'r-e kelāsik «deyr-e moghān» ziyād miyād.",
+"m": "ええ、古典{こてん}の詩{し}には「デイレ・モガーン（ゾロアスター教徒{きょうと}の僧院{そういん}＝酒場{さかば}）」がよく出{で}てきます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:21"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس «دیر» تو شعر دو جور خونده می‌شه؟",
+"lat": "pas «dir» tu she'r do jur khunde mishe?",
+"m": "じゃあ詩{し}の中{なか}の「دیر」は二通{ふたとお}りに読{よ}めるんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:22"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "آره، «دیر» با «ی» کشیده یعنی دیرهنگام، «دَیر» یعنی صومعه. نوشتنش یکیه.",
+"lat": "āre, «dir» bā «ye»-ye keshide ya'ni dir-hengām, «deyr» ya'ni sowme'e. neveshtanesh yekiye.",
+"m": "ええ、長{なが}い「イー」で読{よ}むと「遅{おそ}い」、「デイル」と読{よ}むと「修道院{しゅうどういん}」。書{か}くと同{おな}じです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:23"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "فارسی بدون حرکت، خودش یه ایهام بزرگه!",
+"lat": "fārsi bedun-e harakat, khodesh ye ihām-e bozorge!",
+"m": "母音{ぼいん}記号{きごう}のないペルシア語{ご}は、それ自体{じたい}が大{おお}きな掛詞{かけことば}ですね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:24"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "ها ها! این بهترین جمله‌ی امشب بود.",
+"lat": "hā hā! in behtarin jomle-ye emshab bud.",
+"m": "あはは！今夜{こんや}いちばんの名言{めいげん}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:25"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "باید روی تخته بنویسیمش!",
+"lat": "bāyad ru-ye takhte benevisimesh!",
+"m": "黒板{こくばん}に書{か}いておかなきゃ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:26"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ولی بدون حرکت بنویسین، که دو معنی داشته باشه!",
+"lat": "vali bedun-e harakat benevisin, ke do ma'ni dāshte bāshe!",
+"m": "でも母音{ぼいん}記号{きごう}なしで書{か}いてくださいね、二{ふた}つの意味{いみ}になるように！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:27"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "شیرین",
+"text": "⟪ایهام|ihām⟫の代表例{だいひょうれい}：⟪شیرین|shirin⟫は「甘{あま}い」と、ニザーミーの物語{ものがたり}『ホスローとシーリーン』の主人公{しゅじんこう}の名前{なまえ}の両方{りょうほう}を指{さ}します。",
+"where": "fa_p14_c2.txt:28"
+},
+{
+"line": 17,
+"frag": "دَیر",
+"text": "短母音{たんぼいん}を書{か}かないペルシア語{ご}では、⟪دیر|dir⟫（遅{おそ}い）と⟪دیر|deyr⟫（修道院{しゅうどういん}）のように、同{おな}じつづりで読{よ}みも意味{いみ}もちがう言葉{ことば}が生{う}まれます。",
+"where": "fa_p14_c2.txt:29"
+}
+]
+},
+"fa101": {
+"roles": {
+"F": "ir_friend",
+"F2": "ir_friend2",
+"T": "jp_stu"
+},
+"scenes": [
+"友達{ともだち}の家{いえ}、イラン映画{えいが}の上映会{じょうえいかい}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "هاروکا، این صحنه رو گوش کن. دعوای دو تا برادره.",
+"lat": "hārukā, in sahne ro gush kon. da'vā-ye do tā barādare.",
+"m": "ハルカ、この場面{ばめん}を聞{き}いて。兄弟{きょうだい}げんかなんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:34"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "(فیلم) «بابا ول کن! چی می‌گی تو؟ کی گفته من بردمش؟»",
+"lat": "(film) «bābā vel kon! chi migi to? ki gofte man bordamesh?»",
+"m": "（映画{えいが}）「もう、ほっといてくれよ！何{なに}言{い}ってんだよ？だれがおれが持{も}っていったって言{い}った？」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:35"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خیلی تند بود! «بابا» یعنی پدرش؟",
+"lat": "kheyli tond bud! «bābā» ya'ni pedaresh?",
+"m": "すごく速{はや}かった！「バーバー」はお父{とう}さんのこと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:36"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "نه، اینجا «بابا» یعنی «ای بابا»، عصبانیت. با برادرش حرف می‌زنه.",
+"lat": "na, injā «bābā» ya'ni «ey bābā», asabāniyat. bā barādaresh harf mizane.",
+"m": "ううん、ここの「バーバー」は「もう！」っていういらだち。お兄{にい}さんと話{はな}してるんだよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:37"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«ول کن» یعنی ولش کن؟",
+"lat": "«vel kon» ya'ni velesh kon?",
+"m": "「ヴェル・コン」は「放{はな}して」？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:38"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "یعنی «دست از سرم بردار». خیلی رایجه.",
+"lat": "ya'ni «dast az saram bardār». kheyli rāyeje.",
+"m": "「ほっといて」って意味{いみ}。すごくよく使{つか}う。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:39"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "(فیلم) «نه که نبردی! پس کجاست؟ خودش پا درآورد رفت؟»",
+"lat": "(film) «na ke nabordi! pas kojāst? khodesh pā dar-āvord raft?»",
+"m": "（映画{えいが}）「持{も}っていってないって？じゃあどこにあるんだ？自分{じぶん}で足{あし}が生{は}えて出{で}ていったのか？」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:40"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«پا درآورد»؟",
+"lat": "«pā dar-āvord»?",
+"m": "「パー・ダルアーヴァルド」？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:41"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "طعنه‌ست. یعنی «خودش راه افتاد؟» یعنی «دروغ نگو».",
+"lat": "ta'ne-st. ya'ni «khodesh rāh oftād?» ya'ni «dorugh nagu».",
+"m": "皮肉{ひにく}だよ。「ひとりでに歩{ある}き出{だ}したのか？」つまり「うそをつくな」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:42"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "زیرنویس نوشته «لطفاً صادق باشید». هیچ ربطی نداره!",
+"lat": "zir-nevis nevesht-e «lotfan sādegh bāshid». hich rabti nadāre!",
+"m": "字幕{じまく}には「正直{しょうじき}に言{い}ってください」って書{か}いてある。全然{ぜんぜん}ちがう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:43"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ها ها، زیرنویسا همیشه کتابی و مؤدبن.",
+"lat": "hā hā, zir-nevisā hamishe ketābi o mo'addaban.",
+"m": "あはは、字幕{じまく}はいつも書{か}き言葉{ことば}でお行儀{ぎょうぎ}がいいんだよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:44"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "(فیلم) «اصلاً به تو چه؟ مگه مال توئه؟»",
+"lat": "(film) «aslan be to che? mage māl-e to-e?»",
+"m": "（映画{えいが}）「そもそもおまえに関係{かんけい}ないだろ？おまえのものかよ？」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:45"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«به تو چه» یعنی «به تو ربطی نداره»؟",
+"lat": "«be to che» ya'ni «be to rabti nadāre»?",
+"m": "「ベ・トー・チェ」は「あなたには関係{かんけい}ない」？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:46"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، یه کم بی‌ادبانه‌ست. به بزرگ‌ترها نگو.",
+"lat": "āre, ye kam bi-adabāne-st. be bozorg-tar-hā nagu.",
+"m": "うん、ちょっと失礼{しつれい}。目上{めうえ}の人{ひと}には言{い}わないで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:47"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو این فیلم همه «تو» می‌گن، هیچ‌کس «شما» نمی‌گه.",
+"lat": "tu in film hame «to» migan, hich-kas «shomā» nemige.",
+"m": "この映画{えいが}ではみんな「トー（おまえ）」で、だれも「ショマー（あなた）」を使{つか}わない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:48"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "چون دعوای خانوادگیه. تو دعوا هیچ‌کس تعارف نمی‌کنه!",
+"lat": "chon da'vā-ye khānevādegiye. tu da'vā hich-kas ta'ārof nemikone!",
+"m": "家族{かぞく}げんかだからね。けんかでタアーロフする人{ひと}はいないよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:49"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "(فیلم) «خیلی خب، باشه، من بردم. حالا چی؟ می‌خوای بکشیم؟»",
+"lat": "(film) «kheyli khob, bāshe, man bordam. hālā chi? mikhāy bokoshim?»",
+"m": "（映画{えいが}）「わかったよ、そうだよ、おれが持{も}っていった。で、なんだ？おれを殺{ころ}す気{き}か？」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:50"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«بکشیم» یعنی «منو بکشی»؟",
+"lat": "«bokoshim» ya'ni «mano bokoshi»?",
+"m": "「ボコシム」は「私{わたし}を殺{ころ}す」？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:51"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "آره، «بکشی» و «م». «م» آخرش یعنی «منو». ولی منظورش واقعاً کشتن نیست، اغراقه!",
+"lat": "āre, «bokoshi» va «m». «m» ākharesh ya'ni «mano». vali manzuresh vāghe'an koshtan nist, eghrāghe!",
+"m": "うん、「ボコシー」＋「ム」。最後{さいご}の「ム」が「私{わたし}を」。でも本当{ほんとう}に殺{ころ}すって意味{いみ}じゃなくて、大{おお}げさに言{い}ってるだけ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:52"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس اگه بدون زیرنویس می‌دیدم، نصفشو نمی‌فهمیدم.",
+"lat": "pas age bedun-e zir-nevis mididam, nesfesho nemifahmidam.",
+"m": "じゃあ字幕{じまく}なしで見{み}てたら、半分{はんぶん}もわからなかったな。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:53"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "هفته‌ای یه فیلم بدون زیرنویس ببین، شش ماه دیگه همه‌شو می‌فهمی.",
+"lat": "hafte'i ye film bedun-e zir-nevis bebin, shesh māh-e dige hamasho mifahmi.",
+"m": "週{しゅう}に一本{いっぽん}、字幕{じまく}なしで見{み}てごらん。半年{はんとし}後{ご}には全部{ぜんぶ}わかるよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:54"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "قول؟",
+"lat": "ghol?",
+"m": "約束{やくそく}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:55"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "قول! فقط «به تو چه» رو به استادت نگو‌ها!",
+"lat": "ghol! faghat «be to che» ro be ostādet nagu-hā!",
+"m": "約束{やくそく}！ただ「ベ・トー・チェ」は先生{せんせい}には言{い}わないでね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:56"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "بابا ول کن",
+"text": "映画{えいが}の会話{かいわ}の⟪بابا|bābā⟫は「お父{とう}さん」ではなく「もう！」といういらだち。⟪ولکن|velkon⟫は「ほっといて」です。",
+"where": "fa_p14_c2.txt:57"
+},
+{
+"line": 10,
+"frag": "زیرنویس",
+"text": "字幕{じまく}（⟪زیرنویس|zir-nevis⟫）は書{か}き言葉{ことば}に直{なお}され、ていねいになることが多{おお}いので、音{おと}と字幕{じまく}の意味{いみ}がずれることがあります。",
+"where": "fa_p14_c2.txt:58"
+},
+{
+"line": 18,
+"frag": "بکشیم",
+"text": "動詞{どうし}のあとの⟪-م|-am⟫は「私{わたし}を」：⟪می‌خوایبکشیم؟|mikhāybokoshim?⟫（おれを殺{ころ}したいのか？）。けんかの大{おお}げさな言{い}い方{かた}です。",
+"where": "fa_p14_c2.txt:59"
+}
+]
+},
+"fa102": {
+"roles": {
+"J": "ir_journalist",
+"T": "jp_res_writer"
+},
+"scenes": [
+"新聞社{しんぶんしゃ}、社説{しゃせつ}の読{よ}み合{あ}わせ"
+],
+"lines": [
+{
+"who": "J",
+"scene": 0,
+"fa": "این سرمقاله‌ی امروزه، درباره‌ی بحران آب. اول پاراگراف اول رو بخون.",
+"lat": "in sar-maghāle-ye emruze, darbāre-ye bohrān-e āb. avval pārāgerāf-e avval ro bekhun.",
+"m": "これが今日{きょう}の社説{しゃせつ}、水{みず}危機{きき}についてです。まず最初{さいしょ}の段落{だんらく}を読{よ}んで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:64"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«بی‌تردید، بحران آب جدی‌ترین چالش امروز کشور است.»",
+"lat": "«bi-tardid, bohrān-e āb jeddi-tarin chālesh-e emruz-e keshvar ast.»",
+"m": "「疑{うたが}いなく、水{みず}危機{きき}は今日{こんにち}のわが国{くに}の最{もっと}も深刻{しんこく}な課題{かだい}である。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:65"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "«بی‌تردید» یعنی چی؟",
+"lat": "«bi-tardid» ya'ni chi?",
+"m": "「ビータルディード」はどういう意味{いみ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:66"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی «بدون شک». نویسنده از اول موضعش رو روشن می‌کنه.",
+"lat": "ya'ni «bedun-e shak». nevisande az avval mowze'esh ro rowshan mikone.",
+"m": "「疑{うたが}いなく」。筆者{ひっしゃ}は最初{さいしょ}から立場{たちば}をはっきりさせていますね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:67"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "آفرین. پاراگراف دوم؟",
+"lat": "āfarin. pārāgerāf-e dovvom?",
+"m": "えらい。二{ふた}つ目{め}の段落{だんらく}は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:68"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«برخی معتقدند خشکسالی تنها عامل این بحران است.»",
+"lat": "«barkhi mo'taghedand khoshksāli tanhā āmel-e in bohrān ast.»",
+"m": "「この危機{きき}の原因{げんいん}は干{かん}ばつだけだと考{かんが}える人{ひと}もいる。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:69"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "این یه ترفنده. اول نظر مخالف رو می‌گه...",
+"lat": "in ye tarfande. avval nazar-e mokhālef ro mige...",
+"m": "これは手法{しゅほう}なんです。まず反対{はんたい}の意見{いけん}を紹介{しょうかい}して…",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:70"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«...اما نمی‌توان انکار کرد که مدیریت نادرست منابع نیز سهم بزرگی داشته است.»",
+"lat": "«...ammā nemitavān enkār kard ke modiriyat-e nādorost-e manābe' niz sahm-e bozorgi dāshte ast.»",
+"m": "「…しかし、資源{しげん}の不適切{ふてきせつ}な管理{かんり}にも大{おお}きな責任{せきにん}があることは否定{ひてい}できない。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:71"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "...و بعد ردش می‌کنه. «نمی‌توان انکار کرد» خیلی قویه.",
+"lat": "...va ba'd raddesh mikone. «nemitavān enkār kard» kheyli ghaviye.",
+"m": "…そのあとで否定{ひてい}する。「否定{ひてい}できない」はとても強{つよ}い表現{ひょうげん}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:72"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«نمی‌توان» فاعل نداره؟",
+"lat": "«nemitavān» fā'el nadāre?",
+"m": "「ネミータヴァーン」には主語{しゅご}がないんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:73"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "نه، غیرشخصیه. یعنی «هیچ‌کس نمی‌تونه». بعدش ریشه‌ی گذشته میاد: «انکار کرد»، نه «انکار کند».",
+"lat": "na, gheyr-e shakhsiye. ya'ni «hich-kas nemitune». ba'desh rishe-ye gozashte miyād: «enkār kard», na «enkār konad».",
+"m": "ええ、非人称{ひにんしょう}です。「だれも〜できない」という意味{いみ}。そのあとは過去{かこ}語幹{ごかん}の形{かたち}：「エンカール・カルド」で、「エンカール・コナド」ではありません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:74"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "عجیبه، «کرد» ولی معنیش گذشته نیست.",
+"lat": "ajibe, «kard» vali ma'nish gozashte nist.",
+"m": "不思議{ふしぎ}ですね、「カルド」なのに過去{かこ}の意味{いみ}ではない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:75"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "آره، این شکل مصدر کوتاهه. «می‌توان گفت»، «باید دید».",
+"lat": "āre, in shekl-e masdar-e kutāhe. «mitavān goft», «bāyad did».",
+"m": "ええ、これは短縮{たんしゅく}された不定詞{ふていし}です。「〜と言{い}える」「〜を見{み}なければならない」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:76"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پاراگراف آخر: «بنابراین، دولت باید هرچه سریع‌تر سیاست‌های مصرف آب را بازنگری کند.»",
+"lat": "pārāgerāf-e ākhar: «banābar-in, dowlat bāyad harche sari'-tar siyāsat-hā-ye masraf-e āb rā bāz-negari konad.»",
+"m": "最後{さいご}の段落{だんらく}：「したがって、政府{せいふ}はできるだけ早{はや}く水{みず}の消費{しょうひ}政策{せいさく}を見直{みなお}すべきである。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:77"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "«بنابراین» نشونه‌ی نتیجه‌ست. پس ساختار چیه؟",
+"lat": "«banābar-in» neshune-ye natije-st. pas sākhtār chiye?",
+"m": "「バナーバルイン」は結論{けつろん}の印{しるし}。では構成{こうせい}は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:78"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ادعا، نظر مخالف، رد، نتیجه. مثل مقاله‌های ژاپنی، فقط مستقیم‌تر.",
+"lat": "edde'ā, nazar-e mokhālef, radd, natije. mesl-e maghāle-hā-ye zhāponi, faghat mostaghim-tar.",
+"m": "主張{しゅちょう}、反対{はんたい}意見{いけん}、反論{はんろん}、結論{けつろん}。日本{にほん}の論説{ろんせつ}と同{おな}じで、ただもっと直接的{ちょくせつてき}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:79"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "دقیقاً. حالا ترجمه‌ش کن. «بی‌تردید» رو چی ترجمه می‌کنی؟",
+"lat": "daghighan. hālā tarjomash kon. «bi-tardid» ro chi tarjome mikoni?",
+"m": "そのとおり。では訳{やく}して。「ビータルディード」は何{なん}と訳{やく}しますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:80"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«اوتاگای‌ناکو» یا «ماچیگای‌ناکو».",
+"lat": "«utāgāy-nāku» yā «māchigāy-nāku».",
+"m": "「疑{うたが}いなく」か「間違{まちが}いなく」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:81"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "هر کدوم که لحن قوی‌تری داره. سرمقاله باید محکم باشه.",
+"lat": "har kodum ke lahn-e ghavi-tari dāre. sar-maghāle bāyad mohkam bāshe.",
+"m": "語気{ごき}の強{つよ}いほうを。社説{しゃせつ}は力強{ちからづよ}くないとね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:82"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس «اوتاگای‌ناکو». با «برخی معتقدند» هم «تو ایو میکاتا مو آرو».",
+"lat": "pas «utāgāy-nāku». bā «barkhi mo'taghedand» ham «to iyu mikātā mo āru».",
+"m": "じゃあ「疑{うたが}いなく」。「バルヒー・モアタゲダンド」は「〜という見方{みかた}もある」で。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:83"
+},
+{
+"who": "J",
+"scene": 0,
+"fa": "عالیه. تا ظهر ترجمه رو بفرست.",
+"lat": "āliye. tā zohr tarjome ro beferest.",
+"m": "すばらしい。お昼{ひる}までに翻訳{ほんやく}を送{おく}ってください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:84"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "بی‌تردید",
+"text": "社説{しゃせつ}は⟪بی‌تردید|bi-tardid⟫（疑{うたが}いなく）のような強{つよ}い言葉{ことば}で主張{しゅちょう}をはっきり示{しめ}し、⟪برخیمعتقدند…اما|barkhimo'taghedand…ammā⟫（〜と考{かんが}える人{ひと}もいるが）で反対{はんたい}意見{いけん}を退{しりぞ}けます。",
+"where": "fa_p14_c2.txt:85"
+},
+{
+"line": 8,
+"frag": "نمی‌توان انکار کرد",
+"text": "⟪نمی‌توان|nemitavān⟫（だれも〜できない）・⟪می‌توان|mitavān⟫・⟪باید|bāyad⟫のあとは、過去{かこ}語幹{ごかん}と同{おな}じ形{かたち}の短{みじか}い不定詞{ふていし}：⟪انکارکرد|enkārkard⟫。",
+"where": "fa_p14_c2.txt:86"
+}
+]
+},
+"fa103": {
+"roles": {
+"H": "ir_host_mom",
+"K": "ir_teen",
+"T": "jp_stu"
+},
+"scenes": [
+"朝{あさ}のホストファミリー、出{で}かける前{まえ}のばたばた"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "سینا، بیا دیگه! دیر شد!",
+"lat": "sinā, biyā dige! dir shod!",
+"m": "スィーナー、早{はや}く来{き}なさいってば！遅{おく}れるよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:91"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "اومدم دیگه! کفشم کو؟",
+"lat": "umadam dige! kafsham ku?",
+"m": "今{いま}行{い}くってば！靴{くつ}はどこ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:92"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "گفتم که، دیشب بذارش دم در!",
+"lat": "goftam ke, dishab bezāresh dam-e dar!",
+"m": "言{い}ったじゃない、昨夜{ゆうべ}玄関{げんかん}に置{お}いておきなさいって！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:93"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "آخه خسته بودم!",
+"lat": "ākhe khaste budam!",
+"m": "だって、つかれてたんだもん！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:94"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "(به خودش) «دیگه»، «که»، «آخه»... همه‌ی کلمه‌های درس امروز!",
+"lat": "(be khodesh) «dige», «ke», «ākhe»... hame-ye kalame-hā-ye dars-e emruz!",
+"m": "（心{こころ}の中{なか}で）「ディゲ」「ケ」「アーヘ」…今日{きょう}の授業{じゅぎょう}の言葉{ことば}が全部{ぜんぶ}出{で}てる！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:95"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "هاروکا جان، تو هم صبحونه‌تو بخور‌ها، وگرنه سر کلاس گرسنه می‌شی.",
+"lat": "hārukā jān, to ham sobhunato bokhor-hā, vagarna sar-e kelās gorosne mishi.",
+"m": "ハルカちゃん、あなたも朝{あさ}ごはんちゃんと食{た}べるのよ、じゃないと授業中{じゅぎょうちゅう}におなかがすくからね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:96"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چشم، دارم می‌خورم دیگه!",
+"lat": "cheshm, dāram mikhoram dige!",
+"m": "はい、今{いま}食{た}べてますってば！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:97"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "مامان، سوئیچ ماشین بابا کجاست؟",
+"lat": "māmān, suich-e māshin-e bābā kojāst?",
+"m": "ママ、パパの車{くるま}の鍵{かぎ}どこ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:98"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "تو که گواهینامه نداری!",
+"lat": "to ke govāhināme nadāri!",
+"m": "あなた、免許{めんきょ}持{も}ってないでしょう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:99"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "برای بابا می‌خوام دیگه! خودش گفت بیارم.",
+"lat": "barā-ye bābā mikhām dige! khodesh goft biyāram.",
+"m": "パパのためだってば！持{も}ってこいって言{い}われたの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:100"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آهان. رو میزه. ولی دست به چیز دیگه نزنی‌ها!",
+"lat": "āhān. ru mize. vali dast be chiz-e dige nazani-hā!",
+"m": "ああ。テーブルの上{うえ}よ。でもほかの物{もの}にはさわらないでよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:101"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خاله، «که» اینجا یعنی چی؟ «تو که گواهینامه نداری».",
+"lat": "khāle, «ke» injā ya'ni chi? «to ke govāhināme nadāri».",
+"m": "おばさん、ここの「ケ」はどういう意味{いみ}ですか。「あなた、免許{めんきょ}持{も}ってないでしょう」の。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:102"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "یعنی «همه می‌دونیم که...». تعجب و یادآوری.",
+"lat": "ya'ni «hame midunim ke...». ta'ajjob o yādāvari.",
+"m": "「みんな知{し}ってるでしょう」っていう意味{いみ}。驚{おどろ}きと念押{ねんお}しね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:103"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "و «ها» آخر جمله؟",
+"lat": "va «hā» ākhar-e jomle?",
+"m": "文末{ぶんまつ}の「ハー」は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:104"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "یه هشدار دوستانه‌ست. «نزنی‌ها!» یعنی «مواظب باش، نزنی».",
+"lat": "ye hoshdār-e dustāne-st. «nazani-hā!» ya'ni «movāzeb bāsh, nazani».",
+"m": "親{した}しみのこもった警告{けいこく}よ。「さわらないでよ！」は「気{き}をつけて、さわっちゃだめ」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:105"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "«آخه» هم وقتیه که بهونه میاریم!",
+"lat": "«ākhe» ham vaghtiye ke bahune miyārim!",
+"m": "「アーヘ」は言{い}い訳{わけ}するときに使{つか}うんだよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:106"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "ها ها، تو استاد بهونه‌ای!",
+"lat": "hā hā, to ostād-e bahune'i!",
+"m": "あはは、あなたは言{い}い訳{わけ}の名人{めいじん}ね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:107"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو نوشته‌ها هم اینا رو می‌نویسن؟",
+"lat": "tu neveshte-hā ham inā ro minevisan?",
+"m": "書{か}き言葉{ことば}でも、これらを書{か}きますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:108"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "نه، فقط تو حرف زدن و پیامک. تو نامه‌ی اداری بنویسی «دیگه»، خیلی عجیبه!",
+"lat": "na, faghat tu harf zadan o payāmak. tu nāme-ye edāri benevisi «dige», kheyli ajibe!",
+"m": "いいえ、話{はな}すときとメッセージだけ。公式{こうしき}の手紙{てがみ}に「ディゲ」なんて書{か}いたら、すごく変{へん}よ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:109"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "مامان، دیر شد دیگه! بریم!",
+"lat": "māmān, dir shod dige! berim!",
+"m": "ママ、遅{おく}れちゃうってば！行{い}こうよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:110"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "حالا من دیر کردم؟ ای بابا!",
+"lat": "hālā man dir kardam? ey bābā!",
+"m": "今度{こんど}は私{わたし}が遅{おそ}いって？もう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:111"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، خاله، شما هم «ای بابا» گفتین!",
+"lat": "hā hā, khāle, shomā ham «ey bābā» goftin!",
+"m": "あはは、おばさんも「エイ・バーバー」って言{い}いましたね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:112"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "برو دیگه، برو، دیرت می‌شه!",
+"lat": "boro dige, boro, diret mishe!",
+"m": "行{い}きなさいってば、遅{おく}れるよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p14_c2.txt:113"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "بیا دیگه",
+"text": "文末{ぶんまつ}の⟪دیگه|dige⟫は「〜ってば・早{はや}く」という催促{さいそく}やいらだち、当然{とうぜん}の気持{きも}ちを加{くわ}えます。",
+"where": "fa_p14_c2.txt:114"
+},
+{
+"line": 3,
+"frag": "گفتم که",
+"text": "文末{ぶんまつ}の⟪که|ke⟫は「〜じゃない（言{い}ったでしょう）」という念押{ねんお}し、⟪آخه|ākhe⟫は「だって」という言{い}い訳{わけ}・理由{りゆう}です。",
+"where": "fa_p14_c2.txt:115"
+},
+{
+"line": 11,
+"frag": "نزنی‌ها",
+"text": "文末{ぶんまつ}の⟪ها|hā⟫は「〜だからね・〜しないでよ」という親{した}しい警告{けいこく}です。書{か}き言葉{ことば}には使{つか}いません。",
+"where": "fa_p14_c2.txt:116"
+}
+]
+}
+}

@@ -16,11 +16,13 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'tools/academy'))
 from jatok import render, ReadingCheck  # noqa: E402
 from finglish_check import check as fcheck  # noqa: E402
+import conv as convmod  # noqa: E402
+from content.conv_roles import ROLES  # noqa: E402
 
 OUT = ROOT / 'app/assets/content'
 IMAGES = json.loads((ROOT / 'data/course/images.json').read_text()) if (ROOT / 'data/course/images.json').exists() else {}
-VERSION = 2
-UPDATED = '2026-12-29'
+VERSION = 4
+UPDATED = '2026-12-30'
 INLINE_JA = re.compile(r'⟦([^⟧]+)⟧')
 INLINE_FA = re.compile(r'⟪([^|⟫]+)\|([^⟫]+)⟫')
 RUBY = re.compile(r'([\u3400-\u9fff\uf900-\ufaff々〆ヵヶ]+)\{([^}]*)\}')
@@ -108,7 +110,7 @@ def tokens_fa(fa):
 # ────────────────────────────────────────────────────── Japanese course (Persian-speaker side)
 
 def build_ja(c):
-    mods = [importlib.import_module(f'content.{m}') for m in ('ja_n5a', 'ja_n5b', 'ja_real', 'ja_n4', 'ja_n3', 'ja_n2')]
+    mods = [importlib.import_module(f'content.{m}') for m in ('ja_n5a', 'ja_n5b', 'ja_real', 'ja_n4', 'ja_n3', 'ja_n2', 'ja_n2b', 'ja_n1')]
     meta = importlib.import_module('content.ja_meta')
 
     def word(w, where, i):
@@ -145,6 +147,7 @@ def build_ja(c):
                'sens': [sens(x, w, i) for i, x in enumerate(l['sens'])]}
         if l.get('link'):
             out['link'] = {'route': l['link'][0], 'label': l['link'][1]}
+        dialogue(c, 'ja', out, CONV_JA.get(w))
         return out
     return assemble('ja', meta, [ch for m in mods for ch in m.CHAPTERS], lesson, c)
 
@@ -152,7 +155,7 @@ def build_ja(c):
 # ────────────────────────────────────────────────────── Persian course (Japanese-speaker side)
 
 def build_fa(c):
-    mods = [importlib.import_module(f'content.{m}') for m in ('fa_a1a', 'fa_a1b', 'fa_real', 'fa_a2', 'fa_b1', 'fa_b2', 'fa_c1')]
+    mods = [importlib.import_module(f'content.{m}') for m in ('fa_a1a', 'fa_a1b', 'fa_real', 'fa_a2', 'fa_b1', 'fa_b2', 'fa_c1', 'fa_c1b', 'fa_c2')]
     meta = importlib.import_module('content.fa_meta')
 
     def fobj(fa, lat, where):
@@ -186,8 +189,53 @@ def build_fa(c):
                'sens': [sens(x, w, i) for i, x in enumerate(l['sens'])]}
         if l.get('link'):
             out['link'] = {'route': l['link'][0], 'label': c.jtext(l['link'][1], w)}
+        dialogue(c, 'fa', out, CONV_FA.get(w))
         return out
     return assemble('fa', meta, [ch for m in mods for ch in m.CHAPTERS], lesson, c)
+
+
+CONV_JA, CONV_FA = convmod.load('ja'), convmod.load('fa')
+AI_NOTE = {'ja': 'این گفت‌وگو را هوش مصنوعی برای برنامه نوشته است (جمله‌هایی که منبع دارند جدا علامت خورده‌اند). خوانش‌ها با JmdictFurigana بررسی شده‌اند.',
+           'fa': 'この会話{かいわ}はアプリのためにAIが書{か}いたものです（出典{しゅってん}のある文{ぶん}には印{しるし}があります）。ラテン文字{もじ}の読{よ}みはつづりと照{て}らし合{あ}わせてあります。'}
+
+
+def dialogue(c, target, out, d):
+    """Replaces the lesson's short dialogue with its conversation (content/conv): speakers with clear labels in both
+    languages, scenes, one reading + translation + source per line, tips tied to a line that really is in it."""
+    if not d:
+        return
+    w = out['id']
+    lines, used = [], {}
+    for i, ln in enumerate(d['lines']):
+        rid = d['roles'].get(ln['who'])
+        if rid not in ROLES:
+            c.bad.append(f"{ln['where']}: speaker {ln['who']} has no role (roles: {d['roles']})")
+            continue
+        fa_l, ja_l, party = ROLES[rid]
+        used[rid] = party
+        spk = {'id': rid, 'fa': fa_l, 'ja': c.jtext(ja_l, w), 'party': party}
+        if target == 'ja':
+            body = c.ja_obj(ln['ja'], ln['where'])
+        else:
+            body = {'t': ln['fa'], 'k': None, 'r': c.fl(ln['fa'], ln['lat'], ln['where']), 'tok': tokens_fa(ln['fa'])}
+        m = ln['m'] if target == 'ja' else c.jtext(ln['m'], ln['where'])
+        lines.append({'who': ln['who'], 'speaker': spk, 'scene': ln['scene'], **body, 'm': m, 'src': ln['src'], 'ai': ln['ai']})
+    if 'learner' not in used.values() or 'local' not in used.values():
+        c.bad.append(f'{w}: a conversation needs the learner and a native speaker (roles {d["roles"]})')
+    tips = []
+    for t in d['tips']:
+        k = t['line'] - 1
+        if not 0 <= k < len(lines):
+            c.bad.append(f"{t['where']}: tip points at line {t['line']} (dialogue has {len(lines)})")
+            continue
+        if t['frag'] not in lines[k]['t']:
+            c.bad.append(f"{t['where']}: tip fragment «{t['frag']}» is not in line {t['line']} ({lines[k]['t']})")
+            continue
+        tips.append({'line': k, 'frag': t['frag'], 'text': c.fa_text(t['text'], t['where']) if target == 'ja' else c.jtext(t['text'], t['where']), 'ai': True})
+    tx = (lambda s: s) if target == 'ja' else (lambda s: c.jtext(s, w))
+    out['d'] = lines
+    out['dm'] = {'scenes': [tx(s) for s in d['scenes']] or [None], 'tips': tips,
+                 'ai_lines': sum(1 for x in lines if x['ai']), 'note': tx(AI_NOTE[target]) if target == 'fa' else AI_NOTE[target]}
 
 
 def assemble(target, meta, chapters, lesson, c):
@@ -219,6 +267,19 @@ def assemble(target, meta, chapters, lesson, c):
     return pack
 
 
+from content.dialects_extra import EXTRA as DIALECT_EXTRA  # noqa: E402
+NO_SOURCE = {'ja': 'برای این گویش هنوز منبعِ معتبری با مثال پیدا نکرده‌ایم؛ مثالی ساخته یا حدس زده نمی‌شود.',
+             'fa': 'この言葉{ことば}の例{れい}がのっている確{たし}かな出典{しゅってん}がまだ見{み}つかっていません。例{れい}を作{つく}ったり推測{すいそく}したりはしません。'}
+
+
+def dialect_item(c, target, it, where):
+    if target == 'ja':
+        return {'std': c.ja_obj(it['std'], where), 'dia': {'t': it['dia'], 'k': it.get('kana', it['dia']), 'r': it.get('dia_r')}, 'm': it['m'],
+                'note': c.fa_text(it.get('note'), where), 'src': it['src']}
+    return {'std': {'t': it['std'], 'r': c.fl(it['std'], it['std_l'], where)}, 'dia': {'t': it['dia'], 'r': it.get('dia_r')},
+            'm': c.jtext(it['m'], where), 'note': c.jtext(it.get('note'), where), 'src': it['src']}
+
+
 def build_dialects(meta, c, target):
     out = []
     for d in getattr(meta, 'DIALECTS', []):
@@ -233,8 +294,31 @@ def build_dialects(meta, c, target):
                      'm': c.jtext(it['m'], where), 'note': c.jtext(it.get('note'), where), 'src': it['src']}
             items.append(o)
         tx = c.fa_text if target == 'ja' else c.jtext
-        out.append({'id': w, 'kind': d['kind'], 'title': tx(d['title'], w), 'where': tx(d['where'], w), 'about': tx(d['about'], w),
-                    'sounds': tx(d.get('sounds', []), w), 'polite': tx(d.get('polite'), w), 'items': items, 'sources': d['sources']})
+        extra = DIALECT_EXTRA.get(target, {}).get(w, {})
+        for i, it in enumerate(extra.get('items', [])):
+            items.append(dialect_item(c, target, it, f'{w}.x{i}'))
+        dialogues = []
+        for k, dg in enumerate(extra.get('dialogues', [])):
+            where = f'{w}.d{k}'
+            lines = []
+            for j, ln in enumerate(dg['lines']):
+                o = {'who': ln['who'], 'speaker': {'fa': ln['spk'][0], 'ja': c.jtext(ln['spk'][1], where)}, 't': ln['t'], 'r': ln.get('r'),
+                     'm': ln['m'] if target == 'ja' else c.jtext(ln['m'], where), 'src': ln['src'], 'ai': ln.get('ai', False)}
+                if ln.get('std'):  # the same line in the standard language, with its checked reading
+                    o['std'] = c.ja_obj(ln['std'], where) if target == 'ja' else {'t': ln['std'], 'r': c.fl(ln['std'], ln['std_l'], where)}
+                if target == 'ja' and ln.get('kana'):
+                    o['t'], o['k'] = ln['t'], ln['kana']
+                if not o['src']:
+                    c.bad.append(f'{where}.{j}: dialect dialogue line without a source')
+                lines.append(o)
+            dialogues.append({'title': tx(dg['title'], where), 'note': tx(dg.get('note'), where), 'lines': lines, 'sources': dg['sources']})
+        status = 'sourced' if (items or dialogues) else 'no_source'
+        o = {'id': w, 'kind': d['kind'], 'title': tx(d['title'], w), 'where': tx(d['where'], w), 'about': tx(extra.get('about', d['about']), w),
+             'sounds': tx(d.get('sounds', []), w), 'polite': tx(d.get('polite'), w), 'items': items, 'dialogues': dialogues,
+             'status': status, 'sources': d['sources'] + [x for x in extra.get('sources', []) if x not in d['sources']]}
+        if status == 'no_source':
+            o['no_source'] = tx(NO_SOURCE[target], w)
+        out.append(o)
     return out
 
 

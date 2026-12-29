@@ -1,0 +1,126 @@
+# Persian conversations, level C2 (fa92–fa95): Hafez, Ferdowsi, Rumi and classical grammar. Japanese-speaker side; Iranians
+# speak to the learner. Verse and Golestan lines are quoted exactly from ganjoor.net (public domain texts, read 2026-12-30)
+# and carry their page as source; everything else, including the Japanese translations, was written for the app (AI).
+
+= fa92
+roles: Q=ir_poet T=jp_stu H=ir_host_mom
+@ シーラーズ、ハーフェズ廟{びょう}、夕暮{ゆうぐ}れ
+Q: اینجا آرامگاه حافظه. مردم میان اینجا فال می‌گیرن. | injā ārāmgāh-e hāfeze. mardom miyān injā fāl migiran. | ここはハーフェズの廟{びょう}です。人々{ひとびと}はここに来{き}て、占{うらな}いをします。
+T: فال حافظ چطوریه؟ | fāl-e hāfez chetoriye? | ハーフェズ占{うらな}いって、どうやるんですか。
+Q: نیت می‌کنی، دیوان رو باز می‌کنی، و اولین غزل جواب توئه. | niyat mikoni, divān ro bāz mikoni, va avvalin ghazal javāb-e to-e. | 心{こころ}の中{なか}で願{ねが}いを決{き}めて、詩集{ししゅう}を開{ひら}く。最初{さいしょ}のガザルがあなたへの答{こた}えです。
+T: می‌شه غزل اول رو برام بخونین؟ | mishe ghazal-e avval ro barām bekhunin? | 最初{さいしょ}のガザルを読{よ}んでいただけますか。
+Q: مصراع اولش عربیه. مصراع دوم فارسیه: | mesrā'-e avvalesh arabiye. mesrā'-e dovvom fārsiye: | 最初{さいしょ}の半句{はんく}はアラビア語{ご}です。二番目{にばんめ}の半句{はんく}はペルシア語{ご}です：
+Q: که عشق آسان نمود اول ولی افتاد مشکل‌ها | ke eshgh āsān nemud avval vali oftād moshkel-hā | 恋{こい}ははじめ簡単{かんたん}に見{み}えた、だが難{むずか}しいことが次々{つぎつぎ}に起{お}きた
+src: https://ganjoor.net/hafez/ghazal/sh1 (Hafez, Divan, ghazal 1, public domain)
+T: «نمود» یعنی «نشان داد»؟ | «nemud» ya'ni «neshān dād»? | 「ネムード」は「示{しめ}した」ですか。
+Q: اینجا یعنی «به نظر رسید». عشق اول آسان به نظر رسید. | injā ya'ni «be nazar resid». eshgh avval āsān be nazar resid. | ここでは「〜に見{み}えた」です。恋{こい}ははじめ簡単{かんたん}に見{み}えた。
+T: «افتاد مشکل‌ها» ترتیبش عجیبه. | «oftād moshkel-hā» tartibesh ajibe. | 「オフタード・モシュケルハー」は語順{ごじゅん}が変{か}わっていますね。
+Q: به خاطر قافیه‌ست: «مشکل‌ها»، «دل‌ها»، «منزل‌ها»... همه‌ی بیت‌ها به «ـها» تموم می‌شن. | be khāter-e ghāfiye-st: «moshkel-hā», «del-hā», «manzel-hā»... hame-ye beyt-hā be «hā» tamum mishan. | 脚韻{きゃくいん}のためです：「モシュケルハー」「デルハー」「マンゼルハー」…どの対句{ついく}も「ハー」で終{お}わります。
+T: حافظ همیشه درباره‌ی عشقه؟ | hāfez hamishe darbāre-ye eshghe? | ハーフェズはいつも恋{こい}について書{か}いているんですか。
+Q: عشق، شراب، ریا، آزادی... ولی هر کلمه چند لایه معنی داره. شراب می‌تونه شراب باشه یا عشق به خدا. | eshgh, sharāb, riyā, āzādi... vali har kalame chand lāye ma'ni dāre. sharāb mitune sharāb bāshe yā eshgh be khodā. | 恋{こい}、酒{さけ}、偽善{ぎぜん}、自由{じゆう}…でもどの言葉{ことば}にも何層{なんそう}もの意味{いみ}があります。酒{さけ}は本当{ほんとう}の酒{さけ}でもあり、神{かみ}への愛{あい}でもありえます。
+T: پس ترجمه‌ش خیلی سخته. | pas tarjomash kheyli sakhte. | じゃあ翻訳{ほんやく}はとても難{むずか}しいですね。
+Q: آره. یه غزل معروف دیگه هم هست، درباره‌ی شیراز: | āre. ye ghazal-e ma'ruf-e dige ham hast, darbāre-ye shirāz: | ええ。もう一{ひと}つ、シーラーズについての有名{ゆうめい}なガザルがあります：
+Q: اگر آن ترک شیرازی به دست آرد دل ما را | agar ān tork-e shirāzi be dast ārad del-e mā rā | もしあのシーラーズの美{うつく}しい人{ひと}が、私{わたし}の心{こころ}を受{う}け取{と}ってくれるなら
+src: https://ganjoor.net/hafez/ghazal/sh3 (Hafez, Divan, ghazal 3, public domain)
+Q: به خال هندویش بخشم سمرقند و بخارا را | be khāl-e hendu-yash bakhsham samarghand o bokhārā rā | その黒{くろ}いほくろひとつに、サマルカンドとブハラを差{さ}し出{だ}そう
+src: https://ganjoor.net/hafez/ghazal/sh3 (Hafez, Divan, ghazal 3, public domain)
+T: برای یه خال، دو تا شهر؟ ها ها! | barā-ye ye khāl, do tā shahr? hā hā! | ほくろひとつに、町{まち}を二{ふた}つ？あはは！
+Q: می‌گن تیمور بعداً به حافظ گفت: «من این شهرها رو با شمشیر گرفتم، تو برای یه خال می‌بخشی؟» | migan teymur ba'dan be hāfez goft: «man in shahr-hā ro bā shamshir gereftam, to barā-ye ye khāl mibakhshi?» | 後{のち}にティムールがハーフェズに「わしは剣{けん}でこれらの町{まち}を取{と}ったのに、おまえはほくろひとつにくれてやるのか」と言{い}ったと伝{つた}えられています。
+@ その夜{よる}、ホストファミリーの家{いえ}
+H: هاروکا، امشب شب یلداست. بیا فال حافظ بگیریم! | hārukā, emshab shab-e yaldāst. biyā fāl-e hāfez begirim! | ハルカ、今夜{こんや}はヤルダーの夜{よる}よ。ハーフェズ占{うらな}いをしよう！
+T: نیت کردم. باز کنین. | niyat kardam. bāz konin. | 願{ねが}いを決{き}めました。開{ひら}いてください。
+H: ها! «که عشق آسان نمود اول...» همون غزل اول! یعنی کار سختیه، ولی ارزششو داره. | hā! «ke eshgh āsān nemud avval...» hamun ghazal-e avval! ya'ni kār-e sakhtiye, vali arzeshesho dāre. | あら！「恋{こい}ははじめ簡単{かんたん}に見{み}えた…」まさに最初{さいしょ}のガザル！難{むずか}しいけれど、その価値{かち}があるってことね。
+T: نیت من یاد گرفتن فارسی بود. حافظ راست می‌گه! | niyat-e man yād gereftan-e fārsi bud. hāfez rāst mige! | 私{わたし}の願{ねが}いはペルシア語{ご}を身{み}につけることでした。ハーフェズの言{い}うとおりです！
+! 6 «نمود» 古典{こてん}の ⟪نمود|nemud⟫ は「〜に見{み}えた」。最初{さいしょ}の半句{はんく}「الا یا ایها الساقی ادر کأسا و ناولها」はアラビア語{ご}（さあ酌人{しゃくにん}よ、杯{さかずき}をめぐらせ手渡{てわた}せ）です。
+! 12 «چند لایه معنی» ハーフェズの言葉{ことば}は、地上{ちじょう}の恋{こい}と神秘{しんぴ}主義{しゅぎ}の愛{あい}の両方{りょうほう}に読{よ}めることが多{おお}く、それが翻訳{ほんやく}を難{むずか}しくし、占{うらな}いにも向{む}いている理由{りゆう}です。
+! 18 «تیمور» ティムールとハーフェズの話{はなし}は有名{ゆうめい}な言{い}い伝{つた}えで、史実{しじつ}かどうかはわかっていません。
+
+= fa93
+roles: Q=ir_poet T=jp_stu K=ir_teen
+@ トゥースのフェルドウスィー廟{びょう}
+Q: این آرامگاه فردوسیه. سی سال روی شاهنامه کار کرد. | in ārāmgāh-e ferdowsiye. si sāl ru-ye shāhnāme kār kard. | ここはフェルドウスィーの廟{びょう}です。『シャー・ナーメ』に三十年{さんじゅうねん}をかけました。
+T: چرا انقدر برای ایرانی‌ها مهمه؟ | cherā enghadr barā-ye irāni-hā mohemme? | どうしてイランの人{ひと}にとってそんなに大切{たいせつ}なんですか。
+Q: چون زبان فارسی رو زنده نگه داشت. تقریباً بدون کلمه‌ی عربی نوشته شده. | chon zabān-e fārsi ro zende negah dāsht. taghriban bedun-e kalame-ye arabi neveshte shode. | ペルシア語{ご}を生{い}かし続{つづ}けたからです。アラビア語{ご}の言葉{ことば}をほとんど使{つか}わずに書{か}かれています。
+T: معروف‌ترین بیتش کدومه؟ | ma'ruf-tarin beytesh kodume? | いちばん有名{ゆうめい}な対句{ついく}はどれですか。
+Q: شاید این: | shāyad in: | たぶんこれでしょう：
+Q: توانا بود هر که دانا بود | tavānā bovad har ke dānā bovad | 知{ち}ある者{もの}は力{ちから}ある者{もの}である
+src: https://ganjoor.net/ferdousi/shahname/aghaz/sh1 (Ferdowsi, Shahnameh, opening, public domain)
+Q: ز دانش دل پیر برنا بود | ze dānesh del-e pir bornā bovad | 知{ち}によって、老{お}いた心{こころ}も若{わか}くなる
+src: https://ganjoor.net/ferdousi/shahname/aghaz/sh1 (Ferdowsi, Shahnameh, opening, public domain)
+T: «بود» اینجا گذشته نیست؟ | «bovad» injā gozashte nist? | ここの「ボヴァド」は過去{かこ}ではないんですか。
+Q: نه، «بُوَد» با واو تلفظ می‌شه و یعنی «است» یا «باشد». با «بود» گذشته فرق داره. | na, «bovad» bā vāv talaffoz mishe va ya'ni «ast» yā «bāshad». bā «bud»-e gozashte fargh dāre. | いいえ、「ボヴァド」と発音{はつおん}して、「である」の意味{いみ}です。過去{かこ}の「ブード」とはちがいます。
+T: «ز» هم همون «از»ـه؟ | «ze» ham hamun «az»-e? | 「ゼ」も「アズ」と同{おな}じですか。
+Q: آفرین. تو شعر برای وزن کوتاه می‌شه. | āfarin. tu she'r barā-ye vazn kutāh mishe. | そのとおり。詩{し}では韻律{いんりつ}のために短{みじか}くなります。
+T: «برنا» یعنی جوان؟ امروز هم می‌گن؟ | «bornā» ya'ni javān? emruz ham migan? | 「ボルナー」は「若{わか}い」ですか。今{いま}でも使{つか}いますか。
+Q: نه زیاد. ولی اسم پسر «برنا» هست! | na ziyād. vali esm-e pesar «bornā» hast! | あまり使{つか}いません。でも「ボルナー」という男{おとこ}の子{こ}の名前{なまえ}がありますよ！
+K: آقا، رستم رو هم براش تعریف کنین! | āghā, rostam ro ham barāsh ta'rif konin! | おじさん、ロスタムの話{はなし}もしてあげてよ！
+Q: ها ها، این پسر عاشق رستمه. رستم قهرمان شاهنامه‌ست. | hā hā, in pesar āshegh-e rostame. rostam ghahremān-e shāhnāme-st. | あはは、この子{こ}はロスタムが大好{だいす}きでね。ロスタムは『シャー・ナーメ』の英雄{えいゆう}です。
+K: رستم با دیو سفید جنگید و پسرش سهراب رو نشناخت... خیلی غمگینه. | rostam bā div-e sefid jangid va pesarash sohrāb ro nashnākht... kheyli ghamgine. | ロスタムは白{しろ}い悪魔{あくま}と戦{たたか}って、息子{むすこ}のソホラーブに気{き}づかなかったんだ…すごく悲{かな}しいんだよ。
+T: پسرش رو نشناخت؟ | pesaresh ro nashnākht? | 息子{むすこ}だとわからなかったの？
+Q: بله، با هم جنگیدن و رستم وقتی فهمید که دیر شده بود. داستان رستم و سهراب از تراژدی‌های بزرگ دنیاست. | bale, bā ham jangidan va rostam vaghti fahmid ke dir shode bud. dāstān-e rostam o sohrāb az terāzhedi-hā-ye bozorg-e donyāst. | ええ、二人{ふたり}は戦{たたか}い、ロスタムが気{き}づいたときにはもう遅{おそ}かった。「ロスタムとソホラーブ」は世界{せかい}の偉大{いだい}な悲劇{ひげき}の一{ひと}つです。
+T: مثل تراژدی‌های یونانی. | mesl-e terāzhedi-hā-ye yunāni. | ギリシャ悲劇{ひげき}みたいですね。
+K: تو قهوه‌خونه‌ها هنوز نقالی می‌کنن، داستان رستم رو با صدای بلند تعریف می‌کنن! | tu ghahve-khune-hā hanuz naghghāli mikonan, dāstān-e rostam ro bā sedā-ye boland ta'rif mikonan! | 喫茶店{きっさてん}では今{いま}でもナッガーリーをやってて、ロスタムの話{はなし}を大{おお}きな声{こえ}で語{かた}るんだよ！
+T: حتماً می‌خوام ببینم! | hatman mikhām bebinam! | ぜひ見{み}てみたい！
+! 6 «توانا بود» ⟪بُوَد|bovad⟫ は古典{こてん}の「である」（いまの ⟪است|ast⟫・⟪باشد|bāshad⟫）。過去{かこ}の ⟪بود|bud⟫（だった）とは発音{はつおん}も意味{いみ}もちがいます。
+! 20 «نقالی» ⟪نقالی|naghghāli⟫ は、語{かた}り部{べ}が絵{え}を前{まえ}に『シャー・ナーメ』の物語{ものがたり}を演{えん}じる伝統{でんとう}芸能{げいのう}です。
+
+= fa94
+roles: Q=ir_poet T=jp_res_writer
+@ コンヤ帰{がえ}りの詩人{しじん}と、テヘランの書店{しょてん}で
+Q: شنیدم می‌خواین مثنوی رو به ژاپنی ترجمه کنین. | shenidam mikhāyn masnavi ro be zhāponi tarjome konin. | 『マスナヴィー』を日本{にほん}語に訳{やく}したいそうですね。
+T: بله، ولی از همون بیت اول گیر کردم. | bale, vali az hamun beyt-e avval gir kardam. | はい、でも最初{さいしょ}の対句{ついく}からつまずいています。
+Q: بخونیمش: | bekhunimesh: | 読{よ}んでみましょう：
+Q: بشنو این نی چون شکایت می‌کند | beshnow in ney chon shekāyat mikonad | 聞{き}け、この葦笛{あしぶえ}がいかに嘆{なげ}くかを
+src: https://ganjoor.net/moulavi/masnavi/daftar1/sh1 (Rumi, Masnavi, book 1, opening, public domain)
+Q: از جدایی‌ها حکایت می‌کند | az jodāyi-hā hekāyat mikonad | 別{わか}れの数々{かずかず}を語{かた}るのを
+src: https://ganjoor.net/moulavi/masnavi/daftar1/sh1 (Rumi, Masnavi, book 1, opening, public domain)
+T: «چون» رو اول «چون که» ترجمه کردم: «چون شکایت می‌کنه». | «chon» ro avval «chon ke» tarjome kardam: «chon shekāyat mikone». | 最初{さいしょ}、「チョン」を「〜なので」と訳{やく}してしまいました：「嘆{なげ}いているので」。
+Q: اشتباه رایجیه. اینجا «چون» یعنی «چگونه». «بشنو که نی چگونه شکایت می‌کند». | eshtebāh-e rāyejiye. injā «chon» ya'ni «chegune». «beshnow ke ney chegune shekāyat mikonad». | よくあるまちがいです。ここの「チョン」は「いかに」。「葦笛{あしぶえ}がいかに嘆{なげ}くかを聞{き}け」。
+T: «نی» چرا شکایت می‌کنه؟ | «ney» cherā shekāyat mikone? | 葦笛{あしぶえ}はなぜ嘆{なげ}くんですか。
+Q: چون از نیستان بریدنش. بیت بعد می‌گه: «کز نیستان تا مرا ببریده‌اند». | chon az neyestān boridanesh. beyt-e ba'd mige: «kaz neyestān tā marā bobride-and». | 葦{あし}の原{はら}から切{き}り取{と}られたからです。次{つぎ}の対句{ついく}に「葦原{あしはら}からわたしが切{き}り取{と}られてから」とあります。
+T: پس نی همون روح انسانه که از اصلش جدا شده؟ | pas ney hamun ruh-e ensāne ke az aslesh jodā shode? | じゃあ、葦笛{あしぶえ}は、根源{こんげん}から離{はな}された人間{にんげん}の魂{たましい}なんですね？
+Q: دقیقاً. چند بیت بعد خودش می‌گه: | daghighan. chand beyt ba'd khodesh mige: | そのとおり。数{すう}対句{ついく}あとで、ルーミー自身{じしん}がこう言{い}います：
+Q: هر کسی کو دور ماند از اصل خویش | har kasi ku dur mānad az asl-e khish | 自{みずか}らの根源{こんげん}から遠{とお}く離{はな}れた者{もの}はだれでも
+src: https://ganjoor.net/moulavi/masnavi/daftar1/sh1 (Rumi, Masnavi, book 1, opening, public domain)
+Q: باز جوید روزگار وصل خویش | bāz juyad ruzgār-e vasl-e khish | ふたたび結{むす}ばれる日{ひ}を求{もと}める
+src: https://ganjoor.net/moulavi/masnavi/daftar1/sh1 (Rumi, Masnavi, book 1, opening, public domain)
+T: «کو» اینجا یعنی «کجا»؟ | «ku» injā ya'ni «kojā»? | ここの「クー」は「どこ」ですか。
+Q: نه، «کو» یعنی «که او». «هر کسی که او دور ماند». | na, «ku» ya'ni «ke u». «har kasi ke u dur mānad». | いいえ、「クー」は「ケ・ウー（〜であるところの彼{かれ}）」。「遠{とお}く離{はな}れた者{もの}はだれでも」。
+T: و «خویش» یعنی «خود». | va «khish» ya'ni «khod». | そして「ヒーシュ」は「自分{じぶん}」ですね。
+Q: آفرین. فارسی امروز هنوز «خویشاوند» داره، یعنی فامیل. | āfarin. fārsi-ye emruz hanuz «khishāvand» dāre, ya'ni fāmil. | そのとおり。今{いま}のペルシア語{ご}にも「ヒーシャーヴァンド（親族{しんぞく}）」が残{のこ}っています。
+T: به ژاپنی چطور ترجمه کنم که آهنگش بمونه؟ | be zhāponi chetor tarjome konam ke āhangesh bemune? | 響{ひび}きを残{のこ}すには、日本{にほん}語でどう訳{やく}せばいいでしょう。
+Q: معنی رو دقیق نگه دارین، آهنگ رو با زبون خودتون بسازین. مولوی خودش می‌گفت: معنا مهم‌تر از لفظه. | ma'ni ro daghigh negah dārin, āhang ro bā zabun-e khodetun besāzin. mowlavi khodesh migoft: ma'nā mohem-tar az lafze. | 意味{いみ}は正確{せいかく}に守{まも}って、響{ひび}きはご自分{じぶん}の言葉{ことば}で作{つく}ってください。ルーミー自身{じしん}も、言葉{ことば}より意味{いみ}が大事{だいじ}だと言{い}っていました。
+T: ممنون. فکر کنم کار چند ساله‌ست! | mamnun. fekr konam kār-e chand sāle-st! | ありがとうございます。何年{なんねん}もかかる仕事{しごと}になりそうです！
+Q: مولوی هم چند سال طول کشید تا بنویسدش. عجله نکنین. | mowlavi ham chand sāl tul keshid tā benevisadash. ajale nakonin. | ルーミーも書{か}くのに何年{なんねん}もかかりました。急{いそ}がないでください。
+! 7 «چون» 古典{こてん}の ⟪چون|chon⟫ は「〜なので」ではなく「いかに・どのように」（いまの ⟪چگونه|chegune⟫）であることが多{おお}いです。
+! 15 «کو» ⟪کو|ku⟫＝⟪که او|ke u⟫、⟪کز|kaz⟫＝⟪که از|ke az⟫ のように、古典{こてん}の詩{し}では言葉{ことば}がくっついて短{みじか}くなります。
+
+= fa95
+roles: R=ir_teacher T=jp_stu
+@ 大学院{だいがくいん}の古典{こてん}講読{こうどく}、『ゴレスターン』
+R: امروز یه تیکه از گلستان می‌خونیم، باب اول، حکایت دهم. خانم هاروکا، بخونین. | emruz ye tike az golestān mikhunim, bāb-e avval, hekāyat-e dahom. khānom hārukā, bekhunin. | 今日{きょう}は『ゴレスターン』第一章{だいいっしょう}第十話{だいじゅうわ}の一節{いっせつ}を読{よ}みます。ハルカさん、読{よ}んでください。
+T: «معتکف بودم در جامع دمشق» | «mo'takef budam dar jāme'-e dameshgh» | 「私{わたし}はダマスカスの大{だい}モスクにこもっていた」
+src: https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)
+R: ترتیب کلمه‌ها رو ببینین. امروز می‌گیم «در مسجد جامع دمشق معتکف بودم». | tartib-e kalame-hā ro bebinin. emruz migim «dar masjed-e jāme'-e dameshgh mo'takef budam». | 語順{ごじゅん}を見{み}てください。今{いま}なら「ダマスカスの大{だい}モスクにこもっていた」と、動詞{どうし}を最後{さいご}に言{い}います。
+T: یعنی تو فارسی قدیم فعل همیشه آخر نبود؟ | ya'ni tu fārsi-ye ghadim fe'l hamishe ākhar nabud? | つまり、古{ふる}いペルシア語{ご}では動詞{どうし}がいつも最後{さいご}ではなかったんですか。
+R: نه، نثر سعدی آزادتره. ادامه بدین. | na, nasr-e sa'di āzād-tare. edāme bedin. | ええ、サアディーの散文{さんぶん}はもっと自由{じゆう}です。続{つづ}けてください。
+T: «آن گه مرا گفت» | «ān gah marā goft» | 「そのとき、彼{かれ}は私{わたし}に言{い}った」
+src: https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)
+R: «مرا گفت» یعنی چی؟ | «marā goft» ya'ni chi? | 「マラー・ゴフト」はどういう意味{いみ}ですか。
+T: امروز «مرا» یعنی «من را»... ولی اینجا «به من»؟ | emruz «marā» ya'ni «man rā»... vali injā «be man»? | 今{いま}なら「マラー」は「私{わたし}を」ですが…ここでは「私{わたし}に」ですか。
+R: آفرین. «را» تو فارسی قدیم گاهی یعنی «به». | āfarin. «rā» tu fārsi-ye ghadim gāhi ya'ni «be». | そのとおり。古{ふる}いペルシア語{ご}の「ラー」はときに「〜に」の意味{いみ}になります。
+T: بعدش: «گفتمش: بر رعیت ضعیف رحمت کن تا از دشمن قوی زحمت نبینی.» | ba'desh: «goftamash: bar ra'iyat-e za'if rahmat kon tā az doshman-e ghavi zahmat nabini.» | 次{つぎ}は：「私{わたし}は彼{かれ}に言{い}った。弱{よわ}き民{たみ}にあわれみをかけよ、さすれば強{つよ}き敵{てき}から苦{くる}しみを受{う}けぬであろう。」
+src: https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)
+R: «گفتمش» رو باز کنین. | «goftamash» ro bāz konin. | 「ゴフタマシュ」を分解{ぶんかい}してください。
+T: «گفتم» به اضافه‌ی «ش»، یعنی «به او گفتم». | «goftam» be ezāfe-ye «esh», ya'ni «be u goftam». | 「ゴフタム」に「エシュ」がついて、「彼{かれ}に言{い}った」。
+R: درسته. امروز هم تو حرف زدن می‌گیم «بهش گفتم»، ولی «گفتمش» بیشتر ادبیه. | doroste. emruz ham tu harf zadan migim «behesh goftam», vali «goftamash» bishtar adabiye. | 正解{せいかい}。今{いま}の会話{かいわ}では「ベヘシュ・ゴフタム」と言{い}いますが、「ゴフタマシュ」はより文語{ぶんご}的{てき}です。
+T: «تا» اینجا یعنی «تا اینکه»؟ | «tā» injā ya'ni «tā inke»? | ここの「ター」は「〜するように」ですか。
+R: آره، نتیجه رو نشون می‌ده: رحم کن، تا زحمت نبینی. | āre, natije ro neshun mide: rahm kon, tā zahmat nabini. | ええ、結果{けっか}を表{あらわ}します：あわれみをかけよ、そうすれば苦{くる}しまない。
+T: «رحمت» و «زحمت»! صداشون شبیهه. | «rahmat» va «zahmat»! sedāshun shabihe. | 「ラフマト」と「ザフマト」！音{おと}が似{に}ていますね。
+R: این سجع سعدیه، نثر مسجع. مثل قافیه تو نثر. | in saj'-e sa'diye, nasr-e mosajja'. mesl-e ghāfiye tu nasr. | これがサアディーの「サジュウ」、押韻{おういん}散文{さんぶん}です。散文{さんぶん}の中{なか}の韻{いん}のようなものです。
+T: «همی» و «بِ» قبل از گذشته رو هم تو گلستان پیدا می‌کنم؟ | «hami» va «be» ghabl az gozashte ro ham tu golestān peydā mikonam? | 過去形{かこけい}の前{まえ}の「ハミー」や「ベ」も『ゴレスターン』に出{で}てきますか。
+R: زیاد. «همی‌گفت» یعنی «می‌گفت»، «بشد» یعنی «شد». تمرین هفته‌ی بعد: ده تا پیدا کنین. | ziyād. «hami-goft» ya'ni «migoft», «beshod» ya'ni «shod». tamrin-e hafte-ye ba'd: dah tā peydā konin. | たくさん。「ハミー・ゴフト」は「ミーゴフト（言{い}っていた）」、「ベショド」は「ショド（なった）」。来週{らいしゅう}の課題{かだい}：十{とお}見{み}つけてきてください。
+T: چشم استاد. هفتصد سال پیش و هنوز می‌فهمیمش، عجیبه! | cheshm ostād. haftsad sāl pish va hanuz mifahmimesh, ajibe! | はい、先生{せんせい}。七百年{ななひゃくねん}前{まえ}なのに今{いま}でも理解{りかい}できるなんて、不思議{ふしぎ}です！
+R: این قدرت فارسیه. سعدی رو یه بچه‌ی دبستانی هم تقریباً می‌فهمه. | in ghodrat-e fārsiye. sa'di ro ye bachche-ye dabestāni ham taghriban mifahme. | それがペルシア語{ご}の力{ちから}です。サアディーは小学生{しょうがくせい}でもだいたいわかるんですよ。
+! 6 «مرا گفت» 古典{こてん}の ⟪را|rā⟫ はときに「〜に」：⟪مرا گفت|marā goft⟫＝⟪به من گفت|be man goft⟫（私{わたし}に言{い}った）。
+! 10 «رحمت کن تا از دشمن قوی زحمت نبینی» サアディーの散文{さんぶん}は ⟪رحمت|rahmat⟫／⟪زحمت|zahmat⟫ のように語尾{ごび}の音{おと}をそろえる「押韻{おういん}散文{さんぶん}」（⟪نثر مسجع|nasr-e mosajja'⟫）です。

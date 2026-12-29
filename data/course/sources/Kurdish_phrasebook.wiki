@@ -1,0 +1,318 @@
+{{pagebanner|Kurdish dancers (cropped).jpg}}
+
+'''Kurdish''' (Kurdî | کوردی) is an Indo-European language group spoken in [[Kurdistan]] and bordering regions closely related to [[Zaza phrasebook|Zazakî]], [[Gorani phrasebook|Goranî]] and other Iranian languages like [[Persian phrasebook|Persian]]. The group includes the varieties '''Northern Kurdish''' (Kurmancî), '''Central Kurdish''' (Soranî), '''Southern Kurdish''', and '''Laki''' (Lekî).  
+[[File:Kurdish languages map.svg|thumb|Distribution of the speakers of Northern (pink), Central (red), and Southern Kurdish (light brown)]]
+Northern Kurdish is the most spoken Kurdish variety. Its speakers are distributed in all parts of Kurdistan, especially in Northern Kurdistan and bordering regions, as well as [[Armenia]], [[Georgia (country)|Georgia]], and [[Azerbaijan]]. Central Kurdish, Southern Kurdish, and Laki is spoken in Southern and Eastern Kurdistan. The Arabic script is used in everywhere else but the Northern and Western Kurdistan, where the Latin script is found in use.
+
+Kurdish is the co-official language in [[Iraqi Kurdistan|Kurdistan Region of Iraq]] (KRI) and [[Iraq]], and is recognized as a minority language in Armenia and [[Syria]].
+ 
+This phrasebook uses the Northern Kurdish language.
+
+==Pronunciation guide==
+===Vowels===
+Short: '''E e''' [ɛ] [ɜ] [ə], '''I i''' [ɪ], '''U u''' [u]
+
+Long: '''A a''' [ɑː], '''Ê ê''' [eː], '''Î î''' [iː], '''O o''' [oː], '''Û û''' [uː]
+
+==='''Consonants'''===
+Oral stops: '''B b''' [b], '''D d''' [d], '''G g''' [g], '''K k''' [kʰ] [k], '''P p''' [pʰ] [p], '''Q q''' [q], '''T t''' [tʰ] [t]
+
+Nasal stops: '''N n''' [n], '''NG ng''' [ŋ], '''M m''' [m]
+
+Affricates: '''C c''' [d͡ʒ], '''Ç ç''' [t͡ʃʰ] [t͡ʃ]
+
+Fricatives: '''F f''' [f], '''H h''' [h] [ħ], '''J j''' [ʒ], '''S s''' [s], '''Ş ş''' [ʃ], '''V v''' [v], '''X x''' [x], '''X x (Ẍ ẍ)''' [ɣ], '''Z z''' [z]
+
+Rhotics: '''R r''' [ɾ] [r]
+
+Lateral approximants: '''L l''' [l] [ɫ]
+
+Glides: '''Y y''' [j], '''W w''' [w]
+
+=== Pronunciation guide ===
+{|
+| valign="top" |
+* '''A a''' as in English ''s'''u'''n.''
+* '''B b''' as in English '''''b'''ard''.
+* '''C c''' as in English '''''j'''acket''.
+* '''Ç ç''' as in English '''''ch'''ain'' and ''ran'''ch'''''.
+* '''D d''' as in English '''''d'''am''.
+* '''E e''' as in English ''b'''e'''d''.
+* '''Ê ê''' as in English ''c'''a'''ne''.
+* '''F f''' as in English '''''f'''un''.
+* '''G g''' as in English '''''g'''et'' and '''''g'''ot''.
+* '''H h''' as in English '''''h'''orse''.
+* '''I i''' as in English ''b'''i'''t''.
+* '''Î î''' as in English ''s'''ee'''''.
+* '''J j''' as in English ''plea'''s'''ure''.
+* '''K k''' as in English '''''c'''ard'' and '''''k'''ey'' and ''rac'''k'''''.
+* '''L l''' as in English '''''l'''amp'' and ''ca'''ll'''''.
+* '''M m''' as in English '''''m'''ap''.
+* '''N n''' as in English '''''n'''ext''.
+| valign="top" |
+* '''NG ng''' as in English ''si'''ng'''''.
+* '''O o''' as in English ''g'''o'''''.
+* '''P p''' as in English '''''p'''arty'' and ''ca'''p'''''.
+* '''Q q''' as in Arabic '''قط ''q'''''<nowiki/>''iṭṭ'' '''''<nowiki/>'<nowiki/>'''''cat.'
+* '''R r''' as in English ''me'''t'''al'' and ''pe'''rr'''o'' 'dog.'
+* '''S s''' as in English '''''s'''ap''.
+* '''Ş ş''' as in English '''''sh'''oulder''.
+* '''T t''' as in English '''''t'''ap'' and ''ra'''t'''''.
+* '''U u''' as in Turkish ''p'''u'''l'' 'money.'
+* '''Û û''' as in English ''b'''oo'''t''.
+* '''V v''' as in English '''''v'''an''.
+* '''W w''' as in English '''''w'''ool''.
+* '''X x''' as in German ''bu'''ch''''' 'book.'
+* '''X x (Ẍ ẍ)''' as in French '''''r'''ouge''.
+* '''Y y''' as in English '''''y'''oung''.
+* '''Z z''' as in English '''''z'''ip''.
+|}
+
+== Grammar ==
+
+=== Pronouns ===
+'''Personal pronouns: Nominative/Oblique'''<blockquote>'''ez/min''' 'I/me' (first-person singular)
+
+'''tu/te''' 'you/you' (second-person singular)
+
+'''ew/wê''' 'she/her' (third-person singular feminine)
+
+'''ew/wî''' 'he/him' (third-person singular masculine)
+
+'''em/me''' 'we/us' (first-person plural)
+
+'''hûn/we''' 'you/you' (second-person plural)
+
+'''ew/wan''' 'they/them' (third-person plural)</blockquote>
+
+==Phrase list==
+
+===Basics===
+; Hello!
+: Silav [û rêz]! (cognate with Arabic {{Lang|ar|سَلاَم}} ''{{Lang|ar-Latn|salām}}'')
+: Merheba! (cognate with Arabic {{Lang|ar|مَرْحَبًا}} ''{{Lang|ar-Latn|marḥaban}}'')
+: Rojbaş! (literally 'Good day.')
+; How are you?
+: [Tu] çawa yî? (singular)
+: [Hûn] çawa ne? (plural) 
+; Fine, thank you.
+: [Ez] baş im, spas.
+: [Ez] baş im, sax bî. (singular)
+: [Ez] baş im, sax bin. (plural)
+; What is your name?
+: Navê te çi ye? (singular)
+: Navê we çi ye? (plural)
+; My name is ______ . :   Navê min ______ e/ye.
+; Nice to meet you. :  Gelek kêfxweş bûm.
+; Please.
+: Ji kerema xwe.
+: Bêzehmet.
+; Thank you. :  Spas [dikim].
+: Destxweş bî! (singular)
+: Destxweş bin! (plural)
+; Thank you very much
+: Gelek spas!
+; You're welcome.
+: Spasxweş!
+: Ser çava!
+; Yes. 
+: Erê.
+: Belê
+; No. :  Na. 
+; Excuse me. (getting attention)
+: Ca bala xwe bide min.
+: Ji min re binêre.
+; Excuse me. (begging pardon): Li min bibore/bibihure.
+; I'm sorry. : Li min bibore/bibihure.
+; Goodbye!
+: Bi xatirê te! (singular)
+: Bi xatirê we! (plural)
+: Oẍir be! (equivalent of French 'bon voyage')
+; {{Infobox|Languages|; Turkish : tirkî
+; Persian : farisî
+; Arabic : erebî
+; English : îngilîzî
+; German : almanî
+; Russian : rûsî
+; French : fransî|caption=}}
+
+;I do not speak <u>Kurdish.</u>
+
+: [Ez] [bi] <u>kurdî</u> nizanim.
+; Do you speak <u>English</u>?
+: [Tu] [bi] <u>îngilîzî</u> dizanî? (singular)
+: [Hûn] [bi] <u>îngilîzî</u> dizanin? (plural)
+; Do you speak Kurdish?
+: [Tu] [bi] kurdî dizanî? (singular)
+: [Hûn] [bi] kurdî dizanin? (plural)
+; Who speaks English here?
+: Kî li vir [bi] îngilîzî dizanî? (singular)
+: Kî li vir [bi] îngilîzî dizanin? (plural)
+; Help!: Hawar!
+; Look out!:  Berê xwe bide!
+; Good morning!
+:  Beyanîbaş!
+:  Rojbaş! (used throughout the day, literally 'Good day!')
+; Good evening.: Êvarbaş!
+; Good night.: Şevbaş!
+; Good night (to sleep):  Şevxweş!
+; I do not understand you.
+: [Ez] te fehm nakim. (singular)
+: [Ez] we fehm nakim. (plural)
+; Where is the toilet?
+: Tuwalet li ku ye?
+: Tuwalet li kî derê ye?
+; Right now.
+: A niha.
+; I love you.
+: Ez hej ji te dikim.
+: Ez ji te hez dikim.
+; Do you have _____?
+: _____ te heye?
+: _____ ma heye? (literally 'Are there any _____?')
+; I am hungry.: Ez birçî me.
+; I am a foreigner.
+: Ez xerîb im.
+: Ez ne ji vir im. (literlally 'I am not from here.')
+
+===Numbers===
+; ½
+: nîv
+; 0
+: sifir
+; -1
+: kêm yek
+; 1
+: yek  
+; 2
+: du
+; 2½
+: du û nîv
+; 3
+: sê
+; 4
+: çar
+; 5
+: pênc  
+; 6
+: şeş  
+; 7
+: heft  
+; 8
+: heşt  
+; 9
+: neh 
+; 10
+: deh  
+; 11
+: yazde
+; 12
+: daze
+; 13
+: sêzde
+; 14
+: çarde
+; 15
+: pazde
+; 16
+: şazde
+; 17 
+: hevde
+; 18
+: hejde
+; 19
+: nozde
+; 20
+: bîst
+; 30
+: sî
+; 40
+: çil
+; 50
+: pêncî
+; 60
+: şêst
+; 70
+: heftê
+; 80
+: heştê
+; 90
+: not
+; 100
+: sed
+; 121
+: sed û bîst û yek
+; 200
+: dused
+; 300
+: sêsed
+; 1,000
+: hezar
+; 2,000
+: du hezar
+; 1,329,347
+: milyon û sê sed û bîst û neh hezar û sê sed û çil û heft
+; 1,712,000
+: milyon û heft sed û diwanzdeh hezar
+; 1,000,000,000
+: milyar
+
+===Time===
+
+====Clock time====
+
+====Duration====
+
+====Days====
+
+; Saturday
+: Şemî
+; Sunday
+: Yekşem
+; Monday
+: Duşem
+; Tuesday
+: Sêşem
+; Wednesday
+: Çarşem
+; Thursday
+: Pêncşem
+; Friday
+: În
+
+====Months====
+
+====Writing time and date====
+
+===Colors===
+; red
+: sor
+; yellow
+: zer
+; green
+: kesk
+; black
+: reş
+; white
+: spî
+; blue
+: hişîn
+
+===Transportation===
+
+====Bus and train====
+
+====Directions====
+====Taxi====
+
+===Lodging===
+
+===Money===
+===Eating===
+===Shopping===
+
+===Driving===
+===Authority===
+
+{{outlinephrasebook}}
+{{phrasebookguide}}

@@ -1,0 +1,1747 @@
+{
+"fa21": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"月曜日{げつようび}の朝{あさ}、大学{だいがく}の廊下{ろうか}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "سلام هاروکا! دیروز چی کار کردی؟",
+"lat": "salām hārukā! diruz chi kār kardi?",
+"m": "おはよう、ハルカ！昨日{きのう}は何{なに}をしたの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:7"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دیروز رفتم کاخ گلستان.",
+"lat": "diruz raftam kākh-e golestān.",
+"m": "昨日{きのう}はゴレスターン宮殿{きゅうでん}に行{い}ったよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:8"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "تنها رفتی؟",
+"lat": "tanhā rafti?",
+"m": "一人{ひとり}で行{い}ったの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، با دوستم کنتا رفتم.",
+"lat": "na, bā dustam kentā raftam.",
+"m": "ううん、友達{ともだち}のケンタと行{い}った。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:10"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "خوش گذشت؟",
+"lat": "khosh gozasht?",
+"m": "楽{たの}しかった？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:11"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، خیلی! کلی عکس گرفتیم.",
+"lat": "āre, kheyli! kolli aks gereftim.",
+"m": "うん、すごく！写真{しゃしん}をたくさん撮{と}ったよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:12"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ناهار کجا خوردین؟",
+"lat": "nāhār kojā khordin?",
+"m": "お昼{ひる}はどこで食{た}べたの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:13"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو بازار دیزی خوردیم.",
+"lat": "tu bāzār dizi khordim.",
+"m": "バザールでディーズィーを食{た}べた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:14"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "به‌به! دیزی دوست داشتی؟",
+"lat": "bah-bah! dizi dust dāshti?",
+"m": "いいね！ディーズィー、気{き}に入{い}った？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:15"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خیلی. ولی اولش نفهمیدم چطوری بخورم!",
+"lat": "kheyli. vali avvalesh nafahmidam chetori bekhoram!",
+"m": "すごく。でも最初{さいしょ}は食{た}べ方{かた}がわからなかった！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:16"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ها ها! امروز چی کار می‌کنی؟",
+"lat": "hā hā! emruz chi kār mikoni?",
+"m": "あはは！今日{きょう}は何{なに}するの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:17"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "امروز کلاس دارم. فردا می‌رم برج میلاد.",
+"lat": "emruz kelās dāram. fardā miram borj-e milād.",
+"m": "今日{きょう}は授業{じゅぎょう}。明日{あした}はミーラード・タワーに行{い}く。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:18"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "منم میام!",
+"lat": "manam miyām!",
+"m": "私{わたし}も行{い}く！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:19"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "عالیه، با هم می‌ریم.",
+"lat": "āliye, bā ham mirim.",
+"m": "いいね、いっしょに行{い}こう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:20"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "رفتم",
+"text": "過去形{かこけい}は過去{かこ}語幹{ごかん}＋人称{にんしょう}語尾{ごび}だけ：⟪رفت|raft⟫＋⟪-am⟫＝⟪رفتم|raftam⟫（行{い}った）。⟪می‌|mi-⟫はつけません。",
+"where": "fa_p2_a1.txt:21"
+},
+{
+"line": 10,
+"frag": "نفهمیدم",
+"text": "否定{ひてい}は前{まえ}に⟪نـ|na-⟫をつけるだけ：⟪فهمیدم|fahmidam⟫（わかった）→⟪نفهمیدم|nafahmidam⟫（わからなかった）。",
+"where": "fa_p2_a1.txt:22"
+}
+]
+},
+"fa22": {
+"roles": {
+"H": "ir_host_mom",
+"T": "jp_stu"
+},
+"scenes": [
+"ホストファミリーの居間{いま}、アルバムを見{み}ながら"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "اینا عکسای خانواده‌مونه.",
+"lat": "inā aksā-ye khānevāde-mune.",
+"m": "これはうちの家族{かぞく}の写真{しゃしん}よ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:27"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "این آقا کیه؟",
+"lat": "in āghā kiye?",
+"m": "この男{おとこ}の人{ひと}はだれですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:28"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "این پدرمه. هشتاد سالشه.",
+"lat": "in pedarame. hashtād sālesh-e.",
+"m": "私{わたし}の父{ちち}よ。八十歳{はちじゅっさい}なの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:29"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ماشالا! خیلی جوون به نظر می‌رسه.",
+"lat": "māshāllā! kheyli javun be nazar mirese.",
+"m": "すごい！とても若{わか}く見{み}えますね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:30"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "این خانم هم مادرمه. اینم برادرم، علی.",
+"lat": "in khānom ham mādarame. inam barādaram, ali.",
+"m": "この女{おんな}の人{ひと}が母{はは}。これが弟{おとうと}のアリー。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:31"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "برادرتون کجا زندگی می‌کنه؟",
+"lat": "barādaretun kojā zendegi mikone?",
+"m": "弟{おとうと}さんはどこに住{す}んでいるんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:32"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "تو مشهد. دو تا بچه داره.",
+"lat": "tu mashhad. do tā bachche dāre.",
+"m": "マシュハドよ。子{こ}どもが二人{ふたり}いるの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:33"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "شما خواهر هم دارین؟",
+"lat": "shomā khāhar ham dārin?",
+"m": "お姉{ねえ}さんか妹{いもうと}さんもいますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:34"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آره، یه خواهر دارم که تو کاناداست. تو چی؟",
+"lat": "āre, ye khāhar dāram ke tu kānādāst. to chi?",
+"m": "ええ、カナダにいる姉{あね}が一人{ひとり}。あなたは？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:35"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "من یه برادر دارم. خواهر ندارم.",
+"lat": "man ye barādar dāram. khāhar nadāram.",
+"m": "兄{あに}が一人{ひとり}います。姉妹{しまい}はいません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:36"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "پدر و مادرت تو ژاپنن؟",
+"lat": "pedar o mādaret tu zhāponan?",
+"m": "ご両親{りょうしん}は日本{にほん}にいるの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:37"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بله، تو کیوتو. دلم براشون تنگ شده.",
+"lat": "bale, tu kiyoto. delam barāshun tang shode.",
+"m": "はい、京都{きょうと}です。会{あ}いたくなりました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:38"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آخی! اینجا هم خونه‌ی خودته. ما هم خانواده‌ی تو هستیم.",
+"lat": "ākhi! injā ham khune-ye khodete. mā ham khānevāde-ye to hastim.",
+"m": "まあ！ここもあなたの家{いえ}よ。私{わたし}たちもあなたの家族{かぞく}だからね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:39"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "پدرمه",
+"text": "「私{わたし}の〜」は⟪پدرِمن|pedar-eman⟫と⟪پدرم|pedaram⟫の二{ふた}つの言{い}い方{かた}があります。会話{かいわ}では短{みじか}い⟪-am⟫のほうがよく使{つか}われます。",
+"where": "fa_p2_a1.txt:40"
+},
+{
+"line": 4,
+"frag": "ماشالا",
+"text": "⟪ماشالا|māshāllā⟫（神{かみ}のおぼしめし）は、人{ひと}や子{こ}どもをほめるときに添{そ}える言葉{ことば}です。「すごい！」の気持{きも}ちと、ほめすぎて不運{ふうん}を呼{よ}ばないためのおまじないの両方{りょうほう}があります。",
+"where": "fa_p2_a1.txt:41"
+},
+{
+"line": 5,
+"frag": "برادرم",
+"text": "⟪برادر|barādar⟫は兄{あに}と弟{おとうと}の両方{りょうほう}。区別{くべつ}するときは⟪برادربزرگ|barādar-ebozorg⟫（兄{あに}）、⟪برادرکوچیک|barādar-ekuchik⟫（弟{おとうと}）と言{い}います。",
+"where": "fa_p2_a1.txt:42"
+}
+]
+},
+"fa23": {
+"roles": {
+"L": "ir_landlord",
+"T": "jp_res"
+},
+"scenes": [
+"貸{か}しアパートの内見{ないけん}"
+],
+"lines": [
+{
+"who": "L",
+"scene": 0,
+"fa": "بفرمایین تو. این آپارتمان دو تا اتاق داره.",
+"lat": "befarmāyin tu. in āpārtemān do tā otāgh dāre.",
+"m": "どうぞ中{なか}へ。このアパートには部屋{へや}が二{ふた}つあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:47"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اتاق‌ها بزرگن؟",
+"lat": "otāgh-hā bozorgan?",
+"m": "部屋{へや}は広{ひろ}いですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:48"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "این اتاق بزرگه. اون یکی کوچیک‌تره.",
+"lat": "in otāgh bozorge. un yeki kuchik-tare.",
+"m": "この部屋{へや}は広{ひろ}いです。あっちのはもう少{すこ}し小{ちい}さいです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:49"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پنجره‌ها رو به کجاست؟",
+"lat": "panjare-hā ru be kojāst?",
+"m": "窓{まど}はどちら向{む}きですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:50"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "رو به جنوب. آفتاب خوبی داره.",
+"lat": "ru be jonub. āftāb-e khubi dāre.",
+"m": "南向{みなみむ}きです。日当{ひあ}たりがいいですよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:51"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "میز و صندلی هم هست؟",
+"lat": "miz o sandali ham hast?",
+"m": "机{つくえ}といすもありますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:52"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "آره، یه میز و چهار تا صندلی تو آشپزخونه هست.",
+"lat": "āre, ye miz o chahār tā sandali tu āshpazkhune hast.",
+"m": "ええ、台所{だいどころ}にテーブルが一{ひと}つと、いすが四{よっ}つあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:53"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "حموم کجاست؟",
+"lat": "hammum kojāst?",
+"m": "お風呂{ふろ}はどこですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:54"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "اون در سفید، کنار دستشویی.",
+"lat": "un dar-e sefid, kenār-e dastshuyi.",
+"m": "あの白{しろ}いドア、トイレの隣{となり}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:55"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آب گرم داره؟",
+"lat": "āb-e garm dāre?",
+"m": "お湯{ゆ}は出{で}ますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:56"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "البته! آبگرمکن نوئه.",
+"lat": "albatte! ābgarmkon no-e.",
+"m": "もちろん！給湯器{きゅうとうき}は新{あたら}しいですよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:57"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کلیدها چند تاست؟",
+"lat": "kelid-hā chand tāst?",
+"m": "鍵{かぎ}はいくつありますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:58"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "دو تا کلید. یکی برای در ساختمون، یکی برای در خونه.",
+"lat": "do tā kelid. yeki barā-ye dar-e sākhtemun, yeki barā-ye dar-e khune.",
+"m": "二{ふた}つです。一{ひと}つは建物{たてもの}の入{い}り口{ぐち}、一{ひと}つは部屋{へや}のドアです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:59"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خوبه. خیلی ازش خوشم اومد.",
+"lat": "khube. kheyli azash khosham umad.",
+"m": "いいですね。とても気{き}に入{い}りました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:60"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "اتاق‌ها",
+"text": "複数{ふくすう}は⟪-ها|-hā⟫をつけるだけ：⟪اتاق|otāgh⟫→⟪اتاق‌ها|otāgh-hā⟫。数{かず}のあと（⟪دوتااتاق|dotāotāgh⟫）では複数{ふくすう}にしません。",
+"where": "fa_p2_a1.txt:61"
+},
+{
+"line": 3,
+"frag": "کوچیک‌تره",
+"text": "⟪کوچیک|kuchik⟫は書{か}き言葉{ことば}の⟪کوچک|kuchak⟫（小{ちい}さい）の話{はな}し言葉{ことば}の形{かたち}です。",
+"where": "fa_p2_a1.txt:62"
+}
+]
+},
+"fa24": {
+"roles": {
+"F": "ir_friend2",
+"T": "jp_trav"
+},
+"scenes": [
+"テヘランの公園{こうえん}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "ببین، زیر اون درخت یه گربه هست!",
+"lat": "bebin, zir-e un derakht ye gorbe hast!",
+"m": "見{み}て、あの木{き}の下{した}に猫{ねこ}がいる！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:67"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کجا؟ من نمی‌بینمش.",
+"lat": "kojā? man nemibinamesh.",
+"m": "どこ？見{み}えないよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:68"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اونجا، روی نیمکت هم یکی دیگه هست.",
+"lat": "unjā, ru-ye nimkat ham yeki dige hast.",
+"m": "あそこ、ベンチの上{うえ}にももう一匹{いっぴき}いる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:69"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آهان! تهران گربه زیاد داره.",
+"lat": "āhān! tehrān gorbe ziyād dāre.",
+"m": "ああ！テヘランは猫{ねこ}が多{おお}いね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:70"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره. تو ژاپن هم گربه دارین؟",
+"lat": "āre. tu zhāpon ham gorbe dārin?",
+"m": "うん。日本{にほん}にも猫{ねこ}はいる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:71"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، ولی من خودم یه سگ دارم.",
+"lat": "āre, vali man khodam ye sag dāram.",
+"m": "うん、でも私{わたし}自身{じしん}は犬{いぬ}を飼{か}ってる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:72"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "جدی؟ اسمش چیه؟",
+"lat": "jeddi? esmesh chiye?",
+"m": "本当{ほんとう}？名前{なまえ}は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:73"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اسمش موموئه. الان پیش مادرمه.",
+"lat": "esmesh momo-e. alān pish-e mādarame.",
+"m": "モモ。今{いま}は母{はは}のところにいる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:74"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "عکسش رو داری؟",
+"lat": "aksesh ro dāri?",
+"m": "写真{しゃしん}ある？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:75"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، تو گوشیم هست. ببین.",
+"lat": "āre, tu gushim hast. bebin.",
+"m": "うん、スマホにあるよ。見{み}て。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:76"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "وای چه نازه!",
+"lat": "vāy che nāze!",
+"m": "わあ、かわいい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:77"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اون گلا رو ببین، چه قشنگن!",
+"lat": "un golā ro bebin, che ghashangan!",
+"m": "あの花{はな}を見{み}て、きれい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:78"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اینا گل محمدی‌ان. اردیبهشت همه‌جا هست.",
+"lat": "inā gol-e mohammadi-yan. ordibehesht hame-jā hast.",
+"m": "これはダマスクローズ。オルディーベヘシュト（五月{ごがつ}ごろ）にはどこにでも咲{さ}いてるよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:79"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "هست",
+"text": "⟪هست|hast⟫は「ある」と「いる」の両方{りょうほう}。日本語{にほんご}のように人{ひと}・動物{どうぶつ}と物{もの}を分{わ}けません。",
+"where": "fa_p2_a1.txt:80"
+},
+{
+"line": 6,
+"frag": "سگ دارم",
+"text": "「持{も}っている」も「飼{か}っている」も⟪داشتن|dāshtan⟫：⟪یهسگدارم|yesagdāram⟫（犬{いぬ}を一匹{いっぴき}飼{か}っている）。",
+"where": "fa_p2_a1.txt:81"
+}
+]
+},
+"fa25": {
+"roles": {
+"S": "ir_shop",
+"T": "jp_trav"
+},
+"scenes": [
+"ナッツとお菓子{かし}の店{みせ}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام. پسته‌ی کدوم شهر بهتره؟",
+"lat": "salām. peste-ye kodum shahr behtare?",
+"m": "こんにちは。どの町{まち}のピスタチオがいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:86"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "پسته‌ی رفسنجان بهترینه!",
+"lat": "peste-ye rafsanjān behtarine!",
+"m": "ラフサンジャーンのピスタチオがいちばんです！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:87"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "این پسته از اون گرون‌تره؟",
+"lat": "in peste az un gerun-tare?",
+"m": "このピスタチオはあれより高{たか}いですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:88"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "آره، این درشت‌تره و تازه‌تره.",
+"lat": "āre, in dorosht-tare va tāze-tare.",
+"m": "ええ、こっちのほうが大粒{おおつぶ}で新{あたら}しいんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:89"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ارزون‌ترین پسته کدومه؟",
+"lat": "arzun-tarin peste kodume?",
+"m": "いちばん安{やす}いピスタチオはどれですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:90"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "این یکی. ولی به نظر من اون خوشمزه‌تره.",
+"lat": "in yeki. vali be nazar-e man un khoshmaze-tare.",
+"m": "これです。でも私{わたし}はあっちのほうがおいしいと思{おも}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:91"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یه کم بچشم؟",
+"lat": "ye kam bechesham?",
+"m": "少{すこ}し味見{あじみ}してもいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:92"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "بفرمایین، بخورین.",
+"lat": "befarmāyin, bekhorin.",
+"m": "どうぞ、食{た}べてみてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:93"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، این خوشمزه‌ترینه!",
+"lat": "āre, in khoshmaze-tarine!",
+"m": "本当{ほんとう}だ、これがいちばんおいしい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:94"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "گز هم داریم. گز اصفهان از همه معروف‌تره.",
+"lat": "gaz ham dārim. gaz-e esfahān az hame ma'ruf-tare.",
+"m": "ギャズもありますよ。イスファハーンのギャズがいちばん有名{ゆうめい}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:95"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "گز چیه؟",
+"lat": "gaz chiye?",
+"m": "ギャズって何{なん}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:96"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "یه شیرینی سفید با پسته. سوغاتی خوبیه.",
+"lat": "ye shirini-ye sefid bā peste. soghāti-ye khubiye.",
+"m": "ピスタチオ入{い}りの白{しろ}いお菓子{かし}です。いいおみやげになりますよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:97"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس نیم کیلو پسته و یه جعبه گز می‌خوام.",
+"lat": "pas nim kilo peste va ye ja'be gaz mikhām.",
+"m": "じゃあ、ピスタチオ五百{ごひゃく}グラムとギャズを一箱{ひとはこ}ください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:98"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "گرون‌تره",
+"text": "比較{ひかく}は形容詞{けいようし}＋⟪-تر|-tar⟫、「〜より」は⟪از|az⟫：⟪ازاونگرون‌تره|azungerun-tare⟫（あれより高{たか}い）。",
+"where": "fa_p2_a1.txt:99"
+},
+{
+"line": 5,
+"frag": "ارزون‌ترین",
+"text": "最上級{さいじょうきゅう}は⟪-ترین|-tarin⟫で、名詞{めいし}の前{まえ}に置{お}きます：⟪ارزون‌ترینپسته|arzun-tarinpeste⟫（いちばん安{やす}いピスタチオ）。",
+"where": "fa_p2_a1.txt:100"
+}
+]
+},
+"fa26": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"カフェで好{す}きなものの話{はなし}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "هاروکا، تو چه موسیقی‌ای دوست داری؟",
+"lat": "hārukā, to che musighi-i dust dāri?",
+"m": "ハルカ、どんな音楽{おんがく}が好{す}き？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:105"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "من موسیقی سنتی ایرانی رو خیلی دوست دارم.",
+"lat": "man musighi-ye sonnati-ye irāni ro kheyli dust dāram.",
+"m": "イランの伝統{でんとう}音楽{おんがく}が大好{だいす}き。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:106"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "واقعاً؟ کدوم خواننده؟",
+"lat": "vāghe'an? kodum khānande?",
+"m": "本当{ほんとう}？どの歌手{かしゅ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:107"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "شجریان! صداش خیلی قشنگه.",
+"lat": "shajariyān! sedāsh kheyli ghashange.",
+"m": "シャジャリヤーン！声{こえ}がすごくきれい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:108"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آفرین، سلیقه‌ت خوبه. من بیشتر پاپ دوست دارم.",
+"lat": "āfarin, salighat khube. man bishtar pāp dust dāram.",
+"m": "さすが、センスいいね。私{わたし}はポップスのほうが好{す}き。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:109"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "غذای ایرانی چی؟ چی دوست داری؟",
+"lat": "ghazā-ye irāni chi? chi dust dāri?",
+"m": "イラン料理{りょうり}は？何{なに}が好{す}き？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:110"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "قورمه‌سبزی! تو چی؟",
+"lat": "ghorme-sabzi! to chi?",
+"m": "ゴルメサブズィー！あなたは？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:111"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "من فسنجون دوست دارم، ولی از بادمجون بدم میاد.",
+"lat": "man fesenjun dust dāram, vali az bādemjun badam miyād.",
+"m": "フェセンジャーンが好{す}き。でもナスはきらい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:112"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "وای! کشک بادمجون رو هم دوست نداری؟",
+"lat": "vāy! kashk-e bādemjun ro ham dust nadāri?",
+"m": "えーっ！キャシュケ・バーデンジューンも好{す}きじゃないの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:113"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، اصلاً.",
+"lat": "na, aslan.",
+"m": "うん、ぜんぜん。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:114"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اشکال نداره. ورزش چی؟ فوتبال دوست داری؟",
+"lat": "eshkāl nadāre. varzesh chi? futbāl dust dāri?",
+"m": "まあいいや。スポーツは？サッカー好{す}き？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:115"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، تیم ملی ایران خیلی معروفه.",
+"lat": "āre, tim-e melli-ye irān kheyli ma'rufe.",
+"m": "うん、イランの代表{だいひょう}チームはすごく有名{ゆうめい}だよね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:116"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "پس جمعه بریم بازی رو با هم ببینیم!",
+"lat": "pas jom'e berim bāzi ro bā ham bebinim!",
+"m": "じゃあ金曜日{きんようび}、いっしょに試合{しあい}を見{み}よう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:117"
+}
+],
+"tips": [
+{
+"line": 8,
+"frag": "از بادمجون بدم میاد",
+"text": "「きらい」は⟪از…بدممیاد|az…badammiyād⟫（〜から悪{わる}いものが来{く}る）。好{す}きなものは⟪رو|ro⟫、きらいなものは⟪از|az⟫を使{つか}います。",
+"where": "fa_p2_a1.txt:118"
+},
+{
+"line": 13,
+"frag": "جمعه",
+"text": "イランの週末{しゅうまつ}は金曜日{きんようび}（⟪جمعه|jom'e⟫）です。木曜日{もくようび}の午後{ごご}から休{やす}みの人{ひと}も多{おお}いです。",
+"where": "fa_p2_a1.txt:119"
+}
+]
+},
+"fa27": {
+"roles": {
+"S": "ir_shop",
+"T": "jp_res"
+},
+"scenes": [
+"近所{きんじょ}の食料品店{しょくりょうひんてん}"
+],
+"lines": [
+{
+"who": "S",
+"scene": 0,
+"fa": "سلام خانم، چی لازم دارین؟",
+"lat": "salām khānom, chi lāzem dārin?",
+"m": "こんにちは、何{なに}がいりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:124"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام. یه شونه تخم‌مرغ و دو تا شیر می‌خوام.",
+"lat": "salām. ye shune tokhm-e morgh o do tā shir mikhām.",
+"m": "こんにちは。卵{たまご}を一{ひと}パックと牛乳{ぎゅうにゅう}を二本{にほん}ください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:125"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "شیر کم‌چرب یا پرچرب؟",
+"lat": "shir-e kam-charb yā por-charb?",
+"m": "牛乳{ぎゅうにゅう}は低脂肪{ていしぼう}ですか、ふつうのですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:126"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کم‌چرب. نون سنگک هم دارین؟",
+"lat": "kam-charb. nun-e sangak ham dārin?",
+"m": "低脂肪{ていしぼう}で。サンギャクというパンもありますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:127"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "نه، نونوایی سر کوچه‌ست.",
+"lat": "na, nunvāyi sar-e kuche-st.",
+"m": "いいえ、パン屋{や}は路地{ろじ}の角{かど}にあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:128"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه. پنیر و ماست هم بدین.",
+"lat": "bāshe. panir o māst ham bedin.",
+"m": "わかりました。チーズとヨーグルトもください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:129"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "بفرمایین. دیگه چیزی نمی‌خواین؟",
+"lat": "befarmāyin. dige chizi nemikhāyn?",
+"m": "どうぞ。ほかには？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:130"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، همینا. چقدر می‌شه؟",
+"lat": "na, haminā. cheghadr mishe?",
+"m": "いいえ、これだけです。いくらになりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:131"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "می‌شه دویست و ده هزار تومن.",
+"lat": "mishe devist o dah hezār toman.",
+"m": "二十一万{にじゅういちまん}トマーンです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:132"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تخفیف نداره؟",
+"lat": "takhfif nadāre?",
+"m": "割引{わりびき}はないですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:133"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "خانم، اینجا سوپرمارکته، بازار نیست!",
+"lat": "khānom, injā supermārkete, bāzār nist!",
+"m": "お客{きゃく}さん、ここはスーパーですよ、バザールじゃありません！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:134"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ببخشید! پس با کارت حساب می‌کنم.",
+"lat": "bebakhshid! pas bā kārt hesāb mikonam.",
+"m": "すみません！じゃあカードで払{はら}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:135"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "ایرادی نداره. بفرمایین، کارت‌خوان.",
+"lat": "irādi nadāre. befarmāyin, kārt-khān.",
+"m": "かまいませんよ。どうぞ、カードリーダーです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:136"
+}
+],
+"tips": [
+{
+"line": 10,
+"frag": "تخفیف",
+"text": "値段{ねだん}の交渉{こうしょう}はバザールやじゅうたん屋{や}ではふつうですが、値段{ねだん}が書{か}いてあるスーパーではしません。",
+"where": "fa_p2_a1.txt:137"
+},
+{
+"line": 12,
+"frag": "کارت",
+"text": "イランの銀行{ぎんこう}のデビットカード（⟪کارتبانکی|kārt-ebānki⟫）は、小{ちい}さな店{みせ}でもほとんど使{つか}えます。住{す}んでいる外国人{がいこくじん}は自分{じぶん}の口座{こうざ}を作{つく}ることが多{おお}いです。",
+"where": "fa_p2_a1.txt:138"
+}
+]
+},
+"fa28": {
+"roles": {
+"P": "ir_passer",
+"T": "jp_trav",
+"D": "ir_driver"
+},
+"scenes": [
+"バス停{てい}",
+"スナップの車{くるま}の中{なか}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "ببخشید، این اتوبوس به میدون انقلاب می‌ره؟",
+"lat": "bebakhshid, in otobus be meydun-e enghelāb mire?",
+"m": "すみません、このバスはエンゲラーブ広場{ひろば}へ行{い}きますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:143"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "نه، باید با اون اتوبوس آبی برین.",
+"lat": "na, bāyad bā un otobus-e ābi berin.",
+"m": "いいえ、あの青{あお}いバスに乗{の}らないと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:144"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بلیت از کجا بخرم؟",
+"lat": "belit az kojā bekharam?",
+"m": "切符{きっぷ}はどこで買{か}えばいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:145"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "بلیت نمی‌خواد، با کارت مترو می‌شه.",
+"lat": "belit nemikhād, bā kārt-e metro mishe.",
+"m": "切符{きっぷ}はいりません、地下鉄{ちかてつ}のカードで乗{の}れます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:146"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اتوبوس پر بود. با تاکسی برم؟",
+"lat": "otobus por bud. bā tāksi beram?",
+"m": "バスがいっぱいでした。タクシーで行{い}こうかな。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:147"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "آره، با اسنپ برین. ارزونه.",
+"lat": "āre, bā esnap berin. arzune.",
+"m": "そうですね、スナップで行{い}くといいですよ。安{やす}いです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:148"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اسنپ چیه؟",
+"lat": "esnap chiye?",
+"m": "スナップって何{なん}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:149"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "یه برنامه‌ی تاکسیه، مثل اوبر.",
+"lat": "ye barnāme-ye tāksiye, mesl-e uber.",
+"m": "タクシーのアプリです、ウーバーみたいな。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:150"
+},
+{
+"who": "D",
+"scene": 1,
+"fa": "سلام، خانم یوکی؟",
+"lat": "salām, khānom yuki?",
+"m": "こんにちは、ユキさんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:152"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "بله. میدون انقلاب، لطفاً.",
+"lat": "bale. meydun-e enghelāb, lotfan.",
+"m": "はい。エンゲラーブ広場{ひろば}までお願{ねが}いします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:153"
+},
+{
+"who": "D",
+"scene": 1,
+"fa": "با ماشین بیست دقیقه‌ست. پیاده یه ساعت!",
+"lat": "bā māshin bist daghighe-st. piyāde ye sā'at!",
+"m": "車{くるま}なら二十分{にじゅっぷん}。歩{ある}いたら一時間{いちじかん}ですよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:154"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "با دوچرخه چی؟",
+"lat": "bā docharkhe chi?",
+"m": "自転車{じてんしゃ}だと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:155"
+},
+{
+"who": "D",
+"scene": 1,
+"fa": "با دوچرخه تو تهران؟ نه، خطرناکه!",
+"lat": "bā docharkhe tu tehrān? na, khatarnāke!",
+"m": "テヘランで自転車{じてんしゃ}？いやいや、危{あぶ}ないですよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:156"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "با اون اتوبوس",
+"text": "乗{の}り物{もの}は⟪با|bā⟫（〜で）：⟪بااتوبوس|bāotobus⟫（バスで）、⟪باماشین|bāmāshin⟫（車{くるま}で）。歩{ある}いては⟪پیاده|piyāde⟫です。",
+"where": "fa_p2_a1.txt:157"
+},
+{
+"line": 6,
+"frag": "اسنپ",
+"text": "⟪اسنپ|esnap⟫はイランの配車{はいしゃ}アプリで、外国{がいこく}のアプリの代{か}わりにみんなが使{つか}っています。",
+"where": "fa_p2_a1.txt:158"
+}
+]
+},
+"fa29": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"電話{でんわ}で週末{しゅうまつ}の相談{そうだん}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "الو هاروکا! آخر هفته بریم شمال؟",
+"lat": "alo hārukā! ākhar-e hafte berim shomāl?",
+"m": "もしもし、ハルカ！週末{しゅうまつ}、北{きた}（カスピ海{かい}のほう）に行{い}かない？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:163"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "شمال؟ اونجا هوا چه طوره؟",
+"lat": "shomāl? unjā havā che tore?",
+"m": "北{きた}？あっちの天気{てんき}はどう？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:164"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "الان پاییزه، هوا بارونیه ولی خنکه.",
+"lat": "alān pāyize, havā bāruniye vali khonake.",
+"m": "今{いま}は秋{あき}だから、雨{あめ}が多{おお}いけど涼{すず}しいよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:165"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تهران امروز خیلی گرمه.",
+"lat": "tehrān emruz kheyli garme.",
+"m": "テヘランは今日{きょう}すごく暑{あつ}いね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:166"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، ولی شبا سرد می‌شه.",
+"lat": "āre, vali shabā sard mishe.",
+"m": "うん、でも夜{よる}は寒{さむ}くなるよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:167"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو ژاپن هم پاییز هوا خوبه.",
+"lat": "tu zhāpon ham pāyiz havā khube.",
+"m": "日本{にほん}も秋{あき}は気持{きも}ちいい天気{てんき}だよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:168"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "زمستون ژاپن برف میاد؟",
+"lat": "zemestun-e zhāpon barf miyād?",
+"m": "日本{にほん}の冬{ふゆ}は雪{ゆき}が降{ふ}る？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:169"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو هوکایدو خیلی برف میاد. توکیو کم.",
+"lat": "tu hokāydo kheyli barf miyād. tokiyo kam.",
+"m": "北海道{ほっかいどう}ではたくさん降{ふ}る。東京{とうきょう}は少{すこ}し。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:170"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "تهران هم زمستون برف میاد. کوه‌ها سفید می‌شن.",
+"lat": "tehrān ham zemestun barf miyād. kuh-hā sefid mishan.",
+"m": "テヘランも冬{ふゆ}は雪{ゆき}が降{ふ}るよ。山{やま}が白{しろ}くなるんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:171"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس زمستون اسکی بریم!",
+"lat": "pas zemestun eski berim!",
+"m": "じゃあ冬{ふゆ}はスキーに行{い}こう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:172"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "حتماً. حالا شمال میای؟",
+"lat": "hatman. hālā shomāl miyāy?",
+"m": "もちろん。で、北{きた}には来{く}る？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:173"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره! چتر میارم.",
+"lat": "āre! chatr miyāram.",
+"m": "うん！かさを持{も}っていくね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:174"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آفرین، اونجا همیشه بارون میاد.",
+"lat": "āfarin, unjā hamishe bārun miyād.",
+"m": "えらい、あっちはいつも雨{あめ}が降{ふ}ってるから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:175"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "بارونیه",
+"text": "「雨{あめ}が降{ふ}る」は⟪بارونمیاد|bārunmiyād⟫（雨{あめ}が来{く}る）。雪{ゆき}も⟪برفمیاد|barfmiyād⟫です。⟪بارونی|bāruni⟫は「雨{あめ}の多{おお}い」という形容詞{けいようし}です。",
+"where": "fa_p2_a1.txt:176"
+},
+{
+"line": 1,
+"frag": "شمال",
+"text": "テヘランの人{ひと}が⟪شمال|shomāl⟫（北{きた}）と言{い}うと、カスピ海{かい}に面{めん}したギーラーン州{しゅう}・マーザンダラーン州{しゅう}の緑{みどり}の多{おお}い地方{ちほう}のことです。",
+"where": "fa_p2_a1.txt:177"
+}
+]
+},
+"fa30": {
+"roles": {
+"N": "ir_doctor",
+"T": "jp_trav",
+"M": "ir_pharm"
+},
+"scenes": [
+"診療所{しんりょうじょ}",
+"薬局{やっきょく}"
+],
+"lines": [
+{
+"who": "N",
+"scene": 0,
+"fa": "بفرمایین بشینین. چی شده؟",
+"lat": "befarmāyin beshinin. chi shode?",
+"m": "どうぞおかけください。どうしましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:182"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سرم درد می‌کنه. گلوم هم درد می‌کنه.",
+"lat": "saram dard mikone. galum ham dard mikone.",
+"m": "頭{あたま}が痛{いた}いです。のども痛{いた}いです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:183"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "از کی؟",
+"lat": "az key?",
+"m": "いつからですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:184"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "از دیروز. تب هم دارم.",
+"lat": "az diruz. tab ham dāram.",
+"m": "昨日{きのう}からです。熱{ねつ}もあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:185"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "دهنتون رو باز کنین... بله، گلوتون قرمزه.",
+"lat": "dahanetun ro bāz konin... bale, galutun ghermeze.",
+"m": "口{くち}を開{あ}けてください…ええ、のどが赤{あか}いですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:186"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خطرناکه؟",
+"lat": "khatarnāke?",
+"m": "危{あぶ}ないですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:187"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "نه، سرما خوردین. سه روز استراحت کنین.",
+"lat": "na, sarmā khordin. se ruz esterāhat konin.",
+"m": "いいえ、かぜです。三日間{みっかかん}休{やす}んでください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:188"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دارو هم لازمه؟",
+"lat": "dāru ham lāzeme?",
+"m": "薬{くすり}もいりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:189"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "آره، این نسخه رو ببرین داروخونه.",
+"lat": "āre, in noskhe ro bebarin dārukhune.",
+"m": "ええ、この処方箋{しょほうせん}を薬局{やっきょく}に持{も}っていってください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:190"
+},
+{
+"who": "M",
+"scene": 1,
+"fa": "این قرص رو روزی سه بار بخورین، بعد از غذا.",
+"lat": "in ghors ro ruzi se bār bekhorin, ba'd az ghazā.",
+"m": "この錠剤{じょうざい}を一日{いちにち}三回{さんかい}、食後{しょくご}に飲{の}んでください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:192"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "با آب بخورم؟",
+"lat": "bā āb bekhoram?",
+"m": "水{みず}で飲{の}めばいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:193"
+},
+{
+"who": "M",
+"scene": 1,
+"fa": "بله. چای داغ با عسل هم خوبه.",
+"lat": "bale. chāy-e dāgh bā asal ham khube.",
+"m": "はい。はちみつ入{い}りの熱{あつ}いお茶{ちゃ}もいいですよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:194"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "ممنون.",
+"lat": "mamnun.",
+"m": "ありがとうございます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:195"
+},
+{
+"who": "M",
+"scene": 1,
+"fa": "خواهش می‌کنم. زود خوب شین!",
+"lat": "khāhesh mikonam. zud khub shin!",
+"m": "どういたしまして。お大事{だいじ}に！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:196"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "درد می‌کنه",
+"text": "「〜が痛{いた}い」は⟪…دردمی‌کنه|…dardmikone⟫（〜が痛{いた}みをする）。体{からだ}の部分{ぶぶん}に⟪-am⟫（私{わたし}の）をつけます：⟪سرم|saram⟫（私{わたし}の頭{あたま}）。",
+"where": "fa_p2_a1.txt:197"
+},
+{
+"line": 10,
+"frag": "بخورین",
+"text": "薬{くすり}は「飲{の}む」ではなく⟪خوردن|khordan⟫（食{た}べる）を使{つか}います。",
+"where": "fa_p2_a1.txt:198"
+}
+]
+},
+"fa31": {
+"roles": {
+"F": "ir_friend2",
+"T": "jp_stu"
+},
+"scenes": [
+"寮{りょう}の部屋{へや}、夜{よる}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "هاروکا، چرا ناراحتی؟",
+"lat": "hārukā, cherā nārāhati?",
+"m": "ハルカ、どうして元気{げんき}ないの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:203"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دلم گرفته.",
+"lat": "delam gerefte.",
+"m": "気分{きぶん}がふさいでるの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:204"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "چی شده عزیزم؟",
+"lat": "chi shode azizam?",
+"m": "どうしたの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:205"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دلم برای خانواده‌م تنگ شده.",
+"lat": "delam barā-ye khānevādam tang shode.",
+"m": "家族{かぞく}に会{あ}いたくて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:206"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "طبیعیه. منم اولش دلتنگ بودم.",
+"lat": "tabi'iye. manam avvalesh deltang budam.",
+"m": "当然{とうぜん}だよ。私{わたし}も最初{さいしょ}はさびしかった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:207"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "امروز تو خیابون یه موتور تند اومد. خیلی ترسیدم.",
+"lat": "emruz tu khiyābun ye motor tond umad. kheyli tarsidam.",
+"m": "今日{きょう}、道{みち}でバイクがすごいスピードで来{き}て、すごくこわかった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:208"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "وای! از موتورای تهران همه می‌ترسن!",
+"lat": "vāy! az motorā-ye tehrān hame mitarsan!",
+"m": "うわ！テヘランのバイクはみんなこわがってるよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:209"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بعد هم سر کلاس جواب غلط دادم. عصبانی شدم.",
+"lat": "ba'd ham sar-e kelās javāb-e ghalat dādam. asabāni shodam.",
+"m": "それに授業{じゅぎょう}でまちがえて、自分{じぶん}に腹{はら}が立{た}った。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:210"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اشکال نداره. همه اشتباه می‌کنن.",
+"lat": "eshkāl nadāre. hame eshtebāh mikonan.",
+"m": "大丈夫{だいじょうぶ}。みんなまちがえるよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:211"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مرسی که هستی. حالا یه کم خوشحال‌ترم.",
+"lat": "mersi ke hasti. hālā ye kam khoshhāl-taram.",
+"m": "いてくれてありがとう。少{すこ}し元気{げんき}になった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:212"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "بیا چای بخوریم و فیلم ببینیم.",
+"lat": "biyā chāy bekhorim o film bebinim.",
+"m": "お茶{ちゃ}を飲{の}んで映画{えいが}を見{み}ようよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:213"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه! تو دلت مهربونه.",
+"lat": "bāshe! to delet mehrabune.",
+"m": "うん！あなたは心{こころ}がやさしいね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:214"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "دل تو هم!",
+"lat": "del-e to ham!",
+"m": "あなたもね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p2_a1.txt:215"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "دلم گرفته",
+"text": "⟪دل|del⟫（心{こころ}）を使{つか}う気持{きも}ちの言{い}い方{かた}：⟪دلمگرفته|delamgerefte⟫（心{こころ}がつかまれた＝気分{きぶん}が重{おも}い）、⟪دلمتنگشده|delamtangshode⟫（心{こころ}がせまくなった＝恋{こい}しい）。",
+"where": "fa_p2_a1.txt:216"
+},
+{
+"line": 6,
+"frag": "ترسیدم",
+"text": "「〜がこわい」は⟪از…ترسیدن|az…tarsidan⟫：こわいものの前{まえ}に⟪از|az⟫をつけます（7行目{ぎょうめ}）。",
+"where": "fa_p2_a1.txt:217"
+}
+]
+}
+}

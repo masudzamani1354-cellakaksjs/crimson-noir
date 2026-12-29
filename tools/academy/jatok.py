@@ -49,7 +49,10 @@ def romaji_of(tok):
     verb_u = bool(tok['pairs']) and tok['s'].endswith('う') and not tok.get('lu') and not tok['k'].endswith(('ょう', 'ゅう'))
     body = k.rstrip('。、！？」』…')
     tail = k[len(body):]
-    r = kana_to_hepburn(body, verb_u)
+    if body in ('こんにちは', 'こんばんは'):  # greeting: the final は is the old topic particle (wa)
+        r = kana_to_hepburn(body[:-1], False) + 'wa'
+    else:
+        r = kana_to_hepburn(body, verb_u)
     if r is None:
         raise ValueError(f'no romaji for {k!r}')
     for ch in tail:
