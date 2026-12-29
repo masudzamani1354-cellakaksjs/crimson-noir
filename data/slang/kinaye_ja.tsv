@@ -978,3 +978,573 @@ seq	sense	head	cat	register	literal	meaning	ex_ja	ex_fa	ex_src	equiv	meaning_src
 2833898	2	王手をかける	situation	neutral		کیش دادن؛ موقعیت کسی را تهدید کردن و نزدیک به بردن شدن					jmdict-gloss
 2833899	1	尾ひれがつく	situation	neutral		(شایعه) با اغراق و شاخ‌وبرگ بزرگ شدن					jmdict-gloss
 2833935	1	五本の指に入る	body	neutral		جزو پنج‌تای اول بودن؛ «انگشت‌شمار» بودن					jmdict-gloss
+1221740	1	気に入る	feeling	neutral		از چیزی خوش آمدن؛ پسندیدن	彼は新しい車が気に入っている。		tatoeba:103795		jmdict-gloss
+1264350	1	言うまでもない	situation	neutral		ناگفته پیداست؛ معلوم است	言うまでもないことだがローマは１日にしては成らず。		tatoeba:174777		jmdict-gloss
+1327230	1	手に入れる	body	neutral		به دست آوردن؛ گیر آوردن	競売でその絵画を手に入れた。		tatoeba:180767		jmdict-gloss
+1188850	1	いつの間にか	situation	neutral		یک‌دفعه دیدی که…؛ بی‌آنکه بفهمی	いつの間にかボブは外へ出ていた。		tatoeba:228807		jmdict-gloss
+1372930	1	数え切れない	situation	neutral		بی‌شمار؛ آن‌قدر زیاد که نمی‌شود شمرد	日本には、数えきれないほどの島があります。		tatoeba:10610817		jmdict-gloss
+1383810	1	きりがない	situation	neutral		تمامی ندارد؛ بی‌انتها	彼の野心にはきりがない。		tatoeba:115972		jmdict-gloss
+1535250	1	目を通す	body	neutral		نگاهی انداختن؛ سرسری خواندن	彼は報告書にざっと目を通した。		tatoeba:100059		jmdict-gloss
+1537980	1	役に立つ	situation	neutral		به درد خوردن؛ مفید بودن	彼の助言は非常に役に立った。		tatoeba:116954		jmdict-gloss
+1591990	1	気をつける	feeling	neutral		مواظب بودن؛ حواس را جمع کردن	道路を渡る時は気をつけなさい。		tatoeba:123499		jmdict-gloss
+1631830	1	くせに	situation	neutral		با اینکه…؛ آن‌وقت با این حال (با لحن سرزنش)	彼は太っているくせに声は細い。		tatoeba:102553		jmdict-gloss
+2060970	1	ざるを得ない	situation	neutral		مجبور بودن؛ چاره‌ای نداشتن جز…	彼は首相を辞めざるを得なかった。		tatoeba:104419		jmdict-gloss
+1252080	1	計り知れない	situation	neutral		بی‌اندازه؛ غیرقابل‌تصور	損失の程度は計り知れない。		tatoeba:139323		jmdict-gloss
+1612100	1	やむを得ない	situation	neutral		چاره‌ای نیست؛ دست خود آدم نیست	我々はやむを得ない事情で、その会合を延期した。		tatoeba:185983		jmdict-gloss
+1767560	1	死に物狂い	feeling	neutral		با جان کندن؛ با تمام وجود و از سر ناچاری	締切に間に合うように死に物狂いでやってるよ。		tatoeba:125391		jmdict-gloss
+2101420	1	顔を出す	body	neutral		سری زدن؛ آفتابی شدن	マイクを除いてみんなパーティーに顔を出した。		tatoeba:195716		jmdict-gloss
+2118110	1	何を隠そう	situation	neutral		راستش را بخواهی؛ رک بگویم	何を隠そう、俺はケモナーなんだ。		tatoeba:10367409		jmdict-gloss
+1863210	1	折に触れて	situation	neutral		هر وقت فرصتی پیش بیاید؛ گاه‌وبی‌گاه					jmdict-gloss
+1221730	1	気に食わない	feeling	neutral		خوش نیامدن؛ به دل ننشستن	何がそんなに気にくわないのですか。		tatoeba:188092		jmdict-gloss
+1317200	1	耳を貸す	body	neutral		گوش دادن به حرف کسی	彼は私の忠告に耳を貸そうともしなかった。		tatoeba:105746		jmdict-gloss
+1535180	1	目をつぶる	body	neutral		چشم پوشیدن؛ نادیده گرفتن (چشم بستن)	彼女は本を閉じて目をつぶった。		tatoeba:86672		jmdict-gloss
+1633050	1	気を取られる	feeling	neutral		حواس کسی پرت چیزی شدن	彼は他の事に気を取られている。		tatoeba:102639		jmdict-gloss
+1639570	1	気に留める	feeling	neutral		در نظر داشتن؛ اهمیت دادن	あんな不作法な少年たちのことなど気に留めるな。		tatoeba:229525		jmdict-gloss
+1856540	1	頭に入れる	body	neutral		در ذهن نگه داشتن؛ حفظ کردن	あなたは、彼女があなたよりずっと若いということを頭に入れておくべきです。		tatoeba:232906		jmdict-gloss
+1872190	1	口を挟む	body	neutral		وسط حرف پریدن	彼はふいに私たちの話に口をはさんだ。		tatoeba:111107		jmdict-gloss
+1900890	1	念を押す	feeling	neutral		تأکید کردن؛ دوباره یادآوری کردن برای اطمینان	彼は妻に自分を午前７時に起こしてくれるように念を押した。		tatoeba:106901		jmdict-gloss
+1911050	1	実を結ぶ	situation	neutral		به نتیجه رسیدن؛ ثمر دادن	君の研究は実を結ぶだろう。		tatoeba:178390		jmdict-gloss
+2012910	1	非の打ち所がない	situation	neutral		بی‌عیب و نقص؛ جای ایراد ندارد	非の打ち所がない計画は、窮屈だなあ。		tatoeba:74196		jmdict-gloss
+2037240	1	我を忘れる	feeling	neutral		از خود بی‌خود شدن	彼はうれしさで我を忘れていた。		tatoeba:114296		jmdict-gloss
+2037760	1	目もくれない	body	neutral		محل نگذاشتن؛ اصلاً نگاه هم نکردن	彼はその娼婦に目もくれない様子で歩いていった。		tatoeba:75783		jmdict-gloss
+2056670	1	気が気でない	feeling	neutral		دل توی دل نبودن؛ خیلی نگران بودن	最終電車に遅れはしないかと気が気でなっかった。		tatoeba:170513		jmdict-gloss
+2086720	1	人目を引く	body	neutral		توی چشم بودن؛ جلب توجه کردن	彼女はピンクのイブニングドレスを着て人目をひいた。		tatoeba:91630		jmdict-gloss
+2103070	1	気合を入れる	feeling	neutral		روحیه گرفتن و همه‌ی توان را گذاشتن	がばっと気合を入れて身を起こした。		tatoeba:75636		jmdict-gloss
+2104500	1	ためになる	situation	neutral		به درد خوردن؛ فایده داشتن	自分の為になるような本を読まなければならない。		tatoeba:149909		jmdict-gloss
+2125270	1	眉をひそめる	body	neutral		اخم کردن؛ ابرو در هم کشیدن (از ناراحتی یا نارضایتی)	その老婦人はまゆをひそめた。		tatoeba:206084		jmdict-gloss
+2134530	1	力になる	people	neutral		کمک کردن؛ پشت کسی بودن	彼は困っているときにはいつも力になってくれた。		tatoeba:106404		jmdict-gloss
+2179080	1	日の目を見る	situation	neutral		روی آب آمدن؛ رو شدن؛ دیده شدن	その作品は先月ついに日の目を見た。		tatoeba:210500		jmdict-gloss
+2203080	1	あてにならない	situation	neutral		نمی‌شود رویش حساب کرد؛ قابل اعتماد نیست	彼の約束はあてにならない。		tatoeba:115969		jmdict-gloss
+2236490	1	気に病む	feeling	neutral		غصه خوردن؛ دل‌نگران بودن	彼は自分のやった誤りを気にやんだ。		tatoeba:105070		jmdict-gloss
+2252740	1	道草を食う	animal	neutral		وقت تلف کردن سر راه؛ اتلاف وقت	帰り道で道草を食うんじゃないよ。		tatoeba:183315		jmdict-gloss
+2267430	1	手をこまねく	body	neutral		دست روی دست گذاشتن	彼はなにもしないで手をこまねいているだけだった。		tatoeba:111414		jmdict-gloss
+2406180	1	日が浅い	situation	neutral		مدت زیادی نگذشته	我々は知り合ってからまだ日が浅い。		tatoeba:185685		jmdict-gloss
+2423690	1	目を配る	body	neutral		زیر نظر داشتن؛ حواس جمع بودن	兵隊は暗闇で四方に目を配った。		tatoeba:83580		jmdict-gloss
+2705660	1	胸がいっぱいになる	body	neutral		بغض کردن؛ دل پر شدن (از احساس)	電話で良の声を聞いたら胸がいっぱいになった。		tatoeba:124711		jmdict-gloss
+1008620	1	とてつもない	situation	neutral		بی‌اندازه؛ عجیب و غریب؛ باورنکردنی	その地震はとてつもなく大きな津波を引き起こした。		tatoeba:207873		jmdict-gloss
+1188320	1	何が何でも	situation	neutral		به هر قیمتی؛ هر طور شده	あなたが死ぬまでに何が何でも達成したいことはなんですか？		tatoeba:394126		jmdict-gloss
+1188560	1	いずれにしても	situation	neutral		در هر حال؛ به هر حال	チャンスというものはいずれにしても、まれにしかない。		tatoeba:202966		jmdict-gloss
+1217780	1	顔を合わせる	body	neutral		رو در رو شدن؛ همدیگر را دیدن	彼のことはこれ以上知りません。顔を合わせれば会釈する程度の知り合いですから。		tatoeba:118352		jmdict-gloss
+1221530	1	気がある	feeling	neutral		به کسی یا کاری دل داشتن؛ (به کسی) نظر داشتن	あの女の子に気があるのかい？		tatoeba:230891		jmdict-gloss
+1221550	1	気が引ける	feeling	neutral		معذب بودن؛ خجالت کشیدن	こんな身なりで外出するのは気が引ける。		tatoeba:217346		jmdict-gloss
+1221560	1	気が狂う	feeling	neutral		دیوانه شدن؛ عقل از سر پریدن	ハムレットはまるで気が狂ったかのようにふるまう。		tatoeba:197907		jmdict-gloss
+1221570	1	気が合う	feeling	neutral		با هم جور بودن؛ تفاهم داشتن	私はきっと彼と気が合うと思います。私たちは同じ県の出身だから。		tatoeba:161141		jmdict-gloss
+1221590	1	気が重い	feeling	neutral		دل‌گرفته بودن؛ حوصله نداشتن	やらなくてはならないことが多かったので、私は気が重い。		tatoeba:193033		jmdict-gloss
+1221610	1	気が大きい	feeling	neutral		دست‌ودل‌باز؛ بلندنظر	海外に行くと、気が大きくなって思わず使いすぎちゃうんだよね。		tatoeba:185075		jmdict-gloss
+1221630	1	気が変わる	feeling	neutral		نظر عوض کردن؛ پشیمان شدن	なぜ彼は気が変わったのか。		tatoeba:199142		jmdict-gloss
+1221640	1	気が利く	feeling	neutral		زرنگ و باملاحظه بودن؛ حواس‌جمع بودن	あいつは気が利くんだ。		tatoeba:234624		jmdict-gloss
+1221680	1	気にする	feeling	neutral		به دل گرفتن؛ اهمیت دادن (بیش از حد)					jmdict-gloss
+1221690	1	気になる	feeling	neutral		فکر کسی را مشغول کردن؛ کنجکاو یا نگران شدن					jmdict-gloss
+1221700	1	気にかける	feeling	neutral		به فکر کسی بودن؛ نگران بودن	他人のいうことを気にかけるな。		tatoeba:138537		jmdict-gloss
+1221720	1	気に障る	feeling	neutral		به کسی برخوردن؛ دل کسی را رنجاندن	あの音楽は彼の気にさわる。		tatoeba:231187		jmdict-gloss
+1221840	1	気を許す	feeling	neutral		خیال کسی راحت شدن و احتیاط را کنار گذاشتن	彼には気を許すな。		tatoeba:118898		jmdict-gloss
+1275690	1	口が重い	body	neutral		کم‌حرف بودن؛ زبان نگشودن	彼は口が重い。		tatoeba:107429		jmdict-gloss
+1275750	1	口にする	body	neutral		به زبان آوردن؛ چشیدن، خوردن	この３日間何も口にしていない。		tatoeba:224056		jmdict-gloss
+1311370	1	私腹を肥やす	body	neutral		جیب خود را پر کردن (با سوءاستفاده از مقام)	彼は私腹を肥やすのに余念がない。		tatoeba:105483		jmdict-gloss
+1317190	1	耳を澄ます	body	neutral		گوش تیز کردن	彼は耳をすましたが、何も聞こえなかった。		tatoeba:105246		jmdict-gloss
+1324680	1	弱音をはく	feeling	neutral		ناله کردن؛ کم آوردن و غر زدن	５年に及ぶ、つらかったガンの治療期間中、彼は何とか弱音をはかず毅然とした態度を崩さなかった。		tatoeba:235114		jmdict-gloss
+1369430	1	人目に余る	body	neutral		بیش از حد توی چشم بودن					jmdict-gloss
+1426690	1	虫がいい	animal	neutral		خودخواه؛ پررو؛ زیادی توقع داشتن	虫がよすぎる。		tatoeba:126321		jmdict-gloss
+1429180	1	調子に乗る	feeling	neutral		جوگیر شدن؛ پررو شدن از تعریف	調子にのって危険を冒すなよ。		tatoeba:126018		jmdict-gloss
+1444940	1	途方もない	situation	neutral		بی‌حساب؛ بی‌معنی؛ عجیب	そんな途方もない話は聞いたことがない。		tatoeba:204061		jmdict-gloss
+1445170	1	度を越す	situation	neutral		از حد گذراندن؛ شورش را درآوردن	度を越して酒を飲むと健康を害しますよ。		tatoeba:124508		jmdict-gloss
+1445180	1	度を過ごす	situation	neutral		زیاده‌روی کردن	彼は冗談の度を過ごしてしまった。		tatoeba:103973		jmdict-gloss
+1450700	1	頭がおかしい	body	neutral		عقل از سر پریده؛ خل	あの老人は頭がおかしいにちがいない。		tatoeba:230413		jmdict-gloss
+1471650	1	馬鹿にする	people	neutral		مسخره کردن؛ دست کم گرفتن	私はばかにされていた。		tatoeba:159142		jmdict-gloss
+1495140	1	不問に付す	situation	neutral		ندیده گرفتن (خطا یا مسئله)					jmdict-gloss
+1524960	1	またとない	situation	neutral		بی‌نظیر؛ تکرارنشدنی	彼はまたとない優れた思想家である。		tatoeba:110852		jmdict-gloss
+1535150	1	目に余る	body	neutral		تحمل‌ناپذیر؛ از حد گذشته	彼の横暴ぶりは目に余った。		tatoeba:118025		jmdict-gloss
+1535230	1	目を留める	body	neutral		توجه کردن؛ به چشم آمدن	母は私の足が汚れていることに目をとめた。		tatoeba:82945		jmdict-gloss
+1554860	1	力を入れる	body	neutral		زور زدن؛ روی چیزی وقت و انرژی گذاشتن	群衆に押されないよう力を入れて踏ん張った。		tatoeba:176713		jmdict-gloss
+1591980	1	気を使う	feeling	neutral		ملاحظه کردن؛ رعایت حال دیگران را کردن	私のことには少しも気を使ってくれません。		tatoeba:164196		jmdict-gloss
+1594650	1	癪に障る	feeling	neutral		اعصاب کسی را خرد کردن؛ لج آدم را درآوردن	私は彼の態度が癪に障った。		tatoeba:153829		jmdict-gloss
+1599590	1	何もかも	situation	neutral		همه‌چیز؛ هرچی که هست	何もかも彼の有罪をしめしている。		tatoeba:187685		jmdict-gloss
+1605000	1	目につく	body	neutral		به چشم خوردن؛ توی چشم بودن	彼は貧しさを私の眼につかないようにした。		tatoeba:100509		jmdict-gloss
+1626430	1	早い話が	situation	neutral		خلاصه بگویم؛ کوتاهش این است	早い話が彼は首になったのだ。		tatoeba:140583		jmdict-gloss
+1636040	1	影も形もない	situation	neutral		هیچ اثری نیست؛ غیب شده	戻ってみると私のバッグは影も形もなかった。		tatoeba:79879		jmdict-gloss
+1639560	1	気にかかる	feeling	neutral		دل‌مشغول بودن؛ نگران بودن	彼は何か気にかかることがあるようだ。		tatoeba:109458		jmdict-gloss
+1641030	1	真に受ける	situation	neutral		جدی گرفتن؛ حرف کسی را باور کردن	そんなこと真に受けちゃだめだよ。彼は大袈裟に言う傾向があるから。		tatoeba:204326		jmdict-gloss
+1642380	1	無にする	situation	neutral		به باد دادن؛ (لطف کسی را) نادیده گرفتن	彼は昇進の機会を無にした。		tatoeba:104056		jmdict-gloss
+1728810	1	腑に落ちない	body	neutral		سر در نیاوردن؛ به دل ننشستن	私にはどうも腑に落ちない。		tatoeba:164666		jmdict-gloss
+1779360	1	突拍子もない	situation	neutral		عجیب و دور از انتظار؛ بی‌سابقه	トムと飲みに行くんだったら、突拍子もないホラを吹くだろうから、覚悟した方がいいよ。		tatoeba:200174		jmdict-gloss
+1853990	1	相談に乗る	people	neutral		مشورت دادن؛ کمک فکری کردن	「なあ、そこの姉さん」「え？」「ちょっと相談に乗ってくれないか？」		tatoeba:74123		jmdict-gloss
+1854200	1	隅に置けない	people	neutral		نباید دست کمش گرفت؛ زرنگ و ناقلا	彼女は妻？あなたも隅に置けないわねえ。		tatoeba:75747		jmdict-gloss
+1854560	1	途方に暮れる	situation	neutral		مستأصل شدن؛ ندانستن چه کند	次に何をすればよいか彼は途方にくれた。		tatoeba:150371		jmdict-gloss
+1855080	1	野に下る	people	neutral		از کار دولتی کناره گرفتن	彼もついに野にくだった。		tatoeba:98804		jmdict-gloss
+1856530	1	頭が悪い	body	neutral		کندذهن؛ خنگ	ここだけの話だが、彼はだいぶ頭が悪いと思うよ。		tatoeba:224687		jmdict-gloss
+1859220	1	命を懸ける	body	neutral		جان را گرو گذاشتن؛ جان خود را به خطر انداختن	彼は彼女を救うために命をかけた。		tatoeba:100809		jmdict-gloss
+1869750	1	肝を冷やす	body	neutral		زهره ترک شدن؛ از ترس قالب تهی کردن	彼はびっくりして肝を冷やした。		tatoeba:111170		jmdict-gloss
+1876520	1	心を打つ	feeling	neutral		به دل نشستن؛ تحت تأثیر قرار دادن	招かれた人は皆、彼女のもてなしに心を打たれた。		tatoeba:146453		jmdict-gloss
+1876530	1	心を配る	feeling	neutral		ملاحظه کردن؛ به فکر دیگران بودن	ほとんどすべての親が子供の教育に心を配る。		tatoeba:196162		jmdict-gloss
+1876580	1	心を寄せる	feeling	neutral		دل بستن؛ دلبسته شدن					jmdict-gloss
+1878300	1	最善を尽くす	situation	neutral		نهایت تلاش را کردن	どの先生も最善を尽くす。		tatoeba:200282		jmdict-gloss
+1883080	1	勝利を収める	situation	neutral		پیروز شدن	我がチームは大勝利を収めて帰国した。		tatoeba:186446		jmdict-gloss
+1887170	1	隅から隅まで	situation	neutral		وجب به وجب؛ از سیر تا پیاز	私はその町の隅から隅まで知っている。		tatoeba:159946		jmdict-gloss
+1892570	1	駄々をこねる	people	neutral		بهانه‌گیری کردن؛ نق زدن و پا کوبیدن (مثل بچه)	あの子はいつもだだをこねている。		tatoeba:230973		jmdict-gloss
+1895840	1	手に取る	body	neutral		در دست گرفتن؛ برداشتن	ジョンが品物をいちいち手に取って見た。		tatoeba:3068096		jmdict-gloss
+1895980	1	手を組む	body	neutral		دست به یکی کردن؛ همدست شدن	あなたは膝に手を組んで静かに座っていさえすればよい。		tatoeba:231604		jmdict-gloss
+1896080	1	手を引く	body	neutral		کنار کشیدن؛ دست کشیدن از کاری	会社はそのプロジェクトから手をひいた。		tatoeba:185262		jmdict-gloss
+1897720	1	とどめを刺す	situation	neutral		کار کسی را تمام کردن؛ ضربه‌ی آخر را زدن	ライオンが獲物に一撃でとどめを刺した。		tatoeba:192694		jmdict-gloss
+1902110	1	話を付ける	situation	neutral		کار را فیصله دادن؛ به توافق رسیدن	話をつけようじゃないか。		tatoeba:77149		jmdict-gloss
+1902600	1	腹を立てる	body	neutral		عصبانی شدن؛ از کوره در رفتن	トムはその子供たちに腹を立てた。		tatoeba:200055		jmdict-gloss
+1904170	1	人手に渡る	body	neutral		به دست دیگری افتادن	夏の終わりに、その店は人手に渡った。		tatoeba:187225		jmdict-gloss
+1912910	1	焼きを入れる	people	neutral		گوشمالی دادن؛ آدم کردن (با تنبیه)	鉄は熱してから急に冷却して焼きを入れる。		tatoeba:125243		jmdict-gloss
+1928850	1	ボロを出す	situation	neutral		دست خود را رو کردن؛ عیبش بیرون زدن	あいつでかいことばかり言ってるけど、そのうちぼろを出すよ。		tatoeba:234674		jmdict-gloss
+1976490	1	快刀乱麻を断つ	situation	neutral		گره کور را با یک ضربه باز کردن؛ قاطع حل کردن	それは快刀乱麻を断つような解答でした。		tatoeba:636242		jmdict-gloss
+1980910	1	気を配る	feeling	neutral		حواس جمع بودن؛ مراقب بودن	彼は行儀には気を配っている。		tatoeba:107330		jmdict-gloss
+2015880	1	息を呑む	body	neutral		نفس در سینه حبس شدن (از تعجب)	カール・ランジの記録破りの幅跳びに、観衆は息を呑んだ。		tatoeba:226464		jmdict-gloss
+2019390	1	あてにする	situation	neutral		روی کسی حساب کردن	君の忠誠を当てにしてもいいかい。		tatoeba:178135		jmdict-gloss
+2020910	1	目を見張る	body	neutral		چشم‌ها از تعجب گرد شدن	彼が宝石箱を開けると彼女は目を見張った。		tatoeba:119493		jmdict-gloss
+2027890	1	心を込める	feeling	neutral		با دل و جان انجام دادن					jmdict-gloss
+2034310	1	鼻にかける	body	neutral		پز دادن؛ به چیزی نازیدن	あまりそれを鼻にかけるな。		tatoeba:230365		jmdict-gloss
+2056630	1	気が向く	feeling	neutral		حوصله‌ی کاری را داشتن؛ دل آدم بخواهد	ジョージ、気が向いたらいつでも訪ねて来て下さい。		tatoeba:215681		jmdict-gloss
+2056680	1	気が遠くなる	feeling	neutral		هوش از سر پریدن؛ سرگیجه گرفتن (از زیادی چیزی)	彼女の恐怖は非常なものだったので気が遠くなるところだった。		tatoeba:94517		jmdict-gloss
+2057100	1	気を引く	feeling	neutral		دل کسی را بردن؛ توجه کسی را جلب کردن	彼は彼女の気を引こうとした。		tatoeba:100926		jmdict-gloss
+2059550	1	耳にする	body	neutral		به گوش خوردن؛ شنیدن	あなたのは初めて耳にする妙なお話です。		tatoeba:233493		jmdict-gloss
+2063930	1	言わずもがな	situation	neutral		ناگفته پیداست	そんなことは言わずもがなだ。		tatoeba:76594		jmdict-gloss
+2065250	1	輪をかける	situation	neutral		یک پله بدتر یا بیشتر؛ دوچندان	彼はロック音楽に夢中だが、彼女のほうはそれに輪をかけて夢中だ。		tatoeba:110313		jmdict-gloss
+2067550	1	なきにしもあらず	situation	neutral		بی‌احتمال هم نیست؛ تا حدی هست	もっと単刀直入に言ってくれないかな。隔靴掻痒の感なきにしもあらずだよ。		tatoeba:193228		jmdict-gloss
+2078980	1	虚勢を張る	feeling	neutral		ادای شجاع‌ها را درآوردن؛ قمپز در کردن	「わはははは、心配するなっ！」オレはあえて虚勢を張った。		tatoeba:77003		jmdict-gloss
+2083650	1	気を失う	feeling	neutral		از هوش رفتن	彼は気を失いあお向けに倒れた。		tatoeba:108569		jmdict-gloss
+2086710	1	目を引く	body	neutral		چشم‌گیر بودن؛ به چشم آمدن	明るい色が私たちの目を引いた。		tatoeba:80710		jmdict-gloss
+2096620	1	濡れ衣を着せる	people	neutral		پاپوش درست کردن؛ گناه را گردن کسی انداختن	濡れ衣を着せられた。		tatoeba:122012		jmdict-gloss
+2098070	1	縁起でもない	situation	neutral		بدشگون؛ زبانت را گاز بگیر!	縁起でもないこと言うなよ。		tatoeba:188718		jmdict-gloss
+2098580	1	心に留める	feeling	neutral		به خاطر سپردن	この事実を心に留めておいて下さい。		tatoeba:221637		jmdict-gloss
+2100870	1	ホラを吹く	situation	neutral		لاف زدن؛ خالی‌بندی کردن	トムと飲みに行くんだったら、突拍子もないホラを吹くだろうから、覚悟した方がいいよ。		tatoeba:200174		jmdict-gloss
+2102900	1	片棒を担ぐ	people	neutral		شریک جرم شدن؛ دست داشتن (در کار بد)	あなたに片棒をかついでもらいたい。		tatoeba:233658		jmdict-gloss
+2104170	1	手塩に掛ける	people	neutral		با دست خود بزرگ کردن؛ با زحمت پروراندن	お前はわしが手塩にかけた人間だ。		tatoeba:226935		jmdict-gloss
+2110710	1	気を落とす	feeling	neutral		دلسرد شدن؛ وا رفتن	彼は試験に失敗して気を落としている。		tatoeba:105425		jmdict-gloss
+2119080	1	やむにやまれず	feeling	neutral		از سر ناچاری؛ بی‌اختیار					jmdict-gloss
+2121400	1	さもありなん	situation	neutral		همین‌طور هم باید باشد؛ طبیعی است					jmdict-gloss
+2125250	1	我に返る	feeling	neutral		به خود آمدن	そのとき彼は我に返った。		tatoeba:212891		jmdict-gloss
+2134390	1	面倒を見る	people	neutral		مراقبت کردن؛ تر و خشک کردن	あなたは子供の面倒をみなければならない。		tatoeba:231987		jmdict-gloss
+2139740	1	力を貸す	people	neutral		کمک کردن؛ یاری رساندن	力を貸すことは、ほとんど出来ないと思ってください。		tatoeba:77807		jmdict-gloss
+2146840	1	頭がいい	body	neutral		باهوش؛ زرنگ	姉はすごく頭がいい。		tatoeba:237438		jmdict-gloss
+2152120	1	軌道に乗る	situation	neutral		روی روال افتادن؛ طبق برنامه پیش رفتن	君の仕事が軌道に乗ったら、値上げの話をしましょう。		tatoeba:178277		jmdict-gloss
+2158520	1	故郷に錦を飾る	situation	neutral		سربلند به زادگاه برگشتن	彼は故郷に錦を飾って帰ってくる。		tatoeba:107523		jmdict-gloss
+2173420	1	心を奪う	feeling	neutral		دل کسی را بردن؛ مسحور کردن					jmdict-gloss
+2173500	1	頭に浮かぶ	body	neutral		به ذهن رسیدن	いい考えが頭に浮かんだ。		tatoeba:229363		jmdict-gloss
+2182690	1	ずにはいられない	feeling	neutral		نمی‌تواند نکند؛ دست خودش نیست	私はあなたを笑わずにはいられない。		tatoeba:161609		jmdict-gloss
+2183310	1	目がくらむ	body	neutral		چشم سیاهی رفتن؛ (از طمع) چشم کور شدن	彼女はその豪華な部屋に目のくらむ思いがした。		tatoeba:92491		jmdict-gloss
+2183540	1	注意を引く	situation	neutral		جلب توجه کردن	その光景に注意を引かれた。		tatoeba:210788		jmdict-gloss
+2184570	1	手を尽くす	body	neutral		از هیچ کاری فروگذار نکردن	我々は出来る限り手を尽くすと信じて下さい。		tatoeba:185784		jmdict-gloss
+2185320	1	右に同じ	situation	neutral		من هم همین‌طور؛ موافقم	あなたが言うのは「右に同じ」だけ、それは「愛してる」とは違う。		tatoeba:234092		jmdict-gloss
+2188330	1	成功を収める	situation	neutral		موفق شدن	彼は仕事で成功をおさめられなかった。		tatoeba:106662		jmdict-gloss
+2219080	1	眉を寄せる	body	neutral		اخم کردن	笑いで誤魔化すと、亜美さんはさも不機嫌そうに眉を寄せた。		tatoeba:76004		jmdict-gloss
+2223980	1	ひびが入る	situation	neutral		ترک برداشتن (رابطه یا چیزی)	そのコップにはひびが入っている。		tatoeba:213204		jmdict-gloss
+2224490	1	取り返しがつかない	situation	neutral		جبران‌ناپذیر	やってしまったことは取り返しがつかない。		tatoeba:182973		jmdict-gloss
+2224500	1	取り返しのつかない	situation	neutral		جبران‌ناپذیر	あんな人種差別の発言をするなんて、あの政治家も取り返しのつかないことを口にしたものだ。		tatoeba:229542		jmdict-gloss
+2233460	1	バツが悪い	feeling	neutral		خجالت‌زده و معذب	売春宿から出てきたところを友人に見られてばつが悪かった。		tatoeba:75344		jmdict-gloss
+2246930	1	癇に障る	feeling	neutral		روی اعصاب رفتن	彼の当てこすりはかんにさわる。		tatoeba:116426		jmdict-gloss
+2253800	1	世話をする	people	neutral		رسیدگی کردن؛ مراقبت کردن	次に私達に犬の世話をする時間があるか今一度考えてみましょう。		tatoeba:75174		jmdict-gloss
+2256570	1	穴があったら入りたい	feeling	neutral		از خجالت آب شدن؛ کاش زمین دهان باز کند	いやあ面目ない。穴があったら入りたい心境だよ。		tatoeba:228491		jmdict-gloss
+2266810	1	手にする	body	neutral		به دست گرفتن؛ به دست آوردن	私が手にしてるのは貝の化石です。		tatoeba:167691		jmdict-gloss
+2272620	1	鼻であしらう	body	neutral		تحویل نگرفتن؛ با تحقیر جواب دادن	彼は私の提案を鼻であしらった。		tatoeba:105726		jmdict-gloss
+2275070	1	気がふれる	feeling	neutral		دیوانه شدن	誰かがペンとかクリップのことで神経質になってきたら、それは気が触れ出したという立派な前触れである。		tatoeba:137111		jmdict-gloss
+2393600	1	覚悟を決める	feeling	neutral		دل را به دریا زدن؛ آماده‌ی بدترین شدن	何事があろうとも私は覚悟を決めている。		tatoeba:187502		jmdict-gloss
+2399540	1	目にする	body	neutral		دیدن؛ به چشم دیدن	誰も自分が目にしたことを信じられなかった。		tatoeba:136203		jmdict-gloss
+2401820	1	行間を読む	situation	neutral		منظور ناگفته را فهمیدن؛ بین سطرها را خواندن	行間を読むべきなんだよ。		tatoeba:173346		jmdict-gloss
+2401910	1	口を開く	body	neutral		لب به سخن گشودن	私は口を開くとすぐに彼女が私をさえぎった。		tatoeba:157170		jmdict-gloss
+2402760	1	血を流す	situation	neutral		خون ریختن	彼等は独立の為に血を流した。		tatoeba:86000		jmdict-gloss
+2402810	1	骨を拾う	people	neutral		بعد از مرگ کسی کارهایش را سر و سامان دادن (پشت کسی درآمدن)	君が死んだら骨を拾ってあげる。		tatoeba:178984		jmdict-gloss
+2402950	1	耳を疑う	body	neutral		به گوش خود شک کردن؛ باور نکردن	私はそのニュースを聞いて耳を疑った。		tatoeba:160345		jmdict-gloss
+2402970	1	手を取る	body	neutral		دست کسی را گرفتن	私は手を取って彼を案内した。		tatoeba:156083		jmdict-gloss
+2403080	1	息を切らす	body	neutral		نفس‌نفس زدن	たくさんの階段を昇った後だったので彼女は完全に息を切らしていた。		tatoeba:203800		jmdict-gloss
+2403100	1	幅を利かせる	people	neutral		یکه‌تازی کردن؛ زور و نفوذ خود را نشان دادن	彼は幅を利かせて何でも自分の思うようにさせる。		tatoeba:100251		jmdict-gloss
+2403110	1	腹を決める	body	neutral		تصمیم قطعی گرفتن	彼が帰国の腹を決めたのは病気だったからだ。		tatoeba:120486		jmdict-gloss
+2405220	1	一緒になる	people	neutral		با هم یکی شدن؛ ازدواج کردن	図書館で一緒になりましょう。		tatoeba:143886		jmdict-gloss
+2528130	1	胸を撫で下ろす	body	neutral		نفس راحت کشیدن					jmdict-gloss
+2576620	1	きまりが悪い	feeling	neutral		خجالت کشیدن؛ معذب بودن	私はきまりが悪くて彼女の目をまともに見ることができなかった。		tatoeba:161132		jmdict-gloss
+2679200	1	気が緩む	feeling	neutral		شل شدن؛ حواس رفتن (بعد از رفع فشار)					jmdict-gloss
+2679850	1	口を揃える	body	neutral		یک‌صدا گفتن					jmdict-gloss
+2692690	1	鉄槌を下す	situation	neutral		سرکوب کردن؛ سخت مجازات کردن					jmdict-gloss
+2747170	1	テコでも動かない	situation	neutral		کوتاه نیامدن؛ از جایش تکان نخوردن					jmdict-gloss
+2772350	1	時間をつぶす	situation	neutral		وقت کشی کردن	彼らはトランプをして時間をつぶした。		tatoeba:97749		jmdict-gloss
+2780160	1	袖にする	people	neutral		محل سگ نگذاشتن؛ (عاشق را) پس زدن					jmdict-gloss
+2786120	1	胸がすく	body	neutral		دل خنک شدن؛ خیال راحت شدن	彼女が胸がすくような啖呵を切りました。		tatoeba:7047598		jmdict-gloss
+2790960	1	別れを告げる	situation	neutral		خداحافظی کردن	彼は家族に別れを告げた。		tatoeba:109245		jmdict-gloss
+2827541	1	弾みがつく	situation	neutral		روی دور افتادن؛ شتاب گرفتن	日がたつにつれて我々の運動ははずみがついた。		tatoeba:122961		jmdict-gloss
+2833936	1	地獄で仏に会ったよう	feeling	neutral		مثل اینکه در جهنم فرشته‌ی نجات دیدی؛ نجات در لحظه‌ی آخر					jmdict-gloss
+2833937	1	つむじを曲げる	body	neutral		لج کردن؛ دنده‌ی لج گرفتن					jmdict-gloss
+2833941	2	ねじを巻く	people	neutral		کسی را به خودش آوردن؛ تشر زدن تا تکان بخورد					jmdict-gloss
+2833945	1	お猪口になる	situation	neutral		برعکس شدن چتر در باد					jmdict-gloss
+2833946	1	口八丁手八丁	body	neutral		هم زبان‌دار هم دست‌به‌کار؛ هم حرف و هم عمل					jmdict-gloss
+2833947	1	口も八丁手も八丁	body	neutral		هم زبان‌دار هم دست‌به‌کار					jmdict-gloss
+2833950	1	牛にひかれて善光寺参り	animal	neutral		ناخواسته (به دنبال دیگری) به راه خوب کشیده شدن					jmdict-gloss
+2833951	2	せんちでまんじゅう	situation	neutral		چیز خوب را یواشکی برای خود نگه داشتن					jmdict-gloss
+2833982	1	垣を作る	people	neutral		بین خود و دیگری دیوار کشیدن؛ سرد شدن					jmdict-gloss
+2833995	1	アルファにしてオメガ	situation	neutral		آغاز و پایان؛ همه‌چیز					jmdict-gloss
+2833996	1	アルファでありオメガである	situation	neutral		آغاز و پایان؛ همه‌چیز					jmdict-gloss
+2833998	1	みにくいアヒルの子	animal	neutral		جوجه‌اردک زشت (کسی که بعداً شکوفا می‌شود)					jmdict-gloss
+2834014	1	言葉を失う	feeling	neutral		زبان بند آمدن؛ حرفی برای گفتن نداشتن					jmdict-gloss
+2834024	1	洟も引っ掛けない	body	neutral		تحویل نگرفتن؛ اصلاً محل نگذاشتن					jmdict-gloss
+2834061	1	口を切る	body	neutral		سکوت را شکستن؛ اول کسی که حرف می‌زند					jmdict-gloss
+2834222	1	油に水	situation	neutral		مثل آب و روغن؛ ناجور					jmdict-gloss
+2834226	1	炒り豆に花が咲く	situation	neutral		دوباره جان گرفتن؛ اتفاق بعید					jmdict-gloss
+2834231	1	天使が通る	situation	neutral		سکوت ناگهانی وسط گفتگو					jmdict-gloss
+2834234	1	二兎を追う	animal	neutral		دنبال دو خرگوش دویدن؛ با یک دست دو هندوانه برداشتن					jmdict-gloss
+2834236	1	俎上の魚	animal	neutral		مثل ماهی روی تخته‌ی قصاب؛ بی‌دفاع					jmdict-gloss
+2834240	1	娘一人に婿八人	people	neutral		خواستگار زیاد داشتن؛ یک دختر و هشت خواستگار					jmdict-gloss
+2834241	1	眉毛を読まれる	body	neutral		دست کسی رو شدن؛ مثل کتاب باز خوانده شدن					jmdict-gloss
+2834247	1	小鼻をうごめかす	body	neutral		پز پیروزی دادن؛ به خود باد کردن					jmdict-gloss
+2834248	1	小鼻を膨らます	body	neutral		لب و لوچه آویزان کردن؛ ناراضی بودن					jmdict-gloss
+2834369	1	猿猴月を取る	animal	neutral		دست به کاری بالاتر از حد خود زدن و شکست خوردن					jmdict-gloss
+2834373	1	目に立つ	body	neutral		توی چشم بودن					jmdict-gloss
+2834538	1	下駄の雪	situation	rude		وابسته‌ی چاپلوس؛ آویزان					jmdict-gloss
+2834565	1	舟に刻して剣を求む	situation	neutral		از زمانه عقب بودن؛ به روش کهنه چسبیدن					jmdict-gloss
+2834566	1	剣を落として舟を刻む	situation	neutral		از زمانه عقب بودن					jmdict-gloss
+2834568	1	刻舟	situation	neutral		از زمانه عقب بودن					jmdict-gloss
+2834569	1	骨になる	body	neutral		مردن					jmdict-gloss
+2834571	1	骨に刻む	body	neutral		در دل حک کردن					jmdict-gloss
+2834572	1	心骨に刻する	body	neutral		در دل حک کردن					jmdict-gloss
+2834642	1	柳は緑、花は紅	situation	neutral		هر چیز همان‌طور که هست؛ طبیعی					jmdict-gloss
+2834654	1	株を守る	situation	neutral		به عادت کهنه چسبیدن؛ محافظه‌کاری بی‌جا					jmdict-gloss
+2834656	1	ごまめの歯軋り	animal	neutral		خشم بی‌اثر آدم ضعیف					jmdict-gloss
+2834759	1	市に虎を放つ	animal	neutral		گرگ را به گله سپردن؛ کار خطرناک کردن					jmdict-gloss
+2834795	1	死んだ魚の目	animal	neutral		نگاه بی‌روح؛ چشم ماهی مرده					jmdict-gloss
+2834796	1	目が死んでいる	body	neutral		چشم بی‌روح؛ نگاه خالی					jmdict-gloss
+2834890	2	縒りをかける	situation	neutral		همه‌ی مهارت را به کار بستن					jmdict-gloss
+2834913	1	泥棒に追い銭	people	neutral		به دزد پول هم دادن؛ ضرر روی ضرر					jmdict-gloss
+2834914	1	ぬすっとにおいせん	people	neutral		به دزد پول هم دادن					jmdict-gloss
+2834956	1	風の噂	situation	neutral		شایعه؛ از زبان این و آن شنیدن					jmdict-gloss
+2834977	1	夜の営み	adult	sexual		رابطه‌ی جنسی (زن و شوهر)؛ کار شبانه					jmdict-gloss
+2835201	1	羊頭を掲げて狗肉を売る	animal	neutral		گوشت سگ را به جای گوشت گوسفند فروختن؛ ظاهر فریبنده و باطن بد					jmdict-gloss
+2835268	1	脳内お花畑	people	rude		آدم خوش‌خیال و توی عالم هپروت					jmdict-gloss
+2835335	1	梅に鶯	animal	neutral		جفت جور؛ مثل شیر و شکر					jmdict-gloss
+2835353	2	手を合わせる	body	neutral		مسابقه دادن با کسی					jmdict-gloss
+2835412	1	紅葉に鹿	animal	neutral		جفت جور					jmdict-gloss
+2835508	1	のれんを分ける	people	neutral		کمک کردن به کارمند قدیمی برای راه انداختن شعبه‌ی خودش					jmdict-gloss
+2835640	1	トップに立つ	situation	neutral		اول شدن؛ در صدر قرار گرفتن					jmdict-gloss
+2835649	1	言葉を呑む	feeling	neutral		بغض کردن؛ زبان بند آمدن					jmdict-gloss
+2835652	1	言葉を挟む	situation	neutral		وسط حرف پریدن					jmdict-gloss
+2835678	1	敷かれたレール	situation	neutral		راهی که دیگران برایت تعیین کرده‌اند					jmdict-gloss
+2835721	2	実が入る	situation	neutral		سنگ تمام گذاشتن					jmdict-gloss
+2835733	1	火に油	situation	neutral		آتش را شعله‌ورتر کردن؛ بنزین روی آتش					jmdict-gloss
+2835742	1	声なき声	situation	neutral		صدای اکثریت خاموش					jmdict-gloss
+2835755	1	道を踏み外す	situation	neutral		از راه به در شدن؛ منحرف شدن					jmdict-gloss
+2835767	1	永久就職	people	casual		ازدواج و خانه‌دار شدن (به شوخی: استخدام دائمی)					jmdict-gloss
+2835801	2	大天狗	people	neutral		لاف‌زن بزرگ					jmdict-gloss
+2835804	2	小天狗	people	neutral		شاگرد جوان و آینده‌دار رزمی					jmdict-gloss
+2835842	1	心を読む	feeling	neutral		فکر کسی را خواندن					jmdict-gloss
+2835869	1	言葉の海	situation	neutral		دریای واژه‌ها؛ واژه‌های بی‌شمار					jmdict-gloss
+2835880	1	蔵入り	situation	neutral		بایگانی شدن؛ به تعویق افتادن پروژه یا فیلم					jmdict-gloss
+2835959	1	裸の付き合い	body	neutral		رفاقت بی‌پرده و صمیمی					jmdict-gloss
+2836037	2	粉々にする	situation	neutral		له کردن؛ شکست کامل دادن					jmdict-gloss
+2836044	2	警鐘を鳴らす	situation	neutral		زنگ خطر را به صدا درآوردن					jmdict-gloss
+2836058	1	痛いところを突く	body	neutral		روی نقطه‌ی ضعف دست گذاشتن					jmdict-gloss
+2836088	1	反感を買う	feeling	neutral		نفرت دیگران را برانگیختن					jmdict-gloss
+2836095	1	一寸刻み	situation	neutral		قدم به قدم و خیلی کند					jmdict-gloss
+2836214	2	空振り三振	situation	neutral		چند تلاش بی‌نتیجه؛ تیر به خطا					jmdict-gloss
+2836468	2	横串	situation	neutral		هماهنگی بین بخش‌های جدا					jmdict-gloss
+2836614	1	琴線に触れる	feeling	neutral		به تار دل زدن؛ عمیقاً تحت تأثیر گذاشتن					jmdict-gloss
+2836833	1	人間ができている	people	neutral		پخته و آدم‌حسابی بودن					jmdict-gloss
+2836884	1	下駄を履かせる	situation	neutral		آمار یا نمره را باد کردن					jmdict-gloss
+2836937	1	睡魔に襲われる	feeling	neutral		از خواب بی‌هوش شدن؛ خواب امان ندادن					jmdict-gloss
+2837133	1	右に出るものはない	situation	neutral		روی دستش نیست؛ بی‌رقیب					jmdict-gloss
+2837236	1	引かれ者の小唄	people	neutral		تظاهر به بی‌خیالی در لحظه‌ی شکست					jmdict-gloss
+2837559	1	ヤマを踏む	situation	casual		دست به جرم زدن (زبان مجرمان)					jmdict-gloss
+2837561	1	二足のわらじを履く	body	neutral		دو کار را همزمان کردن؛ دو شغله بودن					jmdict-gloss
+2837575	1	虫が騒ぐ	animal	neutral		دل آدم برای کاری لک زدن					jmdict-gloss
+2837588	1	手癖が悪い	body	neutral		دست‌کج بودن؛ دزدی کردن					jmdict-gloss
+2837762	2	錦の御旗	situation	neutral		بهانه‌ی موجه؛ پرچم حق					jmdict-gloss
+2837810	2	目を背ける	body	neutral		چشم بستن؛ نادیده گرفتن					jmdict-gloss
+2837955	1	蚊帳の外に置く	situation	neutral		کسی را بی‌خبر گذاشتن؛ کنار گذاشتن					jmdict-gloss
+2838055	1	ちょうちんをもつ	people	neutral		بله‌قربان‌گو شدن؛ تعریف و تمجید کردن					jmdict-gloss
+2838067	1	救いの手	body	neutral		دست یاری					jmdict-gloss
+2838148	1	厚い壁	situation	neutral		مانع سخت؛ دیوار ضخیم					jmdict-gloss
+2838153	1	贅沢を言う	situation	neutral		زیادی توقع داشتن؛ ناز کردن					jmdict-gloss
+2838250	1	心を病む	feeling	neutral		از نظر روحی آسیب دیدن					jmdict-gloss
+2838292	1	ふんどしを締めてかかる	situation	neutral		آستین‌ها را بالا زدن؛ جدی شروع کردن					jmdict-gloss
+2838502	1	耳を揃える	body	neutral		پول را تمام و کمال جور کردن					jmdict-gloss
+2838671	1	反響を呼ぶ	situation	neutral		سر و صدا به پا کردن؛ بازتاب داشتن					jmdict-gloss
+2838678	1	泣いて馬謖を斬る	people	neutral		به خاطر قانون، عزیز را هم مجازات کردن					jmdict-gloss
+2838729	1	吾が仏尊し	people	neutral		فقط باور خود را برتر دانستن					jmdict-gloss
+2838731	1	吾が仏	people	neutral		عزیز من (خطاب)					jmdict-gloss
+2838732	1	我が仏	people	neutral		عزیز من (خطاب)					jmdict-gloss
+2838781	1	鼻血も出ない	body	neutral		آه در بساط نداشتن؛ دیگر هیچ پولی نماندن					jmdict-gloss
+2838833	1	周りの目	body	neutral		نگاه دیگران؛ حرف مردم					jmdict-gloss
+2838888	1	相撲に勝って勝負に負ける	situation	neutral		ظاهراً بردن ولی در اصل باختن					jmdict-gloss
+2839094	1	ハードルを下げる	situation	neutral		سطح انتظار را پایین آوردن					jmdict-gloss
+2839121	2	花が咲く	situation	neutral		گل انداختن (گفتگو)؛ گرم شدن مجلس					jmdict-gloss
+2839230	1	金魚のうんこ	people	neutral		آویزان؛ کسی که دنبال یکی راه می‌افتد (مثل فضله‌ی ماهی قرمز)					jmdict-gloss
+2839264	2	黄信号	situation	neutral		چراغ زرد؛ نشانه‌ی خطر					jmdict-gloss
+2839332	1	夢路をたどる	situation	neutral		خواب دیدن؛ به خواب رفتن					jmdict-gloss
+2839339	1	新しいページを加える	situation	neutral		برگ تازه‌ای افزودن (به تاریخ یا کارنامه)					jmdict-gloss
+2839340	1	新しいページをめくる	situation	neutral		ورق را برگرداندن؛ فصل تازه شروع کردن					jmdict-gloss
+2839341	1	新しいページを開く	situation	neutral		فصل تازه‌ای گشودن					jmdict-gloss
+2839346	2	服を着る	people	neutral		مجسمه‌ی (فلان صفت) بودن؛ (مثلاً) خودِ ادب بودن					jmdict-gloss
+2839352	1	五指に入る	situation	neutral		جزو پنج‌تای اول بودن					jmdict-gloss
+2839359	2	肌に合う	body	neutral		به آدم ساختن؛ با طبع آدم جور بودن					jmdict-gloss
+2839430	1	光と影	situation	neutral		فراز و نشیب؛ روی روشن و تاریک					jmdict-gloss
+2839733	1	奥の手を使う	situation	neutral		برگ آخر را رو کردن					jmdict-gloss
+2839767	1	心に刺さる	feeling	neutral		به دل آدم نیش زدن؛ دلخراش بودن					jmdict-gloss
+2839768	1	胸に刺さる	feeling	neutral		دل را آزردن					jmdict-gloss
+2839769	1	胸に突き刺さる	feeling	neutral		تا عمق دل نفوذ کردن					jmdict-gloss
+2839770	1	心に突き刺さる	feeling	neutral		تا عمق دل نفوذ کردن					jmdict-gloss
+2839771	1	心に響く	feeling	neutral		به دل نشستن؛ به تار دل زدن					jmdict-gloss
+2839772	1	重きを置く	situation	neutral		اهمیت دادن؛ تأکید کردن					jmdict-gloss
+2839846	1	上や下への大騒ぎ	situation	casual		بلبشو؛ آشوب و هیاهوی کامل					jmdict-gloss
+2839876	2	ちょっと難しい	situation	neutral		(مؤدبانه یعنی) نمی‌شود؛ ممکن نیست					jmdict-gloss
+2839877	1	顔が売れる	body	neutral		سرشناس شدن؛ معروف شدن					jmdict-gloss
+2839899	2	地雷を踏む	situation	neutral		روی مین رفتن؛ گند زدن با حرف یا کار حساس					jmdict-gloss
+2839968	1	三歩下がって	people	neutral		با فروتنی؛ پشت سر (شوهر) راه رفتن					jmdict-gloss
+2839992	3	どうにかなる	people	neutral		با کسی سر و سری پیدا کردن					jmdict-gloss
+2839994	2	スポットを当てる	situation	neutral		نورافکن را روی چیزی انداختن؛ برجسته کردن					jmdict-gloss
+2839995	2	スポットが当たる	situation	neutral		در کانون توجه قرار گرفتن					jmdict-gloss
+2840172	1	フットワークが軽い	body	neutral		زبر و زرنگ و اهل عمل					jmdict-gloss
+2840309	1	池魚の殃	animal	neutral		سوختن تر و خشک با هم؛ قربانی دعوای دیگران شدن					jmdict-gloss
+2840332	1	穴を穿つ	situation	neutral		نقطه‌ی ضعف را پیدا کردن					jmdict-gloss
+2840340	1	鍵の穴から天を覗く	situation	neutral		دید تنگ داشتن؛ از سوراخ کلید آسمان را دیدن					jmdict-gloss
+2840550	2	口封じ	body	casual		دهان کسی را بستن؛ ساکت کردن (حتی با کشتن)					jmdict-gloss
+2840708	1	体が空く	body	neutral		وقت آزاد پیدا کردن					jmdict-gloss
+2840810	3	神がかる	situation	casual		محشر؛ فوق‌العاده (انگار کار خداست)					jmdict-gloss
+2840960	2	首を取る	body	neutral		سرنگون کردن؛ شکست دادن رقیب					jmdict-gloss
+2841008	1	御髭の塵を払う	people	neutral		خودشیرینی برای بالادستی؛ پاچه‌خواری					jmdict-gloss
+2841009	1	お髭の塵を取る	people	neutral		پاچه‌خواری کردن					jmdict-gloss
+2841226	1	草の根を分けて探す	situation	neutral		همه‌جا را زیر و رو کردن؛ با ذره‌بین گشتن					jmdict-gloss
+2841233	1	あごを出す	body	neutral		از پا افتادن؛ کم آوردن					jmdict-gloss
+2841276	2	足並みを揃える	body	neutral		همگام شدن؛ هماهنگ عمل کردن					jmdict-gloss
+2841392	1	手に汗握る	body	neutral		نفس‌گیر؛ (از هیجان) کف دست عرق کردن					jmdict-gloss
+2841643	1	額に汗する	body	neutral		با عرق جبین کار کردن					jmdict-gloss
+2841657	1	犬の川端歩き	animal	neutral		ویترین‌گردی بی‌پول					jmdict-gloss
+2841698	1	金の卵	people	neutral		استعداد جوان طلایی					jmdict-gloss
+2841809	1	一日一歩	situation	neutral		روزی یک قدم					jmdict-gloss
+2842238	2	盆と正月	situation	neutral		دو خوشی همزمان؛ عید با عید					jmdict-gloss
+2842425	1	山を当てる	situation	neutral		دست به نقد بردن؛ تیر در تاریکی که به هدف خورد					jmdict-gloss
+2842653	1	地に落ちる	situation	neutral		(اعتبار یا آبرو) به خاک افتادن					jmdict-gloss
+2842725	1	毛を吹いて疵を求む	situation	neutral		ایرادگیری؛ مو را از ماست کشیدن					jmdict-gloss
+2842914	1	渇に臨みて井を掘る	situation	neutral		چاه را وقت تشنگی کندن؛ کار را دیر کردن					jmdict-gloss
+2843050	1	驥尾に付す	animal	neutral		با دنباله‌روی از استاد موفق شدن					jmdict-gloss
+2843602	1	パンドラの箱を開ける	situation	neutral		جعبه‌ی پاندورا را باز کردن					jmdict-gloss
+2843725	1	勝ち馬に乗る	animal	neutral		روی اسب برنده شرط بستن؛ طرف برنده را گرفتن					jmdict-gloss
+2843741	1	肩を入れる	body	neutral		پشتیبانی کردن؛ طرف کسی را گرفتن					jmdict-gloss
+2843773	2	背中を追う	body	neutral		راه کسی را دنبال کردن					jmdict-gloss
+2843787	2	鼻が利く	body	neutral		شامه‌ی تیز داشتن (برای فرصت یا خطر)					jmdict-gloss
+2843846	2	お釣りがくる	situation	neutral		بیشتر از کافی؛ زیادی هم هست					jmdict-gloss
+2844053	1	肩透かしを食らう	body	neutral		توی ذوق خوردن؛ ناامید شدن					jmdict-gloss
+2844073	1	俑を作る	situation	neutral		بدعت بد گذاشتن					jmdict-gloss
+2844131	1	苦境に立つ	situation	neutral		گرفتار شدن؛ در تنگنا بودن					jmdict-gloss
+2844231	1	じょうかのちかい	situation	neutral		تسلیم شدن؛ پیمان خفت‌بار					jmdict-gloss
+2844485	1	スイッチが入る	situation	neutral		یکهو در حال‌وهوای خاصی رفتن؛ روشن شدن					jmdict-gloss
+2844708	1	針の穴から天覗く	situation	neutral		دید تنگ داشتن					jmdict-gloss
+2844732	2	腹を切る	body	neutral		مسئولیت را پذیرفتن و کناره‌گیری کردن					jmdict-gloss
+2844733	1	連木で腹を切る	situation	neutral		کار محال					jmdict-gloss
+2844734	1	杓子で腹を切る	situation	neutral		کار محال					jmdict-gloss
+2844753	1	滄海の一粟	situation	neutral		قطره‌ای در دریا					jmdict-gloss
+2844821	1	烏の足跡	animal	neutral		چین‌وچروک گوشه‌ی چشم (پای کلاغ)					jmdict-gloss
+2844868	1	月夜に釜を抜かれる	situation	neutral		سوتی بزرگ دادن؛ غافل‌گیر شدن					jmdict-gloss
+2844872	1	牛を馬に乗り換える	animal	neutral		چیز بدتر را با بهتر عوض کردن					jmdict-gloss
+2844873	1	芋の煮えたもご存じない	people	neutral		از ساده‌ترین چیزها بی‌خبر بودن					jmdict-gloss
+2844875	1	闇に鉄砲	situation	neutral		کار بی‌هدف؛ تیر در تاریکی					jmdict-gloss
+2844916	1	薄氷の勝利	situation	neutral		پیروزی شکننده؛ برد با لب مرز					jmdict-gloss
+2844951	2	産声を上げる	situation	neutral		متولد شدن؛ پا به عرصه گذاشتن					jmdict-gloss
+2844990	1	戴くものは夏も小袖	people	neutral		هرچه بدهند می‌گیرد، حتی اگر به کار نیاید					jmdict-gloss
+2845203	2	返り血を浴びる	situation	neutral		ضربه‌اش به خود برگشتن					jmdict-gloss
+2845217	1	心を開く	feeling	neutral		دل را باز کردن؛ درد دل کردن					jmdict-gloss
+2845280	1	ババを引く	situation	neutral		بازنده شدن؛ کلاه سر آدم رفتن					jmdict-gloss
+2845308	1	寺から里へ	situation	neutral		کار را از آخر شروع کردن					jmdict-gloss
+2845574	1	日向に氷	situation	neutral		ذره‌ذره آب شدن؛ یخ در آفتاب					jmdict-gloss
+2845646	1	天と地の差	situation	neutral		تفاوت از زمین تا آسمان					jmdict-gloss
+2845677	1	無常の風	situation	neutral		باد مرگ؛ ناپایداری عمر					jmdict-gloss
+2845843	1	家を外にする	people	neutral		همیشه بیرون از خانه بودن					jmdict-gloss
+2845956	1	足の裏の米粒	situation	neutral		مدرک بی‌فایده (مثل دانه‌ی برنج زیر پا)					jmdict-gloss
+2846159	1	幕が切って落とされる	situation	neutral		با شکوه آغاز شدن					jmdict-gloss
+2846160	2	命の水	situation	neutral		آب حیات؛ عرق و مشروب قوی					jmdict-gloss
+2846250	1	一端を担う	situation	neutral		سهمی در کاری داشتن					jmdict-gloss
+2846343	1	明治の大砲	situation	neutral		تاب کند و عقب‌مانده (در ضربه زدن)					jmdict-gloss
+2846466	1	象が踏んでも壊れない	animal	neutral		خیلی محکم؛ حتی زیر پای فیل نمی‌شکند					jmdict-gloss
+2846482	1	不帰の客となる	situation	neutral		به سفر بی‌بازگشت رفتن؛ درگذشتن					jmdict-gloss
+2846859	1	世を去る	situation	neutral		از دنیا رفتن					jmdict-gloss
+2846931	1	ラットレース	animal	neutral		مسابقه‌ی موش‌ها؛ دوندگی بی‌پایان شغلی					jmdict-gloss
+2847017	1	穴が開くほど	situation	neutral		خیره‌خیره نگاه کردن؛ با نگاه سوراخ کردن					jmdict-gloss
+2847113	1	心が溶ける	feeling	neutral		دل آدم آب شدن					jmdict-gloss
+2847159	1	ドリームボックス	euph	neutral		اتاقک گاز برای کشتن حیوانات بی‌صاحب (حسن تعبیر: جعبه‌ی رؤیا)					jmdict-gloss
+2847464	1	心の壁	feeling	neutral		دیوار دل؛ حصار درونی					jmdict-gloss
+2847691	1	尻に帆かける	body	neutral		پا به فرار گذاشتن؛ دمش را روی کولش گذاشتن					jmdict-gloss
+2847695	1	尻に帆をかける	body	neutral		پا به فرار گذاشتن					jmdict-gloss
+2848071	1	猿猴が月を取る	animal	neutral		دست به کاری بالاتر از حد خود زدن و شکست خوردن					jmdict-gloss
+2848258	1	目を落とす	body	neutral		سر به زیر انداختن؛ نگاه پایین انداختن	トニーは自分の古くなったきたない靴に目を落としました。		tatoeba:200526		jmdict-gloss
+2848809	1	腕を買われる	body	neutral		مهارتش را به رسمیت شناختن (و به کارش گرفتن)					jmdict-gloss
+2848966	1	蜜壺	adult	sexual		اندام تناسلی زن (کنایه‌ی جنسی: کوزه‌ی عسل)					jmdict-gloss
+2848978	1	歯車が狂う	situation	neutral		کار از روال خارج شدن؛ به هم ریختن					jmdict-gloss
+2849043	1	相場が決まっている	situation	neutral		همه می‌دانند؛ معلوم است که این‌طور است					jmdict-gloss
+2849093	1	心を躍らせる	feeling	neutral		دل آدم از هیجان پر زدن					jmdict-gloss
+2849244	1	雲をつかむよう	situation	neutral		مبهم و گنگ؛ مثل چنگ زدن به ابر					jmdict-gloss
+2849319	1	白日の下にさらす	situation	neutral		افشا کردن؛ در روز روشن رو کردن					jmdict-gloss
+2849864	1	机を並べる	people	neutral		هم‌کلاسی یا همکار بودن					jmdict-gloss
+2849931	1	あさっての方を向く	situation	neutral		سمت عوضی نگاه کردن؛ پرت بودن					jmdict-gloss
+2850091	1	ノミの心臓	animal	neutral		بزدلی؛ دل گنجشکی					jmdict-gloss
+2850430	1	天国から地獄	situation	neutral		از عرش به فرش					jmdict-gloss
+2850526	1	一丁目一番地	situation	neutral		اولویت شماره‌ی یک					jmdict-gloss
+2850599	1	眼光紙背に徹する	body	neutral		معنای پنهان نوشته را فهمیدن					jmdict-gloss
+2850600	1	眼光紙背に徹す	body	neutral		معنای پنهان نوشته را فهمیدن					jmdict-gloss
+2850933	1	金時の火事見舞い	people	neutral		از مستی سرخ شدن؛ لبو شدن					jmdict-gloss
+2851176	1	波紋を呼ぶ	situation	neutral		سر و صدا راه انداختن؛ پیامد داشتن					jmdict-gloss
+2851339	1	ふさぎの虫	animal	neutral		دل‌گرفتگی؛ غم بی‌دلیل					jmdict-gloss
+2851410	2	帳尻が合う	situation	neutral		حساب‌ها جور درآمدن؛ سر به سر شدن					jmdict-gloss
+2851445	1	六日の菖蒲	situation	neutral		نوشدارو بعد از مرگ سهراب					jmdict-gloss
+2851495	1	首が繋がる	body	neutral		از اخراج نجات پیدا کردن					jmdict-gloss
+2851537	1	万死に値する	situation	neutral		سزاوار مرگ؛ بدترینِ بدترین					jmdict-gloss
+2851967	1	今日あって明日ない身	situation	neutral		عمر ناپایدار است؛ امروز هست فردا نیست					jmdict-gloss
+2851969	1	朝に夕べを謀らず	situation	neutral		فقط به امروز فکر کردن؛ آینده را نسنجیدن					jmdict-gloss
+2852003	1	画竜点睛を欠く	situation	neutral		ناقص ماندن؛ کار بی‌اوج					jmdict-gloss
+2852120	1	同じ穴の狸	animal	neutral		از یک قماش؛ کبوتر با کبوتر					jmdict-gloss
+2852121	1	同じ穴の狐	animal	neutral		از یک قماش					jmdict-gloss
+2852234	1	一条の光	situation	neutral		روزنه‌ی امید					jmdict-gloss
+2852243	1	雨の降る日は天気が悪い	situation	neutral		واضحات را گفتن؛ آب خیس است					jmdict-gloss
+2852791	1	目くそが鼻くそを笑う	body	neutral		دیگ به دیگ می‌گوید رویت سیاه					jmdict-gloss
+2852979	2	月夜の蟹	animal	neutral		توخالی؛ بی‌محتوا					jmdict-gloss
+2852980	1	虎を画きて狗に類す	animal	neutral		خواستن مثل بزرگان شدن و مضحکه شدن					jmdict-gloss
+2853000	1	歯止めがかからない	situation	neutral		(چیز بد) قابل مهار نیست؛ ترمز بریده					jmdict-gloss
+2853518	1	針の穴から天を覗く	situation	neutral		دید تنگ داشتن					jmdict-gloss
+2853761	1	傷口に塩	body	neutral		نمک روی زخم					jmdict-gloss
+2854176	1	そりが合う	people	neutral		با هم جور بودن؛ هم‌فکر بودن					jmdict-gloss
+2854219	2	目を開く	body	neutral		چشم کسی باز شدن (به حقیقت)					jmdict-gloss
+2854750	1	目くじら立てる	body	neutral		بهانه‌گیری کردن؛ گیر سه پیچ دادن					jmdict-gloss
+2854766	1	角を折る	animal	neutral		کوتاه آمدن؛ تسلیم شدن					jmdict-gloss
+2854901	2	油が切れる	situation	neutral		بنزین تمام کردن؛ از نفس افتادن					jmdict-gloss
+2854943	1	手を握る	body	neutral		دست به یکی کردن؛ دست در دست گذاشتن					jmdict-gloss
+2854988	2	ケツを拭く	body	neutral		گند کار را جمع کردن (عامیانه: کون را پاک کردن)					jmdict-gloss
+2855103	1	無料案内所	adult	sexual		باجه‌ی راهنمای مراکز تن‌فروشی و سکس					jmdict-gloss
+2855659	4	カードを切る	situation	neutral		برگ برنده را رو کردن					jmdict-gloss
+2855845	2	火を吐く	body	neutral		آتشین حرف زدن					jmdict-gloss
+2856014	2	芋洗い	situation	neutral		جای سوزن انداختن نیست؛ شلوغ مثل سیب‌زمینی شستن					jmdict-gloss
+2856308	1	道が開ける	situation	neutral		راه باز شدن؛ فرصت پیدا شدن					jmdict-gloss
+2856365	1	機械の心	feeling	neutral		ذهن حیله‌گر؛ دل مکار					jmdict-gloss
+2856374	1	目からウロコ	body	neutral		مثل اینکه پرده از جلوی چشم کنار رفت؛ تازه فهمیدن					jmdict-gloss
+2856379	1	異域の鬼	people	neutral		کسی که در غربت مرده					jmdict-gloss
+2856432	1	時を得る	situation	neutral		فرصت مناسب پیدا کردن					jmdict-gloss
+2856549	1	芯を食う	situation	neutral		به اصل مطلب زدن					jmdict-gloss
+2856575	1	ヤキモチ焼く	feeling	neutral		حسودی کردن					jmdict-gloss
+2857018	1	苦杯をなめる	situation	neutral		جام تلخ نوشیدن؛ شکست تلخ					jmdict-gloss
+2857439	1	薬が効きすぎる	situation	neutral		دارو (یا تنبیه) بیش از حد اثر کردن					jmdict-gloss
+2857556	1	藁をも掴む	situation	neutral		به هر ریسمانی چنگ زدن					jmdict-gloss
+2857657	1	苦杯を喫する	situation	neutral		طعم تلخ شکست را چشیدن					jmdict-gloss
+2857694	1	水が合う	situation	neutral		به آدم ساختن؛ با محیط جور بودن					jmdict-gloss
+2857736	2	足並みが揃う	body	neutral		هماهنگ و هم‌قدم شدن					jmdict-gloss
+2857810	1	鬼になる	people	neutral		دل را سنگ کردن؛ بی‌رحم شدن (برای هدف)					jmdict-gloss
+2858218	1	枕を濡らす	body	neutral		بالش را از گریه خیس کردن					jmdict-gloss
+2858354	1	大事なところ	adult	sexual		جای حساس بدن؛ عورت					jmdict-gloss
+2858406	1	神に召される	situation	neutral		به رحمت خدا رفتن					jmdict-gloss
+2858586	1	箸にも棒にも引っかからない	situation	neutral		به هیچ دردی نمی‌خورد؛ هیچ‌جوره					jmdict-gloss
+2858663	1	七重の膝を八重に折る	body	neutral		با التماس و فروتنی خواهش کردن					jmdict-gloss
+2858678	1	自分のことは棚に上げる	situation	neutral		عیب خود را ندیدن و از دیگران ایراد گرفتن					jmdict-gloss
+2858729	1	自分のことを棚に上げる	situation	neutral		عیب خود را ندیدن و از دیگران ایراد گرفتن					jmdict-gloss
+2858785	1	下に出る	people	neutral		کوتاه آمدن؛ فروتنی نشان دادن					jmdict-gloss
+2858915	1	辛酸をなめる	situation	neutral		سختی‌های زیادی کشیدن					jmdict-gloss
+2859014	1	山と言えば川	people	neutral		همیشه حرف مخالف زدن					jmdict-gloss
+2859082	1	角を立てる	situation	neutral		کار را بیخ‌دار کردن؛ اوضاع را بدتر کردن					jmdict-gloss
+2859099	1	背中で語る	body	neutral		با عمل نشان دادن، نه با حرف					jmdict-gloss
+2859238	1	大人のおもちゃ	adult	sexual		اسباب‌بازی جنسی					jmdict-gloss
+2859275	1	重箱の隅	situation	neutral		جزئیات بی‌اهمیت					jmdict-gloss
+2859402	1	目を皿のようにする	body	neutral		چشم‌ها را گشاد کردن (برای گشتن)					jmdict-gloss
+2859588	1	首をもたげる	body	neutral		سر برآوردن؛ قوت گرفتن					jmdict-gloss
+2859589	1	涙腺が緩む	body	neutral		اشک در چشم حلقه زدن					jmdict-gloss
+2859596	1	目頭を押さえる	body	neutral		جلوی گریه را گرفتن					jmdict-gloss
+2859706	1	一矢報いる	situation	neutral		جواب ضربه را دادن؛ تلافی کردن					jmdict-gloss
+2859752	1	白球を追う	situation	neutral		بیسبال بازی کردن					jmdict-gloss
+2859754	1	はだしでにげだす	people	neutral		(استاد) جلوی او کم آوردن					jmdict-gloss
+2859775	1	息のかかる	people	neutral		زیر سایه‌ی یک آدم بانفوذ بودن					jmdict-gloss
+2859776	1	根が生える	situation	neutral		جا خوش کردن؛ ریشه دواندن					jmdict-gloss
+2859779	1	上手を行く	situation	neutral		دست بالا را داشتن؛ جلو زدن					jmdict-gloss
+2859780	2	浮き彫りにする	situation	neutral		برجسته کردن؛ نمایان ساختن					jmdict-gloss
+2859782	1	先陣を切る	situation	neutral		پیشگام شدن					jmdict-gloss
+2859788	1	外堀が埋まる	situation	neutral		موانع کنار رفتن (برای هدف)					jmdict-gloss
+2859790	1	膿を出す	situation	neutral		فساد را بیرون ریختن؛ پاک‌سازی					jmdict-gloss
+2859861	1	手足となる	body	neutral		دست و پای کسی شدن؛ نوکری کردن با وفاداری					jmdict-gloss
+2859899	1	足の引っ張り合い	body	neutral		پای همدیگر را کشیدن؛ مانع پیشرفت هم شدن					jmdict-gloss
+2859963	1	血のにじむよう	situation	neutral		با خون دل؛ طاقت‌فرسا					jmdict-gloss
+2859969	1	揚げ足取る	body	neutral		از حرف کسی ایراد گرفتن؛ مچ‌گیری کردن					jmdict-gloss
+2860016	1	つかえが取れる	body	neutral		بار از دل برداشته شدن؛ سبک شدن					jmdict-gloss
+2860272	1	石に枕し流れに漱ぐ	situation	neutral		دور از دنیا در طبیعت زندگی کردن					jmdict-gloss
+2860286	1	陶朱猗頓の富	situation	neutral		ثروت افسانه‌ای					jmdict-gloss
+2860319	1	邪魔を入れる	situation	neutral		سنگ جلوی پای کسی انداختن					jmdict-gloss
+2860410	1	後がつかえる	situation	neutral		دیگران را منتظر گذاشتن؛ صف را معطل کردن					jmdict-gloss
+2860418	1	疑惑の総合商社	people	neutral		کسی که به چند خلاف متهم است (فروشگاه شبهه‌ها)					jmdict-gloss
+2860435	1	疑惑のデパート	people	neutral		کسی که به چند خلاف متهم است					jmdict-gloss
+2860444	1	セクシー女優	adult	sexual		بازیگر فیلم پورنو (حسن تعبیر: بازیگر سکسی)					jmdict-gloss
+2860657	1	地獄に仏	situation	neutral		نجات در اوج سختی؛ فرشته‌ی نجات در جهنم					jmdict-gloss
+2860795	1	双丘	adult	sexual		سینه‌ها یا باسن (کنایه‌ی شاعرانه: دو تپه)					jmdict-gloss
+2861379	1	口が回る	body	neutral		زبان‌دار بودن؛ خوب حرف زدن					jmdict-gloss
+2861868	1	枕を高くして寝る	situation	neutral		با خیال راحت خوابیدن					jmdict-gloss
+2861889	1	口から先に生まれる	body	rude		پرحرف بودن؛ زبان دراز					jmdict-gloss
+2861890	1	口から生まれる	body	rude		پرحرف بودن					jmdict-gloss
+2861955	1	芋の子を洗うよう	situation	neutral		جای سوزن انداختن نیست؛ تنگ هم ایستادن					jmdict-gloss
+2862105	1	引きが強い	situation	neutral		شانس خوب در قرعه یا کارت کشیدن					jmdict-gloss
+2862162	1	魔女の一撃	body	neutral		کمردرد ناگهانی (ضربه‌ی جادوگر)					jmdict-gloss
+2862291	1	あさっての方向を向く	situation	neutral		سمت عوضی رفتن؛ پرت بودن					jmdict-gloss
+2862455	1	尻を持つ	body	casual		مسئولیت را به گردن گرفتن (عامیانه)					jmdict-gloss
+2862546	1	一目も二目も置く	people	neutral		سر تعظیم فرود آوردن در برابر کسی؛ احترام ویژه قائل شدن					jmdict-gloss
+2862576	1	筆を起こす	situation	neutral		دست به قلم بردن؛ نوشتن را شروع کردن					jmdict-gloss
+2862771	1	肩をそびやかす	body	neutral		سینه سپر کردن؛ شانه بالا انداختن (از غرور)					jmdict-gloss
+2862917	1	煙を立てる	situation	neutral		نان درآوردن؛ دود از کومه برخاستن					jmdict-gloss
+2862951	1	貝になる	animal	neutral		دهان بستن؛ لال شدن؛ مثل صدف بسته					jmdict-gloss
+2863251	2	狼煙を上げる	situation	neutral		علم کردن؛ کاری را آغاز کردن					jmdict-gloss
+2863316	1	一線を退く	situation	neutral		کنار کشیدن؛ بازنشسته شدن					jmdict-gloss
+2863544	1	右に出る者はいない	situation	neutral		روی دستش نیست؛ بی‌رقیب					jmdict-gloss
+2863695	1	化けの皮が剥がれる	situation	neutral		نقاب از چهره افتادن؛ دست کسی رو شدن					jmdict-gloss
+2863787	2	蓋をする	situation	neutral		سرپوش گذاشتن؛ ماست‌مالی کردن					jmdict-gloss
+2863907	1	色をなす	feeling	neutral		از عصبانیت سرخ شدن					jmdict-gloss
+2864078	1	サバ読む	animal	neutral		سن یا آمار را دستکاری کردن (معمولاً کم کردن)					jmdict-gloss
+2864307	2	暁鐘	situation	neutral		ناقوس عصر جدید					jmdict-gloss
+2864648	1	眉をしかめる	body	neutral		اخم کردن					jmdict-gloss
+2864768	1	殻に閉じこもる	animal	neutral		در لاک خود فرو رفتن					jmdict-gloss
+2864984	1	目にも止まらぬ	body	neutral		برق‌آسا؛ چشم به هم زدنی					jmdict-gloss
+2865149	1	画像はイメージです	situation	neutral		عکس تزئینی است (برای نمایش)؛ تبلیغ دروغین					jmdict-gloss
+2865218	1	わがみかわいさ	people	neutral		فقط به فکر خود بودن					jmdict-gloss
+2865851	2	頬をつねる	body	neutral		نیشگون گرفتن از خود (خواب نیستم؟)					jmdict-gloss
+2866028	1	体がいくつあっても足りない	body	neutral		سرم شلوغ‌تر از آن است که…؛ وقت سر خاراندن ندارم					jmdict-gloss
+2866131	1	背筋が凍る	body	neutral		مو به تن سیخ شدن؛ لرزه بر اندام افتادن					jmdict-gloss
+2866410	2	鞭をくれる	situation	neutral		شلاق زدن؛ تشویق به کار کردن					jmdict-gloss
+2867658	1	泥中の蓮	situation	neutral		گل در لجنزار؛ پاکی در میان آلودگی					jmdict-gloss
+2868232	1	会に合わぬ花	situation	neutral		نوشدارو بعد از مرگ سهراب					jmdict-gloss
+2868683	1	行き大名の帰り乞食	people	neutral		در رفت اسراف کردن و در برگشت آس و پاس شدن					jmdict-gloss
+2868684	1	兜の緒を締める	situation	neutral		کمربند را محکم بستن؛ آماده شدن					jmdict-gloss
+2868828	1	死者に鞭打つ	people	neutral		پشت سر مرده بد گفتن					jmdict-gloss
+2868862	1	くちばしを入れる	animal	neutral		سرک کشیدن؛ فضولی کردن					jmdict-gloss
+2868966	1	触手を伸ばす	situation	neutral		دست انداختن به سمت چیزی؛ نفوذ گستردن					jmdict-gloss
+2869101	1	胡蝶の夢	animal	neutral		خواب پروانه؛ مرز خواب و بیداری					jmdict-gloss
+2869228	2	元が取れる	situation	neutral		سرمایه برگشتن؛ به زحمتش ارزیدن					jmdict-gloss
+2869436	1	仏作って魂入れず	situation	neutral		کار را تا آخر نکردن؛ مجسمه بی‌روح					jmdict-gloss
+2869462	2	痰を切る	situation	neutral		تند و صریح حرف زدن					jmdict-gloss
+2869651	1	トンネルの先に光	situation	neutral		روزنه‌ی امید در انتهای تونل					jmdict-gloss
+2869762	2	膝を折る	body	neutral		زانو زدن؛ تسلیم شدن					jmdict-gloss
+2869763	1	膝を屈する	body	neutral		زانو زدن؛ سر فرود آوردن					jmdict-gloss
+2869875	1	冬の時代	situation	neutral		دوران سختی؛ روزهای سیاه					jmdict-gloss
+2870273	2	カードの切り方	situation	neutral		نحوه‌ی بازی کردن با برگ‌ها و امکانات					jmdict-gloss
+2870281	1	火蓋が切られる	situation	neutral		(جنگ یا رقابت) شروع شدن					jmdict-gloss
+2870295	2	指をさす	body	neutral		پشت سر کسی حرف زدن؛ انگشت‌نما کردن					jmdict-gloss
+2870383	1	断琴の交わり	people	neutral		دوستی خیلی عمیق					jmdict-gloss
+2870424	2	身の丈に合う	situation	neutral		متناسب با جایگاه و توان خود					jmdict-gloss
+2870518	1	矛を交える	situation	neutral		شمشیر کشیدن؛ جنگیدن					jmdict-gloss
+2870605	2	側面攻撃	situation	neutral		حمله از پهلو؛ رویکرد غیرمستقیم					jmdict-gloss
+2870652	1	土をつける	situation	neutral		شکست دادن (اولین باخت را به کسی چشاندن)					jmdict-gloss
+2871100	1	火事場の馬鹿力	situation	neutral		زور فوق‌العاده در لحظه‌ی بحران					jmdict-gloss
+2871104	1	飛んで火に入る	animal	neutral		با پای خود به گور رفتن					jmdict-gloss
+2871105	2	夏の虫	animal	neutral		مثل پروانه به سمت آتش					jmdict-gloss
+2871114	1	困ったときの神頼み	people	neutral		خدا را فقط وقت گرفتاری یاد کردن					jmdict-gloss
+2871146	1	頭ひとつ抜ける	body	neutral		یک سر و گردن از بقیه بالاتر بودن					jmdict-gloss
+2871182	1	天にも昇る	feeling	neutral		در پوست خود نگنجیدن؛ روی ابرها بودن					jmdict-gloss
+2871196	2	天を仰ぐ	body	neutral		(از ناامیدی) به آسمان نگاه کردن					jmdict-gloss
+2871508	1	猫っかわいがり	animal	neutral		لوس کردن؛ زیادی ناز کسی را کشیدن					jmdict-gloss
+2871551	1	雲をつく	situation	neutral		قد بلند و غول‌پیکر بودن					jmdict-gloss
+2871783	2	お見送り	situation	neutral		رد شدن (درخواست کار)؛ کنار گذاشتن					jmdict-gloss
+2871850	1	釣った魚に餌をやらない	animal	casual		بعد از به دست آوردن، دیگر محبت نکردن (ماهی گرفته را غذا نمی‌دهند)					jmdict-gloss
+2871856	1	馬に蹴られる	animal	neutral		تاوان دخالت در رابطه‌ی عاشقانه‌ی دیگران را دادن					jmdict-gloss
+2871953	1	男が立つ	people	neutral		آبروی مردانه را حفظ کردن					jmdict-gloss
+2872010	2	踏みつけ	body	neutral		پایمال کردن؛ لگدمال کردن حق یا احساس					jmdict-gloss
+2872028	1	袖にすがる	body	neutral		دامن کسی را گرفتن و التماس کردن					jmdict-gloss
+2872033	1	血の出るよう	situation	neutral		با خون دل؛ طاقت‌فرسا					jmdict-gloss
+2872051	2	芽を吹く	situation	neutral		جوانه زدن؛ نشانه‌ی پیشرفت نشان دادن					jmdict-gloss
+2872290	1	血気にはやる	feeling	neutral		جوشی و عجول بودن؛ خون جوانی به جوش آمدن					jmdict-gloss
+2872311	2	網を張る	situation	neutral		دام پهن کردن؛ کمین کردن					jmdict-gloss
+2872359	1	薄氷を踏む思い	situation	neutral		دلهره؛ حس راه رفتن روی یخ نازک					jmdict-gloss
+2872474	1	算を乱す	situation	neutral		پا به فرار گذاشتن و پراکنده شدن					jmdict-gloss
+2872475	1	轡を並べる	people	neutral		دوشادوش هم رفتن؛ کنار هم کار کردن					jmdict-gloss
+2872503	1	人目を盗む	body	neutral		دور از چشم دیگران کاری کردن					jmdict-gloss
+2872543	1	風下に立つ	situation	neutral		عقب افتادن؛ در سایه‌ی کسی بودن					jmdict-gloss
+2872544	1	風下にいる	situation	neutral		عقب افتادن؛ در سایه‌ی کسی بودن					jmdict-gloss
+2872595	1	一線を画す	situation	neutral		مرزبندی کردن؛ تمایز گذاشتن					jmdict-gloss
+2872596	1	音を立てて崩れる	situation	neutral		با سر و صدا فرو ریختن					jmdict-gloss
+2872737	2	人を選ぶ	people	neutral		به سلیقه‌ی همه جور نیست؛ مخاطب خاص دارد					jmdict-gloss
+2873170	1	世界の警察官	people	neutral		پلیس دنیا (مثلاً آمریکا)					jmdict-gloss

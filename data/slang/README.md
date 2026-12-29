@@ -105,3 +105,23 @@ Built by the same script (`tools/slang/build_sections.py`, called from `build_sl
   the closest equivalent only when the model is confident; labelled «توضیح هوش مصنوعی — ممکن است اشتباه باشد» /
   「AIによる説明（まちがいの可能性あり）」; uncensored except ethnic/religious slurs; cached in KV `idiom:*` for 90 days.
   Never written into the packs.
+
+## slang-5 (2026-12-29): +4,300 entries, age tags, «جدید / 新» badge
+* Japanese packs (`tools/slang/slang5_add.py`): more JMdict senses from `select_candidates.py` (slang tags
+  sl/net-sl/m-sl/col/vulg/X/derog/joc, idioms id/euph, proverbs proverb/yoji, without rare/archaic/obsolete/dated senses);
+  each Persian meaning written by hand from that sense's JMdict English gloss (`meaning_src = jmdict-gloss`), example =
+  the Tatoeba sentence JMdict links (Japanese only) or none. Skipped on purpose: plain words listed only by headword,
+  ethnic / national / religious slurs (毛唐, ろすけ, アメ公, イタ公, ジャパゆきさん, 大阪民国, 半島, 特ア …), sexual terms
+  involving minors (ロリ, メスガキ, ブルセラ, 陰裏の豆もはじけ時 …) and non-consensual ones (睡姦, 触手責め).
+* Persian packs: proverb-fa +1,417 more Dehkhoda «امثال و حکم» / Amini headwords (`proverbs5.py --max-proverb 5000`; the
+  Dehkhoda snapshot keeps every earlier entry); 39 Dehkhoda "explanations" that were really a verse quotation with its poet
+  were blanked (AI button instead). `tools/slang/slang5_fa.py`: kinaye-fa + Dehkhoda کنایه-shaped headwords without a prose
+  explanation (AI-only) and fa.wiktionary multi-word phrases labelled {{مجاز}} / (گفتگو); slang-fa + fa.wiktionary pages
+  labelled (گفتگو) / {{عامیانه}} / {{توهین‌آمیز}} / (زشت) — the Persian meaning is that definition line (`fa_meaning`,
+  `meaning_src = none`). Pages whose sources name Najafi or Dehkhoda's Loghatnameh are skipped. «پَ نَ پَ» comes from
+  fa.wikipedia «په‌نه‌په» (`sources/fa_wikipedia.json`, its Japanese meaning written from that definition).
+* `age` on every entry (build_slang.py `age_of`): explicit sexual 18, every slang entry and every rude / insulting idiom or
+  proverb 14, other idioms and proverbs 0. The app hides entries above the user's age group (Settings «گروه سنی», the
+  course's age gate): until one is chosen 18+ stays hidden and the list header offers the choice.
+* `added` (data/slang/added.json, written by `tools/slang/mark_added.py <ref> <date>`) + pack `new_since`: the app badges
+  those entries «جدید» (Persian UI) / 「新」 (Japanese UI).

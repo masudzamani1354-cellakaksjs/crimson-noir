@@ -1,429 +1,672 @@
-word	finglish	cat	register	ja	ex_fa	ex_ja	src	meaning_src
-خفن	khafan	youth	casual,cheerful	すごい、ヤバい、イケてる（若者言葉）	این ماشین خیلی خفنه!	この車、マジでヤバい！	wikt	editor
-داف	daf	youth	casual,flirty	かわいい女の子、イケてる女（俗語。軽い・見下した響きもある）	اون داف کیه؟	あの可愛い子、誰？	wikt	editor
-رل زدن	rel zadan	youth	casual,flirty	付き合い始める、恋人になる	با هم رل زدن.	あの二人、付き合い始めたんだって。	wikt	editor
-رل	rel	youth	casual	恋人関係、付き合い	تو رلی؟	今、付き合ってる人いる？	wikt	editor
-زرشک	zereshk	youth	casual,playful	「はあ？」「アホか」「ざんねーん」（本来は「メギ（ベリー）」）	فکر کردی بهت پول می‌دم؟ زرشک!	金くれると思った？残念でした！	wikt	editor
-مخ زدن	mokh zadan	youth	casual,flirty	ナンパする、口説く	داره مخ دختره رو می‌زنه.	あいつ、あの子を口説いてるよ。	wikt	editor
-پشمام	pashmam	youth	casual,vulgar	マジかよ！（衝撃・驚きの叫び。直訳「俺の毛」）	پشمام! این واقعیه؟	マジかよ！これ本当？	wikt	editor
-پشمام ریخت	pashmam rikht	youth	casual,vulgar	びっくりして腰抜けた、マジでビビった	وقتی دیدمش پشمام ریخت.	あれ見た瞬間、マジでビビった。	wikt	editor
-کات	kat	youth	casual,sad	別れ（恋人との）	دیروز کات کردیم.	昨日、別れた。	wikt	editor
-کات کردن	kat kardan	youth	casual,sad	（恋人と）別れる	با دوست‌دخترم کات کردم.	彼女と別れた。	wikt	editor
-گرخیدن	gorkhidan	street	casual	ビビる、びっくりする	یهو داد زد، گرخیدم.	急に怒鳴られてビビった。	wikt	editor
-پایه	paye	youth	casual,cheerful	ノリがいい人、乗り気な人（「行く？」「乗った！」）	فردا کوه، پایه‌ای؟	明日山行くけど、乗る？	wikt	editor
-پاستوریزه	pastorize	youth	casual,playful	世間知らず、箱入り（直訳「低温殺菌済み」）	اون خیلی پاستوریزه‌ست.	あいつ、ほんと箱入りだな。	wikt	editor
-هلو	holu	youth	casual,flirty	超かわいい・セクシーな人（直訳「桃」）	عجب هلوییه!	めっちゃ可愛い子だな！	wikt	editor
-خز	khaz	youth	casual,rude	ダサい、時代遅れ（本来は「毛皮」）	این تیپ خیلی خزه.	その格好、超ダサい。	wikt	editor
-گعده	ga'de	colloquial	casual	床に座ってだべる気軽な集まり	شب گعده داریم.	今夜みんなで集まってだべるんだ。	wikt	editor
-شلم شوربا	shalam shurba	colloquial	casual	ぐちゃぐちゃ、めちゃくちゃ	اتاقش شلم شورباست.	あいつの部屋、ぐちゃぐちゃだよ。	wikt	editor
-سیکتیر	siktir	insult	vulgar,angry	失せろ、クソくらえ（トルコ語由来）	سیکتیر کن بابا!	もう失せろよ！	wikt	editor
-کاپوت	kaput	sexual	casual,sexual	コンドーム（俗。本来は車のボンネット）	کاپوت داری؟	ゴム持ってる？	wikt	editor
-اگزجره	egzajere	colloquial	casual	大げさ、盛りすぎ	اگزجره نکن!	大げさに言うなよ！	wikt	editor
-قمپز درکردن	ghompoz dar kardan	colloquial	casual,rude	ホラを吹く、イキる	باز داره قمپز درمی‌کنه.	またイキってるよ。	wikt	editor
-آچار به دست	achar be dast	colloquial	casual,cheerful	何でも直せる器用な人、頼れる実践派	بابام آچار به دسته.	うちの父さん、何でも直せるんだ。	wikt	editor
-رخ عقاب گرفتن	rokh-e oghab gereftan	youth	casual,playful	ドヤ顔する、偉そうな顔をする	عکس با رخ عقاب گرفت.	ドヤ顔で写真撮ってた。	wikt	editor
-هات	hat	youth	casual,flirty	セクシー、エロい	خیلی هاته.	めっちゃセクシーだ。	wikt	editor
-فمبوی	femboy	youth	casual	女の子っぽい男の子（フェムボーイ）	اون فمبویه.	あいつフェムボーイだよ。	wikt	editor
-علف	alaf	street	casual	大麻、草（俗。本来は「草」）	علف داری؟	草持ってる？	wikt	editor
-ساقی	saghi	street	casual	ヤクの売人（本来は「酌をする人」）	ساقی محله گیر افتاد.	地元の売人が捕まった。	wikt	editor
-سوتی دادن	suti dadan	colloquial	casual,playful	ヘマをする、うっかり口を滑らす	جلوی مامانش سوتی دادم.	あの子のママの前でやらかした。	wikt	editor
-جیم زدن	jim zadan	colloquial	casual	こっそり抜け出す、サボる	از کلاس جیم زدیم.	授業をサボってバックれた。	wikt	editor
-خالی بستن	khali bastan	colloquial	casual,rude	ウソをつく、話を盛る	داری خالی می‌بندی!	ウソつけ！	wikt	editor
-کف کردن	kaf kardan	youth	casual,cheerful	びっくりする、度肝を抜かれる（直訳「泡を吹く」）	با دیدن ماشین کف کردم.	あの車見てぶったまげた。	wikt	editor
-کفری	kofri	colloquial	casual,angry	ブチギレてる、イライラしてる	بابام حسابی کفری شد.	親父がガチギレした。	wikt	editor
-کنفت	keneft	colloquial	casual	恥をかいた、気まずい	جلوی همه کنفت شدم.	みんなの前で恥かいた。	wikt	editor
-لفت دادن	left dadan	colloquial	casual	だらだら引き延ばす	این‌قدر لفتش نده.	そんなにダラダラ引き延ばすな。	wikt	editor
-دول دادن	daval dadan	colloquial	casual	先延ばしにする、はぐらかす	همش دولم می‌ده.	いつもはぐらかされる。	wikt	editor
-ساپورت کردن	saport kardan	youth	casual,cheerful	応援する、味方する	من ساپورتت می‌کنم.	お前を応援するよ。	wikt	editor
-سینگل	singel	youth	casual	シングル、恋人なし	هنوز سینگلی؟	まだ独り身？	wikt	editor
-ماچ	mach	colloquial	casual,flirty	チュー、キス	یه ماچ بده.	チューして。	wikt	editor
-خرپول	kharpul	colloquial	casual,rude	大金持ち、成金	باباش خرپوله.	あいつの親父、超金持ちなんだ。	wikt	editor
-ژیگول	zhigul	colloquial	casual,playful	おしゃれ男、キザなやつ	چه ژیگول کردی!	めっちゃキメてるじゃん！	wikt	editor
-قبراق	ghebragh	colloquial	casual,cheerful	元気ハツラツ	امروز قبراقی!	今日は元気だね！	wikt	editor
-تعارف تیکه پاره کردن	taarof tike pare kardan	colloquial	playful	やたらに遠慮・お世辞の応酬をする（イラン式タアーロフ）	این‌قدر تعارف تیکه پاره نکن!	そんなに遠慮しあいっこすんなよ！	wikt	editor
-حوصله سر رفتن	hosele sar raftan	colloquial	casual	退屈する、つまらない	حوصله‌م سر رفت.	退屈だなー。	wikt	editor
-در رفتن	dar raftan	colloquial	casual	逃げる、ずらかる	دزده در رفت.	泥棒がずらかった。	wikt	editor
-ماست‌مالی	mast-mali	colloquial	casual	もみ消し、やっつけ仕事（直訳「ヨーグルト塗り」）	قضیه رو ماست‌مالی کردن.	件をもみ消した。	wikt	editor
-بند «پ»	band-e pe	street	playful	コネ（「P条項」＝ پارتی（コネ）の皮肉）	با بند «پ» استخدام شد.	コネで採用された。	wikt	editor
-توپیدن	tupidan	colloquial	casual,angry	怒鳴りつける	معلم بهم توپید.	先生に怒鳴られた。	wikt	editor
-چاپیدن	chapidan	street	casual,rude	ぼったくる、だまし取る	تو اون مغازه چاپیدنمون.	あの店でぼられた。	wikt	editor
-داغون	daghun	colloquial	casual,sad	ボロボロ、ズタズタ（物も心も）	امروز داغونم.	今日はボロボロだ。	wikt	editor
-ایول	eyval	youth	casual,cheerful	いいね！よっしゃ！（称賛）	ایول، دمت گرم!	ナイス、サンキュー！	wikt	editor
-آبجی	abji	colloquial	casual,cheerful	姉ちゃん、（呼びかけで）お姉さん	آبجی، کجا میری؟	姉ちゃん、どこ行くの？	wikt	editor
-داداش	dadash	colloquial	casual,cheerful	兄貴、ブロ（呼びかけ）	داداش، چطوری؟	ブロ、元気？	wikt	editor
-دست شما درد نکنه	dast-e shoma dard nakone	colloquial	neutral,cheerful	ありがとう（直訳「あなたの手が痛みませんように」）	دست شما درد نکنه، خیلی خوشمزه بود.	ごちそうさま、すごくおいしかったです。	wikt	editor
-ولش کن	velesh kon	colloquial	casual	ほっとけ、もういいよ	ولش کن، مهم نیست.	ほっとけ、どうでもいい。	wikt	editor
-نه بابا	na baba	colloquial	casual	まさか！ないない！	نه بابا، شوخی می‌کنی!	まさか、冗談でしょ！	wikt	editor
-نه پس	na pas	colloquial	casual,playful	（皮肉）当たり前じゃん、なわけないだろ	«خسته‌ای؟» «نه پس!»	「疲れた？」「当たり前だろ！」	wikt	editor
-یهو	yahu	colloquial	casual	急に、いきなり	یهو غیبش زد.	急に消えた。	wikt	editor
-یهویی	yahuyi	colloquial	casual	いきなり、突然	یهویی تصمیم گرفتیم.	いきなり決めたんだ。	wikt	editor
-چرت و پرت	chert o pert	colloquial	casual,rude	たわごと、くだらない話	چرت و پرت نگو.	くだらないこと言うな。	wikt	editor
-شر و ور	sher o ver	colloquial	casual,rude	ナンセンス、デタラメ	همش شر و ور می‌گه.	あいつはデタラメばっかり言う。	wikt	editor
-بیخودی	bikhodi	colloquial	casual	無駄に、意味もなく	بیخودی شلوغش نکن.	意味もなく騒ぐなよ。	wikt	editor
-تند تند	tond tond	colloquial	casual	さっさと、急いで	تند تند غذاتو بخور.	さっさとご飯食べな。	wikt	editor
-یواش یواش	yavash yavash	colloquial	casual	ゆっくり、少しずつ	یواش یواش برو.	ゆっくり行って。	wikt	editor
-اکیپ	ekip	youth	casual	仲間、グループ、つるんでる連中	با اکیپ رفتیم شمال.	仲間とカスピ海沿いへ行った。	wikt	editor
-هم‌پالکی	hampaleki	colloquial	casual	つるみ仲間、相棒	با هم‌پالکی‌هاش اومد.	ツレと一緒に来た。	wikt	editor
-فکسنی	fekseni	colloquial	casual,rude	ボロい、オンボロ	این گوشی فکسنی رو بنداز دور.	そのボロいスマホ捨てなよ。	wikt	editor
-کیف کردن	keyf kardan	colloquial	casual,cheerful	楽しむ、最高に気分いい	کلی کیف کردیم.	めっちゃ楽しかった。	wikt	editor
-شوت	shut	youth	casual,rude	変なやつ、ぶっ飛んでる（本来はサッカーの「シュート」）	اون یارو یه کم شوته.	あいつちょっとイカれてる。	wikt	editor
-چلمن	cholman	insult	rude	まぬけ、とろいやつ	چلمن! حواست کجاست؟	まぬけ！どこ見てんだ？	wikt	editor
-دبنگ	dabang	insult	rude	ボケ、アホ	اون دبنگو ول کن.	あのアホはほっとけ。	wikt	editor
-کصخل	koskhol	insult	vulgar,rude	バカ、クソアホ（卑語を含む）	کصخل! چی‌کار کردی؟	クソバカ！何してんだよ？	wikt	editor
-عوضی	avazi	insult	rude,angry	クズ、最低なやつ	عوضی! برو گمشو.	クズが！失せろ。	wikt	editor
-ببو	bobu	insult	rude	まぬけ、役立たず	ببو، باز گم شدی؟	まぬけ、また迷子かよ？	wikt	editor
-دهاتی	dahati	insult	rude,offensive	田舎者、イモ（見下した言い方）	چه دهاتی‌ای!	なんて田舎くさいんだ！	wikt	editor
-خر	khar	insult	rude	バカ（直訳「ロバ」）	مگه خری؟	お前バカか？	wikt	editor
-حیوان	heyvan	insult	rude,angry	ケダモノ、獣（乱暴な人に）	حیوون! چرا زدیش؟	ケダモノめ！なんで殴った？	wikt	editor
-سگ	sag	insult	rude,angry	犬畜生、クズ	سگ‌صفت!	犬畜生が！	wikt	editor
-خاک بر سر	khak bar sar	insult	rude	情けないやつ、ざまあ（直訳「頭に土を」）	خاک بر سرت!	情けねえな、お前！	wikt	editor
-اندازه گاو فهمیدن	andaze-ye gav fahmidan	insult	rude	牛ほどの頭もない（否定で「頭が悪すぎる」）	اندازه‌ی گاو هم نمی‌فهمه.	牛ほども物がわかってない。	wikt	editor
-از بیخ عرب بودن	az bikh arab budan	insult	rude,offensive	全く分かっていない、とぼける（差別的含みのある慣用句）	خودشو زده به از بیخ عرب بودن.	全然知らないふりしてる。	wikt	editor
-بی‌عرضه	bi-orze	insult	rude	甲斐性なし、役立たず	بی‌عرضه، یه کار درست انجام بده!	甲斐性なし、一つくらいちゃんとやれ！	wikt	editor
-جلب	jalab	insult	vulgar,rude	ずる賢いやつ、ビッチ（文脈で強さが変わる）	جلب بازی درنیار!	ずるいマネするな！	wikt	editor
-هرجایی	harjayi	insult	vulgar,offensive	尻軽、ヤリマン（女性への侮辱）	بهش گفتن هرجایی.	あの女は尻軽って言われた。	wikt	editor
-عقب‌افتاده	aghab-oftade	insult	offensive	知恵遅れ（差別的な罵倒語）	عقب‌افتاده‌ای مگه؟	お前、頭おかしいのか？	wikt	editor
-پفیوز	pofyuz	insult	vulgar,rude	ヘタレ、クズ、役立たず	پفیوز! از پسش برنیومدی؟	ヘタレ！それもできなかったのか？	wikt	editor
-کله کیری	kalle kiri	insult	vulgar,angry	ブチギレ（状態）／チンカス野郎（人）	کله‌کیری شده.	あいつブチギレてる。	wikt	editor
-کیری	kiri	insult	vulgar	クソみたいな、最悪な（直訳「チンポみたいな」）	چه فیلم کیری‌ای!	なんてクソ映画だ！	wikt	editor
-کسشعر	kossher	insult	vulgar,rude	たわごと、クソみたいな話	کسشعر نگو!	デタラメ言うな！	wikt	editor
-کس‌دست	kos-dast	insult	vulgar	不器用なやつ、ド下手	چقدر کس‌دستی!	なんてド下手なんだ！	wikt	editor
-کون‌گشاد	kun-goshad	insult	vulgar,rude	超ものぐさ、怠け者（直訳「ケツが緩い」）	پاشو کون‌گشاد!	起きろよ、怠け者！	wikt	editor
-مادر جنده	madar jende	insult	vulgar,angry	クソ野郎（直訳「母親が売女」、最強クラスの罵倒）	مادر جنده! وایسا!	クソ野郎！待ちやがれ！	wikt	editor
-مادر کسده	madar kosde	insult	vulgar,angry	クソ野郎（母親を侮辱する最上級の罵倒）	برو گمشو مادر کسده!	失せろクソ野郎！	wikt	editor
-خارکسه	kharkose	insult	vulgar,angry	クソ野郎（直訳「姉妹のマンコ」、強烈な罵倒）	خارکسه، دستتو بکش!	クソ野郎、手をどけろ！	wikt	editor
-حرام‌زاده	haramzade	insult	vulgar,angry	私生児、クソ野郎	حرام‌زاده‌ی دروغگو!	嘘つきのクソ野郎！	wikt	editor
-کس‌کش	kos-kesh	insult	vulgar,angry	ポン引き、クソ野郎（強い罵倒）	کس‌کش! پولمو بده!	クソ野郎！金返せ！	wikt	editor
-جاکش	jakesh	insult	vulgar,angry	ポン引き、女衒、クズ	جاکش عوضی!	クズのポン引きめ！	wikt	editor
-دیوث	dayyus	insult	vulgar,angry	寝取られ男、ポン引き（男性への強い侮辱）	دیوث! خجالت نمی‌کشی؟	恥知らずのクズ！	wikt	editor
-گور بابات	gur-e babat	insult	vulgar,angry	クソくらえ（直訳「お前の親父の墓」）	گور بابات!	クソくらえ！	wikt	editor
-کیرم دهنت	kiram dahanet	insult	vulgar,angry	くたばれ（直訳「俺のチンポをお前の口に」）	کیرم دهنت، خفه شو!	くたばれ、黙れ！	wikt	editor
-گه	goh	insult	vulgar	クソ、うんこ	گه خوردی!	ふざけたマネしやがって！	wikt	editor
-ریدم	ridam	insult	vulgar	クソッ、最悪（直訳「俺はクソした」）	ریدم! امتحانو افتادم.	最悪！試験落ちた。	wikt	editor
-ریدن	ridan	insult	vulgar	クソをする／台無しにする、やらかす	به همه‌چی ریدی!	全部台無しにしやがって！	wikt	editor
-گوز	guz	colloquial	vulgar,playful	屁、おなら	کی گوزید؟	誰が屁こいた？	wikt	editor
-چس	chos	colloquial	vulgar,playful	すかしっぺ／（転じて）しょぼいもの	چس‌مثقال پول داد.	雀の涙ほどの金しかくれなかった。	wikt	editor
-گنده گوزی	gonde guzi	insult	vulgar,rude	大口叩き、ハッタリ（直訳「でかい屁」）	گنده‌گوزی نکن.	デカい口叩くな。	wikt	editor
-جنده	jende	sexual	vulgar,insult	売春婦、尻軽女（強い侮辱）	بهش گفت جنده.	あいつを売女呼ばわりした。	wikt	editor
-جنده‌خانه	jende-khane	sexual	vulgar	売春宿	اینجا مثل جنده‌خونه‌ست.	ここ、まるで売春宿だな。	wikt	editor
-فاحشه	faheshe	sexual	vulgar	売春婦（やや文語的）	اون فاحشه‌ست.	あの女は売春婦だ。	wikt	editor
-کیر	kir	sexual	vulgar	チンポ、ペニス	کیرم!	（罵倒）知るか、クソが！	wikt	editor
-کس	kos	sexual	vulgar	マンコ、女性器	کس نگو!	デタラメ言うな！（直訳: マンコ言うな）	wikt	editor
-کون	kun	sexual	vulgar	ケツ、尻	کونتو جمع کن.	ケツ引っ込めろ（しゃんとしろ）。	wikt	editor
-سوراخ کون	surakh-e kun	sexual	vulgar	ケツの穴、肛門	سوراخ کونت گشاد شده؟	（罵倒）ケツの穴緩んだのか？	wikt	editor
-ممه	mame	sexual	vulgar,playful	おっぱい	ممه‌هاش بزرگه.	おっぱいがデカい。	wikt	editor
-خایه	khaye	sexual	vulgar	キンタマ／（転じて）度胸	خایه نداری!	お前には度胸がない！	wikt	editor
-آب کیر	ab-e kir	sexual	vulgar	精液	آب کیر ریخت.	精液が出た。	wikt	editor
-آب آمدن	ab umadan	sexual	vulgar	イく、射精する	آبم اومد.	イっちゃった。	wikt	editor
-سر کیر	sar-e kir	sexual	vulgar	亀頭／（罵倒で）バカ野郎	سر کیرِ عوضی!	クソ野郎が！	wikt	editor
-کله کیر	kalle-ye kir	sexual	vulgar	亀頭	کله کیرش قرمز شد.	亀頭が赤くなった。	wikt	editor
-جق	jagh	sexual	vulgar	オナニー（男性）	جق ممنوع!	オナ禁！	wikt	editor
-جق زدن	jagh zadan	sexual	vulgar	シコる、オナる	داشت جق می‌زد.	シコってた。	wikt	editor
-جقی	jaghi	sexual	vulgar,insult	シコ猿、オナニー野郎（罵倒）	جقیِ بدبخت!	哀れなシコ猿が！	wikt	editor
-جلق زدن	jalgh zadan	sexual	vulgar	自慰をする（ややかたい言い方）	جلق زدن.	自慰をすること。	wikt	editor
-گائیدن	gayidan	sexual	vulgar	ヤる、ファックする	می‌گامت!	ぶっ殺すぞ！（直訳: ヤってやる）	wikt	editor
-گاییدنی	gayidani	sexual	vulgar,flirty	ヤりたくなる、エロい	خیلی گاییدنیه.	めっちゃヤりてえ。	wikt	editor
-کردنی	kardani	sexual	vulgar,flirty	ヤりたい（性的に魅力的）	عجب کردنی‌ای!	なんてエロいんだ！	wikt	editor
-کس کردن	kos kardan	sexual	vulgar	ヤる、セックスする	دیشب کس کرد.	昨夜ヤったらしい。	wikt	editor
-کون کردن	kun kardan	sexual	vulgar	アナルを掘る	کونش کرد.	ケツを掘った。	wikt	editor
-کون دادن	kun dadan	sexual	vulgar	ケツを掘らせる	کون داد.	ケツを掘らせた。	wikt	editor
-کس دادن	kos dadan	sexual	vulgar	（女性が）ヤらせる	بهش کس داد.	あいつにヤらせた。	wikt	editor
-ساک زدن	sak zadan	sexual	vulgar	フェラする、しゃぶる	برام ساک زد.	しゃぶってくれた。	wikt	editor
-کیر خوردن	kir khordan	sexual	vulgar	チンポをしゃぶる／（転じて）ひどい目にあう	کیر خوردیم.	（俗）ひどい目にあった。	wikt	editor
-کس لیسیدن	kos lisidan	sexual	vulgar	クンニする	کس لیسید.	クンニした。	wikt	editor
-شق کردن	shagh kardan	sexual	vulgar	勃起する	شق کرد.	勃った。	wikt	editor
-حشری	hashari	sexual	vulgar	ムラムラしてる、発情してる	حشری شدم.	ムラムラしてきた。	wikt	editor
-حشری شدن	hashari shodan	sexual	vulgar	ムラムラする、発情する	با دیدنش حشری شد.	それ見てムラムラした。	wikt	editor
-شهوتی	shahvati	sexual	vulgar	エロい、ムラムラした	خیلی شهوتیه.	すごくエロいやつだ。	wikt	editor
-بکن‌بکن	bokon-bokon	sexual	vulgar	ヤりまくり／（転じて）修羅場	اونجا بکن‌بکن بود.	あそこはヤりまくりだった。	wikt	editor
-کونی	kuni	insult	vulgar,offensive	ホモ野郎、オカマ（強い同性愛者差別語）	کونیِ عوضی!	クソホモ野郎！	wikt	editor
-بچه‌کونی	bache-kuni	insult	vulgar,offensive	ホモ野郎（強い差別的罵倒）	بچه‌کونی!	オカマ野郎！	wikt	editor
-همجنس‌باز	hamjensbaz	insult	offensive	同性愛者（見下した言い方）	بهش گفتن همجنس‌باز.	あいつはホモ呼ばわりされた。	wikt	editor
-سیخ	sikh	sexual	vulgar	（男性器が）カチカチ、勃起した	سیخ شد.	カチカチになった。	wikt	editor
-مالوندن	malundan	sexual	vulgar	こする／（俗）ヤる／（転じて）ボコボコにする	حسابی مالوندیمشون.	あいつらをボコボコにしてやった。	wikt	editor
-لعنت	lanat	insult	vulgar,angry	クソッ、チクショウ（呪い）	لعنت بهت!	チクショウ！	wikt	editor
-پشم	pashm	youth	vulgar,playful	毛（体毛・陰毛）／驚きの「マジかよ」	پشمامو ریختی!	マジでビビらせんなよ！	wikt	editor
-اون ممه رو لولو برد	un mame ro lulu bord	colloquial	vulgar,playful	その時代はもう終わった、もう遅い（直訳「そのおっぱいはお化けが持ってった」）	دیگه اون ممه رو لولو برد.	そんな時代はもう終わったよ。	wikt	editor
-چخه	chekhe	colloquial	rude	シッシッ（犬を追い払う）／（転じて人に）あっち行け	چخه! برو اونور.	シッ！あっち行け。	wikt	editor
-عرعر	arar	colloquial	rude	ギャーギャーわめく（直訳「ロバの鳴き声」）	عرعر نکن!	ギャーギャーわめくな！	wikt	editor
-موجی	moji	colloquial	rude	キレやすい人、情緒不安定（もとは戦争のPTSD帰還兵）	موجی شده.	あいつキレやすくなってる。	wikt	editor
-آب‌شنگولی	ab shanguli	street	casual,playful	お酒（ふざけた言い方）	دیشب آب‌شنگولی زیاد خورد.	昨夜、酒を飲みすぎた。	wikt	editor
-آتیش	atish	colloquial	casual	「火」（آتش）の話し言葉	آتیش روشن کن.	火をつけて。	wikt	editor
-آره	are	colloquial	casual	うん、そう（はいのくだけた言い方）	آره، می‌آم.	うん、行くよ。	wikt	editor
-آمدن	umadan	sexual	vulgar,sexual	（成人・俗語）イく、射精する（ふつうは「来る」）	دیگه داره میاد.	（成人向け）もうイきそうだ。	wikt	editor
-ابی	obi	insult	vulgar,offensive	（強い侮辱）おかま。同性愛の男性を見下す差別語	بهش نگو ابی، زشته.	あいつに「おかま」なんて言うな。ひどい言葉だ。	wikt	editor
-ارابه	arrabe	street	casual,playful	ぼろ車、ポンコツ（もとは「荷車」）	این ارابه‌ات دیگه راه نمی‌ره.	お前のポンコツ車、もう動かないよ。	wikt	editor
-اس	es	youth	casual	ショートメッセージ（SMS）。「اس دادن」=メッセージを送る	بهم اس بده.	メッセージちょうだい。	wikt	editor
-الپر	alpar	colloquial	casual,playful	ずるがしこい、いたずら好き	این بچه خیلی الپره.	この子はすごくいたずらっ子だ。	wikt	editor
-انگار	engar	colloquial	casual	まるで～みたい、～らしい	انگار بارون می‌آد.	雨が降りそうだね。	wikt	editor
-اوردن	avordan	colloquial	casual	持ってくる（آوردن の話し言葉）	نون اوردی؟	パン持ってきた？	wikt	editor
-اومدن	umadan	colloquial	casual	来る（آمدن の話し言葉）	کی اومدی؟	いつ来たの？	wikt	editor
-اون	un	colloquial	casual	あれ、あの人（آن・او の話し言葉）	اون کیه؟	あれ、だれ？	wikt	editor
-اون‌ها	unha	colloquial	casual	あの人たち（آن‌ها の話し言葉）	اون‌ها رفتن.	あの人たちは行っちゃった。	wikt	editor
-اگه	age	colloquial	casual	もし（اگر の話し言葉）	اگه وقت داری بیا.	ひまなら来て。	wikt	editor
-اینا	ina	colloquial	casual	これら、この人たち（اینها の話し言葉）	اینا رو کی خرید؟	これ、だれが買ったの？	wikt	editor
-ایناها	inaha	colloquial	casual	ほら、ここにある	ایناها، کلیدت!	ほら、鍵だよ！	wikt	editor
-اینو	ino	colloquial	casual	これを（این را の話し言葉）	اینو بخور.	これ食べて。	wikt	editor
-بابا	baba	colloquial	casual	お父さん、パパ。「ちょっと、もう！」というよびかけにも使う	بابا، ول کن دیگه!	もう、ほっといてよ！	wikt	editor
-بابابزرگ	baba bozorg	colloquial	casual	おじいちゃん	بابابزرگم هشتاد سالشه.	おじいちゃんは80歳だ。	wikt	editor
-باریکلا	barikala	colloquial	casual,cheerful	えらい！よくやった！	باریکلا، همه رو درست جواب دادی!	えらい、全部正解だ！	wikt	editor
-بدک	badak	colloquial	casual	悪くない（「نه بدک」＝まあまあ）	غذاش بدک نبود.	料理は悪くなかった。	wikt	editor
-برا	bara	colloquial	casual	～のために（برای の話し言葉）	اینو برا تو خریدم.	これ、君のために買ったよ。	wikt	editor
-برادر	baradar	street	casual	兄弟。男どうしで「おい、兄弟」	برادر، یه لحظه وایسا.	兄弟、ちょっと待って。	wikt	editor
-بنده خدا	bande khoda	colloquial	casual,sad	かわいそうな人（「神のしもべ」）	بنده خدا همه‌چیزشو از دست داد.	かわいそうに、全部なくしてしまった。	wikt	editor
-بوجی موجی	buji muji	sexual	playful,flirty	いちゃいちゃ（キスの多い、かわいいいちゃつき）	اونجا نشستن بوجی موجی می‌کنن.	あそこですわっていちゃいちゃしている。	wikt	editor
-بچه	bache	colloquial	casual	子ども。「بچه‌ی تهران」＝テヘラン生まれ・テヘランっ子	من بچه‌ی شمالم.	ぼくは北部の出身だ。	wikt	editor
-بیکار	bikar	insult	rude	ひま人、ぶらぶらしている人（見下した言い方）	برو سر کار، بیکار!	仕事しろよ、ひま人！	wikt	editor
-تایپ	tayp	youth	casual,flirty	好みのタイプ	این پسره تایپ منه.	この男の子、私のタイプ。	wikt	editor
-تخم	tokhm	sexual	vulgar	（下品）金玉。「تخم داشتن」＝度胸がある	تخمشو نداره بیاد جلو.	前に出てくる度胸もない。	wikt	editor
-تخم جن	tokhme jen	insult	playful,rude	いたずらっ子（「悪魔の子」・ふざけた悪口）	این تخم جن باز چی‌کار کرده؟	このいたずら坊主、またなにしたの？	wikt	editor
-ترسوندن	tarsundan	colloquial	casual	こわがらせる（ترساندن の話し言葉）	منو نترسون!	おどかさないで！	wikt	editor
-تمرگیدن	tamargidan	insult	rude,angry	（失礼）すわる、じっとしてる（「くたばってろ」のような言い方）	برو یه گوشه بتمرگ!	あっち行ってすわってろ！	wikt	editor
-تنبان	tomban	colloquial	casual	ズボン（古い・田舎っぽい言い方）	تنبونتو بکش بالا.	ズボンを上げなさい。	wikt	editor
-تورقوزآباد	turghuz abad	street	casual,playful	ど田舎、地のはて	خونه‌اش رفته تورقوزآباد.	あいつの家はど田舎にある。	wikt	editor
-تومان	toman	colloquial	casual	トマン（10リアル）。会話の値段はふつうトマン	این چند تومنه؟	これ何トマン？	wikt	editor
-تونستن	tunestan	colloquial	casual	できる（توانستن の話し言葉）	نمی‌تونم بیام.	行けない。	wikt	editor
-تیکه	tike	youth	casual,flirty	（若者）いい女・いい男。「تیکه انداختن」＝いやみを言う	بهم تیکه انداخت.	あいつにいやみを言われた。	wikt	editor
-جاهل	jahel	street	casual	（古い）チンピラ風の若者、やくざ者	تو فیلم‌های قدیمی جاهل‌ها کلاه مخملی داشتن.	昔の映画ではチンピラがビロードの帽子をかぶっていた。	wikt	editor
-جنم	jenam	street	casual	度胸、根性	جنمشو نداره.	そんな根性はない。	wikt	editor
-جوشوندن	jushundan	colloquial	casual	わかす、煮る（جوشاندن の話し言葉）	آبو بجوشون.	お湯をわかして。	wikt	editor
-جینگیلی	jingili	youth	cheerful,playful	かわいい、ちっちゃくておしゃれ（もとは「くるくる」）	چه کیف جینگیلی‌ای!	なんてかわいいバッグ！	wikt	editor
-حاجی	haji	street	casual,playful	（若者）よびかけ「おい、あんた」。もとは「メッカ巡礼者」	حاجی، امتحان خیلی سخت بود!	なあ、試験めっちゃむずかったよ！	wikt	editor
-حرف زدن	harf zadan	colloquial	casual	話す	بیا حرف بزنیم.	話そう。	wikt	editor
-خبر ندارم	khabar nadaram	colloquial	casual	知らない、さっぱりわからない	از اون خبر ندارم.	あの人のことは知らない。	wikt	editor
-خدافظ	khodafez	colloquial	casual	バイバイ（خداحافظ の話し言葉）	خدافظ، فردا می‌بینمت.	バイバイ、また明日。	wikt	editor
-خرمذهبی	kharmazhabi	insult	rude,insult	（悪口）考えずに何でも信じる、こりかたまった信者	اون خرمذهبیه، باهاش بحث نکن.	あいつは頭がかたい信者だ。議論するな。	wikt	editor
-خوروندن	khorundan	colloquial	casual	食べさせる（خوراندن の話し言葉）	به بچه غذا بخورون.	子どもにごはんを食べさせて。	wikt	editor
-خیک	khik	insult	rude,playful	でぶっちょのおなか、太鼓腹	خیکشو ببین!	あいつの腹を見ろ！	wikt	editor
-دادن	dadan	sexual	vulgar,sexual	（成人・下品）（性行為で）させる、受け身になる。ふつうは「あげる」	اون دختره به همه می‌ده.	（下品）あの女はだれとでも寝る。	wikt	editor
-دده	dade	colloquial	casual	（方言）お姉さん、ねえさん（女性へのよびかけ）	دده، چای بریز.	ねえさん、お茶入れて。	wikt	editor
-دفه	dafe	colloquial	casual	～回（دفعه の話し言葉）	این دفه رو ببخش.	今回はゆるして。	wikt	editor
-دقه	daghe	colloquial	casual	分（دقیقه の話し言葉）	یه دقه صبر کن.	ちょっと待って。	wikt	editor
-دنبال ... بودن	donbale budan	colloquial	casual	～をさがしている、～をねらっている	دنبال دردسری؟	けんかを売ってるのか？	wikt	editor
-دونستن	dunestan	colloquial	casual	知る（دانستن の話し言葉）	می‌دونی کجاست؟	どこか知ってる？	wikt	editor
-دیگه	dige	colloquial	casual	もう、ほかの、それ以上（دیگر の話し言葉）。語尾の「～だよ」にも	بیا دیگه!	早く来てよ！	wikt	editor
-راستش	rastesh	colloquial	casual	じつは、正直に言うと	راستش، یادم رفت.	じつは、忘れちゃった。	wikt	editor
-زعفرون	zaferun	colloquial	casual	サフラン（زعفران の話し言葉）	برنج با زعفرون خوشمزه‌ست.	サフランごはんはおいしい。	wikt	editor
-زورکی	zuraki	colloquial	casual	むりやり、いやいや	زورکی لبخند زد.	むりにわらった。	wikt	editor
-ساپورت	saport	youth	casual	応援、味方すること（英語の support）。レギンスのことも	همیشه ساپورتم می‌کنه.	いつも味方してくれる。	wikt	editor
-سلفی	selfi	youth	casual	自撮り	بیا یه سلفی بگیریم.	いっしょに自撮りしよう。	wikt	editor
-سوراخ	surakh	insult	rude	（スポーツの俗語）下手くそ、負け犬（もとは「穴」）	دروازه‌بانشون سوراخه.	あっちのゴールキーパーは下手くそだ。	wikt	editor
-سوراخ کس	surakhe kos	sexual	vulgar,sexual	（成人・下品）女性器の穴	این کلمه خیلی رکیکه.	（成人向け）これはとても下品な言葉だ。	wikt	editor
-سیخ خوردن	sikh khordan	sexual	vulgar,sexual	（成人・下品）フェラする（「串を食べる」）	این فحش خیلی زشته.	（成人向け）この悪口はとても下品だ。	wikt	editor
-شاشیدن	shashidan	colloquial	vulgar	しょんべんする	بچه شاشید به خودش.	子どもがおもらしした。	wikt	editor
-شرجی	sharji	colloquial	casual	むしむしする、蒸し暑い	بندر خیلی شرجیه.	港町はすごく蒸し暑い。	wikt	editor
-شق	shagh	sexual	vulgar,sexual	（成人）（あれが）かたくなった、立った	（بزرگسال）شق کرده.	（成人向け）立っている。	wikt	editor
-شلتاق	sheltagh	street	casual	言いがかり、からむこと	شلتاق نکن!	言いがかりはやめろ！	wikt	editor
-شلف	shalf	insult	vulgar,insult	（侮辱）売春婦、あばずれ	بهش گفت شلف و دعوا شد.	あばずれと言ってけんかになった。	wikt	editor
-شمال	shomal	colloquial	casual	イラン北部（カスピ海沿い）。「شمال رفتن」＝北部へ旅行する	آخر هفته می‌ریم شمال.	週末は北部に行く。	wikt	editor
-شیش	shish	colloquial	casual	6（شش の話し言葉）	ساعت شیش بیا.	6時に来て。	wikt	editor
-صاف	saf	street	casual	まっすぐ、ずばり。「صاف تو چشمم نگاه کرد」＝まっすぐ目を見た	صاف بهش گفتم.	ずばり言ってやった。	wikt	editor
-طرف	taraf	street	casual	あいつ、その人（だれかわからない人）	طرف اومد و پولو برد.	あいつが来てお金を持っていった。	wikt	editor
-عرضه	orze	insult	rude	能力、甲斐性（「عرضه نداره」＝甲斐性なし）	عرضه‌ی یه کار ساده رو هم نداره.	かんたんな仕事もできない。	wikt	editor
-عن	an	insult	vulgar	うんこ。「عن‌آقا」＝ばかにしたよび名	این غذا مثل عنه.	この料理はくそまずい。	wikt	editor
-فدات	fadat	youth	casual,cheerful	（愛情表現）大好き、ありがとう（「あなたのためなら」）	فدات، مرسی!	ありがとう、大好き！	wikt	editor
-فرمون	farmun	colloquial	casual	ハンドル、命令（فرمان の話し言葉）	فرمونو بگیر.	ハンドルを持って。	wikt	editor
-فشاری	feshari	youth	casual,playful	イライラしている、キレている	امروز خیلی فشاری‌ام.	今日はすごくイライラしてる。	wikt	editor
-فیلمی	filmi	youth	casual	映画好き。「فیلمیه」＝演技してる、ふりだ	گریه‌اش فیلمیه.	あの涙は演技だよ。	wikt	editor
-قر	gher	youth	playful,flirty	腰をふる（ダンス）、いちゃつき。「قر دادن」=腰をふっておどる	تو عروسی حسابی قر داد.	結婚式でしっかり腰をふっておどった。	wikt	editor
-قربونت برم	ghorbunet beram	colloquial	casual,cheerful	（愛情表現）かわいい！大好き！ありがとう！	قربونت برم، چه خوشگل شدی!	まあ、なんてきれいになったの！	wikt	editor
-قرشمال	gheresmal	insult	rude,insult	がさつな女、口のわるい女	مثل قرشمال‌ها داد نزن.	そんながさつにどならないで。	wikt	editor
-قلیون	ghelyun	colloquial	casual	水タバコ（قلیان の話し言葉）	بریم قلیون بکشیم؟	水タバコ吸いに行く？	wikt	editor
-لالا	lala	colloquial	cheerful	ねんね（子どもに言う）	بچه جون، برو لالا.	ぼうや、ねんねしな。	wikt	editor
-مام	mam	colloquial	casual	ロールオンのデオドラント	مام زدی؟	デオドラントつけた？	wikt	editor
-مامان	maman	colloquial	casual	ママ、お母さん	مامان، گشنمه!	ママ、おなかすいた！	wikt	editor
-مدل	model	colloquial	casual	種類、タイプ、～風	این چه مدل حرف زدنه؟	なんだその話し方は？	wikt	editor
-مرسی	mersi	colloquial	casual	ありがとう（フランス語から）	مرسی، لطف کردی.	ありがとう、助かった。	wikt	editor
-معرکه	maareke	youth	cheerful	最高、すごい（「معرکه بود」＝最高だった）	کنسرت معرکه بود!	コンサート最高だった！	wikt	editor
-مفت	moft	colloquial	casual	ただ、無料。「مفت گرون」=ただでも高い（ひどい）	اینو مفت گرفتم.	これ、ただでもらった。	wikt	editor
-موذی	muzi	insult	rude	ずるがしこい、こっそり悪いことをする	خیلی موذیه، مواظب باش.	すごくずるいから、気をつけて。	wikt	editor
-مود	mud	youth	casual	気分（英語の mood）	امروز مود ندارم.	今日は気分じゃない。	wikt	editor
-مهندس	mohandes	street	casual,playful	（よびかけ）エンジニアさん、大将（ていねいだけど軽い）	مهندس، کجا می‌ری؟	大将、どこ行くの？	wikt	editor
-نایس	nays	youth	casual,cheerful	いいね、ナイス	خیلی نایسه!	すごくいいね！	wikt	editor
-نمی‌دونم	nemidunam	colloquial	casual	知らない、わからない	نمی‌دونم کجاست.	どこにあるかわからない。	wikt	editor
-ننه	nane	colloquial	casual	お母さん、おばあちゃん（古い・田舎っぽい）	ننه‌م نون پخته.	母さんがパンを焼いた。	wikt	editor
-نوچ	noch	colloquial	casual,playful	ううん、いや（舌を鳴らす「ノー」）	«میای؟» «نوچ.»	「来る？」「ううん。」	wikt	editor
-هست	hast	colloquial	casual	ある、いる（テヘラン口語では「～だ」にも）	نون هست؟	パンある？	wikt	editor
-همدیگه	hamdige	colloquial	casual	お互い（همدیگر の話し言葉）	همدیگه رو دوست دارن.	二人は好き合っている。	wikt	editor
-همش	hamash	colloquial	casual	いつも、ずっと、全部	همش خوابه.	ずっと寝てる。	wikt	editor
-هول	hol	youth	casual,flirty	女の子にがっつく男、あせってがっつく	چقدر هولی!	がっつきすぎ！	wikt	editor
-هپولی کردن	hapuli kardan	street	casual	ちょろまかす、横領する	پول شرکتو هپولی کرد.	会社のお金をちょろまかした。	wikt	editor
-هی	hey	colloquial	casual	何度も、ずっと。または「おい！」	هی زنگ می‌زنه.	何度も電話してくる。	wikt	editor
-هیچ جوره	hich jure	colloquial	casual	ぜったいに～ない	هیچ جوره قبول نمی‌کنه.	どうしても受け入れない。	wikt	editor
-واسه	vase	colloquial	casual	～のために（برای の話し言葉）	واسه تو خریدم.	君のために買った。	wikt	editor
-وایسادن	vaysadan	colloquial	casual	止まる、立つ（ایستادن の話し言葉）	وایسا!	止まれ！	wikt	editor
-پا شدن	pa shodan	colloquial	casual	起きる、立ち上がる	پاشو دیرمون شد!	起きて、おくれるよ！	wikt	editor
-پرت	part	colloquial	casual	関係ない、ずれている。「حواس‌پرت」＝うっかり者	حرفش خیلی پرت بود.	あの人の話はずれていた。	wikt	editor
-پریدن	paridan	street	casual,angry	（人に）つっかかる、とびかかる	چرا بهم می‌پری؟	なんでつっかかってくるの？	wikt	editor
-پس انداختن	pas andakhtan	insult	rude	（失礼）子どもを産む（動物みたいに）	هر سال یه بچه پس می‌ندازه.	毎年子どもを産んでる（失礼な言い方）。	wikt	editor
-پول چایی	pule chayi	street	casual	チップ、心づけ（「お茶代」）	یه پول چایی هم بهش دادم.	お茶代（チップ）もあげた。	wikt	editor
-پولدار	puldar	colloquial	casual	金持ち	باباش خیلی پولداره.	あいつのお父さんはすごく金持ちだ。	wikt	editor
-چپه شدن	chape shodan	colloquial	casual	ひっくり返る	ماشین چپه شد.	車がひっくり返った。	wikt	editor
-چندر غاز	chendar ghaz	street	casual	はした金	برای چندر غاز کار می‌کنه.	はした金のために働いてる。	wikt	editor
-چپتر	chapter	youth	casual	（若者）時期、段階（英語の chapter）	اون چپتر زندگیم تموم شد.	人生のあの時期は終わった。	wikt	editor
-چی	chi	colloquial	casual	なに（چه の話し言葉）	چی گفتی؟	なんて言った？	wikt	editor
-کافه	kafe	youth	casual	カフェ、（くだけて）コーヒー	بریم کافه؟	カフェ行く？	wikt	editor
-کلنجار رفتن	kalanjar raftan	colloquial	casual	格闘する、四苦八苦する	یه ساعته دارم با این کامپیوتر کلنجار می‌رم.	1時間もこのパソコンと格闘している。	wikt	editor
-کنه	kane	insult	rude	しつこい人（もとは「ダニ」）	مثل کنه بهم چسبیده.	ダニみたいにしつこくくっついてくる。	wikt	editor
-کنگ	kong	insult	vulgar,offensive	（古い・強い侮辱）おかま（同性愛の男性への差別語）	این کلمه توهین‌آمیزه.	これはひどい差別語だ。	wikt	editor
-کوس	kus	sexual	vulgar,sexual	（成人・下品）女性器（کس の別の書き方）	این کلمه خیلی رکیکه.	（成人向け）とても下品な言葉だ。	wikt	editor
-کوچیک	kuchik	colloquial	casual	小さい（کوچک の話し言葉）	خونه‌مون کوچیکه.	うちの家は小さい。	wikt	editor
-کیر مکیدن	kir makidan	sexual	vulgar,sexual	（成人・下品）フェラチオする	این فحش رکیکه.	（成人向け）これは下品な悪口だ。	wikt	editor
-گراته	gerate	street	casual	やっかいごと、めんどう	این کار گراته داره.	この仕事はめんどうがある。	wikt	editor
-گرون	gerun	colloquial	casual	高い（値段）（گران の話し言葉）	خیلی گرونه!	すごく高い！	wikt	editor
-گشنه	goshne	colloquial	casual	おなかがすいた（گرسنه の話し言葉）	گشنمه!	腹へった！	wikt	editor
-گول زدن	gul zadan	colloquial	casual	だます	منو گول نزن!	だまさないで！	wikt	editor
-یه	ye	colloquial	casual	ひとつの（یک の話し言葉）	یه چای بده.	お茶ひとつちょうだい。	wikt	editor
-یکدفعه	yekdafe	colloquial	casual	とつぜん	یکدفعه برق رفت.	とつぜん停電した。	wikt	editor
-یکم	yekam	colloquial	casual	ちょっと、少し（یک کم）	یکم صبر کن.	ちょっと待って。	wikt	editor
-یله کن	yele kon	colloquial	casual	（方言）やめろ、ほっとけ	یله کن دیگه!	もうやめなよ！	wikt	editor
-آلونک	alunak	street	casual	ぼろ小屋、バラック	تو یه آلونک زندگی می‌کرد.	ぼろ小屋に住んでいた。	wikt	editor
-آهن‌پاره	ahan pare	street	casual,playful	ポンコツ（車）、くず鉄	این آهن‌پاره رو بفروش.	このポンコツを売っちゃえ。	wikt	editor
-آجان	ajan	street	casual	おまわり（古い言い方）	آجان اومد، فرار کن!	おまわりが来た、にげろ！	wikt	editor
-آس‌و‌پاس	as o pas	street	casual	すっからかん、一文なし	آخر ماه آس و پاسم.	月末はすっからかんだ。	wikt	editor
-آشخال	ashkhal	insult	rude	ごみ、くず（人にも言う）	این فیلم آشخال بود.	この映画はくずだった。	wikt	editor
-آلاخون‌والاخون	alakhun valakhun	street	casual	行くあてもなく、さまよって	بعد از طلاق آلاخون والاخون شد.	離婚のあと、行くあてもなくさまよった。	wikt	editor
-آنتیک	antik	youth	playful	（からかい）時代おくれ、変なやつ（もとは「アンティーク」）	این پسره خیلی آنتیکه!	あいつ、すごく変わってる！	wikt	editor
-آهای	ahay	colloquial	casual	おーい！ちょっと！（よびかけ・注意）	آهای! کجا می‌ری؟	おい！どこ行くんだ？	wikt	editor
-اتول	otol	street	casual,playful	くるま（古いくだけた言い方）	اتولتو کجا پارک کردی؟	車どこにとめた？	wikt	editor
-اجق‌وجق	ajagh vajagh	colloquial	playful	ごちゃごちゃで変てこな	یه لباس اجق‌وجق پوشیده.	変てこな服を着ている。	wikt	editor
-اجی‌مجی	aji maji	colloquial	playful	ちちんぷいぷい（手品・まほう）	اجی مجی لاترجی، غیب شد!	ちちんぷいぷい、消えた！	wikt	editor
-اخلاق گهی	akhlaghe gohi	insult	vulgar,rude	（下品）くそみたいな性格、性格最悪	با این اخلاق گهی کسی باهات دوست نمی‌شه.	そんなくそみたいな性格じゃ、だれも友だちにならない。	wikt	editor
-اره اوره	are ure	colloquial	playful	（冗談）親せき一同、ぞろぞろ	با اره اوره‌اش اومد مهمونی.	親せき一同をつれてパーティーに来た。	wikt	editor
-ابولی	aboli	colloquial	casual	（よびかけ）おい、そこの、あいつ（名前を知らない男）	ابولی، بیا اینجا!	おい、そこの、ここに来い！	wikt	editor
-لات	lat	street	casual,rude	チンピラ、ごろつき	مثل لات‌ها حرف می‌زنه.	チンピラみたいなしゃべり方をする。	wikt	editor
-لاس	las	sexual	flirty	いちゃつき、ちょっかい（「لاس زدن」＝いちゃつく）	داره با دختره لاس می‌زنه.	女の子とちょっかいを出し合っている。	wikt	editor
-الاغ	olagh	insult	insult	ばか（「ロバ」）	الاغ، این چه کاری بود؟	ばか、なんでそんなことした？	wikt	editor
-داش	dash	street	casual	兄貴、兄弟（「داداش」の短縮）	داش، یه سیگار داری؟	兄貴、タバコある？	wikt	editor
-زکی	zeki	colloquial	playful	はあ？うそだろ（あきれて言う）	زکی! تو و ورزش؟	はあ？お前が運動？	wikt	editor
-سوسن	susan	insult	playful,rude	（からかい）うわさ好きのおばさん、男っぽくない男	اینقدر سوسن‌بازی درنیار.	そんなにおばさんみたいにうわさするな。	wikt	editor
-پتیاره	petiyare	insult	insult	（侮辱・女性に）あばずれ、性悪女	بهش گفت پتیاره.	彼女を「性悪女」とののしった。	wikt	editor
-حق‌البوق	haghgholbugh	street	casual	わいろ、口止め料	حق‌البوق نگیری، کارت راه نمی‌افته.	わいろをわたさないと、仕事が進まない。	wikt	editor
-زن‌جلب	zanjalab	insult	vulgar,insult	（侮辱）妻が売春している男、寝取られ男	این فحش خیلی زشته.	これはとてもひどい悪口だ。	wikt	editor
-مرتیکه	mortike	insult	rude,angry	（失礼）あの野郎、あのおっさん	مرتیکه به من فحش داد!	あの野郎、おれに悪口を言った！	wikt	editor
-نکره	nakare	insult	rude	でかくてぶさいくなやつ、うすのろ	اون نکره رو ببین!	あのでかいやつを見ろ！	wikt	editor
-پدر‌سگ	pedarsag	insult	rude,angry	（悪口）こんちくしょう、ろくでなし（「父が犬」）	پدرسگ، پولمو پس بده!	このろくでなし、金返せ！	wikt	editor
-سگ‌پدر	sagpedar	insult	rude,angry	（悪口）ろくでなし（「犬の父」）	سگ‌پدر باز دروغ گفت.	あのろくでなし、またうそをついた。	wikt	editor
-اسفال	asfal	colloquial	casual	ごみ（آشغال のくだけた言い方）	اسفالا رو بریز بیرون.	ごみを出して。	wikt	editor
-اعصاب خط‌خطی	asabe khat khati	youth	playful,angry	（冗談）神経がずたずた、イライラ	امروز اعصابم خط‌خطیه.	今日は神経がずたずただ。	wikt	editor
-الله بختکی	allah bakhtaki	colloquial	casual	あてずっぽうで、たまたま	الله‌بختکی جواب دادم و درست شد.	あてずっぽうで答えたら当たった。	wikt	editor
-گوزو	guzu	insult	vulgar,playful	（下品）よくおならをする人、取るに足らないやつ	گوزو، برو کنار!	へっぴり野郎、どけ！	wikt	editor
-کس‌لیس	kos lis	sexual	vulgar,sexual	（成人・下品）クンニする人。テヘランでは「女に媚びる男」の悪口	این فحش خیلی رکیکه.	（成人向け）これはとても下品な悪口だ。	wikt	editor
-پیشی	pishi	colloquial	cheerful	ニャンコ（子どもことば）	پیشی کوچولو!	ちっちゃいニャンコ！	wikt	editor
-جابیز	jabiz	sexual	sexual,vulgar	（口語・古い）ポン引き			enwikt	source-def
-خاله		sexual	sexual,vulgar	（遠回し）売春をとりもつ女；やり手ばあ（本来は「母方のおば」）			enwikt	source-def
-سکند	oshkub	sexual	sexual,vulgar	（俗語）性交			enwikt	source-def
-شید کردن	shid kardan	colloquial	casual	（口語）からかう；（髪を）くしゃくしゃにする；ばらまく			enwikt	source-def
-قربونت	ghorbunet	colloquial	casual	（口語）ありがとう；大好きだよ（「あなたの身代わりになります」のくだけた形）			enwikt	source-def
-قس	kos	sexual	sexual,vulgar	（方言・下品）女性器；まんこ			enwikt	source-def
-هندجاب	handjab	sexual	sexual,vulgar	（口語）手コキ（英語のhandjobから）			enwikt	source-def
-هپل هپو	hapoli-hapo	street	casual	（口語）略奪；ごっそり持っていくこと			enwikt	source-def
-پند	pand	insult	insult,rude	（口語・方言）しり；けつ			enwikt	source-def
-چاق	chagh	colloquial	casual	（口語）元気な；健康な（ふつうは「ふとった」）			enwikt	source-def
-کلنجار	kharchang	colloquial	casual	（くだけた言い方）悪戦苦闘；もがくこと			enwikt	source-def
-یاعلی	yaali	colloquial	casual	（口語）じゃあね；さあ行こう（もとは「おおアリーよ」という呼びかけ）			enwikt	source-def
-آب باریکه		colloquial	casual	少しだけど、決まって入ってくる収入（細い水の流れ）			fawikt:آب باریکه	source-def
-آبکی		colloquial	casual	（俗）お酒（「水っぽいもの」）			fawikt:آبکی	source-def
-آب‌لمبو		colloquial	casual	しぼって中の汁を出した果物（ザクロなど）；ぐにゃぐにゃになったもの			fawikt:آب‌لمبو	source-def
-آب‌وهوا		colloquial	casual	（その人や家族、社会の）調子・ようす（「天気」）			fawikt:آب‌وهوا	source-def
-آتو		colloquial	casual	弱み；言いがかりのたね			fawikt:آتو	source-def
-آخر‌سر		colloquial	casual	結局；最後に			fawikt:آخر‌سر	source-def
-آدم‌نمون		colloquial	casual	元気をなくした人；気落ちした人			fawikt:آدم‌نمون	source-def
-آسمان‌غرنبه		colloquial	casual	かみなり；雷鳴			fawikt:آسمان‌غرنبه	source-def
-آشخور		street	casual	軍隊に入ったばかりの新兵			fawikt:آشخور	source-def
-آلاپلنگی		colloquial	casual	ヒョウ柄のような；（比ゆ）ごちゃごちゃした			fawikt:آلاپلنگی	source-def
-آوار‌شدن		colloquial	casual	人のところにおしかける；（大勢の客が）とつぜんやって来る			fawikt:آوار‌شدن	source-def
-آواکس		street	casual	（俗）密告者；たれこみ屋（AWACSから）			fawikt:آواکس	source-def
-آویزان‌شدن		colloquial	casual	人にしつこくつきまとう、たかる			fawikt:آویزان‌شدن	source-def
-آپارده		street	casual	（許可があってもなくても）人のものを持っていくこと；ちょっと借りていく			fawikt:آپارده	source-def
-آچار‌فرانسه		colloquial	casual	（いろいろな仕事、特に技術的な仕事が）何でもできる人（モンキーレンチ）			fawikt:آچار‌فرانسه	source-def
-آکله		insult	insult,rude	ずうずうしくて図太い女			fawikt:آکله	source-def
-آگراندیسمان		colloquial	casual	大げさに言うこと；話をふくらませること（引きのばし写真）			fawikt:آگراندیسمان	source-def
-ابلی		colloquial	casual	「アボルガーセム」などの名前のくだけた短い形（親しい人を軽く呼ぶとき）			fawikt:ابلی	source-def
-ابنه		insult	insult,rude	（俗・侮辱）男性が受け身の性行為をしたがること（として使われる悪口）			fawikt:ابنه	source-def
-اجر‌و‌قرب		colloquial	casual	ねうち；重み（大事にされること）			fawikt:اجر‌و‌قرب	source-def
-اجی‌مجی‌لاترجی		colloquial	casual	手品師がとなえるおまじない（ちちんぷいぷい）			fawikt:اجی‌مجی‌لاترجی	source-def
-اخم		colloquial	casual	しかめっつら（「アフムがよっている」＝不機嫌な顔）			fawikt:اخم	source-def
-ادا		colloquial	casual	ふざけた動き；まね			fawikt:ادا	source-def
-ادا و اطفار		colloquial	casual	気取ったしぐさ；もったいぶること			fawikt:ادا و اطفار	source-def
-ازوجز		colloquial	casual	ひどくたのみこむこと；平身低頭のおねがい			fawikt:ازوجز	source-def
-اسماً		colloquial	casual	名ばかりで；中身や裏づけがなく			fawikt:اسماً	source-def
-اسکلت		insult	insult,rude	がりがりにやせた人（骸骨）			fawikt:اسکلت	source-def
-اسکن		youth	casual	お札；紙幣（「エスキャナース」の略）			fawikt:اسکن	source-def
-اسیروعبیر شدن		colloquial	casual	とらわれる；身動きがとれなくなる			fawikt:اسیروعبیر شدن	source-def
-اس‌وقس		colloquial	casual	骨組み；つくり；体格			fawikt:اس‌وقس	source-def
-اشتها باز شدن		colloquial	casual	食欲がわく；やる気が出る			fawikt:اشتها باز شدن	source-def
-اشرق و مشرق		colloquial	casual	いたるところ；すみからすみまで			fawikt:اشرق و مشرق	source-def
-اشک توی آستین		colloquial	casual	すぐに泣く（いつでも涙がそでにある）			fawikt:اشک توی آستین	source-def
-اصولولو		colloquial	casual	人を指さして笑いものにすること			fawikt:اصولولو	source-def
-اطفار ریختن		colloquial	casual	気取ったしぐさをする；もったいぶる			fawikt:اطفار ریختن	source-def
-اوت		youth	casual	外れた；アウト（線の外に出た）			fawikt:اوت	source-def
-بارون		colloquial	casual	雨（「バーラーン」の話しことば）			fawikt:بارون	source-def
-بفرما		colloquial	casual	ほらね；そのとおり（同意や皮肉）			fawikt:بفرما	source-def
-بیا		insult	insult,rude	（親指を立てて見せながら）ほらよ（相手をばかにする言い方）			fawikt:بیا	source-def
-بیژامه		colloquial	casual	パジャマのズボン；すててこ			fawikt:بیژامه	source-def
-بی‌هنر		insult	insult,rude	役立たず；何のとりえもない人			fawikt:بی‌هنر	source-def
-ترکیده		youth	casual	（俗）へとへとにつかれた（「破裂した」）			fawikt:ترکیده	source-def
-جا		colloquial	casual	ふとん；寝床（「ジャーを敷く」）			fawikt:جا	source-def
-جنده‌جولان		insult	insult,rude	女の仕事をする男をばかにすることば			fawikt:جنده‌جولان	source-def
-جیگر		youth	casual	（親しみ）かわいい人；いとしい人（「肝臓」の話しことば）			fawikt:جیگر	source-def
-خرچنگ		colloquial	casual	字がきたなくて読めない（カニ）			fawikt:خرچنگ	source-def
-خریدن		colloquial	casual	人を奴隷のように意のままにする（買う）			fawikt:خریدن	source-def
-خوردن		street	casual	（地位を利用して）お金を横領する（食べる）			fawikt:خوردن	source-def
-د		colloquial	casual	命令を強めることば（「デ、早く！」）			fawikt:د	source-def
-دری		colloquial	casual	くだらない話；でたらめ（「ダリー・ヴァリー」）			fawikt:دری	source-def
-دمر		colloquial	casual	うつぶせ			fawikt:دمر	source-def
-رفتن		colloquial	casual	（口語）似ている；ぐったりする；切れる・取れる（「行く」）			fawikt:رفتن	source-def
-رفیق		street	casual	（呼びかけ）おい、きみ；新しい知り合いへの呼び方（友）			fawikt:رفیق	source-def
-رند		street	casual	ずる賢い人；ちゃっかりした人			fawikt:رند	source-def
-زهره		colloquial	casual	肝っ玉（「ゾフレが裂ける」＝ひどくこわがる）			fawikt:زهره	source-def
-سق		colloquial	casual	上あご			fawikt:سق	source-def
-سوار		colloquial	casual	（ある分野に）強い、慣れている（乗っている）			fawikt:سوار	source-def
-سگ‌مذهب		insult	insult,rude	うわべはりっぱで、中身はくさっている人（犬の宗派）			fawikt:سگ‌مذهب	source-def
-سیا		colloquial	casual	黒（「セヤー」の話しことば）			fawikt:سیا	source-def
-شفته		insult	insult,rude	頭の足りない人			fawikt:شفته	source-def
-شله‌قلمکار		colloquial	casual	ごちゃまぜのもの（いろいろ入った料理）			fawikt:شله‌قلمکار	source-def
-شکار		colloquial	casual	（俗）頭にきた；むっとした（「シェキャール」）			fawikt:شکار	source-def
-شکم		colloquial	casual	（俗）妊娠（おなか）			fawikt:شکم	source-def
-عزوجز		colloquial	casual	ひどくたのみこむこと；平身低頭のおねがい			fawikt:عزوجز	source-def
-عشق		youth	casual	（呼びかけ）恋人；大好きな人（「愛」）			fawikt:عشق	source-def
-عقل و بار		colloquial	casual	分別；わかる力			fawikt:عقل و بار	source-def
-غر		sexual	sexual,vulgar	腰をくねらせること（ダンス）；（下品）売春婦や女っぽい男への悪口			fawikt:غر	source-def
-فزرت		colloquial	casual	元気；力（「フェゼルト」が出ない＝力が出ない）			fawikt:فزرت	source-def
-فس‌فس		colloquial	casual	のろのろとやること；ぐずぐず			fawikt:فس‌فس	source-def
-فلان		sexual	sexual,vulgar	（遠回し）口に出せない下品なことばのかわりに使う「あれ」			fawikt:فلان	source-def
-فلسفه		colloquial	casual	理由；わけ（「哲学」）			fawikt:فلسفه	source-def
-فیک		youth	casual	にせもの；フェイク（英語のfakeから）			fawikt:فیک	source-def
-قابان		insult	insult,rude	ばかなことばかりするおろか者			fawikt:قابان	source-def
-قال		colloquial	casual	さわぎ；ガヤガヤ			fawikt:قال	source-def
-قمصور		colloquial	casual	こわれた；めちゃくちゃになった			fawikt:قمصور	source-def
-لاق		colloquial	casual	ふさわしい；…にあたいする			fawikt:لاق	source-def
-مزه		colloquial	casual	酒のつまみ			fawikt:مزه	source-def
-مست		colloquial	casual	（お金や地位で）いい気になっている人（「マスト・オ・マラング」＝酔っぱらって上機嫌）			fawikt:مست	source-def
-مشنگ		insult	insult,rude	ちょっと頭のおかしい人；お人よしでだまされやすい人			fawikt:مشنگ	source-def
-ممد		colloquial	casual	モハンマドのくだけた形（「ママド」）			fawikt:ممد	source-def
-منو		colloquial	casual	わたしを（「マン・ラー」の話しことば）			fawikt:منو	source-def
-مهره مار دارد		youth	casual	（性格でも見た目でも）人をひきつけてやまない人（ヘビの骨を持っている）			fawikt:مهره مار دارد	source-def
-نا		colloquial	casual	体力；がまんする力（「ナー」がない＝力が出ない）			fawikt:نا	source-def
-نخاله		insult	insult,rude	役に立たないもの；くず（人にも使う）			fawikt:نخاله	source-def
-ننه قمر		insult	insult,rude	いじわるばあさん；教養のない女（ガマル母さん）			fawikt:ننه قمر	source-def
-ها		colloquial	casual	うん；ああ（「はい」のくだけた言い方）			fawikt:ها	source-def
-هو		colloquial	casual	さけび声；（人を）やじること			fawikt:هو	source-def
-وارد		colloquial	casual	（ある分野に）くわしい、うまい			fawikt:وارد	source-def
-ور		colloquial	casual	くだらないおしゃべり（「シェル・オ・ヴェル」＝でたらめ）			fawikt:ور	source-def
-پاچه‌خار		insult	insult,rude	（軍隊や役所で）上司にごまをする人；おべっか使い（すねをかく人）			fawikt:پاچه‌خار	source-def
-پتی		colloquial	casual	からっぽの；むき出しの；はだかの			fawikt:پتی	source-def
-پلاس		street	casual	行くあてもなくぶらぶらしている（「アーセマーン・ペラース」）			fawikt:پلاس	source-def
-پنتی		insult	insult,rude	ふざけてばかりで、きたないことも平気な人；不潔な人			fawikt:پنتی	source-def
-پیاده‌شدن		colloquial	casual	大きな出費をする（「おりる」＝お金をはらうはめになる）；地位からおろされる；クビになる			fawikt:پیاده‌شدن	source-def
-پی‌پی		colloquial	casual	（幼児語）うんち			fawikt:پی‌پی	source-def
-چس ناله		insult	insult,rude	人の気をひくためのわざとらしいぐち（おなら泣き）			fawikt:چس ناله	source-def
-چشم		colloquial	casual	はい、わかりました（たのみを引き受けるときに言う。「目」）			fawikt:چشم	source-def
-چم		colloquial	casual	人のつぼ；弱点（「チャム」を知る＝扱い方を知っている）			fawikt:چم	source-def
-کت		colloquial	casual	肩；肩の後ろ			fawikt:کت	source-def
-کلک		street	casual	ずるい手；ごまかし			fawikt:کلک	source-def
-کمکی		colloquial	casual	少し；ちょっと			fawikt:کمکی	source-def
-کمیسیون		street	casual	仲介料；口ききの手数料			fawikt:کمیسیون	source-def
-کوچک		colloquial	casual	（へりくだって）わたくし；あなたのしもべ（「小さい者」）			fawikt:کوچک	source-def
-گرم		colloquial	casual	あたたかい；親しげな；気持ちいい			fawikt:گرم	source-def
-گچ		insult	insult,rude	頭のにぶい人；ものわかりの悪い人（しっくい）			fawikt:گچ	source-def
+word	finglish	cat	register	ja	ex_fa	ex_ja	src	meaning_src	fa_meaning	fa_meaning_src
+خفن	khafan	youth	casual,cheerful	すごい、ヤバい、イケてる（若者言葉）	این ماشین خیلی خفنه!	この車、マジでヤバい！	wikt	editor		
+داف	daf	youth	casual,flirty	かわいい女の子、イケてる女（俗語。軽い・見下した響きもある）	اون داف کیه؟	あの可愛い子、誰？	wikt	editor		
+رل زدن	rel zadan	youth	casual,flirty	付き合い始める、恋人になる	با هم رل زدن.	あの二人、付き合い始めたんだって。	wikt	editor		
+رل	rel	youth	casual	恋人関係、付き合い	تو رلی؟	今、付き合ってる人いる？	wikt	editor		
+زرشک	zereshk	youth	casual,playful	「はあ？」「アホか」「ざんねーん」（本来は「メギ（ベリー）」）	فکر کردی بهت پول می‌دم؟ زرشک!	金くれると思った？残念でした！	wikt	editor		
+مخ زدن	mokh zadan	youth	casual,flirty	ナンパする、口説く	داره مخ دختره رو می‌زنه.	あいつ、あの子を口説いてるよ。	wikt	editor		
+پشمام	pashmam	youth	casual,vulgar	マジかよ！（衝撃・驚きの叫び。直訳「俺の毛」）	پشمام! این واقعیه؟	マジかよ！これ本当？	wikt	editor		
+پشمام ریخت	pashmam rikht	youth	casual,vulgar	びっくりして腰抜けた、マジでビビった	وقتی دیدمش پشمام ریخت.	あれ見た瞬間、マジでビビった。	wikt	editor		
+کات	kat	youth	casual,sad	別れ（恋人との）	دیروز کات کردیم.	昨日、別れた。	wikt	editor		
+کات کردن	kat kardan	youth	casual,sad	（恋人と）別れる	با دوست‌دخترم کات کردم.	彼女と別れた。	wikt	editor		
+گرخیدن	gorkhidan	street	casual	ビビる、びっくりする	یهو داد زد، گرخیدم.	急に怒鳴られてビビった。	wikt	editor		
+پایه	paye	youth	casual,cheerful	ノリがいい人、乗り気な人（「行く？」「乗った！」）	فردا کوه، پایه‌ای؟	明日山行くけど、乗る？	wikt	editor		
+پاستوریزه	pastorize	youth	casual,playful	世間知らず、箱入り（直訳「低温殺菌済み」）	اون خیلی پاستوریزه‌ست.	あいつ、ほんと箱入りだな。	wikt	editor		
+هلو	holu	youth	casual,flirty	超かわいい・セクシーな人（直訳「桃」）	عجب هلوییه!	めっちゃ可愛い子だな！	wikt	editor		
+خز	khaz	youth	casual,rude	ダサい、時代遅れ（本来は「毛皮」）	این تیپ خیلی خزه.	その格好、超ダサい。	wikt	editor		
+گعده	ga'de	colloquial	casual	床に座ってだべる気軽な集まり	شب گعده داریم.	今夜みんなで集まってだべるんだ。	wikt	editor		
+شلم شوربا	shalam shurba	colloquial	casual	ぐちゃぐちゃ、めちゃくちゃ	اتاقش شلم شورباست.	あいつの部屋、ぐちゃぐちゃだよ。	wikt	editor		
+سیکتیر	siktir	insult	vulgar,angry	失せろ、クソくらえ（トルコ語由来）	سیکتیر کن بابا!	もう失せろよ！	wikt	editor		
+کاپوت	kaput	sexual	casual,sexual	コンドーム（俗。本来は車のボンネット）	کاپوت داری؟	ゴム持ってる？	wikt	editor		
+اگزجره	egzajere	colloquial	casual	大げさ、盛りすぎ	اگزجره نکن!	大げさに言うなよ！	wikt	editor		
+قمپز درکردن	ghompoz dar kardan	colloquial	casual,rude	ホラを吹く、イキる	باز داره قمپز درمی‌کنه.	またイキってるよ。	wikt	editor		
+آچار به دست	achar be dast	colloquial	casual,cheerful	何でも直せる器用な人、頼れる実践派	بابام آچار به دسته.	うちの父さん、何でも直せるんだ。	wikt	editor		
+رخ عقاب گرفتن	rokh-e oghab gereftan	youth	casual,playful	ドヤ顔する、偉そうな顔をする	عکس با رخ عقاب گرفت.	ドヤ顔で写真撮ってた。	wikt	editor		
+هات	hat	youth	casual,flirty	セクシー、エロい	خیلی هاته.	めっちゃセクシーだ。	wikt	editor		
+فمبوی	femboy	youth	casual	女の子っぽい男の子（フェムボーイ）	اون فمبویه.	あいつフェムボーイだよ。	wikt	editor		
+علف	alaf	street	casual	大麻、草（俗。本来は「草」）	علف داری؟	草持ってる？	wikt	editor		
+ساقی	saghi	street	casual	ヤクの売人（本来は「酌をする人」）	ساقی محله گیر افتاد.	地元の売人が捕まった。	wikt	editor		
+سوتی دادن	suti dadan	colloquial	casual,playful	ヘマをする、うっかり口を滑らす	جلوی مامانش سوتی دادم.	あの子のママの前でやらかした。	wikt	editor		
+جیم زدن	jim zadan	colloquial	casual	こっそり抜け出す、サボる	از کلاس جیم زدیم.	授業をサボってバックれた。	wikt	editor		
+خالی بستن	khali bastan	colloquial	casual,rude	ウソをつく、話を盛る	داری خالی می‌بندی!	ウソつけ！	wikt	editor		
+کف کردن	kaf kardan	youth	casual,cheerful	びっくりする、度肝を抜かれる（直訳「泡を吹く」）	با دیدن ماشین کف کردم.	あの車見てぶったまげた。	wikt	editor		
+کفری	kofri	colloquial	casual,angry	ブチギレてる、イライラしてる	بابام حسابی کفری شد.	親父がガチギレした。	wikt	editor		
+کنفت	keneft	colloquial	casual	恥をかいた、気まずい	جلوی همه کنفت شدم.	みんなの前で恥かいた。	wikt	editor		
+لفت دادن	left dadan	colloquial	casual	だらだら引き延ばす	این‌قدر لفتش نده.	そんなにダラダラ引き延ばすな。	wikt	editor		
+دول دادن	daval dadan	colloquial	casual	先延ばしにする、はぐらかす	همش دولم می‌ده.	いつもはぐらかされる。	wikt	editor		
+ساپورت کردن	saport kardan	youth	casual,cheerful	応援する、味方する	من ساپورتت می‌کنم.	お前を応援するよ。	wikt	editor		
+سینگل	singel	youth	casual	シングル、恋人なし	هنوز سینگلی؟	まだ独り身？	wikt	editor		
+ماچ	mach	colloquial	casual,flirty	チュー、キス	یه ماچ بده.	チューして。	wikt	editor		
+خرپول	kharpul	colloquial	casual,rude	大金持ち、成金	باباش خرپوله.	あいつの親父、超金持ちなんだ。	wikt	editor		
+ژیگول	zhigul	colloquial	casual,playful	おしゃれ男、キザなやつ	چه ژیگول کردی!	めっちゃキメてるじゃん！	wikt	editor		
+قبراق	ghebragh	colloquial	casual,cheerful	元気ハツラツ	امروز قبراقی!	今日は元気だね！	wikt	editor		
+تعارف تیکه پاره کردن	taarof tike pare kardan	colloquial	playful	やたらに遠慮・お世辞の応酬をする（イラン式タアーロフ）	این‌قدر تعارف تیکه پاره نکن!	そんなに遠慮しあいっこすんなよ！	wikt	editor		
+حوصله سر رفتن	hosele sar raftan	colloquial	casual	退屈する、つまらない	حوصله‌م سر رفت.	退屈だなー。	wikt	editor		
+در رفتن	dar raftan	colloquial	casual	逃げる、ずらかる	دزده در رفت.	泥棒がずらかった。	wikt	editor		
+ماست‌مالی	mast-mali	colloquial	casual	もみ消し、やっつけ仕事（直訳「ヨーグルト塗り」）	قضیه رو ماست‌مالی کردن.	件をもみ消した。	wikt	editor		
+بند «پ»	band-e pe	street	playful	コネ（「P条項」＝ پارتی（コネ）の皮肉）	با بند «پ» استخدام شد.	コネで採用された。	wikt	editor		
+توپیدن	tupidan	colloquial	casual,angry	怒鳴りつける	معلم بهم توپید.	先生に怒鳴られた。	wikt	editor		
+چاپیدن	chapidan	street	casual,rude	ぼったくる、だまし取る	تو اون مغازه چاپیدنمون.	あの店でぼられた。	wikt	editor		
+داغون	daghun	colloquial	casual,sad	ボロボロ、ズタズタ（物も心も）	امروز داغونم.	今日はボロボロだ。	wikt	editor		
+ایول	eyval	youth	casual,cheerful	いいね！よっしゃ！（称賛）	ایول، دمت گرم!	ナイス、サンキュー！	wikt	editor		
+آبجی	abji	colloquial	casual,cheerful	姉ちゃん、（呼びかけで）お姉さん	آبجی، کجا میری؟	姉ちゃん、どこ行くの？	wikt	editor		
+داداش	dadash	colloquial	casual,cheerful	兄貴、ブロ（呼びかけ）	داداش، چطوری؟	ブロ、元気？	wikt	editor		
+دست شما درد نکنه	dast-e shoma dard nakone	colloquial	neutral,cheerful	ありがとう（直訳「あなたの手が痛みませんように」）	دست شما درد نکنه، خیلی خوشمزه بود.	ごちそうさま、すごくおいしかったです。	wikt	editor		
+ولش کن	velesh kon	colloquial	casual	ほっとけ、もういいよ	ولش کن، مهم نیست.	ほっとけ、どうでもいい。	wikt	editor		
+نه بابا	na baba	colloquial	casual	まさか！ないない！	نه بابا، شوخی می‌کنی!	まさか、冗談でしょ！	wikt	editor		
+نه پس	na pas	colloquial	casual,playful	（皮肉）当たり前じゃん、なわけないだろ	«خسته‌ای؟» «نه پس!»	「疲れた？」「当たり前だろ！」	wikt	editor		
+یهو	yahu	colloquial	casual	急に、いきなり	یهو غیبش زد.	急に消えた。	wikt	editor		
+یهویی	yahuyi	colloquial	casual	いきなり、突然	یهویی تصمیم گرفتیم.	いきなり決めたんだ。	wikt	editor		
+چرت و پرت	chert o pert	colloquial	casual,rude	たわごと、くだらない話	چرت و پرت نگو.	くだらないこと言うな。	wikt	editor		
+شر و ور	sher o ver	colloquial	casual,rude	ナンセンス、デタラメ	همش شر و ور می‌گه.	あいつはデタラメばっかり言う。	wikt	editor		
+بیخودی	bikhodi	colloquial	casual	無駄に、意味もなく	بیخودی شلوغش نکن.	意味もなく騒ぐなよ。	wikt	editor		
+تند تند	tond tond	colloquial	casual	さっさと、急いで	تند تند غذاتو بخور.	さっさとご飯食べな。	wikt	editor		
+یواش یواش	yavash yavash	colloquial	casual	ゆっくり、少しずつ	یواش یواش برو.	ゆっくり行って。	wikt	editor		
+اکیپ	ekip	youth	casual	仲間、グループ、つるんでる連中	با اکیپ رفتیم شمال.	仲間とカスピ海沿いへ行った。	wikt	editor		
+هم‌پالکی	hampaleki	colloquial	casual	つるみ仲間、相棒	با هم‌پالکی‌هاش اومد.	ツレと一緒に来た。	wikt	editor		
+فکسنی	fekseni	colloquial	casual,rude	ボロい、オンボロ	این گوشی فکسنی رو بنداز دور.	そのボロいスマホ捨てなよ。	wikt	editor		
+کیف کردن	keyf kardan	colloquial	casual,cheerful	楽しむ、最高に気分いい	کلی کیف کردیم.	めっちゃ楽しかった。	wikt	editor		
+شوت	shut	youth	casual,rude	変なやつ、ぶっ飛んでる（本来はサッカーの「シュート」）	اون یارو یه کم شوته.	あいつちょっとイカれてる。	wikt	editor		
+چلمن	cholman	insult	rude	まぬけ、とろいやつ	چلمن! حواست کجاست؟	まぬけ！どこ見てんだ？	wikt	editor		
+دبنگ	dabang	insult	rude	ボケ、アホ	اون دبنگو ول کن.	あのアホはほっとけ。	wikt	editor		
+کصخل	koskhol	insult	vulgar,rude	バカ、クソアホ（卑語を含む）	کصخل! چی‌کار کردی؟	クソバカ！何してんだよ？	wikt	editor		
+عوضی	avazi	insult	rude,angry	クズ、最低なやつ	عوضی! برو گمشو.	クズが！失せろ。	wikt	editor		
+ببو	bobu	insult	rude	まぬけ、役立たず	ببو، باز گم شدی؟	まぬけ、また迷子かよ？	wikt	editor		
+دهاتی	dahati	insult	rude,offensive	田舎者、イモ（見下した言い方）	چه دهاتی‌ای!	なんて田舎くさいんだ！	wikt	editor		
+خر	khar	insult	rude	バカ（直訳「ロバ」）	مگه خری؟	お前バカか？	wikt	editor		
+حیوان	heyvan	insult	rude,angry	ケダモノ、獣（乱暴な人に）	حیوون! چرا زدیش؟	ケダモノめ！なんで殴った？	wikt	editor		
+سگ	sag	insult	rude,angry	犬畜生、クズ	سگ‌صفت!	犬畜生が！	wikt	editor		
+خاک بر سر	khak bar sar	insult	rude	情けないやつ、ざまあ（直訳「頭に土を」）	خاک بر سرت!	情けねえな、お前！	wikt	editor		
+اندازه گاو فهمیدن	andaze-ye gav fahmidan	insult	rude	牛ほどの頭もない（否定で「頭が悪すぎる」）	اندازه‌ی گاو هم نمی‌فهمه.	牛ほども物がわかってない。	wikt	editor		
+از بیخ عرب بودن	az bikh arab budan	insult	rude,offensive	全く分かっていない、とぼける（差別的含みのある慣用句）	خودشو زده به از بیخ عرب بودن.	全然知らないふりしてる。	wikt	editor		
+بی‌عرضه	bi-orze	insult	rude	甲斐性なし、役立たず	بی‌عرضه، یه کار درست انجام بده!	甲斐性なし、一つくらいちゃんとやれ！	wikt	editor		
+جلب	jalab	insult	vulgar,rude	ずる賢いやつ、ビッチ（文脈で強さが変わる）	جلب بازی درنیار!	ずるいマネするな！	wikt	editor		
+هرجایی	harjayi	insult	vulgar,offensive	尻軽、ヤリマン（女性への侮辱）	بهش گفتن هرجایی.	あの女は尻軽って言われた。	wikt	editor		
+عقب‌افتاده	aghab-oftade	insult	offensive	知恵遅れ（差別的な罵倒語）	عقب‌افتاده‌ای مگه؟	お前、頭おかしいのか？	wikt	editor		
+پفیوز	pofyuz	insult	vulgar,rude	ヘタレ、クズ、役立たず	پفیوز! از پسش برنیومدی؟	ヘタレ！それもできなかったのか？	wikt	editor		
+کله کیری	kalle kiri	insult	vulgar,angry	ブチギレ（状態）／チンカス野郎（人）	کله‌کیری شده.	あいつブチギレてる。	wikt	editor		
+کیری	kiri	insult	vulgar	クソみたいな、最悪な（直訳「チンポみたいな」）	چه فیلم کیری‌ای!	なんてクソ映画だ！	wikt	editor		
+کسشعر	kossher	insult	vulgar,rude	たわごと、クソみたいな話	کسشعر نگو!	デタラメ言うな！	wikt	editor		
+کس‌دست	kos-dast	insult	vulgar	不器用なやつ、ド下手	چقدر کس‌دستی!	なんてド下手なんだ！	wikt	editor		
+کون‌گشاد	kun-goshad	insult	vulgar,rude	超ものぐさ、怠け者（直訳「ケツが緩い」）	پاشو کون‌گشاد!	起きろよ、怠け者！	wikt	editor		
+مادر جنده	madar jende	insult	vulgar,angry	クソ野郎（直訳「母親が売女」、最強クラスの罵倒）	مادر جنده! وایسا!	クソ野郎！待ちやがれ！	wikt	editor		
+مادر کسده	madar kosde	insult	vulgar,angry	クソ野郎（母親を侮辱する最上級の罵倒）	برو گمشو مادر کسده!	失せろクソ野郎！	wikt	editor		
+خارکسه	kharkose	insult	vulgar,angry	クソ野郎（直訳「姉妹のマンコ」、強烈な罵倒）	خارکسه، دستتو بکش!	クソ野郎、手をどけろ！	wikt	editor		
+حرام‌زاده	haramzade	insult	vulgar,angry	私生児、クソ野郎	حرام‌زاده‌ی دروغگو!	嘘つきのクソ野郎！	wikt	editor		
+کس‌کش	kos-kesh	insult	vulgar,angry	ポン引き、クソ野郎（強い罵倒）	کس‌کش! پولمو بده!	クソ野郎！金返せ！	wikt	editor		
+جاکش	jakesh	insult	vulgar,angry	ポン引き、女衒、クズ	جاکش عوضی!	クズのポン引きめ！	wikt	editor		
+دیوث	dayyus	insult	vulgar,angry	寝取られ男、ポン引き（男性への強い侮辱）	دیوث! خجالت نمی‌کشی؟	恥知らずのクズ！	wikt	editor		
+گور بابات	gur-e babat	insult	vulgar,angry	クソくらえ（直訳「お前の親父の墓」）	گور بابات!	クソくらえ！	wikt	editor		
+کیرم دهنت	kiram dahanet	insult	vulgar,angry	くたばれ（直訳「俺のチンポをお前の口に」）	کیرم دهنت، خفه شو!	くたばれ、黙れ！	wikt	editor		
+گه	goh	insult	vulgar	クソ、うんこ	گه خوردی!	ふざけたマネしやがって！	wikt	editor		
+ریدم	ridam	insult	vulgar	クソッ、最悪（直訳「俺はクソした」）	ریدم! امتحانو افتادم.	最悪！試験落ちた。	wikt	editor		
+ریدن	ridan	insult	vulgar	クソをする／台無しにする、やらかす	به همه‌چی ریدی!	全部台無しにしやがって！	wikt	editor		
+گوز	guz	colloquial	vulgar,playful	屁、おなら	کی گوزید؟	誰が屁こいた？	wikt	editor		
+چس	chos	colloquial	vulgar,playful	すかしっぺ／（転じて）しょぼいもの	چس‌مثقال پول داد.	雀の涙ほどの金しかくれなかった。	wikt	editor		
+گنده گوزی	gonde guzi	insult	vulgar,rude	大口叩き、ハッタリ（直訳「でかい屁」）	گنده‌گوزی نکن.	デカい口叩くな。	wikt	editor		
+جنده	jende	sexual	vulgar,insult	売春婦、尻軽女（強い侮辱）	بهش گفت جنده.	あいつを売女呼ばわりした。	wikt	editor		
+جنده‌خانه	jende-khane	sexual	vulgar	売春宿	اینجا مثل جنده‌خونه‌ست.	ここ、まるで売春宿だな。	wikt	editor		
+فاحشه	faheshe	sexual	vulgar	売春婦（やや文語的）	اون فاحشه‌ست.	あの女は売春婦だ。	wikt	editor		
+کیر	kir	sexual	vulgar	チンポ、ペニス	کیرم!	（罵倒）知るか、クソが！	wikt	editor		
+کس	kos	sexual	vulgar	マンコ、女性器	کس نگو!	デタラメ言うな！（直訳: マンコ言うな）	wikt	editor		
+کون	kun	sexual	vulgar	ケツ、尻	کونتو جمع کن.	ケツ引っ込めろ（しゃんとしろ）。	wikt	editor		
+سوراخ کون	surakh-e kun	sexual	vulgar	ケツの穴、肛門	سوراخ کونت گشاد شده؟	（罵倒）ケツの穴緩んだのか？	wikt	editor		
+ممه	mame	sexual	vulgar,playful	おっぱい	ممه‌هاش بزرگه.	おっぱいがデカい。	wikt	editor		
+خایه	khaye	sexual	vulgar	キンタマ／（転じて）度胸	خایه نداری!	お前には度胸がない！	wikt	editor		
+آب کیر	ab-e kir	sexual	vulgar	精液	آب کیر ریخت.	精液が出た。	wikt	editor		
+آب آمدن	ab umadan	sexual	vulgar	イく、射精する	آبم اومد.	イっちゃった。	wikt	editor		
+سر کیر	sar-e kir	sexual	vulgar	亀頭／（罵倒で）バカ野郎	سر کیرِ عوضی!	クソ野郎が！	wikt	editor		
+کله کیر	kalle-ye kir	sexual	vulgar	亀頭	کله کیرش قرمز شد.	亀頭が赤くなった。	wikt	editor		
+جق	jagh	sexual	vulgar	オナニー（男性）	جق ممنوع!	オナ禁！	wikt	editor		
+جق زدن	jagh zadan	sexual	vulgar	シコる、オナる	داشت جق می‌زد.	シコってた。	wikt	editor		
+جقی	jaghi	sexual	vulgar,insult	シコ猿、オナニー野郎（罵倒）	جقیِ بدبخت!	哀れなシコ猿が！	wikt	editor		
+جلق زدن	jalgh zadan	sexual	vulgar	自慰をする（ややかたい言い方）	جلق زدن.	自慰をすること。	wikt	editor		
+گائیدن	gayidan	sexual	vulgar	ヤる、ファックする	می‌گامت!	ぶっ殺すぞ！（直訳: ヤってやる）	wikt	editor		
+گاییدنی	gayidani	sexual	vulgar,flirty	ヤりたくなる、エロい	خیلی گاییدنیه.	めっちゃヤりてえ。	wikt	editor		
+کردنی	kardani	sexual	vulgar,flirty	ヤりたい（性的に魅力的）	عجب کردنی‌ای!	なんてエロいんだ！	wikt	editor		
+کس کردن	kos kardan	sexual	vulgar	ヤる、セックスする	دیشب کس کرد.	昨夜ヤったらしい。	wikt	editor		
+کون کردن	kun kardan	sexual	vulgar	アナルを掘る	کونش کرد.	ケツを掘った。	wikt	editor		
+کون دادن	kun dadan	sexual	vulgar	ケツを掘らせる	کون داد.	ケツを掘らせた。	wikt	editor		
+کس دادن	kos dadan	sexual	vulgar	（女性が）ヤらせる	بهش کس داد.	あいつにヤらせた。	wikt	editor		
+ساک زدن	sak zadan	sexual	vulgar	フェラする、しゃぶる	برام ساک زد.	しゃぶってくれた。	wikt	editor		
+کیر خوردن	kir khordan	sexual	vulgar	チンポをしゃぶる／（転じて）ひどい目にあう	کیر خوردیم.	（俗）ひどい目にあった。	wikt	editor		
+کس لیسیدن	kos lisidan	sexual	vulgar	クンニする	کس لیسید.	クンニした。	wikt	editor		
+شق کردن	shagh kardan	sexual	vulgar	勃起する	شق کرد.	勃った。	wikt	editor		
+حشری	hashari	sexual	vulgar	ムラムラしてる、発情してる	حشری شدم.	ムラムラしてきた。	wikt	editor		
+حشری شدن	hashari shodan	sexual	vulgar	ムラムラする、発情する	با دیدنش حشری شد.	それ見てムラムラした。	wikt	editor		
+شهوتی	shahvati	sexual	vulgar	エロい、ムラムラした	خیلی شهوتیه.	すごくエロいやつだ。	wikt	editor		
+بکن‌بکن	bokon-bokon	sexual	vulgar	ヤりまくり／（転じて）修羅場	اونجا بکن‌بکن بود.	あそこはヤりまくりだった。	wikt	editor		
+کونی	kuni	insult	vulgar,offensive	ホモ野郎、オカマ（強い同性愛者差別語）	کونیِ عوضی!	クソホモ野郎！	wikt	editor		
+بچه‌کونی	bache-kuni	insult	vulgar,offensive	ホモ野郎（強い差別的罵倒）	بچه‌کونی!	オカマ野郎！	wikt	editor		
+همجنس‌باز	hamjensbaz	insult	offensive	同性愛者（見下した言い方）	بهش گفتن همجنس‌باز.	あいつはホモ呼ばわりされた。	wikt	editor		
+سیخ	sikh	sexual	vulgar	（男性器が）カチカチ、勃起した	سیخ شد.	カチカチになった。	wikt	editor		
+مالوندن	malundan	sexual	vulgar	こする／（俗）ヤる／（転じて）ボコボコにする	حسابی مالوندیمشون.	あいつらをボコボコにしてやった。	wikt	editor		
+لعنت	lanat	insult	vulgar,angry	クソッ、チクショウ（呪い）	لعنت بهت!	チクショウ！	wikt	editor		
+پشم	pashm	youth	vulgar,playful	毛（体毛・陰毛）／驚きの「マジかよ」	پشمامو ریختی!	マジでビビらせんなよ！	wikt	editor		
+اون ممه رو لولو برد	un mame ro lulu bord	colloquial	vulgar,playful	その時代はもう終わった、もう遅い（直訳「そのおっぱいはお化けが持ってった」）	دیگه اون ممه رو لولو برد.	そんな時代はもう終わったよ。	wikt	editor		
+چخه	chekhe	colloquial	rude	シッシッ（犬を追い払う）／（転じて人に）あっち行け	چخه! برو اونور.	シッ！あっち行け。	wikt	editor		
+عرعر	arar	colloquial	rude	ギャーギャーわめく（直訳「ロバの鳴き声」）	عرعر نکن!	ギャーギャーわめくな！	wikt	editor		
+موجی	moji	colloquial	rude	キレやすい人、情緒不安定（もとは戦争のPTSD帰還兵）	موجی شده.	あいつキレやすくなってる。	wikt	editor		
+آب‌شنگولی	ab shanguli	street	casual,playful	お酒（ふざけた言い方）	دیشب آب‌شنگولی زیاد خورد.	昨夜、酒を飲みすぎた。	wikt	editor		
+آتیش	atish	colloquial	casual	「火」（آتش）の話し言葉	آتیش روشن کن.	火をつけて。	wikt	editor		
+آره	are	colloquial	casual	うん、そう（はいのくだけた言い方）	آره، می‌آم.	うん、行くよ。	wikt	editor		
+آمدن	umadan	sexual	vulgar,sexual	（成人・俗語）イく、射精する（ふつうは「来る」）	دیگه داره میاد.	（成人向け）もうイきそうだ。	wikt	editor		
+ابی	obi	insult	vulgar,offensive	（強い侮辱）おかま。同性愛の男性を見下す差別語	بهش نگو ابی، زشته.	あいつに「おかま」なんて言うな。ひどい言葉だ。	wikt	editor		
+ارابه	arrabe	street	casual,playful	ぼろ車、ポンコツ（もとは「荷車」）	این ارابه‌ات دیگه راه نمی‌ره.	お前のポンコツ車、もう動かないよ。	wikt	editor		
+اس	es	youth	casual	ショートメッセージ（SMS）。「اس دادن」=メッセージを送る	بهم اس بده.	メッセージちょうだい。	wikt	editor		
+الپر	alpar	colloquial	casual,playful	ずるがしこい、いたずら好き	این بچه خیلی الپره.	この子はすごくいたずらっ子だ。	wikt	editor		
+انگار	engar	colloquial	casual	まるで～みたい、～らしい	انگار بارون می‌آد.	雨が降りそうだね。	wikt	editor		
+اوردن	avordan	colloquial	casual	持ってくる（آوردن の話し言葉）	نون اوردی؟	パン持ってきた？	wikt	editor		
+اومدن	umadan	colloquial	casual	来る（آمدن の話し言葉）	کی اومدی؟	いつ来たの？	wikt	editor		
+اون	un	colloquial	casual	あれ、あの人（آن・او の話し言葉）	اون کیه؟	あれ、だれ？	wikt	editor		
+اون‌ها	unha	colloquial	casual	あの人たち（آن‌ها の話し言葉）	اون‌ها رفتن.	あの人たちは行っちゃった。	wikt	editor		
+اگه	age	colloquial	casual	もし（اگر の話し言葉）	اگه وقت داری بیا.	ひまなら来て。	wikt	editor		
+اینا	ina	colloquial	casual	これら、この人たち（اینها の話し言葉）	اینا رو کی خرید؟	これ、だれが買ったの？	wikt	editor		
+ایناها	inaha	colloquial	casual	ほら、ここにある	ایناها، کلیدت!	ほら、鍵だよ！	wikt	editor		
+اینو	ino	colloquial	casual	これを（این را の話し言葉）	اینو بخور.	これ食べて。	wikt	editor		
+بابا	baba	colloquial	casual	お父さん、パパ。「ちょっと、もう！」というよびかけにも使う	بابا، ول کن دیگه!	もう、ほっといてよ！	wikt	editor		
+بابابزرگ	baba bozorg	colloquial	casual	おじいちゃん	بابابزرگم هشتاد سالشه.	おじいちゃんは80歳だ。	wikt	editor		
+باریکلا	barikala	colloquial	casual,cheerful	えらい！よくやった！	باریکلا، همه رو درست جواب دادی!	えらい、全部正解だ！	wikt	editor		
+بدک	badak	colloquial	casual	悪くない（「نه بدک」＝まあまあ）	غذاش بدک نبود.	料理は悪くなかった。	wikt	editor		
+برا	bara	colloquial	casual	～のために（برای の話し言葉）	اینو برا تو خریدم.	これ、君のために買ったよ。	wikt	editor		
+برادر	baradar	street	casual	兄弟。男どうしで「おい、兄弟」	برادر، یه لحظه وایسا.	兄弟、ちょっと待って。	wikt	editor		
+بنده خدا	bande khoda	colloquial	casual,sad	かわいそうな人（「神のしもべ」）	بنده خدا همه‌چیزشو از دست داد.	かわいそうに、全部なくしてしまった。	wikt	editor		
+بوجی موجی	buji muji	sexual	playful,flirty	いちゃいちゃ（キスの多い、かわいいいちゃつき）	اونجا نشستن بوجی موجی می‌کنن.	あそこですわっていちゃいちゃしている。	wikt	editor		
+بچه	bache	colloquial	casual	子ども。「بچه‌ی تهران」＝テヘラン生まれ・テヘランっ子	من بچه‌ی شمالم.	ぼくは北部の出身だ。	wikt	editor		
+بیکار	bikar	insult	rude	ひま人、ぶらぶらしている人（見下した言い方）	برو سر کار، بیکار!	仕事しろよ、ひま人！	wikt	editor		
+تایپ	tayp	youth	casual,flirty	好みのタイプ	این پسره تایپ منه.	この男の子、私のタイプ。	wikt	editor		
+تخم	tokhm	sexual	vulgar	（下品）金玉。「تخم داشتن」＝度胸がある	تخمشو نداره بیاد جلو.	前に出てくる度胸もない。	wikt	editor		
+تخم جن	tokhme jen	insult	playful,rude	いたずらっ子（「悪魔の子」・ふざけた悪口）	این تخم جن باز چی‌کار کرده؟	このいたずら坊主、またなにしたの？	wikt	editor		
+ترسوندن	tarsundan	colloquial	casual	こわがらせる（ترساندن の話し言葉）	منو نترسون!	おどかさないで！	wikt	editor		
+تمرگیدن	tamargidan	insult	rude,angry	（失礼）すわる、じっとしてる（「くたばってろ」のような言い方）	برو یه گوشه بتمرگ!	あっち行ってすわってろ！	wikt	editor		
+تنبان	tomban	colloquial	casual	ズボン（古い・田舎っぽい言い方）	تنبونتو بکش بالا.	ズボンを上げなさい。	wikt	editor		
+تورقوزآباد	turghuz abad	street	casual,playful	ど田舎、地のはて	خونه‌اش رفته تورقوزآباد.	あいつの家はど田舎にある。	wikt	editor		
+تومان	toman	colloquial	casual	トマン（10リアル）。会話の値段はふつうトマン	این چند تومنه؟	これ何トマン？	wikt	editor		
+تونستن	tunestan	colloquial	casual	できる（توانستن の話し言葉）	نمی‌تونم بیام.	行けない。	wikt	editor		
+تیکه	tike	youth	casual,flirty	（若者）いい女・いい男。「تیکه انداختن」＝いやみを言う	بهم تیکه انداخت.	あいつにいやみを言われた。	wikt	editor		
+جاهل	jahel	street	casual	（古い）チンピラ風の若者、やくざ者	تو فیلم‌های قدیمی جاهل‌ها کلاه مخملی داشتن.	昔の映画ではチンピラがビロードの帽子をかぶっていた。	wikt	editor		
+جنم	jenam	street	casual	度胸、根性	جنمشو نداره.	そんな根性はない。	wikt	editor		
+جوشوندن	jushundan	colloquial	casual	わかす、煮る（جوشاندن の話し言葉）	آبو بجوشون.	お湯をわかして。	wikt	editor		
+جینگیلی	jingili	youth	cheerful,playful	かわいい、ちっちゃくておしゃれ（もとは「くるくる」）	چه کیف جینگیلی‌ای!	なんてかわいいバッグ！	wikt	editor		
+حاجی	haji	street	casual,playful	（若者）よびかけ「おい、あんた」。もとは「メッカ巡礼者」	حاجی، امتحان خیلی سخت بود!	なあ、試験めっちゃむずかったよ！	wikt	editor		
+حرف زدن	harf zadan	colloquial	casual	話す	بیا حرف بزنیم.	話そう。	wikt	editor		
+خبر ندارم	khabar nadaram	colloquial	casual	知らない、さっぱりわからない	از اون خبر ندارم.	あの人のことは知らない。	wikt	editor		
+خدافظ	khodafez	colloquial	casual	バイバイ（خداحافظ の話し言葉）	خدافظ، فردا می‌بینمت.	バイバイ、また明日。	wikt	editor		
+خرمذهبی	kharmazhabi	insult	rude,insult	（悪口）考えずに何でも信じる、こりかたまった信者	اون خرمذهبیه، باهاش بحث نکن.	あいつは頭がかたい信者だ。議論するな。	wikt	editor		
+خوروندن	khorundan	colloquial	casual	食べさせる（خوراندن の話し言葉）	به بچه غذا بخورون.	子どもにごはんを食べさせて。	wikt	editor		
+خیک	khik	insult	rude,playful	でぶっちょのおなか、太鼓腹	خیکشو ببین!	あいつの腹を見ろ！	wikt	editor		
+دادن	dadan	sexual	vulgar,sexual	（成人・下品）（性行為で）させる、受け身になる。ふつうは「あげる」	اون دختره به همه می‌ده.	（下品）あの女はだれとでも寝る。	wikt	editor		
+دده	dade	colloquial	casual	（方言）お姉さん、ねえさん（女性へのよびかけ）	دده، چای بریز.	ねえさん、お茶入れて。	wikt	editor		
+دفه	dafe	colloquial	casual	～回（دفعه の話し言葉）	این دفه رو ببخش.	今回はゆるして。	wikt	editor		
+دقه	daghe	colloquial	casual	分（دقیقه の話し言葉）	یه دقه صبر کن.	ちょっと待って。	wikt	editor		
+دنبال ... بودن	donbale budan	colloquial	casual	～をさがしている、～をねらっている	دنبال دردسری؟	けんかを売ってるのか？	wikt	editor		
+دونستن	dunestan	colloquial	casual	知る（دانستن の話し言葉）	می‌دونی کجاست؟	どこか知ってる？	wikt	editor		
+دیگه	dige	colloquial	casual	もう、ほかの、それ以上（دیگر の話し言葉）。語尾の「～だよ」にも	بیا دیگه!	早く来てよ！	wikt	editor		
+راستش	rastesh	colloquial	casual	じつは、正直に言うと	راستش، یادم رفت.	じつは、忘れちゃった。	wikt	editor		
+زعفرون	zaferun	colloquial	casual	サフラン（زعفران の話し言葉）	برنج با زعفرون خوشمزه‌ست.	サフランごはんはおいしい。	wikt	editor		
+زورکی	zuraki	colloquial	casual	むりやり、いやいや	زورکی لبخند زد.	むりにわらった。	wikt	editor		
+ساپورت	saport	youth	casual	応援、味方すること（英語の support）。レギンスのことも	همیشه ساپورتم می‌کنه.	いつも味方してくれる。	wikt	editor		
+سلفی	selfi	youth	casual	自撮り	بیا یه سلفی بگیریم.	いっしょに自撮りしよう。	wikt	editor		
+سوراخ	surakh	insult	rude	（スポーツの俗語）下手くそ、負け犬（もとは「穴」）	دروازه‌بانشون سوراخه.	あっちのゴールキーパーは下手くそだ。	wikt	editor		
+سوراخ کس	surakhe kos	sexual	vulgar,sexual	（成人・下品）女性器の穴	این کلمه خیلی رکیکه.	（成人向け）これはとても下品な言葉だ。	wikt	editor		
+سیخ خوردن	sikh khordan	sexual	vulgar,sexual	（成人・下品）フェラする（「串を食べる」）	این فحش خیلی زشته.	（成人向け）この悪口はとても下品だ。	wikt	editor		
+شاشیدن	shashidan	colloquial	vulgar	しょんべんする	بچه شاشید به خودش.	子どもがおもらしした。	wikt	editor		
+شرجی	sharji	colloquial	casual	むしむしする、蒸し暑い	بندر خیلی شرجیه.	港町はすごく蒸し暑い。	wikt	editor		
+شق	shagh	sexual	vulgar,sexual	（成人）（あれが）かたくなった、立った	（بزرگسال）شق کرده.	（成人向け）立っている。	wikt	editor		
+شلتاق	sheltagh	street	casual	言いがかり、からむこと	شلتاق نکن!	言いがかりはやめろ！	wikt	editor		
+شلف	shalf	insult	vulgar,insult	（侮辱）売春婦、あばずれ	بهش گفت شلف و دعوا شد.	あばずれと言ってけんかになった。	wikt	editor		
+شمال	shomal	colloquial	casual	イラン北部（カスピ海沿い）。「شمال رفتن」＝北部へ旅行する	آخر هفته می‌ریم شمال.	週末は北部に行く。	wikt	editor		
+شیش	shish	colloquial	casual	6（شش の話し言葉）	ساعت شیش بیا.	6時に来て。	wikt	editor		
+صاف	saf	street	casual	まっすぐ、ずばり。「صاف تو چشمم نگاه کرد」＝まっすぐ目を見た	صاف بهش گفتم.	ずばり言ってやった。	wikt	editor		
+طرف	taraf	street	casual	あいつ、その人（だれかわからない人）	طرف اومد و پولو برد.	あいつが来てお金を持っていった。	wikt	editor		
+عرضه	orze	insult	rude	能力、甲斐性（「عرضه نداره」＝甲斐性なし）	عرضه‌ی یه کار ساده رو هم نداره.	かんたんな仕事もできない。	wikt	editor		
+عن	an	insult	vulgar	うんこ。「عن‌آقا」＝ばかにしたよび名	این غذا مثل عنه.	この料理はくそまずい。	wikt	editor		
+فدات	fadat	youth	casual,cheerful	（愛情表現）大好き、ありがとう（「あなたのためなら」）	فدات، مرسی!	ありがとう、大好き！	wikt	editor		
+فرمون	farmun	colloquial	casual	ハンドル、命令（فرمان の話し言葉）	فرمونو بگیر.	ハンドルを持って。	wikt	editor		
+فشاری	feshari	youth	casual,playful	イライラしている、キレている	امروز خیلی فشاری‌ام.	今日はすごくイライラしてる。	wikt	editor		
+فیلمی	filmi	youth	casual	映画好き。「فیلمیه」＝演技してる、ふりだ	گریه‌اش فیلمیه.	あの涙は演技だよ。	wikt	editor		
+قر	gher	youth	playful,flirty	腰をふる（ダンス）、いちゃつき。「قر دادن」=腰をふっておどる	تو عروسی حسابی قر داد.	結婚式でしっかり腰をふっておどった。	wikt	editor		
+قربونت برم	ghorbunet beram	colloquial	casual,cheerful	（愛情表現）かわいい！大好き！ありがとう！	قربونت برم، چه خوشگل شدی!	まあ、なんてきれいになったの！	wikt	editor		
+قرشمال	gheresmal	insult	rude,insult	がさつな女、口のわるい女	مثل قرشمال‌ها داد نزن.	そんながさつにどならないで。	wikt	editor		
+قلیون	ghelyun	colloquial	casual	水タバコ（قلیان の話し言葉）	بریم قلیون بکشیم؟	水タバコ吸いに行く？	wikt	editor		
+لالا	lala	colloquial	cheerful	ねんね（子どもに言う）	بچه جون، برو لالا.	ぼうや、ねんねしな。	wikt	editor		
+مام	mam	colloquial	casual	ロールオンのデオドラント	مام زدی؟	デオドラントつけた？	wikt	editor		
+مامان	maman	colloquial	casual	ママ、お母さん	مامان، گشنمه!	ママ、おなかすいた！	wikt	editor		
+مدل	model	colloquial	casual	種類、タイプ、～風	این چه مدل حرف زدنه؟	なんだその話し方は？	wikt	editor		
+مرسی	mersi	colloquial	casual	ありがとう（フランス語から）	مرسی، لطف کردی.	ありがとう、助かった。	wikt	editor		
+معرکه	maareke	youth	cheerful	最高、すごい（「معرکه بود」＝最高だった）	کنسرت معرکه بود!	コンサート最高だった！	wikt	editor		
+مفت	moft	colloquial	casual	ただ、無料。「مفت گرون」=ただでも高い（ひどい）	اینو مفت گرفتم.	これ、ただでもらった。	wikt	editor		
+موذی	muzi	insult	rude	ずるがしこい、こっそり悪いことをする	خیلی موذیه، مواظب باش.	すごくずるいから、気をつけて。	wikt	editor		
+مود	mud	youth	casual	気分（英語の mood）	امروز مود ندارم.	今日は気分じゃない。	wikt	editor		
+مهندس	mohandes	street	casual,playful	（よびかけ）エンジニアさん、大将（ていねいだけど軽い）	مهندس، کجا می‌ری؟	大将、どこ行くの？	wikt	editor		
+نایس	nays	youth	casual,cheerful	いいね、ナイス	خیلی نایسه!	すごくいいね！	wikt	editor		
+نمی‌دونم	nemidunam	colloquial	casual	知らない、わからない	نمی‌دونم کجاست.	どこにあるかわからない。	wikt	editor		
+ننه	nane	colloquial	casual	お母さん、おばあちゃん（古い・田舎っぽい）	ننه‌م نون پخته.	母さんがパンを焼いた。	wikt	editor		
+نوچ	noch	colloquial	casual,playful	ううん、いや（舌を鳴らす「ノー」）	«میای؟» «نوچ.»	「来る？」「ううん。」	wikt	editor		
+هست	hast	colloquial	casual	ある、いる（テヘラン口語では「～だ」にも）	نون هست؟	パンある？	wikt	editor		
+همدیگه	hamdige	colloquial	casual	お互い（همدیگر の話し言葉）	همدیگه رو دوست دارن.	二人は好き合っている。	wikt	editor		
+همش	hamash	colloquial	casual	いつも、ずっと、全部	همش خوابه.	ずっと寝てる。	wikt	editor		
+هول	hol	youth	casual,flirty	女の子にがっつく男、あせってがっつく	چقدر هولی!	がっつきすぎ！	wikt	editor		
+هپولی کردن	hapuli kardan	street	casual	ちょろまかす、横領する	پول شرکتو هپولی کرد.	会社のお金をちょろまかした。	wikt	editor		
+هی	hey	colloquial	casual	何度も、ずっと。または「おい！」	هی زنگ می‌زنه.	何度も電話してくる。	wikt	editor		
+هیچ جوره	hich jure	colloquial	casual	ぜったいに～ない	هیچ جوره قبول نمی‌کنه.	どうしても受け入れない。	wikt	editor		
+واسه	vase	colloquial	casual	～のために（برای の話し言葉）	واسه تو خریدم.	君のために買った。	wikt	editor		
+وایسادن	vaysadan	colloquial	casual	止まる、立つ（ایستادن の話し言葉）	وایسا!	止まれ！	wikt	editor		
+پا شدن	pa shodan	colloquial	casual	起きる、立ち上がる	پاشو دیرمون شد!	起きて、おくれるよ！	wikt	editor		
+پرت	part	colloquial	casual	関係ない、ずれている。「حواس‌پرت」＝うっかり者	حرفش خیلی پرت بود.	あの人の話はずれていた。	wikt	editor		
+پریدن	paridan	street	casual,angry	（人に）つっかかる、とびかかる	چرا بهم می‌پری؟	なんでつっかかってくるの？	wikt	editor		
+پس انداختن	pas andakhtan	insult	rude	（失礼）子どもを産む（動物みたいに）	هر سال یه بچه پس می‌ندازه.	毎年子どもを産んでる（失礼な言い方）。	wikt	editor		
+پول چایی	pule chayi	street	casual	チップ、心づけ（「お茶代」）	یه پول چایی هم بهش دادم.	お茶代（チップ）もあげた。	wikt	editor		
+پولدار	puldar	colloquial	casual	金持ち	باباش خیلی پولداره.	あいつのお父さんはすごく金持ちだ。	wikt	editor		
+چپه شدن	chape shodan	colloquial	casual	ひっくり返る	ماشین چپه شد.	車がひっくり返った。	wikt	editor		
+چندر غاز	chendar ghaz	street	casual	はした金	برای چندر غاز کار می‌کنه.	はした金のために働いてる。	wikt	editor		
+چپتر	chapter	youth	casual	（若者）時期、段階（英語の chapter）	اون چپتر زندگیم تموم شد.	人生のあの時期は終わった。	wikt	editor		
+چی	chi	colloquial	casual	なに（چه の話し言葉）	چی گفتی؟	なんて言った？	wikt	editor		
+کافه	kafe	youth	casual	カフェ、（くだけて）コーヒー	بریم کافه؟	カフェ行く？	wikt	editor		
+کلنجار رفتن	kalanjar raftan	colloquial	casual	格闘する、四苦八苦する	یه ساعته دارم با این کامپیوتر کلنجار می‌رم.	1時間もこのパソコンと格闘している。	wikt	editor		
+کنه	kane	insult	rude	しつこい人（もとは「ダニ」）	مثل کنه بهم چسبیده.	ダニみたいにしつこくくっついてくる。	wikt	editor		
+کنگ	kong	insult	vulgar,offensive	（古い・強い侮辱）おかま（同性愛の男性への差別語）	این کلمه توهین‌آمیزه.	これはひどい差別語だ。	wikt	editor		
+کوس	kus	sexual	vulgar,sexual	（成人・下品）女性器（کس の別の書き方）	این کلمه خیلی رکیکه.	（成人向け）とても下品な言葉だ。	wikt	editor		
+کوچیک	kuchik	colloquial	casual	小さい（کوچک の話し言葉）	خونه‌مون کوچیکه.	うちの家は小さい。	wikt	editor		
+کیر مکیدن	kir makidan	sexual	vulgar,sexual	（成人・下品）フェラチオする	این فحش رکیکه.	（成人向け）これは下品な悪口だ。	wikt	editor		
+گراته	gerate	street	casual	やっかいごと、めんどう	این کار گراته داره.	この仕事はめんどうがある。	wikt	editor		
+گرون	gerun	colloquial	casual	高い（値段）（گران の話し言葉）	خیلی گرونه!	すごく高い！	wikt	editor		
+گشنه	goshne	colloquial	casual	おなかがすいた（گرسنه の話し言葉）	گشنمه!	腹へった！	wikt	editor		
+گول زدن	gul zadan	colloquial	casual	だます	منو گول نزن!	だまさないで！	wikt	editor		
+یه	ye	colloquial	casual	ひとつの（یک の話し言葉）	یه چای بده.	お茶ひとつちょうだい。	wikt	editor		
+یکدفعه	yekdafe	colloquial	casual	とつぜん	یکدفعه برق رفت.	とつぜん停電した。	wikt	editor		
+یکم	yekam	colloquial	casual	ちょっと、少し（یک کم）	یکم صبر کن.	ちょっと待って。	wikt	editor		
+یله کن	yele kon	colloquial	casual	（方言）やめろ、ほっとけ	یله کن دیگه!	もうやめなよ！	wikt	editor		
+آلونک	alunak	street	casual	ぼろ小屋、バラック	تو یه آلونک زندگی می‌کرد.	ぼろ小屋に住んでいた。	wikt	editor		
+آهن‌پاره	ahan pare	street	casual,playful	ポンコツ（車）、くず鉄	این آهن‌پاره رو بفروش.	このポンコツを売っちゃえ。	wikt	editor		
+آجان	ajan	street	casual	おまわり（古い言い方）	آجان اومد، فرار کن!	おまわりが来た、にげろ！	wikt	editor		
+آس‌و‌پاس	as o pas	street	casual	すっからかん、一文なし	آخر ماه آس و پاسم.	月末はすっからかんだ。	wikt	editor		
+آشخال	ashkhal	insult	rude	ごみ、くず（人にも言う）	این فیلم آشخال بود.	この映画はくずだった。	wikt	editor		
+آلاخون‌والاخون	alakhun valakhun	street	casual	行くあてもなく、さまよって	بعد از طلاق آلاخون والاخون شد.	離婚のあと、行くあてもなくさまよった。	wikt	editor		
+آنتیک	antik	youth	playful	（からかい）時代おくれ、変なやつ（もとは「アンティーク」）	این پسره خیلی آنتیکه!	あいつ、すごく変わってる！	wikt	editor		
+آهای	ahay	colloquial	casual	おーい！ちょっと！（よびかけ・注意）	آهای! کجا می‌ری؟	おい！どこ行くんだ？	wikt	editor		
+اتول	otol	street	casual,playful	くるま（古いくだけた言い方）	اتولتو کجا پارک کردی؟	車どこにとめた？	wikt	editor		
+اجق‌وجق	ajagh vajagh	colloquial	playful	ごちゃごちゃで変てこな	یه لباس اجق‌وجق پوشیده.	変てこな服を着ている。	wikt	editor		
+اجی‌مجی	aji maji	colloquial	playful	ちちんぷいぷい（手品・まほう）	اجی مجی لاترجی، غیب شد!	ちちんぷいぷい、消えた！	wikt	editor		
+اخلاق گهی	akhlaghe gohi	insult	vulgar,rude	（下品）くそみたいな性格、性格最悪	با این اخلاق گهی کسی باهات دوست نمی‌شه.	そんなくそみたいな性格じゃ、だれも友だちにならない。	wikt	editor		
+اره اوره	are ure	colloquial	playful	（冗談）親せき一同、ぞろぞろ	با اره اوره‌اش اومد مهمونی.	親せき一同をつれてパーティーに来た。	wikt	editor		
+ابولی	aboli	colloquial	casual	（よびかけ）おい、そこの、あいつ（名前を知らない男）	ابولی، بیا اینجا!	おい、そこの、ここに来い！	wikt	editor		
+لات	lat	street	casual,rude	チンピラ、ごろつき	مثل لات‌ها حرف می‌زنه.	チンピラみたいなしゃべり方をする。	wikt	editor		
+لاس	las	sexual	flirty	いちゃつき、ちょっかい（「لاس زدن」＝いちゃつく）	داره با دختره لاس می‌زنه.	女の子とちょっかいを出し合っている。	wikt	editor		
+الاغ	olagh	insult	insult	ばか（「ロバ」）	الاغ، این چه کاری بود؟	ばか、なんでそんなことした？	wikt	editor		
+داش	dash	street	casual	兄貴、兄弟（「داداش」の短縮）	داش، یه سیگار داری؟	兄貴、タバコある？	wikt	editor		
+زکی	zeki	colloquial	playful	はあ？うそだろ（あきれて言う）	زکی! تو و ورزش؟	はあ？お前が運動？	wikt	editor		
+سوسن	susan	insult	playful,rude	（からかい）うわさ好きのおばさん、男っぽくない男	اینقدر سوسن‌بازی درنیار.	そんなにおばさんみたいにうわさするな。	wikt	editor		
+پتیاره	petiyare	insult	insult	（侮辱・女性に）あばずれ、性悪女	بهش گفت پتیاره.	彼女を「性悪女」とののしった。	wikt	editor		
+حق‌البوق	haghgholbugh	street	casual	わいろ、口止め料	حق‌البوق نگیری، کارت راه نمی‌افته.	わいろをわたさないと、仕事が進まない。	wikt	editor		
+زن‌جلب	zanjalab	insult	vulgar,insult	（侮辱）妻が売春している男、寝取られ男	این فحش خیلی زشته.	これはとてもひどい悪口だ。	wikt	editor		
+مرتیکه	mortike	insult	rude,angry	（失礼）あの野郎、あのおっさん	مرتیکه به من فحش داد!	あの野郎、おれに悪口を言った！	wikt	editor		
+نکره	nakare	insult	rude	でかくてぶさいくなやつ、うすのろ	اون نکره رو ببین!	あのでかいやつを見ろ！	wikt	editor		
+پدر‌سگ	pedarsag	insult	rude,angry	（悪口）こんちくしょう、ろくでなし（「父が犬」）	پدرسگ، پولمو پس بده!	このろくでなし、金返せ！	wikt	editor		
+سگ‌پدر	sagpedar	insult	rude,angry	（悪口）ろくでなし（「犬の父」）	سگ‌پدر باز دروغ گفت.	あのろくでなし、またうそをついた。	wikt	editor		
+اسفال	asfal	colloquial	casual	ごみ（آشغال のくだけた言い方）	اسفالا رو بریز بیرون.	ごみを出して。	wikt	editor		
+اعصاب خط‌خطی	asabe khat khati	youth	playful,angry	（冗談）神経がずたずた、イライラ	امروز اعصابم خط‌خطیه.	今日は神経がずたずただ。	wikt	editor		
+الله بختکی	allah bakhtaki	colloquial	casual	あてずっぽうで、たまたま	الله‌بختکی جواب دادم و درست شد.	あてずっぽうで答えたら当たった。	wikt	editor		
+گوزو	guzu	insult	vulgar,playful	（下品）よくおならをする人、取るに足らないやつ	گوزو، برو کنار!	へっぴり野郎、どけ！	wikt	editor		
+کس‌لیس	kos lis	sexual	vulgar,sexual	（成人・下品）クンニする人。テヘランでは「女に媚びる男」の悪口	این فحش خیلی رکیکه.	（成人向け）これはとても下品な悪口だ。	wikt	editor		
+پیشی	pishi	colloquial	cheerful	ニャンコ（子どもことば）	پیشی کوچولو!	ちっちゃいニャンコ！	wikt	editor		
+جابیز	jabiz	sexual	sexual,vulgar	（口語・古い）ポン引き			enwikt	source-def		
+خاله		sexual	sexual,vulgar	（遠回し）売春をとりもつ女；やり手ばあ（本来は「母方のおば」）			enwikt	source-def		
+سکند	oshkub	sexual	sexual,vulgar	（俗語）性交			enwikt	source-def		
+شید کردن	shid kardan	colloquial	casual	（口語）からかう；（髪を）くしゃくしゃにする；ばらまく			enwikt	source-def		
+قربونت	ghorbunet	colloquial	casual	（口語）ありがとう；大好きだよ（「あなたの身代わりになります」のくだけた形）			enwikt	source-def		
+قس	kos	sexual	sexual,vulgar	（方言・下品）女性器；まんこ			enwikt	source-def		
+هندجاب	handjab	sexual	sexual,vulgar	（口語）手コキ（英語のhandjobから）			enwikt	source-def		
+هپل هپو	hapoli-hapo	street	casual	（口語）略奪；ごっそり持っていくこと			enwikt	source-def		
+پند	pand	insult	insult,rude	（口語・方言）しり；けつ			enwikt	source-def		
+چاق	chagh	colloquial	casual	（口語）元気な；健康な（ふつうは「ふとった」）			enwikt	source-def		
+کلنجار	kharchang	colloquial	casual	（くだけた言い方）悪戦苦闘；もがくこと			enwikt	source-def		
+یاعلی	yaali	colloquial	casual	（口語）じゃあね；さあ行こう（もとは「おおアリーよ」という呼びかけ）			enwikt	source-def		
+آب باریکه		colloquial	casual	少しだけど、決まって入ってくる収入（細い水の流れ）			fawikt:آب باریکه	source-def		
+آبکی		colloquial	casual	（俗）お酒（「水っぽいもの」）			fawikt:آبکی	source-def		
+آب‌لمبو		colloquial	casual	しぼって中の汁を出した果物（ザクロなど）；ぐにゃぐにゃになったもの			fawikt:آب‌لمبو	source-def		
+آب‌وهوا		colloquial	casual	（その人や家族、社会の）調子・ようす（「天気」）			fawikt:آب‌وهوا	source-def		
+آتو		colloquial	casual	弱み；言いがかりのたね			fawikt:آتو	source-def		
+آخر‌سر		colloquial	casual	結局；最後に			fawikt:آخر‌سر	source-def		
+آدم‌نمون		colloquial	casual	元気をなくした人；気落ちした人			fawikt:آدم‌نمون	source-def		
+آسمان‌غرنبه		colloquial	casual	かみなり；雷鳴			fawikt:آسمان‌غرنبه	source-def		
+آشخور		street	casual	軍隊に入ったばかりの新兵			fawikt:آشخور	source-def		
+آلاپلنگی		colloquial	casual	ヒョウ柄のような；（比ゆ）ごちゃごちゃした			fawikt:آلاپلنگی	source-def		
+آوار‌شدن		colloquial	casual	人のところにおしかける；（大勢の客が）とつぜんやって来る			fawikt:آوار‌شدن	source-def		
+آواکس		street	casual	（俗）密告者；たれこみ屋（AWACSから）			fawikt:آواکس	source-def		
+آویزان‌شدن		colloquial	casual	人にしつこくつきまとう、たかる			fawikt:آویزان‌شدن	source-def		
+آپارده		street	casual	（許可があってもなくても）人のものを持っていくこと；ちょっと借りていく			fawikt:آپارده	source-def		
+آچار‌فرانسه		colloquial	casual	（いろいろな仕事、特に技術的な仕事が）何でもできる人（モンキーレンチ）			fawikt:آچار‌فرانسه	source-def		
+آکله		insult	insult,rude	ずうずうしくて図太い女			fawikt:آکله	source-def		
+آگراندیسمان		colloquial	casual	大げさに言うこと；話をふくらませること（引きのばし写真）			fawikt:آگراندیسمان	source-def		
+ابلی		colloquial	casual	「アボルガーセム」などの名前のくだけた短い形（親しい人を軽く呼ぶとき）			fawikt:ابلی	source-def		
+ابنه		insult	insult,rude	（俗・侮辱）男性が受け身の性行為をしたがること（として使われる悪口）			fawikt:ابنه	source-def		
+اجر‌و‌قرب		colloquial	casual	ねうち；重み（大事にされること）			fawikt:اجر‌و‌قرب	source-def		
+اجی‌مجی‌لاترجی		colloquial	casual	手品師がとなえるおまじない（ちちんぷいぷい）			fawikt:اجی‌مجی‌لاترجی	source-def		
+اخم		colloquial	casual	しかめっつら（「アフムがよっている」＝不機嫌な顔）			fawikt:اخم	source-def		
+ادا		colloquial	casual	ふざけた動き；まね			fawikt:ادا	source-def		
+ادا و اطفار		colloquial	casual	気取ったしぐさ；もったいぶること			fawikt:ادا و اطفار	source-def		
+ازوجز		colloquial	casual	ひどくたのみこむこと；平身低頭のおねがい			fawikt:ازوجز	source-def		
+اسماً		colloquial	casual	名ばかりで；中身や裏づけがなく			fawikt:اسماً	source-def		
+اسکلت		insult	insult,rude	がりがりにやせた人（骸骨）			fawikt:اسکلت	source-def		
+اسکن		youth	casual	お札；紙幣（「エスキャナース」の略）			fawikt:اسکن	source-def		
+اسیروعبیر شدن		colloquial	casual	とらわれる；身動きがとれなくなる			fawikt:اسیروعبیر شدن	source-def		
+اس‌وقس		colloquial	casual	骨組み；つくり；体格			fawikt:اس‌وقس	source-def		
+اشتها باز شدن		colloquial	casual	食欲がわく；やる気が出る			fawikt:اشتها باز شدن	source-def		
+اشرق و مشرق		colloquial	casual	いたるところ；すみからすみまで			fawikt:اشرق و مشرق	source-def		
+اشک توی آستین		colloquial	casual	すぐに泣く（いつでも涙がそでにある）			fawikt:اشک توی آستین	source-def		
+اصولولو		colloquial	casual	人を指さして笑いものにすること			fawikt:اصولولو	source-def		
+اطفار ریختن		colloquial	casual	気取ったしぐさをする；もったいぶる			fawikt:اطفار ریختن	source-def		
+اوت		youth	casual	外れた；アウト（線の外に出た）			fawikt:اوت	source-def		
+بارون		colloquial	casual	雨（「バーラーン」の話しことば）			fawikt:بارون	source-def		
+بفرما		colloquial	casual	ほらね；そのとおり（同意や皮肉）			fawikt:بفرما	source-def		
+بیا		insult	insult,rude	（親指を立てて見せながら）ほらよ（相手をばかにする言い方）			fawikt:بیا	source-def		
+بیژامه		colloquial	casual	パジャマのズボン；すててこ			fawikt:بیژامه	source-def		
+بی‌هنر		insult	insult,rude	役立たず；何のとりえもない人			fawikt:بی‌هنر	source-def		
+ترکیده		youth	casual	（俗）へとへとにつかれた（「破裂した」）			fawikt:ترکیده	source-def		
+جا		colloquial	casual	ふとん；寝床（「ジャーを敷く」）			fawikt:جا	source-def		
+جنده‌جولان		insult	insult,rude	女の仕事をする男をばかにすることば			fawikt:جنده‌جولان	source-def		
+جیگر		youth	casual	（親しみ）かわいい人；いとしい人（「肝臓」の話しことば）			fawikt:جیگر	source-def		
+خرچنگ		colloquial	casual	字がきたなくて読めない（カニ）			fawikt:خرچنگ	source-def		
+خریدن		colloquial	casual	人を奴隷のように意のままにする（買う）			fawikt:خریدن	source-def		
+خوردن		street	casual	（地位を利用して）お金を横領する（食べる）			fawikt:خوردن	source-def		
+د		colloquial	casual	命令を強めることば（「デ、早く！」）			fawikt:د	source-def		
+دری		colloquial	casual	くだらない話；でたらめ（「ダリー・ヴァリー」）			fawikt:دری	source-def		
+دمر		colloquial	casual	うつぶせ			fawikt:دمر	source-def		
+رفتن		colloquial	casual	（口語）似ている；ぐったりする；切れる・取れる（「行く」）			fawikt:رفتن	source-def		
+رفیق		street	casual	（呼びかけ）おい、きみ；新しい知り合いへの呼び方（友）			fawikt:رفیق	source-def		
+رند		street	casual	ずる賢い人；ちゃっかりした人			fawikt:رند	source-def		
+زهره		colloquial	casual	肝っ玉（「ゾフレが裂ける」＝ひどくこわがる）			fawikt:زهره	source-def		
+سق		colloquial	casual	上あご			fawikt:سق	source-def		
+سوار		colloquial	casual	（ある分野に）強い、慣れている（乗っている）			fawikt:سوار	source-def		
+سگ‌مذهب		insult	insult,rude	うわべはりっぱで、中身はくさっている人（犬の宗派）			fawikt:سگ‌مذهب	source-def		
+سیا		colloquial	casual	黒（「セヤー」の話しことば）			fawikt:سیا	source-def		
+شفته		insult	insult,rude	頭の足りない人			fawikt:شفته	source-def		
+شله‌قلمکار		colloquial	casual	ごちゃまぜのもの（いろいろ入った料理）			fawikt:شله‌قلمکار	source-def		
+شکار		colloquial	casual	（俗）頭にきた；むっとした（「シェキャール」）			fawikt:شکار	source-def		
+شکم		colloquial	casual	（俗）妊娠（おなか）			fawikt:شکم	source-def		
+عزوجز		colloquial	casual	ひどくたのみこむこと；平身低頭のおねがい			fawikt:عزوجز	source-def		
+عشق		youth	casual	（呼びかけ）恋人；大好きな人（「愛」）			fawikt:عشق	source-def		
+عقل و بار		colloquial	casual	分別；わかる力			fawikt:عقل و بار	source-def		
+غر		sexual	sexual,vulgar	腰をくねらせること（ダンス）；（下品）売春婦や女っぽい男への悪口			fawikt:غر	source-def		
+فزرت		colloquial	casual	元気；力（「フェゼルト」が出ない＝力が出ない）			fawikt:فزرت	source-def		
+فس‌فس		colloquial	casual	のろのろとやること；ぐずぐず			fawikt:فس‌فس	source-def		
+فلان		sexual	sexual,vulgar	（遠回し）口に出せない下品なことばのかわりに使う「あれ」			fawikt:فلان	source-def		
+فلسفه		colloquial	casual	理由；わけ（「哲学」）			fawikt:فلسفه	source-def		
+فیک		youth	casual	にせもの；フェイク（英語のfakeから）			fawikt:فیک	source-def		
+قابان		insult	insult,rude	ばかなことばかりするおろか者			fawikt:قابان	source-def		
+قال		colloquial	casual	さわぎ；ガヤガヤ			fawikt:قال	source-def		
+قمصور		colloquial	casual	こわれた；めちゃくちゃになった			fawikt:قمصور	source-def		
+لاق		colloquial	casual	ふさわしい；…にあたいする			fawikt:لاق	source-def		
+مزه		colloquial	casual	酒のつまみ			fawikt:مزه	source-def		
+مست		colloquial	casual	（お金や地位で）いい気になっている人（「マスト・オ・マラング」＝酔っぱらって上機嫌）			fawikt:مست	source-def		
+مشنگ		insult	insult,rude	ちょっと頭のおかしい人；お人よしでだまされやすい人			fawikt:مشنگ	source-def		
+ممد		colloquial	casual	モハンマドのくだけた形（「ママド」）			fawikt:ممد	source-def		
+منو		colloquial	casual	わたしを（「マン・ラー」の話しことば）			fawikt:منو	source-def		
+مهره مار دارد		youth	casual	（性格でも見た目でも）人をひきつけてやまない人（ヘビの骨を持っている）			fawikt:مهره مار دارد	source-def		
+نا		colloquial	casual	体力；がまんする力（「ナー」がない＝力が出ない）			fawikt:نا	source-def		
+نخاله		insult	insult,rude	役に立たないもの；くず（人にも使う）			fawikt:نخاله	source-def		
+ننه قمر		insult	insult,rude	いじわるばあさん；教養のない女（ガマル母さん）			fawikt:ننه قمر	source-def		
+ها		colloquial	casual	うん；ああ（「はい」のくだけた言い方）			fawikt:ها	source-def		
+هو		colloquial	casual	さけび声；（人を）やじること			fawikt:هو	source-def		
+وارد		colloquial	casual	（ある分野に）くわしい、うまい			fawikt:وارد	source-def		
+ور		colloquial	casual	くだらないおしゃべり（「シェル・オ・ヴェル」＝でたらめ）			fawikt:ور	source-def		
+پاچه‌خار		insult	insult,rude	（軍隊や役所で）上司にごまをする人；おべっか使い（すねをかく人）			fawikt:پاچه‌خار	source-def		
+پتی		colloquial	casual	からっぽの；むき出しの；はだかの			fawikt:پتی	source-def		
+پلاس		street	casual	行くあてもなくぶらぶらしている（「アーセマーン・ペラース」）			fawikt:پلاس	source-def		
+پنتی		insult	insult,rude	ふざけてばかりで、きたないことも平気な人；不潔な人			fawikt:پنتی	source-def		
+پیاده‌شدن		colloquial	casual	大きな出費をする（「おりる」＝お金をはらうはめになる）；地位からおろされる；クビになる			fawikt:پیاده‌شدن	source-def		
+پی‌پی		colloquial	casual	（幼児語）うんち			fawikt:پی‌پی	source-def		
+چس ناله		insult	insult,rude	人の気をひくためのわざとらしいぐち（おなら泣き）			fawikt:چس ناله	source-def		
+چشم		colloquial	casual	はい、わかりました（たのみを引き受けるときに言う。「目」）			fawikt:چشم	source-def		
+چم		colloquial	casual	人のつぼ；弱点（「チャム」を知る＝扱い方を知っている）			fawikt:چم	source-def		
+کت		colloquial	casual	肩；肩の後ろ			fawikt:کت	source-def		
+کلک		street	casual	ずるい手；ごまかし			fawikt:کلک	source-def		
+کمکی		colloquial	casual	少し；ちょっと			fawikt:کمکی	source-def		
+کمیسیون		street	casual	仲介料；口ききの手数料			fawikt:کمیسیون	source-def		
+کوچک		colloquial	casual	（へりくだって）わたくし；あなたのしもべ（「小さい者」）			fawikt:کوچک	source-def		
+گرم		colloquial	casual	あたたかい；親しげな；気持ちいい			fawikt:گرم	source-def		
+گچ		insult	insult,rude	頭のにぶい人；ものわかりの悪い人（しっくい）			fawikt:گچ	source-def		
+آباجی		colloquial	casual				fawikt:آباجی	none	خواهر، آبجی.	fawikt:آباجی
+آبشی		colloquial	casual				fawikt:آبشی	none	چاهی کوچک برای جمع شدن فاضلاب در آشپزخانه و مانند آن؛ چاهک.	fawikt:آبشی
+آبله‌چکو		colloquial	casual				fawikt:آبله‌چکو	none	آبله‌رو.	fawikt:آبله‌چکو
+آب‌آلویی		colloquial	casual				fawikt:آب‌آلویی	none	آنکه آب‌آلو می‌فرشد، فروشنده آب‌ آلو.	fawikt:آب‌آلویی
+آب‌بردار		colloquial	casual				fawikt:آب‌بردار	none	محل تأمل یا زیان‌بار بودن آن.	fawikt:آب‌بردار
+آب‌دوغی		colloquial	casual				fawikt:آب‌دوغی	none	آنکه آب‌دوغ می‌فروشد	fawikt:آب‌دوغی
+آب‌دوغ‌خیاری		colloquial	casual				fawikt:آب‌دوغ‌خیاری	none	مبتذل، پیش پا افتاده.	fawikt:آب‌دوغ‌خیاری
+آب‌دیده		colloquial	casual				fawikt:آب‌دیده	none	سختی دیده و آزموده، سرد و گرم کشیده، باتجربه. جلا یافته، جوهردار.	fawikt:آب‌دیده
+آب‌زیر‌کاه		colloquial	casual				fawikt:آب‌زیر‌کاه	none	آنکه با زیرکی، کارهای خود را مخفیانه انجام می‌دهد، یا به ظاهر، آرام و ساده و در باطن موذی است.	fawikt:آب‌زیر‌کاه
+آب‌ساب		colloquial	casual				fawikt:آب‌ساب	none	ساییده شده در آب.	fawikt:آب‌ساب
+آب‌شور		colloquial	casual				fawikt:آب‌شور	none	شسته شده با آب.	fawikt:آب‌شور
+آب‌لمبویی		colloquial	casual				fawikt:آب‌لمبویی	none	آنچه مثل میوه فشرده و لهیده شده باشد، و به مجاز شُل و بدون شکل ثابت یا بدقواره و غیر طبیعی.	fawikt:آب‌لمبویی
+آب‌لنبو		colloquial	casual				fawikt:آب‌لنبو	none	آب‌ لمبو.	fawikt:آب‌لنبو
+آب‌لیمو		colloquial	casual				fawikt:آب‌لیمو	none	لهیده و نرم شده لیمو، میوه‌ای که آن را فشار داده باشند تا آب آن جدا و جمع شود، به نحوی که با مکیدن و مانند آن بتوان آب آن را گرفت.	fawikt:آب‌لیمو
+آب‌واش		colloquial	casual				fawikt:آب‌واش	none	آب، آب‌واش، شستشو با آب، مانند کارواش.	fawikt:آب‌واش
+آب‌و‌نان‌دار		colloquial	casual				fawikt:آب‌و‌نان‌دار	none	پُر درآمد؛ پُر مداخله.	fawikt:آب‌و‌نان‌دار
+آب‌گوشتی		colloquial	casual				fawikt:آب‌گوشتی	none	فروشنده آبگوشت. جایی که در آن آبگوشت می‌فروشند.	fawikt:آب‌گوشتی
+آتاواوتا		colloquial	casual				fawikt:آتاواوتا	none	بچه‌های بزرگ و کوچک.	fawikt:آتاواوتا
+آتشکی		colloquial	casual				fawikt:آتشکی	none	منسوب به آتشک، ابتلا به آتشک.	fawikt:آتشکی
+آتشی‌مزاج		colloquial	casual				fawikt:آتشی‌مزاج	none	آنکه زود عصبانی و خشمگین می‌شود و از خود عکس‌العمل‌های تند نشان می‌دهد؛ تندخو.	fawikt:آتشی‌مزاج
+آتش‌به‌جان		insult	insult,rude				fawikt:آتش‌به‌جان	none	آتش به جان گرفته.	fawikt:آتش‌به‌جان
+آتش‌به‌جان‌گرفته		insult	insult,rude				fawikt:آتش‌به‌جان‌گرفته	none	خطایی که به نزدیکانِ معمولا کم سن و سال و پر سر و صدا و آزار دهنده می‌گویند. آتش‌به‌جان.	fawikt:آتش‌به‌جان‌گرفته
+آتش‌بیار		colloquial	casual				fawikt:آتش‌بیار	none	آنکه کار او آوردن آتش از جایی برای روشن کردن و افروختن چیزی است.	fawikt:آتش‌بیار
+آتش‌بیارمعرکه		colloquial	casual				fawikt:آتش‌بیارمعرکه	none	آتش‌بیار.	fawikt:آتش‌بیارمعرکه
+آتش‌بیاری		colloquial	casual				fawikt:آتش‌بیاری	none	عمل آتش‌بیار.	fawikt:آتش‌بیاری
+آتش‌پاره		colloquial	casual				fawikt:آتش‌پاره	none	زیباروی پر نشاط. پاره آتش، اخگر.	fawikt:آتش‌پاره
+آتش‌گرفته		colloquial	casual				fawikt:آتش‌گرفته	none	آتش به جان گرفته.	fawikt:آتش‌گرفته
+آت‌آشغال		colloquial	casual				fawikt:آت‌آشغال	none	چیز دور انداختنی؛ آشغال.	fawikt:آت‌آشغال
+آجدان		colloquial	casual				fawikt:آجدان	none	مأمور پلیس، آجودان.	fawikt:آجدان
+آجیلی		colloquial	casual				fawikt:آجیلی	none	آجیل فروش، آجیل فروشی.	fawikt:آجیلی
+آجیل‌شیرین		colloquial	casual				fawikt:آجیل‌شیرین	none	آجیلی مرکب از انواع کشمش، انجیر، توت، پسته، بادام، گردو، و مانند آنها.	fawikt:آجیل‌شیرین
+آجیل‌فروش		colloquial	casual				fawikt:آجیل‌فروش	none	آنکه آجیل می‌فروشد.	fawikt:آجیل‌فروش
+آج‌از‌تو		colloquial	casual				fawikt:آج‌از‌تو	none	ساییده و صاف شده (لاستیک).	fawikt:آج‌از‌تو
+آج‌و‌داغ		colloquial	casual				fawikt:آج‌و‌داغ	none	شیفته و دلداده؛ بسیار علاقمند.	fawikt:آج‌و‌داغ
+آخرالزمان		colloquial	casual				fawikt:آخرالزمان	none	روزگاری که در آن، حوادث نامعمول یا کارهای ناپسند زیاد روی میدهد.	fawikt:آخرالزمان
+آخری		colloquial	casual				fawikt:آخری	none	آنکه یا آنچه بعد از همه قرار دارد؛ آخرین. پایانی.	fawikt:آخری
+آخرین‌تیر‌ترکش		colloquial	casual				fawikt:آخرین‌تیر‌ترکش	none	آخرین چاره اندیشی، راه حل نهایی.	fawikt:آخرین‌تیر‌ترکش
+آخری‌ها		colloquial	casual				fawikt:آخری‌ها	none	روزها و اوقات اخیر، اواخر	fawikt:آخری‌ها
+آخر‌خط		colloquial	casual				fawikt:آخر‌خط	none	پایان عمر یا مرحله‌ای از زندگی.	fawikt:آخر‌خط
+آخر‌سری		colloquial	casual				fawikt:آخر‌سری	none	سرانجام، عاقبت.	fawikt:آخر‌سری
+آخر‌و‌عاقبت		colloquial	casual				fawikt:آخر‌و‌عاقبت	none	زندگی یا شغل یا وضع اخلاقی کسی در آینده. سرانجام، در آخر.	fawikt:آخر‌و‌عاقبت
+آخش		colloquial	casual				fawikt:آخش	none	آخ، آخی، آخیش.	fawikt:آخش
+آخی		colloquial	casual				fawikt:آخی	none	هنگام اظهار تأسف، رضایت، شادی، دلسوزی، و مانند آنها گفته می‌شود.	fawikt:آخی
+آخ‌واوخ		colloquial	casual				fawikt:آخ‌واوخ	none	ناله و زاری.	fawikt:آخ‌واوخ
+آدم		colloquial	casual				fawikt:آدم	none	شخص دارای اعتبار و منزلت اجتماعی، یا تربیت شده.	fawikt:آدم
+آدم‌آهنی		colloquial	casual				fawikt:آدم‌آهنی	none	آنکه از خود اراده‌ای ندارد و طبق گفته دیگران عمل می‌کند.	fawikt:آدم‌آهنی
+آدم‌بشو		colloquial	casual				fawikt:آدم‌بشو	none	قابل تربیت.	fawikt:آدم‌بشو
+آدم‌به‌دور		insult	insult,rude				fawikt:آدم‌به‌دور	none	آنکه به علت اجتناب از معاشرت یا آمیزش با دیگران، فاقد خصوصیات یا رفتار اجتماعی متناسب با جامعه است. منزوی، مردم‌ گریز، از آدم به دور.	fawikt:آدم‌به‌دور
+آدم‌حسابی		colloquial	casual				fawikt:آدم‌حسابی	none	فهمیده و درستکار و قابل اعتماد.	fawikt:آدم‌حسابی
+آدم‌لخت‌کن		colloquial	casual				fawikt:آدم‌لخت‌کن	none	دزدی که با زور و تهدید همه اموال، حتی لباس‌های مردم را می‌دزدد.	fawikt:آدم‌لخت‌کن
+آدم‌لخت‌کنی		colloquial	casual				fawikt:آدم‌لخت‌کنی	none	عمل آدم لخت کن؛ دزدی. تبهکاری، فساد.	fawikt:آدم‌لخت‌کنی
+آدم‌کوکی		colloquial	casual				fawikt:آدم‌کوکی	none	آنکه از خود اراده ندارد و تحت تأثیر نظر و شخصیت دیگری قرار می‌گیرد. آدم‌مصنوعی.	fawikt:آدم‌کوکی
+آرایش‌کرده		colloquial	casual				fawikt:آرایش‌کرده	none	آراسته شده، بزک شده. صورت آرایش کرده.	fawikt:آرایش‌کرده
+آرا‌بیرا		colloquial	casual				fawikt:آرا‌بیرا	none	آرابیرا کردن، بزک کردن. آراپیرا.	fawikt:آرا‌بیرا
+آرتیستی		colloquial	casual				fawikt:آرتیستی	none	به شیوه هنرپیشه‌های فیلم همراه با حرکات مهیج و اغراق‌آمیز.	fawikt:آرتیستی
+آرتیست‌بازی		colloquial	casual				fawikt:آرتیست‌بازی	none	انجام دادن کارهای غیرعادی و اعجاب‌انگیز که به بازی‌های هنرپیشگان سینما شبیه باشد.	fawikt:آرتیست‌بازی
+آرددانی		colloquial	casual				fawikt:آرددانی	none	آرددان.	fawikt:آرددانی
+آرزو‌به‌دل		colloquial	casual				fawikt:آرزو‌به‌دل	none	به آرزو نرسیدنِ او، ناکام ماندنِ او.	fawikt:آرزو‌به‌دل
+آرزو‌به‌دلی		colloquial	casual				fawikt:آرزو‌به‌دلی	none	دست نیافتن به آرزویی، یا حسرت آن را خوردن. آرزو به دل.	fawikt:آرزو‌به‌دلی
+آر‌پی‌جی‌زن		colloquial	casual				fawikt:آر‌پی‌جی‌زن	none	تریاکی.	fawikt:آر‌پی‌جی‌زن
+آستر‌و‌رویه		colloquial	casual				fawikt:آستر‌و‌رویه	none	همدم و مکمل زندگی یکدیگر.	fawikt:آستر‌و‌رویه
+آسمان‌بر‌زمین		colloquial	casual				fawikt:آسمان‌بر‌زمین	none	آسمان بر زمین زدن، تلاش بسیار کردن؛ کار خارق‌العاده کردن.	fawikt:آسمان‌بر‌زمین
+آسمان‌تا‌زمین		colloquial	casual				fawikt:آسمان‌تا‌زمین	none	زمین، زمین تا آسمان.	fawikt:آسمان‌تا‌زمین
+آسمان‌غرغره		colloquial	casual				fawikt:آسمان‌غرغره	none	رعد.	fawikt:آسمان‌غرغره
+آسمان‌غره		colloquial	casual				fawikt:آسمان‌غره	none	رعد.نک آسمان غرنبه.	fawikt:آسمان‌غره
+آسمان‌قرمبه		colloquial	casual				fawikt:آسمان‌قرمبه	none	رعد.	fawikt:آسمان‌قرمبه
+آسمان‌پلاس		colloquial	casual				fawikt:آسمان‌پلاس	none	آسمان‌ جل.	fawikt:آسمان‌پلاس
+آشغالدان		colloquial	casual				fawikt:آشغالدان	none	زباله‌دان.	fawikt:آشغالدان
+آشغالی		colloquial	casual				fawikt:آشغالی	none	ویژگی کارگری که مأمور جمع کردن آشغال یا زباله است.	fawikt:آشغالی
+آشغال‌جمع‌کن		colloquial	casual				fawikt:آشغال‌جمع‌کن	none	آنکه بخاطر فقر و نداری، برای یافتن اشیای مختلف، آشغال‌ها را زیرورو می‌کند. آشغالی.	fawikt:آشغال‌جمع‌کن
+آشغال‌جمع‌کنی		colloquial	casual				fawikt:آشغال‌جمع‌کنی	none	عمل و شغل آشغال جمع کن.	fawikt:آشغال‌جمع‌کنی
+آشغال‌خور		colloquial	casual				fawikt:آشغال‌خور	none	ویژگی آنکه خوراکی‌های نامطبوع یا خوراکی‌هایی از نوع تنقلات می‌خورد.	fawikt:آشغال‌خور
+آشغال‌دانی		colloquial	casual				fawikt:آشغال‌دانی	none	زباله‌دانی.	fawikt:آشغال‌دانی
+آشغال‌فروش		colloquial	casual				fawikt:آشغال‌فروش	none	آنکه اجناس خُرد و ریز و کم مصرف یا نامرغوب می‌فروشد.	fawikt:آشغال‌فروش
+آشغال‌فروشی		colloquial	casual				fawikt:آشغال‌فروشی	none	جایی که در آن، اجناس ریز و معمولاً کم‌بها و کم‌مصرف یا نامرغوب می‌فروشند.	fawikt:آشغال‌فروشی
+آشغال‌کله		colloquial	casual				fawikt:آشغال‌کله	none	آدم بی‌شخصیت و فاقد ارزش اجتماعی.	fawikt:آشغال‌کله
+آشنا‌بازی		colloquial	casual				fawikt:آشنا‌بازی	none	استفاده از نفوذ کسی در جایی برای رسیدن به هدفی، پارتی.	fawikt:آشنا‌بازی
+آشی		colloquial	casual				fawikt:آشی	none	مربوط به آش؛ مناسب یا مخصوص آش.	fawikt:آشی
+آش‌آلو		colloquial	casual				fawikt:آش‌آلو	none	شخص بیحال و بی‌رمق.	fawikt:آش‌آلو
+آش‌درهم‌جوش		colloquial	casual				fawikt:آش‌درهم‌جوش	none	آش شله قلمکار.	fawikt:آش‌درهم‌جوش
+آش‌شلم‌شوربا		colloquial	casual				fawikt:آش‌شلم‌شوربا	none	آش شله قلمکار.	fawikt:آش‌شلم‌شوربا
+آش‌شله‌قلم‌کار		colloquial	casual				fawikt:آش‌شله‌قلم‌کار	none	مجموعه یا گروهی که اعضا یا اجزای آن ناهمگون است؛ هر چیز درهم، بی‌نظم، و آشفته.	fawikt:آش‌شله‌قلم‌کار
+آش‌گل‌گیوه		colloquial	casual				fawikt:آش‌گل‌گیوه	none	آشی بدمزه و بی‌خاصیت.	fawikt:آش‌گل‌گیوه
+آغوش‌باز		colloquial	casual				fawikt:آغوش‌باز	none	با آغوش باز از کسی استقبال کردن یا او را پذیرفتن، اشاره به: با میل و اشتیاق فراوان از او استقبال کردن یا او را پذیرفتن.	fawikt:آغوش‌باز
+آفتابه‌خرج‌لحیم		colloquial	casual				fawikt:آفتابه‌خرج‌لحیم	none	برای تعمیر چیز کم ارزش و از کار افتاده‌ای پول زیاد دادن.	fawikt:آفتابه‌خرج‌لحیم
+آفتابه‌خرج‌لولهنگ		colloquial	casual				fawikt:آفتابه‌خرج‌لولهنگ	none	آفتابه خرج لولهنگ کردن چیز با ارزشی را برای حفظ چیز کم ارزش از دست دادن.	fawikt:آفتابه‌خرج‌لولهنگ
+آفتابه‌دزد		colloquial	casual				fawikt:آفتابه‌دزد	none	آنکه اشیای کم قیمت و ناچیز را می‌دزدد؛ حقیر و مفلوک.	fawikt:آفتابه‌دزد
+آفتاب‌به‌آفتاب		colloquial	casual				fawikt:آفتاب‌به‌آفتاب	none	از طلوع آفتاب تا طلوع دیگر آن، صبح به صبح.	fawikt:آفتاب‌به‌آفتاب
+آفتاب‌تنک		colloquial	casual				fawikt:آفتاب‌تنک	none	زمان طلوع خورشید. هنگام طلوع آفتاب.	fawikt:آفتاب‌تنک
+آفتاب‌لب‌بام		colloquial	casual				fawikt:آفتاب‌لب‌بام	none	فرد پیری که در شُرف مرگ و نابودی است؛ سالخورده نزدیک به مرگ.	fawikt:آفتاب‌لب‌بام
+آفتاب‌مهتاب‌ندیده		colloquial	casual				fawikt:آفتاب‌مهتاب‌ندیده	none	ویژگی دختر یا زنِ نجیب و عفیف و معمولا خانه‌ نشین.	fawikt:آفتاب‌مهتاب‌ندیده
+آفتاب‌نزده		colloquial	casual				fawikt:آفتاب‌نزده	none	پیش از طلوع آفتاب؛ صبح زود.	fawikt:آفتاب‌نزده
+آفتاب‌پهن		colloquial	casual				fawikt:آفتاب‌پهن	none	زمانی از روز، پیش از ظهر، که خورشید در آسمان بالا آمده باشد.	fawikt:آفتاب‌پهن
+آفرینش		colloquial	casual				fawikt:آفرینش	none	آفریده اثر. آفرینش هنری.	fawikt:آفرینش
+آقابالاسر		colloquial	casual				fawikt:آقابالاسر	none	آنکه بی‌مورد در کار دیگران دخالت و امرونهی میکند و برای خود حق برتری و بزرگی قائل است. رئیس. سرپرست.	fawikt:آقابالاسر
+آقابالاسری		colloquial	casual				fawikt:آقابالاسری	none	عمل و رفتار و حالت آقا بالا سر.	fawikt:آقابالاسری
+آقابزرگ		colloquial	casual				fawikt:آقابزرگ	none	عنوانی که معمولا به پدر بزرگ‌ها می‌دهند.	fawikt:آقابزرگ
+آقاجان		colloquial	casual				fawikt:آقاجان	none	عنوانی محبت‌آمیز برای پدر، بابا یا پدربزرگ.	fawikt:آقاجان
+آقادادش		colloquial	casual				fawikt:آقادادش	none	عنوانی برای برادر بزرگ.	fawikt:آقادادش
+آقادایی		colloquial	casual				fawikt:آقادایی	none	در خطاب به دایی از طرف خواهرزاده گفته میشود.	fawikt:آقادایی
+آقاپسر		colloquial	casual				fawikt:آقاپسر	none	عنوانی احترام‌آمیز برای پسران.	fawikt:آقاپسر
+آقا‌بله‌چی		colloquial	casual				fawikt:آقا‌بله‌چی	none	آنکه از روی چاپلوسی برای خشنودی دیگران مدام گفته آنها را تصدیق میکند؛ بله‌قربان‌گو.	fawikt:آقا‌بله‌چی
+آلاخون		colloquial	casual				fawikt:آلاخون	none	آلاخون والاخون. آلاخون والاخون کردن.	fawikt:آلاخون
+آلاف‌و‌الوف		colloquial	casual				fawikt:آلاف‌و‌الوف	none	ثروت و دارایی فراوان.	fawikt:آلاف‌و‌الوف
+آلت‌دست		colloquial	casual				fawikt:آلت‌دست	none	آنکه بدون فکر و اراده از دیگری اطاعت میکند و ندانسته وسیله برآورده شدن خواست‌های او قرار میگیرد. آلت.	fawikt:آلت‌دست
+آلنگ‌و‌دولنگ		colloquial	casual				fawikt:آلنگ‌و‌دولنگ	none	النگ‌ دولنگ.	fawikt:آلنگ‌و‌دولنگ
+آله‌پلنگی		colloquial	casual				fawikt:آله‌پلنگی	none	آلاپلنگی.	fawikt:آله‌پلنگی
+آل‌و‌آجیل		colloquial	casual				fawikt:آل‌و‌آجیل	none	تنقلات و آجیل گوناگون.	fawikt:آل‌و‌آجیل
+آل‌و‌آشغال		colloquial	casual				fawikt:آل‌و‌آشغال	none	آت‌اشغال.	fawikt:آل‌و‌آشغال
+آل‌و‌آشوب		colloquial	casual				fawikt:آل‌و‌آشوب	none	هرج و مرج، فتنه، آشوب.	fawikt:آل‌و‌آشوب
+آل‌و‌ابزار		colloquial	casual				fawikt:آل‌و‌ابزار	none	ابزار و وسایل.	fawikt:آل‌و‌ابزار
+آل‌و‌ادویه		colloquial	casual				fawikt:آل‌و‌ادویه	none	ادویه‌جات.	fawikt:آل‌و‌ادویه
+آل‌و‌عطاری		colloquial	casual				fawikt:آل‌و‌عطاری	none	جنس و کالای عطاران.	fawikt:آل‌و‌عطاری
+آل‌پلنگی		colloquial	casual				fawikt:آل‌پلنگی	none	دارای نقش و نگاری مانند پوست پلنگ، و به مجاز درهم و برهم.‌ آلاپلنگی	fawikt:آل‌پلنگی
+آمدن‌و		colloquial	casual				fawikt:آمدن‌و	none	طوری پیش آمدن که؛ چنان اتفاق افتادن که؛ فرض کردن که.	fawikt:آمدن‌و
+آمپاس		colloquial	casual				fawikt:آمپاس	none	حالت مجبور بودن یا معذوریت.	fawikt:آمپاس
+آمپول		colloquial	casual				fawikt:آمپول	none	دارویی که در این شیشه نگهداری میشود. سرنگ.	fawikt:آمپول
+آمپول‌زن		colloquial	casual				fawikt:آمپول‌زن	none	آنکه با سرنگ، محتوای آمپول را به بدن تزریق میکند؛ تزریقاتی.	fawikt:آمپول‌زن
+آنتن		colloquial	casual				fawikt:آنتن	none	جاسوس، خبرچین.	fawikt:آنتن
+آنجور		colloquial	casual				fawikt:آنجور	none	آنگونه، آنطور.	fawikt:آنجور
+آنجوری		colloquial	casual				fawikt:آنجوری	none	آنطوری، به همان شکل.	fawikt:آنجوری
+آنطورها		colloquial	casual				fawikt:آنطورها	none	به آن شکل، آنگونه.	fawikt:آنطورها
+آنقدرها		colloquial	casual				fawikt:آنقدرها	none	تا آن اندازه زیاد.	fawikt:آنقدرها
+آنور		colloquial	casual				fawikt:آنور	none	آنطرف، مقابل اینور.	fawikt:آنور
+آنچنانی		colloquial	casual				fawikt:آنچنانی	none	دارای وضع نامطلوب و غیرقابل پذیرش همه.	fawikt:آنچنانی
+آنکاره		colloquial	casual				fawikt:آنکاره	none	انجام دهنده کار مورد نظر، خبره در کاری.	fawikt:آنکاره
+آنگولایی		colloquial	casual				fawikt:آنگولایی	none	آنکه رفتار بی‌ادبانه و نامتعارف دارد، آنکه آداب و معاشرت نمی‌داند.	fawikt:آنگولایی
+آها		colloquial	casual				fawikt:آها	none	برای تصدیق، تأکید، اعتراض، ابراز خوشحالی، و مانند آنها بکار می‌رود؛ آهان؛ بلی؛ آری.	fawikt:آها
+آهاه		colloquial	casual				fawikt:آهاه	none	آها، آهان.	fawikt:آهاه
+آهن		colloquial	casual				fawikt:آهن	none	هر نوع فولاد غیرآلیاژی که خواص فیزیکی، شیمیایی، و مکانیکی آن معمولی باشد.	fawikt:آهن
+آهن‌قراضه		colloquial	casual				fawikt:آهن‌قراضه	none	هر چیز فلزی فرسوده یا زنگ زده و کهنه، مانند اتومبیل کهنه.	fawikt:آهن‌قراضه
+آه‌و‌اوه		colloquial	casual				fawikt:آه‌و‌اوه	none	اظهار ناراحتی و درد کردن.	fawikt:آه‌و‌اوه
+آواز‌دهل		colloquial	casual				fawikt:آواز‌دهل	none	آنچه دارای ظاهر فریبنده است، یا از دور خوشایند به نظر می‌رسد.	fawikt:آواز‌دهل
+آوردوبرد		colloquial	casual				fawikt:آوردوبرد	none	سخن‌چینی.	fawikt:آوردوبرد
+آپارتی		colloquial	casual				fawikt:آپارتی	none	بی‌حیا و بد زبان که با ایجاد جنجال و سر و صدای دروغی، حرف و نظر خود را به دیگران تحمیل می‌کند.	fawikt:آپارتی
+آپاردی		colloquial	casual				fawikt:آپاردی	none	بُردن، ربودن، دزدیدن؛ آپارتی.	fawikt:آپاردی
+آپاچی		colloquial	casual				fawikt:آپاچی	none	ویژگی آنکه با ایجاد ر و صدا و شلوغی یا وحشی‌گری یا حیف و میل مال دیگران، و مانند آنها، مردم آزاری می‌کند.	fawikt:آپاچی
+آژانسی		colloquial	casual				fawikt:آژانسی	none	مخصوص یا متعلق به آژانس. اتومبیل آژانسی.	fawikt:آژانسی
+آژان‌و‌آژان‌کشی		colloquial	casual				fawikt:آژان‌و‌آژان‌کشی	none	آوردن مأمور پلیس و دخالت دادن او در دعوا.	fawikt:آژان‌و‌آژان‌کشی
+آکتور		colloquial	casual				fawikt:آکتور	none	فریبکار و حقه‌باز.	fawikt:آکتور
+آکله‌گرفته		insult	insult,rude				fawikt:آکله‌گرفته	none	صفتی ناپسند که از روی خشم به کسی یا چیزی می‌دهند. نیز آکله.	fawikt:آکله‌گرفته
+ابل		colloquial	casual				fawikt:ابل	none	مخفف ابوالـ... مانند ابوالحسن، ابوالفتح، ابوالقاسم و مانند آن‌ها.	fawikt:ابل
+ابنه‌ای		colloquial	casual				fawikt:ابنه‌ای	none	منسوب به ابنه؛ مبتلا به ابنه، خارشکی.	fawikt:ابنه‌ای
+اتفاقا		colloquial	casual				fawikt:اتفاقا	none	برای مخالفت با نظر کسی گفته میشود؛ نه؛ اینطور نیست.	fawikt:اتفاقا
+اتو‌کشیده		colloquial	casual				fawikt:اتو‌کشیده	none	دارای ظاهری آراسته و بسیار مرتب.	fawikt:اتو‌کشیده
+اجتماعی		colloquial	casual				fawikt:اجتماعی	none	ویژگی آنکه با مردم ارتباط و معاشرت و به آداب و رسوم رایج در میان مردم آشناست.	fawikt:اجتماعی
+اخته		colloquial	casual				fawikt:اخته	none	ویژگی مرد فاقد صفات مردانگی، بی‌دست و پا.	fawikt:اخته
+اذابلغت‌الحلقوم		colloquial	casual				fawikt:اذابلغت‌الحلقوم	none	تا اذابلغت‌الحلقوم خوردن: پرخوری کردن تا جایی که معده پُر شود و غذا به حلقوم برسد.	fawikt:اذابلغت‌الحلقوم
+اریب		colloquial	casual				fawikt:اریب	none	به دور از اعتدال یا عدل؛ جانبدارانه.	fawikt:اریب
+ازت		colloquial	casual				fawikt:ازت	none	از تو	fawikt:ازت
+ازتان		colloquial	casual				fawikt:ازتان	none	از شما.	fawikt:ازتان
+ازگل		insult	insult,rude				fawikt:ازگل	none	کم شعور، ساده لوح، و بی‌فرهنگ.	fawikt:ازگل
+از‌آدم‌به‌دور		insult	insult,rude				fawikt:از‌آدم‌به‌دور	none	آنکه به علت اجتناب از معاشرت یا آمیزش با دیگران، فاقد خصوصیات یا رفتار اجتماعی متناسب با جامعه است. منزوی، مردم‌ گریز، آدم‌ به‌ دور.	fawikt:از‌آدم‌به‌دور
+استخوان‌دار		colloquial	casual				fawikt:استخوان‌دار	none	دارای نفوذ، صاحب اعتبار، پرقدرت.	fawikt:استخوان‌دار
+استخوان‌پاره		colloquial	casual				fawikt:استخوان‌پاره	none	استخوان شکسته و خُرد شده.	fawikt:استخوان‌پاره
+استغفرالله		colloquial	casual				fawikt:استغفرالله	none	برای بیان خشم بکار می‌رود.	fawikt:استغفرالله
+استفراغ		colloquial	casual				fawikt:استفراغ	none	غذا یا مایع خورده شده که از معده به خارج برگردانده شده باشد. قی کردن.	fawikt:استفراغ
+اسقاط		colloquial	casual				fawikt:اسقاط	none	بسیار کهنه و مندرس، بی‌ارزش و دور ریختنی. فرسودگی.	fawikt:اسقاط
+اسلامی		colloquial	casual				fawikt:اسلامی	none	متدینی که در عمل به دین اسلام، بسیار کوشاست و سعی در رعایت حتی جزئی‌ترین مسائل دینی دارد.	fawikt:اسلامی
+اسمی		colloquial	casual				fawikt:اسمی	none	مربوط به اسم، منسوب به اسم.	fawikt:اسمی
+اشانتیون		colloquial	casual				fawikt:اشانتیون	none	مقدار کمی از چیزی.	fawikt:اشانتیون
+اشتباه		colloquial	casual				fawikt:اشتباه	none	نادرست، غلط.	fawikt:اشتباه
+اشتباهی		colloquial	casual				fawikt:اشتباهی	none	دارای اشتباه، مغلوط، عوضی. وهمی مبهم، بدگمانی.	fawikt:اشتباهی
+اشکدان		colloquial	casual				fawikt:اشکدان	none	شیشه کوچکی که اشک در آن نگه میداشتند.	fawikt:اشکدان
+اشکنک		colloquial	casual				fawikt:اشکنک	none	اشکلک.	fawikt:اشکنک
+اشکول		insult	insult,rude				fawikt:اشکول	none	احمق، بیشعور.	fawikt:اشکول
+اشگ		colloquial	casual				fawikt:اشگ	none	اشک.	fawikt:اشگ
+اصطکاک		colloquial	casual				fawikt:اصطکاک	none	برخورد سلیقه و فکر، کدورت، ناراحتی.	fawikt:اصطکاک
+اصلا		colloquial	casual				fawikt:اصلا	none	به هیچوجه. برای تأکید بر مطلبی بکار میرود، بطور کلی، کلاً، یا مطلقاً.	fawikt:اصلا
+اطفار		colloquial	casual				fawikt:اطفار	none	اطوار. ادا و اطفار.	fawikt:اطفار
+اطفاری		colloquial	casual				fawikt:اطفاری	none	منسوب به اطفار. اطواری.	fawikt:اطفاری
+اعیان		colloquial	casual				fawikt:اعیان	none	آنکه رفتار و اخلاق چون اشراف از خود نشان میدهد.	fawikt:اعیان
+افاده‌ای		colloquial	casual				fawikt:افاده‌ای	none	خودپسند و متکبر.	fawikt:افاده‌ای
+افاقه		colloquial	casual				fawikt:افاقه	none	نتیجه مطلوب، بهره، فایده.	fawikt:افاقه
+افتضاح		colloquial	casual				fawikt:افتضاح	none	بی‌آبرویی. بسیار بد و نامناسب.	fawikt:افتضاح
+افتضاح‌آور		colloquial	casual				fawikt:افتضاح‌آور	none	مایه رسوایی و بدنامی.	fawikt:افتضاح‌آور
+افسانه		colloquial	casual				fawikt:افسانه	none	هر چیز بی‌پایه و اساس.	fawikt:افسانه
+افلیج		colloquial	casual				fawikt:افلیج	none	ویژگی آنکه تمام یا بعضی از اعضای بدنش از کار افتاده است. کسی که عضو یا اعضایی از بدنش فاقد حرکت و نیرو باشد.	fawikt:افلیج
+اقتصادی		colloquial	casual				fawikt:اقتصادی	none	حسابگر و قناعت پیشه.	fawikt:اقتصادی
+الله		colloquial	casual				fawikt:الله	none	هنگامی که نسبت به موضوعی شک و تردید است الله‌اکبر (خدا بزرگ است) ابراز می‌گردد.	fawikt:الله
+اما		colloquial	casual				fawikt:اما	none	اُمّا شدن، اُمّا کردن.	fawikt:اما
+اِشک		insult	insult,rude				fawikt:اِشک	none	ایشک، ایشک آغاسی.	fawikt:اِشک
+اکازیون		colloquial	casual				fawikt:اکازیون	none	فرصت مناسب و موقعیت دلخواه برای انجام کاری، چون خرید و فروش خانه، ماشین و مانند آن.	fawikt:اکازیون
+اکبیر		insult	insult,rude				fawikt:اکبیر	none	زشت، نفرت‌انگیز. اکبیری.	fawikt:اکبیر
+اکبیری		insult	insult,rude				fawikt:اکبیری	none	زشت، بی‌ریخت، نفرت‌انگیز. اکبیر.	fawikt:اکبیری
+اگر		colloquial	casual				fawikt:اگر	none	که، یا، چه، خواه، حتی، بلکه، همانا، احتمالا.	fawikt:اگر
+باحال		colloquial	casual				fawikt:باحال	none	خوشایند، دلپذیر، جالب توجه.	fawikt:باحال
+بام		colloquial	casual				fawikt:بام	none	ضربه‌ای که با دست یا جسمی دیگر بطور ناگهانی بر سر کسی زده می‌شود؛ بامب.	fawikt:بام
+بان		colloquial	casual				fawikt:بان	none	بام، کفترپرانی بالای بانی رفت.	fawikt:بان
+ببخشید		colloquial	casual				fawikt:ببخشید	none	اجازه بدهید.	fawikt:ببخشید
+بدن		colloquial	casual				fawikt:بدن	none	در زبان عمومی:تنه، تن، آن قسمت از ساختمان موجود زنده شامل سینه، پشت، و شکم.	fawikt:بدن
+تخت		colloquial	casual				fawikt:تخت	none	تختخواب، وسیله ای برای خوابیدن روی آن، داری سطحی معمولا مستطیل و مسطح است. کف کفش.	fawikt:تخت
+تمیز		colloquial	casual				fawikt:تمیز	none	بی‌نقص، کامل.	fawikt:تمیز
+تون‌به‌تون		colloquial	casual				fawikt:تون‌به‌تون	none	تون به تون افتادن، دشنامی است به مرده، مانند گور بگور شده.	fawikt:تون‌به‌تون
+تیزِه		colloquial	casual				fawikt:تیزِه	none	مترادف خیال، شوخی و مانند آنها در فارسی.	fawikt:تیزِه
+جالب		colloquial	casual				fawikt:جالب	none	آنکه یا آنچه نظر یا علاقه کسی را به خود جلب کند، درخور توجه؛ جلب کننده، دلربا.	fawikt:جالب
+جنس		colloquial	casual				fawikt:جنس	none	کالای قاچاق به‌ویژه مواد مخدر مانند هروئین.	fawikt:جنس
+جوهره		colloquial	casual				fawikt:جوهره	none	اصل و حقیقت هر چیز. جوهر.	fawikt:جوهره
+حاج		colloquial	casual				fawikt:حاج	none	حاجی.	fawikt:حاج
+حالا		colloquial	casual				fawikt:حالا	none	هنگامی گفته می‌شود که از مخاطب خواسته شود که نگران با دل‌واپس موضوع مورد بحث یا مورد اختلاف نباشد.	fawikt:حالا
+حتما		colloquial	casual				fawikt:حتما	none	شابد، احتمالا، احتمال دارد.	fawikt:حتما
+حرف‌و‌حدیث		colloquial	casual				fawikt:حرف‌و‌حدیث	none	گفت و گو، جر و بحث.	fawikt:حرف‌و‌حدیث
+خنچه		colloquial	casual				fawikt:خنچه	none	طَبَق چوبی یا فلزی کوچک، که در آن، انواع خوردنی، پول، یا اشیای قیمتی می‌چیدند. خوانچه.	fawikt:خنچه
+خواستن		colloquial	casual				fawikt:خواستن	none	علاقه داشتن به کسی، دوست داشتن کسی و مهر ورزیدن به او.	fawikt:خواستن
+خوشمزه		colloquial	casual				fawikt:خوشمزه	none	باعث شادمانی و خنده دیگران.	fawikt:خوشمزه
+خیلی		colloquial	casual				fawikt:خیلی	none	فراوان، بسیار.	fawikt:خیلی
+داشتن		colloquial	casual				fawikt:داشتن	none	هوای کسی یا چیزی را داشتن، نگاه داشتن.	fawikt:داشتن
+دراماتیک		colloquial	casual				fawikt:دراماتیک	none	غم‌انگیز؛ ناراحت کننده.	fawikt:دراماتیک
+زنکه		colloquial	casual				fawikt:زنکه	none	زن پست و فرومایه. یارو.	fawikt:زنکه
+زن‌جلبی		insult	insult,rude				fawikt:زن‌جلبی	none	زن‌جلب بودن.	fawikt:زن‌جلبی
+شانس		colloquial	casual				fawikt:شانس	none	امکان، احتمال، فرصت.	fawikt:شانس
+غرق		colloquial	casual				fawikt:غرق	none	آنکه یا آنچه از هر طرف از چیزی احاطه شده باشد.	fawikt:غرق
+غریزه		colloquial	casual				fawikt:غریزه	none	حس مبهم که نوعی آگاهی به شخص میدهد.	fawikt:غریزه
+فرشته‌رحمت		colloquial	casual				fawikt:فرشته‌رحمت	none	فرشته‌ای که اعمال نیکوی انسان را ثبت میکند یا در حوادث غیر مترقبه او را یاری می‌نماید، در مقابل فرشته عذاب. فرشته.	fawikt:فرشته‌رحمت
+قارقار		colloquial	casual				fawikt:قارقار	none	سر و صدای شکم، قاروقور.	fawikt:قارقار
+قاروقور		insult	insult,rude				fawikt:قاروقور	none	سر و صدا؛ داد و فریاد.	fawikt:قاروقور
+قانخ		colloquial	casual				fawikt:قانخ	none	مترادف خونخواهی در زبان فارسی؛ اغلب هنگامی که طایفه، خاندان، خانواده به جان هم می‌افتند، صرف می‌گردد.	fawikt:قانخ
+قزاق		colloquial	casual				fawikt:قزاق	none	جلاد، آدمکش در کسوت نظامی، که بعد از رضاشاه به امنیه مشهور شدند، احتمالا در اذهان عمومی اینک پاسدار جایگزین این اصطلاح شده است.	fawikt:قزاق
+قوم		colloquial	casual				fawikt:قوم	none	آنها که با شخص نسبت خویشاوندی دارند، خویشان.	fawikt:قوم
+لندهور		colloquial	casual				fawikt:لندهور	none	بسیار قدبلند و معمولا بیکاره، تنبل یا کم‌عقل.	fawikt:لندهور
+مهره مار		colloquial	casual				fawikt:مهره مار	none	استخوانی ویژه و نایاب از ستون فقرات مار که اگر کسی داشته باشد، از همه حوادث و بلایا محفوظ می‌ماند و جذب جنس مخالف قوی دارد اسراز از هندوستان وارد میشود و قویترین مهره مار دنیا مهره شاه کبری میباشد.	fawikt:مهره مار
+مورد		colloquial	casual				fawikt:مورد	none	شخص یا چیزی که درباره آن صحبت میشود.	fawikt:مورد
+نرگدا		colloquial	casual				fawikt:نرگدا	none	خسیس.	fawikt:نرگدا
+نفر		colloquial	casual				fawikt:نفر	none	پرسنل، کارمند، کس، فرد. گروه، گروه مردم.	fawikt:نفر
+همینکه		colloquial	casual				fawikt:همینکه	none	به محض اینکه، فقط تا این حد که.	fawikt:همینکه
+هنرپیشه		colloquial	casual				fawikt:هنرپیشه	none	آنکه رفتاری تصنعی و ساختگی دارد و می‌تواند خود را طوری دیگر نشان دهد.	fawikt:هنرپیشه
+پربریدن		colloquial	casual				fawikt:پربریدن	none	اصطلاحی در کفترپرانی، قیچی کردن بال یا دم کبوتر. را بریدن، قیچی کردن.	fawikt:پربریدن
+پیاده		colloquial	casual				fawikt:پیاده	none	عامی، بیسواد. ضعیف، مسکین.	fawikt:پیاده
+پیشت		colloquial	casual				fawikt:پیشت	none	صدایی که با آن گربه را می‌رانند، پیش! آپیشته!	fawikt:پیشت
+چطور		colloquial	casual				fawikt:چطور	none	چگونه؟ چرا، و به چه علت.	fawikt:چطور
+چنگول		colloquial	casual				fawikt:چنگول	none	چنگ، پنجه، دست.	fawikt:چنگول
+کاره		colloquial	casual				fawikt:کاره	none	صاحب شغل و مقام؛ مؤثر در امری.	fawikt:کاره
+کثیف		colloquial	casual				fawikt:کثیف	none	آلوده به مواد مضر یا ناخوش‌آیند، چرک، پلید، ناپاک، آلوده. مقابل تمیز.	fawikt:کثیف
+کردی		colloquial	casual				fawikt:کردی	none	انجام دادی، عمل کردی؛ هنگامی صرف می‌شود که مخاطب حاضر و مجسم باشد.	fawikt:کردی
+کمرو		colloquial	casual				fawikt:کمرو	none	آنکه نمی‌تواند به راحتی سخن یا خواسته خود را مطرح کند یا در حضور جمع ابراز وجود کند، خجالتی، خجول، مقابل پررو.	fawikt:کمرو
+گوبگ		colloquial	casual				fawikt:گوبگ	none	مترادف سَقّ در زبان فارسی که البته به معنی ناف است.	fawikt:گوبگ
+گوساله		colloquial	casual				fawikt:گوساله	none	احمق، بی‌شعور.	fawikt:گوساله
+یواش		colloquial	casual				fawikt:یواش	none	به آرامی، آهسته؛ آرام، به نرمی.	fawikt:یواش
+یکی‌از		colloquial	casual				fawikt:یکی‌از	none	هر یک از دیگری.	fawikt:یکی‌از
+یک‌چیزی		colloquial	casual				fawikt:یک‌چیزی	none	یک‌چیز، منظوری، خواسته‌ای.	fawikt:یک‌چیزی
+یک‌کلام		colloquial	casual				fawikt:یک‌کلام	none	متفقاً، بدون چانه زدن، قاطعانه.	fawikt:یک‌کلام
+یک‌کمی		colloquial	casual				fawikt:یک‌کمی	none	یک‌کم. کمی. مقداری.	fawikt:یک‌کمی
+پَ نَ پَ		youth	casual,playful	「پس نه پس（じゃなきゃ何なの）」を短くした言い方。分かりきった質問に、わざとふざけた答えを返すときの決まり文句（イランの冗談。若い人の口語）。			fawp:په‌نه‌په	source-def	په نه په یا پـ نـ پـ به معنای «پس نه پس»، نوعی طنز است که در ایران مرسوم شده‌است.	fawp:په‌نه‌په

@@ -87,6 +87,8 @@ class FaSources:
         self.hezar = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'pages': {}}
         p = os.path.join(src_dir, 'fa_dehkhoda_amsal.json')
         self.dk = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {'entries': []}
+        p = os.path.join(src_dir, 'fa_wikipedia.json')
+        self.fawp = json.load(open(p, encoding='utf-8')) if os.path.exists(p) else {}
         p = os.path.join(src_dir, 'enwikt_translations.json')
         self.entr = json.load(open(p, encoding='utf-8'))['pages'] if os.path.exists(p) else {}
         self.dk_by_page = {}
@@ -163,8 +165,16 @@ class FaSources:
         if ref.startswith('fawikt:'):
             title = ref.split(':', 1)[1]
             page = self.fawl.get(title)
-            if page and any(n in fa_norm(l) for l in page['lines']):
+            def plain(l):  # the line without wiki markup ([[a|b]] → b, templates dropped), as slang5_fa.py quotes it
+                l = re.sub(r'\{\{[^{}]*\}\}', '', l)
+                return re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', l).replace('←', ' ')
+            if page and any(n in fa_norm(l) or n in fa_norm(plain(l)) for l in page['lines']):
                 return dict(name='ویکی‌واژه (fa.wiktionary)', ref=f'«{title}»، revision {page["revid"]}', url=f'https://fa.wiktionary.org/wiki/{title.replace(" ", "_")}', license='CC BY-SA 4.0')
+            return None
+        if ref.startswith('fawp:'):
+            page = self.fawp.get(ref.split(':', 1)[1])
+            if page and any(n in fa_norm(l) for l in page['lines']):
+                return dict(name='ویکی‌پدیا (fa.wikipedia)', ref=f'«{ref.split(":", 1)[1]}»، revision {page["revid"]}', url=page['url'], license='CC BY-SA 4.0')
             return None
         if ref in ('wq', 'wqkh', 'wqisf'):
             pool, doc = {'wq': (self.wq_norm + self.wqm_norm, self.wq), 'wqkh': (self.wqkh_norm, self.wqkh),
@@ -174,6 +184,13 @@ class FaSources:
         return None
 
     def source(self, word: str, src: str) -> dict | None:
+        if src.startswith('fawp:'):
+            title = src.split(':', 1)[1]
+            page = self.fawp.get(title)
+            n = fa_norm(word)
+            if not page or not any(n in fa_norm(l.replace('ـ', '')) for l in page['lines']):
+                return None
+            return dict(name='ویکی‌پدیا (fa.wikipedia)', url=page['url'], ref=f'«{title}»، revision {page["revid"]}', license='CC BY-SA 4.0')
         if src == 'wqisf':
             n = fa_norm(word)
             if not any(n == fa_norm(x) for x in self.wqisf['lines']):

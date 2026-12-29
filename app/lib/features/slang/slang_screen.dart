@@ -28,6 +28,8 @@ import '../../audio/widgets/speak.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../core/off_main.dart';
+import '../course/course_store.dart' show CourseAge, AgeGroupX;
+import '../course/course_widgets.dart' show showAgeGate;
 import 'slang_model.dart';
 import 'slang_store.dart';
 import 'idiom_ai.dart';
@@ -86,10 +88,21 @@ class _SlangScreenState extends State<SlangScreen> {
   List<SlangEntry> _shown = const [];
   Object? _error;
 
+  /// Highest entry age the user may see (AgeGroup.maxAge on this side). Until an age group is chosen, explicit
+  /// sexual entries (18+) stay hidden and the header offers to choose one.
+  int get _maxAge => CourseAge.of(AppSideController.I.value)?.maxAge ?? 14;
+  bool get _ageChosen => CourseAge.of(AppSideController.I.value) != null;
+
+  void _onAge() {
+    if (mounted) setState(_refilter);
+  }
+
   @override
   void initState() {
     super.initState();
     _store.addListener(_onStore);
+    CourseAge.revision.addListener(_onAge);
+    unawaited(CourseAge.load().then((_) => _onAge()));
     _load();
     // a newer pack on the server is installed in the background (throttled to twice a day)
     unawaited(_store.checkForUpdates().then(_announce));
@@ -98,6 +111,7 @@ class _SlangScreenState extends State<SlangScreen> {
   @override
   void dispose() {
     _store.removeListener(_onStore);
+    CourseAge.revision.removeListener(_onAge);
     _debounce?.cancel();
     _q.dispose();
     super.dispose();
@@ -162,15 +176,16 @@ class _SlangScreenState extends State<SlangScreen> {
       return;
     }
     final query = _query, cat = _cat, only = _onlyFav ? Set<String>.of(_fav) : null;
+    final maxAge = _maxAge;
     if (query.trim().isEmpty || p.entries.length < asyncSearchFrom || !OffMain.enabled) {
-      _shown = [for (final i in SlangSearch.filterIndex(p.index, query: query, cat: cat, onlyIds: only)) p.entries[i]];
+      _shown = [for (final i in SlangSearch.filterIndex(p.index, query: query, cat: cat, onlyIds: only)) if (p.entries[i].age <= maxAge) p.entries[i]];
       return;
     }
     // keep the current list on screen; replace it when the isolate answers (stale answers are dropped)
     final ix = p.index;
     slangFilterInBackground(ix, query, cat, only).then((idx) {
       if (!mounted || ticket != _searchTicket || !identical(p, _pack)) return;
-      setState(() => _shown = [for (final i in idx) p.entries[i]]);
+      setState(() => _shown = [for (final i in idx) if (p.entries[i].age <= maxAge) p.entries[i]]);
     });
   }
 
@@ -214,7 +229,7 @@ class _SlangScreenState extends State<SlangScreen> {
             icon: const Icon(Icons.quiz_rounded),
             onPressed: p == null
                 ? null
-                : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SlangQuizScreen(pack: p, category: _cat))),
+                : () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => SlangQuizScreen(pack: p, category: _cat, maxAge: _maxAge))),
           ),
           PopupMenuButton<String>(
             onSelected: (v) {
@@ -284,13 +299,26 @@ class _SlangScreenState extends State<SlangScreen> {
       itemCount: _shown.length + 1,
       itemBuilder: (context, i) {
         if (i == 0) {
-          return _PackHeader(pack: p, shown: _shown.length);
+          final hidden = p.entries.length - p.visibleFor(_maxAge).length;
+          return _PackHeader(
+            pack: p,
+            shown: _shown.length,
+            hiddenByAge: hidden,
+            onChooseAge: _ageChosen
+                ? null
+                : () async {
+                    final side = AppSideController.I.value;
+                    final g = await showAgeGate(context, side);
+                    if (g != null) await CourseAge.set(side, g);
+                  },
+          );
         }
         final e = _shown[i - 1];
         final tile = _SlangTile(
           key: ValueKey(e.id),
           entry: e,
           ja: _ja,
+          isNew: e.isNewIn(p),
           favorite: _fav.contains(e.id),
           onFavorite: () async {
             await _store.toggleFavorite(e.id);
@@ -426,9 +454,13 @@ class _CatChip extends StatelessWidget {
 }
 
 class _PackHeader extends StatelessWidget {
-  const _PackHeader({required this.pack, required this.shown});
+  const _PackHeader({required this.pack, required this.shown, this.hiddenByAge = 0, this.onChooseAge});
   final SlangPack pack;
   final int shown;
+
+  /// Entries above the user's age group (not shown); [onChooseAge] is set while no age group is chosen.
+  final int hiddenByAge;
+  final VoidCallback? onChooseAge;
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.only(bottom: 10),
@@ -458,6 +490,25 @@ class _PackHeader extends StatelessWidget {
             pack.noticeIsJa
                 ? RubyLabel(pack.notice, style: JaText.style(size: 12, color: CN.textDim).copyWith(height: 1.5))
                 : Text(pack.notice, style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
+            if (hiddenByAge > 0) ...[
+              const SizedBox(height: 4),
+              RubyLabel(
+                pack.lang == 'ja'
+                    ? tr('${faDigits(hiddenByAge)} مورد مخصوص بزرگسالان (۱۸+) پنهان است.', '大人向《おとなむ》け（18歳以上《さいいじょう》）の $hiddenByAge 語《ご》はかくしています。')
+                    : '大人向《おとなむ》け（18歳以上《さいいじょう》）の $hiddenByAge 語《ご》はかくしています。',
+                key: const Key('slang-age-hidden'),
+                style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5),
+              ),
+              if (onChooseAge != null)
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton(
+                    key: const Key('slang-choose-age'),
+                    onPressed: onChooseAge,
+                    child: RubyLabel(pack.lang == 'ja' ? tr('انتخاب گروه سنی', '年齢《ねんれい》グループを選《えら》ぶ') : '年齢《ねんれい》グループを選《えら》ぶ'),
+                  ),
+                ),
+            ],
           ]),
         ),
       ]),
@@ -466,9 +517,12 @@ class _PackHeader extends StatelessWidget {
 }
 
 class _SlangTile extends StatelessWidget {
-  const _SlangTile({super.key, required this.entry, required this.ja, required this.favorite, required this.onFavorite, required this.onTap});
+  const _SlangTile({super.key, required this.entry, required this.ja, required this.favorite, required this.onFavorite, required this.onTap, this.isNew = false});
   final SlangEntry entry;
   final bool ja;
+
+  /// Added in the pack's newest batch: a «جدید» (Persian UI) / 「新」 (Japanese UI) badge next to the headword.
+  final bool isNew;
   final bool favorite;
   final VoidCallback onFavorite, onTap;
 
@@ -489,6 +543,7 @@ class _SlangTile extends StatelessWidget {
                     ? Text(e.word, key: const Key('slang-word'), style: JaText.style(size: 20, weight: FontWeight.w800, color: CN.text))
                     : Text(e.word, key: const Key('slang-word'), textDirection: TextDirection.rtl, style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800, color: CN.text)),
                 if (sub.isNotEmpty) Text(sub, style: TextStyle(fontSize: 12.5, color: CN.textDim, fontWeight: FontWeight.w600)),
+                if (isNew) NewBadge(ja: !ja),
               ]),
               const SizedBox(height: 4),
               ja
@@ -526,6 +581,21 @@ class _SlangTile extends StatelessWidget {
       ),
     );
   }
+}
+
+/// «جدید» / 「新」: an entry added in the pack's newest batch (accent outline, text in the theme's text colour → AA).
+class NewBadge extends StatelessWidget {
+  const NewBadge({super.key, required this.ja});
+
+  /// true = Japanese UI (「新」), false = Persian UI («جدید»).
+  final bool ja;
+  @override
+  Widget build(BuildContext context) => Container(
+    key: const Key('slang-new'),
+    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+    decoration: BoxDecoration(color: CN.surfaceHigh, borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.accent, width: 1.2)),
+    child: Text(ja ? '新' : 'جدید', style: ja ? JaText.style(size: 11, weight: FontWeight.w800, color: CN.text) : TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: CN.text)),
+  );
 }
 
 /// Register chips: text in the theme's text colour, a small dot in a token colour (contrast stays AA in every theme).
@@ -853,9 +923,12 @@ String eraBasisFa(SlangEntry e) => e.isDated
 /// Multiple-choice drill over a pack (or one category): headword → meaning and meaning → headword, 10 questions,
 /// audio on every question.
 class SlangQuizScreen extends StatefulWidget {
-  const SlangQuizScreen({super.key, required this.pack, this.category, this.seed});
+  const SlangQuizScreen({super.key, required this.pack, this.category, this.seed, this.maxAge = 14});
   final SlangPack pack;
   final String? category;
+
+  /// Entries above this age (AgeGroup.maxAge) never appear in the quiz.
+  final int maxAge;
   final int? seed;
   @override
   State<SlangQuizScreen> createState() => _SlangQuizScreenState();
@@ -907,7 +980,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
 
   void _new() {
     final pool = widget.category == null ? widget.pack.entries : widget.pack.entries.where((e) => e.cat == widget.category).toList();
-    _qs = buildSlangQuiz(pool, widget.pack.entries, seed: widget.seed);
+    _qs = buildSlangQuiz(pool.where((e) => e.age <= widget.maxAge).toList(), widget.pack.visibleFor(widget.maxAge), seed: widget.seed);
     _i = 0;
     _score = 0;
     _picked = null;
