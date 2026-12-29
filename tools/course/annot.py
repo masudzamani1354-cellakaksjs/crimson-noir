@@ -28,6 +28,9 @@ WATCH = {'明日', '何時', '一日', '方', '上手', '下手', '大事', '今
          '後', '上', '下', '色', '風', '物', '月', '日', '年', '時', '空', '米', '柄', '行', '今', '数', '主', '金'}
 # Standalone words whose Sudachi default is the formal/rare reading; the everyday reading is used instead.
 DEFAULT = {'私': 'わたし'}
+# Kanji whose okurigana does not decide the reading (辛い から/つらい, 開く あく/ひらく, 空く あく/すく, 止める とめる/やめる,
+# 入る はいる/いる, 怒る おこる/いかる, 抱く だく/いだく): always braced by hand.
+AMBIG = set('辛開空止入怒抱描捕')
 COUNTER_RISK = set('かきくけこさしすせそたちつてとはひふへほ')  # sokuon/rendaku after a numeral (一回 いっかい, 三本 さんぼん)
 _tok = None
 
@@ -134,7 +137,7 @@ class Annot:
             risky_num = p1 == '数詞' and idx + 1 < len(merged) and KRUN.search(merged[idx + 1][0]) and hira(merged[idx + 1][1])[:1] in COUNTER_RISK
             risky_num = risky_num or (p1 == '数詞' and idx > 0 and merged[idx - 1][3] == '数詞')
             prev_num = idx > 0 and merged[idx - 1][3] == '数詞' and hira(rf)[:1] in COUNTER_RISK
-            if risky_num or prev_num or (s in WATCH and p0 != '接尾辞'):
+            if risky_num or prev_num or (s in WATCH and p0 != '接尾辞') or any(ch in AMBIG for r in unforced for ch in r if len(r) == 1):
                 raise ValueError(f'{where}: write the reading of «{s}» by hand (context-dependent) in {text!r}')
             al = self._align(s, hira(rf), forced)
             if al is None:

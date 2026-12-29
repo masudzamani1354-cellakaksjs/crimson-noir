@@ -2423,5 +2423,295 @@
 "訳",
 "わけ",
 "fa_c2.py: …{ねんお}し・言{い}い訳{わけ}）がわかる。… [reviewed in context 2026-12-29]"
+],
+[
+"横",
+"よこ",
+"ja_n5a.ann.json: …: 0, \"ja\": \"横{よこ} ^は 左{… [reviewed in context 2026-12-29]"
+],
+[
+"縦",
+"たて",
+"ja_n5a.ann.json: …左{ひだり} から 、 縦{たて} ^は 上{… [reviewed in context 2026-12-29]"
+],
+[
+"丸",
+"まる",
+"ja_n5a.ann.json: …^は 口{くち} ^を 丸{まる}く しません… [reviewed in context 2026-12-29]"
+],
+[
+"空",
+"そら",
+"ja_n5a.ann.json: …: \"「 あめ 」 ？ 空{そら} から 降{… [reviewed in context 2026-12-29]"
+],
+[
+"線",
+"せん",
+"ja_n5a.ann.json: … 。 三番{さんばん} 線{せん} から 出{… [reviewed in context 2026-12-29]"
+],
+[
+"様",
+"さま",
+"ja_n5a.ann.json: …, \"ja\": \"カリミ様{さま} です ね … [reviewed in context 2026-12-29]"
+],
+[
+"困",
+"こま",
+"ja_n5a.ann.json: …ば いい です か 、 困{こま}った とき … [reviewed in context 2026-12-29]"
+],
+[
+"袋",
+"ふくろ",
+"ja_n5a.ann.json: …\"はい 。 そちら の 袋{ふくろ} も いりま… [reviewed in context 2026-12-29]"
+],
+[
+"屋",
+"や",
+"ja_n5a.ann.json: …: \"あそこ ^は すし屋{や} です 。 … [reviewed in context 2026-12-29]"
+],
+[
+"五",
+"いつ",
+"ja_n5a.ann.json: …a\": \"みかん ^は 五{いつ}つ で 三百… [reviewed in context 2026-12-29]"
+],
+[
+"降",
+"お",
+"ja_n5a.ann.json: …駅{あさくさえき} で 降{お}りて くださ… [reviewed in context 2026-12-29]"
+],
+[
+"寺",
+"てら",
+"ja_n5a.ann.json: … 。 駅{えき} から 寺{てら} まで 歩{… [reviewed in context 2026-12-29]"
+],
+[
+"中",
+"じゅう",
+"ja_n5b.ann.json: …ز»؛ پسوندِ ⟦中{じゅう}⟧ «سرا… [reviewed in context 2026-12-29]"
+],
+[
+"中",
+"ちゅう",
+"ja_n5b.ann.json: …» است، ولی ⟦中{ちゅう}⟧ «در … [reviewed in context 2026-12-29]"
+],
+[
+"姉",
+"ねえ",
+"ja_n5b.ann.json: … 0, \"ja\": \"お姉{ねえ}さん ^は … [reviewed in context 2026-12-29]"
+],
+[
+"兄",
+"にい",
+"ja_n5b.ann.json: …お母{かあ}さん の お兄{にい}さん と 同… [reviewed in context 2026-12-29]"
+],
+[
+"細",
+"こま",
+"ja_n5b.ann.json: …語{ご} の ほう が 細{こま}かい です … [reviewed in context 2026-12-29]"
+],
+[
+"南",
+"みなみ",
+"ja_n5b.ann.json: … 。 窓{まど} ^は 南{みなみ} です か … [reviewed in context 2026-12-29]"
+],
+[
+"靴",
+"くつ",
+"ja_n5b.ann.json: … 上{うえ} で ^は 靴{くつ} ^を ぬぎ… [reviewed in context 2026-12-29]"
+],
+[
+"辛",
+"から",
+"ja_n5b.ann.json: … で も 、 ちょっと 辛{から}い です 。… [reviewed in context 2026-12-29]"
+],
+[
+"熱",
+"あつ",
+"ja_n5b.ann.json: … か 。 スープ ^は 熱{あつ}い です か… [reviewed in context 2026-12-29]"
+],
+[
+"焼",
+"や",
+"ja_n5b.ann.json: …: 0, \"ja\": \"焼{や}き鳥{とり}… [reviewed in context 2026-12-29]"
+],
+[
+"魚",
+"ざかな",
+"ja_n5b.ann.json: …ん} と 、 焼{や}き魚{ざかな} ^を くだ… [reviewed in context 2026-12-29]"
+],
+[
+"込",
+"こ",
+"ja_n5b.ann.json: …電車{でんしゃ} ^は 込{こ}んで います… [reviewed in context 2026-12-29]"
+],
+[
+"桜",
+"さくら",
+"ja_n5b.ann.json: … の 春{はる} ^は 桜{さくら} です 。\"… [reviewed in context 2026-12-29]"
+],
+[
+"服",
+"ふく",
+"ja_n5b.ann.json: … 、 暖{あたた}かい 服{ふく} ^を 着{… [reviewed in context 2026-12-29]"
+],
+[
+"夏",
+"なつ",
+"ja_n5b.ann.json: …。 日本{にほん} の 夏{なつ} ^は 暑{… [reviewed in context 2026-12-29]"
+],
+[
+"熱",
+"ねつ",
+"ja_n5b.ann.json: …: 0, \"ja\": \"熱{ねつ} ^は あり… [reviewed in context 2026-12-29]"
+],
+[
+"晩",
+"ばん",
+"ja_n5b.ann.json: …} ^は いっしょ に 晩{ばん}ごはん ^を… [reviewed in context 2026-12-29]"
+],
+[
+"楽",
+"らく",
+"ja_n5b.ann.json: …とう 。 少{すこ}し 楽{らく} に なった… [reviewed in context 2026-12-29]"
+],
+[
+"変",
+"へん",
+"ja_n5b.ann.json: …} 、 声{こえ} が 変{へん} です 。 … [reviewed in context 2026-12-29]"
+],
+[
+"低",
+"ひく",
+"ja_n5b.ann.json: …か}く なっ たり 、 低{ひく}く なっ た… [reviewed in context 2026-12-29]"
+],
+[
+"男",
+"おとこ",
+"ja_n5b.ann.json: …歳{さい} ぐらい の 男{おとこ}の子{こ} … [reviewed in context 2026-12-29]"
+],
+[
+"急",
+"きゅう",
+"ja_n5b.ann.json: …a\": \"背{せ} も 急{きゅう} に 伸{の… [reviewed in context 2026-12-29]"
+],
+[
+"伸",
+"の",
+"ja_n5b.ann.json: … も 急{きゅう} に 伸{の}びました 。… [reviewed in context 2026-12-29]"
+],
+[
+"越",
+"こ",
+"ja_n5b.ann.json: … \"はい 、 引{ひ}っ越{こ}し と 試験… [reviewed in context 2026-12-29]"
+],
+[
+"防",
+"ふせ",
+"ja_n5b.ann.json: …{かんせんしょう} も 防{ふせ}ぎます 。\"… [reviewed in context 2026-12-29]"
+],
+[
+"並",
+"なら",
+"ja_n5b.ann.json: …リュー ^を たくさん 並{なら}べる と 、… [reviewed in context 2026-12-29]"
+],
+[
+"柔",
+"やわ",
+"ja_n5b.ann.json: …セックス する 」 の 柔{やわ}らかい 言{… [reviewed in context 2026-12-29]"
+],
+[
+"次",
+"つぎ",
+"ja_n4.ann.json: …: 0, \"ja\": \"次{つぎ} の 方{か… [reviewed in context 2026-12-29]"
+],
+[
+"紙",
+"かみ",
+"ja_n4.ann.json: …, \"ja\": \"この 紙{かみ} に 新{あ… [reviewed in context 2026-12-29]"
+],
+[
+"札",
+"さつ",
+"ja_n4.ann.json: …: \"番号{ばんごう} 札{さつ} ^を 取{… [reviewed in context 2026-12-29]"
+],
+[
+"豆",
+"まめ",
+"ja_n4.ann.json: … \"野菜{やさい} と 豆{まめ} と 肉{に… [reviewed in context 2026-12-29]"
+],
+[
+"煮",
+"に",
+"ja_n4.ann.json: … と 肉{にく} ^を 煮{に}て います … [reviewed in context 2026-12-29]"
+],
+[
+"止",
+"や",
+"ja_n4.ann.json: …ja\": \"いいえ 、 止{や}んで います… [reviewed in context 2026-12-29]"
+],
+[
+"祈",
+"いの",
+"ja_n4.ann.json: …して ください 。 お 祈{いの}り ^を し… [reviewed in context 2026-12-29]"
+],
+[
+"黒",
+"くろ",
+"ja_n4.ann.json: …: 0, \"ja\": \"黒{くろ} か 紺{こ… [reviewed in context 2026-12-29]"
+],
+[
+"紺",
+"こん",
+"ja_n4.ann.json: …\": \"黒{くろ} か 紺{こん} が いい … [reviewed in context 2026-12-29]"
+],
+[
+"週",
+"しゅう",
+"ja_n4.ann.json: …: 0, \"ja\": \"週{しゅう} に 何日{… [reviewed in context 2026-12-29]"
+],
+[
+"参",
+"まい",
+"ja_n3.ann.json: … もう 一度{いちど} 参{まい}ります 。\"… [reviewed in context 2026-12-29]"
+],
+[
+"押",
+"お",
+"ja_n3.ann.json: … で 、 だれ か に 押{お}されました … [reviewed in context 2026-12-29]"
+],
+[
+"美",
+"うつく",
+"ja_n3.ann.json: …しず}か だ けど 、 美{うつく}しい と 思… [reviewed in context 2026-12-29]"
+],
+[
+"燃",
+"も",
+"ja_n3.ann.json: …くじつ} だ から 、 燃{も}える ゴミ … [reviewed in context 2026-12-29]"
+],
+[
+"締",
+"し",
+"ja_n3.ann.json: …がとう ございます 。 締{し}め切{き}り… [reviewed in context 2026-12-29]"
+],
+[
+"会",
+"かい",
+"ja_n3.ann.json: …きのう} の 飲{の}み会{かい} 、 大変{… [reviewed in context 2026-12-29]"
+],
+[
+"恥",
+"は",
+"ja_n3.ann.json: …: 0, \"ja\": \"恥{は}ずかしかった… [reviewed in context 2026-12-29]"
+],
+[
+"昔",
+"むかし",
+"ja_n3.ann.json: …a\": \"よかった 。 昔{むかし} ^は 、 … [reviewed in context 2026-12-29]"
+],
+[
+"慣",
+"な",
+"ja_n3.ann.json: …活{せいかつ} に も 慣{な}れました か… [reviewed in context 2026-12-29]"
 ]
 ]

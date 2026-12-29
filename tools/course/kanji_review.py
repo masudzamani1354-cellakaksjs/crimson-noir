@@ -23,7 +23,7 @@ NEVER = {('米', 'べい'), ('柄', 'がら'), ('日', 'にち'), ('月', 'げ�
 
 def pairs():
     out = {}
-    for f in sorted(SRC.glob('*.py')):
+    for f in sorted(SRC.glob('*.py')) + sorted((SRC / 'conv').glob('*.ann.json')):
         t = f.read_text(encoding='utf-8')
         for m in LONE.finditer(t):
             k = (m.group(1), m.group(2))
@@ -35,6 +35,8 @@ def check():
     done = {(a, b) for a, b, *_ in json.loads(LIST.read_text(encoding='utf-8'))} if LIST.exists() else set()
     bad = []
     for k, ctx in pairs().items():
+        if k == ('月', 'げつ') and re.search(r'[かヶケ]\s*月\{げつ\}', ctx):  # 一か月 いっかげつ: the counter reading
+            continue
         if k in NEVER:
             bad.append(f'never right standing alone: {k[0]}{{{k[1]}}}  {ctx}')
         elif k not in done:
