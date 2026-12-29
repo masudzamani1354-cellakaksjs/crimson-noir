@@ -1147,8 +1147,11 @@ class VoiceService extends ChangeNotifier {
     final t = _tts ??= FlutterTts();
     await t.setLanguage(r.lang == 'en' ? 'en-US' : 'ja-JP');
     await t.setSpeechRate(0.5 * rate);
-    await t.setPitch(1.0 + prefs.pitch * 0.3);
-    await t.setVolume(prefs.volume);
+    // pitch / volume are extras: an engine (or test double) without them must not stop the phone voice
+    try {
+      await t.setPitch(1.0 + prefs.pitch * 0.3);
+      await t.setVolume(prefs.volume);
+    } catch (_) {}
     await t.awaitSpeakCompletion(false);
     t.setProgressHandler((text, start, end, word) {
       if (gen == _gen) state.value = state.value.copyWith(charPos: start, playing: true, loading: false);

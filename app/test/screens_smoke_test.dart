@@ -110,8 +110,13 @@ void main() {
 
   testWidgets('academy hub opens hiragana route', (tester) async {
     await boot(tester, '/academy');
-    expect(find.text('آکادمی هیراگانا'), findsOneWidget);
-    await tester.tap(find.text('آکادمی هیراگانا'));
+    // the top tiles (culture, cooking, laws, encyclopedia) push the writing cards down the lazy list
+    final tile = find.text('آکادمی هیراگانا');
+    final list = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down).first;
+    await tester.scrollUntilVisible(tile, 300, scrollable: list);
+    await frames(tester, 3);
+    expect(tile, findsOneWidget);
+    await tester.tap(tile);
     await frames(tester, 10);
   });
 }

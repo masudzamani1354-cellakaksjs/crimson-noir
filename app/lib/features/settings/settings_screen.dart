@@ -167,25 +167,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             // the course's age group (asked before the course starts; per side, on this device only)
             _Section(title: tr('گروه سنی دوره', 'コースの年齢'), icon: Icons.person_rounded, children: const [CourseAgeTile()]),
             _Section(
-              title: tr('یادآورها', 'お知らせ'),
-              icon: Icons.notifications_active_rounded,
-              children: [
-                ListTile(
-                  key: const Key('open-notifications'),
-                  contentPadding: EdgeInsets.zero,
-                  leading: const Icon(Icons.alarm_rounded),
-                  title: Row(children: [
-                    Flexible(child: Text(tr('یادآور برای هر بخش', 'セクションごとのお知らせ'), style: const TextStyle(fontWeight: FontWeight.w700))),
-                    const SizedBox(width: 6),
-                    FeatureNewBadge(ja: isJaSide),
-                  ]),
-                  subtitle: Text(tr('درس، واژه‌ها، اصطلاح، ضرب‌المثل، آشپزی، دانشنامه، مکالمه…', 'レッスン・言葉・スラング・ことわざ・料理・事典・会話…'), style: TextStyle(fontSize: 12, color: CN.textDim)),
-                  trailing: Icon(forwardChevron, color: CN.textDim),
-                  onTap: () => context.push('/notifications'),
-                ),
-              ],
-            ).stagger(i++),
-            _Section(
               title: tr('ظاهر و تم', '見た目とテーマ'),
               icon: Icons.palette_rounded,
               children: [
@@ -295,6 +276,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           padding: const EdgeInsets.only(top: 12),
                           child: _testOk ? GoldNote(text: _testResult!, icon: Icons.check_circle_outline) : WarnNote(text: _testResult!),
                         ),
+                ),
+              ],
+            ).stagger(i++),
+            _Section(
+              title: tr('یادآورها', 'お知らせ'),
+              icon: Icons.notifications_active_rounded,
+              children: [
+                ListTile(
+                  key: const Key('open-notifications'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.alarm_rounded),
+                  title: Row(children: [
+                    Flexible(child: Text(tr('یادآور برای هر بخش', 'セクションごとのお知らせ'), style: const TextStyle(fontWeight: FontWeight.w700))),
+                    const SizedBox(width: 6),
+                    FeatureNewBadge(ja: isJaSide),
+                  ]),
+                  subtitle: Text(tr('درس، واژه‌ها، اصطلاح، ضرب‌المثل، آشپزی، دانشنامه، مکالمه…', 'レッスン・言葉・スラング・ことわざ・料理・事典・会話…'), style: TextStyle(fontSize: 12, color: CN.textDim)),
+                  trailing: Icon(forwardChevron, color: CN.textDim),
+                  onTap: () => context.push('/notifications'),
                 ),
               ],
             ).stagger(i++),

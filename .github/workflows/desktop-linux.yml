@@ -165,7 +165,7 @@ jobs:
 
       - name: Build Linux release
         working-directory: app
-        run: flutter build linux --release --build-number=${{ github.run_number }}
+        run: flutter build linux --release --build-number=${{ github.run_number }} --dart-define=CN_COMMIT=${{ github.sha }}
 
       - name: Package (portable bundle + glibc report, tar.gz + AppImage)
         run: |

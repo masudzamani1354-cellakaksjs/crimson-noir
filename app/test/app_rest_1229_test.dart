@@ -389,6 +389,11 @@ void main() {
       for (var i = 0; i < 10; i++) {
         await t.pump(const Duration(milliseconds: 100));
       }
+      // the 1.5 MB pack is decoded off the UI thread: wait for it on a busy runner
+      for (var i = 0; i < 60 && find.byKey(const Key('ency-cat-history')).evaluate().isEmpty; i++) {
+        await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+        await t.pump(const Duration(milliseconds: 50));
+      }
       expect(find.byKey(const Key('ency-cat-history')), findsOneWidget);
       await t.tap(find.byKey(const Key('ency-cat-history')));
       await t.pump(const Duration(milliseconds: 300));

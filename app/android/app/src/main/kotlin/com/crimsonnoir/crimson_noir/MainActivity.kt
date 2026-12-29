@@ -79,6 +79,38 @@ class MainActivity : FlutterActivity() {
             }
         }
         // Media controls: notification, lock screen, headset buttons (CnMedia.kt, lib/audio/media_controls.dart).
+        // In-app updater (lib/features/update/app_update.dart): the phone's ABIs, and the verified APK → Android's
+        // package installer through a FileProvider URI (same signing key → installs over this app, data kept).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/update").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "abis" -> result.success(Build.SUPPORTED_ABIS.toList())
+                "canInstall" -> result.success(Build.VERSION.SDK_INT < 26 || packageManager.canRequestPackageInstalls())
+                "install" -> {
+                    val path = call.argument<String>("path")
+                    if (path == null || !java.io.File(path).exists()) {
+                        result.success("missing_file")
+                    } else if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
+                        try {
+                            startActivity(Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:$packageName")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        } catch (_: Exception) {}
+                        result.success("need_permission")
+                    } else {
+                        try {
+                            val uri = androidx.core.content.FileProvider.getUriForFile(this, "$packageName.updates", java.io.File(path))
+                            val i = Intent(Intent.ACTION_VIEW).apply {
+                                setDataAndType(uri, "application/vnd.android.package-archive")
+                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NEW_TASK)
+                            }
+                            startActivity(i)
+                            result.success("started")
+                        } catch (e: Exception) {
+                            result.success(e.javaClass.simpleName)
+                        }
+                    }
+                }
+                else -> result.notImplemented()
+            }
+        }
         mediaChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/media").also { ch ->
             CnMedia.sink = { cmd -> runOnUiThread { ch.invokeMethod("command", cmd) } }
             ch.setMethodCallHandler { call, result ->

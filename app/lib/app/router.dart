@@ -35,6 +35,8 @@ import '../features/learn/learn_routes.dart';
 import '../features/course/course_screens.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
+import '../features/update/app_update.dart' show AppUpdateGate;
+import '../features/update/update_screen.dart';
 import 'theme.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
@@ -73,9 +75,15 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
   // «کشوهای جدا»: a page that belongs only to the other side is never shown (deep link, old history entry,
   // a side switch while it was open) — it falls back to Home of the current side.
   refreshListenable: AppSideController.I,
-  redirect: (context, state) => SideFeatures.allowed(state.uri.path, AppSideController.I.value) ? null : '/',
+  // In-app updater: while a required update is pending (app_update.dart), every route leads to the update card.
+  redirect: (context, state) {
+    final p = state.uri.path;
+    if (AppUpdateGate.locked && p != '/update' && p != '/splash') return '/update';
+    return SideFeatures.allowed(p, AppSideController.I.value) ? null : '/';
+  },
   routes: [
     GoRoute(path: '/side-setup', pageBuilder: (c, s) => NoTransitionPage(child: const SideSetupScreen())),
+    GoRoute(path: '/update', pageBuilder: (c, s) => NoTransitionPage(child: const UpdateScreen())),
     GoRoute(
       path: '/splash',
       pageBuilder: (c, s) => NoTransitionPage(child: const SplashScreen()),

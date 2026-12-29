@@ -190,7 +190,7 @@ void main() {
           expect(k, isNot(anyOf(contains('usage'), contains('dose'), contains('howto'), contains('recipe'))), reason: '${e['id']} $k');
         }
         if (e['origin'] == 'ir') expect((e['ja'] as String).trim(), isNotEmpty, reason: '${e['id']} Japanese text');
-        for (final b in (e['beliefs'] as List).cast<Map>()) {
+        for (final b in ((e['beliefs'] as List?) ?? const []).cast<Map>()) {
           expect(allowedEv, contains(b['evidence']), reason: '${e['id']}');
           expect(b['kind'], isA<String>());
         }
@@ -335,7 +335,7 @@ void main() {
       LearnPacks.clearForTests();
     });
 
-    Future<void> pumpScreen(WidgetTester tester, Widget w, Size size, {bool fresh = false}) async {
+    Future<void> pumpScreen(WidgetTester tester, Widget w, Size size, {bool fresh = false, Finder? until}) async {
       if (fresh) {
         // a pack future cached by an earlier test belongs to that test's zone: load again inside this one
         ContentStore.clear();
@@ -348,6 +348,11 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(Duration(milliseconds: fresh ? 1200 : 400)));
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 100));
+      }
+      // big packs (encyclopedia v2, 1.5 MB, decoded off the UI thread) can take longer on a busy CI runner
+      for (var i = 0; until != null && i < 60 && until.evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+        await tester.pump(const Duration(milliseconds: 50));
       }
     }
 
@@ -379,7 +384,7 @@ void main() {
     });
 
     testWidgets('encyclopedia (fa side = Japan): open فوگو, risks and beliefs shown apart; Iran-only entries hidden', (tester) async {
-      await pumpScreen(tester, const EncyclopediaScreen(), const Size(420, 3000), fresh: true);
+      await pumpScreen(tester, const EncyclopediaScreen(), const Size(420, 3000), fresh: true, until: find.byType(TextField));
       await tester.enterText(find.byType(TextField).first, 'عنبر');
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byKey(const Key('ency-anbarnesa')), findsNothing, reason: 'an Iran entry is on the Japanese side');

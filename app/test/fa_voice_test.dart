@@ -208,6 +208,12 @@ void main() {
       faPiperInstalledOverride = (_) async => false;
       faPiperSynthOverride = null;
       faDeviceOnline = null;
+      // each test starts with an empty audio disk cache: a fallback test that made «سلام دوست من» with Piper
+      // (or «سلام» with Edge) must not answer a later test's request from disk
+      for (final d in ['edge', 'fa_piper', 'tts']) {
+        final dir = Directory('${tmp.path}/$d');
+        if (dir.existsSync()) dir.deleteSync(recursive: true);
+      }
     });
     tearDown(() {
       faDeviceOnline = null;
