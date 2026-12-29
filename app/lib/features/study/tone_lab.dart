@@ -152,6 +152,19 @@ class _ToneCardState extends State<ToneCard> {
                 RomajiText(text, size: 13, showLegend: false)
               else if (v['finglish'] is String)
                 Text(v['finglish'] as String, textDirection: TextDirection.ltr, style: TextStyle(color: CN.accentText, fontWeight: FontWeight.w700, fontSize: 13)),
+              // exact translation of this variant in the user's language, with the same tone (AI, like the whole lab)
+              if (js(v['translation']).isNotEmpty)
+                Padding(
+                  key: Key('tone-tr-$reg'),
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Directionality(
+                    textDirection: dirOf(widget.l1),
+                    child: Text.rich(TextSpan(children: [
+                      TextSpan(text: L.t('ترجمه: ', '訳：'), style: TextStyle(fontWeight: FontWeight.w800, color: CN.accentText, fontSize: 13)),
+                      TextSpan(text: js(v['translation']), style: langStyle(widget.l1, size: 14.5, color: CN.text)),
+                    ])),
+                  ),
+                ),
               AnimatedSize(
                 duration: CN.medium,
                 curve: Curves.easeOutCubic,
@@ -160,7 +173,8 @@ class _ToneCardState extends State<ToneCard> {
                         padding: const EdgeInsets.only(top: 4),
                         child: Directionality(
                           textDirection: dirOf(widget.l1),
-                          child: Text(js(v['meaning_shift']), maxLines: 1, overflow: TextOverflow.ellipsis, style: langStyle(widget.l1, size: 13, color: CN.textDim)),
+                          // full text (no «…»); tap the card for who says it to whom
+                          child: Text('${js(v['meaning_shift'])}  ${L.t('▾ بیشتر', '▾ くわしく')}', style: langStyle(widget.l1, size: 13, color: CN.textDim)),
                         ),
                       )
                     : rise(Padding(

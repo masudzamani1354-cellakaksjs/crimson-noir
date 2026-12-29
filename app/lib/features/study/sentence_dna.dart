@@ -228,11 +228,38 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
             borderRadius: BorderRadius.circular(14),
             border: Border.all(color: on ? CN.accent : CN.border),
           ),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Text(js(t['surface']), style: langStyle(_lang, size: 18, weight: FontWeight.w700, color: on ? CN.onAccent : CN.text).copyWith(height: 1.3)),
-            Text(js(t['role']).isEmpty ? js(t['pos']) : js(t['role']),
-                maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 10.5, color: on ? CN.onAccent : CN.textDim)),
-          ]),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 220),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Row(mainAxisSize: MainAxisSize.min, children: [
+                // the word exactly as written in the user's sentence (kanji kept)
+                Flexible(child: Text(js(t['surface']), style: langStyle(_lang, size: 18, weight: FontWeight.w700, color: on ? CN.onAccent : CN.text).copyWith(height: 1.3))),
+                const SizedBox(width: 4),
+                LangSpeakButton(js(t['surface']), _lang, size: 24),
+              ]),
+              if (_lang == 'ja' && sp != null)
+                FutureBuilder<List<JaWord>>(
+                  future: _ja,
+                  builder: (c, s) {
+                    final rd = s.data == null ? null : spanReading(widget.sentence, s.data!, sp.$1, sp.$2);
+                    if (rd == null) return const SizedBox.shrink();
+                    final kana = rd.ambiguous ? rd.candidates.join(' / ') : (rd.kana ?? '');
+                    if (kana.isEmpty || kana == js(t['surface'])) return const SizedBox.shrink();
+                    return Text(kana, style: TextStyle(fontSize: 11.5, color: on ? CN.onAccent : (rd.ambiguous ? CN.candidate : CN.accentText), fontFamily: CN.jaFont));
+                  },
+                )
+              else if (t['finglish'] is String)
+                Text(t['finglish'] as String, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 11.5, color: on ? CN.onAccent : CN.accentText)),
+              // its meaning (dictionary sense in this sentence, from the analysis; labelled AI on the screen)
+              if (js(t['gloss']).isNotEmpty)
+                Directionality(
+                  textDirection: dirOf(LearnPrefs.side.value.l1),
+                  child: Text(js(t['gloss']), textAlign: TextAlign.center, style: langStyle(LearnPrefs.side.value.l1, size: 12.5, weight: FontWeight.w700, color: on ? CN.onAccent : CN.text)),
+                ),
+              Text(js(t['role']).isEmpty ? js(t['pos']) : js(t['role']),
+                  maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: TextStyle(fontSize: 10.5, color: on ? CN.onAccent : CN.textDim)),
+            ]),
+          ),
         ),
       ),
     );

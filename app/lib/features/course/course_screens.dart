@@ -9,8 +9,11 @@
 //   RemedialScreen — the personal mini-course for one cause, re-test with new items, other style when failed
 //   DialectScreen, MyLessonsScreen
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import '../../core/widgets/ja_text.dart';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
@@ -26,6 +29,7 @@ import '../study/srs.dart';
 import 'course_diagnosis.dart';
 import 'course_exercises.dart';
 import 'course_model.dart';
+import 'course_progress.dart';
 import 'course_practice.dart';
 import 'course_remedial.dart';
 import 'course_store.dart';
@@ -120,7 +124,10 @@ class _CourseHomeState extends State<CourseHome> {
     final done = _store?.lessonsDone(widget.side) ?? const {};
     final visible = pack.lessonsFor(maxAge);
     final hidden = pack.lessons.length - visible.length;
-    final next = visible.where((l) => !done.containsKey(l.id)).firstOrNull;
+    final placed = _store?.placement(widget.side);
+    final open = unlockedLessons(visible, done, placementLevel: placed);
+    final next = nextLesson(visible, done, placementLevel: placed);
+    final levelsOk = _store?.levelsPassed(widget.side, mark: kPassMark) ?? const <String>{};
     final rows = <Widget>[
       _Header(pack: pack, side: widget.side, age: age, done: done.length, total: visible.length),
       const SizedBox(height: 12),
@@ -145,14 +152,19 @@ class _CourseHomeState extends State<CourseHome> {
           if (us.isEmpty) continue;
           rows.add(Padding(padding: const EdgeInsets.fromLTRB(4, 8, 4, 4), child: LText(u.title, size: 13, weight: FontWeight.w800, color: CN.textDim)));
           for (final l in us) {
-            rows.add(_LessonTile(lesson: l, score: done[l.id], onTap: () => _openLesson(pack, l, maxAge)));
+            final locked = !open.contains(l.id);
+            rows.add(_LessonTile(lesson: l, score: done[l.id], locked: locked, onTap: locked ? () => _lockedNote(ja) : () => _openLesson(pack, l, maxAge)));
           }
         }
       }
+      final lvOpen = levelExamOpen(lv, maxAge, done);
+      final lvPassed = levelsOk.contains(lv.id);
       rows.add(_ExamButton(
         key: Key('level-exam-${lv.id}'),
-        label: ja ? '${rubyBase(lv.title)}のまとめテスト' : 'آزمون پایان سطح ${lv.id}',
-        onTap: () => _exam(pack, ls, maxAge, kind: 'level', ref: lv.id, title: ja ? '${lv.id} まとめテスト' : 'آزمون سطح ${lv.id}'),
+        label: ja
+            ? '${rubyBase(lv.title)}のまとめテスト${lvPassed ? '（合格《ごうかく》✓）' : lvOpen ? '（70%で合格《ごうかく》）' : '（🔒 レッスンを全部《ぜんぶ》おわらせると開《ひら》きます）'}'
+            : 'آزمون پایان سطح ${lv.id}${lvPassed ? ' (قبول ✓)' : lvOpen ? ' (قبولی با ۷۰٪)' : ' (🔒 بعد از تمام کردن همه‌ی درس‌های این سطح باز می‌شود)'}',
+        onTap: lvOpen ? () => _exam(pack, ls, maxAge, kind: 'level', ref: lv.id, title: ja ? '${lv.id} まとめテスト' : 'آزمون سطح ${lv.id}') : null,
       ));
     }
     rows.add(_ExamButton(
@@ -180,6 +192,10 @@ class _CourseHomeState extends State<CourseHome> {
     rows.add(const SizedBox(height: 90));
     return ListView.builder(padding: cnPagePadding(context, top: 10), itemCount: rows.length, itemBuilder: (_, i) => rows[i]);
   }
+
+  void _lockedNote(bool ja) => ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+        content: LText(ja ? 'このレッスンはまだ閉《し》まっています。前《まえ》のレッスンのテストに合格《ごうかく》すると開《ひら》きます。' : 'این درس هنوز قفل است. با قبولی در امتحان درس قبلی باز می‌شود.', color: CN.onPrimary),
+      ));
 
   void _openLesson(CoursePack pack, CLesson l, int maxAge) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => LessonScreen(pack: pack, lesson: l, side: widget.side, maxAge: maxAge)));
 
@@ -337,9 +353,10 @@ class _LevelHeader extends StatelessWidget {
 }
 
 class _LessonTile extends StatelessWidget {
-  const _LessonTile({required this.lesson, required this.score, required this.onTap});
+  const _LessonTile({required this.lesson, required this.score, required this.onTap, this.locked = false});
   final CLesson lesson;
   final double? score;
+  final bool locked;
   final VoidCallback onTap;
   @override
   Widget build(BuildContext context) {
@@ -347,7 +364,9 @@ class _LessonTile extends StatelessWidget {
     final done = score != null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: PressableCard(
+      child: Opacity(
+        opacity: locked ? 0.55 : 1,
+        child: PressableCard(
         key: Key('lesson-${lesson.id}'),
         onTap: onTap,
         child: Row(children: [
@@ -356,7 +375,11 @@ class _LessonTile extends StatelessWidget {
             height: 36,
             alignment: Alignment.center,
             decoration: BoxDecoration(shape: BoxShape.circle, color: done ? CN.success.withValues(alpha: 0.18) : CN.surfaceHigh),
-            child: done ? Icon(Icons.check_rounded, color: CN.success, size: 20) : Text(ja ? '${lesson.n}' : faDigitsAlways(lesson.n), style: TextStyle(fontWeight: FontWeight.w800, color: CN.textDim)),
+            child: done
+                ? Icon(Icons.check_rounded, color: CN.success, size: 20)
+                : locked
+                    ? Icon(Icons.lock_rounded, key: Key('locked-${lesson.id}'), color: CN.textFaint, size: 18)
+                    : Text(ja ? '${lesson.n}' : faDigitsAlways(lesson.n), style: TextStyle(fontWeight: FontWeight.w800, color: CN.textDim)),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -376,6 +399,7 @@ class _LessonTile extends StatelessWidget {
           if (done) Padding(padding: const EdgeInsetsDirectional.only(start: 6), child: LText(ja ? '${(score! * 100).round()}%' : '${faDigitsAlways((score! * 100).round())}٪', size: 12, color: CN.success)),
         ]),
       ),
+      ),
     );
   }
 }
@@ -383,7 +407,7 @@ class _LessonTile extends StatelessWidget {
 class _ExamButton extends StatelessWidget {
   const _ExamButton({super.key, required this.label, required this.onTap, this.big = false});
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final bool big;
   @override
   Widget build(BuildContext context) => Padding(
@@ -558,41 +582,190 @@ class _LessonScreenState extends State<LessonScreen> {
         ]),
       );
 
-  void _practice() {
-    final ex = ExerciseBuilder(widget.pack, seed: _seed(), maxAge: widget.maxAge).practice(widget.lesson);
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => PracticeScreen(
-        pack: widget.pack,
-        exercises: ex,
-        mode: 'lesson',
-        title: ja ? '練習《れんしゅう》' : 'تمرین',
-        onFinish: (c, r) => Padding(
-          padding: const EdgeInsets.only(top: 14),
-          child: FilledButton(key: const Key('go-quiz'), onPressed: () => Navigator.of(c).pushReplacement(MaterialPageRoute<void>(builder: (_) => _quizScreen())), child: LText(ja ? 'まとめテストへ' : 'آزمون پایان درس', color: CN.onPrimary)),
+  /// A new word, then the lesson's own sentence(s) that use it.
+  List<Widget> _wordWithUse(CItem w) {
+    final uses = sentencesUsing(widget.lesson, w).take(2).toList();
+    return [
+      _word(w),
+      for (final s in uses)
+        Padding(
+          padding: const EdgeInsetsDirectional.only(start: 18, bottom: 10),
+          child: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: CN.surfaceHigh.withValues(alpha: 0.5)),
+            child: Row(children: [
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [TText(text: s.text, latin: s.latin, size: 15), LText(s.meaning, size: 12, color: CN.textDim)])),
+              TSpeak(s.text, size: 28),
+            ]),
+          ),
         ),
-      ),
-    ));
+    ];
+  }
+
+  /// Word-by-word table of a sentence from its recorded tokens (Japanese: surface + romaji from the pack; Persian:
+  /// the words with the pack's Latin split only when it has exactly one Latin word per Persian word).
+  Widget _breakdown(CItem s) {
+    final toks = s.tokens;
+    final cells = <(String, String)>[];
+    if (toks.isNotEmpty && toks.first is List) {
+      for (final t in toks) {
+        final l = t as List;
+        final surf = l[0] as String;
+        if (RegExp(r'^[。、！？「」…〜.,!?]+$').hasMatch(surf)) continue;
+        cells.add((surf, l.length > 1 ? '${l[1]}' : ''));
+      }
+    } else {
+      final fa = [for (final t in toks) '$t'];
+      final lat = s.latin.split(RegExp(r'\s+')).where((x) => x.isNotEmpty).toList();
+      for (var i = 0; i < fa.length; i++) {
+        cells.add((fa[i], lat.length == fa.length ? lat[i] : ''));
+      }
+    }
+    if (cells.length < 2) return const SizedBox.shrink();
+    return Padding(
+      key: Key('breakdown-${s.id}'),
+      padding: const EdgeInsets.only(top: 6),
+      child: Wrap(spacing: 6, runSpacing: 6, children: [
+        for (final (t, r) in cells)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.line)),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(t, style: widget.pack.ja ? JaText.style(size: 15, weight: FontWeight.w700) : const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+              if (r.isNotEmpty) Text(r, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 10.5, color: CN.textDim, fontStyle: FontStyle.italic)),
+            ]),
+          ),
+      ]),
+    );
+  }
+
+  Widget _mistake(Map<String, dynamic> e) {
+    final w = (e['wrong'] as Map?)?.cast<String, dynamic>();
+    final r = (e['right'] as Map?)?.cast<String, dynamic>();
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (w != null)
+        Row(children: [
+          Icon(Icons.close_rounded, color: CN.errorText, size: 20),
+          const SizedBox(width: 6),
+          Expanded(child: TText(text: w['t'] as String, latin: w['r'] as String?, size: 16)),
+        ]),
+      if (r != null)
+        Row(children: [
+          Icon(Icons.check_rounded, color: CN.success, size: 20),
+          const SizedBox(width: 6),
+          Expanded(child: TText(text: r['t'] as String, latin: r['r'] as String?, size: 16)),
+          TSpeak(r['t'] as String, size: 28),
+        ]),
+      if ((e['why'] as String? ?? '').isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4, bottom: 6), child: LText(e['why'] as String, size: 13, color: CN.textDim)),
+    ]);
+  }
+
+  CourseStore? get _store => CourseStore.instanceOrNull;
+  int get _stageNow => _store?.stage(widget.side, widget.lesson.id) ?? 0;
+  bool get _passed => _store?.lessonsDone(widget.side).containsKey(widget.lesson.id) ?? false;
+
+  String _roundTitle(int r) => switch (r) {
+        1 => ja ? '練習《れんしゅう》1：言葉《ことば》' : 'تمرین ۱: واژه‌ها',
+        2 => ja ? '練習《れんしゅう》2：文《ぶん》' : 'تمرین ۲: جمله‌ها',
+        _ => ja ? '練習《れんしゅう》3：作《つく》る・話《はな》す' : 'تمرین ۳: ساختن و گفتن',
+      };
+
+  /// «آموزش را خواندم» → stage learned, then practice round 1.
+  void _learnedThenPractice() {
+    _store?.setStage(widget.side, widget.lesson.id, LessonStage.learned);
+    _round(1);
+  }
+
+  void _round(int r) => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => _roundScreen(r))).then((_) {
+        if (mounted) setState(() {});
+      });
+
+  /// Round [r] as a page (used when one round leads to the next).
+  Widget _roundScreen(int r) => PracticeScreen(
+        pack: widget.pack,
+        exercises: ExerciseBuilder(widget.pack, seed: _seed(), maxAge: widget.maxAge).practiceRound(widget.lesson, r),
+        mode: 'lesson',
+        title: _roundTitle(r),
+        onFinish: (c, res) {
+          _store?.setStage(widget.side, widget.lesson.id, LessonStage.afterRound(r));
+          final last = r >= ExerciseBuilder.practiceRounds;
+          return Padding(
+            padding: const EdgeInsets.only(top: 14),
+            child: FilledButton(
+              key: Key(last ? 'go-quiz' : 'go-round-${r + 1}'),
+              onPressed: () => Navigator.of(c).pushReplacement(MaterialPageRoute<void>(builder: (_) => last ? _quizScreen() : _roundScreen(r + 1))),
+              child: LText(last ? (ja ? 'テストへ（70%で合格《ごうかく》）' : 'برو به امتحان (قبولی با ۷۰٪)') : _roundTitle(r + 1), color: CN.onPrimary),
+            ),
+          );
+        },
+      );
+
+  void _exam() => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => _quizScreen())).then((_) {
+        if (mounted) setState(() {});
+      });
+
+  /// The next step for the bottom button.
+  (String, VoidCallback) _nextStep() {
+    final st = _stageNow;
+    if (st < LessonStage.learned) return (ja ? '読《よ》みおわった → 練習《れんしゅう》1へ' : 'آموزش را خواندم ← تمرین ۱', _learnedThenPractice);
+    for (var r = 1; r <= ExerciseBuilder.practiceRounds; r++) {
+      if (st < LessonStage.afterRound(r)) return (_roundTitle(r), () => _round(r));
+    }
+    return (_passed ? (ja ? 'テストをもう一度《いちど》' : 'امتحان دوباره') : (ja ? 'テスト（70%で合格《ごうかく》）' : 'امتحان درس (قبولی با ۷۰٪)'), _exam);
+  }
+
+  Widget _stages() {
+    final st = _stageNow;
+    final passed = _passed;
+    Widget chip(String label, {required bool done, required bool open, VoidCallback? onTap, required String k}) => ActionChip(
+          key: Key('stage-$k'),
+          avatar: Icon(done ? Icons.check_circle_rounded : open ? Icons.play_circle_rounded : Icons.lock_rounded, size: 18, color: done ? CN.success : open ? CN.accent : CN.textFaint),
+          label: LText(label, size: 12.5, weight: FontWeight.w800, color: open || done ? null : CN.textFaint),
+          onPressed: open || done ? onTap : null,
+        );
+    return Container(
+      key: const Key('lesson-stages'),
+      margin: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.all(12),
+      decoration: CN.card(),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        LText(ja ? 'このレッスンの流《なが》れ' : 'مراحل این درس', size: 13.5, weight: FontWeight.w900, color: CN.accentText),
+        const SizedBox(height: 6),
+        Wrap(spacing: 6, runSpacing: 6, children: [
+          chip(ja ? '学《まな》ぶ' : 'آموزش', done: st >= LessonStage.learned, open: true, k: 'learn', onTap: () {}),
+          for (var r = 1; r <= ExerciseBuilder.practiceRounds; r++)
+            chip(ja ? '練習《れんしゅう》$r' : 'تمرین ${faDigitsAlways(r)}', done: st >= LessonStage.afterRound(r), open: LessonStage.roundOpen(st, r), k: 'round$r', onTap: () => _round(r)),
+          chip(ja ? 'テスト' : 'امتحان', done: passed, open: LessonStage.examOpen(st, passed: passed), k: 'exam', onTap: _exam),
+        ]),
+        const SizedBox(height: 4),
+        LText(
+          ja ? 'テストで70%以上《いじょう》とると合格《ごうかく》。合格《ごうかく》すると次《つぎ》のレッスンが開《ひら》きます。何度《なんど》でもやり直《なお》せます。' : 'با ۷۰٪ یا بیشتر در امتحان قبول می‌شوید و درس بعدی باز می‌شود. هر چند بار بخواهید می‌توانید دوباره امتحان بدهید.',
+          size: 11.5,
+          color: CN.textFaint,
+        ),
+      ]),
+    );
   }
 
   Widget _quizScreen() {
-    final ex = ExerciseBuilder(widget.pack, seed: _seed(), maxAge: widget.maxAge, mode: 'quiz').quiz(widget.lesson);
+    final ex = ExerciseBuilder(widget.pack, seed: _seed(), maxAge: widget.maxAge, mode: 'quiz').lessonExam(widget.lesson);
     return PracticeScreen(
       pack: widget.pack,
       exercises: ex,
       mode: 'quiz',
-      title: ja ? 'まとめテスト' : 'آزمون درس',
+      title: ja ? 'レッスンのテスト' : 'امتحان درس',
       onFinish: (c, r) {
         final ok = r.where((x) => x.$2).length;
         final ratio = r.isEmpty ? 0.0 : ok / r.length;
         CourseStore.instanceOrNull?.addExam(widget.side, 'quiz', widget.lesson.id, ok, r.length);
-        if (ratio >= 0.7) {
+        if (ratio >= kPassMark) {
           CourseStore.instanceOrNull?.markLesson(widget.side, widget.lesson.id, ratio);
           unawaited(SrsStore.open().then((s) {
             for (final w in widget.lesson.words) {
               s.add(lang: widget.pack.target, front: w.text, reading: w.kana, latin: w.latin, meaning: plainRuby(w.meaning), source: 'course');
             }
           }).catchError((_) {}));
-          return Padding(padding: const EdgeInsets.only(top: 14), child: GoldNote(text: plainRuby(ja ? '合格《ごうかく》！このレッスンの言葉《ことば》を復習《ふくしゅう》カードに入《い》れました。' : 'قبول! واژه‌های این درس به کارت‌های مرور فاصله‌دار اضافه شدند.')));
+          return Padding(padding: const EdgeInsets.only(top: 14), child: GoldNote(text: plainRuby(ja ? '合格《ごうかく》！（${(ratio * 100).round()}%）次《つぎ》のレッスンが開《ひら》きました。このレッスンの言葉《ことば》は復習《ふくしゅう》カードに入《い》れました。' : 'قبول! (${faDigitsAlways((ratio * 100).round())}٪) درس بعدی باز شد. واژه‌های این درس به کارت‌های مرور اضافه شدند.')));
         }
         // weak: more practice on what went wrong, with other exercise types (not the same questions)
         final wrongItems = [for (final x in r) if (!x.$2) ?x.$1.item];
@@ -605,7 +778,7 @@ class _LessonScreenState extends State<LessonScreen> {
         return Padding(
           padding: const EdgeInsets.only(top: 14),
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            GoldNote(text: plainRuby(ja ? 'もう少《すこ》し練習《れんしゅう》しましょう。まちがえたところを、ちがう形《かたち》の問題《もんだい》でくり返《かえ》します。' : 'کمی تمرین بیشتر لازم است. اشتباه‌ها را با نوع دیگری از سؤال دوباره تمرین می‌کنیم.')),
+            GoldNote(text: plainRuby(ja ? 'まだ合格《ごうかく》ではありません（${(ratio * 100).round()}%、合格《ごうかく》は70%）。まちがえたところを練習《れんしゅう》してから、もう一度《いちど》テストを受《う》けてください。' : 'هنوز قبول نشدید (${faDigitsAlways((ratio * 100).round())}٪؛ قبولی ۷۰٪). اشتباه‌ها را تمرین کنید و دوباره امتحان بدهید.')),
             const SizedBox(height: 8),
             FilledButton(
               key: const Key('more-practice'),
@@ -629,12 +802,36 @@ class _LessonScreenState extends State<LessonScreen> {
       body: ListView(padding: cnPagePadding(context, top: 12), children: [
         LText(l.goal, size: 14, weight: FontWeight.w700, color: CN.textDim),
         const SizedBox(height: 10),
-        _section(ja ? '説明《せつめい》' : 'توضیح', Icons.lightbulb_rounded, [for (final x in l.explain) Padding(padding: const EdgeInsets.only(bottom: 6), child: LText(x, size: 14))], key: const Key('lesson-explain')),
-        _section(ja ? '新《あたら》しい言葉《ことば》' : 'واژه‌های تازه', Icons.translate_rounded, [for (final w in l.words) _word(w), const SynthNote()], key: const Key('lesson-words')),
-        _section(ja ? '例文《れいぶん》' : 'مثال‌ها', Icons.format_quote_rounded, [for (final s in l.sentences) _sentence(s)]),
-        _section(ja ? '文法《ぶんぽう》' : 'دستور زبان', Icons.account_tree_rounded, [
+        _stages(),
+        _section(ja ? 'ステップ1：説明《せつめい》' : 'قدم ۱: توضیح', Icons.lightbulb_rounded, [
+          for (final (i, x) in l.explain.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Container(
+                  width: 24,
+                  height: 24,
+                  margin: const EdgeInsetsDirectional.only(end: 8, top: 2),
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(shape: BoxShape.circle, color: CN.accent.withValues(alpha: 0.18)),
+                  child: Text(ja ? '${i + 1}' : faDigitsAlways(i + 1), style: TextStyle(fontSize: 12, fontWeight: FontWeight.w900, color: CN.accentText)),
+                ),
+                Expanded(child: LText(x, size: 14)),
+              ]),
+            ),
+        ], key: const Key('lesson-explain')),
+        _section(ja ? 'ステップ2：新《あたら》しい言葉《ことば》と使《つか》い方《かた》' : 'قدم ۲: واژه‌های تازه و کاربردشان', Icons.translate_rounded, [for (final w in l.words) ..._wordWithUse(w), const SynthNote()], key: const Key('lesson-words')),
+        _section(ja ? 'ステップ3：例文《れいぶん》を一語《いちご》ずつ' : 'قدم ۳: مثال‌ها، کلمه به کلمه', Icons.format_quote_rounded, [for (final s in l.sentences) ...[_sentence(s), _breakdown(s), const SizedBox(height: 10)]], key: const Key('lesson-sentences')),
+        _section(ja ? 'ステップ4：文法《ぶんぽう》' : 'قدم ۴: دستور زبان', Icons.account_tree_rounded, [
           for (final g in l.grammar) ...[LText(g['title'] as String, size: 14.5, weight: FontWeight.w800), Padding(padding: const EdgeInsets.only(bottom: 8, top: 2), child: LText(g['text'] as String, size: 13.5))],
+          if (l.sentences.isNotEmpty) ...[
+            LText(ja ? 'このレッスンの例《れい》：' : 'نمونه در همین درس:', size: 12.5, weight: FontWeight.w800, color: CN.textDim),
+            for (final s in l.sentences.take(2)) Padding(padding: const EdgeInsets.only(top: 4), child: TText(text: s.text, latin: s.latin, size: 16)),
+          ],
         ]),
+        if (l.errors.isNotEmpty)
+          _section(ja ? 'ステップ5：よくあるまちがい' : 'قدم ۵: اشتباه رایج', Icons.rule_rounded, [for (final e in l.errors) _mistake(e)], key: const Key('lesson-mistakes')),
+        _MoreExamples(pack: widget.pack, lesson: l, maxAge: widget.maxAge),
         if (l.dialogue.isNotEmpty)
           _section(ja ? '会話《かいわ》' : 'گفت‌وگو', Icons.forum_rounded, [
             for (final d in l.dialogue)
@@ -665,7 +862,10 @@ class _LessonScreenState extends State<LessonScreen> {
         top: false,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
-          child: FilledButton.icon(key: const Key('start-practice'), onPressed: _practice, icon: const Icon(Icons.fitness_center_rounded), label: LText(ja ? '練習《れんしゅう》をはじめる' : 'شروع تمرین', color: CN.onPrimary, weight: FontWeight.w800)),
+          child: Builder(builder: (context) {
+            final (label, go) = _nextStep();
+            return FilledButton.icon(key: const Key('start-practice'), onPressed: go, icon: const Icon(Icons.fitness_center_rounded), label: LText(label, color: CN.onPrimary, weight: FontWeight.w800));
+          }),
         ),
       ),
     );
@@ -1269,6 +1469,71 @@ class _CourseAgeTileState extends State<CourseAgeTile> {
         final v = await showAgeGate(context, side);
         if (v != null) await CourseAge.set(side, v);
         if (mounted) setState(() {});
+      },
+    );
+  }
+}
+
+
+/// «مثال‌های بیشتر / もっと例文《れいぶん》»: more sentences with this lesson's words, from the app's other sourced content and
+/// the course's other lessons (course_progress.dart ExamplePool). Each keeps its recorded reading, meaning and source.
+class _MoreExamples extends StatelessWidget {
+  const _MoreExamples({required this.pack, required this.lesson, required this.maxAge});
+  final CoursePack pack;
+  final CLesson lesson;
+  final int maxAge;
+
+  static final Map<String, Future<ExamplePool>> _pools = {};
+
+  static Future<ExamplePool> _pool(CoursePack pack, int maxAge) => _pools.putIfAbsent('${pack.target}.$maxAge.${LearnPacks.revision.value}', () async {
+        ExamplePool ext;
+        try {
+          final raw = await rootBundle.loadString(pack.ja ? 'assets/content/grammar.json' : 'assets/content/fa_phrases.json');
+          final j = jsonDecode(raw) as Map<String, dynamic>;
+          ext = pack.ja ? ExamplePool.fromGrammar(j) : ExamplePool.fromPhrases(j);
+        } catch (_) {
+          ext = ExamplePool(const []);
+        }
+        return ExamplePool.merge([ext, ExamplePool.fromCourse(pack, maxAge: maxAge)]);
+      });
+
+  @override
+  Widget build(BuildContext context) {
+    final ja = courseJa(context);
+    return FutureBuilder<ExamplePool>(
+      future: _pool(pack, maxAge),
+      builder: (context, snap) {
+        final more = snap.data?.forLesson(lesson, ja: pack.ja) ?? const <MoreExample>[];
+        if (more.isEmpty) return const SizedBox.shrink();
+        return Container(
+          key: const Key('lesson-more-examples'),
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(14),
+          decoration: CN.card(),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Row(children: [
+              Icon(Icons.library_books_rounded, size: 18, color: CN.accent),
+              const SizedBox(width: 6),
+              Expanded(child: LText(ja ? 'ステップ6：もっと例文《れいぶん》' : 'قدم ۶: مثال‌های بیشتر', size: 15, weight: FontWeight.w900, color: CN.accentText)),
+            ]),
+            const SizedBox(height: 8),
+            for (final e in more)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      LText('«${e.word}»', size: 11.5, weight: FontWeight.w800, color: CN.accentText),
+                      TText(text: e.text, latin: e.latin, size: 16),
+                      LText(e.meaning, size: 12.5, color: CN.textDim),
+                      Directionality(textDirection: TextDirection.ltr, child: Text(e.source, style: TextStyle(fontSize: 10, color: CN.textFaint))),
+                    ]),
+                  ),
+                  TSpeak(e.text, size: 28),
+                ]),
+              ),
+          ]),
+        );
       },
     );
   }

@@ -28,7 +28,7 @@ import { CRUDE_EXAMPLES, newMasks, UNCENSORED_RULE } from "./uncensored";
 import { sha256Hex } from "./util";
 
 /** Bump when a learn prompt/shape changes (invalidates the KV cache of these features only). */
-export const LEARN_VERSION = "l3";
+export const LEARN_VERSION = "l4";
 export const LEARN_FEATURES = ["split", "deep", "tone", "dna", "finglish"] as const;
 export type LearnFeature = (typeof LEARN_FEATURES)[number];
 export type Lang = "ja" | "fa";
@@ -309,6 +309,7 @@ RULES
 - "text": the ${L_NAME[out]} sentence in that register. ${out === "fa" ? '"finglish": its Finglish.' : '"finglish": "" (Japanese readings are computed by the app; never write kana or romaji).'}
 - "explanation": in ${L_NAME[i.learner]}, who would say it to whom and how it feels (1–2 short sentences, plain words, no jargon).
 - "meaning_shift": in ${L_NAME[i.learner]}, what changes in meaning, attitude or relationship compared with "base" (1 short plain sentence).
+- "translation": an exact, faithful translation of "text" into ${L_NAME[i.learner]} that carries the SAME tone and nuance (an honorific variant sounds respectful in ${L_NAME[i.learner]}, a humble one sounds humble, a rude one is just as rude with real swear words; never softened, masked or summarised).
 - "frequency": honest real-life frequency of that exact phrasing: "very_common", "common" or "rare".
 
 REGISTERS
@@ -316,7 +317,7 @@ ${regs.map((r) => `- ${r.id}: ${r.hint}`).join("\n")}`;
   const user = `<<<SENTENCE\n${i.text}\nSENTENCE>>>
 
 Return ONLY one JSON object:
-{"base":"...","base_finglish":"...","variants":[{"register":"${regs.map((r) => r.id).join("|")}","text":"...","finglish":"...","explanation":"...","meaning_shift":"...","frequency":"very_common|common|rare"}]}`;
+{"base":"...","base_finglish":"...","variants":[{"register":"${regs.map((r) => r.id).join("|")}","text":"...","finglish":"...","explanation":"...","meaning_shift":"...","translation":"...","frequency":"very_common|common|rare"}]}`;
   const S = { type: "STRING" };
   const schema = {
     type: "OBJECT",
@@ -326,8 +327,8 @@ Return ONLY one JSON object:
         type: "ARRAY",
         items: {
           type: "OBJECT",
-          properties: { register: { type: "STRING", enum: regs.map((r) => r.id) }, text: S, finglish: S, explanation: S, meaning_shift: S, frequency: { type: "STRING", enum: ["very_common", "common", "rare"] } },
-          required: ["register", "text", "finglish", "explanation", "meaning_shift", "frequency"],
+          properties: { register: { type: "STRING", enum: regs.map((r) => r.id) }, text: S, finglish: S, explanation: S, meaning_shift: S, translation: S, frequency: { type: "STRING", enum: ["very_common", "common", "rare"] } },
+          required: ["register", "text", "finglish", "explanation", "meaning_shift", "translation", "frequency"],
         },
       },
     },
@@ -554,6 +555,7 @@ export function parseTone(i: LearnInput, text: string) {
       finglish: out === "fa" ? checkedFinglish(t, (v as any)?.finglish) : null,
       explanation: faStr((v as any)?.explanation, ex),
       meaning_shift: faStr((v as any)?.meaning_shift, ex),
+      translation: faStr((v as any)?.translation, ex),
       frequency: ["very_common", "common", "rare"].includes(asString((v as any)?.frequency)) ? asString((v as any)?.frequency) : "rare",
     });
   }

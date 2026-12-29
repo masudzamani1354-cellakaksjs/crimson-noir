@@ -234,6 +234,79 @@ class ExerciseBuilder {
   /// End-of-lesson quiz: harder types, new random items.
   List<Exercise> quiz(CLesson l) => [for (final t in _quizPlan) ?make(t, l)];
 
+  /// Number of practice rounds before a lesson's exam (stage plan: learn → rounds 1..3 → exam).
+  static const int practiceRounds = 3;
+
+  /// Practice round [round] (1-based) of a lesson, every question built only from the lesson's own items:
+  ///  1 «واژه‌ها / 言葉» — each word met once with a recognition type (meaning, picture, listening), plus matching;
+  ///  2 «جمله‌ها / 文» — each sentence twice with two different sentence types;
+  ///  3 «ساختن و گفتن / 作る・話す» — spot the mistake, type readings, dialogue, build, speak, politeness level.
+  List<Exercise> practiceRound(CLesson l, int round, {bool speech = true}) {
+    final out = <Exercise>[];
+    final seen = <String>{};
+    void add(Exercise? e) {
+      if (e == null) return;
+      final k = '${e.type.name}:${e.item?.id ?? e.id}';
+      if (seen.add(k)) out.add(e);
+    }
+
+    switch (round) {
+      case 1:
+        const types = [ExType.pickMeaning, ExType.picture, ExType.listenWord, ExType.pickWord];
+        for (final (i, w) in l.words.indexed) {
+          final t = types[i % types.length];
+          add(t == ExType.picture && w.image == null ? make(ExType.pickMeaning, l, it: w) : make(t, l, it: w));
+        }
+        add(make(ExType.match, l));
+      case 2:
+        const types = [ExType.translateFrom, ExType.fillBlank, ExType.wordOrder, ExType.listenMeaning, ExType.translateTo];
+        for (final (i, sn) in l.sentences.indexed) {
+          add(make(types[(2 * i) % types.length], l, it: sn));
+          add(make(types[(2 * i + 1) % types.length], l, it: sn));
+        }
+      default:
+        add(make(ExType.spotError, l));
+        final readable = l.words.take(3).toList();
+        for (final w in readable) {
+          add(make(ExType.typeReading, l, it: w));
+        }
+        add(make(ExType.dialogueReply, l));
+        add(make(ExType.buildSentence, l));
+        if (speech) add(make(ExType.speak, l));
+        add(make(ExType.register, l));
+        if (l.sentences.isNotEmpty) add(make(ExType.translateTo, l, it: l.sentences.last));
+    }
+    return out;
+  }
+
+  /// A lesson's exam: the quiz types plus one question per word not asked yet, at least [min] questions where the
+  /// lesson has enough content; pass mark [kPassMark].
+  List<Exercise> lessonExam(CLesson l, {int min = 12}) {
+    final out = <Exercise>[];
+    final seen = <String>{};
+    void add(Exercise? e) {
+      if (e == null) return;
+      if (seen.add('${e.type.name}:${e.item?.id ?? e.id}')) out.add(e);
+    }
+
+    for (final t in _quizPlan) {
+      add(make(t, l));
+    }
+    final asked = {for (final e in out) e.item?.id};
+    for (final w in l.words.where((w) => !asked.contains(w.id))) {
+      add(make(rnd.pick(const [ExType.pickMeaning, ExType.pickWord, ExType.listenWord]), l, it: w));
+    }
+    var guard = 0;
+    while (out.length < min && guard++ < 40) {
+      if (guard.isEven && l.sentences.isNotEmpty) {
+        add(make(rnd.pick(const [ExType.translateFrom, ExType.translateTo, ExType.fillBlank, ExType.listenMeaning, ExType.wordOrder]), l, it: rnd.pick(l.sentences)));
+      } else {
+        add(make(rnd.pick(const [ExType.pickMeaning, ExType.pickWord, ExType.listenWord, ExType.typeReading]), l, it: rnd.pick(l.words)));
+      }
+    }
+    return out;
+  }
+
   /// A level exam (or the final exam with all levels): [n] questions spread over the lessons the age allows.
   List<Exercise> exam(List<CLesson> lessons, {int n = 30}) {
     final ls = lessons.where((l) => l.age <= maxAge).toList();
