@@ -1,0 +1,131 @@
+# Persian conversations, level C1 (fa87–fa91). Japanese-speaker side; Iranians speak to the learner. Irony and humour,
+# advanced taarof (real offer or politeness?), idiomatic compound verbs, soft disagreement, discourse markers.
+# Written for the app (AI) unless a line carries src:.
+
+= fa87
+roles: F=ir_friend F2=ir_friend2 T=jp_res
+@ 友達{ともだち}の家{いえ}、料理{りょうり}の失敗{しっぱい}
+F: بفرمایین، شام آماده‌ست! | befarmāyin, shām āmāde-st! | どうぞ、晩{ばん}ごはんできたよ！
+F2: وای، برنج‌ها سوخته! دستت درد نکنه واقعاً! | vāy, berenj-hā sukhte! dastet dard nakone vāghe'an! | うわ、ごはんが焦{こ}げてる！本当{ほんとう}に「ありがとう」ね！
+T: چرا تشکر می‌کنی؟ برنج که سوخته. | cherā tashakkor mikoni? berenj ke sukhte. | どうしてお礼{れい}を言{い}うの？ごはん焦{こ}げてるのに。
+F2: ها ها! طعنه زدم. یعنی «چه خرابکاری‌ای!» | hā hā! ta'ne zadam. ya'ni «che kharābkāri'i!» | あはは！皮肉{ひにく}だよ。「なんて失敗{しっぱい}！」って意味{いみ}。
+F: عجب! به جای کمک، مسخره می‌کنی؟ | ajab! be jā-ye komak, maskhare mikoni? | なんだよ！手伝{てつだ}うかわりにからかうの？
+T: «عجب» اینجا یعنی تعجب یا عصبانیت؟ | «ajab» injā ya'ni ta'ajjob yā asabāniyat? | ここの「アジャブ」は驚{おどろ}き、それとも怒{いか}り？
+F2: هر دو! بستگی به لحن داره. «عجب غذایی!» می‌تونه تعریف باشه یا مسخره. | har do! bastegi be lahn dāre. «ajab ghazāyi!» mitune ta'rif bāshe yā maskhare. | 両方{りょうほう}！言{い}い方{かた}による。「なんて料理{りょうり}！」はほめ言葉{ことば}にも、からかいにもなる。
+T: پس باید به صدا گوش کنم، نه فقط به کلمه. | pas bāyad be sedā gush konam, na faghat be kalame. | じゃあ、言葉{ことば}だけじゃなくて声{こえ}の調子{ちょうし}を聞{き}かないといけないんだね。
+F: دقیقاً. حالا ته‌دیگ رو امتحان کن. | daghighan. hālā tahdig ro emtehān kon. | そのとおり。じゃあ、おこげを食{た}べてみて。
+T: اوم... این خیلی خوشمزه‌ست! جدی می‌گم. | um... in kheyli khoshmaze-st! jeddi migam. | うーん…これ、すごくおいしい！本気{ほんき}だよ。
+F2: آره، ته‌دیگ سوخته بهترین قسمته! چه خوب که سوزوندی! | āre, tahdig-e sukhte behtarin ghesmate! che khub ke suzundi! | そう、焦{こ}げたおこげがいちばんおいしい！焦{こ}がしてくれてよかった！
+T: این «چه خوب» جدیه یا طعنه؟ | in «che khub» jeddiye yā ta'ne? | この「チェ・フーブ」は本気{ほんき}？皮肉{ひにく}？
+F2: این‌بار جدی! ها ها. | in-bār jeddi! hā hā. | 今度{こんど}は本気{ほんき}！あはは。
+F: شما دو تا دارین منو دیوونه می‌کنین! | shomā do tā dārin mano divune mikonin! | 二人{ふたり}とも、私{わたし}をおかしくさせる気{き}！
+T: ژاپنی‌ها هم طعنه دارن، ولی کمتر مستقیم. | zhāponi-hā ham ta'ne dāran, vali kamtar mostaghim. | 日本人{にほんじん}にも皮肉{ひにく}はあるけど、もっと遠回{とおまわ}しかな。
+F2: مثلاً چی می‌گن؟ | masalan chi migan? | たとえば何{なん}て言{い}うの？
+T: مثلاً به مهمونی که خیلی مونده می‌گن «چای دیگه‌ای میل دارین؟» یعنی «وقت رفتنه». | masalan be mehmuni ke kheyli munde migan «chāy-e digei meyl dārin?» ya'ni «vaght-e raftane». | たとえば、長居{ながい}したお客{きゃく}さんに「お茶{ちゃ}をもう一杯{いっぱい}いかが？」と言{い}うと「そろそろお帰{かえ}りを」って意味{いみ}になることがある。
+F: وای، ما ایرانی‌ها اگه اینو بشنویم، تا صبح می‌مونیم! | vāy, mā irāni-hā age ino beshnavim, tā sobh mimunim! | うわあ、イラン人{じん}がそれを聞{き}いたら、朝{あさ}まで居座{いすわ}るよ！
+F2: ها ها، دقیقاً! عجب فرهنگ جالبی! | hā hā, daghighan! ajab farhang-e jālebi! | あはは、ほんとに！なんておもしろい文化{ぶんか}！
+T: این «عجب» تعریف بود دیگه، نه؟ | in «ajab» ta'rif bud dige, na? | この「アジャブ」はほめ言葉{ことば}だよね？
+! 2 «دستت درد نکنه» ふつうは心{こころ}からの「ありがとう」ですが、失敗{しっぱい}を見{み}て言{い}うと皮肉{ひにく}（⟪طعنه|ta'ne⟫）になります。決{き}め手{て}は声{こえ}の調子{ちょうし}と場面{ばめん}です。
+! 5 «عجب» ⟪عجب|ajab⟫ は驚{おどろ}き・感心{かんしん}・いらだちのどれにもなる言葉{ことば}。⟪عجب غذایی!|ajab ghazāyi!⟫ がほめ言葉{ことば}かからかいかは、言{い}い方{かた}で決{き}まります。
+
+= fa88
+roles: H=ir_host S=ir_shop T=jp_res
+@ 友人{ゆうじん}の家{いえ}の玄関{げんかん}、帰{かえ}りぎわ
+H: کجا؟ حالا زوده! شام بمونین. | kojā? hālā zude! shām bemunin. | どこ行{い}くの？まだ早{はや}いよ！晩{ばん}ごはん食{た}べていって。
+T: نه، ممنون، مزاحم نمی‌شم. | na, mamnun, mozāhem nemisham. | いえ、ありがとうございます、おじゃまはしません。
+H: تعارف نکنین! جدی می‌گم، قورمه‌سبزی بار گذاشتم. | ta'ārof nakonin! jeddi migam, ghorme-sabzi bār gozāshtam. | 遠慮{えんりょ}しないで！本気{ほんき}だよ、ゴルメサブズィーを煮込{にこ}んでるんだ。
+T: (به خودش) «قورمه‌سبزی بار گذاشتم»... این جزئیات یعنی جدیه. | (be khodesh) «ghorme-sabzi bār gozāshtam»... in joz'iyāt ya'ni jeddiye. | （心{こころ}の中{なか}で）「ゴルメサブズィーを煮込{にこ}んでる」…ここまで具体的{ぐたいてき}なら本気{ほんき}だ。
+T: باشه، اگه زحمتی نیست، می‌مونم. | bāshe, age zahmati nist, mimunam. | では、ご迷惑{めいわく}でなければ、いただいていきます。
+H: چه زحمتی؟ قدمتون روی چشم! | che zahmati? ghadametun ru-ye cheshm! | 迷惑{めいわく}なんて！大歓迎{だいかんげい}だよ！
+@ 翌日{よくじつ}、陶器{とうき}の店{みせ}
+T: این کاسه چنده؟ | in kāse chande? | この器{うつわ}はいくらですか。
+S: قابل نداره، مال خودتون. | ghābel nadāre, māl-e khodetun. | お代{だい}はけっこうです、差{さ}し上{あ}げます。
+T: نه، خواهش می‌کنم، قیمتش رو بگین. | na, khāhesh mikonam, gheymatesh ro begin. | いえいえ、お願{ねが}いです、値段{ねだん}を教{おし}えてください。
+S: گفتم که، قابل شما رو نداره. | goftam ke, ghābel-e shomā ro nadāre. | 言{い}ったでしょう、たいしたものじゃありませんから。
+T: لطف دارین. ولی جدی، چقدر تقدیم کنم؟ | lotf dārin. vali jeddi, cheghadr taghdim konam? | ご親切{しんせつ}に。でも本当{ほんとう}に、おいくらお渡{わた}しすれば？
+S: حالا که اصرار دارین، سیصد هزار تومن. | hālā ke esrār dārin, sisad hezār toman. | そこまでおっしゃるなら、三十万{さんじゅうまん}トマーンです。
+T: (به خودش) دیدی؟ این تعارف بود، اون دعوت دیشب واقعی. | (be khodesh) didi? in ta'ārof bud, un da'vat-e dishab vāghe'i. | （心{こころ}の中{なか}で）ほらね？こっちはタアーロフで、昨夜{ゆうべ}の招待{しょうたい}は本物{ほんもの}だった。
+S: بفرمایین، کادوش هم کردم. | befarmāyin, kādosh ham kardam. | どうぞ、包装{ほうそう}もしておきました。
+T: دستتون درد نکنه. حساب کتابمون صاف؟ | dastetun dard nakone. hesāb-ketābemun sāf? | ありがとうございます。これで精算{せいさん}は済{す}みましたか。
+S: صافِ صاف. قدمتون روی چشم، باز تشریف بیارین. | sāf-e sāf. ghadametun ru-ye cheshm, bāz tashrif biyārin. | きっちり済{す}みました。またのお越{こ}しをお待{ま}ちしています。
+T: حتماً. خدا نگهدار. | hatman. khodā negahdār. | ぜひ。さようなら。
+S: به سلامت. | be salāmat. | お気{き}をつけて。
+! 4 «جزئیات» 本気{ほんき}の誘{さそ}いには具体的{ぐたいてき}な内容{ないよう}（料理{りょうり}の名前{なまえ}、時間{じかん}、何度{なんど}もくり返{かえ}す）があることが多{おお}いです。決{き}まり文句{もんく}だけなら、たいていタアーロフです。
+! 8 «قابل نداره» 店{みせ}の ⟪قابل نداره|ghābel nadāre⟫ は丁寧{ていねい}さの表現{ひょうげん}で、本当{ほんとう}にただという意味{いみ}ではありません。⟪حالا که اصرار دارین|hālā ke esrār dārin⟫（そこまでおっしゃるなら）が出{で}たら、本当{ほんとう}の値段{ねだん}が続{つづ}きます。
+
+= fa89
+roles: F=ir_friend T=jp_stu F2=ir_friend2
+@ 大学{だいがく}のサークル室{しつ}
+F: هاروکا، از دیروز ناراحتی؟ حرف رضا رو به دل گرفتی؟ | hārukā, az diruz nārāhati? harf-e rezā ro be del gerefti? | ハルカ、昨日{きのう}から元気{げんき}ないね。レザーの言葉{ことば}を根{ね}に持{も}ってるの？
+T: یه کم. گفت فارسیم «بامزه‌ست». | ye kam. goft fārsim «bā-maze-st». | 少{すこ}し。私{わたし}のペルシア語{ご}が「おもしろい」って言{い}われた。
+F: بابا، اون همیشه سر به سر همه می‌ذاره! به دل نگیر. | bābā, un hamishe sar be sar-e hame mizāre! be del nagir. | もう、あいつはいつもみんなをからかうんだよ！気{き}にしないで。
+T: «سر به سر گذاشتن» یعنی شوخی کردن؟ | «sar be sar gozāshtan» ya'ni shukhi kardan? | 「サル・ベ・サル・ゴザーシュタン」は冗談{じょうだん}を言{い}うこと？
+F: آره، یعنی اذیت کردن دوستانه. | āre, ya'ni aziyat kardan-e dustāne. | うん、友達{ともだち}どうしの軽{かる}いからかい。
+F2: راستی، کی دست به کار می‌شیم؟ نمایشنامه‌ی آخر ترم! | rāsti, key dast be kār mishim? namāyeshnāme-ye ākhar-e term! | ところで、いつ取{と}りかかる？学期末{がっきまつ}の劇{げき}！
+T: «دست به کار شدن» یعنی شروع کردن؟ | «dast be kār shodan» ya'ni shoru' kardan? | 「ダスト・ベ・カール・ショダン」は始{はじ}めること？
+F2: آره، ولی با جدیت. همین امروز دست به کار شیم! | āre, vali bā jeddiyat. hamin emruz dast be kār shim! | うん、本腰{ほんごし}を入{い}れてね。今日{きょう}から取{と}りかかろう！
+F: من نقش اصلی رو می‌خوام! | man naghsh-e asli ro mikhām! | ぼくは主役{しゅやく}がいい！
+F2: نه، هاروکا نقش اصلیه. فارسیش عالیه، چشم نخوره! | na, hārukā naghsh-e asliye. fārsish āliye, cheshm nakhore! | だめ、ハルカが主役{しゅやく}。ペルシア語{ご}がすごく上手{じょうず}だもん、目{め}をつけられませんように！
+T: «چشم نخوره» یعنی چی؟ | «cheshm nakhore» ya'ni chi? | 「チェシュム・ナホレ」ってどういう意味{いみ}？
+F: یعنی «امیدوارم کسی بهت حسودی نکنه و چشمت نزنه». | ya'ni «omidvāram kasi behet hasudi nakone va cheshmet nazane». | 「だれかにねたまれて、邪視{じゃし}にあいませんように」って意味{いみ}。
+T: آهان، «چشم زدن» یعنی با حسادت بدشانسی آوردن؟ | āhān, «cheshm zadan» ya'ni bā hesādat bad-shānsi āvordan? | ああ、「チェシュム・ザダン」は、ねたみで不運{ふうん}をもたらすこと？
+F2: دقیقاً. برای همین ایرانی‌ها اسفند دود می‌کنن. | daghighan. barā-ye hamin irāni-hā esfand dud mikonan. | そのとおり。だからイラン人{じん}はエスファンド（ヘンルーダの種{たね}）をたくの。
+T: من نقش اصلی رو قبول می‌کنم، ولی بعد از ترم دل کندن از این گروه سخته. | man naghsh-e asli ro ghabul mikonam, vali ba'd az term del kandan az in goruh sakhte. | 主役{しゅやく}、引{ひ}き受{う}ける。でも学期{がっき}のあと、このグループから離{はな}れるのはつらいな。
+F: «دل کندن» رو هم بلدی؟ آفرین! | «del kandan» ro ham baladi? āfarin! | 「デル・カンダン」も知{し}ってるの？すごい！
+T: آره، از یه آهنگ یاد گرفتم. یعنی سخت جدا شدن از چیزی که دوستش داری. | āre, az ye āhang yād gereftam. ya'ni sakht jodā shodan az chizi ke dustesh dāri. | うん、歌{うた}で覚{おぼ}えた。好{す}きなものから離{はな}れがたいって意味{いみ}だよね。
+F2: پس از امروز دست به کار می‌شیم، و هیچ‌کس هم حرف کسی رو به دل نمی‌گیره! | pas az emruz dast be kār mishim, va hich-kas ham harf-e kasi ro be del nemigire! | じゃあ今日{きょう}から取{と}りかかって、だれもだれかの言葉{ことば}を根{ね}に持{も}たないこと！
+F: قبول. حتی اگه من سر به سرتون بذارم! | ghabul. hattā age man sar be saretun bezāram! | 了解{りょうかい}。ぼくがみんなをからかってもね！
+! 1 «به دل گرفتی» ⟪به دل گرفتن|be del gereftan⟫（心{こころ}に取{と}る＝根{ね}に持{も}つ）。否定{ひてい}の命令{めいれい}は ⟪به دل نگیر|be del nagir⟫（気{き}にしないで）です。
+! 10 «چشم نخوره» ⟪چشم زدن|cheshm zadan⟫（邪視{じゃし}を当{あ}てる）は、ほめすぎやねたみが不運{ふうん}をよぶという考{かんが}え。ほめたあとに ⟪چشم نخوره|cheshm nakhore⟫ と添{そ}えるのが習慣{しゅうかん}です。
+
+= fa90
+roles: B=ir_boss K=ir_colleague T=jp_work
+@ 会議{かいぎ}、新{あたら}しい事業{じぎょう}計画{けいかく}
+B: پیشنهاد من اینه که دفتر دوم رو تو مشهد باز کنیم. نظرتون چیه؟ | pishnahād-e man ine ke daftar-e dovvom ro tu mashhad bāz konim. nazaretun chiye? | 私{わたし}の提案{ていあん}は、二{ふた}つ目{め}の事務所{じむしょ}をマシュハドに開{ひら}くことです。ご意見{いけん}は？
+K: ایده‌ی خوبیه، ولی هزینه‌ش زیاده. | ide-ye khubiye, vali hazinash ziyāde. | いい考{かんが}えですが、費用{ひよう}がかかります。
+T: با کمال احترام، من یه نگرانی دیگه هم دارم. | bā kamāl-e ehterām, man ye negarāni-ye dige ham dāram. | お言葉{ことば}ですが、もう一{ひと}つ心配{しんぱい}な点{てん}があります。
+B: بفرمایین آقای ساتو. | befarmāyin āghā-ye sāto. | どうぞ、佐藤{さとう}さん。
+T: درسته که مشهد مسافر زیاد داره، ولی مشتری‌های اصلی ما تو اصفهان و شیرازن. | doroste ke mashhad mosāfer ziyād dāre, vali moshtari-hā-ye asli-ye mā tu esfahān o shirāzan. | マシュハドに旅行者{りょこうしゃ}が多{おお}いのはたしかですが、弊社{へいしゃ}の主{おも}な顧客{こきゃく}はイスファハーンとシーラーズにいます。
+B: حق با شماست، ولی بازار مشهد داره رشد می‌کنه. | hagh bā shomāst, vali bāzār-e mashhad dāre roshd mikone. | おっしゃるとおりですが、マシュハドの市場{しじょう}は成長{せいちょう}しています。
+T: کاملاً موافقم که رشد می‌کنه. فقط پیشنهاد می‌کنم اول یه تحقیق بازار انجام بدیم. | kāmelan movāfegham ke roshd mikone. faghat pishnahād mikonam avval ye tahghigh-e bāzār anjām bedim. | 成長{せいちょう}しているのはまったく同感{どうかん}です。ただ、まず市場{しじょう}調査{ちょうさ}をすることをご提案{ていあん}します。
+K: منم با آقای ساتو هم‌نظرم. بدون آمار تصمیم گرفتن ریسکه. | manam bā āghā-ye sāto ham-nazaram. bedun-e āmār tasmim gereftan riske. | 私{わたし}も佐藤{さとう}さんと同{おな}じ意見{いけん}です。データなしで決{き}めるのはリスクがあります。
+B: هوم. شاید عجله کردم. | hum. shāyad ajale kardam. | うーん。急{いそ}ぎすぎたかもしれません。
+T: نه، اصلاً. ایده‌ی شما خیلی جسورانه‌ست، فقط می‌خوایم مطمئن بشیم. | na, aslan. ide-ye shomā kheyli jasurāne-st, faghat mikhāym motma'en beshim. | いいえ、とんでもない。とても大胆{だいたん}なお考{かんが}えです、ただ確{たし}かめたいだけです。
+B: باشه. چقدر طول می‌کشه؟ | bāshe. cheghadr tul mikeshe? | わかりました。どのくらいかかりますか。
+K: حدود یه ماه. | hodud-e ye māh. | 一{いっ}か月{げつ}ほどです。
+T: اگه اجازه بدین، من مسئولیتش رو قبول می‌کنم. | age ejāze bedin, man mas'uliyatesh ro ghabul mikonam. | よろしければ、私{わたし}がその担当{たんとう}をお引{ひ}き受{う}けします。
+B: عالیه. پس تصمیم نهایی بعد از تحقیق. | āliye. pas tasmim-e nahāyi ba'd az tahghigh. | すばらしい。では最終{さいしゅう}決定{けってい}は調査{ちょうさ}のあとに。
+@ 会議{かいぎ}のあと、廊下{ろうか}で
+K: آفرین ساتو! خیلی مؤدبانه مخالفت کردی. | āfarin sāto! kheyli mo'addabāne mokhālefat kardi. | さすが佐藤{さとう}さん！とてもていねいに反対{はんたい}したね。
+T: یاد گرفتم اول تأیید کنم، بعد «ولی» بگم. | yād gereftam avval ta'yid konam, ba'd «vali» begam. | まず同意{どうい}して、それから「でも」と言{い}うことを学{まな}んだんだ。
+K: آره، اگه مستقیم می‌گفتی «اشتباهه»، رئیس ناراحت می‌شد. | āre, age mostaghim migofti «eshtebāhe», ra'is nārāhat mishod. | うん、もし直接{ちょくせつ}「まちがいです」と言{い}ってたら、部長{ぶちょう}は気{き}を悪{わる}くしてたよ。
+T: تو ژاپن هم همین‌طوره. «با کمال احترام» مثل «اوکوتوبا دسو گا»ـه. | tu zhāpon ham hamin-tore. «bā kamāl-e ehterām» mesl-e «okotobā desu gā»-e. | 日本{にほん}でも同{おな}じだよ。「バー・カマーレ・エフテラーム」は「お言葉{ことば}ですが」みたいなもの。
+K: پس هر دو فرهنگ استاد مخالفت مؤدبانه‌ان! | pas har do farhang ostād-e mokhālefat-e mo'addabāne-an! | じゃあ、どっちの文化{ぶんか}もていねいな反対{はんたい}の達人{たつじん}だね！
+! 3 «با کمال احترام» ⟪با کمال احترام|bā kamāl-e ehterām⟫（最大{さいだい}の敬意{けいい}をもって）は、目上{めうえ}の人{ひと}に反対{はんたい}するときのクッション言葉{ことば}。日本{にほん}語の「お言葉{ことば}ですが」に近{ちか}いです。
+! 7 «کاملاً موافقم» まず相手{あいて}に同意{どうい}し（⟪درسته که|doroste ke⟫・⟪حق با شماست|hagh bā shomāst⟫）、そのあと ⟪ولی|vali⟫ や ⟪فقط|faghat⟫ で自分{じぶん}の意見{いけん}を出{だ}すのが、やわらかい反対{はんたい}の型{かた}です。
+
+= fa91
+roles: F=ir_friend T=jp_res
+@ 久{ひさ}しぶりの再会{さいかい}、カフェ
+F: کنتا! چه خبر؟ چند ماهه ندیدمت! | kentā! che khabar? chand māhe nadidamet! | ケンタ！元気{げんき}？何{なん}か月{げつ}も会{あ}ってなかったね！
+T: سلام! خبر زیاده. راستی، کار جدید پیدا کردم! | salām! khabar ziyāde. rāsti, kār-e jadid peydā kardam! | やあ！いろいろあったよ。そうそう、新{あたら}しい仕事{しごと}が見{み}つかったんだ！
+F: جدی؟ مبارکه! کجا؟ | jeddi? mobārake! kojā? | 本当{ほんとう}？おめでとう！どこ？
+T: یه شرکت ژاپنی تو تهران. ضمناً، خونه‌م رو هم عوض کردم. | ye sherkat-e zhāponi tu tehrān. zemnan, khunam ro ham avaz kardam. | テヘランの日本{にほん}の会社{かいしゃ}。ついでに言{い}うと、引{ひ}っ越{こ}しもした。
+F: وای، چقدر تغییر! خونه‌ی جدید کجاست؟ | vāy, cheghadr taghyir! khune-ye jadid kojāst? | わあ、変化{へんか}だらけだね！新{あたら}しい家{いえ}はどこ？
+T: نزدیک پارک ملت. به هر حال، از اون خونه‌ی قبلی خیلی بهتره. | nazdik-e pārk-e mellat. be har hāl, az un khune-ye ghabli kheyli behtare. | メッラト公園{こうえん}の近{ちか}く。いずれにしても、前{まえ}の家{いえ}よりずっといいよ。
+F: خوبه. راستی، اون دختره چی شد؟ همونی که تو کلاس زبان دیدی؟ | khube. rāsti, un dokhtare chi shod? hamuni ke tu kelās-e zabān didi? | よかった。そういえば、あの子{こ}はどうなった？語学{ごがく}クラスで会{あ}った子{こ}。
+T: ها ها! خلاصه بگم: با هم دوستیم، ولی فقط دوست. | hā hā! kholāse begam: bā ham dustim, vali faghat dust. | あはは！手短{てみじか}に言{い}うと：友達{ともだち}だよ、でもただの友達{ともだち}。
+F: «فقط دوست»؟ مطمئنی؟ | «faghat dust»? motma'enni? | 「ただの友達{ともだち}」？本当{ほんとう}に？
+T: به هر حال، حالا موضوع رو عوض کنیم! تو چه خبر؟ | be har hāl, hālā mowzu' ro avaz konim! to che khabar? | とにかく、話題{わだい}を変{か}えよう！そっちはどう？
+F: من؟ هیچی. همون کار، همون خونه. آهان، راستی، دارم ازدواج می‌کنم! | man? hichi. hamun kār, hamun khune. āhān, rāsti, dāram ezdevāj mikonam! | 私{わたし}？なんにも。同{おな}じ仕事{しごと}、同{おな}じ家{いえ}。あ、そうだ、結婚{けっこん}するんだ！
+T: چی؟ اینو آخر می‌گی؟ «هیچی»؟ | chi? ino ākhar migi? «hichi»? | えっ？それを最後{さいご}に言{い}うの？「なんにも」って？
+F: ها ها، خواستم غافلگیرت کنم. | hā hā, khāstam ghāfelgiret konam. | あはは、びっくりさせたかったの。
+T: مبارکه! خب، کی؟ کجا؟ با کی؟ | mobārake! khob, key? kojā? bā ki? | おめでとう！で、いつ？どこで？だれと？
+F: خلاصه‌ش اینه: بهار، تو شیراز، با سعید. | kholāsash ine: bahār, tu shirāz, bā sa'id. | 要{よう}するに：春{はる}、シーラーズで、サイードと。
+T: سعید؟ همون که همیشه سر به سرت می‌ذاشت؟ | sa'id? hamun ke hamishe sar be saret mizāsht? | サイード？いつもあなたをからかってた人{ひと}？
+F: آره! به هر حال، سرنوشت همینه. | āre! be har hāl, sarnevesht hamine. | そう！まあ、運命{うんめい}ってそういうものよ。
+T: ضمناً، منم دعوتم دیگه؟ | zemnan, manam da'vatam dige? | ついでに聞{き}くけど、私{わたし}も招待{しょうたい}されてるよね？
+F: معلومه! تو اولین مهمون منی. خلاصه، خودتو برای رقص آماده کن! | ma'lume! to avvalin mehmun-e mani. kholāse, khodeto barā-ye raghs āmāde kon! | もちろん！あなたが最初{さいしょ}のお客{きゃく}さん。というわけで、ダンスの準備{じゅんび}しておいてね！
+T: وای، باز رقص! | vāy, bāz raghs! | うわ、またダンスか！
+! 2 «راستی» ⟪راستی|rāsti⟫（そうそう・そういえば）は話題{わだい}を変{か}えるとき、⟪ضمناً|zemnan⟫（ついでに）は情報{じょうほう}を足{た}すときに使{つか}います。⟪ضمناً|zemnan⟫ のほうが少{すこ}しかたいです。
+! 8 «خلاصه بگم» ⟪خلاصه|kholāse⟫（要{よう}するに）はまとめ、⟪به هر حال|be har hāl⟫（いずれにしても・とにかく）は話{はなし}を切{き}り上{あ}げたり先{さき}に進{すす}めたりするときの言葉{ことば}です。

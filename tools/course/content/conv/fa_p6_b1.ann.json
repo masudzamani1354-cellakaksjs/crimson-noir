@@ -1,0 +1,1386 @@
+{
+"fa57": {
+"roles": {
+"F": "ir_friend2",
+"T": "jp_stu"
+},
+"scenes": [
+"寮{りょう}の部屋{へや}、電話{でんわ}のあとで"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "کی بود زنگ زد؟",
+"lat": "ki bud zang zad?",
+"m": "電話{でんわ}、だれだったの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:7"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "صاحبخونه‌ی دوستم کنتا. گفت که فردا لوله‌کش میاد.",
+"lat": "sāhabkhune-ye dustam kentā. goft ke fardā lule-kesh miyād.",
+"m": "友達{ともだち}のケンタの大家{おおや}さん。明日{あした}配管工{はいかんこう}が来{く}るって。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:8"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "چرا به تو زنگ زد؟",
+"lat": "cherā be to zang zad?",
+"m": "どうしてあなたに電話{でんわ}してきたの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پرسید که کنتا خونه‌ست یا نه. گفتم که رفته شیراز.",
+"lat": "porsid ke kentā khune-st yā na. goftam ke rafte shirāz.",
+"m": "ケンタが家{いえ}にいるかどうか聞{き}かれた。シーラーズに行{い}ったって答{こた}えた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:10"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "خب، چی جواب داد؟",
+"lat": "khob, chi javāb dād?",
+"m": "で、なんて返事{へんじ}したの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:11"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "جواب داد که مشکلی نیست، کلید رو از همسایه می‌گیره.",
+"lat": "javāb dād ke moshkeli nist, kelid ro az hamsāye migire.",
+"m": "問題{もんだい}ない、鍵{かぎ}は隣{となり}の人{ひと}から借{か}りるって答{こた}えた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:12"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "کنتا خودش چی گفته بود؟",
+"lat": "kentā khodesh chi gofte bud?",
+"m": "ケンタ本人{ほんにん}はなんて言{い}ってたの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:13"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دیروز بهم گفت که آب‌گرمکنش خراب شده.",
+"lat": "diruz behem goft ke ābgarmkonesh kharāb shode.",
+"m": "昨日{きのう}、給湯器{きゅうとうき}が壊{こわ}れたって言{い}ってた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:14"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آهان. صاحبخونه گفت ساعت چند میاد؟",
+"lat": "āhān. sāhabkhune goft sā'at chand miyād?",
+"m": "なるほど。大家{おおや}さん、何時{なんじ}に来{く}るって言{い}ってた？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:15"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "گفت «صبح زود میام». یعنی گفت که صبح زود میاد.",
+"lat": "goft «sobh-e zud miyām». ya'ni goft ke sobh-e zud miyād.",
+"m": "「朝早{あさはや}く行{い}きます」って。つまり朝早{あさはや}く来{く}るって言{い}ってた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:16"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آفرین، نقل قول غیرمستقیم رو خوب یاد گرفتی!",
+"lat": "āfarin, naghl-e ghowl-e gheyr-e mostaghim ro khub yād gerefti!",
+"m": "えらい、間接話法{かんせつわほう}がちゃんとできてる！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:17"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، معلممون هم همینو گفت.",
+"lat": "hā hā, mo'allem-emun ham hamino goft.",
+"m": "あはは、先生{せんせい}も同{おな}じことを言{い}ってた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:18"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "به کنتا پیام بده بگو که همه‌چی درست شد.",
+"lat": "be kentā payām bede begu ke hame-chi dorost shod.",
+"m": "ケンタに、全部{ぜんぶ}片{かた}づいたってメッセージしてあげて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:19"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "الان می‌نویسم: «صاحبخونه گفت فردا لوله‌کش میاد.»",
+"lat": "alān minevisam: «sāhabkhune goft fardā lule-kesh miyād.»",
+"m": "今{いま}書{か}くね：「大家{おおや}さんが、明日{あした}配管工{はいかんこう}が来{く}るって。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:20"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "عالیه. حالا بریم شام؟",
+"lat": "āliye. hālā berim shām?",
+"m": "いいね。じゃあ晩{ばん}ごはん行{い}こうか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:21"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "گفت که",
+"text": "間接話法{かんせつわほう}は⟪گفتکه…|goftke…⟫。日本語{にほんご}や英語{えいご}とちがい、時制{じせい}はそのまま変{か}えません：⟪گفتکهفردامیاد|goftkefardāmiyād⟫（明日{あした}来{く}ると言{い}った）。",
+"where": "fa_p6_b1.txt:22"
+},
+{
+"line": 4,
+"frag": "پرسید که",
+"text": "「〜かどうか」は⟪پرسیدکه…یانه|porsidke…yāna⟫（〜かどうか聞{き}いた）と、⟪یانه|yāna⟫をつけて言{い}います。",
+"where": "fa_p6_b1.txt:23"
+}
+]
+},
+"fa58": {
+"roles": {
+"H": "ir_host_mom",
+"T": "jp_stu",
+"K": "ir_teen"
+},
+"scenes": [
+"ホストファミリーの夜{よる}、子{こ}どもの寝{ね}る前{まえ}"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "سینا، قبل از اینکه بخوابی، مسواک بزن!",
+"lat": "sinā, ghabl az inke bekhābi, mesvāk bezan!",
+"m": "スィーナー、寝{ね}る前{まえ}に歯{は}をみがきなさい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:28"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "باشه مامان، بعد از اینکه این بازی تموم شد.",
+"lat": "bāshe māmān, ba'd az inke in bāzi tamum shod.",
+"m": "わかったよママ、このゲームが終{お}わったらね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:29"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "هاروکا، تو ژاپن هم بچه‌ها همین‌طورن؟",
+"lat": "hārukā, tu zhāpon ham bachche-hā hamin-toran?",
+"m": "ハルカ、日本{にほん}でも子{こ}どもはこんな感{かん}じ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:30"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره! وقتی بچه بودم، همیشه دیر می‌خوابیدم.",
+"lat": "āre! vaghti bachche budam, hamishe dir mikhābidam.",
+"m": "はい！子{こ}どものころ、いつも遅{おそ}く寝{ね}ていました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:31"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "وقتی من بچه بودم، تلویزیون ساعت ده تموم می‌شد!",
+"lat": "vaghti man bachche budam, televiziyon sā'at dah tamum mishod!",
+"m": "私{わたし}が子{こ}どものころは、テレビは十時{じゅうじ}に終{お}わったのよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:32"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "جدی؟ بعد از اینکه تموم می‌شد چی کار می‌کردین؟",
+"lat": "jeddi? ba'd az inke tamum mishod chi kār mikardin?",
+"m": "本当{ほんとう}ですか。終{お}わったあとは何{なに}をしていたんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:33"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "کتاب می‌خوندیم یا قصه می‌گفتیم.",
+"lat": "ketāb mikhundim yā ghesse migoftim.",
+"m": "本{ほん}を読{よ}んだり、お話{はなし}をしたりしたわ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:34"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "مامان، قبل از اینکه بخوابم یه قصه بگو!",
+"lat": "māmān, ghabl az inke bekhābam ye ghesse begu!",
+"m": "ママ、寝{ね}る前{まえ}にお話{はなし}して！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:35"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "اول مسواک! بعد از اینکه مسواک زدی، قصه می‌گم.",
+"lat": "avval mesvāk! ba'd az inke mesvāk zadi, ghesse migam.",
+"m": "まず歯{は}みがき！みがいたら、お話{はなし}してあげる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:36"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "می‌تونم منم گوش بدم؟ قصه‌های فارسی دوست دارم.",
+"lat": "mitunam manam gush bedam? ghesse-hā-ye fārsi dust dāram.",
+"m": "私{わたし}も聞{き}いていいですか。ペルシア語{ご}のお話{はなし}が好{す}きなんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:37"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "البته! قصه‌ی «کدو قلقله‌زن» رو می‌گم.",
+"lat": "albatte! ghesse-ye «kadu ghelghele-zan» ro migam.",
+"m": "もちろん！「ころころかぼちゃ」のお話{はなし}をするわね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:38"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "وقتی شنیدمش، یادداشت می‌کنم.",
+"lat": "vaghti shenidamesh, yāddāsht mikonam.",
+"m": "聞{き}きながら、メモを取{と}ります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:39"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "من مسواک زدم! زود باش مامان!",
+"lat": "man mesvāk zadam! zud bāsh māmān!",
+"m": "歯{は}みがいた！早{はや}く、ママ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:40"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "باشه. «یکی بود، یکی نبود...»",
+"lat": "bāshe. «yeki bud, yeki nabud...»",
+"m": "はいはい。「昔{むかし}むかし…」",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:41"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "قبل از اینکه",
+"text": "⟪قبلازاینکه|ghablazinke⟫（〜する前{まえ}に）のあとは、いつも接続法{せつぞくほう}：⟪قبلازاینکهبخوابی|ghablazinkebekhābi⟫。",
+"where": "fa_p6_b1.txt:42"
+},
+{
+"line": 9,
+"frag": "بعد از اینکه",
+"text": "⟪بعدازاینکه|ba'dazinke⟫（〜したあとで）のあとは、ふつう過去形{かこけい}：⟪بعدازاینکهمسواکزدی|ba'dazinkemesvākzadi⟫。",
+"where": "fa_p6_b1.txt:43"
+},
+{
+"line": 14,
+"frag": "یکی بود، یکی نبود",
+"text": "⟪یکیبود،یکینبود|yekibud,yekinabud⟫（ある者{もの}はいて、ある者{もの}はいなかった）は、ペルシア語{ご}の昔話{むかしばなし}の決{き}まった始{はじ}まりです。",
+"where": "fa_p6_b1.txt:44"
+}
+]
+},
+"fa59": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res"
+},
+"scenes": [
+"結婚式{けっこんしき}のあと、帰{かえ}りの車{くるま}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "با اینکه خسته بودی، تا آخر عروسی موندی. ممنون!",
+"lat": "bā inke khaste budi, tā ākhar-e arusi mundi. mamnun!",
+"m": "つかれてたのに、結婚式{けっこんしき}の最後{さいご}までいてくれたね。ありがとう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:49"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خواهش می‌کنم. با اینکه دیر شد، خیلی خوش گذشت.",
+"lat": "khāhesh mikonam. bā inke dir shod, kheyli khosh gozasht.",
+"m": "どういたしまして。遅{おそ}くなったけど、すごく楽{たの}しかった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:50"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "عروسی‌های ایرانی خیلی طول می‌کشه، نه؟",
+"lat": "arusi-hā-ye irāni kheyli tul mikeshe, na?",
+"m": "イランの結婚式{けっこんしき}って長{なが}いでしょ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:51"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره! با اینکه شام ساعت یازده بود، همه هنوز می‌رقصیدن.",
+"lat": "āre! bā inke shām sā'at-e yāzdah bud, hame hanuz miraghsidan.",
+"m": "うん！夕食{ゆうしょく}が十一時{じゅういちじ}だったのに、みんなまだ踊{おど}ってた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:52"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اگرچه تالار گرون بود، خانواده‌ی عروس خیلی آدم دعوت کردن.",
+"lat": "agarche tālār gerun bud, khānevāde-ye arus kheyli ādam da'vat kardan.",
+"m": "式場{しきじょう}は高{たか}かったけど、花嫁{はなよめ}の家族{かぞく}はたくさん人{ひと}を招待{しょうたい}したんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:53"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چند نفر بودن؟",
+"lat": "chand nafar budan?",
+"m": "何人{なんにん}いたの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:54"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "حدود پونصد نفر!",
+"lat": "hodud-e punsad nafar!",
+"m": "五百人{ごひゃくにん}くらい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:55"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پونصد؟ تو ژاپن عروسی معمولاً کوچیک‌تره.",
+"lat": "punsad? tu zhāpon arusi ma'mulan kuchik-tare.",
+"m": "五百人{ごひゃくにん}？日本{にほん}の結婚式{けっこんしき}はふつうもっと小{ちい}さいよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:56"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "با اینکه رقص بلد نبودی، خوب رقصیدی‌ها!",
+"lat": "bā inke raghs balad nabudi, khub raghsidi-hā!",
+"m": "ダンスできないって言{い}ってたのに、上手{じょうず}に踊{おど}ってたじゃない！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:57"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها! با اینکه خجالت می‌کشیدم، مادر داماد منو کشید وسط.",
+"lat": "hā hā! bā inke khejālat mikeshidam, mādar-e dāmād mano keshid vasat.",
+"m": "あはは！恥{は}ずかしかったのに、花婿{はなむこ}のお母{かあ}さんに真{ま}ん中{なか}に引{ひ}っぱられたの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:58"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "این رسمه، مهمون خارجی رو حتماً می‌کشن وسط!",
+"lat": "in rasme, mehmun-e khāreji ro hatman mikeshan vasat!",
+"m": "それが習慣{しゅうかん}なんだよ、外国{がいこく}のお客{きゃく}さんはかならず真{ま}ん中{なか}に連{つ}れ出{だ}される！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:59"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگرچه پاهام درد می‌کنه، یکی از بهترین شب‌های عمرم بود.",
+"lat": "agarche pāhām dard mikone, yeki az behtarin shab-hā-ye omram bud.",
+"m": "足{あし}は痛{いた}いけど、人生{じんせい}で最高{さいこう}の夜{よる}のひとつだった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:60"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "خوشحالم. عروسی بعدی هم دعوتت می‌کنم!",
+"lat": "khoshhālam. arusi-ye ba'di ham da'vatet mikonam!",
+"m": "うれしい。次{つぎ}の結婚式{けっこんしき}にも招待{しょうたい}するね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:61"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "حتماً، ولی این‌بار کفش راحت می‌پوشم!",
+"lat": "hatman, vali in-bār kafsh-e rāhat mipusham!",
+"m": "ぜひ、でも今度{こんど}は楽{らく}な靴{くつ}をはいていく！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:62"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "با اینکه",
+"text": "「〜なのに・〜けれども」は⟪بااینکه|bāinke⟫または、ややかたい⟪اگرچه|agarche⟫。後半{こうはん}の文{ぶん}は⟪ولی|vali⟫なしでつなげられます。",
+"where": "fa_p6_b1.txt:63"
+},
+{
+"line": 11,
+"frag": "می‌کشن وسط",
+"text": "⟪وسطکشیدن|vasatkeshidan⟫（真{ま}ん中{なか}に引{ひ}っぱる）：結婚式{けっこんしき}では、お客{きゃく}さんを踊{おど}りの輪{わ}に引{ひ}きこむのがもてなしです。",
+"where": "fa_p6_b1.txt:64"
+}
+]
+},
+"fa60": {
+"roles": {
+"R": "ir_teacher",
+"T": "jp_stu"
+},
+"scenes": [
+"語学学校{ごがくがっこう}、試験{しけん}の前{まえ}の相談{そうだん}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "استاد، برای اینکه امتحان رو قبول بشم چی کار کنم؟",
+"lat": "ostād, barā-ye inke emtehān ro ghabul besham chi kār konam?",
+"m": "先生{せんせい}、試験{しけん}に合格{ごうかく}するにはどうすればいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:69"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "هر روز اخبار گوش کن تا گوشت عادت کنه.",
+"lat": "har ruz akhbār gush kon tā gushet ādat kone.",
+"m": "耳{みみ}が慣{な}れるように、毎日{まいにち}ニュースを聞{き}きなさい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:70"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ولی اخبار خیلی تنده!",
+"lat": "vali akhbār kheyli tonde!",
+"m": "でもニュースはすごく速{はや}いです！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:71"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "اول آهسته‌تر پخشش کن تا کلمه‌ها رو بفهمی.",
+"lat": "avval āheste-tar pakhshesh kon tā kalame-hā ro befahmi.",
+"m": "最初{さいしょ}は言葉{ことば}がわかるように、遅{おそ}くして再生{さいせい}しなさい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:72"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "برای لغت چی؟ خیلی فراموش می‌کنم.",
+"lat": "barā-ye loghat chi? kheyli farāmush mikonam.",
+"m": "単語{たんご}はどうですか。すぐ忘{わす}れてしまうんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:73"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "کلمه‌ها رو تو جمله یاد بگیر تا یادت بمونه.",
+"lat": "kalame-hā ro tu jomle yād begir tā yādet bemune.",
+"m": "覚{おぼ}えていられるように、単語{たんご}を文{ぶん}の中{なか}で覚{おぼ}えなさい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:74"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "صبح‌ها هم زود بیدار بشم؟",
+"lat": "sobh-hā ham zud bidār besham?",
+"m": "朝{あさ}も早{はや}く起{お}きたほうがいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:75"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "آره، زود بیدار شو تا وقت داشته باشی مرور کنی.",
+"lat": "āre, zud bidār sho tā vaght dāshte bāshi morur koni.",
+"m": "ええ、復習{ふくしゅう}する時間{じかん}があるように早{はや}く起{お}きなさい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:76"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "روز امتحان چی؟",
+"lat": "ruz-e emtehān chi?",
+"m": "試験{しけん}の日{ひ}は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:77"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "زود راه بیفت تا اتوبوس رو از دست ندی!",
+"lat": "zud rāh biyoft tā otobus ro az dast nadi!",
+"m": "バスに乗{の}り遅{おく}れないように、早{はや}く出{で}なさい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:78"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها. تا الان سه بار اتوبوس رو از دست دادم.",
+"lat": "hā hā. tā alān se bār otobus ro az dast dādam.",
+"m": "あはは。今{いま}までに三回{さんかい}バスに乗{の}り遅{おく}れました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:79"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "«تا الان» اینجا یعنی «تا حالا». دیدی «تا» دو معنی داره؟",
+"lat": "«tā alān» injā ya'ni «tā hālā». didi «tā» do ma'ni dāre?",
+"m": "ここの「ター・アラーン」は「今{いま}まで」。「ター」に二{ふた}つの意味{いみ}があるのがわかった？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:80"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، «تا» یعنی «برای اینکه» و «تا وقتی که».",
+"lat": "āre, «tā» ya'ni «barā-ye inke» va «tā vaghti ke».",
+"m": "はい、「ター」は「〜するために」と「〜まで」ですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:81"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "عالیه. برو تمرین کن تا موفق بشی!",
+"lat": "āliye. boro tamrin kon tā movaffagh beshi!",
+"m": "すばらしい。成功{せいこう}するように、練習{れんしゅう}しておいで！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:82"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چشم، مرسی استاد.",
+"lat": "cheshm, mersi ostād.",
+"m": "はい、ありがとうございます、先生{せんせい}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:83"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "تا گوشت عادت کنه",
+"text": "目的{もくてき}の⟪تا|tā⟫（〜するように）と⟪برایاینکه|barā-yeinke⟫のあとは接続法{せつぞくほう}：⟪تاعادتکنه|tāādatkone⟫。",
+"where": "fa_p6_b1.txt:84"
+},
+{
+"line": 10,
+"frag": "از دست ندی",
+"text": "⟪ازدستدادن|azdastdādan⟫（手{て}から失{うしな}う）は「乗{の}り遅{おく}れる・機会{きかい}をのがす」。⟪اتوبوسروازدستدادم|otobusroazdastdādam⟫（バスに乗{の}り遅{おく}れた）。",
+"where": "fa_p6_b1.txt:85"
+}
+]
+},
+"fa61": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res"
+},
+"scenes": [
+"友達{ともだち}の家{いえ}、赤{あか}ちゃんのいる夜{よる}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "کنتا، می‌تونی بچه رو بخوابونی؟ من باید شام درست کنم.",
+"lat": "kentā, mituni bachche ro bekhābuni? man bāyad shām dorost konam.",
+"m": "ケンタ、赤{あか}ちゃんを寝{ね}かしつけてくれる？晩{ばん}ごはんを作{つく}らないといけないの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:90"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "من؟ باشه، امتحان می‌کنم. چطوری بخوابونمش؟",
+"lat": "man? bāshe, emtehān mikonam. chetori bekhābunamesh?",
+"m": "私{わたし}が？わかった、やってみる。どうやって寝{ね}かせればいい？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:91"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "براش لالایی بخون.",
+"lat": "barāsh lālāyi bekhun.",
+"m": "子守歌{こもりうた}を歌{うた}ってあげて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:92"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "لالایی ژاپنی بلدم. «نِنّه کورو...»",
+"lat": "lālāyi-ye zhāponi baladam. «nenne koro...»",
+"m": "日本{にほん}の子守歌{こもりうた}なら知{し}ってる。「ねんねんころりよ…」",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:93"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ها ها، بچه داره می‌خنده! تو اونو خندوندی، نخوابوندی!",
+"lat": "hā hā, bachche dāre mikhande! to uno khandundi, nakhābundi!",
+"m": "あはは、赤{あか}ちゃんが笑{わら}ってる！寝{ね}かせたんじゃなくて笑{わら}わせちゃった！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:94"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ببخشید! حالا چی کار کنم؟",
+"lat": "bebakhshid! hālā chi kār konam?",
+"m": "ごめん！じゃあどうすればいい？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:95"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "لباسش رو عوض کن. پیژامه‌ش رو بپوشونش.",
+"lat": "lebāsesh ro avaz kon. pizhāmash ro bepushunesh.",
+"m": "服{ふく}を替{か}えて。パジャマを着{き}せてあげて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:96"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پوشوندمش. ولی بیدارتر شد!",
+"lat": "pushundamesh. vali bidār-tar shod!",
+"m": "着{き}せたよ。でもかえって目{め}がさえちゃった！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:97"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اشکال نداره. چراغ رو خاموش کن.",
+"lat": "eshkāl nadāre. cherāgh ro khāmush kon.",
+"m": "大丈夫{だいじょうぶ}。電気{でんき}を消{け}して。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:98"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یه صدای بلند از بیرون اومد. بچه رو ترسوند!",
+"lat": "ye sedā-ye boland az birun umad. bachche ro tarsund!",
+"m": "外{そと}から大{おお}きな音{おと}がした。赤{あか}ちゃんがびっくりしちゃった！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:99"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "بیارش بغلم... آهان، آروم شد.",
+"lat": "biyāresh baghalam... āhān, ārum shod.",
+"m": "抱{だ}っこさせて…ほら、落{お}ち着{つ}いた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:100"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو خیلی راحت می‌خوابونیش!",
+"lat": "to kheyli rāhat mikhābuniyesh!",
+"m": "あなたはすごく簡単{かんたん}に寝{ね}かせるね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:101"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "تمرینه! حالا تو شام رو برسون سر میز.",
+"lat": "tamrine! hālā to shām ro berasun sar-e miz.",
+"m": "慣{な}れよ！じゃあ、晩{ばん}ごはんをテーブルまで運{はこ}んで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:102"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اینو می‌تونم!",
+"lat": "ino mitunam!",
+"m": "それならできる！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:103"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "بخوابونی",
+"text": "使役{しえき}（〜させる）は語幹{ごかん}＋⟪-ون|-un⟫（書{か}き言葉{ことば}は⟪-ان|-ān⟫）：⟪خوابیدن|khābidan⟫（寝{ね}る）→⟪خوابوندن|khābundan⟫（寝{ね}かせる）。",
+"where": "fa_p6_b1.txt:104"
+},
+{
+"line": 5,
+"frag": "خندوندی",
+"text": "⟪خندیدن|khandidan⟫（笑{わら}う）→⟪خندوندن|khandundan⟫（笑{わら}わせる）、⟪ترسیدن|tarsidan⟫（こわがる）→⟪ترسوندن|tarsundan⟫（こわがらせる）。使役{しえき}にはかならず目的語{もくてきご}が必要{ひつよう}です。",
+"where": "fa_p6_b1.txt:105"
+}
+]
+},
+"fa62": {
+"roles": {
+"B": "ir_boss",
+"T": "jp_work"
+},
+"scenes": [
+"テヘランのオフィス、メールの書{か}き方{かた}を教{おそ}わる"
+],
+"lines": [
+{
+"who": "B",
+"scene": 0,
+"fa": "آقای ساتو، این ایمیل رو برای شرکت پارس بنویسین.",
+"lat": "āghā-ye sāto, in imeyl ro barā-ye sherkat-e pārs benevisin.",
+"m": "佐藤{さとう}さん、パールス社{しゃ}にこのメールを書{か}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:110"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چشم. چطوری شروع کنم؟ «سلام، خوبین؟»",
+"lat": "cheshm. chetori shoru' konam? «salām, khubin?»",
+"m": "わかりました。どう始{はじ}めればいいですか。「こんにちは、元気{げんき}ですか」？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:111"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "نه، رسمی بنویسین: «با سلام و احترام».",
+"lat": "na, rasmi benevisin: «bā salām va ehterām».",
+"m": "いいえ、正式{せいしき}に書{か}いてください：「謹啓{きんけい}」（敬意{けいい}をこめてごあいさつ申{もう}し上{あ}げます）。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:112"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بعدش؟",
+"lat": "ba'desh?",
+"m": "そのあとは？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:113"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "بعد بنویسین: «احتراماً، به اطلاع می‌رساند که جلسه‌ی هفته‌ی آینده سه‌شنبه برگزار می‌شود.»",
+"lat": "ba'd benevisin: «ehterāman, be ettelā' miresānad ke jalase-ye hafte-ye āyande se-shanbe bargozār mishavad.»",
+"m": "次{つぎ}に「さて、来週{らいしゅう}の会議{かいぎ}は火曜日{かようび}に開催{かいさい}されますことをお知{し}らせいたします」と書{か}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:114"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«می‌رساند»؟ چرا «می‌رسانم» نه؟",
+"lat": "«miresānad»? cherā «miresānam» na?",
+"m": "「ミーレサーナド」？どうして「ミーレサーナム」じゃないんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:115"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "تو نامه‌ی اداری، خودمون رو سوم‌شخص می‌نویسیم. مؤدبانه‌تره.",
+"lat": "tu nāme-ye edāri, khodemun ro sevvom-shakhs minevisim. mo'addabāne-tare.",
+"m": "ビジネスの手紙{てがみ}では、自分{じぶん}のことを三人称{さんにんしょう}で書{か}くんです。そのほうがていねいです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:116"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "فایل گزارش رو هم بفرستم؟",
+"lat": "fāyl-e gozāresh ro ham beferestam?",
+"m": "報告書{ほうこくしょ}のファイルも送{おく}りますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:117"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "بله. بنویسین: «گزارش مربوط به پیوست ارسال می‌گردد.»",
+"lat": "bale. benevisin: «gozāresh-e marbut be peyvast ersāl migardad.»",
+"m": "はい。「関連{かんれん}の報告書{ほうこくしょ}を添付{てんぷ}にてお送{おく}りします」と書{か}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:118"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«پیوست» یعنی همون فایلی که ضمیمه می‌کنیم؟",
+"lat": "«peyvast» ya'ni hamun fāyli ke zamime mikonim?",
+"m": "「ペイヴァスト」は添付{てんぷ}ファイルのことですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:119"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "دقیقاً. آخرش هم: «خواهشمندم حضور خود را تأیید فرمایید. با تشکر.»",
+"lat": "daghighan. ākharesh ham: «khāheshmandam hozur-e khod rā ta'yid farmāyid. bā tashakkor.»",
+"m": "そのとおり。最後{さいご}に「ご出席{しゅっせき}のご確認{かくにん}をお願{ねが}い申{もう}し上{あ}げます。敬具{けいぐ}」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:120"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خیلی با ایمیل‌هایی که به دوستام می‌فرستم فرق داره!",
+"lat": "kheyli bā imeyl-hāyi ke be dustām miferestam fargh dāre!",
+"m": "友達{ともだち}に送{おく}るメールとはずいぶんちがいますね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:121"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "ها ها، آره. به دوستتون می‌نویسین «مرسی، فعلاً!»",
+"lat": "hā hā, āre. be dustetun minevisin «mersi, fe'lan!»",
+"m": "あはは、ええ。友達{ともだち}には「ありがと、じゃね！」でしょう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:122"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تموم شد. می‌شه یه نگاه بندازین؟",
+"lat": "tamum shod. mishe ye negāh bendāzin?",
+"m": "できました。見{み}ていただけますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:123"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "عالیه، فقط امضاتون رو زیرش بذارین.",
+"lat": "āliye, faghat emzātun ro zirash bezārin.",
+"m": "すばらしい、下{した}に署名{しょめい}を入{い}れてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:124"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "با سلام و احترام",
+"text": "正式{せいしき}なメールや手紙{てがみ}は⟪باسلامواحترام|bāsalāmvaehterām⟫で始{はじ}め、⟪باتشکر|bātashakkor⟫（よろしくお願{ねが}いします・敬具{けいぐ}）で終{お}わるのが定番{ていばん}です。",
+"where": "fa_p6_b1.txt:125"
+},
+{
+"line": 7,
+"frag": "سوم‌شخص",
+"text": "公式{こうしき}の文書{ぶんしょ}では「私{わたし}」を避{さ}け、⟪می‌رساند|miresānad⟫のように三人称{さんにんしょう}で書{か}きます。日本語{にほんご}の謙譲{けんじょう}表現{ひょうげん}に近{ちか}い働{はたら}きです。",
+"where": "fa_p6_b1.txt:126"
+},
+{
+"line": 10,
+"frag": "پیوست",
+"text": "⟪پیوست|peyvast⟫（添付{てんぷ}）。英語{えいご}をそのまま使{つか}わず、メールの決{き}まった言葉{ことば}を覚{おぼ}えましょう。",
+"where": "fa_p6_b1.txt:127"
+}
+]
+},
+"fa63": {
+"roles": {
+"O": "ir_officer",
+"T": "jp_res"
+},
+"scenes": [
+"電話{でんわ}、それから役所{やくしょ}の窓口{まどぐち}",
+"一週間後{いっしゅうかんご}、窓口{まどぐち}で"
+],
+"lines": [
+{
+"who": "O",
+"scene": 0,
+"fa": "الو، اداره‌ی اتباع خارجی، بفرمایید.",
+"lat": "alo, edāre-ye atbā'-e khāreji, befarmāyid.",
+"m": "もしもし、外国人{がいこくじん}管理局{かんりきょく}です、どうぞ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:132"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام، وقت بخیر. با آقای رحیمی کار داشتم.",
+"lat": "salām, vaght bekheyr. bā āghā-ye rahimi kār dāshtam.",
+"m": "こんにちは。ラヒーミーさんにご用{よう}があるのですが。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:133"
+},
+{
+"who": "O",
+"scene": 0,
+"fa": "ایشون الان تشریف ندارن. پیغام دارین؟",
+"lat": "ishun alān tashrif nadāran. peyghām dārin?",
+"m": "ただ今{いま}席{せき}をはずしております。ご伝言{でんごん}はありますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:134"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بله. می‌خواستم برای تمدید اقامت نوبت بگیرم.",
+"lat": "bale. mikhāstam barā-ye tamdid-e eghāmat nobat begiram.",
+"m": "はい。在留{ざいりゅう}の延長{えんちょう}の予約{よやく}を取{と}りたかったんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:135"
+},
+{
+"who": "O",
+"scene": 0,
+"fa": "نوبت رو باید اینترنتی بگیرین. بعد با مدارک حضوری بیاین.",
+"lat": "nobat ro bāyad interneti begirin. ba'd bā madārek hozuri biyāyn.",
+"m": "予約{よやく}はインターネットで取{と}ってください。そのあと書類{しょるい}を持{も}って窓口{まどぐち}に来{き}てください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:136"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چه مدارکی لازمه؟",
+"lat": "che madāreki lāzeme?",
+"m": "どんな書類{しょるい}が必要{ひつよう}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:137"
+},
+{
+"who": "O",
+"scene": 0,
+"fa": "پاسپورت، دو تا عکس، و نامه‌ی محل کارتون.",
+"lat": "pāsport, do tā aks, va nāme-ye mahall-e kāretun.",
+"m": "パスポート、写真{しゃしん}二枚{にまい}、それに勤務先{きんむさき}の書類{しょるい}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:138"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "سلام. نوبت ساعت ده داشتم.",
+"lat": "salām. nobat-e sā'at-e dah dāshtam.",
+"m": "こんにちは。十時{じゅうじ}に予約{よやく}していました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:140"
+},
+{
+"who": "O",
+"scene": 1,
+"fa": "مدارک‌تون کامله؟",
+"lat": "madārek-etun kāmele?",
+"m": "書類{しょるい}はそろっていますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:141"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "بله، بفرمایید. فقط نامه‌ی شرکت رو کپی نکردم.",
+"lat": "bale, befarmāyid. faghat nāme-ye sherkat ro kopi nakardam.",
+"m": "はい、どうぞ。ただ、会社{かいしゃ}の書類{しょるい}のコピーを取{と}っていません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:142"
+},
+{
+"who": "O",
+"scene": 1,
+"fa": "اشکال نداره، طبقه‌ی پایین کپی می‌کنن.",
+"lat": "eshkāl nadāre, tabaghe-ye pāyin kopi mikonan.",
+"m": "かまいません、下{した}の階{かい}でコピーできます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:143"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "ممنون. اینجا رو امضا کنم؟",
+"lat": "mamnun. injā ro emzā konam?",
+"m": "ありがとうございます。ここに署名{しょめい}しますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:144"
+},
+{
+"who": "O",
+"scene": 1,
+"fa": "بله، اینجا و اینجا. ده روز دیگه جواب میاد.",
+"lat": "bale, injā va injā. dah ruz-e dige javāb miyād.",
+"m": "はい、ここと、ここです。十日{とおか}後{ご}に結果{けっか}が出{で}ます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:145"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "خیلی لطف کردین، خسته نباشید.",
+"lat": "kheyli lotf kardin, khaste nabāshid.",
+"m": "ご親切{しんせつ}にありがとうございました、おつかれさまです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:146"
+},
+{
+"who": "O",
+"scene": 1,
+"fa": "سلامت باشید. موفق باشید.",
+"lat": "salāmat bāshid. movaffagh bāshid.",
+"m": "ありがとうございます。がんばってください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:147"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "کار داشتم",
+"text": "電話{でんわ}で「〜さんに用{よう}がある」は⟪با…کارداشتم|bā…kārdāshtam⟫。過去形{かこけい}にすると、遠回{とおまわ}しでていねいに聞{き}こえます。",
+"where": "fa_p6_b1.txt:148"
+},
+{
+"line": 3,
+"frag": "تشریف ندارن",
+"text": "⟪تشریفداشتن|tashrifdāshtan⟫は「いらっしゃる」の尊敬語{そんけいご}。⟪تشریفندارن|tashrifnadāran⟫は「ただ今{いま}おりません」です。",
+"where": "fa_p6_b1.txt:149"
+}
+]
+},
+"fa64": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"雨{あめ}の日{ひ}、友達{ともだち}からの電話{でんわ}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "الو هاروکا، چرا امروز کلاس نیومدی؟",
+"lat": "alo hārukā, cherā emruz kelās nayumadi?",
+"m": "もしもし、ハルカ、どうして今日{きょう}授業{じゅぎょう}に来{こ}なかったの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:154"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام. سرما خوردم. دیروز زیر بارون موندم.",
+"lat": "salām. sarmā khordam. diruz zir-e bārun mundam.",
+"m": "もしもし。かぜをひいたの。昨日{きのう}雨{あめ}にぬれちゃって。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:155"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ای بابا! دکتر رفتی؟",
+"lat": "ey bābā! doktor rafti?",
+"m": "ええっ！病院{びょういん}には行{い}った？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:156"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، تصمیم گرفتم خونه استراحت کنم.",
+"lat": "na, tasmim gereftam khune esterāhat konam.",
+"m": "ううん、家{いえ}で休{やす}むことにした。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:157"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "کار خوبی کردی. دوش گرم بگیر، خوب می‌شی.",
+"lat": "kār-e khubi kardi. dush-e garm begir, khub mishi.",
+"m": "いいと思{おも}う。熱{あつ}いシャワーを浴{あ}びれば、よくなるよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:158"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دوش گرفتم. ولی وقتی از حموم اومدم بیرون، زمین خوردم!",
+"lat": "dush gereftam. vali vaghti az hammum umadam birun, zamin khordam!",
+"m": "シャワーは浴{あ}びた。でもお風呂{ふろ}から出{で}たとき、転{ころ}んじゃった！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:159"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "وای! چیزیت نشد؟",
+"lat": "vāy! chizit nashod?",
+"m": "ええっ！大丈夫{だいじょうぶ}だった？",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:160"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، فقط زانوم یه کم درد می‌کنه.",
+"lat": "na, faghat zānum ye kam dard mikone.",
+"m": "うん、ひざが少{すこ}し痛{いた}いだけ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:161"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "امروز «سرما خوردن» و «زمین خوردن» با هم! چقدر «خوردی»!",
+"lat": "emruz «sarmā khordan» va «zamin khordan» bā ham! cheghadr «khordi»!",
+"m": "今日{きょう}は「かぜを食{た}べる」と「地面{じめん}を食{た}べる」の両方{りょうほう}！ずいぶん「食{た}べた」ね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:162"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها! راست می‌گی. ولی غذا هیچی نخوردم.",
+"lat": "hā hā! rāst migi. vali ghazā hichi nakhordam.",
+"m": "あはは！本当{ほんとう}だ。でもごはんは何{なに}も食{た}べてない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:163"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "الان بهت سوپ می‌رسونم. بعداً بهم زنگ بزن.",
+"lat": "alān behet sup mirasunam. ba'dan behem zang bezan.",
+"m": "今{いま}スープを持{も}っていくね。あとで電話{でんわ}して。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:164"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، زحمت نکش!",
+"lat": "na, zahmat nakesh!",
+"m": "いいよ、気{き}をつかわないで！",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:165"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "تعارف نکن. تا نیم ساعت دیگه اونجام.",
+"lat": "ta'ārof nakon. tā nim sā'at-e dige unjām.",
+"m": "遠慮{えんりょ}しないで。三十分{さんじゅっぷん}以内{いない}にそっちに着{つ}くから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:166"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دستت درد نکنه. تو بهترین دوستمی.",
+"lat": "dastet dard nakone. to behtarin dustami.",
+"m": "ありがとう。あなたは最高{さいこう}の友達{ともだち}だよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:167"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "حرفشم نزن! تا بعد.",
+"lat": "harfesham nazan! tā ba'd.",
+"m": "そんなこと言{い}わないで！じゃあ、あとで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p6_b1.txt:168"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "سرما خوردم",
+"text": "複合動詞{ふくごうどうし}は名詞{めいし}＋動詞{どうし}：⟪سرماخوردن|sarmākhordan⟫（寒{さむ}さを食{た}べる＝かぜをひく）、⟪زمینخوردن|zaminkhordan⟫（地面{じめん}を食{た}べる＝転{ころ}ぶ）。",
+"where": "fa_p6_b1.txt:169"
+},
+{
+"line": 4,
+"frag": "تصمیم گرفتم",
+"text": "⟪تصمیمگرفتن|tasmimgereftan⟫（決心{けっしん}を取{と}る＝決{き}める）。否定{ひてい}は動詞{どうし}のほうにつけます：⟪تصمیمنگرفتم|tasmimnagereftam⟫。",
+"where": "fa_p6_b1.txt:170"
+}
+]
+}
+}

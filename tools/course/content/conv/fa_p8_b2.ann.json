@@ -1,0 +1,1155 @@
+{
+"fa71": {
+"roles": {
+"P": "ir_prof",
+"T": "jp_stu",
+"F": "ir_friend"
+},
+"scenes": [
+"大学{だいがく}のゼミ、「SNSは若者{わかもの}に良{よ}いか」の討論{とうろん}"
+],
+"lines": [
+{
+"who": "P",
+"scene": 0,
+"fa": "موضوع امروز: شبکه‌های اجتماعی برای جوون‌ها مفیده یا مضر؟ خانم هاروکا، شروع کنین.",
+"lat": "mowzu'-e emruz: shabake-hā-ye ejtemā'i barā-ye javun-hā mofide yā mozer? khānom hārukā, shoru' konin.",
+"m": "今日{きょう}のテーマ：SNSは若者{わかもの}にとって有益{ゆうえき}か有害{ゆうがい}か。ハルカさん、始{はじ}めてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:8"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "از یک طرف، شبکه‌های اجتماعی ما رو با دنیا وصل می‌کنن.",
+"lat": "az yek taraf, shabake-hā-ye ejtemā'i mā ro bā donyā vasl mikonan.",
+"m": "一方{いっぽう}では、SNSは私{わたし}たちを世界{せかい}とつなげてくれます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "از طرف دیگه، وقت زیادی رو هدر می‌دن.",
+"lat": "az taraf-e dige, vaght-e ziyādi ro hadar midan.",
+"m": "他方{たほう}では、たくさんの時間{じかん}をむだにさせます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:10"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "موافقم، ولی علاوه بر این، اطلاعات غلط هم زیاد پخش می‌شه.",
+"lat": "movāfegham, vali alāve bar in, ettelā'āt-e ghalat ham ziyād pakhsh mishe.",
+"m": "賛成{さんせい}です、でもそれに加{くわ}えて、まちがった情報{じょうほう}もたくさん広{ひろ}がります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:11"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "آقای علی، به عبارت دیگه شما مخالفین؟",
+"lat": "āghā-ye ali, be ebārat-e dige shomā mokhālefin?",
+"m": "アリーさん、言{い}いかえれば、あなたは反対{はんたい}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:12"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "نه کاملاً. می‌گم باید یاد بگیریم درست استفاده کنیم.",
+"lat": "na kāmelan. migam bāyad yād begirim dorost estefāde konim.",
+"m": "完全{かんぜん}にではありません。正{ただ}しく使{つか}うことを学{まな}ぶべきだと言{い}っているんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:13"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دقیقاً. مثلاً تو ژاپن مدرسه‌ها سواد رسانه‌ای درس می‌دن.",
+"lat": "daghighan. masalan tu zhāpon madrese-hā savād-e resāne'i dars midan.",
+"m": "そのとおりです。たとえば日本{にほん}では、学校{がっこう}でメディア・リテラシーを教{おし}えています。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:14"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "جالبه. در نتیجه، به نظرتون مشکل خود ابزار نیست؟",
+"lat": "jālebe. dar natije, be nazaretun moshkel khod-e abzār nist?",
+"m": "おもしろい。その結果{けっか}、問題{もんだい}は道具{どうぐ}そのものではないと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:15"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بله. بنابراین باید آموزش رو بیشتر کنیم، نه اینکه ممنوع کنیم.",
+"lat": "bale. banābar-in bāyad āmuzesh ro bishtar konim, na inke mamnu' konim.",
+"m": "はい。したがって、禁止{きんし}するのではなく、教育{きょういく}を増{ふ}やすべきです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:16"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ولی از طرف دیگه، بعضی شبکه‌ها عمداً اعتیادآور طراحی شدن.",
+"lat": "vali az taraf-e dige, ba'zi shabake-hā amdan e'tiyād-āvar tarrāhi shodan.",
+"m": "でも一方{いっぽう}で、わざと依存{いぞん}させるように設計{せっけい}されたSNSもあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:17"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "حق با شماست. این نکته‌ی مهمیه.",
+"lat": "hagh bā shomāst. in nokte-ye mohemiye.",
+"m": "おっしゃるとおりです。それは大事{だいじ}な点{てん}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:18"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "پس خلاصه کنیم: فایده داره، ضرر هم داره، و راه‌حل آموزشه.",
+"lat": "pas kholāse konim: fāyede dāre, zarar ham dāre, va rāh-hal āmuzeshe.",
+"m": "ではまとめましょう：利点{りてん}もあり、害{がい}もあり、解決策{かいけつさく}は教育{きょういく}だと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:19"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "من هنوز فکر می‌کنم دولت باید قانون بذاره.",
+"lat": "man hanuz fekr mikonam dowlat bāyad ghānun bezāre.",
+"m": "私{わたし}はやはり、政府{せいふ}が法律{ほうりつ}を作{つく}るべきだと思{おも}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:20"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "این هم دیدگاه قابل احترامیه.",
+"lat": "in ham didgāh-e ghābel-e ehterāmiye.",
+"m": "それも尊重{そんちょう}すべき見方{みかた}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:21"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "عالی بود. هر دوتون استدلال‌های خوبی داشتین.",
+"lat": "āli bud. har dotun estedlāl-hā-ye khubi dāshtin.",
+"m": "すばらしかった。二人{ふたり}ともいい論証{ろんしょう}でした。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:22"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ممنون استاد. یاد گرفتم «از یک طرف» همیشه «از طرف دیگه» می‌خواد!",
+"lat": "mamnun ostād. yād gereftam «az yek taraf» hamishe «az taraf-e dige» mikhād!",
+"m": "ありがとうございます、先生{せんせい}。「一方{いっぽう}では」にはいつも「他方{たほう}では」が必要{ひつよう}だと学{まな}びました！",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:23"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "از یک طرف",
+"text": "⟪ازیکطرف…ازطرفدیگر|azyektaraf…aztaraf-edigar⟫（一方{いっぽう}では…他方{たほう}では）はセットで使{つか}います。",
+"where": "fa_p8_b2.txt:24"
+},
+{
+"line": 9,
+"frag": "بنابراین",
+"text": "結論{けつろん}をみちびく言葉{ことば}：⟪درنتیجه|darnatije⟫（その結果{けっか}）、⟪بنابراین|banābar-in⟫（したがって）、⟪بهعبارتدیگر|beebārat-edigar⟫（言{い}いかえれば）。",
+"where": "fa_p8_b2.txt:25"
+}
+]
+},
+"fa72": {
+"roles": {
+"H": "ir_host_mom",
+"E": "ir_elder",
+"T": "jp_stu"
+},
+"scenes": [
+"ホストファミリーの夕食{ゆうしょく}、ことわざの話{はなし}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "این ماه هر روز ده هزار تومن پس‌انداز می‌کنم.",
+"lat": "in māh har ruz dah hezār toman pasandāz mikonam.",
+"m": "今月{こんげつ}は毎日{まいにち}一万{いちまん}トマーンずつ貯金{ちょきん}してるんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:30"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "قطره قطره جمع گردد، وانگهی دریا شود.",
+"lat": "ghatre ghatre jam' gardad, vāngahi daryā shavad.",
+"m": "「一滴{いってき}一滴{いってき}が集{あつ}まって、やがて海{うみ}となる」。",
+"src": "https://tatoeba.org/en/sentences/show/729406 (Tatoeba, CC BY 2.0 FR)",
+"ai": false,
+"where": "fa_p8_b2.txt:31"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی همون ضرب‌المثل ژاپنی! تو ژاپنی می‌گیم «خاک هم جمع بشه کوه می‌شه».",
+"lat": "ya'ni hamun zarbolmasal-e zhāponi! tu zhāponi migim «khāk ham jam' beshe kuh mishe».",
+"m": "「ちりも積{つ}もれば山{やま}となる」ですね！日本語{にほんご}では「ちりも集{あつ}まれば山{やま}になる」って言{い}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:33"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "چه قشنگ! همون معنی رو داره.",
+"lat": "che ghashang! hamun ma'ni ro dāre.",
+"m": "すてき！同{おな}じ意味{いみ}ね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:34"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "فردا کلید خونه رو دو بار چک می‌کنم، دفعه‌ی پیش گمش کردم.",
+"lat": "fardā kelid-e khune ro do bār chek mikonam, daf'e-ye pish gomesh kardam.",
+"m": "明日{あした}は家{いえ}の鍵{かぎ}を二回{にかい}確認{かくにん}します、前{まえ}になくしたので。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:35"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "کار از محکم کاری عیب نمی‌کند.",
+"lat": "kār az mohkam-kāri eyb nemikonad.",
+"m": "「念{ねん}には念{ねん}を入{い}れても損{そん}はない」。",
+"src": "https://tatoeba.org/en/sentences/show/6843923 (Tatoeba, CC BY 2.0 FR)",
+"ai": false,
+"where": "fa_p8_b2.txt:36"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "راستی، هاروکا چند وقته دوستاش رو تو دانشگاه نمی‌بینه.",
+"lat": "rāsti, hārukā chand vaghte dustāsh ro tu dāneshgāh nemibine.",
+"m": "そういえば、ハルカはしばらく大学{だいがく}の友達{ともだち}に会{あ}ってないのよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:38"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، ولی هنوز با هم دوستیم.",
+"lat": "āre, vali hanuz bā ham dustim.",
+"m": "はい、でもまだ友達{ともだち}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:39"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "دوری و دوستی.",
+"lat": "duri o dusti.",
+"m": "「離{はな}れていればこそ仲良{なかよ}し」。",
+"src": "https://tatoeba.org/en/sentences/show/1044791 (Tatoeba, CC BY 2.0 FR)",
+"ai": false,
+"where": "fa_p8_b2.txt:40"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی چی؟ دوری بده یا خوبه؟",
+"lat": "ya'ni chi? duri bade yā khube?",
+"m": "どういう意味{いみ}ですか。離{はな}れているのは悪{わる}いんですか、いいんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:42"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "یعنی وقتی کمتر همو ببینین، دوستی بهتر می‌مونه.",
+"lat": "ya'ni vaghti kamtar hamo bebinin, dusti behtar mimune.",
+"m": "あまり会{あ}わないほうが、友情{ゆうじょう}が長{なが}もちするってこと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:43"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "من یه راز دارم، ولی اینجا نمی‌گم.",
+"lat": "man ye rāz dāram, vali injā nemigam.",
+"m": "秘密{ひみつ}があるけど、ここでは言{い}いません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:44"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "دیوار موش دارد، موش هم گوش دارد.",
+"lat": "divār mush dārad, mush ham gush dārad.",
+"m": "「壁{かべ}にネズミあり、ネズミに耳{みみ}あり」。",
+"src": "https://tatoeba.org/en/sentences/show/6841903 (Tatoeba, CC BY 2.0 FR)",
+"ai": false,
+"where": "fa_p8_b2.txt:45"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها! تو ژاپنی هم می‌گیم «دیوار گوش داره».",
+"lat": "hā hā! tu zhāponi ham migim «divār gush dāre».",
+"m": "あはは！日本語{にほんご}でも「壁{かべ}に耳{みみ}あり」と言{い}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:47"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "می‌بینی؟ ضرب‌المثل‌ها همه‌جا شبیهن.",
+"lat": "mibini? zarbolmasal-hā hame-jā shabihan.",
+"m": "ほらね？ことわざはどこでも似{に}てるのよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:48"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "لازم نیست کامل بگین، نه؟ مثلاً فقط «قطره قطره...»",
+"lat": "lāzem nist kāmel begin, na? masalan faghat «ghatre ghatre...»",
+"m": "全部{ぜんぶ}言{い}わなくてもいいんですよね？たとえば「ガトレ・ガトレ…」だけでも。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:49"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "آره، نصفش رو بگی، همه می‌فهمن.",
+"lat": "āre, nesfesh ro begi, hame mifahman.",
+"m": "ああ、半分{はんぶん}言{い}えば、みんなわかるよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:50"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "قطره قطره جمع گردد",
+"text": "ことわざは古{ふる}い書{か}き言葉{ことば}の形{かたち}（⟪گردد|gardad⟫・⟪شود|shavad⟫）のまま、会話{かいわ}の中{なか}にそのまま入{い}れて使{つか}います。",
+"where": "fa_p8_b2.txt:51"
+},
+{
+"line": 16,
+"frag": "قطره قطره",
+"text": "ことわざは前半{ぜんはん}だけ言{い}うことが多{おお}いです。聞{き}き手{て}が後半{こうはん}を頭{あたま}の中{なか}で補{おぎな}います。",
+"where": "fa_p8_b2.txt:52"
+}
+]
+},
+"fa73": {
+"roles": {
+"Q": "ir_poet",
+"T": "jp_stu"
+},
+"scenes": [
+"シーラーズ、サアディー廟{びょう}の庭{にわ}"
+],
+"lines": [
+{
+"who": "Q",
+"scene": 0,
+"fa": "این آرامگاه سعدیه. می‌دونین چرا انقدر معروفه؟",
+"lat": "in ārāmgāh-e sa'diye. midunin cherā enghadr ma'rufe?",
+"m": "ここはサアディーの廟{びょう}です。どうしてこんなに有名{ゆうめい}か知{し}っていますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:57"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "شنیدم یه شعرش تو سازمان ملله.",
+"lat": "shenidam ye she'resh tu sāzmān-e mellale.",
+"m": "彼{かれ}の詩{し}が国連{こくれん}にあると聞{き}きました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:58"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "بله. این چند بیت از گلستانه. گوش کنین:",
+"lat": "bale. in chand beyt az golestāne. gush konin:",
+"m": "ええ。『ゴレスターン』の詩{し}です。聞{き}いてください：",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:59"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "بنی‌آدم اعضای یکدیگرند",
+"lat": "bani-ādam a'zā-ye yekdigarand",
+"m": "人{ひと}の子{こ}らは互{たが}いに体{からだ}の一部{いちぶ}である",
+"src": "https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)",
+"ai": false,
+"where": "fa_p8_b2.txt:60"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "که در آفرینش ز یک گوهرند",
+"lat": "ke dar āfarinesh ze yek gowharand",
+"m": "創造{そうぞう}において、同{おな}じ一{ひと}つの本質{ほんしつ}から生{う}まれたのだから",
+"src": "https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)",
+"ai": false,
+"where": "fa_p8_b2.txt:62"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«آفرینش» یعنی خلقت؟",
+"lat": "«āfarinesh» ya'ni khelghat?",
+"m": "「アーファリーネシュ」は創造{そうぞう}のことですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:64"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "بله، از «آفریدن». «گوهر» هم یعنی جوهر، اصل.",
+"lat": "bale, az «āfaridan». «gowhar» ham ya'ni jowhar, asl.",
+"m": "ええ、「アーファリーダン（創{つく}る）」から。「ゴウハル」は本質{ほんしつ}、根源{こんげん}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:65"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "چو عضوی به درد آورد روزگار",
+"lat": "cho ozvi be dard āvarad ruzgār",
+"m": "時{とき}の運命{うんめい}がひとつの部分{ぶぶん}に痛{いた}みをもたらせば",
+"src": "https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)",
+"ai": false,
+"where": "fa_p8_b2.txt:66"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "دگر عضوها را نماند قرار",
+"lat": "degar ozv-hā rā namānad gharār",
+"m": "ほかの部分{ぶぶん}も安{やす}らかではいられない",
+"src": "https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)",
+"ai": false,
+"where": "fa_p8_b2.txt:68"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«دگر» همون «دیگر»ه؟",
+"lat": "«degar» hamun «digar»-e?",
+"m": "「デガル」は「ディーガル」と同{おな}じですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:70"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "آره، شکل شعریشه. «نماند قرار» هم یعنی آرامش نمی‌مونه.",
+"lat": "āre, shekl-e she'rishe. «namānad gharār» ham ya'ni ārāmesh nemimune.",
+"m": "ええ、詩{し}の形{かたち}です。「ナマーナド・ガラール」は「落{お}ち着{つ}きが残{のこ}らない」という意味{いみ}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:71"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ترتیب کلمه‌ها عجیبه. فعل وسط جمله‌ست.",
+"lat": "tartib-e kalame-hā ajibe. fe'l vasat-e jomle-st.",
+"m": "語順{ごじゅん}が変{か}わっていますね。動詞{どうし}が文{ぶん}の真{ま}ん中{なか}にあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:72"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "تو شعر، ترتیب به خاطر وزن و قافیه عوض می‌شه. به نثر می‌شه: «روزگار عضوی را به درد آورد».",
+"lat": "tu she'r, tartib be khāter-e vazn o ghāfiye avaz mishe. be nasr mishe: «ruzgār ozvi rā be dard āvarad».",
+"m": "詩{し}では、韻律{いんりつ}と脚韻{きゃくいん}のために語順{ごじゅん}が変{か}わります。散文{さんぶん}にすると「時{とき}がひとつの部分{ぶぶん}を痛{いた}めれば」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:73"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی اگه یه آدم درد بکشه، بقیه هم آروم نیستن.",
+"lat": "ya'ni age ye ādam dard bekeshe, baghiye ham ārum nistan.",
+"m": "つまり、一人{ひとり}が苦{くる}しめば、ほかの人{ひと}も心{こころ}穏{おだ}やかではいられない、ということですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:74"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "دقیقاً. هفتصد و پنجاه سال پیش گفته شده و هنوز درسته.",
+"lat": "daghighan. haftsad o panjāh sāl pish gofte shode va hanuz doroste.",
+"m": "そのとおり。七百五十年前{ななひゃくごじゅうねんまえ}に語{かた}られて、今{いま}でも真実{しんじつ}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:75"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "می‌خوام حفظش کنم و برای مادرم بخونم.",
+"lat": "mikhām hefzesh konam va barā-ye mādaram bekhunam.",
+"m": "暗記{あんき}して、母{はは}に読{よ}んであげたいです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:76"
+},
+{
+"who": "Q",
+"scene": 0,
+"fa": "آفرین. ایرانی‌ها از مدرسه این شعر رو از بر می‌کنن.",
+"lat": "āfarin. irāni-hā az madrese in she'r ro az bar mikonan.",
+"m": "すばらしい。イラン人{じん}は学校{がっこう}でこの詩{し}を暗記{あんき}するんですよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:77"
+}
+],
+"tips": [
+{
+"line": 4,
+"frag": "بنی‌آدم",
+"text": "⟪بنی‌آدم|bani-ādam⟫（アダムの子{こ}ら＝人類{じんるい}）はアラビア語{ご}から来{き}た言葉{ことば}です。この詩{し}は国連{こくれん}本部{ほんぶ}にかかげられている、と広{ひろ}く紹介{しょうかい}されています。",
+"where": "fa_p8_b2.txt:78"
+},
+{
+"line": 8,
+"frag": "به درد آورد",
+"text": "詩{し}では韻律{いんりつ}のために語順{ごじゅん}が入{い}れかわります。散文{さんぶん}の語順{ごじゅん}に直{なお}すと意味{いみ}がとりやすくなります（14行目{ぎょうめ}）。",
+"where": "fa_p8_b2.txt:79"
+}
+]
+},
+"fa74": {
+"roles": {
+"B": "ir_boss",
+"T": "jp_work"
+},
+"scenes": [
+"会社{かいしゃ}、報告書{ほうこくしょ}の書{か}き直{なお}し"
+],
+"lines": [
+{
+"who": "B",
+"scene": 0,
+"fa": "آقای ساتو، گزارش‌تون خوبه، ولی خیلی محاوره‌ایه.",
+"lat": "āghā-ye sāto, gozāresh-etun khube, vali kheyli mohāvere'iye.",
+"m": "佐藤{さとう}さん、報告書{ほうこくしょ}はいいんですが、話{はな}し言葉{ことば}すぎます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:84"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کجاش؟",
+"lat": "kojāsh?",
+"m": "どこがですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:85"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "نوشتین «جلسه رو داشتیم». باید بنویسین «جلسه برگزار شد».",
+"lat": "neveshtin «jalase ro dāshtim». bāyad benevisin «jalase bargozār shod».",
+"m": "「会議{かいぎ}をやりました」と書{か}いていますね。「会議{かいぎ}が開催{かいさい}された」と書{か}かないと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:86"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "و «بررسی کردیم»؟",
+"lat": "va «barresi kardim»?",
+"m": "では「検討{けんとう}しました」は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:87"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "بنویسین «بررسی‌های لازم انجام شد».",
+"lat": "benevisin «barresi-hā-ye lāzem anjām shod».",
+"m": "「必要{ひつよう}な検討{けんとう}が行{おこな}われた」と書{か}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:88"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چرا «انجام شد»؟ «بررسی شد» کافی نیست؟",
+"lat": "cherā «anjām shod»? «barresi shod» kāfi nist?",
+"m": "どうして「アンジャーム・ショド」なんですか。「バッレスィー・ショド」ではだめですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:89"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "هر دو درسته، ولی نوشته‌ی اداری اسم رو جلو میاره: «بررسی» اسمه، «انجام شد» فعل کمکی.",
+"lat": "har do doroste, vali neveshte-ye edāri esm ro jelo miyāre: «barresi» esme, «anjām shod» fe'l-e komaki.",
+"m": "どちらも正{ただ}しいですが、公用文{こうようぶん}は名詞{めいし}を前{まえ}に出{だ}すんです：「バッレスィー」が名詞{めいし}で、「アンジャーム・ショド」は補助{ほじょ}の動詞{どうし}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:90"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثل ژاپنی که می‌گیم «کنتو او اوکوناتا».",
+"lat": "mesl-e zhāponi ke migim «kento o okonātā».",
+"m": "日本語{にほんご}で「検討{けんとう}を行{おこな}った」と言{い}うのと同{おな}じですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:91"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "دقیقاً همون. «صورت گرفت» هم مثل «انجام شد»ـه.",
+"lat": "daghighan hamun. «surat gereft» ham mesl-e «anjām shod»-e.",
+"m": "まさにそれです。「スーラト・ゲレフト」も「アンジャーム・ショド」と同{おな}じです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:92"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس: «مذاکره با شرکت پارس صورت گرفت».",
+"lat": "pas: «mozākere bā sherkat-e pārs surat gereft».",
+"m": "では「パールス社{しゃ}との交渉{こうしょう}が行{おこな}われた」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:93"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "عالیه. «حضور داشتن» رو هم یاد بگیرین: «مدیر فروش در جلسه حضور داشت».",
+"lat": "āliye. «hozur dāshtan» ro ham yād begirin: «modir-e forush dar jalase hozur dāsht».",
+"m": "すばらしい。「ホズール・ダーシュタン」も覚{おぼ}えてください：「営業部長{えいぎょうぶちょう}が会議{かいぎ}に出席{しゅっせき}した」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:94"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی «مدیر فروش هم بود».",
+"lat": "ya'ni «modir-e forush ham bud».",
+"m": "つまり「営業部長{えいぎょうぶちょう}もいた」ですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:95"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "آره. ولی تو جلسه این‌طوری حرف نزنین‌ها! خیلی خشک می‌شه.",
+"lat": "āre. vali tu jalase in-tori harf nazanin-hā! kheyli khoshk mishe.",
+"m": "ええ。でも会議{かいぎ}でそんなふうに話{はな}さないでくださいね！すごく堅苦{かたくる}しくなりますから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:96"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی تو حرف زدن بگم «با پارس حرف زدیم»؟",
+"lat": "ya'ni tu harf zadan begam «bā pārs harf zadim»?",
+"m": "話{はな}すときは「パールスと話{はな}しました」でいいんですね？",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:97"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "دقیقاً. موضوع گزارش هم بنویسین: «موضوع: نتایج مذاکره».",
+"lat": "daghighan. mowzu'-e gozāresh ham benevisin: «mowzu': natāyej-e mozākere».",
+"m": "そのとおり。報告書{ほうこくしょ}の件名{けんめい}も書{か}いてください：「件名{けんめい}：交渉{こうしょう}の結果{けっか}」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:98"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چشم، تا ظهر نسخه‌ی جدید رو می‌فرستم.",
+"lat": "cheshm, tā zohr noskhe-ye jadid ro miferestam.",
+"m": "承知{しょうち}しました、お昼{ひる}までに新{あたら}しい版{はん}をお送{おく}りします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:99"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "ممنون. داری حرفه‌ای می‌شی!",
+"lat": "mamnun. dāri herfe'i mishi!",
+"m": "ありがとう。プロになってきましたね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:100"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "برگزار شد",
+"text": "公用文{こうようぶん}では「〜した（私{わたし}たちが）」より受{う}け身{み}・名詞{めいし}中心{ちゅうしん}：⟪جلسهبرگزارشد|jalasebargozārshod⟫（会議{かいぎ}が開催{かいさい}された）。",
+"where": "fa_p8_b2.txt:101"
+},
+{
+"line": 9,
+"frag": "صورت گرفت",
+"text": "⟪انجامشد|anjāmshod⟫⟪صورتگرفت|suratgereft⟫は、日本語{にほんご}の「〜が行{おこな}われた」にあたる、かたい補助{ほじょ}動詞{どうし}です。",
+"where": "fa_p8_b2.txt:102"
+}
+]
+},
+"fa75": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"合格発表{ごうかくはっぴょう}の日{ひ}、大学{だいがく}の中庭{なかにわ}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "هاروکا، نتیجه‌ی کنکور ارشد اومد. من قبول نشدم.",
+"lat": "hārukā, natije-ye konkur-e arshad umad. man ghabul nashodam.",
+"m": "ハルカ、修士{しゅうし}の入試{にゅうし}の結果{けっか}が出{で}た。落{お}ちちゃった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:107"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "وای، متأسفم.",
+"lat": "vāy, mota'assefam.",
+"m": "ああ、残念{ざんねん}だったね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:108"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اگه بیشتر درس خونده بودم، قبول می‌شدم.",
+"lat": "age bishtar dars khunde budam, ghabul mishodam.",
+"m": "もっと勉強{べんきょう}していたら、受{う}かっていたのに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:109"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو خیلی درس خوندی!",
+"lat": "to kheyli dars khundi!",
+"m": "すごく勉強{べんきょう}してたじゃない！",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:110"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "نه، شبا فیلم می‌دیدم. کاش زودتر شروع کرده بودم.",
+"lat": "na, shabā film mididam. kāsh zudtar shoru' karde budam.",
+"m": "ううん、夜{よる}は映画{えいが}を見{み}てた。もっと早{はや}く始{はじ}めていればよかった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:111"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "منم پارسال همین حس رو داشتم. اگه اون موقع فارسی رو جدی گرفته بودم، الان بهتر حرف می‌زدم.",
+"lat": "manam pārsāl hamin hes ro dāshtam. age un moghe' fārsi ro jeddi gerefte budam, alān behtar harf mizadam.",
+"m": "私{わたし}も去年{きょねん}同{おな}じ気持{きも}ちだった。あのときペルシア語{ご}をまじめにやっていたら、今{いま}もっと上手{じょうず}に話{はな}せていたのに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:112"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ولی تو الان خیلی خوب حرف می‌زنی!",
+"lat": "vali to alān kheyli khub harf mizani!",
+"m": "でも、今{いま}すごく上手{じょうず}に話{はな}してるよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:113"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مرسی. منظورم اینه که پشیمونی فایده نداره.",
+"lat": "mersi. manzuram ine ke pashimuni fāyede nadāre.",
+"m": "ありがとう。言{い}いたいのは、後悔{こうかい}してもしかたないってこと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:114"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "راست می‌گی. ولی اگه قبول شده بودم، الان تو تهران می‌موندم.",
+"lat": "rāst migi. vali age ghabul shode budam, alān tu tehrān mimundam.",
+"m": "そうだね。でも受{う}かっていたら、テヘランに残{のこ}れたのに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:115"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی باید برگردی شهرتون؟",
+"lat": "ya'ni bāyad bargardi shahretun?",
+"m": "地元{じもと}に帰{かえ}らなきゃいけないの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:116"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، برمی‌گردم مشهد. سال دیگه دوباره امتحان می‌دم.",
+"lat": "āre, barmigardam mashhad. sāl-e dige dobāre emtehān midam.",
+"m": "うん、マシュハドに帰{かえ}る。来年{らいねん}もう一度{いちど}受{う}ける。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:117"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه می‌دونستم، زودتر بهت کمک می‌کردم.",
+"lat": "age midunestam, zudtar behet komak mikardam.",
+"m": "わかっていたら、もっと早{はや}く手伝{てつだ}ったのに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:118"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "تو که تقصیری نداری.",
+"lat": "to ke taghsiri nadāri.",
+"m": "あなたのせいじゃないよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:119"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سال دیگه هر هفته با هم درس می‌خونیم، آنلاین.",
+"lat": "sāl-e dige har hafte bā ham dars mikhunim, ānlāyn.",
+"m": "来年{らいねん}は毎週{まいしゅう}いっしょに勉強{べんきょう}しよう、オンラインで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:120"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "قول؟",
+"lat": "ghol?",
+"m": "約束{やくそく}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:121"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "قول! این‌بار پشیمون نمی‌شیم.",
+"lat": "ghol! in-bār pashimun nemishim.",
+"m": "約束{やくそく}！今度{こんど}は後悔{こうかい}しない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:122"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "اگه بیشتر درس خونده بودم",
+"text": "過去{かこ}の事実{じじつ}に反{はん}する仮定{かてい}は⟪اگه|age⟫＋過去完了{かこかんりょう}：⟪اگهبیشتردرسخوندهبودم|agebishtardarskhundebudam⟫（もっと勉強{べんきょう}していたら）。",
+"where": "fa_p8_b2.txt:123"
+},
+{
+"line": 5,
+"frag": "کاش",
+"text": "⟪کاش|kāsh⟫＋過去完了{かこかんりょう}は、過去{かこ}への後悔{こうかい}「〜していればよかった」：⟪کاشزودترشروعکردهبودم|kāshzudtarshoru'kardebudam⟫。",
+"where": "fa_p8_b2.txt:124"
+}
+]
+},
+"fa76": {
+"roles": {
+"C": "ir_boss",
+"T": "jp_work",
+"K": "ir_colleague"
+},
+"scenes": [
+"テヘランの取引先{とりひきさき}の会議室{かいぎしつ}"
+],
+"lines": [
+{
+"who": "C",
+"scene": 0,
+"fa": "خیلی خوش اومدین آقای ساتو. چای میل دارین؟",
+"lat": "kheyli khosh umadin āghā-ye sāto. chāy meyl dārin?",
+"m": "佐藤{さとう}さん、ようこそ。お茶{ちゃ}はいかがですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:129"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ممنون، لطف دارین.",
+"lat": "mamnun, lotf dārin.",
+"m": "ありがとうございます、ご親切{しんせつ}に。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:130"
+},
+{
+"who": "C",
+"scene": 0,
+"fa": "خب، پیشنهادتون رو خوندیم. قیمت‌ها یه کم بالاست.",
+"lat": "khob, pishnahādetun ro khundim. gheymat-hā ye kam bālāst.",
+"m": "さて、ご提案{ていあん}を拝見{はいけん}しました。価格{かかく}が少{すこ}し高{たか}めですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:131"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کیفیت محصولات ما خیلی بالاست، ولی می‌تونیم صحبت کنیم.",
+"lat": "keyfiyat-e mahsulāt-e mā kheyli bālāst, vali mitunim sohbat konim.",
+"m": "弊社{へいしゃ}の製品{せいひん}は品質{ひんしつ}がとても高{たか}いのですが、ご相談{そうだん}には応{おう}じられます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:132"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "اگه سفارش رو دو برابر کنیم، چقدر تخفیف می‌دین؟",
+"lat": "age sefāresh ro do barābar konim, cheghadr takhfif midin?",
+"m": "注文{ちゅうもん}を二倍{にばい}にしたら、どれくらい値引{ねび}きしていただけますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:133"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پیشنهاد می‌کنم ده درصد تخفیف بدیم.",
+"lat": "pishnahād mikonam dah darsad takhfif bedim.",
+"m": "一割{いちわり}の値引{ねび}きをご提案{ていあん}します。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:134"
+},
+{
+"who": "C",
+"scene": 0,
+"fa": "ده درصد کمه. پونزده درصد چطوره؟",
+"lat": "dah darsad kame. punzdah darsad chetore?",
+"m": "一割{いちわり}では少{すく}ないですね。十五{じゅうご}パーセントはどうでしょう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:135"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پونزده سخته. ولی اگه پیش‌پرداخت سی درصد باشه، می‌تونیم دوازده درصد بدیم.",
+"lat": "punzdah sakhte. vali age pish-pardākht si darsad bāshe, mitunim davāzdah darsad bedim.",
+"m": "十五{じゅうご}は厳{きび}しいです。でも前払{まえばら}いが三割{さんわり}なら、十二{じゅうに}パーセントにできます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:136"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "زمان تحویل چی؟",
+"lat": "zamān-e tahvil chi?",
+"m": "納期{のうき}はどうですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:137"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سه ماه بعد از امضای قرارداد.",
+"lat": "se māh ba'd az emzā-ye gharārdād.",
+"m": "契約書{けいやくしょ}の署名{しょめい}から三{さん}か月{げつ}後{ご}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:138"
+},
+{
+"who": "C",
+"scene": 0,
+"fa": "دو ماه نمی‌شه؟",
+"lat": "do māh nemishe?",
+"m": "二{に}か月{げつ}にはなりませんか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:139"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بهتره قول ندیم که نتونیم عمل کنیم. ولی سعی می‌کنیم زودتر برسونیم.",
+"lat": "behtare ghol nadim ke natunim amal konim. vali sa'y mikonim zudtar berasunim.",
+"m": "守{まも}れない約束{やくそく}はしないほうがいいと思{おも}います。でも早{はや}めにお届{とど}けできるよう努{つと}めます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:140"
+},
+{
+"who": "C",
+"scene": 0,
+"fa": "صداقتتون رو دوست دارم. با دوازده درصد موافقیم.",
+"lat": "sedāghatetun ro dust dāram. bā davāzdah darsad movāfeghim.",
+"m": "誠実{せいじつ}なところが気{き}に入{い}りました。十二{じゅうに}パーセントで合意{ごうい}します。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:141"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "عالیه. پیش‌نویس قرارداد رو تا فردا می‌فرستم.",
+"lat": "āliye. pish-nevis-e gharārdād ro tā fardā miferestam.",
+"m": "ありがとうございます。契約書{けいやくしょ}の案{あん}を明日{あした}までにお送{おく}りします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:142"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "لطفاً شرایط پرداخت رو هم دقیق بنویسین.",
+"lat": "lotfan sharāyet-e pardākht ro ham daghigh benevisin.",
+"m": "支払{しはら}い条件{じょうけん}も正確{せいかく}に書{か}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:143"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "حتماً. امیدوارم همکاری طولانی داشته باشیم.",
+"lat": "hatman. omidvāram hamkāri-ye tulāni dāshte bāshim.",
+"m": "もちろんです。長{なが}いお付{つ}き合{あ}いになることを願{ねが}っています。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:144"
+},
+{
+"who": "C",
+"scene": 0,
+"fa": "ان‌شاءالله. حالا بفرمایین ناهار، مهمون ما هستین.",
+"lat": "enshāallah. hālā befarmāyin nāhār, mehmun-e mā hastin.",
+"m": "そうなるといいですね。さあ、昼食{ちゅうしょく}へどうぞ、私{わたし}たちのおごりです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p8_b2.txt:145"
+}
+],
+"tips": [
+{
+"line": 6,
+"frag": "پیشنهاد می‌کنم",
+"text": "⟪پیشنهادمی‌کنم|pishnahādmikonam⟫（〜を提案{ていあん}します）のあとの動詞{どうし}は接続法{せつぞくほう}：⟪تخفیفبدیم|takhfifbedim⟫。",
+"where": "fa_p8_b2.txt:146"
+},
+{
+"line": 17,
+"frag": "مهمون ما هستین",
+"text": "商談{しょうだん}のあとの食事{しょくじ}もタアーロフの場{ば}。招待{しょうたい}は一度{いちど}遠慮{えんりょ}してから受{う}けるのが自然{しぜん}です。",
+"where": "fa_p8_b2.txt:147"
+}
+]
+}
+}

@@ -1,0 +1,1344 @@
+{
+"fa49": {
+"roles": {
+"G": "ir_guide",
+"T": "jp_trav"
+},
+"scenes": [
+"イスファハーン、ナグシェ・ジャハーン広場{ひろば}"
+],
+"lines": [
+{
+"who": "G",
+"scene": 0,
+"fa": "این میدون تو دوره‌ی صفویه ساخته شد.",
+"lat": "in meydun tu dore-ye safaviye sākhte shod.",
+"m": "この広場{ひろば}はサファヴィー朝{ちょう}の時代{じだい}に造{つく}られました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:8"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کی ساخته شد؟ دقیقاً چه سالی؟",
+"lat": "key sākhte shod? daghighan che sāli?",
+"m": "いつ造{つく}られたんですか。正確{せいかく}には何年{なんねん}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:9"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "حدود چهارصد سال پیش، به دستور شاه عباس.",
+"lat": "hodud-e chahār-sad sāl pish, be dastur-e shāh abbās.",
+"m": "約{やく}四百年前{よんひゃくねんまえ}、アッバース大王{だいおう}の命令{めいれい}でです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:10"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اون مسجد آبی هم همون موقع ساخته شده؟",
+"lat": "un masjed-e ābi ham hamun moghe' sākhte shode?",
+"m": "あの青{あお}いモスクも同{おな}じころに建{た}てられたんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:11"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "مسجد امام؟ آره، کاشی‌هاش با دست ساخته شدن.",
+"lat": "masjed-e emām? āre, kāshi-hāsh bā dast sākhte shodan.",
+"m": "イマーム・モスク？ええ、タイルは手作{てづく}りです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:12"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "این میدون تو یونسکو ثبت شده، درسته؟",
+"lat": "in meydun tu yunesko sabt shode, doroste?",
+"m": "この広場{ひろば}はユネスコに登録{とうろく}されていますよね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:13"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "بله، سال هزار و نهصد و هفتاد و نه ثبت شد.",
+"lat": "bale, sāl-e hezār o nohsad o haftād o noh sabt shod.",
+"m": "はい、1979年{ねん}に登録{とうろく}されました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:14"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "قبلاً اینجا چی کار می‌کردن؟",
+"lat": "ghablan injā chi kār mikardan?",
+"m": "昔{むかし}ここでは何{なに}をしていたんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:15"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "چوگان بازی می‌شد! اون دروازه‌های سنگی هنوز هستن.",
+"lat": "chogān bāzi mishod! un darvāze-hā-ye sangi hanuz hastan.",
+"m": "ポロの試合{しあい}が行{おこな}われていたんです！あの石{いし}のゴールはまだ残{のこ}っていますよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:16"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "جالبه. اون کاخ چی؟",
+"lat": "jālebe. un kākh chi?",
+"m": "おもしろい。あの宮殿{きゅうでん}は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:17"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "کاخ عالی‌قاپو. از بالاش شاه بازی رو تماشا می‌کرد.",
+"lat": "kākh-e āli-ghāpu. az bālāsh shāh bāzi ro tamāshā mikard.",
+"m": "アーリー・ガープー宮殿{きゅうでん}です。その上{うえ}から王{おう}が試合{しあい}を見{み}ていました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:18"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اون بالا باز است؟ می‌شه رفت؟",
+"lat": "un bālā bāz ast? mishe raft?",
+"m": "あの上{うえ}は開{あ}いていますか。上{あ}がれますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:19"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "آره، بلیتش اینجا فروخته می‌شه.",
+"lat": "āre, belitesh injā forukhte mishe.",
+"m": "ええ、チケットはここで売{う}られています。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:20"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس بریم! ولی اول یه عکس.",
+"lat": "pas berim! vali avval ye aks.",
+"m": "じゃあ行{い}きましょう！でもその前{まえ}に写真{しゃしん}を一枚{いちまい}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:21"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "ساخته شد",
+"text": "受{う}け身{み}は過去分詞{かこぶんし}＋⟪شدن|shodan⟫（なる）：⟪ساخت|sākht⟫（造{つく}った）→⟪ساختهشد|sākhteshod⟫（造{つく}られた）。",
+"where": "fa_p5_b1.txt:22"
+},
+{
+"line": 9,
+"frag": "بازی می‌شد",
+"text": "⟪کردن|kardan⟫の動詞{どうし}は、受{う}け身{み}では⟪شدن|shodan⟫にかえるだけ：⟪بازیمی‌کردن|bāzimikardan⟫（遊{あそ}んでいた）→⟪بازیمی‌شد|bāzimishod⟫（行{おこな}われていた）。",
+"where": "fa_p5_b1.txt:23"
+}
+]
+},
+"fa50": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"映画館{えいがかん}の帰{かえ}り道{みち}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "فیلمی که دیدیم چطور بود؟",
+"lat": "filmi ke didim chetor bud?",
+"m": "見{み}た映画{えいが}、どうだった？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:28"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خیلی خوب بود. اون پسری که نقش اصلی رو داشت عالی بود.",
+"lat": "kheyli khub bud. un pesari ke naghsh-e asli ro dāsht āli bud.",
+"m": "すごくよかった。主役{しゅやく}の男{おとこ}の子{こ}がすばらしかった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:29"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، اون همون بازیگریه که تو «جدایی» هم بازی کرده.",
+"lat": "āre, un hamun bāzigariye ke tu «jodāyi» ham bāzi karde.",
+"m": "うん、あれは「別離{べつり}」にも出{で}てた俳優{はいゆう}だよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:30"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«جدایی» همون فیلمیه که اسکار گرفت؟",
+"lat": "«jodāyi» hamun filmiye ke oskār gereft?",
+"m": "「別離{べつり}」って、アカデミー賞{しょう}を取{と}った映画{えいが}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:31"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "دقیقاً. کارگردانش اصغر فرهادیه.",
+"lat": "daghighan. kārgardānesh asghar farhādiye.",
+"m": "そう。監督{かんとく}はアスガル・ファルハーディー。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:32"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "من کسی رو که فیلمای فرهادی رو دوست نداشته باشه نمی‌شناسم!",
+"lat": "man kasi ro ke filmā-ye farhādi ro dust nadāshte bāshe nemishnāsam!",
+"m": "ファルハーディーの映画{えいが}が好{す}きじゃない人{ひと}なんて知{し}らないよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:33"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ها ها. جایی که فیلم تو اون فیلم ضبط شد، نزدیک خونه‌ی ماست.",
+"lat": "hā hā. jāyi ke film tu un film zabt shod, nazdik-e khune-ye māst.",
+"m": "あはは。あの映画{えいが}を撮影{さつえい}した場所{ばしょ}、うちの近{ちか}くなんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:34"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "جدی؟ می‌شه منو ببری اونجا؟",
+"lat": "jeddi? mishe mano bebari unjā?",
+"m": "本当{ほんとう}？そこに連{つ}れていってくれる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:35"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "حتماً. چیزی که من بیشتر دوست داشتم، آخر فیلم بود.",
+"lat": "hatman. chizi ke man bishtar dust dāshtam, ākhar-e film bud.",
+"m": "もちろん。私{わたし}がいちばんよかったのは、映画{えいが}の最後{さいご}だった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:36"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آخرش رو نفهمیدم. دختره چی گفت؟",
+"lat": "ākharesh ro nafahmidam. dokhtare chi goft?",
+"m": "最後{さいご}がわからなかった。あの女{おんな}の子{こ}、何{なん}て言{い}ったの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:37"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "حرفی که زد این بود: «هیچ‌کس مقصر نیست».",
+"lat": "harfi ke zad in bud: «hich-kas moghasser nist».",
+"m": "言{い}ったのは「だれも悪{わる}くない」ってこと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:38"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آهان. پس فیلمی بود که آدم رو به فکر می‌ندازه.",
+"lat": "āhān. pas filmi bud ke ādam ro be fekr miyandāze.",
+"m": "ああ。じゃあ考{かんが}えさせられる映画{えいが}だったんだね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:39"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره. فیلمای ایرانی معمولاً آخرشون باز می‌مونه.",
+"lat": "āre. filmā-ye irāni ma'mulan ākhareshun bāz mimune.",
+"m": "うん。イラン映画{えいが}は結末{けつまつ}がはっきりしないことが多{おお}いんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:40"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بعدی رو کی ببینیم؟",
+"lat": "ba'di ro key bebinim?",
+"m": "次{つぎ}はいつ見{み}ようか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:41"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "فیلمی که",
+"text": "関係節{かんけいせつ}は名詞{めいし}＋⟪-ی|-i⟫＋⟪که|ke⟫：⟪فیلمیکهدیدیم|filmikedidim⟫（私{わたし}たちが見{み}た映画{えいが}）。この⟪-ی|-i⟫を忘{わす}れやすいので注意{ちゅうい}。",
+"where": "fa_p5_b1.txt:42"
+},
+{
+"line": 7,
+"frag": "جایی که",
+"text": "⟪جاییکه|jāyike⟫（〜な場所{ばしょ}）、⟪کسیکه|kasike⟫（〜な人{ひと}）、⟪چیزیکه|chizike⟫（〜なもの）はセットで覚{おぼ}えると便利{べんり}です。",
+"where": "fa_p5_b1.txt:43"
+}
+]
+},
+"fa51": {
+"roles": {
+"F": "ir_friend",
+"F2": "ir_friend2",
+"T": "jp_stu"
+},
+"scenes": [
+"大学{だいがく}の食堂{しょくどう}、議論{ぎろん}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "به نظرت تهران برای زندگی خوبه؟",
+"lat": "be nazaret tehrān barā-ye zendegi khube?",
+"m": "テヘランは住{す}むのにいいと思{おも}う？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:48"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "به نظرم آره. آدماش خیلی مهربونن.",
+"lat": "be nazaram āre. ādamāsh kheyli mehrabunan.",
+"m": "私{わたし}はいいと思{おも}う。人{ひと}がとてもやさしいから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:49"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "من مخالفم. آلودگی هوا خیلی بده.",
+"lat": "man mokhālefam. āludegi-ye havā kheyli bade.",
+"m": "私{わたし}は反対{はんたい}。大気汚染{たいきおせん}がひどすぎる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:50"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "راست می‌گی، آلودگی بده. ولی فکر می‌کنم فرهنگش خیلی غنیه.",
+"lat": "rāst migi, āludegi bade. vali fekr mikonam farhangesh kheyli ghaniye.",
+"m": "たしかに、汚染{おせん}はひどい。でも文化{ぶんか}がとても豊{ゆた}かだと思{おも}う。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:51"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "با هاروکا موافقم. موزه‌ها، کنسرت‌ها، کافه‌ها...",
+"lat": "bā hārukā movāfegham. muze-hā, konsert-hā, kāfe-hā...",
+"m": "ハルカに賛成{さんせい}。博物館{はくぶつかん}、コンサート、カフェ…",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:52"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "ولی ترافیک چی؟ هر روز دو ساعت تو راهم!",
+"lat": "vali terāfik chi? har ruz do sā'at tu rāham!",
+"m": "でも渋滞{じゅうたい}は？毎日{まいにち}二時間{にじかん}も移動{いどう}してるんだよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:53"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "شاید بهتره نزدیک محل کارت زندگی کنی.",
+"lat": "shāyad behtare nazdik-e mahall-e kāret zendegi koni.",
+"m": "職場{しょくば}の近{ちか}くに住{す}んだほうがいいかもね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:54"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "اونجا اجاره خیلی گرونه!",
+"lat": "unjā ejāre kheyli gerune!",
+"m": "あそこは家賃{やちん}がすごく高{たか}いんだって！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:55"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "به نظر من شهرهای کوچیک‌تر مثل شیراز بهترن.",
+"lat": "be nazar-e man shahr-hā-ye kuchik-tar mesl-e shirāz behtaran.",
+"m": "私{わたし}はシーラーズみたいな小{ちい}さめの町{まち}のほうがいいと思{おも}う。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:56"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "موافقم، شیراز آروم‌تره. ولی کار کمتره، نه؟",
+"lat": "movāfegham, shirāz ārum-tare. vali kār kamtare, na?",
+"m": "賛成{さんせい}、シーラーズのほうが落{お}ち着{つ}いてる。でも仕事{しごと}は少{すく}ないよね？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:57"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "آره، مشکل همینه.",
+"lat": "āre, moshkel hamine.",
+"m": "そう、問題{もんだい}はそこ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:58"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "پس نظر نهایی چیه؟",
+"lat": "pas nazar-e nahāyi chiye?",
+"m": "じゃあ、最終的{さいしゅうてき}な意見{いけん}は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:59"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "به نظرم هر شهری خوبی و بدی داره.",
+"lat": "be nazaram har shahri khubi o badi dāre.",
+"m": "どの町{まち}にもいいところと悪{わる}いところがあると思{おも}う。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:60"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "این جواب دیپلماتیک بود!",
+"lat": "in javāb-e diplomātik bud!",
+"m": "外交官{がいこうかん}みたいな答{こた}えだね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:61"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، از ایرانی‌ها یاد گرفتم!",
+"lat": "hā hā, az irāni-hā yād gereftam!",
+"m": "あはは、イランの人{ひと}たちから習{なら}ったの！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:62"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "به نظرت",
+"text": "意見{いけん}を聞{き}くときは⟪بهنظرت…؟|benazaret…?⟫（あなたの考{かんが}えでは？）、言{い}うときは⟪بهنظرم|benazaram⟫や⟪فکرمی‌کنم|fekrmikonam⟫（〜と思{おも}う）。",
+"where": "fa_p5_b1.txt:63"
+},
+{
+"line": 5,
+"frag": "با هاروکا موافقم",
+"text": "「〜に賛成{さんせい}・反対{はんたい}」は⟪با…موافقم/مخالفم|bā…movāfegham/mokhālefam⟫。前置詞{ぜんちし}は⟪با|bā⟫です。",
+"where": "fa_p5_b1.txt:64"
+}
+]
+},
+"fa52": {
+"roles": {
+"H": "ir_host",
+"T": "jp_stu"
+},
+"scenes": [
+"ホストファミリーの朝食{ちょうしょく}、新聞{しんぶん}を読{よ}みながら"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "هاروکا، این تیتر رو می‌تونی بخونی؟",
+"lat": "hārukā, in titr ro mituni bekhuni?",
+"m": "ハルカ、この見出{みだ}しを読{よ}める？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:69"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«دولت اعلام کرد قیمت بنزین تغییر نمی‌کند.»",
+"lat": "«dowlat e'lām kard gheymat-e benzin taghyir nemikonad.»",
+"m": "「政府{せいふ}は、ガソリンの価格{かかく}は変{か}わらないと発表{はっぴょう}した。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:70"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آفرین! «اعلام کرد» یعنی چی؟",
+"lat": "āfarin! «e'lām kard» ya'ni chi?",
+"m": "えらい！「エアラーム・カルド」ってどういう意味{いみ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:71"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی «گفت»، ولی رسمی‌تره؟",
+"lat": "ya'ni «goft», vali rasmi-tare?",
+"m": "「言{い}った」だけど、もっと正式{せいしき}な言{い}い方{かた}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:72"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "دقیقاً. حالا این یکی:",
+"lat": "daghighan. hālā in yeki:",
+"m": "そのとおり。じゃあ次{つぎ}はこれ：",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:73"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«طبق گزارش مرکز آمار، تورم امسال کاهش یافت.»",
+"lat": "«tebgh-e gozāresh-e markaz-e āmār, tavarrom-e emsāl kāhesh yāft.»",
+"m": "「統計{とうけい}センターの報告{ほうこく}によると、今年{ことし}のインフレ率{りつ}は下{さ}がった。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:74"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "«طبق» یعنی «بر اساس». تو حرف زدن می‌گیم «طبق گزارش...» کم، بیشتر می‌گیم «گفتن که...».",
+"lat": "«tebgh» ya'ni «bar asās». tu harf zadan migim «tebgh-e gozāresh...» kam, bishtar migim «goftan ke...».",
+"m": "「タブグ」は「〜に基{もと}づいて」。話{はな}すときは「タブゲ・ゴザーレシュ」とはあまり言{い}わない、たいてい「〜って言{い}ってた」だね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:75"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«کاهش یافت» هم یعنی «کم شد»؟",
+"lat": "«kāhesh yāft» ham ya'ni «kam shod»?",
+"m": "「カーヘシュ・ヤーフト」も「減{へ}った」ってこと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:76"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آره. روزنامه می‌نویسه «یافت»، ما می‌گیم «شد».",
+"lat": "āre. ruznāme minevise «yāft», mā migim «shod».",
+"m": "うん。新聞{しんぶん}は「ヤーフト」と書{か}いて、私{わたし}たちは「ショド」って言{い}う。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:77"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس خبرها رو باید از فعل بخونم؟",
+"lat": "pas khabar-hā ro bāyad az fe'l bekhunam?",
+"m": "じゃあニュースは動詞{どうし}から読{よ}めばいいの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:78"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آره، فعل آخر جمله‌ست. اول فعل رو پیدا کن.",
+"lat": "āre, fe'l ākhar-e jomle-st. avval fe'l ro peydā kon.",
+"m": "そう、動詞{どうし}は文{ぶん}の最後{さいご}にある。まず動詞{どうし}を見{み}つけて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:79"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثل ژاپنی! فعل آخر میاد.",
+"lat": "mesl-e zhāponi! fe'l ākhar miyād.",
+"m": "日本語{にほんご}と同{おな}じ！動詞{どうし}が最後{さいご}に来{く}る。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:80"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "راست می‌گی! این یکی هم بخون، درباره‌ی فوتباله.",
+"lat": "rāst migi! in yeki ham bekhun, darbāre-ye futbāle.",
+"m": "ほんとだね！これも読{よ}んで、サッカーの記事{きじ}だよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:81"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«تیم ملی امروز به تهران بازگشت.» یعنی برگشت!",
+"lat": "«tim-e melli emruz be tehrān bāzgasht.» ya'ni bargasht!",
+"m": "「代表{だいひょう}チームは本日{ほんじつ}テヘランに帰還{きかん}した。」つまり帰{かえ}ってきたんだね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:82"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "اعلام کرد",
+"text": "新聞{しんぶん}の書{か}き言葉{ことば}：⟪اعلامکرد|e'lāmkard⟫（発表{はっぴょう}した）＝話{はな}し言葉{ことば}の⟪گفت|goft⟫。動詞{どうし}は文末{ぶんまつ}なので、うしろから読{よ}むのがコツです。",
+"where": "fa_p5_b1.txt:83"
+},
+{
+"line": 6,
+"frag": "کاهش یافت",
+"text": "⟪یافتن|yāftan⟫（見{み}つける）は、新聞{しんぶん}では⟪شدن|shodan⟫の代{か}わりに使{つか}われます：⟪کاهشیافت|kāheshyāft⟫＝⟪کمشد|kamshod⟫（減{へ}った）。",
+"where": "fa_p5_b1.txt:84"
+}
+]
+},
+"fa53": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res"
+},
+"scenes": [
+"空港{くうこう}へ向{む}かう道{みち}、電話{でんわ}で"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "کنتا، کجایی؟ پروازت ساعت شیشه!",
+"lat": "kentā, kojāyi? parvāzet sā'at shishe!",
+"m": "ケンタ、どこ？フライトは六時{ろくじ}だよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:89"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو تاکسی‌ام. ترافیک خیلی سنگینه.",
+"lat": "tu tāksi-am. terāfik kheyli sangine.",
+"m": "タクシーの中{なか}。すごく混{こ}んでる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:90"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "باید زودتر راه می‌افتادی!",
+"lat": "bāyad zudtar rāh miyoftādi!",
+"m": "もっと早{はや}く出{で}るべきだったのに！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:91"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "می‌دونم. فکر می‌کنی دیر برسم؟",
+"lat": "midunam. fekr mikoni dir beresam?",
+"m": "わかってる。遅{おく}れると思{おも}う？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:92"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "شاید. ممکن است صف چک‌این طولانی باشه.",
+"lat": "shāyad. momken ast saf-e chek-in tulāni bāshe.",
+"m": "かもね。チェックインの列{れつ}が長{なが}いかもしれない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:93"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باید چی کار کنم؟",
+"lat": "bāyad chi kār konam?",
+"m": "どうすればいい？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:94"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "باید آنلاین چک‌این کنی. همین الان.",
+"lat": "bāyad ānlāyn chek-in koni. hamin alān.",
+"m": "オンラインでチェックインしないと。今{いま}すぐ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:95"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه. ولی شاید اینترنت گوشیم کار نکنه.",
+"lat": "bāshe. vali shāyad interent-e gushim kār nakone.",
+"m": "わかった。でもスマホのネットがつながらないかも。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:96"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "پس به راننده بگو از اتوبان بره، ممکنه سریع‌تر باشه.",
+"lat": "pas be rānande begu az otobān bere, momkene sari'-tar bāshe.",
+"m": "じゃあ運転手{うんてんしゅ}さんに高速{こうそく}を使{つか}うように言{い}って。速{はや}いかもしれない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:97"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "گفتم. می‌گه باید حدود چهل دقیقه دیگه برسیم.",
+"lat": "goftam. mige bāyad hodud-e chehel daghighe-ye dige beresim.",
+"m": "言{い}ったよ。あと四十分{よんじゅっぷん}くらいで着{つ}くはずだって。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:98"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "خوبه. پس احتمالاً به موقع می‌رسی.",
+"lat": "khube. pas ehtemālan be moghe' miresi.",
+"m": "よかった。じゃあたぶん間{ま}に合{あ}うよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:99"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "امیدوارم. اگه نرسم، باید بلیت جدید بخرم!",
+"lat": "omidvāram. age naresam, bāyad belit-e jadid bekharam!",
+"m": "だといいけど。間{ま}に合{あ}わなかったら、新{あたら}しいチケットを買{か}わないと！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:100"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "نگران نباش. حتماً می‌رسی.",
+"lat": "negarān nabāsh. hatman miresi.",
+"m": "心配{しんぱい}しないで。きっと間{ま}に合{あ}うよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:101"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مرسی. رسیدم بهت پیام می‌دم.",
+"lat": "mersi. residam behet payām midam.",
+"m": "ありがとう。着{つ}いたらメッセージするね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:102"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "باید زودتر راه می‌افتادی",
+"text": "⟪باید|bāyad⟫＋過去進行形{かこしんこうけい}は「〜すべきだったのに」：⟪بایدزودترراهمی‌افتادی|bāyadzudtarrāhmiyoftādi⟫（もっと早{はや}く出{で}るべきだった）。",
+"where": "fa_p5_b1.txt:103"
+},
+{
+"line": 5,
+"frag": "ممکن است",
+"text": "⟪باید|bāyad⟫・⟪شاید|shāyad⟫・⟪ممکناست|momkenast⟫のあとの動詞{どうし}は接続法{せつぞくほう}：⟪طولانیباشه|tulānibāshe⟫（長{なが}いかもしれない）。",
+"where": "fa_p5_b1.txt:104"
+}
+]
+},
+"fa54": {
+"roles": {
+"P": "ir_police",
+"T": "jp_trav"
+},
+"scenes": [
+"警察署{けいさつしょ}、盗難{とうなん}の届{とど}け"
+],
+"lines": [
+{
+"who": "P",
+"scene": 0,
+"fa": "بفرمایین، چه اتفاقی افتاده؟",
+"lat": "befarmāyin, che ettefāghi oftāde?",
+"m": "どうぞ、何{なに}があったんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:109"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کیف پولم رو دزدیدن.",
+"lat": "kif-e pulam ro dozdidan.",
+"m": "財布{さいふ}を盗{ぬす}まれました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:110"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "کجا و کی؟",
+"lat": "kojā va key?",
+"m": "どこで、いつですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:111"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو بازار، حدود ساعت دو.",
+"lat": "tu bāzār, hodud-e sā'at-e do.",
+"m": "バザールで、二時{にじ}ごろです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:112"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "کی متوجه شدین؟",
+"lat": "key motavajjeh shodin?",
+"m": "いつ気{き}づきましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:113"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "وقتی به مغازه رسیدم، دیدم کیفم باز شده بود.",
+"lat": "vaghti be maghāze residam, didam kifam bāz shode bud.",
+"m": "お店{みせ}に着{つ}いたとき、かばんが開{あ}いていたんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:114"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "قبلش کسی بهتون نزدیک شده بود؟",
+"lat": "ghablesh kasi behetun nazdik shode bud?",
+"m": "その前{まえ}に、だれかが近{ちか}づいてきましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:115"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، یه مرد ازم آدرس پرسیده بود.",
+"lat": "āre, ye mard azam ādres porside bud.",
+"m": "はい、男{おとこ}の人{ひと}に道{みち}を聞{き}かれていました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:116"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "چی تو کیف بود؟",
+"lat": "chi tu kif bud?",
+"m": "財布{さいふ}に何{なに}が入{はい}っていましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:117"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پول نقد و کارت هتل. خوشبختانه پاسپورتم رو تو هتل گذاشته بودم.",
+"lat": "pul-e naghd o kārt-e hotel. khoshbakhtāne pāsportam ro tu hotel gozāshte budam.",
+"m": "現金{げんきん}とホテルのカードです。幸{さいわ}い、パスポートはホテルに置{お}いてきていました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:118"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "خوبه. قبلاً هم چنین اتفاقی براتون افتاده بود؟",
+"lat": "khube. ghablan ham chenin ettefāghi barātun oftāde bud?",
+"m": "よかった。以前{いぜん}にもこういうことはありましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:119"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، هیچ‌وقت. تا اون روز هیچ مشکلی نداشتم.",
+"lat": "na, hich-vaght. tā un ruz hich moshkeli nadāshtam.",
+"m": "いいえ、一度{いちど}も。その日{ひ}まで何{なん}の問題{もんだい}もありませんでした。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:120"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "این فرم رو پر کنین. یه گزارش برای بیمه‌تون می‌دیم.",
+"lat": "in form ro por konin. ye gozāresh barā-ye bime-tun midim.",
+"m": "この用紙{ようし}に記入{きにゅう}してください。保険{ほけん}用{よう}の報告書{ほうこくしょ}をお出{だ}しします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:121"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ممنون. فارسی بنویسم یا انگلیسی؟",
+"lat": "mamnun. fārsi benevisam yā engelisi?",
+"m": "ありがとうございます。ペルシア語{ご}で書{か}きますか、英語{えいご}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:122"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "هر کدوم راحت‌ترین.",
+"lat": "har kodum rāhat-tarin.",
+"m": "どちらでも、書{か}きやすいほうで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:123"
+}
+],
+"tips": [
+{
+"line": 6,
+"frag": "باز شده بود",
+"text": "過去完了{かこかんりょう}は過去分詞{かこぶんし}＋⟪بود|bud⟫：ある過去{かこ}の時点{じてん}よりもっと前{まえ}に起{お}きたこと。⟪بازشدهبود|bāzshodebud⟫（すでに開{あ}けられていた）。",
+"where": "fa_p5_b1.txt:124"
+},
+{
+"line": 10,
+"frag": "گذاشته بودم",
+"text": "⟪گذاشتهبودم|gozāshtebudam⟫（置{お}いてきていた）。否定{ひてい}は分詞{ぶんし}のほうに⟪نـ|na-⟫：⟪نگذاشتهبودم|nagozāshtebudam⟫です。",
+"where": "fa_p5_b1.txt:125"
+}
+]
+},
+"fa55": {
+"roles": {
+"A": "ir_anchor",
+"T": "jp_stu",
+"R": "ir_teacher"
+},
+"scenes": [
+"語学{ごがく}の授業{じゅぎょう}、ラジオのニュースを聞{き}く"
+],
+"lines": [
+{
+"who": "A",
+"scene": 0,
+"fa": "جشنواره‌ی فیلم فجر هفته‌ی آینده در تهران برگزار خواهد شد.",
+"lat": "jashnvāre-ye film-e fajr hafte-ye āyande dar tehrān bargozār khāhad shod.",
+"m": "ファジル映画祭{えいがさい}は来週{らいしゅう}テヘランで開催{かいさい}される予定{よてい}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:130"
+},
+{
+"who": "A",
+"scene": 0,
+"fa": "در این جشنواره بیش از صد فیلم نمایش داده خواهد شد.",
+"lat": "dar in jashnvāre bish az sad film namāyesh dāde khāhad shod.",
+"m": "この映画祭{えいがさい}では百本{ひゃっぽん}以上{いじょう}の映画{えいが}が上映{じょうえい}される見込{みこ}みです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:131"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "هاروکا، «برگزار خواهد شد» یعنی چی؟",
+"lat": "hārukā, «bargozār khāhad shod» ya'ni chi?",
+"m": "ハルカ、「バルゴザール・ハーハド・ショド」ってどういう意味{いみ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:132"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی «برگزار می‌شه»، ولی برای آینده.",
+"lat": "ya'ni «bargozār mishe», vali barā-ye āyande.",
+"m": "「開催{かいさい}される」、でも未来{みらい}のことです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:133"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "آفرین. تو حرف زدن کسی می‌گه «خواهم رفت»؟",
+"lat": "āfarin. tu harf zadan kasi mige «khāham raft»?",
+"m": "えらい。話{はな}すときに「ハーハム・ラフト」って言{い}う人{ひと}はいる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:134"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "فکر نکنم. می‌گن «می‌رم».",
+"lat": "fekr nakonam. migan «miram».",
+"m": "いないと思{おも}います。「ミーラム」って言{い}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:135"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "درسته. «خواهم رفت» فقط تو اخبار و نوشته‌هاست.",
+"lat": "doroste. «khāham raft» faghat tu akhbār o neveshte-hāst.",
+"m": "そのとおり。「ハーハム・ラフト」はニュースと書{か}き言葉{ことば}だけ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:136"
+},
+{
+"who": "A",
+"scene": 0,
+"fa": "همچنین، وزیر فرهنگ فردا با هنرمندان دیدار خواهد کرد.",
+"lat": "hamchenin, vazir-e farhang fardā bā honarmandān didār khāhad kard.",
+"m": "また、文化{ぶんか}大臣{だいじん}は明日{あした}、芸術家{げいじゅつか}たちと面会{めんかい}する予定{よてい}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:137"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "این «خواهد کرد» رو بشنو. فعلش «کرد»ه، نه «کن».",
+"lat": "in «khāhad kard» ro beshnow. fe'lesh «kard»-e, na «kon».",
+"m": "この「ハーハド・カルド」を聞{き}いて。動詞{どうし}は「カルド」で、「コン」じゃないでしょう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:138"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی بعد از «خواه» ریشه‌ی گذشته میاد؟",
+"lat": "ya'ni ba'd az «khāh» rishe-ye gozashte miyād?",
+"m": "つまり「ハーハ」のあとには過去{かこ}語幹{ごかん}が来{く}るんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:139"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "دقیقاً. «خواهم رفت»، «خواهی دید»، «خواهد بود».",
+"lat": "daghighan. «khāham raft», «khāhi did», «khāhad bud».",
+"m": "そのとおり。「ハーハム・ラフト」「ハーヒー・ディード」「ハーハド・ブード」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:140"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس «خواهم خورد» یعنی «می‌خورم»!",
+"lat": "pas «khāham khord» ya'ni «mikhoram»!",
+"m": "じゃあ「ハーハム・ホルド」は「ミーホラム（食{た}べる）」ですね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:141"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "آره. حالا تو هم جشنواره خواهی رفت؟",
+"lat": "āre. hālā to ham jashnvāre khāhi raft?",
+"m": "そう。じゃあ、あなたも映画祭{えいがさい}に行{い}きますか？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:142"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها! بله استاد، حتماً خواهم رفت.",
+"lat": "hā hā! bale ostād, hatman khāham raft.",
+"m": "あはは！はい先生{せんせい}、必{かなら}ず参{まい}ります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:143"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "برگزار خواهد شد",
+"text": "書{か}き言葉{ことば}の未来形{みらいけい}は⟪خواه|khāh⟫＋人称{にんしょう}語尾{ごび}＋過去{かこ}語幹{ごかん}：⟪خواهدشد|khāhadshod⟫（〜されるだろう）。会話{かいわ}ではふつう現在形{げんざいけい}で未来{みらい}を言{い}います。",
+"where": "fa_p5_b1.txt:144"
+},
+{
+"line": 14,
+"frag": "خواهم رفت",
+"text": "会話{かいわ}で⟪خواهمرفت|khāhamraft⟫を使{つか}うと、わざとかしこまった、少{すこ}しおどけた感{かん}じになります。",
+"where": "fa_p5_b1.txt:145"
+}
+]
+},
+"fa56": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res"
+},
+"scenes": [
+"中古車{ちゅうこしゃ}の広告{こうこく}を見{み}ながら"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "کنتا، اگه پول داشتی چه ماشینی می‌خریدی؟",
+"lat": "kentā, age pul dāshti che māshini mikharidi?",
+"m": "ケンタ、もしお金{かね}があったら、どんな車{くるま}を買{か}う？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:150"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه پول داشتم، یه پژو چهارصد و پنج می‌خریدم!",
+"lat": "age pul dāshtam, ye pezho chahār-sad o panj mikharidam!",
+"m": "お金{かね}があったら、プジョー405を買{か}うね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:151"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ها ها! چرا پژو؟",
+"lat": "hā hā! cherā pezho?",
+"m": "あはは！どうしてプジョー？",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:152"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چون همه‌ی تاکسی‌های تهران پژوئن. اگه خراب بشه، همه می‌تونن درستش کنن.",
+"lat": "chon hame-ye tāksi-hā-ye tehrān pezho-an. age kharāb beshe, hame mitunan dorostesh konan.",
+"m": "テヘランのタクシーはみんなプジョーだから。壊{こわ}れても、だれでも直{なお}せるでしょ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:153"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "منطقیه! من اگه جای تو بودم، پراید می‌خریدم.",
+"lat": "manteghiye! man age jā-ye to budam, parāyd mikharidam.",
+"m": "理屈{りくつ}は通{とお}ってる！私{わたし}だったらプライドを買{か}うな。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:154"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه می‌دونستم پراید اینقدر ارزونه، پارسال یکی می‌خریدم.",
+"lat": "age midunestam parāyd inghadr arzune, pārsāl yeki mikharidam.",
+"m": "プライドがそんなに安{やす}いと知{し}ってたら、去年{きょねん}一台{いちだい}買{か}ってたのに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:155"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "الان دیگه ارزون نیست! همه‌چی گرون شده.",
+"lat": "alān dige arzun nist! hame-chi gerun shode.",
+"m": "今{いま}はもう安{やす}くないよ！何{なに}もかも値上{ねあ}がりしたから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:156"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه وقت داشتم، با دوچرخه همه‌جا می‌رفتم.",
+"lat": "age vaght dāshtam, bā docharkhe hame-jā miraftam.",
+"m": "時間{じかん}があったら、自転車{じてんしゃ}でどこへでも行{い}くんだけど。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:157"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "تو تهران؟ اگه دوچرخه سواری کنی، تو ترافیک گم می‌شی!",
+"lat": "tu tehrān? age docharkhe savāri koni, tu terāfik gom mishi!",
+"m": "テヘランで？自転車{じてんしゃ}に乗{の}ったら、渋滞{じゅうたい}の中{なか}で迷子{まいご}になるよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:158"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس مترو بهترینه.",
+"lat": "pas metro behtarine.",
+"m": "じゃあ地下鉄{ちかてつ}がいちばんだね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:159"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره. ولی اگه مترو تا خونه‌ی ما می‌اومد، خیلی خوب بود.",
+"lat": "āre. vali age metro tā khune-ye mā miyumad, kheyli khub bud.",
+"m": "うん。でも地下鉄{ちかてつ}がうちまで来{き}てたら、すごくよかったのに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:160"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه نزدیک‌تر زندگی می‌کردی، هر روز با هم می‌رفتیم دانشگاه.",
+"lat": "age nazdik-tar zendegi mikardi, har ruz bā ham miraftim dāneshgāh.",
+"m": "もっと近{ちか}くに住{す}んでたら、毎日{まいにち}いっしょに大学{だいがく}に行{い}けるのにね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:161"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "شاید سال بعد خونه عوض کنم.",
+"lat": "shāyad sāl-e ba'd khune avaz konam.",
+"m": "来年{らいねん}は引{ひ}っ越{こ}すかもしれない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:162"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه عوض کردی، به من بگو کمکت کنم!",
+"lat": "age avaz kardi, be man begu komakat konam!",
+"m": "引{ひ}っ越{こ}すことになったら、言{い}ってね、手伝{てつだ}うから！",
+"src": "ai",
+"ai": true,
+"where": "fa_p5_b1.txt:163"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "اگه پول داشتی",
+"text": "現実{げんじつ}とちがう仮定{かてい}「もし〜だったら」は、⟪اگه|age⟫＋過去形{かこけい}、結果{けっか}は⟪می‌|mi-⟫＋過去形{かこけい}：⟪اگهپولداشتم،می‌خریدم|agepuldāshtam,mikharidam⟫。",
+"where": "fa_p5_b1.txt:164"
+},
+{
+"line": 9,
+"frag": "اگه دوچرخه سواری کنی",
+"text": "本当{ほんとう}に起{お}こりうる「もし」は⟪اگه|age⟫＋接続法{せつぞくほう}：⟪اگهسواریکنی|agesavārikoni⟫（乗{の}ったら）。二種類{にしゅるい}の「もし」を区別{くべつ}します。",
+"where": "fa_p5_b1.txt:165"
+}
+]
+}
+}
