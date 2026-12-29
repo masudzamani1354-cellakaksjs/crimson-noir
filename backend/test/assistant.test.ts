@@ -106,9 +106,17 @@ describe("wide scope (a2)", () => {
     expect(OFF_TOPIC_REPLY.ja).toContain("JLPT");
     expect(OFF_TOPIC_REPLY.ja).toContain("留学《りゅうがく》");
   });
-  it("new cache namespace a2 (old narrow-scope refusals are not reused)", async () => {
+  it("new cache namespace a3 (old answers without the cooking scope are not reused)", async () => {
     const k = await assistantCacheKey(validateAssistant({ message: "x" }) as AssistantInput);
-    expect(k.startsWith("asst:a2:")).toBe(true);
+    expect(k.startsWith("asst:a3:")).toBe(true);
+  });
+  it("covers cooking: any Japanese/Iranian recipe, substitutes, alcohol/pork alternatives, allergens", () => {
+    for (const k of ["Cooking of Japan and Iran", "also ones the app does not list", "metric amounts", "times and temperatures", "substitutes for ingredients hard to find in Iran", "non-alcohol / halal alternative", "allergens", "«آشپزی ژاپنی»", "「イラン料理」"]) expect(sys).toContain(k);
+  });
+  it("keeps a recipe context from the cooking screen", () => {
+    const v = validateAssistant({ message: "بدون میرین چی بریزم؟", context: { kind: "recipe", title: "تریاکی (照り焼き)", text: "سس شیرین سویا" } }) as AssistantInput;
+    expect(v.context!.kind).toBe("recipe");
+    expect(buildAssistantPrompt(v).user).toContain("cooking recipe");
   });
 });
 
