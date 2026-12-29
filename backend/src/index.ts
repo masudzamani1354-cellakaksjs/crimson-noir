@@ -19,6 +19,7 @@ import { handleExplainIdiom } from "./explain_idiom";
 import { handleAssistant } from "./assistant";
 import { handlePronFeedback } from "./pron_feedback";
 import { handleAppUpdate } from "./app_update";
+import { handleAsrModel } from "./asr_models";
 import { GeminiProvider } from "./providers/gemini";
 import type { FetchLike } from "./providers/types";
 import { loadModels, Router } from "./router";
@@ -115,6 +116,11 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
     // In-app updater (app_update.ts): Release `latest` info + APK / desktop files streamed with Range. Public.
     if (path.startsWith("/v1/app/")) {
       const r = await handleAppUpdate(req, path, kv, o.fetchFn ?? ((u, i) => fetch(u, i)));
+      if (r) return r;
+    }
+    // Offline speech-recognition model files (asr_models.ts), streamed with Range. Public.
+    if (path.startsWith("/v1/asr/model/")) {
+      const r = await handleAsrModel(req, path, o.fetchFn ?? ((u, i) => fetch(u, i)));
       if (r) return r;
     }
 
