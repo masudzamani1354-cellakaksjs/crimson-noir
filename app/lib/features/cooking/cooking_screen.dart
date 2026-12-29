@@ -342,7 +342,7 @@ class _RubyTag extends StatelessWidget {
 
 // ───────────────────────────── photos ─────────────────────────────
 
-/// The bundled, compressed thumbnail (assets/cooking/<id>.webp), or a plain tile when the recipe has no confirmed photo.
+/// The bundled, compressed thumbnail (assets/cooking/{id}.webp), or a plain tile when the recipe has no confirmed photo.
 class CookingThumb extends StatelessWidget {
   const CookingThumb({super.key, required this.entry, required this.width, required this.height});
   final Map<String, dynamic> entry;
@@ -710,8 +710,15 @@ class _StepModeScreenState extends State<StepModeScreen> {
               child: Row(children: [
                 Icon(Icons.timer_rounded, color: CN.accent),
                 const SizedBox(width: 10),
-                Text(clock(_left), style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: _left == 0 && !_running ? CN.success : CN.text, fontFeatures: const [FontFeature.tabularFigures()])),
-                const Spacer(),
+                // a 120-minute soak reads 120:00: scale down instead of pushing the button off a narrow phone
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(clock(_left), key: const Key('timer-clock'), style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: _left == 0 && !_running ? CN.success : CN.text, fontFeatures: const [FontFeature.tabularFigures()])),
+                  ),
+                ),
+                const SizedBox(width: 8),
                 FilledButton.icon(
                   key: const Key('timer-toggle'),
                   onPressed: _toggleTimer,

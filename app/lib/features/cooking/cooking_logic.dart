@@ -102,7 +102,7 @@ List<Map<String, dynamic>> filterCooking(List<Map<String, dynamic>> all, Cooking
 /// Quantity for [servings] when the recipe is written for [base]. null stays null ("to taste").
 double? scaleQty(num? q, int base, int servings) => q == null ? null : q * servings / (base <= 0 ? 1 : base);
 
-const _fractions = <double, String>{0.25: '¼', 0.33: '⅓', 0.5: '½', 0.66: '⅔', 0.75: '¾'};
+const _fractions = <(double, String)>[(0.25, '¼'), (0.33, '⅓'), (0.5, '½'), (0.66, '⅔'), (0.75, '¾')];
 
 /// 1.5 → "1½" for spoons and pieces, grams and millilitres rounded sensibly (≥100 → step 5, ≥10 → whole, else 1 decimal).
 String formatQty(double q, String? unit, {bool faNum = false}) {
@@ -114,8 +114,8 @@ String formatQty(double q, String? unit, {bool faNum = false}) {
     final whole = q.floor();
     final frac = q - whole;
     String? f;
-    for (final k in _fractions.keys) {
-      if ((frac - k).abs() < 0.06) f = _fractions[k];
+    for (final (k, glyph) in _fractions) {
+      if ((frac - k).abs() < 0.06) f = glyph;
     }
     if (frac < 0.06) {
       out = '$whole';
