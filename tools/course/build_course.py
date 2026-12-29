@@ -108,7 +108,7 @@ def tokens_fa(fa):
 # ────────────────────────────────────────────────────── Japanese course (Persian-speaker side)
 
 def build_ja(c):
-    mods = [importlib.import_module(f'content.{m}') for m in ('ja_n5a', 'ja_n5b', 'ja_real', 'ja_n4', 'ja_n3')]
+    mods = [importlib.import_module(f'content.{m}') for m in ('ja_n5a', 'ja_n5b', 'ja_real', 'ja_n4', 'ja_n3', 'ja_n2')]
     meta = importlib.import_module('content.ja_meta')
 
     def word(w, where, i):
@@ -239,6 +239,9 @@ def build_dialects(meta, c, target):
 
 
 if __name__ == '__main__':
+    import kanji_review
+    if kanji_review.check():
+        raise SystemExit('single-kanji readings not reviewed in context:\n' + '\n'.join(kanji_review.check()))
     c = Ctx(sys.argv[1])
     which = sys.argv[2:] or ['ja', 'fa']
     for t in which:

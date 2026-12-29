@@ -1,6 +1,7 @@
 // Course screens, both sides: the tab in the middle of the bottom bar next to the Academy, the Home card, the age gate
 // before the course starts, lessons, practice (answers logged), analysis («why»), remedial, dialects, own lessons.
 // With CN_SCREENSHOTS=1 also writes phone screenshots (light + dark, both sides) to CN_SHOTS_DIR (build/course_shots).
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -27,8 +28,11 @@ Future<void> _font(String family, List<String> files) async {
   await l.load();
 }
 
+// Futures completed outside the fake-async zone (asset loads) deliver their callbacks on the real event loop, so each
+// batch of frames first lets that loop run briefly.
 Future<void> frames(WidgetTester t, [int n = 12]) async {
   for (var i = 0; i < n; i++) {
+    if (i % 4 == 0) await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
     await t.pump(const Duration(milliseconds: 100));
   }
 }
@@ -77,6 +81,7 @@ void main() {
     addTearDown(t.view.reset);
     AppSideController.I.debugSet(side, chosen: true);
     await t.runAsync(() async => buildTestEnv());
+    await t.runAsync(() => loadCourse(side));
     await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: loc)));
     await frames(t);
   }
@@ -129,6 +134,9 @@ void main() {
         // lesson
         final first = p.lessons.firstWhere((l) => l.words.any((w) => w.image != null));
         await t.scrollUntilVisible(find.byKey(Key('lesson-${first.id}')), 300, scrollable: find.byType(Scrollable).first);
+        // bring it to the middle (scrollUntilVisible may leave it under the bottom bar)
+        unawaited(Scrollable.ensureVisible(t.element(find.byKey(Key('lesson-${first.id}'))), alignment: 0.4));
+        await frames(t, 4);
         await t.tap(find.byKey(Key('lesson-${first.id}')));
         await frames(t, 14);
         expect(find.byKey(const Key('lesson-explain')), findsOneWidget);
@@ -161,7 +169,7 @@ void main() {
         final nav = Navigator.of(t.element(find.byType(Scaffold).last));
         nav.popUntil((r) => r.isFirst);
         await frames(t, 8);
-        await nav.push(MaterialPageRoute<void>(builder: (_) => AnalysisScreen(pack: p, side: side, maxAge: 14)));
+        unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => AnalysisScreen(pack: p, side: side, maxAge: 14))));
         await frames(t, 14);
         expect(find.byKey(const Key('finding-listening')), findsOneWidget);
         expect(find.byKey(const Key('finding-grammar')), findsOneWidget);
@@ -173,7 +181,7 @@ void main() {
         await save(t, '${tagSide}_phone_${tag}_6_remedial');
         nav.popUntil((r) => r.isFirst);
         await frames(t, 6);
-        await nav.push(MaterialPageRoute<void>(builder: (_) => DialectScreen(pack: p)));
+        unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => DialectScreen(pack: p))));
         await frames(t, 10);
         expect(find.byKey(Key('dialect-${ja ? 'tehrani' : 'kansai'}')), findsOneWidget);
         await save(t, '${tagSide}_phone_${tag}_7_dialects');
@@ -189,7 +197,7 @@ void main() {
       final p = await pack(t, side);
       final l = p.lessons.firstWhere((l) => l.age == 14 && l.sens.isNotEmpty);
       final nav = Navigator.of(t.element(find.byType(Scaffold).last));
-      await nav.push(MaterialPageRoute<void>(builder: (_) => LessonScreen(pack: p, lesson: l, side: side, maxAge: 18)));
+      unawaited(nav.push(MaterialPageRoute<void>(builder: (_) => LessonScreen(pack: p, lesson: l, side: side, maxAge: 18))));
       await frames(t, 12);
       await t.scrollUntilVisible(find.byKey(Key('sens-${l.sens.first.id}')), 300, scrollable: find.byType(Scrollable).last);
       await frames(t, 4);

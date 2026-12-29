@@ -11,7 +11,21 @@ import '../learn/learn_pack.dart';
 /// The course pack name for a side (never the other side's pack).
 String coursePackName(AppSide side) => side == AppSide.ja ? 'course_fa' : 'course_ja';
 
-Future<CoursePack> loadCourse(AppSide side) async => CoursePack(await LearnPacks.load(coursePackName(side)));
+final Map<AppSide, (int, Future<CoursePack>)> _courseCache = {};
+
+/// The side's course, parsed once per pack revision (a new Future on every build would restart FutureBuilders).
+Future<CoursePack> loadCourse(AppSide side) {
+  final rev = LearnPacks.revision.value;
+  final c = _courseCache[side];
+  if (c != null && c.$1 == rev) return c.$2;
+  final f = LearnPacks.load(coursePackName(side)).then(CoursePack.new);
+  _courseCache[side] = (rev, f);
+  f.catchError((Object _) {
+    if (identical(_courseCache[side]?.$2, f)) _courseCache.remove(side);
+    return CoursePack(const {});
+  });
+  return f;
+}
 
 List<Map<String, dynamic>> _maps(Object? l) => [for (final m in (l as List? ?? const [])) if (m is Map) m.cast<String, dynamic>()];
 
