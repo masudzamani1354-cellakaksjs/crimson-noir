@@ -28,8 +28,17 @@ String normalizeFaForTts(String input) {
   s = s.replaceAll(RegExp('$zwnj{2,}'), zwnj);
   s = s.replaceAll(RegExp('$zwnj(?=\\s)|(?<=\\s)$zwnj'), '');
   s = s.replaceAll(RegExp('^$zwnj|$zwnj\$'), '');
+  // «۵۰٪» / «50%» → «پنجاه درصد» (the voice otherwise skips the sign or says it in English)
+  s = s.replaceAllMapped(RegExp(r'([\d۰-۹٠-٩]+(?:[.٫][\d۰-۹٠-٩]+)?)\s*[%٪]'), (m) => '${m[1]} درصد');
   // numbers → words (Persian)
   s = _numbersToWords(s);
+  // «...» → «…» (one pause, not three dots read out), a dash between words → a comma pause
+  s = s.replaceAll(RegExp(r'\.{3,}'), '…');
+  s = s.replaceAll(RegExp(r'\s+[-–—]+\s+'), '، ');
+  // Latin punctuation between Persian words → Persian forms, so the voice pauses and rises like in Persian
+  // (a Latin «?» after Persian is often read flat; «،» «؛» «؟» get the right pause/intonation). Space after it.
+  s = s.replaceAllMapped(RegExp(r'(?<=[\u0600-\u06FF\u200C])\s*([,;?])'), (m) => {',': '،', ';': '؛', '?': '؟'}[m[1]]!);
+  s = s.replaceAllMapped(RegExp('([،؛؟!.])(?=[\u0600-\u06FF])'), (m) => '${m[1]} ');
   // collapse runs of spaces (never newlines: they are sentence breaks)
   s = s.replaceAll(RegExp(r'[ \t\u00A0]{2,}'), ' ');
   return s.trim();

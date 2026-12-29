@@ -1,3 +1,6 @@
+import '../audio/media_controls.dart';
+import 'notify/section_notify.dart';
+import 'mode/app_side.dart';
 import 'dart:async';
 
 import 'package:flutter/painting.dart';
@@ -5,6 +8,9 @@ import 'package:flutter/services.dart';
 
 import '../audio/engines/voicevox_device.dart';
 import '../audio/irodori_pack.dart';
+import '../audio/asr/asr_models.dart';
+import '../audio/asr/tinyasr_speech_input.dart';
+import '../audio/widgets/asr_consent.dart';
 import '../features/slang/slang_store.dart';
 import '../audio/voice_service.dart';
 import '../features/academy/stroke_widgets.dart';
@@ -49,6 +55,8 @@ class AppServices {
     _installMemoryGuard();
     final settings = await SettingsStore.load();
     IrodoriStore.serverUrl = () => settings.baseUrl;
+    AsrModelStore.serverUrl = () => settings.baseUrl; // offline speech recognizer (Linux), GET /v1/asr/model/*
+    TinyAsrSpeechInput.askDownload = askAsrDownloadFromRoot;
     SlangStore.serverUrl = () => settings.baseUrl;
     LearnPacks.serverUrl = () => settings.baseUrl; // Academy content updates (GET /v1/packs/academy-<name>)
     final db = await AppDatabase.open();
@@ -87,7 +95,9 @@ class AppServices {
     }
     // Voices (bundled clips, on-device VOICEVOX, Gemini TTS, phone TTS). Never blocks start-up on failure.
     try {
-      await VoiceService.init(api: api);
+      final vs = await VoiceService.init(api: api);
+      // notification / lock screen / headset controls for the app's voice (Android; no-op elsewhere)
+      MediaControls.I.attach(vs);
       // automatic Persian voice: online → Edge, offline → Piper
       faDeviceOnline = () => connectivity.deviceOnline && connectivity.server != ServerReach.unreachable;
     } catch (_) {
@@ -100,6 +110,8 @@ class AppServices {
     _instance = s;
     await queue.init();
     unawaited(connectivity.start());
+    // section notifications: re-send the plan for the current side (and again whenever the side changes)
+    AppSideController.I.addListener(() => unawaited(SectionNotify.I.reschedule()));
     // Re-ping whenever the server settings change.
     settings.addListener(() => unawaited(connectivity.checkServer()));
     return s;

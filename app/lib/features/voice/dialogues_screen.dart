@@ -5,6 +5,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import '../../audio/media_controls.dart';
 import '../../audio/voice_catalog.dart';
 import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
@@ -130,8 +131,19 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    // the mini-player's «next sentence» walks this dialogue's lines in order
+    final lines = _lines;
+    VoiceQueue.I.set(this, [for (final l in lines) l['ja'] as String], [
+      for (final l in lines) () => SpeakRequest(l['ja'] as String, clipId: l['id'] as String, voice: _sel(l), character: true),
+    ]);
+  }
+
+  @override
   void dispose() {
     _run++;
+    VoiceQueue.I.clear(this);
     super.dispose();
   }
 

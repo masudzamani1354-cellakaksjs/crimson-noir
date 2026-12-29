@@ -7,6 +7,8 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
+import '../../audio/voice_service.dart';
+import '../../audio/widgets/speak.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'ja_readings.dart';
 import 'learn_core.dart';
@@ -78,6 +80,26 @@ DnaNode? buildDnaTree(String sentence, List<Map<String, dynamic>> raw) {
   return root;
 }
 
+/// The part of [sentence] being heard while the app's voice reads it (its own play button, the mini-player, any other
+/// play button with the same text): the token whose span holds the voice's character position, else the spoken
+/// Persian word (Edge word boundaries). Null when this sentence is not playing; (-1, -1) while it loads / between words.
+@visibleForTesting
+(int, int)? dnaSpokenRange(String sentence, List<(int, int)> spans, Playback pb, SpeakRequest? last) {
+  final want = sentence.trim();
+  if (last == null || want.isEmpty || pb.key != last.key || !(pb.playing || pb.loading)) return null;
+  final off = last.text.indexOf(want);
+  if (off < 0 || last.text.trim() != want) return null;
+  final base = sentence.indexOf(want);
+  final c = pb.charPos - off;
+  if (pb.charPos < 0 || c < 0 || c >= want.length) return (-1, -1);
+  final at = base + c;
+  for (final sp in spans) {
+    if (at >= sp.$1 && at < sp.$2) return sp;
+  }
+  if (pb.charEnd > pb.charPos) return (at, (base + pb.charEnd - off).clamp(at, sentence.length));
+  return (-1, -1);
+}
+
 class SentenceDnaView extends StatefulWidget {
   const SentenceDnaView({super.key, required this.sentence, this.contextText});
   final String sentence;
@@ -123,10 +145,13 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
             (Icons.record_voice_over_outlined, L.t('لحن', '文体'), js(j['register'])),
           ].where((h) => h.$3.trim().isNotEmpty).toList();
           return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            _sentenceCard(js(j['translation'])),
+            _sentenceCard(js(j['translation']), [for (final t in toks) ?jspan(t['s'])]),
             const SizedBox(height: 12),
             LearnHeader(icon: Icons.view_week_rounded, title: L.t('تکه‌ها', '部品'), subtitle: L.t('روی هر تکه بزنید', 'タップで詳細')),
-            Wrap(spacing: 8, runSpacing: 8, children: [for (final (k, t) in toks.indexed) enter(_tokenChip(k, t), k)]),
+            _spoken(
+              [for (final t in toks) ?jspan(t['s'])],
+              (spoken) => Wrap(spacing: 8, runSpacing: 8, children: [for (final (k, t) in toks.indexed) enter(_tokenChip(k, t, speaking: spoken != null && spoken == jspan(t['s'])), k)]),
+            ),
             AnimatedSize(
               duration: CN.medium,
               curve: Curves.easeOutCubic,
@@ -187,24 +212,49 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
         },
       );
 
-  Widget _sentenceCard(String translation) {
+  /// Rebuilds [child] with the span being heard while this sentence plays (null when it is not playing).
+  Widget _spoken(List<(int, int)> spans, Widget Function((int, int)? spoken) child) {
+    final vs = VoiceService.maybe;
+    if (vs == null) return child(null);
+    return PlaybackSelector<(int, int)?>(
+      select: (pb) {
+        final r = dnaSpokenRange(widget.sentence, spans, pb, vs.lastRequest);
+        return r == null || r.$1 < 0 ? null : r;
+      },
+      builder: (context, r) => child(r),
+    );
+  }
+
+  Widget _sentenceCard(String translation, List<(int, int)> spans) {
     final s = widget.sentence;
     final base = langStyle(_lang, size: 22, weight: FontWeight.w700);
-    final hl = _hl;
-    final span = hl == null || hl.$2 > s.length
-        ? TextSpan(text: s, style: base)
-        : TextSpan(children: [
-            TextSpan(text: s.substring(0, hl.$1), style: base.copyWith(color: CN.textDim)),
-            TextSpan(text: s.substring(hl.$1, hl.$2), style: base.copyWith(color: CN.onAccent, backgroundColor: CN.accent)),
-            TextSpan(text: s.substring(hl.$2), style: base.copyWith(color: CN.textDim)),
-          ]);
     final other = _lang == 'ja' ? 'fa' : 'ja';
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: CN.card(radius: 20, glow: CN.accent),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
-          Expanded(child: Directionality(textDirection: dirOf(_lang), child: AnimatedSwitcher(duration: CN.fast, child: Text.rich(span, key: ValueKey(hl))))),
+          Expanded(
+            child: Directionality(
+              textDirection: dirOf(_lang),
+              child: _spoken(spans, (spoken) {
+                // while it plays, the part being heard is lit (karaoke); otherwise the part picked in the tree / chips
+                final hl = spoken ?? _hl;
+                final on = spoken != null
+                    ? base.copyWith(color: CN.onAudio, backgroundColor: CN.audio)
+                    : base.copyWith(color: CN.onAccent, backgroundColor: CN.accent);
+                final span = hl == null || hl.$1 < 0 || hl.$2 > s.length || hl.$1 > hl.$2
+                    ? TextSpan(text: s, style: base)
+                    : TextSpan(children: [
+                        TextSpan(text: s.substring(0, hl.$1), style: base.copyWith(color: spoken != null ? CN.text : CN.textDim)),
+                        TextSpan(text: s.substring(hl.$1, hl.$2), style: on),
+                        TextSpan(text: s.substring(hl.$2), style: base.copyWith(color: spoken != null ? CN.text : CN.textDim)),
+                      ]);
+                final t = Text.rich(span, key: ValueKey(spoken != null ? 'dna-spoken-$hl' : 'dna-hl-$hl'));
+                return spoken != null ? t : AnimatedSwitcher(duration: CN.fast, child: t);
+              }),
+            ),
+          ),
           LangSpeakButton(s, _lang),
         ]),
         if (translation.isNotEmpty) Directionality(textDirection: dirOf(other), child: Text(translation, style: langStyle(other, size: 14, color: CN.textDim))),
@@ -212,7 +262,7 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
     );
   }
 
-  Widget _tokenChip(int k, Map<String, dynamic> t) {
+  Widget _tokenChip(int k, Map<String, dynamic> t, {bool speaking = false}) {
     final on = _tok == k;
     final sp = jspan(t['s']);
     return GestureDetector(
@@ -223,10 +273,13 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
         child: AnimatedContainer(
           duration: CN.fast,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+          key: speaking ? Key('dna-chip-speaking-$k') : null,
           decoration: BoxDecoration(
             color: on ? CN.accent : CN.surfaceHigh,
             borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: on ? CN.accent : CN.border),
+            // the chip of the word being heard gets the voice colour while the sentence plays
+            border: Border.all(color: speaking ? CN.audio : (on ? CN.accent : CN.border), width: speaking ? 2.5 : 1),
+            boxShadow: speaking ? [BoxShadow(color: CN.audio.withValues(alpha: 0.45), blurRadius: 12)] : null,
           ),
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 220),

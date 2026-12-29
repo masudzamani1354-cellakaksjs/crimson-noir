@@ -75,3 +75,63 @@ describe("tts-neural (Edge, unofficial)", () => {
     expect(r.status).toBe(502);
   });
 });
+
+describe("tts-neural word boundaries (1.7.6, Persian karaoke)", () => {
+  function fakeEdgeWords(sent: string[]): Connect {
+    return async () => {
+      let onMsg: (d: string | ArrayBuffer) => void = () => {};
+      const meta = (t: string, o: number, d: number) =>
+        `X-RequestId:x\r\nContent-Type:application/json; charset=utf-8\r\nPath:audio.metadata\r\n\r\n` +
+        JSON.stringify({ Metadata: [{ Type: "WordBoundary", Data: { Offset: o, Duration: d, text: { Text: t, Length: t.length, BoundaryType: "WordBoundary" } } }] });
+      return {
+        send: (d) => {
+          sent.push(d);
+          if (d.includes("Path:ssml")) {
+            setTimeout(() => {
+              const head = new TextEncoder().encode("X-RequestId:x\r\nContent-Type:audio/mpeg\r\nPath:audio\r\n");
+              const b = new Uint8Array(2 + head.length + 2);
+              b[1] = head.length;
+              b.set(head, 2);
+              b.set([7, 8], 2 + head.length);
+              onMsg(meta("سلام", 1625000, 2375000));
+              onMsg(b.buffer);
+              onMsg(meta("می‌خواهم", 6250000, 3625000));
+              onMsg("X-RequestId:x\r\nPath:turn.end\r\n\r\n{}");
+            }, 1);
+          }
+        },
+        close: () => {},
+        onMessage: (cb) => (onMsg = cb),
+        onClose: () => {},
+      } as NeuralSocket;
+    };
+  }
+
+  it("asks Edge for word boundaries only when requested, returns ms timings, caches them under their own key", async () => {
+    const kv = new MemoryKV();
+    const sent: string[] = [];
+    const r = await handleTtsNeural({ text: "سلام می‌خواهم", voice: "fa-IR-DilaraNeural", boundaries: true }, kv, "t", fakeEdgeWords(sent));
+    expect(r.status).toBe(200);
+    expect(sent[0]).toContain('"wordBoundaryEnabled":"true"');
+    expect((r.body as any).words).toEqual([
+      ["سلام", 163, 400],
+      ["می‌خواهم", 625, 988],
+    ]);
+    const again = await handleTtsNeural({ text: "سلام می‌خواهم", voice: "fa-IR-DilaraNeural", boundaries: true }, kv, "t", async () => {
+      throw new Error("must not connect");
+    });
+    expect(again.body).toMatchObject({ cached: true, words: [["سلام", 163, 400], ["می‌خواهم", 625, 988]] });
+    // a plain request is not answered from the word cache (old app / old key) and sends wordBoundaryEnabled false
+    const sent2: string[] = [];
+    const plain = await handleTtsNeural({ text: "سلام می‌خواهم", voice: "fa-IR-DilaraNeural" }, kv, "t", fakeEdgeWords(sent2));
+    expect(sent2[0]).toContain('"wordBoundaryEnabled":"false"');
+    expect((plain.body as any).words).toBeUndefined();
+    expect((plain.body as any).cached).toBe(false);
+  });
+
+  it("parseWordBoundaries ignores other metadata and bad JSON", async () => {
+    const { parseWordBoundaries } = await import("../src/tts_neural");
+    expect(parseWordBoundaries("Path:audio.metadata\r\n\r\n{bad")).toEqual([]);
+    expect(parseWordBoundaries('Path:audio.metadata\r\n\r\n{"Metadata":[{"Type":"SessionEnd","Data":{"Offset":1}}]}')).toEqual([]);
+  });
+});

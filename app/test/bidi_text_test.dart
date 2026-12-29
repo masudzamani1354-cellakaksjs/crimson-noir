@@ -1,6 +1,7 @@
 // Bidi isolation helper (core/widgets/bidi_text.dart): Japanese never laid out RTL, romanization always LTR,
 // Persian phrases inside Japanese sentences (and Latin inside Persian) kept as one unit.
 import 'package:crimson_noir/core/widgets/bidi_text.dart';
+import 'package:crimson_noir/core/widgets/ruby_label.dart' show persianQuote;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -83,6 +84,24 @@ void main() {
       expect(_box(p, 'と').left, greaterThanOrEqualTo(close.right - 0.5));
       // RTL inside the run: the first word (قابل) is to the right of the second (نداره)
       expect(_box(p, 'ق').left, greaterThan(_box(p, 'ن').left));
+    });
+
+    testWidgets('ja-side AI example: 「Persian proverb with ، 」 — brackets outside, words right to left (persianQuote)', (t) async {
+      const ph = 'آب که از سر گذشت، چه یک ذرع چه صد ذرع';
+      final q = persianQuote('「', ph, '」');
+      expect(q, '「\u2067$ph\u2069」');
+      // 6 px glyphs: the 40-character line stays on one line in the 380 px box
+      final p = await _lay(t, Text(q, style: const TextStyle(fontSize: 6), textDirection: TextDirection.ltr), TextDirection.ltr);
+      final open = _box(p, '「'), close = _box(p, '」');
+      for (final ch in ['آ', 'گ', '،', 'ص', 'ذ']) {
+        final b = _box(p, ch);
+        expect(b.left, greaterThanOrEqualTo(open.right - 0.5), reason: '$ch after 「');
+        expect(b.right, lessThanOrEqualTo(close.left + 0.5), reason: '$ch before 」');
+      }
+      // the first word (آب) is at the right end, the last word (ذرع) at the left; the comma sits after گذشت
+      expect(_box(p, 'آ').left, greaterThan(_box(p, 'گ').left));
+      expect(_box(p, 'گ').left, greaterThan(_box(p, '،').left));
+      expect(_box(p, '،').left, greaterThan(_box(p, 'ص').left));
     });
 
     testWidgets('Persian sentence with an embedded romaji word keeps the word whole and the period at the end (left)', (t) async {

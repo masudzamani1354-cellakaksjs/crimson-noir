@@ -7,6 +7,7 @@ import 'bidi_text.dart';
 final _rubyRe = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々]+)《([^》]+)》');
 final _persian = RegExp(r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff]');
 final _openOnly = RegExp(r'^[「『（【〈《“(\[]+$');
+final _closeOnly = RegExp(r'^[」』）】〉》”)\]][、。，．！？…]*$');
 final _japanese = RegExp(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]');
 
 // One cell each: a Persian phrase (words joined by spaces/ZWNJ, with its own ، ؛ ! ? .), a Latin word or number,
@@ -15,6 +16,11 @@ final _japanese = RegExp(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]');
 final _plainPiece = RegExp(
     r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff](?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u200c\u064b-\u0652]|[ ][\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff])*[.!]?|[A-Za-z0-9.,:%+\-_/@\u00c0-\u024f\u1e00-\u1eff]+[、。，．」』）】〉》！？…・]*|\s+|[^\s][、。，．」』）】〉》！？…]+|.',
     unicode: true);
+
+/// A quoted Persian phrase inside a Japanese line, as one left-to-right string: [open] + RLI phrase PDI + [close].
+/// The isolate keeps the phrase's words in their right-to-left order and the brackets outside it («「آب که از سر
+/// گذشت، چه یک ذرع چه صد ذرع」» shows 「 at the left, the phrase reading right to left, 」 at the right).
+String persianQuote(String open, String phrase, String close) => '$open$kRLI${phrase.trim()}$kPDI$close';
 
 /// A UI label that may carry ruby markup 漢字《かな》 (the Japanese side's strings, see [tr] / [rb]): the reading is
 /// drawn small ABOVE the kanji, not as （かな） after it. Text without markup (every Persian-side label) is a plain
@@ -83,27 +89,31 @@ class RubyLabel extends StatelessWidget {
         ),
       ]);
     }
+    Widget persianQuoteCell(String open, String phrase, String close) => Padding(
+          padding: EdgeInsets.only(top: rh),
+          child: Text(persianQuote(open, phrase, close), style: line, maxLines: 1, softWrap: false, textDirection: TextDirection.ltr),
+        );
     final spans = <InlineSpan>[];
     String? heldNumber; // a number that ends a plain run right before a ruby cell: drawn in that cell's piece
     void plainRun(String s, {bool beforeRuby = false}) {
       final pieces = _plainPiece.allMatches(s).map((m) => m[0]!).toList();
       if (beforeRuby && pieces.isNotEmpty && (RegExp(r'^[0-9][0-9.,]*$').hasMatch(pieces.last) || _openOnly.hasMatch(pieces.last))) heldNumber = pieces.removeLast();
       String? open; // an opening bracket 「 ( never ends a line on its own: it is drawn with the piece after it
-      for (var t in pieces) {
+      for (var pi = 0; pi < pieces.length; pi++) {
+        var t = pieces[pi];
         if (_openOnly.hasMatch(t)) {
           open = (open ?? '') + t;
           continue;
         }
         if (open != null && !t.contains('\n') && t.trim().isNotEmpty && _persian.hasMatch(t)) {
-          final o = open;
+          // 「Persian」: the brackets and the quoted phrase are ONE left-to-right cell, the phrase isolated (RLI…PDI)
+          // so it reads right to left as a unit and the brackets stay where they were typed — 「 before it, 」 after
+          // it — however the phrase ends (، . ! a digit). The closing bracket is taken into the cell so it never
+          // starts a line on its own.
+          var close = '';
+          if (pi + 1 < pieces.length && _closeOnly.hasMatch(pieces[pi + 1])) close = pieces[++pi];
+          spans.add(WidgetSpan(alignment: PlaceholderAlignment.bottom, child: persianQuoteCell(open, t, close)));
           open = null;
-          spans.add(WidgetSpan(
-            alignment: PlaceholderAlignment.bottom,
-            child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, textDirection: TextDirection.ltr, children: [
-              cell(o, null),
-              Flexible(child: Padding(padding: EdgeInsets.only(top: rh), child: Text(t, style: line, maxLines: 1, softWrap: false, textDirection: TextDirection.rtl))),
-            ]),
-          ));
           continue;
         }
         if (open != null) {

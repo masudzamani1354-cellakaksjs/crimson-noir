@@ -19,6 +19,7 @@ import '../fa/fa_conjugator.dart';
 import '../learn_pack.dart';
 import '../learn_widgets.dart';
 import 'exam_builder.dart';
+import '../../../audio/widgets/fa_karaoke.dart';
 
 class ExamScores {
   ExamScores._();
@@ -256,7 +257,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           const SizedBox(width: 12),
           Expanded(
             child: answered
-                ? Directionality(textDirection: TextDirection.rtl, child: Text(q.stem, style: TextStyle(fontFamily: CN.faFont, fontSize: 21, fontWeight: FontWeight.w800, color: CN.primaryText)))
+                ? FaKaraokeText(q.stem, style: TextStyle(fontFamily: CN.faFont, fontSize: 21, fontWeight: FontWeight.w800, color: CN.primaryText))
                 : RubyLabel('▶をおして聞《き》いてください（何度《なんど》でも）。', style: JaText.style(size: 14, color: CN.textDim).copyWith(height: 1.5)),
           ),
         ]);

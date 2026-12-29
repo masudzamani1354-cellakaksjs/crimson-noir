@@ -150,6 +150,48 @@ class VoicePrefs extends ChangeNotifier {
   bool get slow => _p.getBool('voice.slow') ?? false;
   Future<void> setSlow(bool v) async {
     await _p.setBool('voice.slow', v);
+    await _p.remove('voice.speed'); // the «آهسته» chip and the speed slider are one setting
+    notifyListeners();
+  }
+
+  // ───── the global voice sheet (long-press any speaker button, voice_sheet.dart)
+
+  /// Allowed speeds (the sheet's steps; the AI's voice_speed action uses the same list).
+  static const speeds = [0.5, 0.75, 1.0, 1.25, 1.5];
+
+  /// Playback / synthesis speed for every voice: the sheet's value, else «آهسته» (0.72), else 1.
+  double get rate {
+    final v = _p.getDouble('voice.speed');
+    if (v != null) return v.clamp(0.5, 2.0);
+    return slow ? 0.72 : 1.0;
+  }
+
+  Future<void> setRate(double v) async {
+    final x = v.clamp(0.5, 2.0).toDouble();
+    await _p.setDouble('voice.speed', x);
+    await _p.setBool('voice.slow', x < 0.95);
+    notifyListeners();
+  }
+
+  /// Pitch, −1 … +1 (0 = the voice as designed). Applied by VOICEVOX (pitch scale ±0.15), Edge (±15%) and the
+  /// phone's voice; Piper, Gemini and the bundled clips keep their own pitch (the sheet says so).
+  double get pitch => (_p.getDouble('voice.pitch') ?? 0).clamp(-1.0, 1.0);
+  Future<void> setPitch(double v) async {
+    await _p.setDouble('voice.pitch', v.clamp(-1.0, 1.0).toDouble());
+    notifyListeners();
+  }
+
+  /// Volume of the app's voices, 0.2 … 1 (the player's volume; the phone's own volume still applies).
+  double get volume => (_p.getDouble('voice.volume') ?? 1).clamp(0.2, 1.0);
+  Future<void> setVolume(double v) async {
+    await _p.setDouble('voice.volume', v.clamp(0.2, 1.0).toDouble());
+    notifyListeners();
+  }
+
+  /// Read new answers / lines aloud by themselves (AI answers, conversation replies). Default off.
+  bool get autoPlay => _p.getBool('voice.autoplay') ?? false;
+  Future<void> setAutoPlay(bool v) async {
+    await _p.setBool('voice.autoplay', v);
     notifyListeners();
   }
 

@@ -268,7 +268,8 @@ List<ExamQ> faPhraseQs(Map<String, dynamic> culture, Random rnd, int n) {
 }
 
 List<ExamQ> faWordQs(Map<String, dynamic> ency, Random rnd, int n) {
-  final es = [for (final e in maps(ency['items'])) if (e['origin'] == 'ir') e]..shuffle(rnd);
+  // everyday v1 entries only (the v2 Wikipedia articles — kings, cities, poets — are not word questions)
+  final es = [for (final e in maps(ency['items'])) if (e['origin'] == 'ir' && e['body'] != true) e]..shuffle(rnd);
   final pool = [for (final e in es) e['name_fa'] as String];
   return [
     for (final e in es.take(n))

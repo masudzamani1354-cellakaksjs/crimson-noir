@@ -25,6 +25,7 @@ import 'package:record/record.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/theme.dart';
+import '../../audio/media_controls.dart';
 import '../../audio/speech_input.dart';
 import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
@@ -204,8 +205,23 @@ class _ConversationScreenState extends State<ConversationScreen> {
   @override
   void dispose() {
     VoiceService.freeOnlyScope--;
+    VoiceQueue.I.clear(this);
     _scroll.dispose();
     super.dispose();
+  }
+
+  /// The mini-player's «next sentence»: the loaded turns' Japanese lines, oldest first (updated after a frame
+  /// whenever the loaded turns change, never during build).
+  String _queued = '';
+  void _syncQueue(List<ConvTurn> turns) {
+    final ja = [for (final t in turns) if (t.ja.trim().isNotEmpty) t.ja];
+    final sig = '${ja.length}:${ja.isEmpty ? '' : ja.last}';
+    if (sig == _queued) return;
+    _queued = sig;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      VoiceQueue.I.set(this, ja, [for (final j in ja) () => SpeakRequest(j)]);
+    });
   }
 
   /// Follows the newest message in the chat (the list is reversed: the newest is at offset 0).
@@ -222,7 +238,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   VoiceApi? get _api => widget.api ?? (AppServices.isReady && AppServices.I.api is VoiceApi ? AppServices.I.api as VoiceApi : null);
 
-  SpeechInput get _speech => widget.speech ?? DeviceSpeechInput.I;
+  SpeechInput get _speech => widget.speech ?? defaultSpeechInput;
   bool get _geminiFallback => widget.geminiFallback ?? VoiceService.maybe?.prefs.sttGeminiFallback ?? false;
 
   void _sendText(bool mine, String text, String stt) => _send(mine: mine, stt: stt, pieces: [for (final t in splitForConverse(text, max: pieceChars)) _Piece.text(t)]);
@@ -574,6 +590,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   Widget _chatView() {
     final turns = _turns;
+    _syncQueue(turns);
     final w = _win;
     final thinking = _busy && _pendingMine != null;
     final empty = turns.isEmpty && !(w?.hasOlder ?? false);
@@ -596,8 +613,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
               }
               if (empty) {
                 return isJaSide
-                      ? const _Hint(ja: '日本語で書くか話してください。相手のペルシア語は 🇮🇷 のボタンで入れます。言葉をタップすると辞書が開きます。', fa: '')
-                      : const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. برای جمله‌ی طرف ژاپنی، دکمه‌ی 🇯🇵 را بزنید. روی هر واژه‌ی ژاپنی بزنید تا معنی‌اش بیاید.\n$_honest');
+                      ? const _Hint(ja: '日本語で書くか話してください。相手のペルシア語は下の「ペルシア語で書いてください」の欄に入れます。言葉をタップすると辞書が開きます。', fa: '')
+                      : const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. جمله‌ی طرف ژاپنی را در کادر پایینِ «日本語で入力…» بنویسید یا بگویید. روی هر واژه‌ی ژاپنی بزنید تا معنی‌اش بیاید.\n$_honest');
               }
               if (i >= turns.length) {
                 return Padding(
@@ -972,7 +989,13 @@ class _InputBarState extends State<_InputBar> {
       padding: EdgeInsets.fromLTRB(10, 6, 10, widget.compact ? 6 : 10),
       child: Row(children: [
         if (widget.lang == (isJaSide ? 'fa' : 'ja'))
-          Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Text(isJaSide ? '🇮🇷' : '🇯🇵', style: const TextStyle(fontSize: 20))),
+          Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Container(
+            // the other speaker's row: a language badge (flag emoji draw as boxes on Linux / Windows)
+            key: const Key('conv-other-badge'),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+            decoration: BoxDecoration(color: CN.audio.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.audio.withValues(alpha: 0.5))),
+            child: Text(isJaSide ? 'فا' : '日', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: CN.audio, fontFamily: isJaSide ? CN.faFont : CN.jaFont)),
+          )),
         Expanded(
           child: Directionality(
             textDirection: ja || widget.lang == 'en' ? TextDirection.ltr : TextDirection.rtl,

@@ -1,0 +1,7 @@
+# TinyASR (Apache-2.0, github.com/dkaraush/tinyasr): offline speech recognition for the Linux desktop build.
+# Built into libtinyasr.so by native/tinyasr/build.sh (C API include/tinyasr.h, library version 10).
+tinyasr_repo=https://github.com/dkaraush/tinyasr.git
+tinyasr_commit=c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+# models: Hugging Face TelegramMessenger/TinyASR rev 0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239 (downloaded by the app
+# through the backend's /v1/asr/model/*, never bundled; SHA-256 values in app/lib/audio/asr/asr_models.dart)
+models_rev=0b8ad96c026b90e3d47e20fa2b3d7b0c87a68239

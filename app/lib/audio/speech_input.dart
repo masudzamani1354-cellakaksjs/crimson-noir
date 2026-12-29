@@ -13,6 +13,7 @@ import 'package:speech_to_text/speech_recognition_result.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import '../core/platform/desktop.dart';
+import 'asr/tinyasr_speech_input.dart';
 import '../core/mode/app_side.dart';
 
 /// Locale ids the app asks the recognizer for.
@@ -31,9 +32,14 @@ String sttInstallHintFa(String lang) {
         '۲) در Language options همان زبان، «Speech» را نصب کنید.\n'
         'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)', 'Windows に $name の音声認識がありません。入れ方：\n1) Settings → Time & language → Language & region → 言語を追加します。\n2) その言語の Language options で「Speech」を入れます。\nそれまでは文字で書いてください。（声の設定で「Gemini で声を文字にする」をオンにすることもできます。）');
   }
+  if (hostOs == 'linux' && lang == 'en') {
+    return tr('در لینوکس تشخیص گفتار آفلاین فقط برای فارسی و ژاپنی هست؛ انگلیسی را بنویسید.', 'Linux のオフライン音声認識はペルシア語と日本語だけです。英語は文字で書いてください。');
+  }
   if (hostOs == 'linux') {
-    return tr('لینوکس تشخیص گفتار سیستمی ندارد؛ بنویسید، یا در تنظیمات صدا «تبدیل صدا با Gemini» را روشن کنید '
-        '(صدای ضبط‌شده فقط در آن حالت فرستاده می‌شود).', 'Linux にはシステムの音声認識がありません。文字で書くか、声の設定で「Gemini で声を文字にする」をオンにしてください（録音を送るのはそのときだけです）。');
+    return tr('تشخیص گفتار $name روی این دستگاه هنوز آماده نیست. لینوکس تشخیص گفتار سیستمی ندارد؛ برنامه آن را با TinyASR $onDeviceFa انجام می‌دهد: '
+        'یک بار «تشخیص گفتار آفلاین» را از «بسته‌های دانلودی» دانلود کنید (صدای شما از دستگاه بیرون نمی‌رود). تا آن موقع بنویسید.',
+        'このパソコンでは、まだ $name の音声認識の準備ができていません。Linux にはシステムの音声認識がないので、アプリが TinyASR でパソコンの中で文字にします。'
+        '「ダウンロード」の画面から「オフライン音声認識」を一度入れてください（声はパソコンの外に出ません）。それまでは文字で書いてください。');
   }
   return trp('گوشی شما برای $name تشخیص گفتار ندارد. برای نصب بسته‌ی آفلاین:\n'
       '۱) برنامه‌ی Google یا Gboard را به‌روز کنید.\n'
@@ -41,6 +47,10 @@ String sttInstallHintFa(String lang) {
       '۳) «تشخیص گفتار آفلاین» (Offline speech recognition) ← «همه» ← $name را دانلود کنید.\n'
       'یا تا آن موقع بنویسید. (در تنظیمات صدا می‌توانید «تبدیل صدا با Gemini» را هم روشن کنید.)', 'このスマホには $name の音声認識がありません。オフライン用のデータの入れ方：\n1) Google アプリか Gboard を新しくします。\n2) 端末《たんまつ》の設定 → システム → 言語と入力 → 画面キーボード → Gboard → 音声入力。\n3)「オフラインの音声認識」→「すべて」→ $name をダウンロードします。\nそれまでは文字で書いてください。（声の設定で「Gemini で声を文字にする」をオンにすることもできます。）');
 }
+
+/// The recognizer this platform uses by default: TinyASR on the computer for Linux (no system recognizer there),
+/// the system recognizer (Android SpeechRecognizer, Windows speech) elsewhere.
+SpeechInput get defaultSpeechInput => hostOs == 'linux' ? TinyAsrSpeechInput.I : DeviceSpeechInput.I;
 
 enum SttOutcome { text, cancelled, unavailable, noPermission, error }
 

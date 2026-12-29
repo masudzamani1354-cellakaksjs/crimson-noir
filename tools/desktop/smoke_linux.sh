@@ -54,6 +54,9 @@ fi
 home=$(grep -c 'home reached' "$shots/app-$label.log")
 vv=$(grep -c 'voicevox tts ok' "$shots/app-$label.log")
 mc=$(grep -c 'mecari shipped=true analysis=\[' "$shots/app-$label.log")
-log "SUMMARY $label: glibc=$glibc home=$([[ $home -gt 0 ]] && echo ok || echo FAIL) voicevox=$([[ $vv -gt 0 ]] && echo ok || echo FAIL) mecari=$([[ $mc -gt 0 ]] && echo ok || echo FAIL)"
+asr=$(grep -c 'tinyasr ok: version' "$shots/app-$label.log")
+log "SUMMARY $label: glibc=$glibc home=$([[ $home -gt 0 ]] && echo ok || echo FAIL) voicevox=$([[ $vv -gt 0 ]] && echo ok || echo FAIL) mecari=$([[ $mc -gt 0 ]] && echo ok || echo FAIL) tinyasr=$([[ $asr -gt 0 ]] && echo ok || echo FAIL)"
 ls -la "$shots/$label" 2>/dev/null | tee -a "$res"
-[[ $home -gt 0 ]]
+[[ $home -gt 0 ]] || exit 1
+# the Linux microphone's recognizer must load from the bundle on every distribution (glibc floor)
+[[ $asr -gt 0 ]] || { log "tinyasr did not load from the bundle"; exit 1; }

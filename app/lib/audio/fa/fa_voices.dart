@@ -21,10 +21,10 @@ enum FaEngine { auto, piper, edge, gemini }
 extension FaEngineX on FaEngine {
   String get id => name;
   String get fa => switch (this) {
-        FaEngine.auto => tr('خودکار (با اینترنت Edge دلارا/فرید، بی‌اینترنت Piper هانیه)', '自動（ネットありは Edge のディラーラ／ファリド、ネットなしは Piper のハーニエ）'),
-        FaEngine.piper => trp('Piper $onDeviceFa (آفلاین، نامحدود)', '端末《たんまつ》の Piper（オフライン・無制限）'),
-        FaEngine.edge => tr('Edge آنلاین (رایگان)', 'Edge オンライン（無料）'),
-        FaEngine.gemini => tr('Gemini آنلاین با احساس (سهمیهٔ روزانهٔ کم)', 'Gemini オンライン・気持ちつき（1日の回数は少なめ）'),
+        FaEngine.auto => tr('خودکار (با اینترنت صدای طبیعی Edge دلارا/فرید، بی‌اینترنت صدای آفلاین Piper)', '自動（ネットありは自然な Edge のディラーラ／ファリド、ネットなしはオフラインの Piper）'),
+        FaEngine.piper => trp('صدای آفلاین Piper $onDeviceFa (کمتر طبیعی، نامحدود)', '端末《たんまつ》のオフラインの声 Piper（少し機械的・無制限）'),
+        FaEngine.edge => tr('Edge آنلاین — طبیعی (رایگان)', 'Edge オンライン — 自然な声（無料）'),
+        FaEngine.gemini => tr('Gemini آنلاین — طبیعی‌ترین، با احساس (سهمیهٔ روزانهٔ کم؛ اگر تمام شود Edge می‌خواند)', 'Gemini オンライン — いちばん自然・気持ちつき（1日の回数は少なめ。なくなったら Edge で読みます）'),
       };
 }
 

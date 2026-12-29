@@ -53,6 +53,8 @@ void report(String s) {
 
 /// Plays each piece at once (a 7-hour session compressed).
 class _InstantPlayer extends Fake implements AudioPlayer {
+  @override
+  Future<void> setVolume(double volume) async {}
   final _pos = StreamController<Duration>.broadcast();
   final _done = StreamController<void>.broadcast();
   int played = 0;

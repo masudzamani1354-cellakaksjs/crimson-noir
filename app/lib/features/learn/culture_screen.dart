@@ -17,6 +17,9 @@ import '../../core/widgets/ja_text.dart';
 import '../cooking/cooking_screen.dart' show CookingTile;
 import 'learn_pack.dart';
 import 'learn_widgets.dart';
+import '../ency/ency_screen.dart';
+
+export '../ency/ency_screen.dart';
 
 const _icons = <String, IconData>{
   'handshake': Icons.handshake_rounded,
@@ -316,6 +319,8 @@ Color evidenceColor(String ev) => switch (ev) {
       _ => CN.accent,
     };
 
+String encyLabel(Map<String, dynamic> pack, String list, String id, bool ja) => _label(pack, list, id, ja);
+
 String _label(Map<String, dynamic> pack, String list, String id, bool ja) {
   for (final m in maps(pack[list])) {
     if (m['id'] == id) return (ja ? m['ja'] : m['fa']) as String;
@@ -323,9 +328,10 @@ String _label(Map<String, dynamic> pack, String list, String id, bool ja) {
   return id;
 }
 
-/// Entries the side shows: the Persian side all of them; the Japanese side the Iran entries (it learns about Iran).
+/// Entries the side shows: each side reads about the OTHER country — the Persian side the Japan entries (origin jp),
+/// the Japanese side the Iran entries (origin ir); entries about both (origin both) on both sides.
 List<Map<String, dynamic>> encyItems(Map<String, dynamic> pack, {required bool ja}) =>
-    [for (final e in maps(pack['items'])) if (!ja || e['origin'] == 'ir') e];
+    [for (final e in maps(pack['items'])) if (e['origin'] == (ja ? 'ir' : 'jp') || e['origin'] == 'both') e];
 
 /// Every belief of the side's entries, with its entry (the «باورها / 信じられていること» tab).
 List<(Map<String, dynamic>, Map<String, dynamic>)> encyBeliefs(Map<String, dynamic> pack, {required bool ja}) => [
@@ -333,184 +339,8 @@ List<(Map<String, dynamic>, Map<String, dynamic>)> encyBeliefs(Map<String, dynam
         for (final b in maps(e['beliefs'])) if (!ja || (b['ja'] as String? ?? '').isNotEmpty) (e, b),
     ];
 
-class EncyclopediaScreen extends StatelessWidget {
-  const EncyclopediaScreen({super.key});
-  @override
-  Widget build(BuildContext context) => _Ency(ja: false);
-}
-
-class EncyclopediaScreenJa extends StatelessWidget {
-  const EncyclopediaScreenJa({super.key});
-  @override
-  Widget build(BuildContext context) => Directionality(textDirection: TextDirection.ltr, child: _Ency(ja: true));
-}
-
-class _Ency extends StatelessWidget {
-  const _Ency({required this.ja});
-  final bool ja;
-  @override
-  Widget build(BuildContext context) => DefaultTabController(
-        length: 2,
-        child: Scaffold(
-          appBar: AppBar(
-            title: Text(ja ? 'イラン百科' : 'دانشنامه‌ی ایران و ژاپن', style: ja ? JaText.style(size: 18, weight: FontWeight.w700) : null),
-            actions: const [VoiceMenuButton()],
-            bottom: TabBar(indicatorColor: CN.primary, tabs: [
-              Tab(text: ja ? '事実' : 'واقعیت‌ها'),
-              Tab(key: const Key('ency-beliefs-tab'), text: ja ? '信じられていること' : 'باورها'),
-            ]),
-          ),
-          body: PackBuilder(
-            revision: LearnPacks.revision,
-            load: () => LearnPacks.load('ency'),
-            builder: (context, pack) => TabBarView(children: [_EncyList(pack: pack, ja: ja), _BeliefList(pack: pack, ja: ja)]),
-          ),
-        ),
-      );
-}
-
-class _EncyList extends StatefulWidget {
-  const _EncyList({required this.pack, required this.ja});
-  final Map<String, dynamic> pack;
-  final bool ja;
-  @override
-  State<_EncyList> createState() => _EncyListState();
-}
-
-class _EncyListState extends State<_EncyList> {
-  String _q = '';
-  String? _cat;
-  String? _origin;
-  @override
-  Widget build(BuildContext context) {
-    final ja = widget.ja;
-    final pack = widget.pack;
-    final q = _q.toLowerCase();
-    final items = encyItems(pack, ja: ja).where((e) {
-      if (_cat != null && e['cat'] != _cat) return false;
-      if (_origin != null && e['origin'] != _origin) return false;
-      if (q.isEmpty) return true;
-      final hay = (ja ? '${e['name_ja']} ${e['name_fa']} ${e['r']} ${e['ja']}' : '${e['name_fa']} ${e['name_ja']} ${e['r']} ${e['fa']}').toLowerCase();
-      return rubyBase(hay).contains(q);
-    }).toList();
-    Widget chip(String label, bool on, VoidCallback tap) => Padding(
-          padding: const EdgeInsetsDirectional.only(end: 6, bottom: 6),
-          child: FilterChip(label: ja ? RubyLabel(label, style: JaText.style(size: 13).copyWith(height: 1.5)) : Text(label), selected: on, onSelected: (_) => tap()),
-        );
-    return ListView.builder(
-      padding: cnPagePadding(context, top: 10),
-      itemCount: items.length + 1,
-      itemBuilder: (context, i) {
-        if (i == 0) {
-          return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            if (ja)
-              Text('食べ方・使い方・量はのせていません。薬は説明書か医者にしたがってください。', style: JaText.style(size: 12.5, color: CN.textDim))
-            else
-              const WarnNote(text: 'اینجا فقط واقعیت، تاریخچه، قانون و خطر است؛ روشِ مصرف و مقدار نیست. دارو فقط طبقِ برچسب یا پزشک.'),
-            const SizedBox(height: 8),
-            LearnSearch(onChanged: (v) => setState(() => _q = v), hint: ja ? '検索：ドゥーグ、お茶…' : 'جستجو: دوغ، سوشی، قلیان…'),
-            Wrap(children: [
-              for (final c in maps(pack['cats'])) chip((ja ? c['ja'] : c['fa']) as String, _cat == c['id'], () => setState(() => _cat = _cat == c['id'] ? null : c['id'] as String)),
-              if (!ja) ...[
-                chip('ایران', _origin == 'ir', () => setState(() => _origin = _origin == 'ir' ? null : 'ir')),
-                chip('ژاپن', _origin == 'jp', () => setState(() => _origin = _origin == 'jp' ? null : 'jp')),
-              ],
-            ]),
-          ]);
-        }
-        final e = items[i - 1];
-        final tags = [
-          _label(pack, 'cats', e['cat'] as String, ja),
-          if (!ja) (e['origin'] == 'ir' ? 'ایران' : 'ژاپن'),
-          ja ? (e['era'] == 'old' ? '昔から' : '新しい') : (e['era'] == 'old' ? 'قدیمی' : 'جدید'),
-          ja ? (e['freq'] == 'common' ? 'よくある' : 'めずらしい') : (e['freq'] == 'common' ? 'رایج' : 'کمیاب'),
-        ];
-        final title = (ja ? e['name_ja'] : e['name_fa']) as String;
-        return Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: PressableCard(
-            key: Key('ency-${e['id']}'),
-            onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => ja ? Directionality(textDirection: TextDirection.ltr, child: EncyEntryScreen(entry: e, pack: pack, ja: true)) : EncyEntryScreen(entry: e, pack: pack, ja: false))),
-            padding: const EdgeInsets.all(14),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Row(children: [
-                Expanded(child: ja ? RubyLabel(title, style: JaText.style(size: 16, weight: FontWeight.w800).copyWith(height: 1.5)) : Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800))),
-                NewBadge(item: e, ja: ja),
-                if ((e['beliefs'] as List? ?? const []).isNotEmpty) Padding(padding: const EdgeInsetsDirectional.only(start: 6), child: Icon(Icons.auto_awesome_rounded, size: 16, color: CN.accent)),
-              ]),
-              const SizedBox(height: 4),
-              Wrap(spacing: 6, runSpacing: 4, children: [for (final t in tags) TagChip(rubyBase(t))]),
-            ]),
-          ),
-        ).stagger((i - 1) % 12);
-      },
-    );
-  }
-}
-
-class EncyEntryScreen extends StatelessWidget {
-  const EncyEntryScreen({super.key, required this.entry, required this.pack, required this.ja});
-  final Map<String, dynamic> entry, pack;
-  final bool ja;
-
-  @override
-  Widget build(BuildContext context) {
-    final e = entry;
-    String? f(String k) {
-      final v = e[ja ? '${k}_ja' : '${k}_fa'] as String?;
-      return (v == null || v.isEmpty) ? null : v;
-    }
-
-    final main = (ja ? e['ja'] : e['fa']) as String;
-    Widget body(String s) => ja ? RubyLabel(s, style: JaText.style(size: 14.5).copyWith(height: 1.5)) : Text(s, style: TextStyle(fontSize: 14.5, height: 1.75, color: CN.text));
-    Widget section(IconData icon, String title, String text, Color c) => Container(
-          margin: const EdgeInsets.only(top: 10),
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(color: c.withValues(alpha: 0.07), borderRadius: BorderRadius.circular(16), border: Border.all(color: c.withValues(alpha: 0.35))),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Row(children: [Icon(icon, size: 18, color: c), const SizedBox(width: 6), Text(title, style: (ja ? JaText.style(size: 15, weight: FontWeight.w800) : const TextStyle(fontSize: 15, fontWeight: FontWeight.w900)).copyWith(color: c))]),
-            const SizedBox(height: 6),
-            body(text),
-          ]),
-        );
-    final beliefs = [for (final b in maps(e['beliefs'])) if (!ja || (b['ja'] as String? ?? '').isNotEmpty) b];
-    final name = (ja ? e['name_ja'] : e['name_fa']) as String;
-    return Scaffold(
-      appBar: AppBar(title: Text(rubyBase(name), style: ja ? JaText.style(size: 17, weight: FontWeight.w700) : null), actions: const [VoiceMenuButton()]),
-      body: ListView(padding: cnPagePadding(context, top: 10), children: [
-        Row(children: [
-          Expanded(child: ja ? RubyLabel(name, style: JaText.style(size: 21, weight: FontWeight.w800).copyWith(height: 1.5)) : Text(name, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: CN.accentText))),
-          if (ja)
-            SpeakButton(size: 38, tooltip: '再生', request: () => SpeakRequest((e['name_fa'] as String).split('(').first.trim(), lang: 'fa'))
-          else if (e['origin'] == 'jp')
-            SpeakButton(size: 38, request: () => SpeakRequest(rubyBase(e['name_ja'] as String))),
-        ]),
-        Wrap(spacing: 8, children: [
-          if (ja) Directionality(textDirection: TextDirection.rtl, child: Text(e['name_fa'] as String, style: TextStyle(fontFamily: CN.faFont, fontSize: 16, color: CN.textDim))),
-          if ((e['r'] as String? ?? '').isNotEmpty) RomanText(e['r'] as String, style: TextStyle(fontSize: 13, color: CN.accentText, fontWeight: FontWeight.w700)),
-          if (e['latin'] != null) RomanText(e['latin'] as String, style: TextStyle(fontSize: 13, fontStyle: FontStyle.italic, color: CN.textDim)),
-        ]),
-        const SizedBox(height: 6),
-        body(main),
-        if (f('hist') != null) section(Icons.history_edu_rounded, ja ? '歴史' : 'تاریخچه', f('hist')!, CN.primary),
-        if (f('evidence') != null) section(Icons.science_rounded, ja ? '科学でわかっていること' : 'علم چه می‌گوید', f('evidence')!, CN.textDim),
-        if (f('legal') != null) section(Icons.gavel_rounded, ja ? '法律' : 'قانون', f('legal')!, CN.accent),
-        if (f('risk') != null) section(Icons.health_and_safety_rounded, ja ? '危険・注意' : 'خطرها', f('risk')!, CN.error),
-        if (f('med') != null) section(Icons.medication_rounded, ja ? '薬について' : 'درباره‌ی دارو', f('med')!, CN.error),
-        if (f('halal') != null) section(Icons.restaurant_menu_rounded, ja ? '食べられない人へ' : 'حلال/رژیم', f('halal')!, CN.accent),
-        if (beliefs.isNotEmpty) ...[
-          const SizedBox(height: 14),
-          _BeliefsHeader(ja: ja),
-          for (final b in beliefs) BeliefCard(belief: b, pack: pack, ja: ja),
-        ],
-        SourcesCard(sources: maps(e['sources']), ja: ja),
-      ]),
-    );
-  }
-}
-
-class _BeliefsHeader extends StatelessWidget {
-  const _BeliefsHeader({required this.ja});
+class EncyBeliefsHeader extends StatelessWidget {
+  const EncyBeliefsHeader({required this.ja});
   final bool ja;
   @override
   Widget build(BuildContext context) => Container(
@@ -560,8 +390,8 @@ class BeliefCard extends StatelessWidget {
   }
 }
 
-class _BeliefList extends StatelessWidget {
-  const _BeliefList({required this.pack, required this.ja});
+class EncyBeliefList extends StatelessWidget {
+  const EncyBeliefList({super.key, required this.pack, required this.ja});
   final Map<String, dynamic> pack;
   final bool ja;
   @override

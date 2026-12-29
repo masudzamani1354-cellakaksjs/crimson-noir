@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- in-app updater: only the update folder is shared (path_provider getApplicationSupportDirectory = filesDir) -->
+<paths>
+    <files-path name="update" path="update/" />
+</paths>

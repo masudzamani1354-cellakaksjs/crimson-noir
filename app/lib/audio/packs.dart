@@ -12,11 +12,13 @@ import '../features/readings/mecari/mecari_device.dart';
 import 'engines/voicevox_device.dart';
 import 'fa/fa_voices.dart';
 import 'fa/piper_device.dart';
+import 'asr/asr_models.dart';
+import 'asr/tinyasr_ffi.dart';
 import 'irodori_pack.dart';
 import '../core/platform/desktop.dart';
 import '../core/mode/app_side.dart';
 
-enum PackFileKind { openJtalkDict, vvm, mecariModel, irodoriPack, piperFa }
+enum PackFileKind { openJtalkDict, vvm, mecariModel, irodoriPack, piperFa, asrModel }
 
 class PackFile {
   const PackFile({required this.kind, required this.name, required this.url, required this.bytes, required this.sha256});
@@ -119,7 +121,31 @@ final List<DownloadPack> kDownloadPacks = [
   ),
   if (piperPlatformSupported)
     for (final v in kPiperFaVoices) piperPack(v),
+  if (asrPacksOffered)
+    for (final lang in const ['fa', 'ja']) asrPack(lang),
 ];
+
+/// Offline speech recognition (TinyASR) is offered where this build carries libtinyasr (the Linux desktop build:
+/// Linux has no system recognizer). Android and Windows use the system's own recognizer.
+bool get asrPacksOffered => !kIsWeb && hostOs == 'linux' && TinyAsrLib.bundled();
+
+/// TinyASR recognizer for [lang] (fa | ja) + the shared Silero VAD, from the app's server (SHA-256 checked).
+DownloadPack asrPack(String lang) {
+  final m = asrModels[lang]!;
+  final fa = lang == 'fa';
+  return DownloadPack(
+    id: asrPackId(lang),
+    titleFa: fa ? 'تشخیص گفتار آفلاین فارسی' : 'تشخیص گفتار آفلاین ژاپنی',
+    titleJa: fa ? 'ペルシア語《ご》のオフライン音声認識《おんせいにんしき》' : '日本語《にほんご》のオフライン音声認識《おんせいにんしき》',
+    descFa: 'لینوکس تشخیص گفتار سیستمی ندارد؛ با این بسته میکروفون برنامه (مکالمه، درس‌ها، دستیار، آزمایشگاه تلفظ) ${fa ? 'فارسی' : 'ژاپنی'} را $onDeviceFa به متن تبدیل می‌کند. صدای شما از دستگاه بیرون نمی‌رود. مدل TinyASR (مجوز Apache-2.0) به‌همراه Silero VAD، از سرور برنامه. ضبط صدا با parecord (بسته‌ی pulseaudio-utils یا pipewire-pulse) انجام می‌شود.',
+    descJa: 'Linux にはシステムの音声認識《おんせいにんしき》がありません。これを入れると、アプリのマイク（会話《かいわ》・レッスン・アシスタント・発音《はつおん》ラボ）が${fa ? 'ペルシア語' : '日本語'}をこのパソコンの中で文字にします。声はパソコンの外に出ません。モデルは TinyASR（Apache-2.0）と Silero VAD で、アプリのサーバーからダウンロードします。録音《ろくおん》には parecord（pulseaudio-utils か pipewire-pulse）を使います。',
+    icon: Icons.mic_rounded,
+    files: [
+      PackFile(kind: PackFileKind.asrModel, name: m.name, url: '/v1/asr/model/${m.name}', bytes: m.bytes, sha256: m.sha256),
+      PackFile(kind: PackFileKind.asrModel, name: asrVad.name, url: '/v1/asr/model/${asrVad.name}', bytes: asrVad.bytes, sha256: asrVad.sha256),
+    ],
+  );
+}
 
 /// Packs in display order: on the Japanese-speaker side the Persian voices (the language being learned) come first,
 /// Haaniye first; the Persian-speaker side keeps the list as is (Japanese first).
@@ -172,6 +198,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.mecariModel => _mec.installed(),
         PackFileKind.irodoriPack => IrodoriStore.instance.installed(),
         PackFileKind.piperFa => PiperDevice.instance.installed(piperVoiceById(f.name)!),
+        PackFileKind.asrModel => AsrModelStore.instance.installed(asrFileByName(f.name)!),
       };
 
   @override
@@ -181,6 +208,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.mecariModel => _mec.download(progress),
         PackFileKind.irodoriPack => IrodoriStore.instance.download(progress),
         PackFileKind.piperFa => PiperDevice.instance.download(piperVoiceById(f.name)!, progress),
+        PackFileKind.asrModel => AsrModelStore.instance.download(asrFileByName(f.name)!, progress),
       };
 
   @override
@@ -190,6 +218,7 @@ class DevicePackBackend implements PackBackend {
         PackFileKind.mecariModel => _mec.remove(),
         PackFileKind.irodoriPack => IrodoriStore.instance.remove(),
         PackFileKind.piperFa => PiperDevice.instance.remove(piperVoiceById(f.name)!),
+        PackFileKind.asrModel => AsrModelStore.instance.remove(asrFileByName(f.name)!),
       };
 }
 
@@ -285,8 +314,8 @@ class PackManager extends ChangeNotifier {
   }
 
   /// «دانلود همه»: every pending pack at once (concurrently); returns the packs that failed.
-  Future<List<DownloadPack>> installAll() async {
-    final todo = pending;
+  Future<List<DownloadPack>> installAll({Set<String> except = const {}}) async {
+    final todo = [for (final p in pending) if (!except.contains(p.id)) p];
     final failed = <DownloadPack>[];
     await Future.wait([
       for (final p in todo)
@@ -296,6 +325,30 @@ class PackManager extends ChangeNotifier {
     ]);
     return failed;
   }
+
+  /// Makes a just-downloaded pack the one in use, so the user hears / sees it at once (no restart, no hunting in
+  /// settings): a Persian offline voice becomes the Persian engine with that voice, the Japanese offline voice turns
+  /// the on-device engine on. Mecari and Irodori need nothing (readings appear on the next sentence; the Irodori
+  /// clips are read when the dialogue plays). Returns false when there is nothing to switch.
+  Future<bool> useNow(DownloadPack p, {FaVoicePrefs? fa, Future<void> Function(bool on)? setOnDevice}) async {
+    if (!isInstalled(p.id)) return false;
+    for (final f in p.files) {
+      if (f.kind == PackFileKind.piperFa) {
+        final prefs = fa ?? await FaVoicePrefs.load();
+        prefs.piperVoice = f.name;
+        prefs.engine = FaEngine.piper;
+        return true;
+      }
+      if (f.kind == PackFileKind.vvm && setOnDevice != null) {
+        await setOnDevice(true);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// True when [useNow] has something to switch for [p].
+  bool canUseNow(DownloadPack p) => p.files.any((f) => f.kind == PackFileKind.piperFa || f.kind == PackFileKind.vvm);
 
   Future<void> remove(DownloadPack p) async {
     for (final f in p.files) {

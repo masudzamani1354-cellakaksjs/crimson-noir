@@ -13,6 +13,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import '../../audio/widgets/fa_karaoke.dart';
 import '../assistant/assistant_logic.dart' show AssistantContext;
 import '../assistant/assistant_screen.dart' show AskAiButton;
 import 'package:flutter_animate/flutter_animate.dart';
@@ -614,7 +615,7 @@ class SlangDetail extends StatelessWidget {
     );
     Widget jaText(String t, {double size = 16}) => Text(t, style: JaText.style(size: size, color: CN.text));
     // Persian content is always laid out right-to-left (punctuation at the right end) even inside the Japanese side's LTR UI
-    Widget faText(String t, {double size = 15}) => Text(t, textDirection: TextDirection.rtl, style: TextStyle(fontSize: size, color: CN.text, height: 1.6));
+    Widget faText(String t, {double size = 15}) => FaKaraokeText(t, style: TextStyle(fontSize: size, color: CN.text, height: 1.6));
     return ListView(
       key: const Key('slang-detail'),
       controller: controller,

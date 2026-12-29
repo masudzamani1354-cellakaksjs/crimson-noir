@@ -25,6 +25,7 @@ import '../core/platform/desktop.dart';
 import 'audio_cache.dart';
 import '../features/readings/mecari/mecari_device.dart' show Mecari;
 import '../features/readings/mecari/mecari_models.dart';
+import 'fa/fa_speech.dart';
 import 'fa/fa_text.dart';
 import 'karaoke.dart' show KaraokeSync, pieceCharAt;
 import 'fa/fa_voices.dart';
@@ -116,7 +117,7 @@ class SpeakRequest {
 }
 
 class Playback {
-  const Playback({this.key, this.playing = false, this.loading = false, this.posMs = 0, this.durMs = 0, this.moras = const [], this.charPos = -1, this.engine = '', this.fallback = false, this.error, this.notice});
+  const Playback({this.key, this.playing = false, this.loading = false, this.posMs = 0, this.durMs = 0, this.moras = const [], this.charPos = -1, this.charEnd = -1, this.engine = '', this.fallback = false, this.error, this.notice});
   final String? key;
   final bool playing;
   final bool loading;
@@ -124,8 +125,12 @@ class Playback {
   final int durMs;
   final List<(String, int, int)> moras;
 
-  /// Phone TTS progress (character offset), -1 when unknown.
+  /// Phone TTS progress (character offset), -1 when unknown. Persian: start of the word being heard in the
+  /// ORIGINAL text of the request (fa/fa_speech.dart maps the voice's text back to it).
   final int charPos;
+
+  /// Persian: end of that word in the original text (a word typed as two, «می خواهم», is one spoken word); -1 = none.
+  final int charEnd;
   final String engine;
   final bool fallback;
   final String? error;
@@ -134,7 +139,7 @@ class Playback {
   /// alongside the «جایگزین» label, so a stand-in voice is never silent about it.
   final String? notice;
 
-  Playback copyWith({bool? playing, bool? loading, int? posMs, int? durMs, List<(String, int, int)>? moras, int? charPos, String? engine, bool? fallback, String? error}) => Playback(
+  Playback copyWith({bool? playing, bool? loading, int? posMs, int? durMs, List<(String, int, int)>? moras, int? charPos, int? charEnd, String? engine, bool? fallback, String? error}) => Playback(
     key: key,
     playing: playing ?? this.playing,
     loading: loading ?? this.loading,
@@ -142,6 +147,7 @@ class Playback {
     durMs: durMs ?? this.durMs,
     moras: moras ?? this.moras,
     charPos: charPos ?? this.charPos,
+    charEnd: charEnd ?? this.charEnd,
     engine: engine ?? this.engine,
     fallback: fallback ?? this.fallback,
     error: error,
@@ -379,7 +385,7 @@ class VoiceService extends ChangeNotifier {
 
   String _packKey(String text, PackVoice v, VoiceSelection sel, double rate) {
     final m = v == prefs.packVoice ? prefs.packMix : null;
-    return audioKey(['voicevox', 'pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, ..._fxChain(sel, null), if (m != null) 'mix:${m.voice.id}@${m.rate}']);
+    return audioKey(['voicevox', 'pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, if (prefs.pitch != 0) 'pitch:${prefs.pitch}', ..._fxChain(sel, null), if (m != null) 'mix:${m.voice.id}@${m.rate}']);
   }
 
   bool? _worldShipped;
@@ -421,7 +427,7 @@ class VoiceService extends ChangeNotifier {
     if (pack == null || !prefs.onDevice) return 0;
     final my = ++_prefetchGen;
     final sel = prefs.selection;
-    final rate = prefs.slow ? 0.72 : 1.0;
+    final rate = prefs.rate;
     var made = 0;
     for (final t in texts) {
       if (my != _prefetchGen) break;
@@ -462,6 +468,7 @@ class VoiceService extends ChangeNotifier {
 
   Future<void> stop() async {
     _gen++;
+    _paused = false;
     try {
       await _player?.stop();
     } catch (_) {}
@@ -470,6 +477,36 @@ class VoiceService extends ChangeNotifier {
     } catch (_) {}
     state.value = Playback(key: state.value.key, engine: state.value.engine, fallback: state.value.fallback);
   }
+
+  /// Paused by the user (mini-player, notification, headset button): [resume] continues where it stopped.
+  bool get paused => _paused;
+  bool _paused = false;
+
+  Future<void> pause() async {
+    if (!(state.value.playing)) return;
+    try {
+      await _player?.pause();
+    } catch (_) {}
+    try {
+      await _tts?.pause();
+    } catch (_) {}
+    _paused = true;
+    state.value = state.value.copyWith(playing: false);
+  }
+
+  Future<void> resume() async {
+    if (!_paused) return;
+    _paused = false;
+    try {
+      await _player?.resume();
+      state.value = state.value.copyWith(playing: true);
+    } catch (_) {
+      await repeat();
+    }
+  }
+
+  /// The last thing spoken (the mini-player's title and «next sentence»).
+  SpeakRequest? get lastRequest => _last;
 
   Future<void> repeat() async {
     final l = _last;
@@ -499,7 +536,7 @@ class VoiceService extends ChangeNotifier {
     final sel = r.voice ?? prefs.selection;
     final slot = catalog.slot(sel.slot);
     state.value = Playback(key: r.key, loading: true);
-    final rate = r.rate ?? (prefs.slow ? 0.72 : 1.0);
+    final rate = r.rate ?? prefs.rate;
     var engine = prefs.engineFor(slot.id);
     final errors = <String>[];
     _notice = null;
@@ -796,9 +833,21 @@ class VoiceService extends ChangeNotifier {
     // the player's real position (audioplayers updates it every frame), corrected by the user's sync setting; the
     // word comes from the piece's mora timings when it has them, and speech silence at both ends is skipped
     final moras = a.moras; // media time, like the player's position (also when the player runs slower)
+    final faWords = a.faWords;
+    if (faWords.isNotEmpty) state.value = state.value.copyWith(charPos: -1, charEnd: -1);
     _posSub = player.onPositionChanged.listen((d) {
       if (gen != _gen) return;
       final pos = d.inMilliseconds + KaraokeSync.offsetMs;
+      if (faWords.isNotEmpty) {
+        // Persian: the word Edge said it was speaking (or the syllable estimate), in the original text
+        var w = -1;
+        for (var i = 0; i < faWords.length && faWords[i].$3 <= pos; i++) {
+          w = i;
+        }
+        final hit = w < 0 ? null : faWords[w];
+        state.value = state.value.copyWith(posMs: pos, playing: true, loading: false, charPos: hit?.$1 ?? -1, charEnd: hit?.$2 ?? -1);
+        return;
+      }
       final c = pieceCharAt(posMs: pos, durMs: durMs, charLen: charLen, moras: moras);
       state.value = state.value.copyWith(posMs: pos, playing: true, loading: false, charPos: charStart + math.max(0, c));
     });
@@ -807,6 +856,7 @@ class VoiceService extends ChangeNotifier {
     });
     await player.setPlaybackRate(a.rate);
     _markFirstSound(a.engine);
+    await player.setVolume(prefs.volume);
     await player.play(DeviceFileSource(f.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
     // wait for the piece to end (or for a stop / a newer play)
@@ -885,7 +935,7 @@ class VoiceService extends ChangeNotifier {
       if (use == null) {
         throw ReferenceUnavailable(trp('برای مقایسه‌ی دقیق، صدای آفلاین فارسی (Piper) لازم است: «تنظیمات ← صدا ← بسته‌های دانلودی». صداهای آنلاین را برنامه نمی‌تواند اندازه بگیرد.', '正確にくらべるには、ペルシア語のオフライン音声（Piper）が必要です：「設定 → 声 → ダウンロード」。オンラインの声はアプリで測《はか》れません。'));
       }
-      final wav = await PiperDevice.instance.synth(normalizeFaForTts(text), use, speed: rate);
+      final wav = await PiperDevice.instance.synth(prepareFaSpeech(text).spoken, use, speed: rate);
       return ReferenceAudio(wav, const [], 'piper');
     }
     _deviceShipped ??= await VoicevoxDevice.instance.shipped();
@@ -947,7 +997,9 @@ class VoiceService extends ChangeNotifier {
 
   /// Device synthesis with a disk cache (temp dir «vv/»): the same sentence in the same voice plays instantly
   /// the second time.
-  Future<VvResult> _cachedTts(String text, int style, String vvm, VvProsody pr) async {
+  Future<VvResult> _cachedTts(String text, int style, String vvm, VvProsody pr0) async {
+    // the sheet's pitch (−1…+1 → VOICEVOX pitch scale ±0.15) on top of the voice's own design
+    final pr = prefs.pitch == 0 ? pr0 : VvProsody(speed: pr0.speed, pitch: (pr0.pitch + prefs.pitch * 0.15).clamp(-0.15, 0.15).toDouble(), intonation: pr0.intonation, volume: pr0.volume, pre: pr0.pre, post: pr0.post, pause: pr0.pause);
     final disk = await _diskCache();
     final plan = await readingPlan(text);
     final key = audioKey(['voicevox', text, plan.kanaText, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
@@ -988,13 +1040,13 @@ class VoiceService extends ChangeNotifier {
   }
 
   Future<Uint8List> _neural(String text, String voice, double rate) async {
-    final key = audioKey(['edge', voice, rate, text]);
+    final key = audioKey(['edge', voice, rate, if (prefs.pitch != 0) 'pitch:${prefs.pitch}', text]);
     final mem = memCache.get(key);
     if (mem != null) return mem.wav;
     final dir = Directory(p.join((await getTemporaryDirectory()).path, 'edge'));
     final f = File(p.join(dir.path, '$key.mp3'));
     if (await f.exists()) return f.readAsBytes();
-    final j = await (api! as NeuralVoiceApi).ttsNeural({'text': text, 'voice': voice, 'rate': ((rate - 1) * 100).round()});
+    final j = await (api! as NeuralVoiceApi).ttsNeural({'text': text, 'voice': voice, 'rate': edgeRatePercent(rate), if (prefs.pitch != 0) 'pitch': (prefs.pitch * 15).round()});
     final bytes = base64Decode(j['audio_b64'] as String);
     // MP3 at 48 kbit/s: a reply far too short for the text means words were dropped → fall back, never cache it
     if (looksTruncated(text, bytes.length * 8 ~/ 48)) throw StateError(tr('صدای آنلاین بخشی از متن را نخواند', 'オンラインの声が文の一部を読みませんでした'));
@@ -1017,6 +1069,7 @@ class VoiceService extends ChangeNotifier {
     await _listen(gen, r);
     await player.setPlaybackRate(1.0);
     _markFirstSound(engine);
+    await player.setVolume(prefs.volume);
     await player.play(DeviceFileSource(f.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
@@ -1036,6 +1089,7 @@ class VoiceService extends ChangeNotifier {
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
     _markFirstSound('irodori');
+    await player.setVolume(prefs.volume);
     await player.play(DeviceFileSource(c.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
@@ -1062,6 +1116,7 @@ class VoiceService extends ChangeNotifier {
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
     _markFirstSound(engine);
+    await player.setVolume(prefs.volume);
     await player.play(DeviceFileSource(f.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
@@ -1110,6 +1165,11 @@ class VoiceService extends ChangeNotifier {
     final t = _tts ??= FlutterTts();
     await t.setLanguage(r.lang == 'en' ? 'en-US' : 'ja-JP');
     await t.setSpeechRate(0.5 * rate);
+    // pitch / volume are extras: an engine (or test double) without them must not stop the phone voice
+    try {
+      await t.setPitch(1.0 + prefs.pitch * 0.3);
+      await t.setVolume(prefs.volume);
+    } catch (_) {}
     await t.awaitSpeakCompletion(false);
     t.setProgressHandler((text, start, end, word) {
       if (gen == _gen) state.value = state.value.copyWith(charPos: start, playing: true, loading: false);
@@ -1140,7 +1200,11 @@ class VoiceService extends ChangeNotifier {
 
 /// One synthesised piece of a long text.
 class _Piece {
-  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0, this.src = '', this.fallback = false});
+  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0, this.src = '', this.fallback = false, this.faWords = const []});
+
+  /// Persian word timings of this piece: (origStart, origEnd, startMs, endMs) in the request's original text.
+  final List<(int, int, int, int)> faWords;
+  _Piece withFaWords(List<(int, int, int, int)> w) => _Piece(bytes, const [], engine, mp3: mp3, rate: rate, src: src, fallback: fallback, faWords: w);
   final String src;
   final bool fallback;
   final Uint8List bytes;

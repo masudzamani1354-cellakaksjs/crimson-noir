@@ -64,3 +64,8 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+dependencies {
+    // FileProvider for the in-app updater (MainActivity "crimson_noir/update")
+    implementation("androidx.core:core:1.13.1")
+}

@@ -33,7 +33,8 @@ import type { Result } from "./translate";
 import { UNCENSORED_RULE } from "./uncensored";
 import { nextPacificMidnight, sha256Hex } from "./util";
 
-export const ASSISTANT_VERSION = "a3"; // a2: wider scope (the whole field of the app); a3: cooking named + recipe context
+export const ASSISTANT_VERSION = "a4"; // a2: wider scope (the whole field of the app); a3: cooking named + recipe context;
+// a4: warmer friendly tone, quick replies, "quiz me" mode (one structured question), allow-listed app actions
 export const ASSISTANT_CACHE_PREFIX = "asst:";
 export const ASSISTANT_LIMITS = {
   maxMessageChars: 1500,
@@ -46,7 +47,45 @@ export const ASSISTANT_LIMITS = {
   maxWords: 12,
   cacheTtlSec: 7 * 24 * 3600,
   maxOutputTokens: 2048,
+  maxQuickReplies: 4,
+  maxQuickReplyChars: 60,
+  maxActions: 3,
+  maxQuizChoices: 4,
 } as const;
+
+/** App settings the model may OFFER to change. The app shows each as a button the user must tap, checks it against
+ *  its own copy of this list again, and never changes anything else (no server address, no token, no age gate). */
+export const THEME_IDS = ["crimson_noir", "miku", "trans", "komi", "yuno", "sunny", "autumn", "santoor", "manga", "yakumo", "rainbow", "zurkhaneh", "vangogh", "davinci", "ocean", "sage", "lavender", "sand"] as const;
+export const NOTIFY_SECTIONS = ["daily", "course", "words", "academy", "slang", "proverbs", "cooking", "ency", "conversation"] as const;
+export const OPEN_ROUTES = ["settings", "voice", "packs", "notifications", "academy", "ency", "course", "dictionary", "conversation"] as const;
+export const ACTION_RULES: Record<string, (v: string) => boolean> = {
+  theme: (v) => (THEME_IDS as readonly string[]).includes(v),
+  dark: (v) => v === "on" || v === "off",
+  voice_gender: (v) => v === "male" || v === "female",
+  voice_speed: (v) => ["0.5", "0.75", "1", "1.25", "1.5"].includes(v),
+  voice_autoplay: (v) => v === "on" || v === "off",
+  voice_repeat: (v) => v === "on" || v === "off",
+  notify: (v) => { const [sec, onoff] = v.split(":"); return (NOTIFY_SECTIONS as readonly string[]).includes(sec) && (onoff === "on" || onoff === "off"); },
+  server_check: (v) => v === "now",
+  open: (v) => (OPEN_ROUTES as readonly string[]).includes(v),
+};
+export interface AppAction { type: string; value: string }
+/** Keeps only allow-listed actions with a valid value (each type once). */
+export function filterActions(v: unknown): AppAction[] {
+  const out: AppAction[] = [];
+  const seen = new Set<string>();
+  for (const a of asArray(v)) {
+    if (!a || typeof a !== "object") continue;
+    const type = asString((a as Record<string, unknown>).type).trim();
+    const value = asString((a as Record<string, unknown>).value).trim();
+    const rule = ACTION_RULES[type];
+    if (!rule || !rule(value) || seen.has(type)) continue;
+    seen.add(type);
+    out.push({ type, value });
+    if (out.length >= ASSISTANT_LIMITS.maxActions) break;
+  }
+  return out;
+}
 
 type Side = "fa" | "ja";
 export type Role = "user" | "ai";
@@ -68,6 +107,8 @@ export interface AssistantInput {
   summary: string;
   summary_update?: { previous: string; turns: Turn[] };
   context?: { kind: ContextKind; title: string; text: string };
+  /** "quiz" = "quiz me": answer with ONE structured multiple-choice question (topic from the message/memory). */
+  mode?: "quiz";
 }
 
 export const ASSISTANT_LABEL = {
@@ -129,7 +170,8 @@ export function validateAssistant(b: Record<string, unknown>): AssistantInput | 
     if (title || text) context = { kind, title, text };
   }
   const age_group = typeof b.age_group === "string" ? AGE_GROUPS[b.age_group.trim()] : undefined;
-  return { message, side, history, summary, summary_update, context, ...(age_group ? { age_group } : {}) };
+  const mode = b.mode === "quiz" ? ("quiz" as const) : undefined;
+  return { message, side, history, summary, summary_update, context, ...(age_group ? { age_group } : {}), ...(mode ? { mode } : {}) };
 }
 
 /** Age rule added after the uncensored rule (it takes priority). Nothing for 18+ or when the app sent no age. */
@@ -143,7 +185,7 @@ export function ageRule(age: AgeGroup | undefined): string {
 
 export async function assistantCacheKey(v: AssistantInput): Promise<string> {
   // the age is appended only when sent, so keys of requests without it stay the same
-  const raw = JSON.stringify([ASSISTANT_VERSION, v.side, v.message, v.history, v.summary, v.summary_update ?? null, v.context ?? null, ...(v.age_group ? [v.age_group] : [])]);
+  const raw = JSON.stringify([ASSISTANT_VERSION, v.side, v.message, v.history, v.summary, v.summary_update ?? null, v.context ?? null, ...(v.age_group ? [v.age_group] : []), ...(v.mode ? [v.mode] : [])]);
   return ASSISTANT_CACHE_PREFIX + ASSISTANT_VERSION + ":" + (await sha256Hex(raw));
 }
 
@@ -168,8 +210,11 @@ SCOPE — the app's whole field, even when the app itself has no content on it. 
 - How to use this app.
 OFF TOPIC only when the question clearly has nothing to do with Japan, Iran, or the Japanese/Persian languages: e.g. general coding, maths or physics homework, the weather, sports scores, other countries' topics with no Japan/Iran/language link, medical or financial advice, writing unrelated texts. Then set "off_topic" to true and leave "reply" empty. When in doubt (any Japan/Iran or language angle), answer. Greetings and thanks are on topic (answer briefly).
 ${lang}
+TONE: warm, friendly and encouraging, like a kind older friend who loves both languages. Talk to the user directly and simply ("you"), notice what they got right before correcting, and keep corrections gentle and clear. A short friendly opener or one light emoji is fine now and then (never more than one emoji, never in every answer); no baby talk, no flattery, no long pep talks. Same warmth for every topic, also crude words.
 Be accurate and honest. If you are not sure (a rare word, a reading, a law detail), say so plainly. Never invent a source, a law article or an origin story. Keep answers short (normally under 180 words) unless the user asks for more.
 Quizzes: when asked to quiz, give ONE question at a time with numbered choices; check the user's next answer and explain.
+"quick_replies": up to ${ASSISTANT_LIMITS.maxQuickReplies} very short follow-ups the USER might tap next (in the user's language, each under ${ASSISTANT_LIMITS.maxQuickReplyChars} characters, e.g. "یک مثال دیگر", "آزمونم کن", "もっとやさしく"). Empty for refusals.
+"actions": ONLY when the user clearly asks to change an app setting (or asks how to), offer it as an action; never otherwise. Allowed (type → value): theme → one of ${THEME_IDS.join(", ")}; dark → on|off; voice_gender → male|female; voice_speed → 0.5|0.75|1|1.25|1.5; voice_autoplay → on|off; voice_repeat → on|off; notify → <section>:on|off with section one of ${NOTIFY_SECTIONS.join(", ")}; server_check → now; open → one of ${OPEN_ROUTES.join(", ")}. Nothing else can be changed (not the server address, not the age setting). Say in the reply that the user can tap the button.
 "words": up to ${ASSISTANT_LIMITS.maxWords} Japanese words your reply teaches or mentions, each with its reading in hiragana ("text": the word as written, "reading": hiragana). Empty when there is no Japanese word.
 ${UNCENSORED_RULE}
 - The uncensored rule is about WORDS: within the scope above, explain slang, swear words, insults and sexual vocabulary plainly and fully, with their real strength, without lecturing. It does not widen the scope.
@@ -177,6 +222,7 @@ ${UNCENSORED_RULE}
 - Exception 2: never give step-by-step instructions for using drugs or tobacco, or any dose. Explaining what a drug/smoking word means, its slang, or what the law says is fine.
 ${ageRule(v.age_group)}
 ${APP_GUIDE}
+${v.mode === "quiz" ? `QUIZ MODE: the user tapped "quiz me". Fill "quiz" with ONE multiple-choice question that fits what they are learning (memory, recent turns, the item they opened, or the message as the topic): "question" (in the user's language; Japanese with 漢字《かな》), 2-${ASSISTANT_LIMITS.maxQuizChoices} short "choices", "answer" = the 0-based index of the right choice, "explain" = one or two friendly sentences why. "reply" = one short friendly line introducing the question. Never repeat a question from the recent conversation.` : ""}
 ${v.summary_update ? `MEMORY: also return "summary": the PREVIOUS SUMMARY merged with the OLDER TURNS, in English, under ${ASSISTANT_LIMITS.summaryTargetChars} characters, as compact notes (what the user is learning, their level, words and topics covered, open quiz state, preferences). Quote crude words exactly.` : ""}
 Return JSON only.`;
   const line = (t: Turn) => `${t.role === "user" ? "USER" : "YOU"}: ${t.text}`;
@@ -193,7 +239,11 @@ Return JSON only.`;
     slur: { type: "BOOLEAN" },
     reply: { type: "STRING" },
     words: { type: "ARRAY", items: { type: "OBJECT", properties: { text: { type: "STRING" }, reading: { type: "STRING" } }, required: ["text"] } },
+    quick_replies: { type: "ARRAY", items: { type: "STRING" } },
+    actions: { type: "ARRAY", items: { type: "OBJECT", properties: { type: { type: "STRING" }, value: { type: "STRING" } }, required: ["type", "value"] } },
   };
+  if (v.mode === "quiz")
+    properties.quiz = { type: "OBJECT", properties: { question: { type: "STRING" }, choices: { type: "ARRAY", items: { type: "STRING" } }, answer: { type: "INTEGER" }, explain: { type: "STRING" } }, required: ["question", "choices", "answer"] };
   const required = ["off_topic", "reply"];
   if (v.summary_update) {
     properties.summary = { type: "STRING" };
@@ -217,6 +267,34 @@ export interface AssistantAnswer {
   refused?: "slur";
   words: { text: string; reading?: string }[];
   summary?: string;
+  quick_replies?: string[];
+  actions?: AppAction[];
+  quiz?: { question: string; choices: string[]; answer: number; explain: string };
+}
+
+function quickRepliesOf(v: unknown, side: Side): string[] {
+  const out: string[] = [];
+  for (const q of asArray(v)) {
+    let t = asString(q).replace(/\s+/g, " ").trim();
+    if (!t || t.length > ASSISTANT_LIMITS.maxQuickReplyChars) continue;
+    if (side === "fa") t = normalizePersian(t);
+    t = cleanRuby(t);
+    if (!out.includes(t)) out.push(t);
+    if (out.length >= ASSISTANT_LIMITS.maxQuickReplies) break;
+  }
+  return out;
+}
+
+function quizOf(v: unknown, side: Side): AssistantAnswer["quiz"] | undefined {
+  if (!v || typeof v !== "object") return undefined;
+  const o = v as Record<string, unknown>;
+  const fix = (t: string) => cleanRuby(side === "fa" ? normalizePersian(t) : t);
+  const question = fix(asString(o.question).trim());
+  const choices = asArray(o.choices).map((c) => fix(asString(c).trim())).filter(Boolean).slice(0, ASSISTANT_LIMITS.maxQuizChoices);
+  const answer = typeof o.answer === "number" ? Math.trunc(o.answer) : Number.parseInt(asString(o.answer), 10);
+  if (!question || choices.length < 2 || !Number.isFinite(answer) || answer < 0 || answer >= choices.length) return undefined;
+  if (new Set(choices).size !== choices.length) return undefined;
+  return { question, choices, answer, explain: fix(asString(o.explain).trim()) };
 }
 
 /** Model JSON → answer (undefined = unusable; the router retries / falls back). */
@@ -245,7 +323,14 @@ export function parseAssistant(v: AssistantInput, text: string): AssistantAnswer
     words.push(r && KANA_RE.test(r) ? { text: t, reading: r } : { text: t });
     if (words.length >= ASSISTANT_LIMITS.maxWords) break;
   }
-  return { reply, off_topic: false, words, ...extra };
+  const quick_replies = quickRepliesOf(j.quick_replies, v.side);
+  const actions = filterActions(j.actions);
+  let quiz: AssistantAnswer["quiz"];
+  if (v.mode === "quiz") {
+    quiz = quizOf(j.quiz, v.side);
+    if (!quiz) return undefined; // asked for a quiz, got none → the router tries the next model
+  }
+  return { reply, off_topic: false, words, ...extra, ...(quick_replies.length ? { quick_replies } : {}), ...(actions.length ? { actions } : {}), ...(quiz ? { quiz } : {}) };
 }
 
 export async function handleAssistant(body: Record<string, unknown>, router: Router, requestId: string, deps: { kv?: KVLike; kvWriteBudget?: number } = {}): Promise<Result> {

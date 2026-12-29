@@ -24,6 +24,7 @@ import '../core/mode/app_side.dart';
 
 import '../audio/voice_service.dart';
 import '../core/services.dart';
+import '../features/update/app_update.dart' show AppUpdateGate;
 import 'app.dart';
 import 'theme.dart';
 
@@ -152,7 +153,11 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     super.initState();
     final ms = _mode == 'short' ? 1500 : 2800;
     _c = AnimationController(vsync: this, duration: Duration(milliseconds: ms));
-    (widget.ready ?? SplashGate.startup ?? Future<void>.value()).catchError((Object _) {}).whenComplete(() {
+    // in-app updater: asks the server while the intro plays (≤ 6 s; offline → null, the app opens normally)
+    final upd = widget.ready != null
+        ? Future<void>.value()
+        : (SplashGate.startup ?? Future<void>.value()).catchError((Object _) {}).then((_) => AppUpdateGate.check(AppServices.isReady ? AppServices.I.settings.baseUrl : null)).then((_) {}, onError: (Object _) {});
+    Future.wait([(widget.ready ?? SplashGate.startup ?? Future<void>.value()).catchError((Object _) {}), upd]).whenComplete(() {
       _ready = true;
       _maybeFinish();
     });
@@ -213,7 +218,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
     } else {
       // the last intro frame dissolves over Home (snapshot cross-fade in the app shell)
       ThemeSwapFade.crossFadeHook?.call(SplashGate.crossFade, zoom: 0.12);
-      context.go(firstRunLocation());
+      context.go(AppUpdateGate.locked ? '/update' : firstRunLocation());
     }
   }
 

@@ -2,7 +2,8 @@
 // reached through the same unofficial, free websocket endpoint as edge-tts. FREE BUT UNOFFICIAL: Microsoft can
 // change or close it at any time; the app labels it so and falls back to its own voices automatically.
 //   body: {text, voice?: "ja-JP-NanamiNeural" | "ja-JP-KeitaNeural" | "fa-IR-DilaraNeural" | "fa-IR-FaridNeural", rate?: -50..100 (%)}
-//   →     {audio_b64 (MP3 24 kHz mono), mime: "audio/mpeg", voice, cached, provider: "edge", unofficial: true}
+//         boundaries?: true (1.7.6) — also return Edge's own word timings (karaoke): words: [[text, startMs, endMs], …]
+//   →     {audio_b64 (MP3 24 kHz mono), mime: "audio/mpeg", voice, cached, provider: "edge", unofficial: true, words?}
 // Only Nanami and Keita exist on this endpoint (its voice list, checked 2026-12-26); Aoi, Daichi, Mayu, Naoki and
 // Shiori are Azure-only and answer with no audio, so they are refused here with a clear Persian message.
 // The text is spoken EXACTLY as sent: nothing is filtered, masked or dropped (it is only XML-escaped for SSML).
@@ -35,7 +36,14 @@ export interface NeuralBody {
   text: string;
   voice: (typeof NEURAL_VOICES)[number];
   rate: number;
+  /** Pitch in % (−20 … +20; 0 = the voice as designed). Absent from old apps → 0 (cache keys unchanged). */
+  pitch?: number;
+  /** Ask Edge for its WordBoundary events (word-level karaoke). Absent → old behaviour and old cache keys. */
+  boundaries?: boolean;
 }
+
+/** One spoken word as Edge reports it: the word's text and its time in the MP3 (ms). */
+export type NeuralWord = [string, number, number];
 
 export function validateNeural(b: any): NeuralBody | { error: string } {
   const text = typeof b?.text === "string" ? b.text.trim() : "";
@@ -46,7 +54,8 @@ export function validateNeural(b: any): NeuralBody | { error: string } {
   if (!(NEURAL_VOICES as readonly string[]).includes(v)) return { error: "صدای ناشناخته." };
   if (PERSIAN.test(text) && !FA_NEURAL_VOICES.includes(v)) return { error: "متن فارسی با صدای ژاپنی خوانده نمی‌شود؛ صدای دلارا یا فرید را انتخاب کنید." };
   const rate = typeof b?.rate === "number" && isFinite(b.rate) ? Math.max(-50, Math.min(100, Math.round(b.rate))) : 0;
-  return { text, voice: v as NeuralBody["voice"], rate };
+  const pitch = typeof b?.pitch === "number" && isFinite(b.pitch) ? Math.max(-20, Math.min(20, Math.round(b.pitch))) : 0;
+  return { text, voice: v as NeuralBody["voice"], rate, ...(pitch ? { pitch } : {}), ...(b?.boundaries === true ? { boundaries: true } : {}) };
 }
 
 /** XML-escapes the text for SSML. Every character is kept: no word is filtered or masked. */
@@ -56,9 +65,11 @@ export function escapeSsml(t: string): string {
 
 export function buildSsml(v: NeuralBody): string {
   const rate = `${v.rate >= 0 ? "+" : ""}${v.rate}%`;
+  const p = v.pitch ?? 0;
+  const pitch = p ? `${p > 0 ? "+" : ""}${p}%` : "+0Hz";
   return (
     `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${v.voice.slice(0, 5)}'>` +
-    `<voice name='${v.voice}'><prosody pitch='+0Hz' rate='${rate}' volume='+0%'>${escapeSsml(v.text)}</prosody></voice></speak>`
+    `<voice name='${v.voice}'><prosody pitch='${pitch}' rate='${rate}' volume='+0%'>${escapeSsml(v.text)}</prosody></voice></speak>`
   );
 }
 
@@ -72,8 +83,34 @@ function stamp(): string {
   return new Date().toUTCString().replace("GMT", "GMT+0000 (Coordinated Universal Time)");
 }
 
+/** Word timings from one Edge `Path:audio.metadata` text frame (Offset/Duration are 100 ns ticks). */
+export function parseWordBoundaries(frame: string): NeuralWord[] {
+  const i = frame.indexOf("\r\n\r\n");
+  if (i < 0) return [];
+  try {
+    const j = JSON.parse(frame.slice(i + 4));
+    const out: NeuralWord[] = [];
+    for (const m of j?.Metadata ?? []) {
+      if (m?.Type !== "WordBoundary") continue;
+      const d = m.Data ?? {};
+      const t = String(d.text?.Text ?? "");
+      const o = Number(d.Offset), du = Number(d.Duration);
+      if (!t || !isFinite(o) || !isFinite(du)) continue;
+      out.push([t, Math.round(o / 10000), Math.round((o + du) / 10000)]);
+    }
+    return out;
+  } catch {
+    return [];
+  }
+}
+
 /** Synthesises [v] over the Edge websocket; resolves with the MP3 bytes. */
 export async function synthEdge(v: NeuralBody, connect: Connect, now = Date.now()): Promise<Uint8Array> {
+  return (await synthEdgeWords(v, connect, now)).audio;
+}
+
+/** Synthesises [v]; with v.boundaries also collects Edge's word timings. */
+export async function synthEdgeWords(v: NeuralBody, connect: Connect, now = Date.now()): Promise<{ audio: Uint8Array; words: NeuralWord[] }> {
   const url =
     `https://${HOST}?TrustedClientToken=${TRUSTED_CLIENT_TOKEN}&Sec-MS-GEC=${secMsGec(now / 1000)}` +
     `&Sec-MS-GEC-Version=${SEC_MS_GEC_VERSION}&ConnectionId=${hex32()}`;
@@ -87,8 +124,9 @@ export async function synthEdge(v: NeuralBody, connect: Connect, now = Date.now(
     "Accept-Language": "en-US,en;q=0.9",
     Cookie: `muid=${hex32().toUpperCase()};`,
   });
-  return new Promise<Uint8Array>((resolve, reject) => {
+  return new Promise<{ audio: Uint8Array; words: NeuralWord[] }>((resolve, reject) => {
     const parts: Uint8Array[] = [];
+    const words: NeuralWord[] = [];
     let done = false;
     const finish = (err?: Error) => {
       if (done) return;
@@ -108,12 +146,13 @@ export async function synthEdge(v: NeuralBody, connect: Connect, now = Date.now(
         out.set(p, o);
         o += p.length;
       }
-      resolve(out);
+      resolve({ audio: out, words });
     };
     const timer = setTimeout(() => finish(new Error("edge: timeout")), NEURAL_LIMITS.timeoutMs);
     ws.onMessage((data) => {
       if (typeof data === "string") {
         if (data.includes("Path:turn.end")) finish();
+        else if (v.boundaries && data.includes("Path:audio.metadata")) words.push(...parseWordBoundaries(data));
         return;
       }
       const b = new Uint8Array(data);
@@ -126,7 +165,7 @@ export async function synthEdge(v: NeuralBody, connect: Connect, now = Date.now(
     const ts = stamp();
     ws.send(
       `X-Timestamp:${ts}\r\nContent-Type:application/json; charset=utf-8\r\nPath:speech.config\r\n\r\n` +
-        `{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"false"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n`,
+        `{"context":{"synthesis":{"audio":{"metadataoptions":{"sentenceBoundaryEnabled":"false","wordBoundaryEnabled":"${v.boundaries ? "true" : "false"}"},"outputFormat":"audio-24khz-48kbitrate-mono-mp3"}}}}\r\n`,
     );
     ws.send(`X-RequestId:${hex32()}\r\nContent-Type:application/ssml+xml\r\nX-Timestamp:${ts}Z\r\nPath:ssml\r\n\r\n${buildSsml(v)}`);
   });
@@ -159,18 +198,28 @@ export async function handleTtsNeural(body: unknown, kv: KVLike, requestId: stri
     e.message_fa = v.error;
     return { status: 400, body: errorBody(e, requestId) };
   }
-  const key = `ttsn:${await sha256Hex([v.voice, v.rate, v.text].join("|"))}`;
+  // with boundaries the cache holds {a, w} JSON under its own prefix; plain requests keep the old keys and values
+  const prefix = v.boundaries ? "ttsnw:" : "ttsn:";
+  const key = `${prefix}${await sha256Hex([v.voice, v.rate, ...(v.pitch ? [`p${v.pitch}`] : []), v.text].join("|"))}`;
   const hit = await kv.get(key);
-  if (hit) return { status: 200, body: { audio_b64: hit, mime: "audio/mpeg", voice: v.voice, cached: true, provider: "edge", unofficial: true } };
-  try {
-    const mp3 = await synthEdge(v, connect);
-    const a = b64(mp3);
+  if (hit) {
+    if (!v.boundaries) return { status: 200, body: { audio_b64: hit, mime: "audio/mpeg", voice: v.voice, cached: true, provider: "edge", unofficial: true } };
     try {
-      await kv.put(key, a, { expirationTtl: NEURAL_LIMITS.cacheTtl });
+      const j = JSON.parse(hit);
+      return { status: 200, body: { audio_b64: j.a, mime: "audio/mpeg", voice: v.voice, cached: true, provider: "edge", unofficial: true, words: j.w ?? [] } };
+    } catch {
+      /* a broken entry: synthesise again */
+    }
+  }
+  try {
+    const { audio, words } = await synthEdgeWords(v, connect);
+    const a = b64(audio);
+    try {
+      await kv.put(key, v.boundaries ? JSON.stringify({ a, w: words }) : a, { expirationTtl: NEURAL_LIMITS.cacheTtl });
     } catch {
       /* cache is best effort */
     }
-    return { status: 200, body: { audio_b64: a, mime: "audio/mpeg", voice: v.voice, cached: false, provider: "edge", unofficial: true } };
+    return { status: 200, body: { audio_b64: a, mime: "audio/mpeg", voice: v.voice, cached: false, provider: "edge", unofficial: true, ...(v.boundaries ? { words } : {}) } };
   } catch (err) {
     const e = makeError("upstream_unreachable", String(err));
     e.message_fa = FA_NEURAL_VOICES.includes(v.voice)

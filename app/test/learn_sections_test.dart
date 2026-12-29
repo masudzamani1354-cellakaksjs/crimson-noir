@@ -190,7 +190,7 @@ void main() {
           expect(k, isNot(anyOf(contains('usage'), contains('dose'), contains('howto'), contains('recipe'))), reason: '${e['id']} $k');
         }
         if (e['origin'] == 'ir') expect((e['ja'] as String).trim(), isNotEmpty, reason: '${e['id']} Japanese text');
-        for (final b in (e['beliefs'] as List).cast<Map>()) {
+        for (final b in ((e['beliefs'] as List?) ?? const []).cast<Map>()) {
           expect(allowedEv, contains(b['evidence']), reason: '${e['id']}');
           expect(b['kind'], isA<String>());
         }
@@ -213,8 +213,10 @@ void main() {
 
     test('Japanese side shows only Iran entries; every shown belief has Japanese text', () {
       final p = readPack('ency');
-      expect(encyItems(p, ja: true).every((e) => e['origin'] == 'ir'), isTrue);
-      expect(encyItems(p, ja: false).length, greaterThan(encyItems(p, ja: true).length));
+      expect(encyItems(p, ja: true).every((e) => e['origin'] == 'ir' || e['origin'] == 'both'), isTrue);
+      expect(encyItems(p, ja: false).every((e) => e['origin'] == 'jp' || e['origin'] == 'both'), isTrue);
+      expect(encyItems(p, ja: false).length, greaterThan(300));
+      expect(encyItems(p, ja: true).length, greaterThan(250));
       for (final (_, b) in encyBeliefs(p, ja: true)) {
         expect((b['ja'] as String).trim(), isNotEmpty);
       }
@@ -333,7 +335,7 @@ void main() {
       LearnPacks.clearForTests();
     });
 
-    Future<void> pumpScreen(WidgetTester tester, Widget w, Size size, {bool fresh = false}) async {
+    Future<void> pumpScreen(WidgetTester tester, Widget w, Size size, {bool fresh = false, Finder? until}) async {
       if (fresh) {
         // a pack future cached by an earlier test belongs to that test's zone: load again inside this one
         ContentStore.clear();
@@ -346,6 +348,11 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(Duration(milliseconds: fresh ? 1200 : 400)));
       for (var i = 0; i < 12; i++) {
         await tester.pump(const Duration(milliseconds: 100));
+      }
+      // big packs (encyclopedia v2, 1.5 MB, decoded off the UI thread) can take longer on a busy CI runner
+      for (var i = 0; until != null && i < 60 && until.evaluate().isEmpty; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+        await tester.pump(const Duration(milliseconds: 50));
       }
     }
 
@@ -376,17 +383,52 @@ void main() {
       expect(find.textContaining('من دانشجو هستم', findRichText: true), findsWidgets);
     });
 
-    testWidgets('encyclopedia (fa): open عنبر نسارا, risks and beliefs shown apart; beliefs tab', (tester) async {
-      await pumpScreen(tester, const EncyclopediaScreen(), const Size(420, 3000), fresh: true);
+    testWidgets('encyclopedia (fa side = Japan): open فوگو, risks and beliefs shown apart; Iran-only entries hidden', (tester) async {
+      await pumpScreen(tester, const EncyclopediaScreen(), const Size(420, 3000), fresh: true, until: find.byType(TextField));
       await tester.enterText(find.byType(TextField).first, 'عنبر');
       await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byKey(const Key('ency-anbarnesa')));
+      expect(find.byKey(const Key('ency-anbarnesa')), findsNothing, reason: 'an Iran entry is on the Japanese side');
+      await tester.enterText(find.byType(TextField).first, 'فوگو');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('ency-fugu')));
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(find.text('خطرها'), findsOneWidget);
       expect(find.textContaining('باورها'), findsWidgets);
-      expect(find.byType(BeliefCard), findsNWidgets(2));
+      expect(find.byType(BeliefCard), findsNWidgets(1));
+    });
+
+    testWidgets('encyclopedia (ja side = Iran): categories and Iran articles listed, no Japan entries, an article opens', (tester) async {
+      await pumpScreen(tester, const EncyclopediaScreenJa(), const Size(420, 3000), fresh: true, until: find.byKey(const Key('ency-cat-history')));
+      expect(find.byType(CNLoader), findsNothing, reason: 'the ja side must not stay on the spinner');
+      expect(find.byKey(const Key('ency-cat-history')), findsOneWidget);
+      expect(find.byKey(const Key('ency-cat-geography')), findsOneWidget);
+      // a category lists Iran's history articles
+      await tester.tap(find.byKey(const Key('ency-cat-history')));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const Key('ency-ir-history-of-iran')), findsOneWidget);
+      expect(find.byType(EncyListTile), findsWidgets);
+      // clear the category (the chip's delete icon) and search the whole side
+      await tester.tap(find.descendant(of: find.byKey(const Key('ency-cat-chip')), matching: find.byType(Icon)).last);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const Key('ency-cat-chip')), findsNothing);
+      // search: Iran entries in Japanese, a Japan-only entry is not on this side
+      await tester.enterText(find.byType(TextField).first, 'ペルセポリス');
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const Key('ency-ir-persepolis')), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'フグ');
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const Key('ency-fugu')), findsNothing, reason: 'a Japan entry is on the Persian side');
+      // an Iran article opens in Japanese
+      await tester.enterText(find.byType(TextField).first, 'ペルセポリス');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('ency-ir-persepolis')));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(EncyEntryScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('culture (ja side): Japanese UI, a topic shows Persian phrases', (tester) async {

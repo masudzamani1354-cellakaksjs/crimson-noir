@@ -139,6 +139,19 @@ jobs:
           bash tools/desktop/native_libs.sh linux app/linux/native_libs "$CN_ARCH"
           cat app/assets/voicevox/engine.txt app/assets/mecari/engine.txt
 
+      - name: TinyASR build cache
+        uses: actions/cache@v4
+        with:
+          path: .tinyasr-out
+          key: tinyasr-desktop-${{ inputs.arch }}-${{ inputs.image }}-${{ hashFiles('native/tinyasr/PIN', 'native/tinyasr/build.sh') }}
+
+      - name: TinyASR (offline speech recognition for the Linux microphone; models download in the app)
+        run: |
+          set -euo pipefail
+          if [[ ! -s .tinyasr-out/libtinyasr.so ]]; then CN_TINYASR_SRC="$RUNNER_TEMP/tinyasr-src" bash native/tinyasr/build.sh .tinyasr-out; fi
+          cp .tinyasr-out/libtinyasr.so app/linux/native_libs/libtinyasr.so
+          ls -la app/linux/native_libs
+
       - name: Engine data for the binding tests
         run: |
           set -euo pipefail
@@ -149,6 +162,12 @@ jobs:
           [[ -s 0.vvm ]] || curl -fL --retry 4 -o 0.vvm https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/0.vvm
           dl https://github.com/google/mecari/releases/download/models-20261223/mecari_readings_pitch.bin mecari.bin dd09fba8916d40eff1c0690c7c7e76ed352d993841f28f48bd176e2d527f61ea
           sha256sum 0.vvm mecari.bin
+          rev=$(grep '^models_rev=' "$GITHUB_WORKSPACE/native/tinyasr/PIN" | cut -d= -f2)
+          mkdir -p asr
+          dl "https://huggingface.co/TelegramMessenger/TinyASR/resolve/$rev/models/fa.tzf.gz" asr/fa.tzf.gz 88dce8f9af55e337f325834222808017fe5764a35e5a8ac52375b4779808e71f
+          dl "https://huggingface.co/TelegramMessenger/TinyASR/resolve/$rev/models/silero_vad.onnx.gz" asr/silero_vad.onnx.gz 4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13
+          dl "https://huggingface.co/TelegramMessenger/TinyASR/resolve/$rev/models/ja.tzf.gz" asr/ja.tzf.gz a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7
+          (cd asr && gunzip -kf fa.tzf.gz && gunzip -kf ja.tzf.gz && gunzip -kf silero_vad.onnx.gz)
 
       - name: Desktop tests (engine bindings against the desktop libraries, desktop layout)
         working-directory: app
@@ -160,12 +179,14 @@ jobs:
           MECARI_TEST_LIB: ${{ github.workspace }}/app/linux/native_libs/libmecari_capi.so
           MECARI_TEST_MODEL: ${{ github.workspace }}/.cn-eng/mecari.bin
           CN_WORLD_LIB: ${{ github.workspace }}/app/linux/native_libs/libcn_world.so
+          CN_TINYASR_LIB: ${{ github.workspace }}/app/linux/native_libs/libtinyasr.so
+          CN_TINYASR_MODELS: ${{ github.workspace }}/.cn-eng/asr
         run: |
-          flutter test test/voicevox_ffi_test.dart test/mecari_ffi_test.dart test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart --reporter expanded
+          flutter test test/voicevox_ffi_test.dart test/mecari_ffi_test.dart test/world_morph_test.dart test/ogg_opus_test.dart test/desktop_layout_test.dart test/tinyasr_test.dart --reporter expanded
 
       - name: Build Linux release
         working-directory: app
-        run: flutter build linux --release --build-number=${{ github.run_number }}
+        run: flutter build linux --release --build-number=${{ github.run_number }} --dart-define=CN_COMMIT=${{ github.sha }}
 
       - name: Package (portable bundle + glibc report, tar.gz + AppImage)
         run: |

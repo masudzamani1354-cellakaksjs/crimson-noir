@@ -234,16 +234,19 @@ jobs:
       # ---------------------------------------------------------------- build
       - name: Build universal APK
         working-directory: app
-        run: flutter build apk --release --build-number=${{ github.run_number }}
+        run: flutter build apk --release --build-number=${{ github.run_number }} --dart-define=CN_BUILD=${{ github.run_number }} --dart-define=CN_COMMIT=${{ github.sha }}
 
       - name: Keep universal APK
         run: cp app/build/app/outputs/flutter-apk/app-release.apk crimson-noir-universal.apk
 
       - name: Build split-per-ABI APKs
         working-directory: app
-        run: flutter build apk --release --split-per-abi --build-number=${{ github.run_number }}
+        run: flutter build apk --release --split-per-abi --build-number=${{ github.run_number }} --dart-define=CN_BUILD=${{ github.run_number }} --dart-define=CN_COMMIT=${{ github.sha }}
 
       - name: Collect APKs
+        env:
+          RUN: ${{ github.run_number }}
+          SHA: ${{ github.sha }}
         run: |
           mkdir -p dist
           mv crimson-noir-universal.apk dist/
@@ -253,6 +256,18 @@ jobs:
           done
           ls -la dist
           (cd dist && sha256sum *.apk > SHA256SUMS.txt)
+          # in-app updater manifest (backend /v1/app/latest): build = run number = versionCode base, so every main
+          # build is newer than the last; changelog written by hand in app/release_notes.json (fa + ja)
+          python3 - <<'PY'
+          import json, os, re, datetime
+          notes = json.load(open("app/release_notes.json", encoding="utf-8"))
+          ver = re.search(r"^version:\s*([0-9.]+)", open("app/pubspec.yaml", encoding="utf-8").read(), re.M).group(1)
+          sizes = {f: os.path.getsize("dist/" + f) for f in os.listdir("dist") if f.endswith(".apk")}
+          m = {"build": int(os.environ["RUN"]), "version": ver, "commit": os.environ["SHA"], "published_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "changelog_fa": notes.get("fa", []), "changelog_ja": notes.get("ja", []), "sizes": sizes}
+          json.dump(m, open("dist/app-version.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          print(json.dumps(m, ensure_ascii=False))
+          PY
           {
             echo "## APK sizes"
             echo '```'
@@ -292,3 +307,4 @@ jobs:
           files: |
             dist/*.apk
             dist/SHA256SUMS.txt
+            dist/app-version.json

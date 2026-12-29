@@ -25,6 +25,17 @@ class FaSpec {
   final String? gender;
 }
 
+/// The pieces of text each Persian utterance sent to its voice (tests: whole sentences, never word by word).
+@visibleForTesting
+final List<List<String>> faRequestLog = [];
+
+/// Edge's word timings from JSON ([[text, startMs, endMs], …]); anything malformed is skipped.
+List<(String, int, int)> faWordsFromJson(Object? j) => [
+      if (j is List)
+        for (final w in j)
+          if (w is List && w.length >= 3 && w[0] is String && w[1] is num && w[2] is num) (w[0] as String, (w[1] as num).toInt(), (w[2] as num).toInt()),
+    ];
+
 /// Engine of each Persian utterance (tests: one utterance = one engine).
 @visibleForTesting
 final List<String> faEngineLog = [];
@@ -34,6 +45,13 @@ final List<String> faEngineLog = [];
 Future<bool> Function(PiperVoice v)? faPiperInstalledOverride;
 @visibleForTesting
 Future<Uint8List> Function(String text, PiperVoice v, {double speed})? faPiperSynthOverride;
+
+/// The app speed (0.5–2.0, «آهسته» = 0.72) → Edge's prosody rate in %. Halved below 1×: a voice slowed by a third
+/// stretches its vowels and sounds robotic, a gentle −15% is still clearly slower and stays natural.
+int edgeRatePercent(double rate) {
+  final p = rate < 1 ? (rate - 1) * 55 : (rate - 1) * 100;
+  return p.round().clamp(-30, 60);
+}
 
 /// Persian sentences longer than this are spoken in pieces (first sound sooner; next piece made while one plays).
 const int faChunkMinChars = 140;
@@ -89,23 +107,61 @@ extension FaSpeech on VoiceService {
       FaEngine.gemini => online(kGeminiFaVoices, fp.geminiVoice),
       _ => piper.id,
     };
-    final rate = r.rate ?? (prefs.slow ? 0.72 : 1.0);
-    final text = normalizeFaForTts(r.text);
+    final rate = r.rate ?? prefs.rate;
+    // whole sentences, normalised, with a map back to the words on screen (fa_speech.dart)
+    final st = prepareFaSpeech(r.text);
+    final text = st.spoken;
     if (text.isEmpty) {
       state.value = Playback(key: r.key, error: tr('متنی برای خواندن نیست.', '読む文がありません。'));
       return;
     }
     final pieces = text.length >= faChunkMinChars ? splitFaSentences(text) : [text];
+    faRequestLog.add(List.of(pieces));
     final id = engine.name;
-    faEngineLog
-      ..clear()
-      ..add(id);
-    Future<_Piece> make(String t) {
-      final f = _faPiece(t, engine, voice, emotion, rate, piper);
-      unawaited(f.then((_) {}, onError: (_) {})); // a piece made ahead and then cancelled never crashes
+    // the first piece decides the engine: when the chosen one fails before any sound (Gemini quota, Edge offline /
+    // timeout), the next natural-sounding engine reads the WHOLE text instead, labelled with a notice (never a
+    // silent switch, never a switch half-way through): Gemini → Edge → Piper (offline voice, less natural);
+    // Edge → Piper; Piper → Edge when online.
+    final installedPiper = await isInstalled(piper) && piperPlatformSupported;
+    final isOnline = faDeviceOnline?.call() ?? true;
+    final chain = <FaEngine>[
+      engine,
+      if (engine == FaEngine.gemini && isOnline) FaEngine.edge,
+      if (engine != FaEngine.piper && installedPiper) FaEngine.piper,
+      if (engine == FaEngine.piper && isOnline) FaEngine.edge,
+    ];
+    _notice = null;
+    var used = engine;
+    var usedVoice = voice;
+    Future<_Piece> makeWith(FaEngine e, String v, String t) {
+      final f = _faPiece(t, e, v, e == FaEngine.gemini ? emotion : 'neutral', rate, piper);
+      unawaited(f.then((_) {}, onError: (_) {}));
       return f;
     }
-    var next = make(pieces.first);
+    _Piece? first;
+    Object? firstErr;
+    for (final (k, e) in chain.indexed) {
+      final v = e == engine ? voice : switch (e) { FaEngine.edge => online(kEdgeFaVoices, fp.edgeVoice), FaEngine.gemini => online(kGeminiFaVoices, fp.geminiVoice), _ => piper.id };
+      try {
+        first = await makeWith(e, v, pieces.first);
+        used = e;
+        usedVoice = v;
+        if (k > 0) _notice = faFallbackNotice(engine, e, firstErr);
+        break;
+      } catch (err) {
+        if (gen != _gen) return;
+        firstErr ??= err;
+      }
+    }
+    if (gen != _gen) return;
+    if (first == null) {
+      state.value = Playback(key: r.key, engine: id, error: _faError(engine, firstErr ?? StateError('?')));
+      return;
+    }
+    faEngineLog
+      ..clear()
+      ..add(used.name);
+    Future<_Piece> next = Future.value(first);
     var start = 0;
     for (var i = 0; i < pieces.length; i++) {
       _Piece a;
@@ -113,17 +169,35 @@ extension FaSpeech on VoiceService {
         a = await next;
       } catch (e) {
         if (gen != _gen) return;
-        final what = i == 0 ? '' : tr('پخش از «${pieces[i].trim()}» به بعد: ', '「${pieces[i].trim()}」から先：');
-        state.value = Playback(key: r.key, engine: id, error: '$what${_faError(engine, e)}');
+        final what = tr('پخش از «${pieces[i].trim()}» به بعد: ', '「${pieces[i].trim()}」から先：');
+        state.value = Playback(key: r.key, engine: used.name, error: '$what${_faError(used, e)}');
         return;
       }
       if (gen != _gen) return;
-      if (i + 1 < pieces.length) next = make(pieces[i + 1]); // made while this piece plays
+      if (i + 1 < pieces.length) next = makeWith(used, usedVoice, pieces[i + 1]); // made while this piece plays
+      // word-level karaoke: Edge's own word timings for this piece, else a syllable estimate over its duration
+      final durMs = a.mp3 ? a.bytes.length * 8 ~/ 48 : decodeWavDurationMs(a.bytes);
+      final times = faWordTimes(st, start, start + pieces[i].length, durMs, edgeWords: a.moras);
+      a = a.withFaWords([for (final (w, s0, e0) in times) (st.words[w].origStart, st.words[w].origEnd, s0, e0)]);
       await _playPiece(gen, r, a, start, pieces[i].length, i);
       if (gen != _gen) return;
       start += pieces[i].length;
     }
-    if (gen == _gen) unawaited(prefs.count(id));
+    if (gen == _gen) unawaited(prefs.count(used.name));
+    _notice = null;
+    return;
+  }
+
+  /// Why another voice read this item (shown with the «جایگزین» label).
+  String faFallbackNotice(FaEngine wanted, FaEngine used, Object? err) {
+    final why = err is ApiException ? err.displayFa : (err == null ? '' : '$err');
+    final u = switch (used) {
+      FaEngine.piper => tr('صدای آفلاین (کمتر طبیعی)', 'オフラインの声（少し機械的）'),
+      FaEngine.edge => tr('صدای آنلاین Edge', 'オンラインの声 Edge'),
+      _ => 'Gemini',
+    };
+    final w = switch (wanted) { FaEngine.gemini => 'Gemini', FaEngine.edge => 'Edge', _ => tr('آفلاین', 'オフライン') };
+    return tr('صدای $w این بار کار نکرد${why.isEmpty ? '' : ' ($why)'}؛ با $u خوانده شد.', '$w の声が使えなかったので${why.isEmpty ? '' : '（$why）'}、$u で読みました。');
   }
 
   String _faError(FaEngine e, Object err) {
@@ -133,40 +207,57 @@ extension FaSpeech on VoiceService {
   }
 
   Future<_Piece> _faPiece(String text, FaEngine engine, String voice, String emotion, double rate, PiperVoice piper) async {
-    final key = audioKey(['fa', engine.name, voice, emotion, rate, text]);
+    final key = audioKey(['fa', engine.name, voice, emotion, rate, if (engine == FaEngine.edge && prefs.pitch != 0) 'pitch:${prefs.pitch}', text]);
     final mem = memCache.get(key);
     final mp3 = engine == FaEngine.edge;
-    if (mem != null) return _Piece(mem.wav, const [], engine.name, mp3: mp3, rate: engine == FaEngine.gemini ? rate : 1.0);
+    if (mem != null) return _Piece(mem.wav, mem.moras, engine.name, mp3: mp3, rate: engine == FaEngine.gemini ? rate : 1.0);
     final dirName = switch (engine) { FaEngine.edge => 'edge', FaEngine.gemini => 'tts', _ => 'fa_piper' };
     final dir = Directory(p.join((await getTemporaryDirectory()).path, dirName));
     final f = File(p.join(dir.path, '$key.${mp3 ? 'mp3' : 'wav'}'));
+    // Edge's word timings live next to the MP3 (karaoke after a restart / offline replay)
+    final wf = File(p.join(dir.path, '$key.words.json'));
     Uint8List bytes;
+    var words = const <(String, int, int)>[];
     if (f.existsSync()) {
       bytes = await f.readAsBytes();
+      if (mp3 && wf.existsSync()) {
+        try {
+          words = faWordsFromJson(jsonDecode(await wf.readAsString()));
+        } catch (_) {}
+      }
     } else {
-      bytes = switch (engine) {
-        FaEngine.edge => await _faEdge(text, voice, rate).timeout(const Duration(seconds: 12)),
-        FaEngine.gemini => await _faGemini(text, voice, emotion).timeout(const Duration(seconds: 40)),
-        _ => await (faPiperSynthOverride ?? PiperDevice.instance.synth)(text, piper, speed: rate),
-      };
+      switch (engine) {
+        case FaEngine.edge:
+          final (b, w) = await _faEdge(text, voice, rate).timeout(const Duration(seconds: 12));
+          bytes = b;
+          words = w;
+        case FaEngine.gemini:
+          bytes = await _faGemini(text, voice, emotion).timeout(const Duration(seconds: 40));
+        default:
+          bytes = await (faPiperSynthOverride ?? PiperDevice.instance.synth)(text, piper, speed: rate);
+      }
+      final w0 = words;
       unawaited(() async {
         try {
           if (!dir.existsSync()) dir.createSync(recursive: true);
           await f.writeAsBytes(bytes);
+          if (w0.isNotEmpty) await wf.writeAsString(jsonEncode([for (final (t, a, b) in w0) [t, a, b]]));
           _pruneOnline(dir);
         } catch (_) {}
       }());
     }
-    memCache.put(key, CachedAudio(bytes, const []));
+    memCache.put(key, CachedAudio(bytes, words));
     // Gemini has no speed control: «آهسته» slows the player (Edge/Piper make slow speech themselves)
-    return _Piece(bytes, const [], engine.name, mp3: mp3, rate: engine == FaEngine.gemini ? rate : 1.0);
+    return _Piece(bytes, words, engine.name, mp3: mp3, rate: engine == FaEngine.gemini ? rate : 1.0);
   }
 
-  Future<Uint8List> _faEdge(String text, String voice, double rate) async {
+  /// One Edge request for the whole sentence(s) [text] (never per word); asks for Edge's word timings (backend
+  /// ≥ 1.7.6 returns them, an older one ignores the flag → syllable estimate).
+  Future<(Uint8List, List<(String, int, int)>)> _faEdge(String text, String voice, double rate) async {
     final Object? a = api;
     if (a is! NeuralVoiceApi) throw StateError(tr('سرور برنامه تنظیم نشده است.', 'アプリのサーバーが設定されていません。'));
-    final j = await a.ttsNeural({'text': text, 'voice': voice, 'rate': ((rate - 1) * 100).round()});
-    return base64Decode(j['audio_b64'] as String);
+    final j = await a.ttsNeural({'text': text, 'voice': voice, 'rate': edgeRatePercent(rate), if (prefs.pitch != 0) 'pitch': (prefs.pitch * 15).round(), 'boundaries': true});
+    return (base64Decode(j['audio_b64'] as String), faWordsFromJson(j['words']));
   }
 
   Future<Uint8List> _faGemini(String text, String voice, String emotion) async {

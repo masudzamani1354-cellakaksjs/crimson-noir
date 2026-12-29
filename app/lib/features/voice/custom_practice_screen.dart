@@ -186,7 +186,7 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
               title: t('تمرین'),
               initiallyExpanded: true,
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                _SayIt(japanese: ja, speech: widget.speech ?? DeviceSpeechInput.I, targetReading: _analysis == null ? null : readingFromAnalysis(_analysis!)),
+                _SayIt(japanese: ja, speech: widget.speech ?? defaultSpeechInput, targetReading: _analysis == null ? null : readingFromAnalysis(_analysis!)),
                 if (_analysis != null && _analysis!.words.length >= 2) ...[
                   const SizedBox(height: 14),
                   _WordOrder(key: ValueKey('order-$ja'), words: [for (final w in _analysis!.words) w.surface]),

@@ -25,6 +25,7 @@ import '../learn_pack.dart';
 import '../learn_widgets.dart';
 import 'fa_conjugator.dart';
 import 'fa_grammar_screen.dart';
+import '../../../audio/widgets/fa_karaoke.dart';
 
 TextStyle faStyle(double size, {FontWeight weight = FontWeight.w700, Color? color}) =>
     TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.4);
@@ -43,7 +44,7 @@ class FaLine extends StatelessWidget {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Directionality(textDirection: TextDirection.rtl, child: Text(fa, style: faStyle(size))),
+              FaKaraokeText(fa, style: faStyle(size)),
               if (latin != null) RomanText(latin!, style: TextStyle(fontSize: 13, color: CN.accentText, fontWeight: FontWeight.w700)),
               if (ja != null) RubyLabel(ja!, style: JaText.style(size: 13.5, color: CN.textDim).copyWith(height: 1.5)),
             ]),
@@ -551,7 +552,7 @@ class FaConjTableScreen extends StatelessWidget {
                     child: Row(children: [
                       SizedBox(width: 120, child: Text(kFaPersonsJa[p], style: JaText.style(size: 12.5, color: CN.textDim))),
                       Expanded(
-                        child: Directionality(textDirection: TextDirection.rtl, child: Text(c.form(t.id, p).fa, style: faStyle(18))),
+                        child: FaKaraokeText(c.form(t.id, p).fa, style: faStyle(18)),
                       ),
                       SizedBox(width: 110, child: RomanText(finglish(c.form(t.id, p).tr), style: TextStyle(fontSize: 12, color: CN.accentText))),
                       SpeakButton(size: 30, tooltip: '再生', request: () => SpeakRequest(c.form(t.id, p).fa, lang: 'fa')),

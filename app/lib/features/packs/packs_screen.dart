@@ -8,9 +8,12 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
 import '../../audio/packs.dart';
+import '../../audio/widgets/asr_consent.dart';
+import '../../audio/voice_service.dart';
 import '../../core/connectivity/connectivity_service.dart' show guardedConnectivity;
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/platform/desktop.dart';
 import '../../core/widgets/ruby_label.dart';
 
 String faMb(int bytes) => tr('${faDigits((bytes / (1024 * 1024)).toStringAsFixed(1)).replaceAll('.', '٫')} مگابایت', '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB');
@@ -67,18 +70,51 @@ class _PacksScreenState extends State<PacksScreen> {
   }
 
   Future<void> _install(DownloadPack p) async {
+    if (p.files.any((f) => f.kind == PackFileKind.asrModel) && !await confirmAsrDownload(context, p.id.endsWith('-ja') ? 'ja' : 'fa')) return;
+    if (!mounted) return;
     if (!await confirmPackDownload(context, p.bytes, mobileCheck: widget.mobileCheck)) return;
     try {
       await _m.install(p);
     } catch (e) {
       _err(e);
+      return;
     }
+    if (mounted && _m.isInstalled(p.id)) _installedNote(p);
+  }
+
+  /// After a download: the pack works right away; for a voice, one tap makes it the voice in use.
+  void _installedNote(DownloadPack p) {
+    final canUse = _m.canUseNow(p);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+      key: const Key('pack-installed-note'),
+      duration: const Duration(seconds: 8),
+      content: Text(canUse
+          ? tr('«${p.titleFa}» نصب شد و همین الان قابل استفاده است.', '「${p.titleFa}」を入れました。すぐ使えます。')
+          : tr('«${p.titleFa}» نصب شد و همین الان کار می‌کند (بدون بستن برنامه).', '「${p.titleFa}」を入れました。アプリを閉じなくても、もう使えます。')),
+      action: canUse
+          ? SnackBarAction(
+              key: const Key('pack-use-now'),
+              label: tr('استفاده کن', '使う'),
+              onPressed: () => unawaited(_m.useNow(p, setOnDevice: (on) async {
+                final vs = VoiceService.maybe;
+                if (vs != null) await vs.prefs.setOnDevice(on);
+              })),
+            )
+          : null,
+    ));
   }
 
   Future<void> _installAll() async {
-    final bytes = _m.pending.fold(0, (a, p) => a + p.bytes);
+    // the offline speech recognizer (Linux) downloads only after its own consent
+    final except = <String>{};
+    for (final p in _m.pending) {
+      if (!p.files.any((f) => f.kind == PackFileKind.asrModel)) continue;
+      if (!mounted || !await confirmAsrDownload(context, p.id.endsWith('-ja') ? 'ja' : 'fa')) except.add(p.id);
+    }
+    if (!mounted) return;
+    final bytes = _m.pending.where((p) => !except.contains(p.id)).fold(0, (a, p) => a + p.bytes);
     if (!await confirmPackDownload(context, bytes, mobileCheck: widget.mobileCheck)) return;
-    final failed = await _m.installAll();
+    final failed = await _m.installAll(except: except);
     if (failed.isNotEmpty) _err(failed.map((p) => p.titleFa).join(tr('، ', '、')));
   }
 
@@ -111,6 +147,16 @@ class _PacksScreenState extends State<PacksScreen> {
             padding: cnPagePadding(context, top: 8),
             children: [
               GoldNote(text: tr('این محتواها داخل برنامه نیستند و فقط وقتی خودتان بخواهید دانلود می‌شوند. هر بسته کامل دانلود و با SHA256 بررسی می‌شود.', 'ここにあるものはアプリに入っていません。自分でえらんだときだけダウンロードします。パックは全部ダウンロードしてから SHA256 で確かめます。')),
+              if (hostOs == 'windows') ...[
+                const SizedBox(height: 8),
+                GoldNote(
+                  key: const Key('packs-windows-speech'),
+                  text: tr('تشخیص گفتار (میکروفون) در ویندوز با «Speech» خود ویندوز کار می‌کند و اینجا دانلودی ندارد. اگر میکروفون برای فارسی یا ژاپنی کار نکرد: '
+                      'Settings ← Time & language ← Language & region ← زبان را اضافه کنید و در Language options همان زبان «Speech» را نصب کنید.',
+                      'Windows のマイク（音声認識）は Windows の「Speech」で動くので、ここでダウンロードするものはありません。ペルシア語や日本語でマイクが使えないときは、'
+                      'Settings → Time & language → Language & region で言語を追加し、その言語の Language options で「Speech」を入れてください。'),
+                ),
+              ],
               const SizedBox(height: 12),
               FilledButton.icon(
                 key: const Key('packs-download-all'),
