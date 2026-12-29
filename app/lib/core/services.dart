@@ -15,6 +15,7 @@ import '../features/readings/mecari/mecari_static.dart';
 import '../features/readings/reading_resolver.dart';
 import 'api/api_client.dart';
 import 'connectivity/connectivity_service.dart';
+import '../audio/fa/fa_voices.dart' show faDeviceOnline;
 import 'device_tier.dart';
 import 'memory_guard.dart';
 import 'offline_queue.dart';
@@ -87,6 +88,8 @@ class AppServices {
     // Voices (bundled clips, on-device VOICEVOX, Gemini TTS, phone TTS). Never blocks start-up on failure.
     try {
       await VoiceService.init(api: api);
+      // automatic Persian voice: online → Edge, offline → Piper
+      faDeviceOnline = () => connectivity.deviceOnline && connectivity.server != ServerReach.unreachable;
     } catch (_) {
       /* without voices the speaker buttons hide themselves */
     }

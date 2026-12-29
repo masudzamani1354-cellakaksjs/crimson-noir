@@ -126,7 +126,7 @@ class _PacksScreenState extends State<PacksScreen> {
                 Text(tr('در حال دانلود: ${faDigits((combined * 100).floor())}٪', 'ダウンロード中：${(combined * 100).floor()}%'), style: TextStyle(color: CN.accent)),
               ],
               const SizedBox(height: 12),
-              for (final p in _m.packs) _PackCard(pack: p, m: _m, onInstall: () => _install(p), onRemove: () => _remove(p)),
+              for (final p in packsInSideOrder(_m.packs, AppSide.of(context) == AppSide.ja)) _PackCard(pack: p, m: _m, onInstall: () => _install(p), onRemove: () => _remove(p)),
             ],
           );
         },

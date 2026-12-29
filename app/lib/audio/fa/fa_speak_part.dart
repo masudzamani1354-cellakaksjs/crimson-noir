@@ -67,7 +67,16 @@ extension FaSpeech on VoiceService {
     if (spec != null && spec.engine != FaEngine.auto) {
       engine = spec.engine;
     } else {
-      final installed = await isInstalled(piper);
+      // automatic: the user's own Piper pick or Haaniye → Ganji (never Amir unless the user picked it)
+      if (g == null && spec?.engine != FaEngine.piper) {
+        final have = <String>{
+          for (final v in kPiperFaVoices)
+            if (await isInstalled(v)) v.id,
+        };
+        final auto = autoPiperVoice(fp, have);
+        if (auto != null) piper = auto;
+      }
+      final installed = await isInstalled(piper) && (piper.id != 'amir' || fp.piperVoiceChosen);
       engine = emotion != 'neutral' ? FaEngine.gemini : resolveFaEngine(fp, piperInstalled: installed);
     }
     String online(List<FaOnlineVoice> vs, String saved) {

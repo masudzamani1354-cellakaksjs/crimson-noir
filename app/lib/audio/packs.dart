@@ -121,6 +121,14 @@ final List<DownloadPack> kDownloadPacks = [
     for (final v in kPiperFaVoices) piperPack(v),
 ];
 
+/// Packs in display order: on the Japanese-speaker side the Persian voices (the language being learned) come first,
+/// Haaniye first; the Persian-speaker side keeps the list as is (Japanese first).
+List<DownloadPack> packsInSideOrder(List<DownloadPack> packs, bool jaSide) {
+  if (!jaSide) return packs;
+  final fa = [for (final p in packs) if (p.files.any((f) => f.kind == PackFileKind.piperFa)) p];
+  return [...fa, for (final p in packs) if (!fa.contains(p)) p];
+}
+
 /// Irodori-TTS clips of the dialogue lines (generated offline; the model cannot run on a phone).
 const irodoriPackId = 'irodori-dialogues';
 

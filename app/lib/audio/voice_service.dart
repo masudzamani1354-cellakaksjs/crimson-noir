@@ -866,14 +866,12 @@ class VoiceService extends ChangeNotifier {
     if (o != null) return o(text, lang, rate);
     if (lang == 'fa') {
       final fp = await FaVoicePrefs.load();
-      final want = piperVoiceById(fp.piperVoice) ?? kPiperFaVoices.first;
-      PiperVoice? use;
-      for (final v in [want, ...kPiperFaVoices]) {
-        if (await PiperDevice.instance.installed(v).catchError((_) => false)) {
-          use = v;
-          break;
-        }
-      }
+      final have = <String>{
+        for (final v in kPiperFaVoices)
+          if (await PiperDevice.instance.installed(v).catchError((_) => false)) v.id,
+      };
+      // the user's own pick, else Haaniye → Ganji; Amir only as the last installed voice (a measured reference)
+      final use = autoPiperVoice(fp, have) ?? (have.contains('amir') ? piperVoiceById('amir') : null);
       if (use == null) {
         throw ReferenceUnavailable(trp('برای مقایسه‌ی دقیق، صدای آفلاین فارسی (Piper) لازم است: «تنظیمات ← صدا ← بسته‌های دانلودی». صداهای آنلاین را برنامه نمی‌تواند اندازه بگیرد.', '正確にくらべるには、ペルシア語のオフライン音声（Piper）が必要です：「設定 → 声 → ダウンロード」。オンラインの声はアプリで測《はか》れません。'));
       }

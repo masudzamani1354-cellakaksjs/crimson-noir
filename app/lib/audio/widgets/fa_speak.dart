@@ -47,10 +47,38 @@ Future<void> showFaVoiceSheet(BuildContext context) async {
   );
 }
 
+/// The Persian voices as a section inside another list (the speaker-icon voice sheet): loads the saved choice and
+/// the installed offline voices itself.
+class FaVoiceSection extends StatefulWidget {
+  const FaVoiceSection({super.key});
+  @override
+  State<FaVoiceSection> createState() => _FaVoiceSectionState();
+}
+
+class _FaVoiceSectionState extends State<FaVoiceSection> {
+  late final Future<(FaVoicePrefs, Set<String>)> _load = () async {
+    final p = await FaVoicePrefs.load();
+    final i = await PiperDevice.instance.installedIds().catchError((_) => <String>{});
+    return (p, i);
+  }();
+  @override
+  Widget build(BuildContext context) => FutureBuilder<(FaVoicePrefs, Set<String>)>(
+        future: _load,
+        builder: (context, snap) {
+          final d = snap.data;
+          if (d == null) return const SizedBox(height: 8);
+          return FaVoiceSheet(key: const Key('fa-voice-section'), prefs: d.$1, piperInstalled: d.$2, embedded: true);
+        },
+      );
+}
+
 class FaVoiceSheet extends StatelessWidget {
-  const FaVoiceSheet({super.key, required this.prefs, required this.piperInstalled});
+  const FaVoiceSheet({super.key, required this.prefs, required this.piperInstalled, this.embedded = false});
   final FaVoicePrefs prefs;
   final Set<String> piperInstalled;
+
+  /// Inside another scrolling list (no own scroll view / safe area).
+  final bool embedded;
 
   static const _sample = 'سلام! این صدای فارسی برنامه است.';
 
@@ -66,12 +94,7 @@ class FaVoiceSheet extends StatelessWidget {
               tooltip: tr('شنیدن نمونه', '見本を聞く'),
               request: () => SpeakRequest(_sample, lang: 'fa', key: 'fa-preview:${e.name}:$voice:$emotion', fa: FaSpec(e, voice: voice, emotion: emotion)),
             );
-        return Directionality(
-          textDirection: AppSide.of(context).textDirection, // the sheet speaks the side's language
-          child: SafeArea(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
-              child: Column(
+        final column = Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(tr('صدای فارسی', 'ペルシア語の声'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.text)),
@@ -88,6 +111,17 @@ class FaVoiceSheet extends StatelessWidget {
                       groupValue: prefs.engine,
                       onChanged: (v) => prefs.engine = v!,
                       title: Text(e.fa, style: const TextStyle(fontSize: 14)),
+                    ),
+                  const Divider(),
+                  Text(tr('آنلاین رایگان (Edge) — دقیق‌ترین صدای فارسی', 'オンライン・無料（Edge）— いちばん正確なペルシア語の声'), style: title),
+                  Text(tr('بدون حالت احساسی: سرویس رایگان Edge برای فارسی سبک صدا ندارد.', '気持ちの表現はなし：無料の Edge にはペルシア語の話し方のスタイルがありません。'), style: dim),
+                  for (final v in kEdgeFaVoices)
+                    ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: Radio<String>(value: v.id, groupValue: prefs.edgeVoice, onChanged: (x) => prefs.edgeVoice = x!),
+                      title: Text(v.nameFa),
+                      trailing: preview(FaEngine.edge, v.id),
                     ),
                   if (piperPlatformSupported) const Divider(),
                   if (piperPlatformSupported) Text(tr('آفلاین (Piper)', 'オフライン（Piper）'), style: title),
@@ -109,17 +143,6 @@ class FaVoiceSheet extends StatelessWidget {
                               },
                               child: Text(tr('دانلود', 'ダウンロード')),
                             ),
-                    ),
-                  const Divider(),
-                  Text(tr('آنلاین رایگان (Edge)', 'オンライン・無料（Edge）'), style: title),
-                  Text(tr('بدون حالت احساسی: سرویس رایگان Edge برای فارسی سبک صدا ندارد.', '気持ちの表現はなし：無料の Edge にはペルシア語の話し方のスタイルがありません。'), style: dim),
-                  for (final v in kEdgeFaVoices)
-                    ListTile(
-                      dense: true,
-                      contentPadding: EdgeInsets.zero,
-                      leading: Radio<String>(value: v.id, groupValue: prefs.edgeVoice, onChanged: (x) => prefs.edgeVoice = x!),
-                      title: Text(v.nameFa),
-                      trailing: preview(FaEngine.edge, v.id),
                     ),
                   const Divider(),
                   Text(tr('با احساس (Gemini آنلاین)', '気持ちをこめて（Gemini・オンライン）'), style: title),
@@ -153,7 +176,14 @@ class FaVoiceSheet extends StatelessWidget {
                     ]),
                   ],
                 ],
-              ),
+              );
+        if (embedded) return column;
+        return Directionality(
+          textDirection: AppSide.of(context).textDirection, // the sheet speaks the side's language
+          child: SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
+              child: column,
             ),
           ),
         );

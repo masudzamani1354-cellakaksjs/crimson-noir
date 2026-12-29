@@ -13,6 +13,7 @@ import '../../audio/packs.dart';
 import '../../audio/voice_descriptions.dart';
 import '../../audio/voice_models.dart';
 import '../../audio/voice_service.dart';
+import '../../audio/widgets/fa_speak.dart' show showFaVoiceSheet;
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/platform/desktop.dart';
 import '../../core/widgets/cn_widgets.dart';
@@ -112,6 +113,14 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
     }
   }
 
+  Widget _faVoiceTile(BuildContext context) => ListTile(
+        key: const Key('fa-voice-tile'),
+        leading: Icon(Icons.record_voice_over_rounded, color: CN.audio),
+        title: Text(tr('صدای فارسی', 'ペルシア語の声')),
+        subtitle: Text(tr('خودکار: با اینترنت Edge (دلارا/فرید)، بی‌اینترنت Piper (هانیه)', '自動：ネットありは Edge（ディラーラ／ファリド）、ネットなしは Piper（ハーニエ）')),
+        onTap: () => showFaVoiceSheet(context),
+      );
+
   @override
   Widget build(BuildContext context) {
     final vs = VoiceService.maybe;
@@ -127,6 +136,8 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
         builder: (context, _) => ListView(
           padding: cnPagePadding(context, top: 8),
           children: [
+            // Japanese-speaker side: Persian (the language being learned) comes first
+            if (AppSide.of(context) == AppSide.ja) _faVoiceTile(context),
             SwitchListTile(
               value: vs.prefs.phoneFallback && !_noSystemTts,
               onChanged: _noSystemTts ? null : vs.prefs.setPhoneFallback,
@@ -236,6 +247,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
               subtitle: Text('${vs.prefs.packVoice?.labelFa ?? cat.slotLabelFa(cat.slot(vs.prefs.selection.slot))} / ${cat.emotionsFa[vs.prefs.selection.emotion]}'),
               onTap: () => showVoicePicker(context).then((_) => _refresh()),
             ),
+            if (AppSide.of(context) != AppSide.ja) _faVoiceTile(context),
             ListTile(
               leading: Icon(Icons.favorite_rounded, color: CN.primary),
               title: Text(tr('اعتبار صداها (Credits)', '声のクレジット')),
