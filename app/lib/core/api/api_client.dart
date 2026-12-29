@@ -69,13 +69,18 @@ abstract class AssistantApi {
   Future<Map<String, dynamic>> assistant(Map<String, dynamic> body);
 }
 
+/// POST /v1/pron_feedback (server 1.7.0+): optional AI pronunciation feedback from a recording.
+abstract class PronFeedbackApi {
+  Future<Map<String, dynamic>> pronFeedback(Map<String, dynamic> body);
+}
+
 abstract class NeuralVoiceApi {
   Future<Map<String, dynamic>> ttsNeural(Map<String, dynamic> body);
 }
 
 typedef ErrorSink = void Function(ApiException e);
 
-class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, LearnApi, IdiomApi, AssistantApi {
+class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, LearnApi, IdiomApi, AssistantApi, PronFeedbackApi {
   ApiClient({
     required this.config,
     Dio? dio,
@@ -321,6 +326,10 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
   @override
   Future<Map<String, dynamic>> assistant(Map<String, dynamic> body) =>
       _request('POST', '/v1/assistant', body: body, receiveTimeout: const Duration(seconds: 60), retries: 1);
+
+  @override
+  Future<Map<String, dynamic>> pronFeedback(Map<String, dynamic> body) =>
+      _request('POST', '/v1/pron_feedback', body: body, receiveTimeout: const Duration(seconds: 60), retries: 0);
 
   @override
   Future<Map<String, dynamic>> converse(Map<String, dynamic> body) =>

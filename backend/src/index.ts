@@ -17,6 +17,7 @@ import { handleReadings } from "./readings";
 import { handleLearn } from "./learn";
 import { handleExplainIdiom } from "./explain_idiom";
 import { handleAssistant } from "./assistant";
+import { handlePronFeedback } from "./pron_feedback";
 import { GeminiProvider } from "./providers/gemini";
 import type { FetchLike } from "./providers/types";
 import { loadModels, Router } from "./router";
@@ -131,7 +132,7 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       return finish(json(r.body, r.status));
     }
 
-    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/dictionary/batch", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse", "/v1/tts-neural", "/v1/learn", "/v1/explain_idiom", "/v1/assistant"];
+    const known = ["/v1/health", "/v1/translate", "/v1/analyze", "/v1/dictionary/explain", "/v1/dictionary/batch", "/v1/router", "/v1/readings", "/v1/tts", "/v1/converse", "/v1/tts-neural", "/v1/learn", "/v1/explain_idiom", "/v1/assistant", "/v1/pron_feedback"];
     if (!known.includes(path)) {
       const e = makeError("not_found", `unknown route ${path}`);
       return json({ ...errorBody(e, requestId), server_version: VERSION }, 404);
@@ -227,6 +228,8 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       r = await handleLearn(body, router, requestId, kv);
     } else if (path === "/v1/assistant") {
       r = await handleAssistant(body, router, requestId, { kv, kvWriteBudget: num(env.KV_WRITE_BUDGET, LIMITS.kvWriteBudget) });
+    } else if (path === "/v1/pron_feedback") {
+      r = await handlePronFeedback(body, router, requestId);
     } else if (path === "/v1/explain_idiom") {
       r = await handleExplainIdiom(body, router, requestId, kv);
     } else if (path === "/v1/analyze") {

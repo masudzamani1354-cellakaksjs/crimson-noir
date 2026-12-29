@@ -80,7 +80,7 @@ extension FaSpeech on VoiceService {
       FaEngine.gemini => online(kGeminiFaVoices, fp.geminiVoice),
       _ => piper.id,
     };
-    final rate = prefs.slow ? 0.72 : 1.0;
+    final rate = r.rate ?? (prefs.slow ? 0.72 : 1.0);
     final text = normalizeFaForTts(r.text);
     if (text.isEmpty) {
       state.value = Playback(key: r.key, error: tr('متنی برای خواندن نیست.', '読む文がありません。'));

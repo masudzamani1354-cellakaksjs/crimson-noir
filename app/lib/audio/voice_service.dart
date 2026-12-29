@@ -54,9 +54,32 @@ class VoiceModelMissing implements Exception {
 
 final RegExp _persian = RegExp(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]');
 
+/// A reference recording made on the device for the pronunciation lab: WAV bytes and, for VOICEVOX, the real
+/// per-mora timings (kana, start ms, end ms).
+class ReferenceAudio {
+  const ReferenceAudio(this.wav, this.moras, this.engine);
+  final Uint8List wav;
+  final List<(String, int, int)> moras;
+  final String engine;
+}
+
+class ReferenceUnavailable implements Exception {
+  ReferenceUnavailable(this.message);
+  final String message;
+  @override
+  String toString() => message;
+}
+
+/// VOICEVOX style names that are a speaker's plain, neutral voice.
+bool isNeutralStyleName(String n) => const {'ノーマル', 'ふつう', '普通', 'normal', 'Normal', 'ニュートラル'}.contains(n.trim());
+
 class SpeakRequest {
-  SpeakRequest(this.text, {this.lang = 'ja', this.clipId, this.voice, String? key, this.clipSlotSuffix = false, this.pack, this.character = false, this.neural, this.fa, this.freeOnly = false})
+  SpeakRequest(this.text, {this.lang = 'ja', this.clipId, this.voice, String? key, this.clipSlotSuffix = false, this.pack, this.character = false, this.neural, this.fa, this.freeOnly = false, this.rate})
       : key = key ?? text;
+
+  /// Playback speed for this item only (e.g. 0.75 for the slow replay in the pronunciation lab); null = the
+  /// user's «آهسته» setting. Synthesis speed (and every cache key) follows it.
+  final double? rate;
 
   /// Only free, unlimited engines (Edge / on-device VOICEVOX / bundled clips / the phone's voice): the automatic
   /// Gemini TTS fallback is skipped. Gemini speaks only when the user picked a Gemini engine for that voice.
@@ -470,7 +493,7 @@ class VoiceService extends ChangeNotifier {
     final sel = r.voice ?? prefs.selection;
     final slot = catalog.slot(sel.slot);
     state.value = Playback(key: r.key, loading: true);
-    final rate = prefs.slow ? 0.72 : 1.0;
+    final rate = r.rate ?? (prefs.slow ? 0.72 : 1.0);
     var engine = prefs.engineFor(slot.id);
     final errors = <String>[];
     _notice = null;
@@ -827,6 +850,73 @@ class VoiceService extends ChangeNotifier {
     final r = await VoicevoxDevice.instance.ttsMix(text, v.style, v.vvm, m.voice.style, m.voice.vvm, m.rate, pr, kanaText: plan.kanaText, expected: plan.expected);
     unawaited(disk?.write(key, CachedAudio(r.wav, r.moras)));
     return r;
+  }
+
+  /// Test seam for the pronunciation lab: the reference recording (never a real engine in tests).
+  @visibleForTesting
+  Future<ReferenceAudio> Function(String text, String lang, double rate)? referenceOverride;
+
+  /// The reference recording for the pronunciation lab, made ON THE DEVICE so it can be measured: Japanese with
+  /// on-device VOICEVOX in a NEUTRAL style (the app-wide downloaded voice's neutral style when it has one, else the
+  /// slot's neutral style), with its real per-mora timings; Persian with the offline Piper voice (no per-letter
+  /// timings). Online voices (Edge / Gemini) come as compressed audio the app cannot measure, so they are never used
+  /// here. Throws [ReferenceUnavailable] with a plain reason when no on-device voice is installed.
+  Future<ReferenceAudio> referenceAudio(String text, String lang, {double rate = 1.0}) async {
+    final o = referenceOverride;
+    if (o != null) return o(text, lang, rate);
+    if (lang == 'fa') {
+      final fp = await FaVoicePrefs.load();
+      final want = piperVoiceById(fp.piperVoice) ?? kPiperFaVoices.first;
+      PiperVoice? use;
+      for (final v in [want, ...kPiperFaVoices]) {
+        if (await PiperDevice.instance.installed(v).catchError((_) => false)) {
+          use = v;
+          break;
+        }
+      }
+      if (use == null) {
+        throw ReferenceUnavailable(trp('برای مقایسه‌ی دقیق، صدای آفلاین فارسی (Piper) لازم است: «تنظیمات ← صدا ← بسته‌های دانلودی». صداهای آنلاین را برنامه نمی‌تواند اندازه بگیرد.', '正確にくらべるには、ペルシア語のオフライン音声（Piper）が必要です：「設定 → 声 → ダウンロード」。オンラインの声はアプリで測《はか》れません。'));
+      }
+      final wav = await PiperDevice.instance.synth(normalizeFaForTts(text), use, speed: rate);
+      return ReferenceAudio(wav, const [], 'piper');
+    }
+    _deviceShipped ??= await VoicevoxDevice.instance.shipped();
+    final need = trp('برای مقایسه‌ی دقیق، صدای آفلاین ژاپنی (VOICEVOX) لازم است: «تنظیمات ← صدا ← بسته‌های دانلودی». صداهای آنلاین را برنامه نمی‌تواند اندازه بگیرد.', '正確にくらべるには、日本語のオフライン音声（VOICEVOX）が必要です：「設定 → 声 → ダウンロード」。オンラインの声はアプリで測《はか》れません。');
+    if (_deviceShipped != true) throw ReferenceUnavailable(need);
+    final installed = await VoicevoxDevice.instance.installedModels();
+    if (installed.isEmpty || !await VoicevoxDevice.instance.dictInstalled()) throw ReferenceUnavailable(need);
+    final pack = prefs.packVoice;
+    if (pack != null && installed.contains(pack.vvm)) {
+      final n = await neutralPackFor(pack, installed);
+      if (n != null) {
+        final r = await _cachedTts(text, n.style, n.vvm, VvProsody(speed: rate));
+        return ReferenceAudio(r.wav, r.moras, 'voicevox');
+      }
+    }
+    final slot = catalog.slot(prefs.selection.slot);
+    final e = slot.emotion('neutral');
+    if (installed.contains(e.vvm)) {
+      final r = await _cachedTts(text, e.style, e.vvm, VvProsody(speed: e.speed * rate, pitch: e.pitch, intonation: e.intonation, volume: e.volume, pause: e.pause));
+      return ReferenceAudio(r.wav, r.moras, 'voicevox');
+    }
+    final voices = await VoiceModels.voices(installed, modelsDir: await VoicevoxDevice.instance.modelsDir());
+    final any = voices.where((v) => isNeutralStyleName(v.styleName)).firstOrNull;
+    if (any == null) throw ReferenceUnavailable(need);
+    final r = await _cachedTts(text, any.style, any.vvm, VvProsody(speed: rate));
+    return ReferenceAudio(r.wav, r.moras, 'voicevox');
+  }
+
+  /// The NEUTRAL style of the same speaker as [p] (the AI helper and the pronunciation lab never use emotional or
+  /// seductive styles). [p] itself when it is already neutral; null when the speaker has no installed neutral style.
+  Future<PackVoice?> neutralPackFor(PackVoice p, [Set<String>? installed]) async {
+    if (isNeutralStyleName(p.styleName)) return p;
+    try {
+      final inst = installed ?? await VoicevoxDevice.instance.installedModels();
+      final voices = await VoiceModels.voices(inst, modelsDir: await VoicevoxDevice.instance.modelsDir());
+      return voices.where((v) => v.speaker == p.speaker && isNeutralStyleName(v.styleName)).firstOrNull;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Test seam: the Mecari analysis used by [readingPlan] (null = none).
