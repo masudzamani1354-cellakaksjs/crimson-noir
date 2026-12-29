@@ -46,7 +46,7 @@ TextStyle _ja(double size, {FontWeight weight = FontWeight.w500, Color? color}) 
 
 /// Body text in the reader's language: RubyLabel on the Japanese side, BidiText on the Persian side.
 Widget _t(String s, bool ja, {double size = 14, FontWeight weight = FontWeight.w500, Color? color, int? maxLines}) => ja
-    ? RubyLabel(s, style: _ja(size, weight: weight, color: color ?? CN.text), maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis)
+    ? RubyLabel(rubyJoin(s), style: _ja(size, weight: weight, color: color ?? CN.text), maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis)
     : BidiText(s, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.6), maxLines: maxLines, overflow: maxLines == null ? null : TextOverflow.ellipsis);
 
 class _Cooking extends StatelessWidget {
@@ -280,7 +280,7 @@ class _RecipeName extends StatelessWidget {
     final big = compact ? 15.5 : 22.0, small = compact ? 12.0 : 14.5;
     if (ja) {
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        RubyLabel(e['name_ja'] as String? ?? '', style: _ja(big, weight: FontWeight.w800, color: CN.text)),
+        RubyLabel(rubyJoin(e['name_ja'] as String? ?? ''), style: _ja(big, weight: FontWeight.w800, color: CN.text)),
         Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 8, children: [
           Directionality(textDirection: TextDirection.rtl, child: Text(e['name_fa'] as String? ?? '', style: TextStyle(fontFamily: CN.faFont, fontSize: small + 1, color: CN.accentText, fontWeight: FontWeight.w700))),
           Text(e['finglish'] as String? ?? '', style: TextStyle(fontSize: small, color: CN.textDim, fontStyle: FontStyle.italic)),
@@ -292,7 +292,7 @@ class _RecipeName extends StatelessWidget {
       Directionality(
         textDirection: TextDirection.ltr,
         child: Wrap(crossAxisAlignment: WrapCrossAlignment.end, spacing: 8, children: [
-          RubyLabel(e['name_ja'] as String? ?? '', style: _ja(small + 2, weight: FontWeight.w700, color: CN.accentText)),
+          RubyLabel(rubyJoin(e['name_ja'] as String? ?? ''), style: _ja(small + 2, weight: FontWeight.w700, color: CN.accentText)),
           Text(e['romaji'] as String? ?? '', style: TextStyle(fontSize: small, color: CN.textDim, fontStyle: FontStyle.italic)),
         ]),
       ),
@@ -334,7 +334,7 @@ class _RubyTag extends StatelessWidget {
       decoration: BoxDecoration(color: c.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(10), border: Border.all(color: c.withValues(alpha: 0.45))),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
         if (icon != null) ...[Icon(icon, size: 13, color: c), const SizedBox(width: 3)],
-        RubyLabel(text, style: _ja(11.5, weight: FontWeight.w700, color: CN.text)),
+        RubyLabel(rubyJoin(text), style: _ja(11.5, weight: FontWeight.w700, color: CN.text)),
       ]),
     );
   }
@@ -469,7 +469,7 @@ class _RecipeScreenState extends State<RecipeScreen> {
     final speakAll = [rubyBase(e['about'] as String? ?? ''), for (final s in steps) rubyBase(s['t'] as String? ?? '')].join('\n');
     return Scaffold(
       appBar: AppBar(
-        title: ja ? RubyLabel(e['name_ja'] as String? ?? '', style: _ja(17, weight: FontWeight.w700)) : BidiText(e['name_fa'] as String? ?? ''),
+        title: ja ? RubyLabel(rubyJoin(e['name_ja'] as String? ?? ''), style: _ja(17, weight: FontWeight.w700)) : BidiText(e['name_fa'] as String? ?? ''),
         actions: [
           ValueListenableBuilder<Set<String>>(
             valueListenable: _favs,

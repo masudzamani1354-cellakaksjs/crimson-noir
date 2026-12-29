@@ -41,6 +41,12 @@ void main() {
   final fa = readPack('cooking_fa');
   final ja = readPack('cooking_ja');
 
+  test('rubyJoin: kanji read one by one become one ruby group for drawing', () {
+    expect(rubyJoin('イランの長《ちょう》粒《りゅう》米《まい》'), 'イランの長粒米《ちょうりゅうまい》');
+    expect(rubyJoin('サフラン液《えき》少《しょう》々《しょう》と混《ま》ぜて'), 'サフラン液少々《えきしょうしょう》と混《ま》ぜて');
+    expect(rubyJoin('米《こめ》を洗《あら》う'), '米《こめ》を洗《あら》う');
+  });
+
   group('packs', () {
     for (final (name, pack, prefix) in [('cooking_fa', fa, 'jp'), ('cooking_ja', ja, 'ir')]) {
       test('$name: at least 50 sweets and 50 dishes, unique ids, servings/minutes/difficulty, steps', () {

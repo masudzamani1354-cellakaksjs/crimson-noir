@@ -235,3 +235,14 @@ String allergenLabel(String a, bool ja) => ja
         'shellfish' => 'صدف و میگو',
         _ => a,
       };
+
+final _rubyRun = RegExp(r'(?:[\u3400-\u9fff\uf900-\ufaff々]+《[^》]+》){2,}');
+final _rubyOne = RegExp(r'([\u3400-\u9fff\uf900-\ufaff々]+)《([^》]+)》');
+
+/// Kanji written one by one with their readings and nothing between them (長《ちょう》粒《りゅう》米《まい》,
+/// 少《しょう》々《しょう》) become one ruby group (長粒米《ちょうりゅうまい》) for drawing: a reading wider than its single
+/// kanji then sits over the whole word instead of running into the next kanji's reading. The text is unchanged.
+String rubyJoin(String s) => s.replaceAllMapped(_rubyRun, (m) {
+      final parts = _rubyOne.allMatches(m[0]!).toList();
+      return '${parts.map((p) => p[1]).join()}《${parts.map((p) => p[2]).join()}》';
+    });
