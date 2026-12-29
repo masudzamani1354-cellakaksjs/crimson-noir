@@ -102,3 +102,16 @@ describe("POST /v1/assistant a4", () => {
     expect(r2.body.version).toBe("a4");
   });
 });
+
+import { buildSsml, validateNeural } from "../src/tts_neural";
+describe("tts_neural pitch (1.7.4, the voice sheet)", () => {
+  it("pitch is clamped to ±20% and written into the SSML; absent → +0Hz as before", () => {
+    const a = validateNeural({ text: "سلام دوست من", voice: "fa-IR-DilaraNeural", rate: -15, pitch: 50 }) as any;
+    expect(a.pitch).toBe(20);
+    expect(buildSsml(a)).toContain("pitch='+20%'");
+    expect(buildSsml(a)).toContain("rate='-15%'");
+    const b = validateNeural({ text: "سلام", voice: "fa-IR-FaridNeural" }) as any;
+    expect(b.pitch).toBeUndefined();
+    expect(buildSsml(b)).toContain("pitch='+0Hz'");
+  });
+});

@@ -35,6 +35,8 @@ export interface NeuralBody {
   text: string;
   voice: (typeof NEURAL_VOICES)[number];
   rate: number;
+  /** Pitch in % (−20 … +20; 0 = the voice as designed). Absent from old apps → 0 (cache keys unchanged). */
+  pitch?: number;
 }
 
 export function validateNeural(b: any): NeuralBody | { error: string } {
@@ -46,7 +48,8 @@ export function validateNeural(b: any): NeuralBody | { error: string } {
   if (!(NEURAL_VOICES as readonly string[]).includes(v)) return { error: "صدای ناشناخته." };
   if (PERSIAN.test(text) && !FA_NEURAL_VOICES.includes(v)) return { error: "متن فارسی با صدای ژاپنی خوانده نمی‌شود؛ صدای دلارا یا فرید را انتخاب کنید." };
   const rate = typeof b?.rate === "number" && isFinite(b.rate) ? Math.max(-50, Math.min(100, Math.round(b.rate))) : 0;
-  return { text, voice: v as NeuralBody["voice"], rate };
+  const pitch = typeof b?.pitch === "number" && isFinite(b.pitch) ? Math.max(-20, Math.min(20, Math.round(b.pitch))) : 0;
+  return { text, voice: v as NeuralBody["voice"], rate, ...(pitch ? { pitch } : {}) };
 }
 
 /** XML-escapes the text for SSML. Every character is kept: no word is filtered or masked. */
@@ -56,9 +59,11 @@ export function escapeSsml(t: string): string {
 
 export function buildSsml(v: NeuralBody): string {
   const rate = `${v.rate >= 0 ? "+" : ""}${v.rate}%`;
+  const p = v.pitch ?? 0;
+  const pitch = p ? `${p > 0 ? "+" : ""}${p}%` : "+0Hz";
   return (
     `<speak version='1.0' xmlns='http://www.w3.org/2001/10/synthesis' xml:lang='${v.voice.slice(0, 5)}'>` +
-    `<voice name='${v.voice}'><prosody pitch='+0Hz' rate='${rate}' volume='+0%'>${escapeSsml(v.text)}</prosody></voice></speak>`
+    `<voice name='${v.voice}'><prosody pitch='${pitch}' rate='${rate}' volume='+0%'>${escapeSsml(v.text)}</prosody></voice></speak>`
   );
 }
 
@@ -159,7 +164,7 @@ export async function handleTtsNeural(body: unknown, kv: KVLike, requestId: stri
     e.message_fa = v.error;
     return { status: 400, body: errorBody(e, requestId) };
   }
-  const key = `ttsn:${await sha256Hex([v.voice, v.rate, v.text].join("|"))}`;
+  const key = `ttsn:${await sha256Hex([v.voice, v.rate, ...(v.pitch ? [`p${v.pitch}`] : []), v.text].join("|"))}`;
   const hit = await kv.get(key);
   if (hit) return { status: 200, body: { audio_b64: hit, mime: "audio/mpeg", voice: v.voice, cached: true, provider: "edge", unofficial: true } };
   try {
