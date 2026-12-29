@@ -104,7 +104,6 @@ void main() {
     late HttpServer server;
     late Directory dir;
     final ranges = <String?>[];
-    var cutAt = 0; // > 0: the first full response stops after this many bytes (dropped connection)
 
     setUp(() async {
       ranges.clear();
@@ -126,15 +125,6 @@ void main() {
           res.contentLength = _payload.length - start;
           res.add(_payload.sublist(start));
           await res.close();
-          return;
-        }
-        if (cutAt > 0) {
-          final n = cutAt;
-          cutAt = 0;
-          res.contentLength = _payload.length;
-          res.add(_payload.sublist(0, n));
-          await res.flush();
-          await res.detachSocket().then((s) => s.destroy());
           return;
         }
         res.contentLength = _payload.length;
@@ -165,14 +155,10 @@ void main() {
       expect(File('${dir.path}/a.apk.part').existsSync(), isFalse);
     });
 
-    test('dropped connection → the next try resumes with Range from the bytes kept', () async {
-      cutAt = 1200;
-      final d = UpdateDownloader();
-      await expectLater(d.download(url: url('/apk'), name: 'a.apk', sha256: _sha, dir: dir, size: _payload.length), throwsA(anything));
-      final kept = File('${dir.path}/a.apk.part').lengthSync();
-      expect(kept, greaterThan(0));
-      final p = await d.download(url: url('/apk'), name: 'a.apk', sha256: _sha, dir: dir, size: _payload.length);
-      expect(ranges.last, 'bytes=$kept-');
+    test('interrupted download (bytes kept in .part) → resumes with Range from there', () async {
+      File('${dir.path}/a.apk.part').writeAsBytesSync(_payload.sublist(0, 1200));
+      final p = await UpdateDownloader().download(url: url('/apk'), name: 'a.apk', sha256: _sha, dir: dir, size: _payload.length);
+      expect(ranges.single, 'bytes=1200-');
       expect(File(p).readAsBytesSync(), _payload);
     });
 

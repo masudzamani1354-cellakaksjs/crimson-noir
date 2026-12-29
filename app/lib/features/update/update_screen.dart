@@ -78,9 +78,19 @@ class _UpdateScreenState extends State<UpdateScreen> with WidgetsBindingObserver
       _apkPath = path;
       await _install(path);
     } on ChecksumMismatch {
-      if (mounted) setState(() => (_phase, _error) = (_Phase.failed, tr('فایل دریافت‌شده سالم نبود (کد بررسی نخواند). دوباره دانلود کنید.', 'ダウンロードしたファイルが壊れていました（チェックサム不一致）。もう一度ダウンロードしてください。')));
+      if (mounted) {
+        setState(() {
+          _phase = _Phase.failed;
+          _error = tr('فایل دریافت‌شده سالم نبود (کد بررسی نخواند). دوباره دانلود کنید.', 'ダウンロードしたファイルが壊れていました（チェックサム不一致）。もう一度ダウンロードしてください。');
+        });
+      }
     } catch (_) {
-      if (mounted) setState(() => (_phase, _error) = (_Phase.failed, tr('دانلود قطع شد. با «ادامه‌ی دانلود» از همان‌جا ادامه می‌دهد.', 'ダウンロードが途切れました。「続きからダウンロード」で途中から再開します。')));
+      if (mounted) {
+        setState(() {
+          _phase = _Phase.failed;
+          _error = tr('دانلود قطع شد. با «ادامه‌ی دانلود» از همان‌جا ادامه می‌دهد.', 'ダウンロードが途切れました。「続きからダウンロード」で途中から再開します。');
+        });
+      }
     }
   }
 
@@ -143,8 +153,8 @@ class _UpdateScreenState extends State<UpdateScreen> with WidgetsBindingObserver
                     const SizedBox(height: 8),
                     Text(
                       [
-                        if (o?.info.version != null) tr('نسخه‌ی ${o!.info.version}', 'バージョン ${o!.info.version}'),
-                        if (o?.info.build != null) tr('ساخت ${o!.info.build}', 'ビルド ${o!.info.build}'),
+                        if (o?.info.version != null) tr('نسخه‌ی ${o.info.version}', 'バージョン ${o.info.version}'),
+                        if (o?.info.build != null) tr('ساخت ${o.info.build}', 'ビルド ${o.info.build}'),
                         if (size.isNotEmpty) tr('حجم $size', 'サイズ $size'),
                       ].join(' · '),
                       textAlign: TextAlign.center,
