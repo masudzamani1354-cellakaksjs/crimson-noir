@@ -4,32 +4,32 @@
   icon: emergency
   fa: "شماره‌های اضطراری"
   ja: "緊急の電話"
-  topics: [emergency]
+  topics: [emergency, disaster, medical_care, embassy, passport_loss]
 - id: residence
   icon: flight_land
   fa: "ورود و اقامت"
   ja: "入国と在留"
-  topics: [visa_entry, overstay, carry_id, registration, dual_nationality, exit_ban]
+  topics: [visa_entry, overstay, carry_id, registration, dual_nationality, exit_ban, visa_extension, status_change, re_entry, permanent_residence, refugee, address_change, hotel_registration, travel_restricted, family_stay]
 - id: police
   icon: local_police
   fa: "پلیس و بازداشت"
   ja: "警察と逮捕"
-  topics: [police_stop, arrest, theft, assault, lost_items, espionage]
+  topics: [police_stop, arrest, theft, assault, lost_items, espionage, fraud_scam, bank_account_sale, stalking, groping, counterfeit, vandalism]
 - id: work
   icon: work
   fa: "کار"
   ja: "仕事"
-  topics: [student_work, min_wage, work_hours, paid_leave, dismissal, social_insurance]
+  topics: [student_work, min_wage, work_hours, paid_leave, dismissal, social_insurance, work_visa, harassment, work_injury, unemployment]
 - id: driving
   icon: directions_car
   fa: "رانندگی و ترافیک"
   ja: "運転と交通"
-  topics: [driving_licence, drink_driving, seatbelt_phone, speeding, accident, bicycle, motorcycle, jaywalking]
+  topics: [driving_licence, drink_driving, seatbelt_phone, speeding, accident, bicycle, motorcycle, jaywalking, child_seat, parking, e_scooter, road_rage, blood_money]
 - id: substances
   icon: no_drinks
   fa: "مواد، الکل و دخانیات"
   ja: "薬物・お酒・たばこ"
-  topics: [drugs, cannabis, medicines, alcohol, tobacco]
+  topics: [drugs, cannabis, medicines, alcohol, tobacco, vaping, hookah]
 - id: age
   icon: cake
   fa: "سن قانونی"
@@ -39,44 +39,44 @@
   icon: wifi
   fa: "اینترنت، عکس و حریم خصوصی"
   ja: "ネット・写真・プライバシー"
-  topics: [internet, photography, defamation, private_images, copyright, satellite]
+  topics: [internet, photography, defamation, private_images, copyright, satellite, personal_data, hacking, crypto, drone, fake_news]
 - id: housing
   icon: home
   fa: "خرید و اجاره"
   ja: "買い物と住まい"
-  topics: [renting, sim_card, buying_property]
+  topics: [renting, sim_card, buying_property, guarantor, move_out, minpaku]
 - id: tax
   icon: receipt_long
   fa: "مالیات"
   ja: "税金"
-  topics: [income_tax, consumption_tax, departure_tax]
+  topics: [income_tax, consumption_tax, departure_tax, resident_tax, pension, tax_return, my_number]
 - id: consumer
   icon: shopping_bag
   fa: "حقوق مصرف‌کننده"
   ja: "消費者の権利"
-  topics: [cooling_off, defects_prices]
+  topics: [cooling_off, defects_prices, online_shopping, phone_contract, price_display]
 - id: family
   icon: family_restroom
   fa: "خانواده، ازدواج و رابطه"
   ja: "家族・結婚・恋愛"
-  topics: [marriage, divorce, child_custody, relationships, lgbt, abortion, prostitution]
+  topics: [marriage, divorce, child_custody, relationships, lgbt, abortion, prostitution, domestic_violence, birth_registration, pets]
 - id: weapons
   icon: gpp_maybe
   fa: "سلاح"
   ja: "武器"
-  topics: [knives, guns]
+  topics: [knives, guns, pepper_spray, fireworks]
 - id: money
   icon: payments
   fa: "پول و ارز"
   ja: "お金と外貨"
-  topics: [currency, exchange]
+  topics: [currency, exchange, remittance, bank_account, cards]
 - id: customs
   icon: luggage
   fa: "گمرک"
   ja: "税関"
-  topics: [duty_free, banned_items]
+  topics: [duty_free, banned_items, food_import, export_limits]
 - id: public
   icon: groups
   fa: "رفتار در جامعه"
   ja: "人前でのふるまい"
-  topics: [garbage, public_nuisance, dress, gambling, religion, ramadan, public_affection, protests]
+  topics: [garbage, public_nuisance, dress, gambling, religion, ramadan, public_affection, protests, tattoo_onsen, street_smoking, music_dance, gender_separation, insult_officials, pork]

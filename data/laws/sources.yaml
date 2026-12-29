@@ -776,3 +776,379 @@ egov_jutochi:
   publisher: "e-Gov 法令検索"
   official: true
   checked: 2026-12-28
+
+# ── added 2026-12-30 (laws v2) ──
+egov_kojin:
+  kind: egov
+  law_id: 415AC0000000057
+  revision: 415AC0000000057_20261102_508AC0000000062
+  url: https://laws.e-gov.go.jp/law/415AC0000000057
+  title: {fa: "قانون حفاظت از اطلاعات شخصی (個人情報保護法)", ja: "個人情報の保護に関する法律（個人情報保護法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_fusei_access:
+  kind: egov
+  law_id: 411AC0000000128
+  revision: 411AC0000000128_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/411AC0000000128
+  title: {fa: "قانون منع دسترسی غیرمجاز (不正アクセス禁止法)", ja: "不正アクセス行為の禁止等に関する法律（不正アクセス禁止法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_shikin:
+  kind: egov
+  law_id: 421AC0000000059
+  revision: 421AC0000000059_20260812_508AC0000000064
+  url: https://laws.e-gov.go.jp/law/421AC0000000059
+  title: {fa: "قانون خدمات پرداخت، از جمله رمزارز (資金決済法)", ja: "資金決済に関する法律（資金決済法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_stalker:
+  kind: egov
+  law_id: 412AC0100000081
+  revision: 412AC0100000081_20260521_505AC0000000063
+  url: https://laws.e-gov.go.jp/law/412AC0100000081
+  title: {fa: "قانون مقابله با تعقیب و مزاحمت (ストーカー規制法)", ja: "ストーカー行為等の規制等に関する法律（ストーカー規制法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_dv:
+  kind: egov
+  law_id: 413AC0100000031
+  revision: 413AC0100000031_20260624_508AC0000000046
+  url: https://laws.e-gov.go.jp/law/413AC0100000031
+  title: {fa: "قانون پیشگیری از خشونت همسر (DV防止法)", ja: "配偶者からの暴力の防止及び被害者の保護等に関する法律（配偶者暴力防止法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_doubutsu:
+  kind: egov
+  law_id: 348AC1000000105
+  revision: 348AC1000000105_20260605_508AC0000000030
+  url: https://laws.e-gov.go.jp/law/348AC1000000105
+  title: {fa: "قانون حمایت و نگهداری حیوانات (動物愛護法)", ja: "動物の愛護及び管理に関する法律（動管法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_denki:
+  kind: egov
+  law_id: 359AC0000000086
+  revision: 359AC0000000086_20260527_507AC0000000046
+  url: https://laws.e-gov.go.jp/law/359AC0000000086
+  title: {fa: "قانون مخابرات (電気通信事業法)", ja: "電気通信事業法（電通事法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_hanshu:
+  kind: egov
+  law_id: 419AC0000000022
+  revision: 419AC0000000022_20261218_508AC0000000098
+  url: https://laws.e-gov.go.jp/law/419AC0000000022
+  title: {fa: "قانون پیشگیری از انتقال درآمد جرم (犯罪収益移転防止法)", ja: "犯罪による収益の移転防止に関する法律（犯罪収益移転防止法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_shohyo:
+  kind: egov
+  law_id: 334AC0000000127
+  revision: 334AC0000000127_20260521_504AC0000000048
+  url: https://laws.e-gov.go.jp/law/334AC0000000127
+  title: {fa: "قانون علائم تجاری (商標法)", ja: "商標法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_rosai:
+  kind: egov
+  law_id: 322AC0000000050
+  revision: 322AC0000000050_20260717_508AC0000000060
+  url: https://laws.e-gov.go.jp/law/322AC0000000050
+  title: {fa: "قانون بیمه‌ی حوادث کار (労災保険法)", ja: "労働者災害補償保険法（労災法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_koyo:
+  kind: egov
+  law_id: 349AC0000000116
+  revision: 349AC0000000116_20260513_507AC0000000032
+  url: https://laws.e-gov.go.jp/law/349AC0000000116
+  title: {fa: "قانون بیمه‌ی بیکاری (雇用保険法)", ja: "雇用保険法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_rousaku:
+  kind: egov
+  law_id: 341AC0000000132
+  revision: 341AC0000000132_20261001_507AC0000000063
+  url: https://laws.e-gov.go.jp/law/341AC0000000132
+  title: {fa: "قانون جامع سیاست‌های کار، از جمله آزار در محل کار (労働施策総合推進法)", ja: "労働施策の総合的な推進並びに労働者の雇用の安定及び職業生活の充実等に関する法律（雇対法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_chihozei:
+  kind: egov
+  law_id: 325AC0000000226
+  revision: 325AC0000000226_20261124_508AC0000000002
+  url: https://laws.e-gov.go.jp/law/325AC0000000226
+  title: {fa: "قانون مالیات‌های محلی (地方税法)", ja: "地方税法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_nenkin:
+  kind: egov
+  law_id: 334AC0000000141
+  revision: 334AC0000000141_20261001_507AC0000000074
+  url: https://laws.e-gov.go.jp/law/334AC0000000141
+  title: {fa: "قانون بازنشستگی ملی (国民年金法)", ja: "国民年金法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_shotokuzei:
+  kind: egov
+  law_id: 340AC0000000033
+  revision: 340AC0000000033_20261201_508AC0000000012
+  url: https://laws.e-gov.go.jp/law/340AC0000000033
+  title: {fa: "قانون مالیات بر درآمد (所得税法)", ja: "所得税法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_mynumber:
+  kind: egov
+  law_id: 425AC0000000027
+  revision: 425AC0000000027_20261001_507AC0000000087
+  url: https://laws.e-gov.go.jp/law/425AC0000000027
+  title: {fa: "قانون شماره‌ی شخصی «مای‌نامبر» (番号法)", ja: "行政手続における特定の個人を識別するための番号の利用等に関する法律（マイナンバー法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_minpaku:
+  kind: egov
+  law_id: 429AC0000000065
+  revision: 429AC0000000065_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/429AC0000000065
+  title: {fa: "قانون اجاره‌ی کوتاه‌مدت خانه، «مین‌پاکو» (住宅宿泊事業法)", ja: "住宅宿泊事業法（民泊法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_ryokan:
+  kind: egov
+  law_id: 323AC0000000138
+  revision: 323AC0000000138_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/323AC0000000138
+  title: {fa: "قانون هتل و مسافرخانه (旅館業法)", ja: "旅館業法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_koseki:
+  kind: egov
+  law_id: 322AC0000000224
+  revision: 322AC0000000224_20260903_508AC0000000027
+  url: https://laws.e-gov.go.jp/law/322AC0000000224
+  title: {fa: "قانون ثبت احوال (戸籍法)", ja: "戸籍法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_kayaku:
+  kind: egov
+  law_id: 325AC0000000149
+  revision: 325AC0000000149_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/325AC0000000149
+  title: {fa: "قانون کنترل مواد منفجره و ترقه (火薬類取締法)", ja: "火薬類取締法（火取法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_gaitame:
+  kind: egov
+  law_id: 324AC0000000228
+  revision: 324AC0000000228_20260812_508AC0000000064
+  url: https://laws.e-gov.go.jp/law/324AC0000000228
+  title: {fa: "قانون ارز و تجارت خارجی (外為法)", ja: "外国為替及び外国貿易法（外為法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_saigai:
+  kind: egov
+  law_id: 336AC0000000223
+  revision: 336AC0000000223_20261218_508AC0000000098
+  url: https://laws.e-gov.go.jp/law/336AC0000000223
+  title: {fa: "قانون پایه‌ی مقابله با بلایا (災害対策基本法)", ja: "災害対策基本法（災対法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_ryoken:
+  kind: egov
+  law_id: 326AC0000000267
+  revision: 326AC0000000267_20261102_508AC0000000062
+  url: https://laws.e-gov.go.jp/law/326AC0000000267
+  title: {fa: "قانون گذرنامه‌ی ژاپن (旅券法)", ja: "旅券法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_yakki:
+  kind: egov
+  law_id: 335AC0000000145
+  revision: 335AC0000000145_20260521_505AC0000000063
+  url: https://laws.e-gov.go.jp/law/335AC0000000145
+  title: {fa: "قانون دارو و تجهیزات پزشکی (薬機法)", ja: "医薬品、医療機器等の品質、有効性及び安全性の確保等に関する法律（薬事法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_shohizei:
+  kind: egov
+  law_id: 363AC0000000108
+  revision: 363AC0000000108_20261218_508AC0000000102
+  url: https://laws.e-gov.go.jp/law/363AC0000000108
+  title: {fa: "قانون مالیات مصرف (消費税法)", ja: "消費税法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_fuei:
+  kind: egov
+  law_id: 323AC0000000122
+  revision: 323AC0000000122_20261218_508AC0000000098
+  url: https://laws.e-gov.go.jp/law/323AC0000000122
+  title: {fa: "قانون کسب‌وکارهای سرگرمی و کلوب‌ها (風営法)", ja: "風俗営業等の規制及び業務の適正化等に関する法律（風営法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_hoso:
+  kind: egov
+  law_id: 325AC0000000132
+  revision: 325AC0000000132_20251001_507AC0000000027
+  url: https://laws.e-gov.go.jp/law/325AC0000000132
+  title: {fa: "قانون پخش رادیو و تلویزیون (放送法)", ja: "放送法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_shokubutsu:
+  kind: egov
+  law_id: 325AC0000000151
+  revision: 325AC0000000151_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/325AC0000000151
+  title: {fa: "قانون قرنطینه‌ی گیاهی (植物防疫法)", ja: "植物防疫法（植防法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_kosei:
+  kind: egov
+  law_id: 329AC0000000115
+  revision: 329AC0000000115_20261201_507AC0000000074
+  url: https://laws.e-gov.go.jp/law/329AC0000000115
+  title: {fa: "قانون بیمه‌ی بازنشستگی کارکنان (厚生年金保険法)", ja: "厚生年金保険法（厚生年金法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+isa_koshin:
+  kind: page
+  url: https://www.moj.go.jp/isa/applications/procedures/16-3.html
+  title: {fa: "اداره‌ی مهاجرت ژاپن: تمدید مدت اقامت (在留期間更新)", ja: "出入国在留管理庁：在留期間更新許可申請"}
+  publisher: "出入国在留管理庁 (ISA)"
+  official: true
+  checked: 2026-12-30
+isa_henko:
+  kind: page
+  url: https://www.moj.go.jp/isa/applications/procedures/16-2.html
+  title: {fa: "اداره‌ی مهاجرت ژاپن: تغییر نوع اقامت (在留資格変更)", ja: "出入国在留管理庁：在留資格変更許可申請"}
+  publisher: "出入国在留管理庁 (ISA)"
+  official: true
+  checked: 2026-12-30
+isa_eiju:
+  kind: page
+  url: https://www.moj.go.jp/isa/applications/procedures/16-4.html
+  title: {fa: "اداره‌ی مهاجرت ژاپن: اقامت دائم (永住許可)", ja: "出入国在留管理庁：永住許可申請"}
+  publisher: "出入国在留管理庁 (ISA)"
+  official: true
+  checked: 2026-12-30
+isa_nanmin:
+  kind: page
+  url: https://www.moj.go.jp/isa/refugee/procedures/nanmin_00001.html
+  title: {fa: "اداره‌ی مهاجرت ژاپن: نظام پناهندگی (難民認定制度)", ja: "出入国在留管理庁：難民認定制度"}
+  publisher: "出入国在留管理庁 (ISA)"
+  official: true
+  checked: 2026-12-30
+mofa_iran_basic:
+  kind: page
+  url: https://www.anzen.mofa.go.jp/info/pcsafetymeasure_046.html
+  title: {fa: "وزارت خارجه‌ی ژاپن: اطلاعات پایه‌ی ایمنی ایران", ja: "外務省海外安全ホームページ：イラン 安全対策基礎データ"}
+  publisher: "外務省"
+  official: true
+  checked: 2026-12-30
+mofa_tabireg:
+  kind: page
+  url: https://www.ezairyu.mofa.go.jp/tabireg/index.html
+  title: {fa: "وزارت خارجه‌ی ژاپن: ثبت سفر «تابی‌رِگ»", ja: "外務省：たびレジ"}
+  publisher: "外務省"
+  official: true
+  checked: 2026-12-30
+mlit_genjo:
+  kind: page
+  url: https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk3_000020.html
+  title: {fa: "وزارت زمین ژاپن: راهنمای بازگرداندن خانه به حالت اول (原状回復ガイドライン)", ja: "国土交通省：原状回復をめぐるトラブルとガイドライン"}
+  publisher: "国土交通省"
+  official: true
+  checked: 2026-12-30
+npa_tokutei:
+  kind: page
+  url: https://www.npa.go.jp/bureau/traffic/anzen/tokuteikogata.html
+  title: {fa: "پلیس ملی ژاپن: قوانین اسکوترهای برقی (特定小型原付)", ja: "警察庁：特定小型原動機付自転車に関する交通ルール等"}
+  publisher: "警察庁"
+  official: true
+  checked: 2026-12-30
+jnto_medical:
+  kind: page
+  url: https://www.jnto.go.jp/emergency/eng/mi_guide.html
+  title: {fa: "سازمان ملی گردشگری ژاپن: راهنمای بیماری در سفر", ja: "日本政府観光局（JNTO）：旅行中に具合が悪くなったときのガイド"}
+  publisher: "日本政府観光局 (JNTO)"
+  official: true
+  checked: 2026-12-30
+jma_multi:
+  kind: page
+  url: https://www.jma.go.jp/jma/kokusai/multi.html
+  title: {fa: "سازمان هواشناسی ژاپن: هشدارهای چندزبانه (زلزله، سونامی)", ja: "気象庁：多言語による気象・地震・津波情報"}
+  publisher: "気象庁"
+  official: true
+  checked: 2026-12-30
+maff_pps:
+  kind: page
+  url: https://www.maff.go.jp/pps/
+  title: {fa: "وزارت کشاورزی ژاپن: قرنطینه‌ی گیاهی", ja: "農林水産省 植物防疫所"}
+  publisher: "農林水産省"
+  official: true
+  checked: 2026-12-30
+egov_yokujo:
+  kind: egov
+  law_id: 323AC0000000139
+  revision: 323AC0000000139_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/323AC0000000139
+  title: {fa: "قانون حمام‌های عمومی (公衆浴場法)", ja: "公衆浴場法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_hyoji:
+  kind: egov
+  law_id: 425AC0000000070
+  revision: 425AC0000000070_20250601_504AC0000000068
+  url: https://laws.e-gov.go.jp/law/425AC0000000070
+  title: {fa: "قانون برچسب مواد غذایی (食品表示法)", ja: "食品表示法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_jibai:
+  kind: egov
+  law_id: 330AC0000000097
+  revision: 330AC0000000097_20260401_508AC0000000002
+  url: https://laws.e-gov.go.jp/law/330AC0000000097
+  title: {fa: "قانون تضمین خسارت خودرو، بیمه‌ی اجباری (自賠法)", ja: "自動車損害賠償保障法（自賠法）"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
+egov_kachiku:
+  kind: egov
+  law_id: 326AC1000000166
+  revision: 326AC1000000166_20261218_508AC0000000098
+  url: https://laws.e-gov.go.jp/law/326AC1000000166
+  title: {fa: "قانون پیشگیری از بیماری‌های دامی (家畜伝染病予防法)", ja: "家畜伝染病予防法"}
+  publisher: "e-Gov 法令検索"
+  official: true
+  checked: 2026-12-30
