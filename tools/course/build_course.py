@@ -152,7 +152,7 @@ def build_ja(c):
 # ────────────────────────────────────────────────────── Persian course (Japanese-speaker side)
 
 def build_fa(c):
-    mods = [importlib.import_module(f'content.{m}') for m in ('fa_a1a', 'fa_a1b', 'fa_real', 'fa_a2', 'fa_b1', 'fa_b2')]
+    mods = [importlib.import_module(f'content.{m}') for m in ('fa_a1a', 'fa_a1b', 'fa_real', 'fa_a2', 'fa_b1', 'fa_b2', 'fa_c1')]
     meta = importlib.import_module('content.fa_meta')
 
     def fobj(fa, lat, where):
