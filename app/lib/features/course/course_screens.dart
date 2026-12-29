@@ -217,7 +217,7 @@ class _Header extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(child: LText(pack.title, size: 22, weight: FontWeight.w900)),
-          const FeatureNewBadge(),
+          FeatureNewBadge(ja: ja),
         ]),
         const SizedBox(height: 6),
         LText(pack.intro, size: 13, color: CN.textDim, maxLines: 4),
@@ -372,7 +372,7 @@ class _LessonTile extends StatelessWidget {
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), border: Border.all(color: lesson.age >= 18 ? CN.errorText : CN.accentText)),
               child: Text('${lesson.age}+', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: lesson.age >= 18 ? CN.errorText : CN.accentText)),
             ),
-          if (lesson.isNew) const FeatureNewBadge(),
+          if (lesson.isNew) FeatureNewBadge(ja: ja),
           if (done) Padding(padding: const EdgeInsetsDirectional.only(start: 6), child: LText(ja ? '${(score! * 100).round()}%' : '${faDigitsAlways((score! * 100).round())}٪', size: 12, color: CN.success)),
         ]),
       ),

@@ -11,9 +11,9 @@ final _japanese = RegExp(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]');
 
 // One cell each: a Persian phrase (words joined by spaces/ZWNJ, with its own ، ؛ ! ? .), a Latin word or number,
 // a run of spaces, or any other single character (kana/kanji wrap anywhere); a character keeps the closing
-// punctuation after it (す。 ね」), so 。 、 」 never start a line on their own.
+// punctuation after it (す。 ね」 i）、), so 。 、 」 ） never start a line on their own.
 final _plainPiece = RegExp(
-    r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff](?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u200c\u064b-\u0652]|[ ][\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff])*[.!]?|[A-Za-z0-9.,:%+\-_/@\u00c0-\u024f\u1e00-\u1eff]+|\s+|[^\s][、。，．」』）】〉》！？…]+|.',
+    r'[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff](?:[\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff\u200c\u064b-\u0652]|[ ][\u0600-\u06ff\ufb50-\ufdff\ufe70-\ufeff])*[.!]?|[A-Za-z0-9.,:%+\-_/@\u00c0-\u024f\u1e00-\u1eff]+[、。，．」』）】〉》！？…・]*|\s+|[^\s][、。，．」』）】〉》！？…]+|.',
     unicode: true);
 
 /// A UI label that may carry ruby markup 漢字《かな》 (the Japanese side's strings, see [tr] / [rb]): the reading is
