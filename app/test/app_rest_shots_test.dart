@@ -11,9 +11,11 @@ import 'package:crimson_noir/app/theme.dart';
 import 'package:crimson_noir/audio/packs.dart';
 import 'package:crimson_noir/core/mode/app_side.dart';
 import 'package:crimson_noir/core/platform/desktop.dart';
+import 'package:crimson_noir/features/learn/learn_pack.dart';
 import 'package:crimson_noir/features/study/learn_core.dart';
 import 'package:crimson_noir/features/study/srs.dart';
 import 'package:crimson_noir/features/translator/translator_controller.dart';
+import 'package:crimson_noir/features/voice/content.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -57,6 +59,11 @@ void main() {
     Directory(dir).createSync(recursive: true);
   });
   setUp(() {
+    // A pack future cached by an earlier test belongs to that test's (finished) fake-async zone: a screen that gets
+    // it never sees it complete and stays on the spinner. Load again inside each test (the 08_ency shots after the
+    // first one showed only the loader).
+    ContentStore.clear();
+    LearnPacks.clearForTests();
     LearnService.I.apiOverride = FakeLearnApi();
     LearnCache.inMemory();
     SrsStore.inMemory();
@@ -92,10 +99,15 @@ void main() {
     TranslatorController.resetShared();
   }
 
-  Future<void> open(WidgetTester t, String location) async {
+  Future<void> open(WidgetTester t, String location, {Finder? until}) async {
     await t.pumpWidget(const SizedBox());
     await t.pumpWidget(CrimsonNoirApp(router: buildRouter(initialLocation: location)));
     await _settle(t);
+    // big packs (the encyclopedia, 1.5 MB) can take longer on a busy runner
+    for (var i = 0; until != null && i < 60 && until.evaluate().isEmpty; i++) {
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
+      await t.pump(const Duration(milliseconds: 50));
+    }
   }
 
   for (final side in AppSide.values) {
@@ -118,7 +130,8 @@ void main() {
           ('settings', '/settings'),
         ];
         for (final (i, (name, route)) in routes.indexed) {
-          await open(t, route);
+          await open(t, route, until: name == 'ency' ? find.byKey(const Key('ency-cat-history')) : null);
+          if (name == 'ency') expect(find.byKey(const Key('ency-cat-history')), findsOneWidget, reason: '$tg encyclopedia loaded');
           await save(t, '${tg}_${(i + 1).toString().padLeft(2, '0')}_$name');
         }
         expect(t.takeException(), isNull);

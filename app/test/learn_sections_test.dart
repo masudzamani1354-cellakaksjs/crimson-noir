@@ -399,6 +399,29 @@ void main() {
       expect(find.byType(BeliefCard), findsNWidgets(1));
     });
 
+    testWidgets('encyclopedia (ja side = Iran): categories and Iran articles listed, no Japan entries, an article opens', (tester) async {
+      await pumpScreen(tester, const EncyclopediaScreenJa(), const Size(420, 3000), fresh: true, until: find.byKey(const Key('ency-cat-history')));
+      expect(find.byType(CNLoader), findsNothing, reason: 'the ja side must not stay on the spinner');
+      expect(find.byKey(const Key('ency-cat-history')), findsOneWidget);
+      expect(find.byKey(const Key('ency-cat-geography')), findsOneWidget);
+      // a category lists Iran's history articles
+      await tester.tap(find.byKey(const Key('ency-cat-history')));
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const Key('ency-ir-history-of-iran')), findsOneWidget);
+      expect(find.byType(EncyListTile), findsWidgets);
+      // clear the category (the chip's delete icon) and search the whole side
+      await tester.tap(find.descendant(of: find.byKey(const Key('ency-cat-chip')), matching: find.byType(Icon)).last);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const Key('ency-cat-chip')), findsNothing);
+      // search: Iran entries in Japanese, a Japan-only entry is not on this side
+      await tester.enterText(find.byType(TextField).first, 'ペルセポリス');
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const Key('ency-ir-persepolis')), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'フグ');
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const Key('ency-fugu')), findsNothing, reason: 'a Japan entry is on the Persian side');
+    });
+
     testWidgets('culture (ja side): Japanese UI, a topic shows Persian phrases', (tester) async {
       await pumpScreen(tester, const CultureScreenJa(), const Size(420, 2400), fresh: true);
       expect(find.text('使えるペルシア語'), findsNothing);
