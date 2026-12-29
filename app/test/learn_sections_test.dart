@@ -420,6 +420,15 @@ void main() {
       await tester.enterText(find.byType(TextField).first, 'フグ');
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.byKey(const Key('ency-fugu')), findsNothing, reason: 'a Japan entry is on the Persian side');
+      // an Iran article opens in Japanese
+      await tester.enterText(find.byType(TextField).first, 'ペルセポリス');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('ency-ir-persepolis')));
+      for (var i = 0; i < 10; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(find.byType(EncyEntryScreen), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
 
     testWidgets('culture (ja side): Japanese UI, a topic shows Persian phrases', (tester) async {

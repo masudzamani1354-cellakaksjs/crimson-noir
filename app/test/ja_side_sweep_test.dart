@@ -49,7 +49,9 @@ String _contentBlob() {
   return b.toString();
 }
 
-String _norm(String s) => s.replaceAll(RegExp(r'[\s\u200c\u200f\u200e«»"()（）]+'), '');
+/// Spaces, joiners, direction marks and isolates (RLI…PDI around a quoted Persian phrase), and the brackets a
+/// Japanese sentence quotes it with («「آب که…」» is drawn as one cell) do not count.
+String _norm(String s) => s.replaceAll(RegExp(r'[\s\u200c\u200f\u200e\u2066-\u2069«»"()（）「」『』]+'), '');
 
 Future<void> _frames(WidgetTester t, [int n = 15]) async {
   for (var i = 0; i < n; i++) {
@@ -73,7 +75,7 @@ void main() {
     final t = s.trim();
     if (_faVoiceNames.contains(t) || _kana.hasMatch(t)) return true;
     if (kLearnSideFeatures.any((f) => f.side == 'ja' && f.glyph == t)) return true;
-    if (RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(t)) return true;
+    if (RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(_norm(t))) return true;
     // learning content: the Persian text (or each of its lines) is in the bundled content
     final lines = t.split('\n').map(_norm).where((l) => _fa.hasMatch(l));
     return lines.every((l) => blob.contains(l));
