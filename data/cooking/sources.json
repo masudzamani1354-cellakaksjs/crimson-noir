@@ -2475,5 +2475,1093 @@
    "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/39_18_osaka.html",
    "official": true
   }
+ },
+ "katsu_curry": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): カツカレー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%84%E3%82%AB%E3%83%AC%E3%83%BC"
+   },
+   {
+    "title": "Wikipedia (en): Katsu curry",
+    "url": "https://en.wikipedia.org/wiki/Katsu_curry"
+   }
+  ]
+ },
+ "tendon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 天丼",
+    "url": "https://ja.wikipedia.org/wiki/%E5%A4%A9%E4%B8%BC"
+   },
+   {
+    "title": "Wikipedia (en): Tendon (Japanese cuisine)",
+    "url": "https://en.wikipedia.org/wiki/Tendon_%28Japanese_cuisine%29"
+   }
+  ]
+ },
+ "kaisendon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 海鮮丼",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B5%B7%E9%AE%AE%E4%B8%BC"
+   }
+  ]
+ },
+ "unadon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 鰻丼",
+    "url": "https://ja.wikipedia.org/wiki/%E9%B0%BB%E4%B8%BC"
+   },
+   {
+    "title": "Wikipedia (en): Unadon",
+    "url": "https://en.wikipedia.org/wiki/Unadon"
+   }
+  ]
+ },
+ "tekkadon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 鉄火丼",
+    "url": "https://ja.wikipedia.org/wiki/%E9%89%84%E7%81%AB%E4%B8%BC"
+   },
+   {
+    "title": "Wikipedia (en): Tekkadon",
+    "url": "https://en.wikipedia.org/wiki/Tekkadon"
+   }
+  ]
+ },
+ "butadon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 豚丼",
+    "url": "https://ja.wikipedia.org/wiki/%E8%B1%9A%E4%B8%BC"
+   },
+   {
+    "title": "Wikipedia (en): Butadon",
+    "url": "https://en.wikipedia.org/wiki/Butadon"
+   }
+  ]
+ },
+ "tkg": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 卵かけご飯",
+    "url": "https://ja.wikipedia.org/wiki/%E5%8D%B5%E3%81%8B%E3%81%91%E3%81%94%E9%A3%AF"
+   },
+   {
+    "title": "Wikipedia (en): Tamago kake gohan",
+    "url": "https://en.wikipedia.org/wiki/Tamago_kake_gohan"
+   }
+  ]
+ },
+ "tsukemen": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): つけ麺",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A4%E3%81%91%E9%BA%BA"
+   },
+   {
+    "title": "Wikipedia (en): Tsukemen",
+    "url": "https://en.wikipedia.org/wiki/Tsukemen"
+   }
+  ]
+ },
+ "tantanmen": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 担担麺",
+    "url": "https://ja.wikipedia.org/wiki/%E6%8B%85%E6%8B%85%E9%BA%BA"
+   },
+   {
+    "title": "Wikipedia (en): Dandan noodles",
+    "url": "https://en.wikipedia.org/wiki/Dandan_noodles"
+   }
+  ]
+ },
+ "miso_ramen": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 味噌ラーメン",
+    "url": "https://ja.wikipedia.org/wiki/%E5%91%B3%E5%99%8C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3"
+   }
+  ]
+ },
+ "tonkotsu_ramen": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ラーメン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Ramen",
+    "url": "https://en.wikipedia.org/wiki/Ramen"
+   }
+  ]
+ },
+ "tempura_soba": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 蕎麦",
+    "url": "https://ja.wikipedia.org/wiki/%E8%95%8E%E9%BA%A6"
+   },
+   {
+    "title": "Wikipedia (en): Soba",
+    "url": "https://en.wikipedia.org/wiki/Soba"
+   }
+  ]
+ },
+ "tanuki_soba": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): たぬき (麺類)",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%9F%E3%81%AC%E3%81%8D_%28%E9%BA%BA%E9%A1%9E%29"
+   }
+  ]
+ },
+ "curry_udon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): カレーうどん",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AC%E3%83%BC%E3%81%86%E3%81%A9%E3%82%93"
+   }
+  ]
+ },
+ "nabeyaki_udon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 鍋焼きうどん",
+    "url": "https://ja.wikipedia.org/wiki/%E9%8D%8B%E7%84%BC%E3%81%8D%E3%81%86%E3%81%A9%E3%82%93"
+   }
+  ]
+ },
+ "yaki_udon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 焼きうどん",
+    "url": "https://ja.wikipedia.org/wiki/%E7%84%BC%E3%81%8D%E3%81%86%E3%81%A9%E3%82%93"
+   },
+   {
+    "title": "Wikipedia (en): Yaki udon",
+    "url": "https://en.wikipedia.org/wiki/Yaki_udon"
+   }
+  ]
+ },
+ "tebasaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 鶏肉",
+    "url": "https://ja.wikipedia.org/wiki/%E9%B6%8F%E8%82%89"
+   },
+   {
+    "title": "Wikipedia (en): Chicken as food",
+    "url": "https://en.wikipedia.org/wiki/Chicken_as_food"
+   }
+  ]
+ },
+ "tsukune": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): つくね",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A4%E3%81%8F%E3%81%AD"
+   },
+   {
+    "title": "Wikipedia (en): Tsukune",
+    "url": "https://en.wikipedia.org/wiki/Tsukune"
+   }
+  ]
+ },
+ "chikuzenni": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): がめ煮",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8C%E3%82%81%E7%85%AE"
+   },
+   {
+    "title": "Wikipedia (en): Chikuzenni",
+    "url": "https://en.wikipedia.org/wiki/Chikuzenni"
+   }
+  ]
+ },
+ "buri_daikon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ぶり大根",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%B6%E3%82%8A%E5%A4%A7%E6%A0%B9"
+   }
+  ]
+ },
+ "sashimi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 刺身",
+    "url": "https://ja.wikipedia.org/wiki/%E5%88%BA%E8%BA%AB"
+   },
+   {
+    "title": "Wikipedia (en): Sashimi",
+    "url": "https://en.wikipedia.org/wiki/Sashimi"
+   }
+  ]
+ },
+ "katsuo_tataki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 鰹のタタキ",
+    "url": "https://ja.wikipedia.org/wiki/%E9%B0%B9%E3%81%AE%E3%82%BF%E3%82%BF%E3%82%AD"
+   }
+  ]
+ },
+ "ebi_fry": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): エビフライ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%93%E3%83%95%E3%83%A9%E3%82%A4"
+   }
+  ]
+ },
+ "menchi_katsu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): メンチカツ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%B3%E3%83%81%E3%82%AB%E3%83%84"
+   },
+   {
+    "title": "Wikipedia (en): Menchi-katsu",
+    "url": "https://en.wikipedia.org/wiki/Menchi-katsu"
+   }
+  ]
+ },
+ "mabo_dofu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 麻婆豆腐",
+    "url": "https://ja.wikipedia.org/wiki/%E9%BA%BB%E5%A9%86%E8%B1%86%E8%85%90"
+   },
+   {
+    "title": "Wikipedia (en): Mapo tofu",
+    "url": "https://en.wikipedia.org/wiki/Mapo_tofu"
+   }
+  ]
+ },
+ "ebi_chili": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): エビチリ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%A8%E3%83%93%E3%83%81%E3%83%AA"
+   },
+   {
+    "title": "Wikipedia (en): Chili shrimp",
+    "url": "https://en.wikipedia.org/wiki/Chili_shrimp"
+   }
+  ]
+ },
+ "chahan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): チャーハン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%A3%E3%83%BC%E3%83%8F%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Chahan (dish)",
+    "url": "https://en.wikipedia.org/wiki/Chahan_%28dish%29"
+   }
+  ]
+ },
+ "tenshinhan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 天津飯",
+    "url": "https://ja.wikipedia.org/wiki/%E5%A4%A9%E6%B4%A5%E9%A3%AF"
+   },
+   {
+    "title": "Wikipedia (en): Tenshindon",
+    "url": "https://en.wikipedia.org/wiki/Tenshindon"
+   }
+  ]
+ },
+ "nikuman": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 中華まん",
+    "url": "https://ja.wikipedia.org/wiki/%E4%B8%AD%E8%8F%AF%E3%81%BE%E3%82%93"
+   },
+   {
+    "title": "Wikipedia (en): Nikuman",
+    "url": "https://en.wikipedia.org/wiki/Nikuman"
+   }
+  ]
+ },
+ "chanko": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ちゃんこ鍋",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%83%E3%82%93%E3%81%93%E9%8D%8B"
+   },
+   {
+    "title": "Wikipedia (en): Chankonabe",
+    "url": "https://en.wikipedia.org/wiki/Chankonabe"
+   }
+  ]
+ },
+ "monjayaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): もんじゃ焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%82%E3%82%93%E3%81%98%E3%82%83%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Monjayaki",
+    "url": "https://en.wikipedia.org/wiki/Monjayaki"
+   }
+  ]
+ },
+ "temaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 巻き寿司",
+    "url": "https://ja.wikipedia.org/wiki/%E5%B7%BB%E3%81%8D%E5%AF%BF%E5%8F%B8"
+   },
+   {
+    "title": "Wikipedia (en): Makizushi",
+    "url": "https://en.wikipedia.org/wiki/Makizushi"
+   }
+  ]
+ },
+ "zosui": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 雑炊",
+    "url": "https://ja.wikipedia.org/wiki/%E9%9B%91%E7%82%8A"
+   },
+   {
+    "title": "Wikipedia (en): Zosui",
+    "url": "https://en.wikipedia.org/wiki/Zosui"
+   }
+  ]
+ },
+ "edamame": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 枝豆",
+    "url": "https://ja.wikipedia.org/wiki/%E6%9E%9D%E8%B1%86"
+   },
+   {
+    "title": "Wikipedia (en): Edamame",
+    "url": "https://en.wikipedia.org/wiki/Edamame"
+   }
+  ]
+ },
+ "potato_salad": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ポテトサラダ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9D%E3%83%86%E3%83%88%E3%82%B5%E3%83%A9%E3%83%80"
+   },
+   {
+    "title": "Wikipedia (en): Potato salad",
+    "url": "https://en.wikipedia.org/wiki/Potato_salad"
+   }
+  ]
+ },
+ "napolitan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ナポリタン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%8A%E3%83%9D%E3%83%AA%E3%82%BF%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Naporitan",
+    "url": "https://en.wikipedia.org/wiki/Naporitan"
+   }
+  ]
+ },
+ "hayashi_rice": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ハヤシライス",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%A4%E3%82%B7%E3%83%A9%E3%82%A4%E3%82%B9"
+   },
+   {
+    "title": "Wikipedia (en): Hayashi rice",
+    "url": "https://en.wikipedia.org/wiki/Hayashi_rice"
+   }
+  ]
+ },
+ "katsu_sando": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): カツサンド",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%84%E3%82%B5%E3%83%B3%E3%83%89"
+   },
+   {
+    "title": "Wikipedia (en): Katsu-sando",
+    "url": "https://en.wikipedia.org/wiki/Katsu-sando"
+   }
+  ]
+ },
+ "kakiage": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): かき揚げ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8B%E3%81%8D%E6%8F%9A%E3%81%92"
+   },
+   {
+    "title": "Wikipedia (en): Kakiage",
+    "url": "https://en.wikipedia.org/wiki/Kakiage"
+   }
+  ]
+ },
+ "okinawa_soba": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 沖縄そば",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B2%96%E7%B8%84%E3%81%9D%E3%81%B0"
+   },
+   {
+    "title": "Wikipedia (en): Okinawa soba",
+    "url": "https://en.wikipedia.org/wiki/Okinawa_soba"
+   }
+  ]
+ },
+ "taco_rice": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): タコライス",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%BF%E3%82%B3%E3%83%A9%E3%82%A4%E3%82%B9"
+   },
+   {
+    "title": "Wikipedia (en): Taco rice",
+    "url": "https://en.wikipedia.org/wiki/Taco_rice"
+   }
+  ]
+ },
+ "onsen_tamago": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 温泉卵",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B8%A9%E6%B3%89%E5%8D%B5"
+   },
+   {
+    "title": "Wikipedia (en): Onsen tamago",
+    "url": "https://en.wikipedia.org/wiki/Onsen_tamago"
+   }
+  ]
+ },
+ "hiroshima_okonomiyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): お好み焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Okonomiyaki",
+    "url": "https://en.wikipedia.org/wiki/Okonomiyaki"
+   }
+  ]
+ },
+ "champon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ちゃんぽん",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%83%E3%82%93%E3%81%BD%E3%82%93"
+   },
+   {
+    "title": "Wikipedia (en): Champon",
+    "url": "https://en.wikipedia.org/wiki/Champon"
+   }
+  ]
+ },
+ "oyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): おやき",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8A%E3%82%84%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Oyaki",
+    "url": "https://en.wikipedia.org/wiki/Oyaki"
+   }
+  ]
+ },
+ "mame_daifuku": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 大福",
+    "url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E7%A6%8F"
+   },
+   {
+    "title": "Wikipedia (en): Daifuku",
+    "url": "https://en.wikipedia.org/wiki/Daifuku"
+   }
+  ]
+ },
+ "tsubuan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 小豆餡",
+    "url": "https://ja.wikipedia.org/wiki/%E5%B0%8F%E8%B1%86%E9%A4%A1"
+   },
+   {
+    "title": "Wikipedia (en): Red bean paste",
+    "url": "https://en.wikipedia.org/wiki/Red_bean_paste"
+   }
+  ]
+ },
+ "zenzai": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ぜんざい",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%9C%E3%82%93%E3%81%96%E3%81%84"
+   }
+  ]
+ },
+ "goheimochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 五平餅",
+    "url": "https://ja.wikipedia.org/wiki/%E4%BA%94%E5%B9%B3%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Goheimochi",
+    "url": "https://en.wikipedia.org/wiki/Goheimochi"
+   }
+  ]
+ },
+ "chimaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ちまき",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%81%BE%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Zongzi",
+    "url": "https://en.wikipedia.org/wiki/Zongzi"
+   }
+  ]
+ },
+ "sasa_dango": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 笹団子",
+    "url": "https://ja.wikipedia.org/wiki/%E7%AC%B9%E5%9B%A3%E5%AD%90"
+   }
+  ]
+ },
+ "tsukimi_dango": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 団子",
+    "url": "https://ja.wikipedia.org/wiki/%E5%9B%A3%E5%AD%90"
+   },
+   {
+    "title": "Wikipedia (en): Dango",
+    "url": "https://en.wikipedia.org/wiki/Dango"
+   }
+  ]
+ },
+ "hishi_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 菱餅",
+    "url": "https://ja.wikipedia.org/wiki/%E8%8F%B1%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Hishi mochi",
+    "url": "https://en.wikipedia.org/wiki/Hishi_mochi"
+   }
+  ]
+ },
+ "kuzukiri": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 葛切り",
+    "url": "https://ja.wikipedia.org/wiki/%E8%91%9B%E5%88%87%E3%82%8A"
+   }
+  ]
+ },
+ "kuromitsu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 黒砂糖",
+    "url": "https://ja.wikipedia.org/wiki/%E9%BB%92%E7%A0%82%E7%B3%96"
+   }
+  ]
+ },
+ "mitsumame": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): みつまめ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%BF%E3%81%A4%E3%81%BE%E3%82%81"
+   },
+   {
+    "title": "Wikipedia (en): Mitsumame",
+    "url": "https://en.wikipedia.org/wiki/Mitsumame"
+   }
+  ]
+ },
+ "uji_kintoki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): かき氷",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8B%E3%81%8D%E6%B0%B7"
+   },
+   {
+    "title": "Wikipedia (en): Kakigōri",
+    "url": "https://en.wikipedia.org/wiki/Kakig%C5%8Dri"
+   }
+  ]
+ },
+ "amanatto": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 甘納豆",
+    "url": "https://ja.wikipedia.org/wiki/%E7%94%98%E7%B4%8D%E8%B1%86"
+   },
+   {
+    "title": "Wikipedia (en): Amanattō",
+    "url": "https://en.wikipedia.org/wiki/Amanatt%C5%8D"
+   }
+  ]
+ },
+ "kuromame": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 黒豆",
+    "url": "https://ja.wikipedia.org/wiki/%E9%BB%92%E8%B1%86"
+   }
+  ]
+ },
+ "kuri_manju": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 栗饅頭",
+    "url": "https://ja.wikipedia.org/wiki/%E6%A0%97%E9%A5%85%E9%A0%AD"
+   }
+  ]
+ },
+ "onsen_manju": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 温泉饅頭",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B8%A9%E6%B3%89%E9%A5%85%E9%A0%AD"
+   }
+  ]
+ },
+ "mizu_manju": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 水まんじゅう",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B0%B4%E3%81%BE%E3%82%93%E3%81%98%E3%82%85%E3%81%86"
+   }
+  ]
+ },
+ "ningyoyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 人形焼",
+    "url": "https://ja.wikipedia.org/wiki/%E4%BA%BA%E5%BD%A2%E7%84%BC"
+   }
+  ]
+ },
+ "suama": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): すあま",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%82%E3%81%BE"
+   },
+   {
+    "title": "Wikipedia (en): Suama",
+    "url": "https://en.wikipedia.org/wiki/Suama"
+   }
+  ]
+ },
+ "habutae_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 羽二重餅",
+    "url": "https://ja.wikipedia.org/wiki/%E7%BE%BD%E4%BA%8C%E9%87%8D%E9%A4%85"
+   }
+  ]
+ },
+ "hanabira_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 菱葩餅",
+    "url": "https://ja.wikipedia.org/wiki/%E8%8F%B1%E8%91%A9%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Hanabiramochi",
+    "url": "https://en.wikipedia.org/wiki/Hanabiramochi"
+   }
+  ]
+ },
+ "rakugan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 落雁",
+    "url": "https://ja.wikipedia.org/wiki/%E8%90%BD%E9%9B%81"
+   }
+  ]
+ },
+ "wasanbon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 和三盆",
+    "url": "https://ja.wikipedia.org/wiki/%E5%92%8C%E4%B8%89%E7%9B%86"
+   },
+   {
+    "title": "Wikipedia (en): Wasanbon",
+    "url": "https://en.wikipedia.org/wiki/Wasanbon"
+   }
+  ]
+ },
+ "konpeito": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 金平糖",
+    "url": "https://ja.wikipedia.org/wiki/%E9%87%91%E5%B9%B3%E7%B3%96"
+   },
+   {
+    "title": "Wikipedia (en): Konpeitō",
+    "url": "https://en.wikipedia.org/wiki/Konpeit%C5%8D"
+   }
+  ]
+ },
+ "bekko_ame": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 鼈甲飴",
+    "url": "https://ja.wikipedia.org/wiki/%E9%BC%88%E7%94%B2%E9%A3%B4"
+   },
+   {
+    "title": "Wikipedia (en): Bekko candy",
+    "url": "https://en.wikipedia.org/wiki/Bekko_candy"
+   }
+  ]
+ },
+ "kaminari_okoshi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 雷おこし",
+    "url": "https://ja.wikipedia.org/wiki/%E9%9B%B7%E3%81%8A%E3%81%93%E3%81%97"
+   }
+  ]
+ },
+ "yaki_yatsuhashi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 八ツ橋",
+    "url": "https://ja.wikipedia.org/wiki/%E5%85%AB%E3%83%84%E6%A9%8B"
+   },
+   {
+    "title": "Wikipedia (en): Yatsuhashi",
+    "url": "https://en.wikipedia.org/wiki/Yatsuhashi"
+   }
+  ]
+ },
+ "maru_boro": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 丸ぼうろ",
+    "url": "https://ja.wikipedia.org/wiki/%E4%B8%B8%E3%81%BC%E3%81%86%E3%82%8D"
+   }
+  ]
+ },
+ "hoshigaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 干し柿",
+    "url": "https://ja.wikipedia.org/wiki/%E5%B9%B2%E3%81%97%E6%9F%BF"
+   },
+   {
+    "title": "Wikipedia (en): Dried persimmon",
+    "url": "https://en.wikipedia.org/wiki/Dried_persimmon"
+   }
+  ]
+ },
+ "hoshi_imo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 干しいも",
+    "url": "https://ja.wikipedia.org/wiki/%E5%B9%B2%E3%81%97%E3%81%84%E3%82%82"
+   },
+   {
+    "title": "Wikipedia (en): Hoshi-imo",
+    "url": "https://en.wikipedia.org/wiki/Hoshi-imo"
+   }
+  ]
+ },
+ "datemaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 伊達巻",
+    "url": "https://ja.wikipedia.org/wiki/%E4%BC%8A%E9%81%94%E5%B7%BB"
+   }
+  ]
+ },
+ "amazake": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 甘酒",
+    "url": "https://ja.wikipedia.org/wiki/%E7%94%98%E9%85%92"
+   },
+   {
+    "title": "Wikipedia (en): Amazake",
+    "url": "https://en.wikipedia.org/wiki/Amazake"
+   }
+  ]
+ },
+ "shingen_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 信玄餅",
+    "url": "https://ja.wikipedia.org/wiki/%E4%BF%A1%E7%8E%84%E9%A4%85"
+   }
+  ]
+ },
+ "kinako_bo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): きなこ棒",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8D%E3%81%AA%E3%81%93%E6%A3%92"
+   }
+  ]
+ },
+ "choco_banana": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): チョコバナナ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%A7%E3%82%B3%E3%83%90%E3%83%8A%E3%83%8A"
+   }
+  ]
+ },
+ "nama_choco": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 生チョコレート",
+    "url": "https://ja.wikipedia.org/wiki/%E7%94%9F%E3%83%81%E3%83%A7%E3%82%B3%E3%83%AC%E3%83%BC%E3%83%88"
+   }
+  ]
+ },
+ "hotcake": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ホットケーキ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%83%E3%83%88%E3%82%B1%E3%83%BC%E3%82%AD"
+   },
+   {
+    "title": "Wikipedia (en): Pancake",
+    "url": "https://en.wikipedia.org/wiki/Pancake"
+   }
+  ]
+ },
+ "cream_pan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): クリームパン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0%E3%83%91%E3%83%B3"
+   }
+  ]
+ },
+ "choco_cornet": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): コロネ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%AD%E3%83%8D"
+   },
+   {
+    "title": "Wikipedia (en): Corone (bread)",
+    "url": "https://en.wikipedia.org/wiki/Corone_%28bread%29"
+   }
+  ]
+ },
+ "mushipan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 蒸しパン",
+    "url": "https://ja.wikipedia.org/wiki/%E8%92%B8%E3%81%97%E3%83%91%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Steamed bread",
+    "url": "https://en.wikipedia.org/wiki/Steamed_bread"
+   }
+  ]
+ },
+ "cream_puff": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): シュークリーム",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%A5%E3%83%BC%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0"
+   },
+   {
+    "title": "Wikipedia (en): Cream puff",
+    "url": "https://en.wikipedia.org/wiki/Cream_puff"
+   }
+  ]
+ },
+ "parfait": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): パフェ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%91%E3%83%95%E3%82%A7"
+   },
+   {
+    "title": "Wikipedia (en): Parfait",
+    "url": "https://en.wikipedia.org/wiki/Parfait"
+   }
+  ]
+ },
+ "purin_a_la_mode": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): プリンアラモード",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AA%E3%83%B3%E3%82%A2%E3%83%A9%E3%83%A2%E3%83%BC%E3%83%89"
+   }
+  ]
+ },
+ "baumkuchen": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): バウムクーヘン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%90%E3%82%A6%E3%83%A0%E3%82%AF%E3%83%BC%E3%83%98%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Baumkuchen",
+    "url": "https://en.wikipedia.org/wiki/Baumkuchen"
+   }
+  ]
+ },
+ "natto": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 納豆",
+    "url": "https://ja.wikipedia.org/wiki/%E7%B4%8D%E8%B1%86"
+   },
+   {
+    "title": "Wikipedia (en): Natto",
+    "url": "https://en.wikipedia.org/wiki/Natto"
+   }
+  ]
+ },
+ "sanma": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): サンマ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%B3%E3%83%9E"
+   },
+   {
+    "title": "Wikipedia (en): Pacific saury",
+    "url": "https://en.wikipedia.org/wiki/Pacific_saury"
+   }
+  ]
+ },
+ "jingisukan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ジンギスカン (料理)",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B8%E3%83%B3%E3%82%AE%E3%82%B9%E3%82%AB%E3%83%B3_%28%E6%96%99%E7%90%86%29"
+   },
+   {
+    "title": "Wikipedia (en): Jingisukan",
+    "url": "https://en.wikipedia.org/wiki/Jingisukan"
+   }
+  ]
+ },
+ "nasu_dengaku": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 田楽",
+    "url": "https://ja.wikipedia.org/wiki/%E7%94%B0%E6%A5%BD"
+   },
+   {
+    "title": "Wikipedia (en): Dengaku",
+    "url": "https://en.wikipedia.org/wiki/Dengaku"
+   }
+  ]
+ },
+ "kabocha_nimono": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 煮物",
+    "url": "https://ja.wikipedia.org/wiki/%E7%85%AE%E7%89%A9"
+   },
+   {
+    "title": "Wikipedia (en): Nimono",
+    "url": "https://en.wikipedia.org/wiki/Nimono"
+   }
+  ]
+ },
+ "kinako_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): きな粉",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8D%E3%81%AA%E7%B2%89"
+   },
+   {
+    "title": "Wikipedia (en): Kinako",
+    "url": "https://en.wikipedia.org/wiki/Kinako"
+   }
+  ]
+ },
+ "kibi_dango": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 吉備団子",
+    "url": "https://ja.wikipedia.org/wiki/%E5%90%89%E5%82%99%E5%9B%A3%E5%AD%90"
+   },
+   {
+    "title": "Wikipedia (en): Kibi dango (Okayama)",
+    "url": "https://en.wikipedia.org/wiki/Kibi_dango_%28Okayama%29"
+   }
+  ]
+ },
+ "age_manju": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 饅頭",
+    "url": "https://ja.wikipedia.org/wiki/%E9%A5%85%E9%A0%AD"
+   },
+   {
+    "title": "Wikipedia (en): Manjū",
+    "url": "https://en.wikipedia.org/wiki/Manj%C5%AB"
+   }
+  ]
+ },
+ "karinto_manju": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): かりんとう",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8B%E3%82%8A%E3%82%93%E3%81%A8%E3%81%86"
+   },
+   {
+    "title": "Wikipedia (en): Karintō",
+    "url": "https://en.wikipedia.org/wiki/Karint%C5%8D"
+   }
+  ]
+ },
+ "souffle_pancake": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ホットケーキ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%9B%E3%83%83%E3%83%88%E3%82%B1%E3%83%BC%E3%82%AD"
+   },
+   {
+    "title": "Wikipedia (en): Pancake",
+    "url": "https://en.wikipedia.org/wiki/Pancake"
+   }
+  ]
+ },
+ "cheese_tart": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): チーズケーキ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%BC%E3%82%BA%E3%82%B1%E3%83%BC%E3%82%AD"
+   },
+   {
+    "title": "Wikipedia (en): Cheesecake",
+    "url": "https://en.wikipedia.org/wiki/Cheesecake"
+   }
+  ]
  }
 }

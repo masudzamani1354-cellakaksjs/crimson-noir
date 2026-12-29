@@ -26,6 +26,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Adas_polo.JPG",
   "thumb": "assets/cooking/adas_polo.webp"
  },
+ "age_manju": {
+  "author": "Komoro no kaze",
+  "file": "File:揚げまんじゅう 亀や 02.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/%E6%8F%9A%E3%81%92%E3%81%BE%E3%82%93%E3%81%98%E3%82%85%E3%81%86_%E4%BA%80%E3%82%84_02.jpg/960px-%E6%8F%9A%E3%81%92%E3%81%BE%E3%82%93%E3%81%98%E3%82%85%E3%81%86_%E4%BA%80%E3%82%84_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%8F%9A%E3%81%92%E3%81%BE%E3%82%93%E3%81%98%E3%82%85%E3%81%86_%E4%BA%80%E3%82%84_02.jpg",
+  "thumb": "assets/cooking/age_manju.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
  "agedashi_tofu": {
   "author": "HungryHuy",
   "file": "File:Agedashi tofu, fried tofu with broth.jpg",
@@ -45,6 +54,24 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chicken_kebab_with_cherry_rice_and_tomato.jpg",
   "thumb": "assets/cooking/albaloo_polo.webp"
+ },
+ "amanatto": {
+  "author": "毒島みるく",
+  "file": "File:Denroku Amanatto variants.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Denroku_Amanatto_variants.jpg/960px-Denroku_Amanatto_variants.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Denroku_Amanatto_variants.jpg",
+  "thumb": "assets/cooking/amanatto.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "amazake": {
+  "author": "Syced",
+  "file": "File:Yuzu amazake.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Yuzu_amazake.jpg/960px-Yuzu_amazake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yuzu_amazake.jpg",
+  "thumb": "assets/cooking/amazake.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "anmitsu": {
   "author": "akira yamada from Yokohama (横浜市中区伊勢佐木町 - Isezakicho)",
@@ -173,6 +200,24 @@
   "page": "https://commons.wikimedia.org/wiki/File:Wiki_loves_folklore_2025_in_Hamburg.jpeg",
   "thumb": "assets/cooking/bastani.webp"
  },
+ "baumkuchen": {
+  "author": "katorisi",
+  "file": "File:Baumkuchen,dresden,Deutschland.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Baumkuchen%2Cdresden%2CDeutschland.JPG/960px-Baumkuchen%2Cdresden%2CDeutschland.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Baumkuchen,dresden,Deutschland.JPG",
+  "thumb": "assets/cooking/baumkuchen.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "bekko_ame": {
+  "author": "Miyuki Meinaka",
+  "file": "File:Bekko Ame 2.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Bekko_Ame_2.jpg/960px-Bekko_Ame_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Bekko_Ame_2.jpg",
+  "thumb": "assets/cooking/bekko_ame.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "beryani": {
   "author": "Mardetanha",
   "file": "File:Isfahan in june 2019 by Mardetanha (62) result.jpg",
@@ -190,6 +235,24 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Bouranee.png",
   "thumb": "assets/cooking/borani.webp"
+ },
+ "buri_daikon": {
+  "author": "pelican from Tokyo, Japan",
+  "file": "File:Deep cooked yellow tail and raddish in Japanese style (6272259366).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Deep_cooked_yellow_tail_and_raddish_in_Japanese_style_%286272259366%29.jpg/960px-Deep_cooked_yellow_tail_and_raddish_in_Japanese_style_%286272259366%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Deep_cooked_yellow_tail_and_raddish_in_Japanese_style_(6272259366).jpg",
+  "thumb": "assets/cooking/buri_daikon.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ "butadon": {
+  "author": "くろふね",
+  "file": "File:豚丼(大)（豚大学ららぽーとTOKYO-BAY校舎）20231112-P1033395.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/%E8%B1%9A%E4%B8%BC%28%E5%A4%A7%29%EF%BC%88%E8%B1%9A%E5%A4%A7%E5%AD%A6%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8TOKYO-BAY%E6%A0%A1%E8%88%8E%EF%BC%8920231112-P1033395.jpg/960px-%E8%B1%9A%E4%B8%BC%28%E5%A4%A7%29%EF%BC%88%E8%B1%9A%E5%A4%A7%E5%AD%A6%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8TOKYO-BAY%E6%A0%A1%E8%88%8E%EF%BC%8920231112-P1033395.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E8%B1%9A%E4%B8%BC(%E5%A4%A7)%EF%BC%88%E8%B1%9A%E5%A4%A7%E5%AD%A6%E3%82%89%E3%82%89%E3%81%BD%E3%83%BC%E3%81%A8TOKYO-BAY%E6%A0%A1%E8%88%8E%EF%BC%8920231112-P1033395.jpg",
+  "thumb": "assets/cooking/butadon.webp",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
  },
  "cake_yazdi": {
   "author": "Lovely770",
@@ -209,6 +272,32 @@
   "page": "https://commons.wikimedia.org/wiki/File:Castella_001.jpg",
   "thumb": "assets/cooking/castella.webp"
  },
+ "chahan": {
+  "author": "No machine-readable author provided. Kici assumed (based on copyright claims).",
+  "file": "File:Fried rice Japan.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Fried_rice_Japan.jpg/960px-Fried_rice_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Fried_rice_Japan.jpg",
+  "thumb": "assets/cooking/chahan.webp"
+ },
+ "champon": {
+  "author": "毒島みるく",
+  "file": "File:Nagasaki Champon of Ringer Hut.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Nagasaki_Champon_of_Ringer_Hut.jpg/960px-Nagasaki_Champon_of_Ringer_Hut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nagasaki_Champon_of_Ringer_Hut.jpg",
+  "thumb": "assets/cooking/champon.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "chanko": {
+  "author": "Jtesla16",
+  "file": "File:Chanko.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chanko.JPG/960px-Chanko.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chanko.JPG",
+  "thumb": "assets/cooking/chanko.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
  "chawanmushi": {
   "author": "納豆君 from Honolulu, Hawaii (map)",
   "file": "File:Chawan Mushi in Honolulu, Hawaii.jpg",
@@ -217,6 +306,15 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chawan_Mushi_in_Honolulu,_Hawaii.jpg",
   "thumb": "assets/cooking/chawanmushi.webp"
+ },
+ "cheese_tart": {
+  "author": "OKJaguar",
+  "file": "File:Freshly baked cheese tarts at Sendai Station.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Freshly_baked_cheese_tarts_at_Sendai_Station.jpg/960px-Freshly_baked_cheese_tarts_at_Sendai_Station.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Freshly_baked_cheese_tarts_at_Sendai_Station.jpg",
+  "thumb": "assets/cooking/cheese_tart.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "chelow": {
   "author": "Roozitaa",
@@ -236,6 +334,24 @@
   "page": "https://commons.wikimedia.org/wiki/File:%E6%9D%B1%E4%BA%AC%E3%81%AE%E5%AE%AE%E5%B4%8E%E6%96%99%E7%90%86%E5%B0%82%E9%96%80%E5%BA%97%E3%81%A7%E3%83%81%E3%82%AD%E3%83%B3%E5%8D%97%E8%9B%AE.jpg",
   "thumb": "assets/cooking/chicken_nanban.webp"
  },
+ "chikuzenni": {
+  "author": "南無観自在",
+  "file": "File:がめ煮（筑前煮）P1010424.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/%E3%81%8C%E3%82%81%E7%85%AE%EF%BC%88%E7%AD%91%E5%89%8D%E7%85%AE%EF%BC%89P1010424.jpg/960px-%E3%81%8C%E3%82%81%E7%85%AE%EF%BC%88%E7%AD%91%E5%89%8D%E7%85%AE%EF%BC%89P1010424.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%81%8C%E3%82%81%E7%85%AE%EF%BC%88%E7%AD%91%E5%89%8D%E7%85%AE%EF%BC%89P1010424.jpg",
+  "thumb": "assets/cooking/chikuzenni.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "chimaki": {
+  "author": "Ocdp",
+  "file": "File:Chimaki 002.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Chimaki_002.jpg/960px-Chimaki_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chimaki_002.jpg",
+  "thumb": "assets/cooking/chimaki.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
  "chinsuko": {
   "author": "Kkkdc",
   "file": "File:Chinsuko.jpg",
@@ -254,6 +370,26 @@
   "page": "https://commons.wikimedia.org/wiki/File:%E9%B3%B4%E9%96%80%E3%81%86%E3%81%A9%E3%82%93_%E3%82%82%E3%82%8A%E3%83%BB%E3%81%A1%E3%82%89%E3%81%97%E5%AF%BF%E5%8F%B8.jpg",
   "thumb": "assets/cooking/chirashi.webp"
  },
+ "choco_banana": {
+  "author": "Kyu3a",
+  "file": "File:ファミマの冷凍チョコバナナ - 4.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/%E3%83%95%E3%82%A1%E3%83%9F%E3%83%9E%E3%81%AE%E5%86%B7%E5%87%8D%E3%83%81%E3%83%A7%E3%82%B3%E3%83%90%E3%83%8A%E3%83%8A_-_4.jpg/960px-%E3%83%95%E3%82%A1%E3%83%9F%E3%83%9E%E3%81%AE%E5%86%B7%E5%87%8D%E3%83%81%E3%83%A7%E3%82%B3%E3%83%90%E3%83%8A%E3%83%8A_-_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%83%95%E3%82%A1%E3%83%9F%E3%83%9E%E3%81%AE%E5%86%B7%E5%87%8D%E3%83%81%E3%83%A7%E3%82%B3%E3%83%90%E3%83%8A%E3%83%8A_-_4.jpg",
+  "thumb": "assets/cooking/choco_banana.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "cx": 0.5,
+  "cy": 0.22
+ },
+ "choco_cornet": {
+  "author": "Tatsuo Yamashita from Tokyo, Japan",
+  "file": "File:チョココロネ.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/%E3%83%81%E3%83%A7%E3%82%B3%E3%82%B3%E3%83%AD%E3%83%8D.jpg/960px-%E3%83%81%E3%83%A7%E3%82%B3%E3%82%B3%E3%83%AD%E3%83%8D.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%83%81%E3%83%A7%E3%82%B3%E3%82%B3%E3%83%AD%E3%83%8D.jpg",
+  "thumb": "assets/cooking/choco_cornet.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
  "coffee_jelly": {
   "author": "Jason Lam",
   "file": "File:Coffee jelly.jpg",
@@ -262,6 +398,24 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Coffee_jelly.jpg",
   "thumb": "assets/cooking/coffee_jelly.webp"
+ },
+ "cream_pan": {
+  "author": "Ocdp",
+  "file": "File:Cream pan 001.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Cream_pan_001.jpg/960px-Cream_pan_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Cream_pan_001.jpg",
+  "thumb": "assets/cooking/cream_pan.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "cream_puff": {
+  "author": "The original uploader was Hykw-a4 at Japanese Wikipedia.",
+  "file": "File:Shu-cream.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/9/95/Shu-cream.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shu-cream.jpg",
+  "thumb": "assets/cooking/cream_puff.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "crepe": {
   "author": "Syced",
@@ -280,6 +434,15 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Beef_curry_rice_003.jpg",
   "thumb": "assets/cooking/curry_rice.webp"
+ },
+ "curry_udon": {
+  "author": "pelican from Tokyo, Japan",
+  "file": "File:Udon noodle in curry soup (4316164692).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Udon_noodle_in_curry_soup_%284316164692%29.jpg/960px-Udon_noodle_in_curry_soup_%284316164692%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Udon_noodle_in_curry_soup_(4316164692).jpg",
+  "thumb": "assets/cooking/curry_udon.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "daifuku": {
   "author": "Ocdp",
@@ -310,6 +473,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Danish_sweet_in_Iranian_style.jpg",
   "thumb": "assets/cooking/danmarki.webp"
  },
+ "datemaki": {
+  "author": "unknown",
+  "file": "File:Datemaki.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Datemaki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Datemaki.jpg",
+  "thumb": "assets/cooking/datemaki.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
  "dolmeh": {
   "author": "Mostafameraji",
   "file": "File:Cuisine of Iran آشپزی ایرانی 02- خوراک دولمه-دلمه.jpg",
@@ -327,6 +499,33 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Dorayaki_001_(3).jpg",
   "thumb": "assets/cooking/dorayaki.webp"
+ },
+ "ebi_chili": {
+  "author": "Thai Pham from Philadelphia, United States",
+  "file": "File:Ebi chili.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Ebi_chili.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ebi_chili.jpg",
+  "thumb": "assets/cooking/ebi_chili.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "ebi_fry": {
+  "author": "小太刀",
+  "file": "File:CdazziEbifurai1.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/5/59/CdazziEbifurai1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CdazziEbifurai1.jpg",
+  "thumb": "assets/cooking/ebi_fry.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "edamame": {
+  "author": "jark",
+  "file": "File:Edamame by jark.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Edamame_by_jark.jpg/960px-Edamame_by_jark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Edamame_by_jark.jpg",
+  "thumb": "assets/cooking/edamame.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "eshkeneh": {
   "author": "Rmashhadi",
@@ -420,6 +619,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:%D9%82%D8%B7%D8%A7%D8%A8_%DB%8C%D8%B2%D8%AF.jpg",
   "thumb": "assets/cooking/ghottab.webp"
  },
+ "goheimochi": {
+  "author": "No machine-readable author provided. 小太刀~commonswiki assumed (based on copyright claims).",
+  "file": "File:CodazziGoheimochi1.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/c/c5/CodazziGoheimochi1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:CodazziGoheimochi1.jpg",
+  "thumb": "assets/cooking/goheimochi.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
  "gomaae": {
   "author": "Ocdp",
   "file": "File:Spinach Goma-ae 001.jpg",
@@ -464,6 +672,15 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Gyuu-don_001.jpg",
   "thumb": "assets/cooking/gyudon.webp"
+ },
+ "habutae_mochi": {
+  "author": "Yasuhiro Kojima",
+  "file": "File:Habutaemochi.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Habutaemochi.JPG/960px-Habutaemochi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Habutaemochi.JPG",
+  "thumb": "assets/cooking/habutae_mochi.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "halim": {
   "author": "Niyumard",
@@ -510,6 +727,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Hamburg-Steak.jpg",
   "thumb": "assets/cooking/hambagu.webp"
  },
+ "hanabira_mochi": {
+  "author": "竹麦魚 at Japanese Wikipedia",
+  "file": "File:Hanabiramochi.JPG",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Hanabiramochi.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hanabiramochi.JPG",
+  "thumb": "assets/cooking/hanabira_mochi.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
  "hanami_dango": {
   "author": "Ocdp",
   "file": "File:Sanshoku Dango 001.jpg",
@@ -518,6 +744,33 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Sanshoku_Dango_001.jpg",
   "thumb": "assets/cooking/hanami_dango.webp"
+ },
+ "hayashi_rice": {
+  "author": "Hiratake at Japanese Wikipedia",
+  "file": "File:Hayashi rice.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Hayashi_rice.jpg/960px-Hayashi_rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hayashi_rice.jpg",
+  "thumb": "assets/cooking/hayashi_rice.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "hiroshima_okonomiyaki": {
+  "author": "EllieBellie25",
+  "file": "File:Prepared okonomiyaki in Hiroshima.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Prepared_okonomiyaki_in_Hiroshima.jpg/960px-Prepared_okonomiyaki_in_Hiroshima.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Prepared_okonomiyaki_in_Hiroshima.jpg",
+  "thumb": "assets/cooking/hiroshima_okonomiyaki.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "hishi_mochi": {
+  "author": "毒島みるく",
+  "file": "File:Hina-okoshi.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Hina-okoshi.jpg/960px-Hina-okoshi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hina-okoshi.jpg",
+  "thumb": "assets/cooking/hishi_mochi.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "hiyajiru": {
   "author": "Yamaguchi Yoshiaki from Japan",
@@ -545,6 +798,32 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Hiya-yakko_002.jpg",
   "thumb": "assets/cooking/hiyayakko.webp"
+ },
+ "hoshi_imo": {
+  "author": "Ocdp",
+  "file": "File:Hoshi-imo 001.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Hoshi-imo_001.jpg/960px-Hoshi-imo_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hoshi-imo_001.jpg",
+  "thumb": "assets/cooking/hoshi_imo.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "hoshigaki": {
+  "author": "Hyeon-Jeong Suk",
+  "file": "File:Gotgam (dried persimmon).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Gotgam_%28dried_persimmon%29.jpg/960px-Gotgam_%28dried_persimmon%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Gotgam_(dried_persimmon).jpg",
+  "thumb": "assets/cooking/hoshigaki.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "hotcake": {
+  "author": "カイロス",
+  "file": "File:Rokkatei Hotcake.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Rokkatei_Hotcake.JPG/960px-Rokkatei_Hotcake.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Rokkatei_Hotcake.JPG",
+  "thumb": "assets/cooking/hotcake.webp"
  },
  "hoto": {
   "author": "No machine-readable author provided. Jungle assumed (based on copyright claims).",
@@ -618,6 +897,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Souffl%C3%A9-style_cheesecake_001.jpg",
   "thumb": "assets/cooking/japanese_cheesecake.webp"
  },
+ "jingisukan": {
+  "author": "mdid",
+  "file": "File:Jingisukan at Asahi Beer Community Hall.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Jingisukan_at_Asahi_Beer_Community_Hall.jpg/960px-Jingisukan_at_Asahi_Beer_Community_Hall.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Jingisukan_at_Asahi_Beer_Community_Hall.jpg",
+  "thumb": "assets/cooking/jingisukan.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
  "joojeh": {
   "author": "Ninara",
   "file": "File:Chalus Road, Iran (53774343039).jpg",
@@ -645,6 +933,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kebab_torsh.jpg",
   "thumb": "assets/cooking/kabab_torsh.webp"
  },
+ "kabocha_nimono": {
+  "author": "Kentin",
+  "file": "File:Nimono of japanese pumpkin 2014.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Nimono_of_japanese_pumpkin_2014.jpg/960px-Nimono_of_japanese_pumpkin_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nimono_of_japanese_pumpkin_2014.jpg",
+  "thumb": "assets/cooking/kabocha_nimono.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "kachi": {
   "author": "Marcuscalabresus",
   "cx": 0.5,
@@ -656,6 +953,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:K%C4%81chi_iraniano.jpg",
   "thumb": "assets/cooking/kachi.webp"
  },
+ "kaisendon": {
+  "author": "くろふね",
+  "file": "File:海鮮丼（大乃家食堂・橋市地方卸売市場）20231125-P1033778.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/%E6%B5%B7%E9%AE%AE%E4%B8%BC%EF%BC%88%E5%A4%A7%E4%B9%83%E5%AE%B6%E9%A3%9F%E5%A0%82%E3%83%BB%E6%A9%8B%E5%B8%82%E5%9C%B0%E6%96%B9%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4%EF%BC%8920231125-P1033778.jpg/960px-%E6%B5%B7%E9%AE%AE%E4%B8%BC%EF%BC%88%E5%A4%A7%E4%B9%83%E5%AE%B6%E9%A3%9F%E5%A0%82%E3%83%BB%E6%A9%8B%E5%B8%82%E5%9C%B0%E6%96%B9%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4%EF%BC%8920231125-P1033778.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%B5%B7%E9%AE%AE%E4%B8%BC%EF%BC%88%E5%A4%A7%E4%B9%83%E5%AE%B6%E9%A3%9F%E5%A0%82%E3%83%BB%E6%A9%8B%E5%B8%82%E5%9C%B0%E6%96%B9%E5%8D%B8%E5%A3%B2%E5%B8%82%E5%A0%B4%EF%BC%8920231125-P1033778.jpg",
+  "thumb": "assets/cooking/kaisendon.webp",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
  "kake_udon": {
   "author": "Wide Awake!",
   "file": "File:Kake Udon and Spam omusubi from Marugame Udon (2024-06-11).jpg",
@@ -664,6 +970,15 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kake_Udon_and_Spam_omusubi_from_Marugame_Udon_(2024-06-11).jpg",
   "thumb": "assets/cooking/kake_udon.webp"
+ },
+ "kakiage": {
+  "author": "Lombroso",
+  "file": "File:Kakiage, at Marugame Seimen (2013.06.01).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Kakiage%2C_at_Marugame_Seimen_%282013.06.01%29.jpg/960px-Kakiage%2C_at_Marugame_Seimen_%282013.06.01%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kakiage,_at_Marugame_Seimen_(2013.06.01).jpg",
+  "thumb": "assets/cooking/kakiage.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "kakigori": {
   "author": "くろふね",
@@ -701,6 +1016,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Keledo%C5%9F_04.jpg",
   "thumb": "assets/cooking/kalleh_joosh.webp"
  },
+ "kaminari_okoshi": {
+  "author": "円周率３パーセント",
+  "file": "File:雷おこし 20250216 1920-3.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/%E9%9B%B7%E3%81%8A%E3%81%93%E3%81%97_20250216_1920-3.jpg/960px-%E9%9B%B7%E3%81%8A%E3%81%93%E3%81%97_20250216_1920-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E9%9B%B7%E3%81%8A%E3%81%93%E3%81%97_20250216_1920-3.jpg",
+  "thumb": "assets/cooking/kaminari_okoshi.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "karaage": {
   "author": "Ocdp",
   "file": "File:Chicken karaage 003.jpg",
@@ -718,6 +1042,14 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Karint%C5%8D_001.jpg",
   "thumb": "assets/cooking/karinto.webp"
+ },
+ "karinto_manju": {
+  "author": "zisk",
+  "file": "File:Carinto manjyu.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Carinto_manjyu.JPG/960px-Carinto_manjyu.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Carinto_manjyu.JPG",
+  "thumb": "assets/cooking/karinto_manju.webp"
  },
  "karukan": {
   "author": "Σ64",
@@ -746,6 +1078,23 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kashk_e_b%C4%81demj%C4%81n.JPG",
   "thumb": "assets/cooking/kashk_bademjan.webp"
  },
+ "katsu_curry": {
+  "author": "Ocdp",
+  "file": "File:Katsu-curry 002.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Katsu-curry_002.jpg/960px-Katsu-curry_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Katsu-curry_002.jpg",
+  "thumb": "assets/cooking/katsu_curry.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "katsu_sando": {
+  "author": "No machine-readable author provided. Fg2 assumed (based on copyright claims).",
+  "file": "File:KatsuSando6515.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/KatsuSando6515.jpg/960px-KatsuSando6515.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:KatsuSando6515.jpg",
+  "thumb": "assets/cooking/katsu_sando.webp"
+ },
  "katsudon": {
   "author": "Ocdp",
   "file": "File:Katsudon 001.jpg",
@@ -754,6 +1103,15 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Katsudon_001.jpg",
   "thumb": "assets/cooking/katsudon.webp"
+ },
+ "katsuo_tataki": {
+  "author": "ayustety from Tokyo, JAPAN",
+  "file": "File:KatsuoTataki.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/KatsuoTataki.jpg/960px-KatsuoTataki.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:KatsuoTataki.jpg",
+  "thumb": "assets/cooking/katsuo_tataki.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "kenchinjiru": {
   "author": "User:Kentin",
@@ -809,6 +1167,33 @@
   "page": "https://commons.wikimedia.org/wiki/File:Khoresht_mast.jpg",
   "thumb": "assets/cooking/khoresh_mast.webp"
  },
+ "kibi_dango": {
+  "author": "unknown",
+  "file": "File:Kibidango01.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Kibidango01.JPG/960px-Kibidango01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kibidango01.JPG",
+  "thumb": "assets/cooking/kibi_dango.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "kinako_bo": {
+  "author": "Ocdp",
+  "file": "File:Kinako-boh 001.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Kinako-boh_001.jpg/960px-Kinako-boh_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kinako-boh_001.jpg",
+  "thumb": "assets/cooking/kinako_bo.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "kinako_mochi": {
+  "author": "Syced",
+  "file": "File:Mochi with kinako and sauce.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Mochi_with_kinako_and_sauce.jpg/960px-Mochi_with_kinako_and_sauce.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mochi_with_kinako_and_sauce.jpg",
+  "thumb": "assets/cooking/kinako_mochi.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
  "kinpira": {
   "author": "yoppy",
   "file": "File:Kinpira 002.jpg",
@@ -862,6 +1247,15 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Komaj.JPG",
   "thumb": "assets/cooking/komaj.webp"
+ },
+ "konpeito": {
+  "author": "Midori",
+  "file": "File:Kompeito konpeito.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Kompeito_konpeito.JPG/960px-Kompeito_konpeito.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kompeito_konpeito.JPG",
+  "thumb": "assets/cooking/konpeito.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "koobideh": {
   "author": "User:همان",
@@ -926,6 +1320,33 @@
   "page": "https://commons.wikimedia.org/wiki/File:Kurikinton_001.jpg",
   "thumb": "assets/cooking/kuri_kinton.webp"
  },
+ "kuri_manju": {
+  "author": "毒島みるく",
+  "file": "File:Kuri manju of Horaiya (2).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Kuri_manju_of_Horaiya_%282%29.jpg/960px-Kuri_manju_of_Horaiya_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuri_manju_of_Horaiya_(2).jpg",
+  "thumb": "assets/cooking/kuri_manju.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "kuromame": {
+  "author": "Jun Seita",
+  "file": "File:Kuromame (38736424464).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Kuromame_%2838736424464%29.jpg/960px-Kuromame_%2838736424464%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kuromame_(38736424464).jpg",
+  "thumb": "assets/cooking/kuromame.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "kuromitsu": {
+  "author": "Badagnani",
+  "file": "File:Blackstrapmolasses.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Blackstrapmolasses.JPG/960px-Blackstrapmolasses.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Blackstrapmolasses.JPG",
+  "thumb": "assets/cooking/kuromitsu.webp",
+  "license_url": "https://creativecommons.org/licenses/by/3.0"
+ },
  "kusa_mochi": {
   "author": "Ocdp",
   "file": "File:Yomogi-dango 002.jpg",
@@ -943,6 +1364,15 @@
   "license_url": "https://creativecommons.org/licenses/by/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:140614_Yagyu_Iris_Garden_Nara_Japan07s.jpg",
   "thumb": "assets/cooking/kuzu_mochi.webp"
+ },
+ "kuzukiri": {
+  "author": "hirotomo from Yoshino, Nara",
+  "file": "File:Kudzu-kiri by hirotomo in Nara.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Kudzu-kiri_by_hirotomo_in_Nara.jpg/960px-Kudzu-kiri_by_hirotomo_in_Nara.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kudzu-kiri_by_hirotomo_in_Nara.jpg",
+  "thumb": "assets/cooking/kuzukiri.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
  },
  "lavashak": {
   "author": "Anastasiya Lvova",
@@ -971,6 +1401,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Loobia_Polo.png",
   "thumb": "assets/cooking/lubia_polo.webp"
  },
+ "mabo_dofu": {
+  "author": "nakashi",
+  "file": "File:Mapo tofu, kombu and bel pepper, and sour at Hoteichan; March 2020.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Mapo_tofu%2C_kombu_and_bel_pepper%2C_and_sour_at_Hoteichan%3B_March_2020.jpg/960px-Mapo_tofu%2C_kombu_and_bel_pepper%2C_and_sour_at_Hoteichan%3B_March_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mapo_tofu,_kombu_and_bel_pepper,_and_sour_at_Hoteichan;_March_2020.jpg",
+  "thumb": "assets/cooking/mabo_dofu.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
  "makizushi": {
   "author": "石焼ビビンバ",
   "file": "File:Hosomaki-zushi (sushi).jpg",
@@ -979,6 +1418,23 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Hosomaki-zushi_(sushi).jpg",
   "thumb": "assets/cooking/makizushi.webp"
+ },
+ "mame_daifuku": {
+  "author": "空広郵路 at Japanese Wikipedia",
+  "file": "File:まめだいふく(小).JPG",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/4/4e/%E3%81%BE%E3%82%81%E3%81%A0%E3%81%84%E3%81%B5%E3%81%8F%28%E5%B0%8F%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%81%BE%E3%82%81%E3%81%A0%E3%81%84%E3%81%B5%E3%81%8F(%E5%B0%8F).JPG",
+  "thumb": "assets/cooking/mame_daifuku.webp",
+  "license_url": "https://creativecommons.org/licenses/by/3.0"
+ },
+ "maru_boro": {
+  "author": "Captain76",
+  "file": "File:Marubōro.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Marub%C5%8Dro.jpg/960px-Marub%C5%8Dro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Marub%C5%8Dro.jpg",
+  "thumb": "assets/cooking/maru_boro.webp"
  },
  "masghati": {
   "author": "طاها",
@@ -1016,6 +1472,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Melonpan.jpg",
   "thumb": "assets/cooking/melonpan.webp"
  },
+ "menchi_katsu": {
+  "author": "Hajime NAKANO (jetalone)",
+  "file": "File:Menchi (minced pork) katsu.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/1/16/Menchi_%28minced_pork%29_katsu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Menchi_(minced_pork)_katsu.jpg",
+  "thumb": "assets/cooking/menchi_katsu.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
  "mirza_ghasemi": {
   "author": "Diako1971",
   "file": "File:Mirza-Qasemi dish.jpg",
@@ -1024,6 +1489,15 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Mirza-Qasemi_dish.jpg",
   "thumb": "assets/cooking/mirza_ghasemi.webp"
+ },
+ "miso_ramen": {
+  "author": "ノボホショコロトソ",
+  "file": "File:ラーメン大将バターコーン味噌.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%A4%A7%E5%B0%86%E3%83%90%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%B3%E5%91%B3%E5%99%8C.jpg/960px-%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%A4%A7%E5%B0%86%E3%83%90%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%B3%E5%91%B3%E5%99%8C.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%A4%A7%E5%B0%86%E3%83%90%E3%82%BF%E3%83%BC%E3%82%B3%E3%83%BC%E3%83%B3%E5%91%B3%E5%99%8C.jpg",
+  "thumb": "assets/cooking/miso_ramen.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "miso_soup": {
   "author": "Ocdp",
@@ -1042,6 +1516,24 @@
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Mitarashi_dango_001.jpg",
   "thumb": "assets/cooking/mitarashi_dango.webp"
+ },
+ "mitsumame": {
+  "author": "S_e_i from Sweets shop Umezono in Asakusa, Taito, Tokyo",
+  "file": "File:Mitsumame by S e i in Asakusa, Tokyo.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Mitsumame_by_S_e_i_in_Asakusa%2C_Tokyo.jpg/960px-Mitsumame_by_S_e_i_in_Asakusa%2C_Tokyo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mitsumame_by_S_e_i_in_Asakusa,_Tokyo.jpg",
+  "thumb": "assets/cooking/mitsumame.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "mizu_manju": {
+  "author": "Junichi",
+  "file": "File:Mizumanju 1.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Mizumanju_1.JPG/960px-Mizumanju_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mizumanju_1.JPG",
+  "thumb": "assets/cooking/mizu_manju.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
  },
  "mizu_shingen_mochi": {
   "author": "Ty Nigh from Wichita, KS, USA",
@@ -1088,6 +1580,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tawara-monaka_001.jpg",
   "thumb": "assets/cooking/monaka.webp"
  },
+ "monjayaki": {
+  "author": "SphericalKat",
+  "file": "File:Monjayaki on Flower Road, Koiwa.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Monjayaki_on_Flower_Road%2C_Koiwa.jpg/960px-Monjayaki_on_Flower_Road%2C_Koiwa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Monjayaki_on_Flower_Road,_Koiwa.jpg",
+  "thumb": "assets/cooking/monjayaki.webp",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
  "mont_blanc": {
   "author": "Meg Zimbeck",
   "file": "File:Mont blanc dessert from Patisserie des Reves.jpg",
@@ -1115,6 +1616,14 @@
   "page": "https://commons.wikimedia.org/wiki/File:Morgh-e_Torsh.jpg",
   "thumb": "assets/cooking/morgh_torsh.webp"
  },
+ "mushipan": {
+  "author": "unknown",
+  "file": "File:蒸しパン.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/2/22/%E8%92%B8%E3%81%97%E3%83%91%E3%83%B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:%E8%92%B8%E3%81%97%E3%83%91%E3%83%B3.jpg",
+  "thumb": "assets/cooking/mushipan.webp"
+ },
  "nabat": {
   "author": "Nartich rock candy",
   "file": "File:Nartich12.jpg",
@@ -1123,6 +1632,24 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Nartich12.jpg",
   "thumb": "assets/cooking/nabat.webp"
+ },
+ "nabeyaki_udon": {
+  "author": "Blue Lotus from Tokyo",
+  "file": "File:Nabeyaki udon.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Nabeyaki_udon.jpg/960px-Nabeyaki_udon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nabeyaki_udon.jpg",
+  "thumb": "assets/cooking/nabeyaki_udon.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "nama_choco": {
+  "author": "Bitterschoko",
+  "file": "File:Royce' Chocolate - Bangkok - 2018-11-07 (2).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Royce%27_Chocolate_-_Bangkok_-_2018-11-07_%282%29.jpg/960px-Royce%27_Chocolate_-_Bangkok_-_2018-11-07_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Royce%27_Chocolate_-_Bangkok_-_2018-11-07_(2).jpg",
+  "thumb": "assets/cooking/nama_choco.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "nan_berenji": {
   "author": "Roozitaa",
@@ -1178,6 +1705,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%DB%8C%D9%88%D8%AE%D9%87.jpg",
   "thumb": "assets/cooking/nan_youkhe.webp"
  },
+ "napolitan": {
+  "author": "Ocdp",
+  "file": "File:Spaghetti Naporitan 002.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Spaghetti_Naporitan_002.jpg/960px-Spaghetti_Naporitan_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Spaghetti_Naporitan_002.jpg",
+  "thumb": "assets/cooking/napolitan.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
  "nargesi": {
   "author": "Reza babaeian",
   "file": "File:Nargesi omelette.jpg",
@@ -1186,6 +1722,24 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Nargesi_omelette.jpg",
   "thumb": "assets/cooking/nargesi.webp"
+ },
+ "nasu_dengaku": {
+  "author": "サフィル",
+  "file": "File:JapaneseFriedEggPlantAndBakedMiso MisoDengaku.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/JapaneseFriedEggPlantAndBakedMiso_MisoDengaku.jpg/960px-JapaneseFriedEggPlantAndBakedMiso_MisoDengaku.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:JapaneseFriedEggPlantAndBakedMiso_MisoDengaku.jpg",
+  "thumb": "assets/cooking/nasu_dengaku.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "natto": {
+  "author": "ノボホショコロトソ",
+  "file": "File:Natto-kake gohan4.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Natto-kake_gohan4.jpg/960px-Natto-kake_gohan4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Natto-kake_gohan4.jpg",
+  "thumb": "assets/cooking/natto.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "nazook": {
   "author": "Nitai4andra",
@@ -1223,6 +1777,24 @@
   "page": "https://commons.wikimedia.org/wiki/File:Braised_pork_and_potatoes_(3089327692).jpg",
   "thumb": "assets/cooking/nikujaga.webp"
  },
+ "nikuman": {
+  "author": "KKPCW",
+  "file": "File:ローソン 特製肉まん.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/4/4d/%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3_%E7%89%B9%E8%A3%BD%E8%82%89%E3%81%BE%E3%82%93.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%83%AD%E3%83%BC%E3%82%BD%E3%83%B3_%E7%89%B9%E8%A3%BD%E8%82%89%E3%81%BE%E3%82%93.jpg",
+  "thumb": "assets/cooking/nikuman.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "ningyoyaki": {
+  "author": "毒島みるく",
+  "file": "File:Ningyo-yaki of Tokiwado Kaminariokoshi Honpo (1).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Ningyo-yaki_of_Tokiwado_Kaminariokoshi_Honpo_%281%29.jpg/960px-Ningyo-yaki_of_Tokiwado_Kaminariokoshi_Honpo_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ningyo-yaki_of_Tokiwado_Kaminariokoshi_Honpo_(1).jpg",
+  "thumb": "assets/cooking/ningyoyaki.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
  "ochazuke": {
   "author": "matsukawa1971",
   "file": "File:Sake chazuke by matsukawa1971.jpg",
@@ -1258,6 +1830,14 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:Nanakusa_gayu_on_Nanakusa_no_sekku.jpg",
   "thumb": "assets/cooking/okayu.webp"
+ },
+ "okinawa_soba": {
+  "author": "ウィキ太郎(WikiTaro)",
+  "file": "File:沖縄酒場SABANI Okinawa-sakaba SABANI 沖縄そば Okinawa Soba.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/%E6%B2%96%E7%B8%84%E9%85%92%E5%A0%B4SABANI_Okinawa-sakaba_SABANI_%E6%B2%96%E7%B8%84%E3%81%9D%E3%81%B0_Okinawa_Soba.jpg/960px-%E6%B2%96%E7%B8%84%E9%85%92%E5%A0%B4SABANI_Okinawa-sakaba_SABANI_%E6%B2%96%E7%B8%84%E3%81%9D%E3%81%B0_Okinawa_Soba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:%E6%B2%96%E7%B8%84%E9%85%92%E5%A0%B4SABANI_Okinawa-sakaba_SABANI_%E6%B2%96%E7%B8%84%E3%81%9D%E3%81%B0_Okinawa_Soba.jpg",
+  "thumb": "assets/cooking/okinawa_soba.webp"
  },
  "okonomiyaki": {
   "author": "ume-y",
@@ -1295,6 +1875,24 @@
   "page": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg",
   "thumb": "assets/cooking/onigiri.webp"
  },
+ "onsen_manju": {
+  "author": "M yanagisawa",
+  "file": "File:Yunohana Manjū.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Yunohana_Manj%C5%AB.JPG/960px-Yunohana_Manj%C5%AB.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yunohana_Manj%C5%AB.JPG",
+  "thumb": "assets/cooking/onsen_manju.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "onsen_tamago": {
+  "author": "Blue Lotus from Jigokudani Onsen, Nagano",
+  "file": "File:Onsen tamago at minshuku Korakuen, Nagano by Blue Lotus.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Onsen_tamago_at_minshuku_Korakuen%2C_Nagano_by_Blue_Lotus.jpg/960px-Onsen_tamago_at_minshuku_Korakuen%2C_Nagano_by_Blue_Lotus.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Onsen_tamago_at_minshuku_Korakuen,_Nagano_by_Blue_Lotus.jpg",
+  "thumb": "assets/cooking/onsen_tamago.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
  "oshiruko": {
   "author": "Tomomarusan",
   "file": "File:Shiruko(Zenzai)1.JPG",
@@ -1303,6 +1901,15 @@
   "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Shiruko(Zenzai)1.JPG",
   "thumb": "assets/cooking/oshiruko.webp"
+ },
+ "oyaki": {
+  "author": "Ocdp",
+  "file": "File:Oyaki 001.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Oyaki_001.jpg/960px-Oyaki_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Oyaki_001.jpg",
+  "thumb": "assets/cooking/oyaki.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "oyakodon": {
   "author": "Ocdp",
@@ -1322,6 +1929,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Shiromiso_zouni.jpg",
   "thumb": "assets/cooking/ozoni.webp"
  },
+ "parfait": {
+  "author": "農林水産省",
+  "file": "File:Benihoppe Parfait 201404.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/5/57/Benihoppe_Parfait_201404.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Benihoppe_Parfait_201404.jpg",
+  "thumb": "assets/cooking/parfait.webp",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
+ },
  "pashmak": {
   "author": "Alpha",
   "cx": 0.45,
@@ -1333,6 +1949,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Pashmak.jpg",
   "thumb": "assets/cooking/pashmak.webp"
  },
+ "potato_salad": {
+  "author": "経済特区",
+  "file": "File:ポテトサラダ.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%E3%83%9D%E3%83%86%E3%83%88%E3%82%B5%E3%83%A9%E3%83%80.jpg/960px-%E3%83%9D%E3%83%86%E3%83%88%E3%82%B5%E3%83%A9%E3%83%80.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%83%9D%E3%83%86%E3%83%88%E3%82%B5%E3%83%A9%E3%83%80.jpg",
+  "thumb": "assets/cooking/potato_salad.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "purin": {
   "author": "Clairenguyen23",
   "file": "File:Japanese Caramel Custard Pudding, Purin, Flan.jpg",
@@ -1341,6 +1966,24 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Japanese_Caramel_Custard_Pudding,_Purin,_Flan.jpg",
   "thumb": "assets/cooking/purin.webp"
+ },
+ "purin_a_la_mode": {
+  "author": "Morio",
+  "file": "File:Pudding a la mode 2017 Hotel New Grand The Cafe 1.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Pudding_a_la_mode_2017_Hotel_New_Grand_The_Cafe_1.jpg/960px-Pudding_a_la_mode_2017_Hotel_New_Grand_The_Cafe_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pudding_a_la_mode_2017_Hotel_New_Grand_The_Cafe_1.jpg",
+  "thumb": "assets/cooking/purin_a_la_mode.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "rakugan": {
+  "author": "katorisi",
+  "file": "File:Rakugan,Inashiki-city,Japan.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Rakugan%2CInashiki-city%2CJapan.JPG/960px-Rakugan%2CInashiki-city%2CJapan.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Rakugan,Inashiki-city,Japan.JPG",
+  "thumb": "assets/cooking/rakugan.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "ramen": {
   "author": "Quercus acuta",
@@ -1423,6 +2066,33 @@
   "page": "https://commons.wikimedia.org/wiki/File:%D8%B3%D8%A7%D9%84%D8%A7%D8%AF_%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2%DB%8C.jpg",
   "thumb": "assets/cooking/salad_shirazi.webp"
  },
+ "sanma": {
+  "author": "Raita Futo from Tokyo, Japan",
+  "file": "File:Autumn sanma set (30018496392).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Autumn_sanma_set_%2830018496392%29.jpg/960px-Autumn_sanma_set_%2830018496392%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Autumn_sanma_set_(30018496392).jpg",
+  "thumb": "assets/cooking/sanma.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "sasa_dango": {
+  "author": "unknown",
+  "file": "File:Sasadango2.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Sasadango2.jpg/960px-Sasadango2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sasadango2.jpg",
+  "thumb": "assets/cooking/sasa_dango.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "sashimi": {
+  "author": "LeonardKong",
+  "file": "File:Sashimi Moriawase (13822047473).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Sashimi_Moriawase_%2813822047473%29.jpg/960px-Sashimi_Moriawase_%2813822047473%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sashimi_Moriawase_(13822047473).jpg",
+  "thumb": "assets/cooking/sashimi.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
  "sata_andagi": {
   "author": "Ocdp",
   "file": "File:Sata andagi 001.jpg",
@@ -1460,6 +2130,15 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Abtin3-1403.jpg",
   "thumb": "assets/cooking/shami.webp"
+ },
+ "shingen_mochi": {
+  "author": "T.Tseng",
+  "file": "File:Mizu Shingen Mochi, black syrup (27871976812).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Mizu_Shingen_Mochi%2C_black_syrup_%2827871976812%29.jpg/960px-Mizu_Shingen_Mochi%2C_black_syrup_%2827871976812%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Mizu_Shingen_Mochi,_black_syrup_(27871976812).jpg",
+  "thumb": "assets/cooking/shingen_mochi.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
  },
  "shioyaki": {
   "author": "RuinDig/Yuki Uchida",
@@ -1544,6 +2223,24 @@
   "page": "https://commons.wikimedia.org/wiki/File:Sohan_Asali.png",
   "thumb": "assets/cooking/sohan_asali.webp"
  },
+ "souffle_pancake": {
+  "author": "Peachyeung316",
+  "file": "File:Japanese pancake in k11.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Japanese_pancake_in_k11.jpg/960px-Japanese_pancake_in_k11.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Japanese_pancake_in_k11.jpg",
+  "thumb": "assets/cooking/souffle_pancake.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "suama": {
+  "author": "Ocdp",
+  "file": "File:Suama aka.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Suama_aka.jpg/960px-Suama_aka.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Suama_aka.jpg",
+  "thumb": "assets/cooking/suama.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
  "sukiyaki": {
   "author": "ajari",
   "file": "File:Sukiyaki 01.jpg",
@@ -1570,6 +2267,15 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0",
   "page": "https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%88%E3%83%9D%E3%83%86%E3%83%88.jpg",
   "thumb": "assets/cooking/sweet_potato.webp"
+ },
+ "taco_rice": {
+  "author": "Nelo Hotsuma",
+  "file": "File:Taco Rice.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Taco_Rice.jpg/960px-Taco_Rice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Taco_Rice.jpg",
+  "thumb": "assets/cooking/taco_rice.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
  },
  "tahchin": {
   "author": "Renegadesaba",
@@ -1616,6 +2322,51 @@
   "page": "https://commons.wikimedia.org/wiki/File:%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_(39394233682).jpg",
   "thumb": "assets/cooking/tamagoyaki.webp"
  },
+ "tantanmen": {
+  "author": "Steven G. Johnson",
+  "file": "File:Dan-dan noodles, Shanghai.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Dan-dan_noodles%2C_Shanghai.jpg/960px-Dan-dan_noodles%2C_Shanghai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Dan-dan_noodles,_Shanghai.jpg",
+  "thumb": "assets/cooking/tantanmen.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "tanuki_soba": {
+  "author": "Quercus acuta",
+  "file": "File:East Japan-style Tanuki Soba.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/East_Japan-style_Tanuki_Soba.jpg/960px-East_Japan-style_Tanuki_Soba.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:East_Japan-style_Tanuki_Soba.jpg",
+  "thumb": "assets/cooking/tanuki_soba.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "tebasaki": {
+  "author": "Geographer",
+  "file": "File:Nagoya chicken wings.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/Nagoya_chicken_wings.jpg/960px-Nagoya_chicken_wings.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nagoya_chicken_wings.jpg",
+  "thumb": "assets/cooking/tebasaki.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "tekkadon": {
+  "author": "Ocdp",
+  "file": "File:Tekkadon 001.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Tekkadon_001.jpg/960px-Tekkadon_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tekkadon_001.jpg",
+  "thumb": "assets/cooking/tekkadon.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "temaki": {
+  "author": "Gogerr",
+  "file": "File:Temaki Sushi from Izumi Sushi Restaurant.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Temaki_Sushi_from_Izumi_Sushi_Restaurant.jpg/960px-Temaki_Sushi_from_Izumi_Sushi_Restaurant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Temaki_Sushi_from_Izumi_Sushi_Restaurant.jpg",
+  "thumb": "assets/cooking/temaki.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "tempura": {
   "author": "Nesnad",
   "file": "File:Tempurainjapan-ikebukuro-dec312007.jpg",
@@ -1625,6 +2376,33 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tempurainjapan-ikebukuro-dec312007.jpg",
   "thumb": "assets/cooking/tempura.webp"
  },
+ "tempura_soba": {
+  "author": "KKPCW",
+  "file": "File:Ume-oroshi Tempura soba - 2.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Ume-oroshi_Tempura_soba_-_2.jpg/960px-Ume-oroshi_Tempura_soba_-_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Ume-oroshi_Tempura_soba_-_2.jpg",
+  "thumb": "assets/cooking/tempura_soba.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "tendon": {
+  "author": "ja:user:Hykw-a4",
+  "file": "File:Tendon.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Tendon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tendon.jpg",
+  "thumb": "assets/cooking/tendon.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ "tenshinhan": {
+  "author": "くろふね",
+  "file": "File:天津飯（天下一品二条駅前店）.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/%E5%A4%A9%E6%B4%A5%E9%A3%AF%EF%BC%88%E5%A4%A9%E4%B8%8B%E4%B8%80%E5%93%81%E4%BA%8C%E6%9D%A1%E9%A7%85%E5%89%8D%E5%BA%97%EF%BC%89.jpg/960px-%E5%A4%A9%E6%B4%A5%E9%A3%AF%EF%BC%88%E5%A4%A9%E4%B8%8B%E4%B8%80%E5%93%81%E4%BA%8C%E6%9D%A1%E9%A7%85%E5%89%8D%E5%BA%97%EF%BC%89.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%A4%A9%E6%B4%A5%E9%A3%AF%EF%BC%88%E5%A4%A9%E4%B8%8B%E4%B8%80%E5%93%81%E4%BA%8C%E6%9D%A1%E9%A7%85%E5%89%8D%E5%BA%97%EF%BC%89.jpg",
+  "thumb": "assets/cooking/tenshinhan.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "teriyaki": {
   "author": "This Photo was taken by Timothy A. Gonsalves.  Feel free to use my photos, but please mention me as the author.  I would much appreciate if you send me an email tagooty@yahoo.com or write on my talk page, for my information.  Please contact me before commercial use.\n\n\n\nPlease do not upload an edited image here without consulting me.  I would like to make corrections only at my own source to ensure that the changes improve the image and are preserved.Otherwise you may upload an edited image with a new name. Please use one of the templates derivative or extract.",
   "file": "File:Chicken Teriyaki Nairobi Kenya May19 R1600852.jpg",
@@ -1633,6 +2411,15 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg",
   "thumb": "assets/cooking/teriyaki.webp"
+ },
+ "tkg": {
+  "author": "ノボホショコロトソ",
+  "file": "File:Tamago Kake Gohan.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Tamago_Kake_Gohan.jpg/960px-Tamago_Kake_Gohan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tamago_Kake_Gohan.jpg",
+  "thumb": "assets/cooking/tkg.webp",
+  "license_url": "https://creativecommons.org/licenses/by/4.0"
  },
  "tokoroten": {
   "author": "Ocdp",
@@ -1661,6 +2448,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Tonkatsu_by_ayustety_in_Tokyo.jpg",
   "thumb": "assets/cooking/tonkatsu.webp"
  },
+ "tonkotsu_ramen": {
+  "author": "Kyu3a",
+  "file": "File:一番軒白豚骨ラーメン.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/%E4%B8%80%E7%95%AA%E8%BB%92%E7%99%BD%E8%B1%9A%E9%AA%A8%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3.jpg/960px-%E4%B8%80%E7%95%AA%E8%BB%92%E7%99%BD%E8%B1%9A%E9%AA%A8%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E4%B8%80%E7%95%AA%E8%BB%92%E7%99%BD%E8%B1%9A%E9%AA%A8%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3.jpg",
+  "thumb": "assets/cooking/tonkotsu_ramen.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "toot": {
   "author": "Roozitaa",
   "file": "File:شیرینی توت.jpg",
@@ -1669,6 +2465,42 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%D8%AA%D9%88%D8%AA.jpg",
   "thumb": "assets/cooking/toot.webp"
+ },
+ "tsubuan": {
+  "author": "Kykk wiki",
+  "file": "File:Azuki Imanishiken.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/5/51/Azuki_Imanishiken.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Azuki_Imanishiken.jpg",
+  "thumb": "assets/cooking/tsubuan.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "tsukemen": {
+  "author": "Ocdp",
+  "file": "File:Tsuke-men 001.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Tsuke-men_001.jpg/960px-Tsuke-men_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tsuke-men_001.jpg",
+  "thumb": "assets/cooking/tsukemen.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ "tsukimi_dango": {
+  "author": "evan p. cordes",
+  "file": "File:Tsukimi dango.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Tsukimi_dango.jpg/960px-Tsukimi_dango.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Tsukimi_dango.jpg",
+  "thumb": "assets/cooking/tsukimi_dango.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "tsukune": {
+  "author": "Syced",
+  "file": "File:つくね、ネギソース.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/%E3%81%A4%E3%81%8F%E3%81%AD%E3%80%81%E3%83%8D%E3%82%AE%E3%82%BD%E3%83%BC%E3%82%B9.jpg/960px-%E3%81%A4%E3%81%8F%E3%81%AD%E3%80%81%E3%83%8D%E3%82%AE%E3%82%BD%E3%83%BC%E3%82%B9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E3%81%A4%E3%81%8F%E3%81%AD%E3%80%81%E3%83%8D%E3%82%AE%E3%82%BD%E3%83%BC%E3%82%B9.jpg",
+  "thumb": "assets/cooking/tsukune.webp",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
  "uiro": {
   "author": "小太刀",
@@ -1679,6 +2511,24 @@
   "page": "https://commons.wikimedia.org/wiki/File:CodazziUiro1.jpg",
   "thumb": "assets/cooking/uiro.webp"
  },
+ "uji_kintoki": {
+  "author": "Nissy-KITAQ",
+  "file": "File:Hakata Kori Uji Kintoki.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Hakata_Kori_Uji_Kintoki.JPG/960px-Hakata_Kori_Uji_Kintoki.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hakata_Kori_Uji_Kintoki.JPG",
+  "thumb": "assets/cooking/uji_kintoki.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "unadon": {
+  "author": "663highland",
+  "file": "File:Tokyo Chikuyotei Unadon01s2100.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Tokyo_Chikuyotei_Unadon01s2100.jpg/960px-Tokyo_Chikuyotei_Unadon01s2100.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Tokyo_Chikuyotei_Unadon01s2100.jpg",
+  "thumb": "assets/cooking/unadon.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.5"
+ },
  "warabi_mochi": {
   "author": "Ocdp",
   "file": "File:Warabi-mochi 002.jpg",
@@ -1688,6 +2538,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Warabi-mochi_002.jpg",
   "thumb": "assets/cooking/warabi_mochi.webp"
  },
+ "wasanbon": {
+  "author": "夢の散歩",
+  "file": "File:和菓子1261441.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/%E5%92%8C%E8%8F%93%E5%AD%901261441.jpg/960px-%E5%92%8C%E8%8F%93%E5%AD%901261441.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%E5%92%8C%E8%8F%93%E5%AD%901261441.jpg",
+  "thumb": "assets/cooking/wasanbon.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "yaki_imo": {
   "author": "경빈마마",
   "file": "File:Gun-goguma 2.jpg",
@@ -1696,6 +2555,24 @@
   "license_url": "https://creativecommons.org/licenses/by/2.0/kr/deed.en",
   "page": "https://commons.wikimedia.org/wiki/File:Gun-goguma_2.jpg",
   "thumb": "assets/cooking/yaki_imo.webp"
+ },
+ "yaki_udon": {
+  "author": "Flickr.com user \"Blue Lotus\"",
+  "file": "File:Yaki-udon.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Yaki-udon.jpg/960px-Yaki-udon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yaki-udon.jpg",
+  "thumb": "assets/cooking/yaki_udon.webp",
+  "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "yaki_yatsuhashi": {
+  "author": "PekePON",
+  "file": "File:Yatsuhashi 20160422.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Yatsuhashi_20160422.JPG/960px-Yatsuhashi_20160422.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Yatsuhashi_20160422.JPG",
+  "thumb": "assets/cooking/yaki_yatsuhashi.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
  },
  "yakisoba": {
   "author": "Francesc Fort",
@@ -1760,6 +2637,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Mori-soba_002.jpg",
   "thumb": "assets/cooking/zaru_soba.webp"
  },
+ "zenzai": {
+  "author": "Tomomarusan",
+  "file": "File:Shiruko(Zenzai)6.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Shiruko%28Zenzai%296.jpg/960px-Shiruko%28Zenzai%296.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shiruko(Zenzai)6.jpg",
+  "thumb": "assets/cooking/zenzai.webp",
+  "license_url": "http://creativecommons.org/licenses/by-sa/3.0/"
+ },
  "zereshk_polo": {
   "author": "خودم",
   "file": "File:Zereshk polo.jpg",
@@ -1777,6 +2663,15 @@
   "license_url": "",
   "page": "https://commons.wikimedia.org/wiki/File:Zoolbia_Bamieh.JPG",
   "thumb": "assets/cooking/zoolbia.webp"
+ },
+ "zosui": {
+  "author": "Lombroso",
+  "file": "File:Kinoko Zosui, at Restaurant Gusto (2012.02.26).jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Kinoko_Zosui%2C_at_Restaurant_Gusto_%282012.02.26%29.jpg/960px-Kinoko_Zosui%2C_at_Restaurant_Gusto_%282012.02.26%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kinoko_Zosui,_at_Restaurant_Gusto_(2012.02.26).jpg",
+  "thumb": "assets/cooking/zosui.webp",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "zunda_mochi": {
   "author": "Σ64",
