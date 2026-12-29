@@ -1,0 +1,1406 @@
+{
+"fa40": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"大学{だいがく}の門{もん}の前{まえ}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "هاروکا، کجا می‌ری؟",
+"lat": "hārukā, kojā miri?",
+"m": "ハルカ、どこ行{い}くの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:7"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "می‌رم کتابخونه. تو چی؟",
+"lat": "miram ketābkhune. to chi?",
+"m": "図書館{としょかん}に行{い}く。あなたは？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:8"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "من می‌رم خونه. ولی اول می‌خوام یه قهوه بخورم.",
+"lat": "man miram khune. vali avval mikhām ye ghahve bokhoram.",
+"m": "家{いえ}に帰{かえ}る。でもその前{まえ}にコーヒーを飲{の}みたい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو کتاب نوشته «می‌روم»، تو می‌گی «می‌رم».",
+"lat": "tu ketāb nevesht-e «miravam», to migi «miram».",
+"m": "教科書{きょうかしょ}には「ミーラヴァム」って書{か}いてあるのに、あなたは「ミーラム」って言{い}うね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:10"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، کسی تو خیابون نمی‌گه «می‌روم». خیلی کتابیه!",
+"lat": "āre, kasi tu khiyābun nemige «miravam». kheyli ketābiye!",
+"m": "うん、道{みち}で「ミーラヴァム」なんてだれも言{い}わないよ。教科書{きょうかしょ}っぽすぎる！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:11"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس «می‌گویم» هم می‌شه «می‌گم»؟",
+"lat": "pas «miguyam» ham mishe «migam»?",
+"m": "じゃあ「ミーグーヤム」も「ミーガム」になるの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:12"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "دقیقاً. «می‌دانم» هم می‌شه «می‌دونم».",
+"lat": "daghighan. «midānam» ham mishe «midunam».",
+"m": "そのとおり。「ミーダーナム」も「ミードゥーナム」になる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:13"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آهان، «آن» می‌شه «اون»!",
+"lat": "āhān, «ān» mishe «un»!",
+"m": "なるほど、「アーン」が「ウーン」になるんだ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:14"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آفرین! «نان» هم می‌شه «نون»، «تهران» می‌شه «تهرون».",
+"lat": "āfarin! «nān» ham mishe «nun», «tehrān» mishe «tehrun».",
+"m": "えらい！「ナーン」も「ヌーン」、「テヘラーン」は「テヘルーン」になる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:15"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ولی تو «تهران» می‌گی.",
+"lat": "vali to «tehrān» migi.",
+"m": "でもあなたは「テヘラーン」って言{い}うよね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:16"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "راست می‌گی، همه نمی‌گن «تهرون». بستگی داره.",
+"lat": "rāst migi, hame nemigan «tehrun». bastegi dāre.",
+"m": "たしかに、みんなが「テヘルーン」って言{い}うわけじゃない。人{ひと}によるよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:17"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس منم می‌رم کافه، با تو میام!",
+"lat": "pas manam miram kāfe, bā to miyām!",
+"m": "じゃあ私{わたし}もカフェ行{い}く、いっしょに行{い}くよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:18"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ایول! بریم.",
+"lat": "eyval! berim.",
+"m": "やった！行{い}こう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:19"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "می‌رم",
+"text": "話{はな}し言葉{ことば}では語幹{ごかん}が短{みじか}くなります：⟪می‌روم|miravam⟫→⟪می‌رم|miram⟫、⟪می‌گویم|miguyam⟫→⟪می‌گم|migam⟫。",
+"where": "fa_p4_a2.txt:20"
+},
+{
+"line": 8,
+"frag": "اون",
+"text": "⟪ān⟫の音{おと}は話{はな}し言葉{ことば}で⟪un⟫になることが多{おお}いです：⟪آن|ān⟫→⟪اون|un⟫、⟪نان|nān⟫→⟪نون|nun⟫。",
+"where": "fa_p4_a2.txt:21"
+}
+]
+},
+"fa41": {
+"roles": {
+"S": "ir_shop",
+"T": "jp_res"
+},
+"scenes": [
+"電器店{でんきてん}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام آقا. این گوشیه چنده؟",
+"lat": "salām āghā. in gushiye chande?",
+"m": "こんにちは。このスマホはいくらですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:26"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "کدومو می‌گین؟ اینو؟",
+"lat": "kodumo migin? ino?",
+"m": "どれのことですか。これ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:27"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، اون سیاهه رو.",
+"lat": "na, un siyāhe ro.",
+"m": "いいえ、あの黒{くろ}いのです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:28"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "آهان، اون مدل جدیده. سی و پنج میلیونه.",
+"lat": "āhān, un model-e jadide. si o panj milyune.",
+"m": "ああ、あれは新{あたら}しいモデルです。三千五百万{さんぜんごひゃくまん}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:29"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خیلی گرونه! اون سفیده چیه؟",
+"lat": "kheyli gerune! un sefide chiye?",
+"m": "高{たか}いですね！あの白{しろ}いのは何{なん}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:30"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "اون مدل پارساله. ارزون‌تره، بیست و دو.",
+"lat": "un model-e pārsāle. arzun-tare, bist o do.",
+"m": "あれは去年{きょねん}のモデルです。安{やす}いですよ、二千二百万{にせんにひゃくまん}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:31"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دوربینش خوبه؟",
+"lat": "durbinesh khube?",
+"m": "カメラはいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:32"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "آره، دوربینش عالیه. باتریشم خوبه.",
+"lat": "āre, durbinesh āliye. bātrisham khube.",
+"m": "ええ、カメラは最高{さいこう}です。バッテリーもいいですよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:33"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "گارانتی داره؟",
+"lat": "gārānti dāre?",
+"m": "保証{ほしょう}はありますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:34"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "یه سال گارانتی داره. کارتشو بهتون می‌دم.",
+"lat": "ye sāl gārānti dāre. kārtesho behetun midam.",
+"m": "一年間{いちねんかん}の保証{ほしょう}付{つ}きです。保証書{ほしょうしょ}をお渡{わた}しします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:35"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه، همینو برمی‌دارم.",
+"lat": "bāshe, hamino barmidāram.",
+"m": "わかりました、これにします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:36"
+},
+{
+"who": "S",
+"scene": 0,
+"fa": "مبارکه! کیسه می‌خواین؟",
+"lat": "mobārake! kise mikhāyn?",
+"m": "おめでとうございます！袋{ふくろ}はいりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:37"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، مرسی.",
+"lat": "na, mersi.",
+"m": "いいえ、けっこうです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:38"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "اینو",
+"text": "話{はな}し言葉{ことば}の⟪را|rā⟫は⟪رو|ro⟫、母音{ぼいん}のあとでは⟪-و|-o⟫だけになります：⟪اینرا|inrā⟫→⟪اینو|ino⟫、⟪کدومرا|kodumrā⟫→⟪کدومو|kodumo⟫。",
+"where": "fa_p4_a2.txt:39"
+},
+{
+"line": 4,
+"frag": "جدیده",
+"text": "「〜です」の⟪است|ast⟫は、話{はな}し言葉{ことば}では語尾{ごび}の⟪-ه|-e⟫になります：⟪جدیداست|jadidast⟫→⟪جدیده|jadide⟫。",
+"where": "fa_p4_a2.txt:40"
+}
+]
+},
+"fa42": {
+"roles": {
+"H": "ir_host",
+"T": "jp_trav",
+"M": "ir_host_mom",
+"D": "ir_driver"
+},
+"scenes": [
+"イラン人{じん}の家{いえ}に招{まね}かれて",
+"帰{かえ}り、タクシーで"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "بفرمایین تو، خیلی خوش اومدین!",
+"lat": "befarmāyin tu, kheyli khosh umadin!",
+"m": "どうぞお入{はい}りください、ようこそ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:45"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مرسی. ببخشید، مزاحم شدم.",
+"lat": "mersi. bebakhshid, mozāhem shodam.",
+"m": "ありがとうございます。おじゃまします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:46"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "این چه حرفیه! مراحمین. بفرمایین بشینین.",
+"lat": "in che harfiye! marāhemin. befarmāyin beshinin.",
+"m": "何{なに}をおっしゃいますか！大歓迎{だいかんげい}です。どうぞおかけください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:47"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یه هدیه‌ی کوچیک از ژاپن آوردم.",
+"lat": "ye hediye-ye kuchik az zhāpon āvordam.",
+"m": "日本{にほん}から小{ちい}さなおみやげを持{も}ってきました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:48"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "وای، چرا زحمت کشیدین؟ راضی به زحمت نبودیم.",
+"lat": "vāy, cherā zahmat keshidin? rāzi be zahmat nabudim.",
+"m": "まあ、どうしてそんなお気{き}づかいを？そんなことしなくてよかったのに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:49"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "قابلی نداره.",
+"lat": "ghābeli nadāre.",
+"m": "つまらないものですが。",
+"src": "https://tatoeba.org/en/sentences/show/5357750 (Tatoeba, CC BY 2.0 FR)",
+"ai": false,
+"where": "fa_p4_a2.txt:50"
+},
+{
+"who": "M",
+"scene": 0,
+"fa": "بفرمایین، میوه میل کنین.",
+"lat": "befarmāyin, mive meyl konin.",
+"m": "どうぞ、果物{くだもの}をめしあがってください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:52"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، مرسی، سیرم.",
+"lat": "na, mersi, siram.",
+"m": "いえ、けっこうです、おなかいっぱいです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:53"
+},
+{
+"who": "M",
+"scene": 0,
+"fa": "تعارف نکنین تو رو خدا! یه دونه بردارین.",
+"lat": "ta'ārof nakonin tu ro khodā! ye dune bardārin.",
+"m": "遠慮{えんりょ}しないで、お願{ねが}い！一{ひと}つだけでも取{と}って。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:54"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه، چشم. دستتون درد نکنه.",
+"lat": "bāshe, cheshm. dastetun dard nakone.",
+"m": "では、いただきます。ありがとうございます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:55"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "آقا، چقدر شد؟",
+"lat": "āghā, cheghadr shod?",
+"m": "運転手{うんてんしゅ}さん、おいくらですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:57"
+},
+{
+"who": "D",
+"scene": 1,
+"fa": "قابل نداره، مهمون ما باشین.",
+"lat": "ghābel nadāre, mehmun-e mā bāshin.",
+"m": "けっこうですよ、おごりです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:58"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "نه، خواهش می‌کنم، بفرمایین. چقدر بدم؟",
+"lat": "na, khāhesh mikonam, befarmāyin. cheghadr bedam?",
+"m": "いいえ、お願{ねが}いです、どうぞ。おいくらお払{はら}いすれば？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:59"
+},
+{
+"who": "D",
+"scene": 1,
+"fa": "حالا که اصرار دارین، صد و بیست هزار تومن.",
+"lat": "hālā ke esrār dārin, sad o bist hezār toman.",
+"m": "そこまでおっしゃるなら、十二万{じゅうにまん}トマーンです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:60"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "مزاحم شدم",
+"text": "家{いえ}に入{はい}るときの⟪مزاحمشدم|mozāhemshodam⟫（じゃまをしました）には、⟪مراحمین|marāhemin⟫（ご好意{こうい}の方{かた}です）と返{かえ}すのが決{き}まりです。",
+"where": "fa_p4_a2.txt:61"
+},
+{
+"line": 9,
+"frag": "تعارف نکنین",
+"text": "タアーロフでは一度目{いちどめ}の「いいえ」はたいてい遠慮{えんりょ}です。主人{しゅじん}は二度{にど}、三度{さんど}とすすめるので、二回目{にかいめ}か三回目{さんかいめ}に受{う}け取{と}るのが自然{しぜん}です。",
+"where": "fa_p4_a2.txt:62"
+},
+{
+"line": 12,
+"frag": "قابل نداره",
+"text": "タクシーやお店{みせ}の⟪قابلنداره|ghābelnadāre⟫（お代{だい}はいりません）は本気{ほんき}ではありません。かならずもう一度{いちど}値段{ねだん}を聞{き}いて払{はら}います。",
+"where": "fa_p4_a2.txt:63"
+}
+]
+},
+"fa43": {
+"roles": {
+"E": "ir_elder",
+"T": "jp_stu"
+},
+"scenes": [
+"カーシャーンの古{ふる}い家{いえ}の中庭{なかにわ}"
+],
+"lines": [
+{
+"who": "E",
+"scene": 0,
+"fa": "من بچه بودم، تو همین خونه زندگی می‌کردیم.",
+"lat": "man bachche budam, tu hamin khune zendegi mikardim.",
+"m": "子{こ}どものころ、まさにこの家{いえ}に住{す}んでいたんだよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:68"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "واقعاً؟ چند نفر بودین؟",
+"lat": "vāghe'an? chand nafar budin?",
+"m": "本当{ほんとう}ですか。何人{なんにん}でしたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:69"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "دوازده نفر! پدربزرگ و مادربزرگم هم با ما بودن.",
+"lat": "davāzdah nafar! pedarbozorg o mādarbozorgam ham bā mā budan.",
+"m": "十二人{じゅうににん}！祖父母{そふぼ}もいっしょだった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:70"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بچگی‌تون چی کار می‌کردین؟",
+"lat": "bachchegitun chi kār mikardin?",
+"m": "子{こ}どものころは何{なに}をしていたんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:71"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "همیشه تو این حیاط بازی می‌کردیم. تابستونا تو حوض شنا می‌کردیم!",
+"lat": "hamishe tu in hayāt bāzi mikardim. tābestunā tu howz shenā mikardim!",
+"m": "いつもこの中庭{なかにわ}で遊{あそ}んでいたよ。夏{なつ}はこの池{いけ}で泳{およ}いだんだ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:72"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو حوض؟ ها ها!",
+"lat": "tu howz? hā hā!",
+"m": "池{いけ}で？あはは！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:73"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "آره. شبا رو پشت‌بوم می‌خوابیدیم، چون خنک بود.",
+"lat": "āre. shabā ru posht-bum mikhābidim, chon khonak bud.",
+"m": "そう。夜{よる}は屋上{おくじょう}で寝{ね}ていた、涼{すず}しかったからね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:74"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مدرسه پیاده می‌رفتین؟",
+"lat": "madrese piyāde miraftin?",
+"m": "学校{がっこう}には歩{ある}いて行{い}っていたんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:75"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "آره، هر روز نیم ساعت پیاده می‌رفتیم.",
+"lat": "āre, har ruz nim sā'at piyāde miraftim.",
+"m": "ああ、毎日{まいにち}三十分{さんじゅっぷん}歩{ある}いていたよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:76"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "الان این خونه موزه‌ست، نه؟",
+"lat": "alān in khune muze-st, na?",
+"m": "今{いま}この家{いえ}は博物館{はくぶつかん}なんですよね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:77"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "آره. وقتی میام اینجا، یاد مادرم می‌افتم. همیشه اینجا نون می‌پخت.",
+"lat": "āre. vaghti miyām injā, yād-e mādaram miyoftam. hamishe injā nun mipokht.",
+"m": "ああ。ここに来{く}ると母{はは}を思{おも}い出{だ}す。いつもここでパンを焼{や}いていたんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:78"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چه خاطره‌ی قشنگی.",
+"lat": "che khātere-ye ghashangi.",
+"m": "すてきな思{おも}い出{で}ですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:79"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "خدا رحمتش کنه. بیا، اتاقا رو نشونت بدم.",
+"lat": "khodā rahmatesh kone. biyā, otāghā ro neshunet bedam.",
+"m": "神{かみ}のご加護{かご}を。おいで、部屋{へや}を見{み}せてあげよう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:80"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "زندگی می‌کردیم",
+"text": "過去{かこ}のくり返{かえ}しや続{つづ}いていたことは⟪می‌|mi-⟫＋過去形{かこけい}：⟪زندگیمی‌کردیم|zendegimikardim⟫（住{す}んでいた）。",
+"where": "fa_p4_a2.txt:81"
+},
+{
+"line": 13,
+"frag": "خدا رحمتش کنه",
+"text": "亡{な}くなった人{ひと}の話{はなし}をするときに添{そ}える言葉{ことば}「神{かみ}がその人{ひと}にお慈悲{じひ}をくださいますように」。聞{き}いた人{ひと}も同{おな}じように言{い}うことがあります。",
+"where": "fa_p4_a2.txt:82"
+}
+]
+},
+"fa44": {
+"roles": {
+"G": "ir_guide",
+"T": "jp_trav"
+},
+"scenes": [
+"シーラーズ、エラム庭園{ていえん}の入{い}り口{ぐち}"
+],
+"lines": [
+{
+"who": "G",
+"scene": 0,
+"fa": "تا حالا شیراز اومدین؟",
+"lat": "tā hālā shirāz umadin?",
+"m": "今{いま}までシーラーズに来{き}たことはありましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:87"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، اولین باره.",
+"lat": "na, avvalin bāre.",
+"m": "いいえ、初{はじ}めてです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:88"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "حافظیه رو دیدین؟",
+"lat": "hāfeziye ro didin?",
+"m": "ハーフェズ廟{びょう}は見{み}ましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:89"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، هنوز ندیدم. فردا می‌رم.",
+"lat": "na, hanuz nadidam. fardā miram.",
+"m": "いいえ、まだ見{み}ていません。明日{あした}行{い}きます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:90"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "فالوده‌ی شیرازی خوردین؟",
+"lat": "fālude-ye shirāzi khordin?",
+"m": "シーラーズのファールーデは食{た}べましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:91"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره! دیروز خوردم. خیلی خوشمزه بود.",
+"lat": "āre! diruz khordam. kheyli khoshmaze bud.",
+"m": "はい！昨日{きのう}食{た}べました。とてもおいしかったです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:92"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "تا حالا ایران‌گردی کردین؟ کجاها رفتین؟",
+"lat": "tā hālā irān-gardi kardin? kojā-hā raftin?",
+"m": "今{いま}までにイランを旅{たび}してきましたか。どこへ行{い}きましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:93"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تهران، اصفهان و یزد رفته‌ام.",
+"lat": "tehrān, esfahān va yazd rafte-am.",
+"m": "テヘラン、イスファハーン、ヤズドに行{い}ったことがあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:94"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "کویر رو دیدین؟",
+"lat": "kavir ro didin?",
+"m": "砂漠{さばく}は見{み}ましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:95"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، هیچ‌وقت کویر ندیده‌ام.",
+"lat": "na, hich-vaght kavir nadide-am.",
+"m": "いいえ、砂漠{さばく}は一度{いちど}も見{み}たことがありません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:96"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "حتماً برین مصر، تو کویر مرکزی. شبش پر از ستاره‌ست!",
+"lat": "hatman berin mesr, tu kavir-e markazi. shabesh por az setāre-st!",
+"m": "ぜひメスルへ行{い}ってください、中央{ちゅうおう}砂漠{さばく}にあります。夜{よる}は星{ほし}がいっぱいですよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:97"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تا حالا همچین چیزی نشنیده بودم. حتماً می‌رم!",
+"lat": "tā hālā hamchin chizi nashnide budam. hatman miram!",
+"m": "そんな話{はなし}は聞{き}いたことがありませんでした。きっと行{い}きます！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:98"
+},
+{
+"who": "G",
+"scene": 0,
+"fa": "عالیه. حالا بریم باغ رو ببینیم.",
+"lat": "āliye. hālā berim bāgh ro bebinim.",
+"m": "いいですね。では庭園{ていえん}を見{み}に行{い}きましょう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:99"
+}
+],
+"tips": [
+{
+"line": 8,
+"frag": "رفته‌ام",
+"text": "経験{けいけん}は現在完了{げんざいかんりょう}：過去分詞{かこぶんし}＋人称{にんしょう}語尾{ごび}。⟪رفته‌ام|rafte-am⟫（行{い}ったことがある）。話{はな}し言葉{ことば}では⟪رفتم|raftam⟫と同{おな}じように聞{き}こえることもあります。",
+"where": "fa_p4_a2.txt:100"
+},
+{
+"line": 10,
+"frag": "هیچ‌وقت",
+"text": "⟪هیچ‌وقت|hich-vaght⟫（一度{いちど}も）は否定{ひてい}の動詞{どうし}といっしょに使{つか}います：⟪هیچ‌وقتندیده‌ام|hich-vaghtnadide-am⟫。",
+"where": "fa_p4_a2.txt:101"
+}
+]
+},
+"fa45": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"夏休{なつやす}みの計画{けいかく}、大学{だいがく}のベンチ"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "تابستون می‌خوای کجا بری؟",
+"lat": "tābestun mikhāy kojā beri?",
+"m": "夏{なつ}はどこへ行{い}きたい？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:106"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "می‌خوام برم کیش.",
+"lat": "mikhām beram kish.",
+"m": "キーシュ島{とう}に行{い}きたい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:107"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "کیش؟ چرا؟",
+"lat": "kish? cherā?",
+"m": "キーシュ？どうして？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:108"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "می‌خوام دریا ببینم و شنا کنم.",
+"lat": "mikhām daryā bebinam o shenā konam.",
+"m": "海{うみ}を見{み}て、泳{およ}ぎたいの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:109"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "خوبه. منم می‌خوام بیام!",
+"lat": "khube. manam mikhām biyām!",
+"m": "いいね。私{わたし}も行{い}きたい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:110"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "جدی؟ بیا با هم بریم.",
+"lat": "jeddi? biyā bā ham berim.",
+"m": "本当{ほんとう}？いっしょに行{い}こう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:111"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "می‌خوای با هواپیما بریم یا با اتوبوس؟",
+"lat": "mikhāy bā havāpeymā berim yā bā otobus?",
+"m": "飛行機{ひこうき}で行{い}く？それともバス？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:112"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "با اتوبوس خیلی طول می‌کشه. می‌خوام با هواپیما برم.",
+"lat": "bā otobus kheyli tul mikeshe. mikhām bā havāpeymā beram.",
+"m": "バスだとすごく時間{じかん}がかかる。飛行機{ひこうき}で行{い}きたい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:113"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "باشه. می‌خوای هتل بگیریم؟",
+"lat": "bāshe. mikhāy hotel begirim?",
+"m": "わかった。ホテルを取{と}る？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:114"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، یه هتل ارزون می‌خوام.",
+"lat": "āre, ye hotel-e arzun mikhām.",
+"m": "うん、安{やす}いホテルがいい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:115"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "من می‌خوام غذای دریایی بخورم!",
+"lat": "man mikhām ghazā-ye daryāyi bokhoram!",
+"m": "私{わたし}はシーフードが食{た}べたい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:116"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "منم! بلیت رو امشب بخریم؟",
+"lat": "manam! belit ro emshab bekharim?",
+"m": "私{わたし}も！チケット、今夜{こんや}買{か}おうか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:117"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، زود بخریم ارزون‌تره.",
+"lat": "āre, zud bekharim arzun-tare.",
+"m": "うん、早{はや}く買{か}えば安{やす}いよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:118"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "می‌خوای کجا بری",
+"text": "「〜したい」は⟪خواستن|khāstan⟫＋接続法{せつぞくほう}。両方{りょうほう}の動詞{どうし}に人称{にんしょう}語尾{ごび}がつきます：⟪می‌خوامبرم|mikhāmberam⟫（私{わたし}は行{い}きたい）。",
+"where": "fa_p4_a2.txt:119"
+},
+{
+"line": 10,
+"frag": "یه هتل ارزون می‌خوام",
+"text": "名詞{めいし}がほしいときは接続法{せつぞくほう}なしで⟪…می‌خوام|…mikhām⟫（〜がほしい）。",
+"where": "fa_p4_a2.txt:120"
+}
+]
+},
+"fa46": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res"
+},
+"scenes": [
+"友達{ともだち}の車{くるま}の中{なか}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "کنتا، تو رانندگی بلدی؟",
+"lat": "kentā, to rānandegi baladi?",
+"m": "ケンタ、運転{うんてん}できる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:125"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، بلدم. ولی تو تهران نمی‌تونم رانندگی کنم!",
+"lat": "āre, baladam. vali tu tehrān nemitunam rānandegi konam!",
+"m": "うん、できる。でもテヘランでは運転{うんてん}できないよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:126"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ها ها، چرا؟",
+"lat": "hā hā, cherā?",
+"m": "あはは、どうして？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:127"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ترافیک خیلی وحشتناکه. همه بوق می‌زنن!",
+"lat": "terāfik kheyli vahshatnāke. hame bugh mizanan!",
+"m": "渋滞{じゅうたい}がひどすぎる。みんなクラクションを鳴{な}らすし！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:128"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، باید عادت کنی. شنا بلدی؟",
+"lat": "āre, bāyad ādat koni. shenā baladi?",
+"m": "まあ、慣{な}れるしかないよ。泳{およ}げる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:129"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، خوب شنا می‌کنم. چطور؟",
+"lat": "āre, khub shenā mikonam. chetor?",
+"m": "うん、よく泳{およ}ぐよ。なんで？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:130"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "جمعه می‌تونی بیای استخر؟",
+"lat": "jom'e mituni biyāy estakhr?",
+"m": "金曜日{きんようび}、プールに来{こ}られる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:131"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "جمعه نه، نمی‌تونم. کار دارم.",
+"lat": "jom'e na, nemitunam. kār dāram.",
+"m": "金曜日{きんようび}はだめ、行{い}けない。用事{ようじ}があるんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:132"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "شنبه چی؟",
+"lat": "shanbe chi?",
+"m": "土曜日{どようび}は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:133"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "شنبه می‌تونم. ساعت چند؟",
+"lat": "shanbe mitunam. sā'at chand?",
+"m": "土曜日{どようび}なら行{い}ける。何時{なんじ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:134"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ساعت شیش. می‌تونی منو برسونی؟",
+"lat": "sā'at shish. mituni mano berasuni?",
+"m": "六時{ろくじ}。車{くるま}で送{おく}ってくれる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:135"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه دیگه! گفتم که، تو تهران رانندگی نمی‌کنم!",
+"lat": "na dige! goftam ke, tu tehrān rānandegi nemikonam!",
+"m": "だめだって！言{い}ったでしょ、テヘランでは運転{うんてん}しないって！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:136"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "باشه، باشه! با مترو بیا.",
+"lat": "bāshe, bāshe! bā metro biyā.",
+"m": "わかった、わかった！地下鉄{ちかてつ}で来{き}て。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:137"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "بلدی",
+"text": "技術{ぎじゅつ}として「できる・知{し}っている」は⟪بلدبودن|baladbudan⟫：⟪رانندگیبلدی؟|rānandegibaladi?⟫（運転{うんてん}できる？）。",
+"where": "fa_p4_a2.txt:138"
+},
+{
+"line": 2,
+"frag": "نمی‌تونم",
+"text": "状況{じょうきょう}として「できる・できない」は⟪تونستن|tunestan⟫（書{か}き言葉{ことば}は⟪توانستن|tavānestan⟫）＋接続法{せつぞくほう}：⟪نمی‌تونمرانندگیکنم|nemitunamrānandegikonam⟫。",
+"where": "fa_p4_a2.txt:139"
+}
+]
+},
+"fa47": {
+"roles": {
+"R": "ir_teacher",
+"T": "jp_stu"
+},
+"scenes": [
+"語学学校{ごがくがっこう}、遅刻{ちこく}した朝{あさ}"
+],
+"lines": [
+{
+"who": "R",
+"scene": 0,
+"fa": "هاروکا، چرا دیر اومدی؟",
+"lat": "hārukā, cherā dir umadi?",
+"m": "ハルカ、どうして遅{おく}れたの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:144"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ببخشید، چون مترو خراب شده بود.",
+"lat": "bebakhshid, chon metro kharāb shode bud.",
+"m": "すみません、地下鉄{ちかてつ}が故障{こしょう}していたからです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:145"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "باشه. دیروز هم نیومدی. چرا؟",
+"lat": "bāshe. diruz ham nayumadi. cherā?",
+"m": "わかった。昨日{きのう}も来{こ}なかったね。どうして？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:146"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "دیروز مریض بودم.",
+"lat": "diruz mariz budam.",
+"m": "昨日{きのう}は病気{びょうき}でした。",
+"src": "https://tatoeba.org/en/sentences/show/650236 (Tatoeba, CC BY 2.0 FR)",
+"ai": false,
+"where": "fa_p4_a2.txt:147"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "الان بهتری؟",
+"lat": "alān behtari?",
+"m": "今{いま}はよくなった？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:149"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، بهترم. ولی یه کم خسته‌ام، برای اینکه دیشب دیر خوابیدم.",
+"lat": "āre, behtaram. vali ye kam khaste-am, barā-ye inke dishab dir khābidam.",
+"m": "はい、よくなりました。でも少{すこ}しつかれています、昨夜{ゆうべ}寝{ね}るのが遅{おそ}かったので。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:150"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "چرا دیر خوابیدی؟",
+"lat": "cherā dir khābidi?",
+"m": "どうして遅{おそ}く寝{ね}たの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:151"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چون داشتم تکلیفم رو می‌نوشتم!",
+"lat": "chon dāshtam taklifam ro mineveshtam!",
+"m": "宿題{しゅくだい}を書{か}いていたからです！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:152"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "آفرین! برای همین تکلیفت اینقدر خوبه.",
+"lat": "āfarin! barā-ye hamin taklifet inghadr khube.",
+"m": "えらい！だから宿題{しゅくだい}がこんなによくできているのね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:153"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مرسی. برای همین هم امروز قهوه خوردم.",
+"lat": "mersi. barā-ye hamin ham emruz ghahve khordam.",
+"m": "ありがとうございます。だから今日{きょう}はコーヒーを飲{の}みました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:154"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "ها ها. ولی دیگه دیر نیای‌ها!",
+"lat": "hā hā. vali dige dir nayāy-hā!",
+"m": "あはは。でも、もう遅刻{ちこく}しないでね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:155"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چشم، قول می‌دم.",
+"lat": "cheshm, ghol midam.",
+"m": "はい、約束{やくそく}します。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:156"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "چون",
+"text": "理由{りゆう}は⟪چون|chon⟫または⟪برایاینکه|barā-yeinke⟫（〜なので）。結果{けっか}を言{い}うときは⟪برایهمین|barā-yehamin⟫（だから）です。",
+"where": "fa_p4_a2.txt:157"
+},
+{
+"line": 4,
+"frag": "مریض",
+"text": "⟪مریض|mariz⟫（病気{びょうき}の）はアラビア語{ご}から来{き}た言葉{ことば}で、会話{かいわ}でとてもよく使{つか}われます。⟪بیمار|bimār⟫は少{すこ}しかたい言{い}い方{かた}です。",
+"where": "fa_p4_a2.txt:158"
+}
+]
+},
+"fa48": {
+"roles": {
+"H": "ir_host_mom",
+"T": "jp_stu"
+},
+"scenes": [
+"ホストファミリーの台所{だいどころ}、料理{りょうり}を習{なら}う"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "بیا هاروکا، امروز قورمه‌سبزی درست کنیم.",
+"lat": "biyā hārukā, emruz ghorme-sabzi dorost konim.",
+"m": "おいで、ハルカ。今日{きょう}はゴルメサブズィーを作{つく}ろう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:163"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه! چی کار کنم؟",
+"lat": "bāshe! chi kār konam?",
+"m": "はい！何{なに}をすればいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:164"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "اول این سبزی‌ها رو بشور.",
+"lat": "avval in sabzi-hā ro beshur.",
+"m": "まずこの香草{こうそう}を洗{あら}って。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:165"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بعد خردشون کنم؟",
+"lat": "ba'd khordeshun konam?",
+"m": "そのあと、きざみますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:166"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آره، ریز خرد کن. مواظب دستت باش!",
+"lat": "āre, riz khord kon. movāzeb-e dastet bāsh!",
+"m": "ええ、細{こま}かくきざんで。手{て}に気{き}をつけてね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:167"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه سبزی زیاد سرخ بشه چی می‌شه؟",
+"lat": "age sabzi ziyād sorkh beshe chi mishe?",
+"m": "香草{こうそう}を炒{いた}めすぎたらどうなりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:168"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "اگه زیاد سرخ کنی، تلخ می‌شه.",
+"lat": "age ziyād sorkh koni, talkh mishe.",
+"m": "炒{いた}めすぎると苦{にが}くなるの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:169"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "لیمو عمانی رو کی بریزم؟",
+"lat": "limu-omāni ro key berizam?",
+"m": "干{ほ}しライムはいつ入{い}れますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:170"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "صبر کن! اول گوشت و لوبیا، بعد لیمو.",
+"lat": "sabr kon! avval gusht o lubiyā, ba'd limu.",
+"m": "待{ま}って！まず肉{にく}と豆{まめ}、そのあとライム。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:171"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه نمک کم باشه چی؟",
+"lat": "age namak kam bāshe chi?",
+"m": "塩{しお}が足{た}りなかったら？",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:172"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "بچش! اگه کم بود، یه کم دیگه بریز.",
+"lat": "bechesh! age kam bud, ye kam dige beriz.",
+"m": "味見{あじみ}して！足{た}りなかったら、もう少{すこ}し入{い}れて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:173"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اوم... خیلی خوشمزه‌ست!",
+"lat": "um... kheyli khoshmaze-st!",
+"m": "うーん…すごくおいしい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:174"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "حالا برو بشین، دو ساعت باید بپزه.",
+"lat": "hālā boro beshin, do sā'at bāyad bepaze.",
+"m": "じゃあ座{すわ}っていて、二時間{にじかん}煮込{にこ}まないといけないの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p4_a2.txt:175"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "بشور",
+"text": "命令形{めいれいけい}は⟪بـ|be-⟫＋現在{げんざい}語幹{ごかん}：⟪بشور|beshur⟫（洗{あら}って）、⟪بریز|beriz⟫（入{い}れて）。ていねいには⟪-ین|-in⟫をつけて⟪بشورین|beshurin⟫です。",
+"where": "fa_p4_a2.txt:176"
+},
+{
+"line": 6,
+"frag": "اگه",
+"text": "⟪اگه|age⟫（書{か}き言葉{ことば}は⟪اگر|agar⟫）のあとの動詞{どうし}は接続法{せつぞくほう}：⟪اگهسرخبشه|agesorkhbeshe⟫（炒{いた}めすぎたら）。",
+"where": "fa_p4_a2.txt:177"
+}
+]
+}
+}
