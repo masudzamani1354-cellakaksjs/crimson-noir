@@ -313,7 +313,7 @@ class _VoicePickerState extends State<VoicePicker> {
               // the side's TARGET language first: Japanese-speaker side → Persian voices on top, then Japanese
               if (jaSide) ...[
                 const SizedBox(height: 8),
-                _Glass(child: const FaVoiceSection(key: Key('fa-voices-first'))),
+                _Glass(child: const Material(type: MaterialType.transparency, child: FaVoiceSection(key: Key('fa-voices-first')))),
                 const SizedBox(height: 14),
                 Text('日本語の声', key: const Key('ja-voices-header'), style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.text)),
               ],
@@ -405,7 +405,7 @@ class _VoicePickerState extends State<VoicePicker> {
               // Persian-speaker side: Japanese (the target) stays first; the Persian voices follow
               if (!jaSide) ...[
                 const SizedBox(height: 16),
-                _Glass(child: const FaVoiceSection(key: Key('fa-voices-last'))),
+                _Glass(child: const Material(type: MaterialType.transparency, child: FaVoiceSection(key: Key('fa-voices-last')))),
               ],
             ],
           ),

@@ -77,7 +77,9 @@ List<String> _rtlJapanese(WidgetTester t) => [
 /// Persian that is allowed on the Japanese side: learning content, always next to Japanese (a voice name with its
 /// katakana, a Persian example inside a Japanese sentence), or the one-letter harakat glyph.
 // a Japanese-side Academy tile's glyph is a Persian sample word (learn_sides.dart), not UI text
-bool _allowed(String s) => _kana.hasMatch(s) || kLearnSideFeatures.any((f) => f.side == 'ja' && f.glyph == s) || RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(s);
+// a Persian voice's own name (Piper Haaniye/Ganji/Amir, Edge Dilara/Farid) stays as a name on the Japanese side
+const _faVoiceNames = {'هانیه', 'گنجی', 'امیر', 'دلارا', 'فرید'};
+bool _allowed(String s) => _faVoiceNames.contains(s.trim()) || _kana.hasMatch(s) || kLearnSideFeatures.any((f) => f.side == 'ja' && f.glyph == s) || RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(s);
 
 void main() {
   group('tables (loc / catalog)', () {
@@ -212,6 +214,9 @@ void main() {
 
     testWidgets('download packs (PARITY D4): titles and descriptions in Japanese with furigana above the kanji', (t) async {
       await _boot(t, '/packs', AppSide.ja);
+      // the Persian voices come first on this side, so a tall surface builds the Japanese packs below them
+      t.view.physicalSize = const Size(1080, 12000);
+      await _frames(t);
       expect(findLabel('日本語（にほんご）のオフライン音声（おんせい）'), findsOneWidget);
       expect(findLabel('オフラインの読（よ）みとアクセント（Mecari）'), findsOneWidget);
       expect(find.text('صدای آفلاین ژاپنی'), findsNothing);
