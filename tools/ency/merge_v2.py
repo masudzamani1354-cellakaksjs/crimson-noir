@@ -35,11 +35,24 @@ def main(items_path, cats_path):
     for it in v1['items']:
         items.append(it)
         ids.add(it['id'])
+    # Keep every body already in the pack; a re-run only adds or replaces bodies for the items it carries
+    # (it used to start from an empty dict and wipe the earlier bodies).
+    sec_path = os.path.join(OUT, 'ency_sections.json.gz')
     bodies = {}
+    if os.path.exists(sec_path):
+        with gzip.open(sec_path, 'rt', encoding='utf-8') as f:
+            bodies = json.load(f)
     dropped_img = 0
     for side in ('japan', 'iran'):
         for it in draft[side]:
             if it['id'] in ids:
+                # Already in the pack: keep its index entry, but take the harvested body when it has none yet.
+                secs = it.get('sections')
+                if secs and it['id'] not in bodies:
+                    bodies[it['id']] = secs
+                    for old in items:
+                        if old['id'] == it['id']:
+                            old['body'] = True
                 continue
             it = dict(it)
             it['cat'] = CATMAP.get(it['cat'], it['cat'])
@@ -57,6 +70,9 @@ def main(items_path, cats_path):
                 it['body'] = True
             ids.add(it['id'])
             items.append(it)
+    for it in items:
+        if it.get('body') and it['id'] not in bodies:
+            it.pop('body')
     bad = 0
     for it in items:
         if 'related' in it:
@@ -79,7 +95,7 @@ def main(items_path, cats_path):
     }
     json.dump(out, open(os.path.join(OUT, 'ency.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     with gzip.open(os.path.join(OUT, 'ency_sections.json.gz'), 'wt', encoding='utf-8', compresslevel=9) as f:
-        json.dump(bodies, f, ensure_ascii=False, separators=(',', ':'))
+        json.dump({k: bodies[k] for k in sorted(bodies) if k in ids}, f, ensure_ascii=False, separators=(',', ':'))
     from collections import Counter
     print('items', len(items), 'bodies', len(bodies), 'related dropped', bad, 'images dropped', dropped_img)
     print('origin', Counter(i.get('origin') for i in items))
