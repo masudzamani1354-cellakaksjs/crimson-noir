@@ -35,6 +35,17 @@
   "page": "https://commons.wikimedia.org/wiki/File:Agedashi_tofu,_fried_tofu_with_broth.jpg",
   "thumb": "assets/cooking/agedashi_tofu.webp"
  },
+ "albaloo_polo": {
+  "author": "Ser Amantio di Nicolao",
+  "cx": 0.5,
+  "cy": 0.42,
+  "file": "File:Chicken kebab with cherry rice and tomato.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Chicken_kebab_with_cherry_rice_and_tomato.jpg/960px-Chicken_kebab_with_cherry_rice_and_tomato.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_kebab_with_cherry_rice_and_tomato.jpg",
+  "thumb": "assets/cooking/albaloo_polo.webp"
+ },
  "anmitsu": {
   "author": "akira yamada from Yokohama (横浜市中区伊勢佐木町 - Isezakicho)",
   "file": "File:Anmitsu in Isezakicho.jpg",
@@ -288,6 +299,17 @@
   "page": "https://commons.wikimedia.org/wiki/File:Daigaku-imo_002.jpg",
   "thumb": "assets/cooking/daigaku_imo.webp"
  },
+ "danmarki": {
+  "author": "Roozitaa",
+  "cx": 0.5,
+  "cy": 0.5,
+  "file": "File:Danish sweet in Iranian style.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Danish_sweet_in_Iranian_style.jpg/960px-Danish_sweet_in_Iranian_style.jpg",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Danish_sweet_in_Iranian_style.jpg",
+  "thumb": "assets/cooking/danmarki.webp"
+ },
  "dolmeh": {
   "author": "Mostafameraji",
   "file": "File:Cuisine of Iran آشپزی ایرانی 02- خوراک دولمه-دلمه.jpg",
@@ -323,6 +345,17 @@
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:Eram,_Shiraz,_Fars_Province,_Iran_-_panoramio_(1).jpg",
   "thumb": "assets/cooking/faloodeh.webp"
+ },
+ "fereni": {
+  "author": "مانفی",
+  "cx": 0.5,
+  "cy": 0.55,
+  "file": "File:Fereni 1.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Fereni_1.jpg/960px-Fereni_1.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Fereni_1.jpg",
+  "thumb": "assets/cooking/fereni.webp"
  },
  "fesenjan": {
   "author": "stringparts",
@@ -611,6 +644,17 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Kebab_torsh.jpg",
   "thumb": "assets/cooking/kabab_torsh.webp"
+ },
+ "kachi": {
+  "author": "Marcuscalabresus",
+  "cx": 0.5,
+  "cy": 0.4,
+  "file": "File:Kāchi iraniano.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/K%C4%81chi_iraniano.jpg/960px-K%C4%81chi_iraniano.jpg",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:K%C4%81chi_iraniano.jpg",
+  "thumb": "assets/cooking/kachi.webp"
  },
  "kake_udon": {
   "author": "Wide Awake!",
@@ -1278,6 +1322,17 @@
   "page": "https://commons.wikimedia.org/wiki/File:Shiromiso_zouni.jpg",
   "thumb": "assets/cooking/ozoni.webp"
  },
+ "pashmak": {
+  "author": "Alpha",
+  "cx": 0.45,
+  "cy": 0.5,
+  "file": "File:Pashmak.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Pashmak.jpg/960px-Pashmak.jpg",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Pashmak.jpg",
+  "thumb": "assets/cooking/pashmak.webp"
+ },
  "purin": {
   "author": "Clairenguyen23",
   "file": "File:Japanese Caramel Custard Pudding, Purin, Flan.jpg",
@@ -1421,6 +1476,17 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "page": "https://commons.wikimedia.org/wiki/File:%D5%94%D5%A1%D5%B2%D6%81%D6%80_%D6%83%D5%AC%D5%A1%D5%BE.JPG",
   "thumb": "assets/cooking/shirin_polo.webp"
+ },
+ "shirini_keshmeshi": {
+  "author": "Alireza824",
+  "cx": 0.5,
+  "cy": 0.5,
+  "file": "File:Shirini keshmeshi.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Shirini_keshmeshi.jpg/960px-Shirini_keshmeshi.jpg",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shirini_keshmeshi.jpg",
+  "thumb": "assets/cooking/shirini_keshmeshi.webp"
  },
  "shogayaki": {
   "author": "Ocdp",
