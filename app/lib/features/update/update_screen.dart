@@ -153,8 +153,8 @@ class _UpdateScreenState extends State<UpdateScreen> with WidgetsBindingObserver
                     const SizedBox(height: 8),
                     Text(
                       [
-                        if (o?.info.version != null) tr('نسخه‌ی ${o.info.version}', 'バージョン ${o.info.version}'),
-                        if (o?.info.build != null) tr('ساخت ${o.info.build}', 'ビルド ${o.info.build}'),
+                        if (o?.info.version case final v?) tr('نسخه‌ی $v', 'バージョン $v'),
+                        if (o?.info.build case final b?) tr('ساخت $b', 'ビルド $b'),
                         if (size.isNotEmpty) tr('حجم $size', 'サイズ $size'),
                       ].join(' · '),
                       textAlign: TextAlign.center,

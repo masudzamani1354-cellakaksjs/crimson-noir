@@ -5,6 +5,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../core/mode/app_side.dart';
@@ -84,6 +85,12 @@ class _MiniPlayerHostState extends State<MiniPlayerHost> {
                     final c = widget.navigatorContext();
                     if (c != null) unawaited(showVoiceSheet(c));
                   },
+                  onDna: (text) {
+                    // Sentence DNA of what is playing (both sides: a Japanese line for Persian speakers, a Persian line
+                    // for Japanese speakers); the player keeps going
+                    final c = widget.navigatorContext();
+                    if (c != null) unawaited(GoRouter.of(c).push(miniPlayerDnaPath(text)));
+                  },
                 )
               : const SizedBox.shrink(),
         ),
@@ -91,10 +98,20 @@ class _MiniPlayerHostState extends State<MiniPlayerHost> {
   }
 }
 
+/// The Sentence DNA route for the mini-player's current text (one sentence, at most 300 characters like the tool).
+String miniPlayerDnaPath(String text) {
+  var t = text.replaceAll('\n', ' ').trim();
+  if (t.length > 300) t = t.substring(0, 300);
+  return Uri(path: '/study/dna', queryParameters: {'text': t}).toString();
+}
+
 class MiniPlayer extends StatelessWidget {
-  const MiniPlayer({super.key, required this.vs, required this.onClose, required this.onSheet});
+  const MiniPlayer({super.key, required this.vs, required this.onClose, required this.onSheet, this.onDna});
   final VoiceService vs;
   final VoidCallback onClose, onSheet;
+
+  /// Opens Sentence DNA on the text being played (null = no button).
+  final void Function(String text)? onDna;
 
   @override
   Widget build(BuildContext context) {
@@ -154,6 +171,14 @@ class MiniPlayer extends StatelessWidget {
                     icon: const Icon(Icons.skip_next_rounded, size: 22),
                     onPressed: hasNext ? () => MediaControls.I.command('next') : null,
                   ),
+                  if (onDna != null && text.trim().isNotEmpty)
+                    IconButton(
+                      key: const Key('mini-dna'),
+                      tooltip: ja ? '文のDNA' : 'دی‌ان‌ای جمله',
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(Icons.account_tree_rounded, size: 19),
+                      onPressed: () => onDna!(text),
+                    ),
                   TextButton(
                     key: const Key('mini-speed'),
                     style: TextButton.styleFrom(minimumSize: const Size(40, 32), padding: const EdgeInsets.symmetric(horizontal: 4), visualDensity: VisualDensity.compact),

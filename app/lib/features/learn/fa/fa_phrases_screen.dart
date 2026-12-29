@@ -21,6 +21,7 @@ import '../../../core/widgets/ja_text.dart';
 import '../../../core/widgets/ruby_label.dart';
 import '../learn_pack.dart';
 import '../learn_widgets.dart';
+import '../../../audio/widgets/fa_karaoke.dart';
 import 'fa_course_screen.dart' show faStyle, jaPage;
 
 Future<Map<String, dynamic>> _pack() => LearnPacks.load('fa_phrases');
@@ -43,7 +44,7 @@ class FaPhraseTile extends StatelessWidget {
         Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Directionality(textDirection: TextDirection.rtl, child: Text(fa, style: faStyle(21))),
+              FaKaraokeText(fa, style: faStyle(21)),
               RomanText(item['latin'] as String, key: const Key('fa-latin'), style: TextStyle(fontSize: 13.5, color: CN.accentText, fontWeight: FontWeight.w700)),
               const SizedBox(height: 2),
               RubyLabel(item['ja'] as String, style: JaText.style(size: 14.5).copyWith(height: 1.5)),
@@ -293,7 +294,7 @@ class _FaDialogueScreenState extends State<FaDialogueScreen> {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 RubyLabel(role, style: JaText.style(size: 11.5, weight: FontWeight.w700, color: mine ? CN.accentText : CN.primaryText)),
-                Directionality(textDirection: TextDirection.rtl, child: Text(l['fa'] as String, style: faStyle(19))),
+                FaKaraokeText(l['fa'] as String, style: faStyle(19)),
                 if (_showLatin) RomanText(l['latin'] as String, style: TextStyle(fontSize: 13, color: CN.accentText, fontWeight: FontWeight.w700)),
                 RubyLabel(l['ja'] as String, style: JaText.style(size: 13.5, color: CN.textDim).copyWith(height: 1.5)),
               ]),

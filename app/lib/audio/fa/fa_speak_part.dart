@@ -25,6 +25,17 @@ class FaSpec {
   final String? gender;
 }
 
+/// The pieces of text each Persian utterance sent to its voice (tests: whole sentences, never word by word).
+@visibleForTesting
+final List<List<String>> faRequestLog = [];
+
+/// Edge's word timings from JSON ([[text, startMs, endMs], …]); anything malformed is skipped.
+List<(String, int, int)> faWordsFromJson(Object? j) => [
+      if (j is List)
+        for (final w in j)
+          if (w is List && w.length >= 3 && w[0] is String && w[1] is num && w[2] is num) (w[0] as String, (w[1] as num).toInt(), (w[2] as num).toInt()),
+    ];
+
 /// Engine of each Persian utterance (tests: one utterance = one engine).
 @visibleForTesting
 final List<String> faEngineLog = [];
@@ -97,12 +108,15 @@ extension FaSpeech on VoiceService {
       _ => piper.id,
     };
     final rate = r.rate ?? prefs.rate;
-    final text = normalizeFaForTts(r.text);
+    // whole sentences, normalised, with a map back to the words on screen (fa_speech.dart)
+    final st = prepareFaSpeech(r.text);
+    final text = st.spoken;
     if (text.isEmpty) {
       state.value = Playback(key: r.key, error: tr('متنی برای خواندن نیست.', '読む文がありません。'));
       return;
     }
     final pieces = text.length >= faChunkMinChars ? splitFaSentences(text) : [text];
+    faRequestLog.add(List.of(pieces));
     final id = engine.name;
     // the first piece decides the engine: when the chosen one fails before any sound (Gemini quota, Edge offline /
     // timeout), the next natural-sounding engine reads the WHOLE text instead, labelled with a notice (never a
@@ -161,6 +175,10 @@ extension FaSpeech on VoiceService {
       }
       if (gen != _gen) return;
       if (i + 1 < pieces.length) next = makeWith(used, usedVoice, pieces[i + 1]); // made while this piece plays
+      // word-level karaoke: Edge's own word timings for this piece, else a syllable estimate over its duration
+      final durMs = a.mp3 ? a.bytes.length * 8 ~/ 48 : decodeWavDurationMs(a.bytes);
+      final times = faWordTimes(st, start, start + pieces[i].length, durMs, edgeWords: a.moras);
+      a = a.withFaWords([for (final (w, s0, e0) in times) (st.words[w].origStart, st.words[w].origEnd, s0, e0)]);
       await _playPiece(gen, r, a, start, pieces[i].length, i);
       if (gen != _gen) return;
       start += pieces[i].length;
@@ -192,37 +210,54 @@ extension FaSpeech on VoiceService {
     final key = audioKey(['fa', engine.name, voice, emotion, rate, if (engine == FaEngine.edge && prefs.pitch != 0) 'pitch:${prefs.pitch}', text]);
     final mem = memCache.get(key);
     final mp3 = engine == FaEngine.edge;
-    if (mem != null) return _Piece(mem.wav, const [], engine.name, mp3: mp3, rate: engine == FaEngine.gemini ? rate : 1.0);
+    if (mem != null) return _Piece(mem.wav, mem.moras, engine.name, mp3: mp3, rate: engine == FaEngine.gemini ? rate : 1.0);
     final dirName = switch (engine) { FaEngine.edge => 'edge', FaEngine.gemini => 'tts', _ => 'fa_piper' };
     final dir = Directory(p.join((await getTemporaryDirectory()).path, dirName));
     final f = File(p.join(dir.path, '$key.${mp3 ? 'mp3' : 'wav'}'));
+    // Edge's word timings live next to the MP3 (karaoke after a restart / offline replay)
+    final wf = File(p.join(dir.path, '$key.words.json'));
     Uint8List bytes;
+    var words = const <(String, int, int)>[];
     if (f.existsSync()) {
       bytes = await f.readAsBytes();
+      if (mp3 && wf.existsSync()) {
+        try {
+          words = faWordsFromJson(jsonDecode(await wf.readAsString()));
+        } catch (_) {}
+      }
     } else {
-      bytes = switch (engine) {
-        FaEngine.edge => await _faEdge(text, voice, rate).timeout(const Duration(seconds: 12)),
-        FaEngine.gemini => await _faGemini(text, voice, emotion).timeout(const Duration(seconds: 40)),
-        _ => await (faPiperSynthOverride ?? PiperDevice.instance.synth)(text, piper, speed: rate),
-      };
+      switch (engine) {
+        case FaEngine.edge:
+          final (b, w) = await _faEdge(text, voice, rate).timeout(const Duration(seconds: 12));
+          bytes = b;
+          words = w;
+        case FaEngine.gemini:
+          bytes = await _faGemini(text, voice, emotion).timeout(const Duration(seconds: 40));
+        default:
+          bytes = await (faPiperSynthOverride ?? PiperDevice.instance.synth)(text, piper, speed: rate);
+      }
+      final w0 = words;
       unawaited(() async {
         try {
           if (!dir.existsSync()) dir.createSync(recursive: true);
           await f.writeAsBytes(bytes);
+          if (w0.isNotEmpty) await wf.writeAsString(jsonEncode([for (final (t, a, b) in w0) [t, a, b]]));
           _pruneOnline(dir);
         } catch (_) {}
       }());
     }
-    memCache.put(key, CachedAudio(bytes, const []));
+    memCache.put(key, CachedAudio(bytes, words));
     // Gemini has no speed control: «آهسته» slows the player (Edge/Piper make slow speech themselves)
-    return _Piece(bytes, const [], engine.name, mp3: mp3, rate: engine == FaEngine.gemini ? rate : 1.0);
+    return _Piece(bytes, words, engine.name, mp3: mp3, rate: engine == FaEngine.gemini ? rate : 1.0);
   }
 
-  Future<Uint8List> _faEdge(String text, String voice, double rate) async {
+  /// One Edge request for the whole sentence(s) [text] (never per word); asks for Edge's word timings (backend
+  /// ≥ 1.7.6 returns them, an older one ignores the flag → syllable estimate).
+  Future<(Uint8List, List<(String, int, int)>)> _faEdge(String text, String voice, double rate) async {
     final Object? a = api;
     if (a is! NeuralVoiceApi) throw StateError(tr('سرور برنامه تنظیم نشده است.', 'アプリのサーバーが設定されていません。'));
-    final j = await a.ttsNeural({'text': text, 'voice': voice, 'rate': edgeRatePercent(rate), if (prefs.pitch != 0) 'pitch': (prefs.pitch * 15).round()});
-    return base64Decode(j['audio_b64'] as String);
+    final j = await a.ttsNeural({'text': text, 'voice': voice, 'rate': edgeRatePercent(rate), if (prefs.pitch != 0) 'pitch': (prefs.pitch * 15).round(), 'boundaries': true});
+    return (base64Decode(j['audio_b64'] as String), faWordsFromJson(j['words']));
   }
 
   Future<Uint8List> _faGemini(String text, String voice, String emotion) async {

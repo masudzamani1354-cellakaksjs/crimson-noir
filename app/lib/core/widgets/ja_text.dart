@@ -6,6 +6,7 @@ import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
 import '../../romaji/romaji_engine.dart';
 import '../../audio/widgets/fa_speak.dart';
+import '../../audio/widgets/fa_karaoke.dart';
 import '../mode/app_side.dart';
 import 'ruby_label.dart';
 
@@ -249,8 +250,10 @@ class FaText extends StatelessWidget {
   final bool speak;
   @override
   Widget build(BuildContext context) {
-    final t = SelectableText(
+    // the word being heard lights up while this text is read aloud (fa_karaoke.dart)
+    final t = FaKaraokeText(
       text,
+      selectable: true,
       style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: size, height: 1.9, color: color ?? CN.text, fontWeight: weight),
     );
     return Directionality(

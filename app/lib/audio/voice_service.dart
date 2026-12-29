@@ -25,6 +25,7 @@ import '../core/platform/desktop.dart';
 import 'audio_cache.dart';
 import '../features/readings/mecari/mecari_device.dart' show Mecari;
 import '../features/readings/mecari/mecari_models.dart';
+import 'fa/fa_speech.dart';
 import 'fa/fa_text.dart';
 import 'karaoke.dart' show KaraokeSync, pieceCharAt;
 import 'fa/fa_voices.dart';
@@ -116,7 +117,7 @@ class SpeakRequest {
 }
 
 class Playback {
-  const Playback({this.key, this.playing = false, this.loading = false, this.posMs = 0, this.durMs = 0, this.moras = const [], this.charPos = -1, this.engine = '', this.fallback = false, this.error, this.notice});
+  const Playback({this.key, this.playing = false, this.loading = false, this.posMs = 0, this.durMs = 0, this.moras = const [], this.charPos = -1, this.charEnd = -1, this.engine = '', this.fallback = false, this.error, this.notice});
   final String? key;
   final bool playing;
   final bool loading;
@@ -124,8 +125,12 @@ class Playback {
   final int durMs;
   final List<(String, int, int)> moras;
 
-  /// Phone TTS progress (character offset), -1 when unknown.
+  /// Phone TTS progress (character offset), -1 when unknown. Persian: start of the word being heard in the
+  /// ORIGINAL text of the request (fa/fa_speech.dart maps the voice's text back to it).
   final int charPos;
+
+  /// Persian: end of that word in the original text (a word typed as two, «می خواهم», is one spoken word); -1 = none.
+  final int charEnd;
   final String engine;
   final bool fallback;
   final String? error;
@@ -134,7 +139,7 @@ class Playback {
   /// alongside the «جایگزین» label, so a stand-in voice is never silent about it.
   final String? notice;
 
-  Playback copyWith({bool? playing, bool? loading, int? posMs, int? durMs, List<(String, int, int)>? moras, int? charPos, String? engine, bool? fallback, String? error}) => Playback(
+  Playback copyWith({bool? playing, bool? loading, int? posMs, int? durMs, List<(String, int, int)>? moras, int? charPos, int? charEnd, String? engine, bool? fallback, String? error}) => Playback(
     key: key,
     playing: playing ?? this.playing,
     loading: loading ?? this.loading,
@@ -142,6 +147,7 @@ class Playback {
     durMs: durMs ?? this.durMs,
     moras: moras ?? this.moras,
     charPos: charPos ?? this.charPos,
+    charEnd: charEnd ?? this.charEnd,
     engine: engine ?? this.engine,
     fallback: fallback ?? this.fallback,
     error: error,
@@ -827,9 +833,21 @@ class VoiceService extends ChangeNotifier {
     // the player's real position (audioplayers updates it every frame), corrected by the user's sync setting; the
     // word comes from the piece's mora timings when it has them, and speech silence at both ends is skipped
     final moras = a.moras; // media time, like the player's position (also when the player runs slower)
+    final faWords = a.faWords;
+    if (faWords.isNotEmpty) state.value = state.value.copyWith(charPos: -1, charEnd: -1);
     _posSub = player.onPositionChanged.listen((d) {
       if (gen != _gen) return;
       final pos = d.inMilliseconds + KaraokeSync.offsetMs;
+      if (faWords.isNotEmpty) {
+        // Persian: the word Edge said it was speaking (or the syllable estimate), in the original text
+        var w = -1;
+        for (var i = 0; i < faWords.length && faWords[i].$3 <= pos; i++) {
+          w = i;
+        }
+        final hit = w < 0 ? null : faWords[w];
+        state.value = state.value.copyWith(posMs: pos, playing: true, loading: false, charPos: hit?.$1 ?? -1, charEnd: hit?.$2 ?? -1);
+        return;
+      }
       final c = pieceCharAt(posMs: pos, durMs: durMs, charLen: charLen, moras: moras);
       state.value = state.value.copyWith(posMs: pos, playing: true, loading: false, charPos: charStart + math.max(0, c));
     });
@@ -917,7 +935,7 @@ class VoiceService extends ChangeNotifier {
       if (use == null) {
         throw ReferenceUnavailable(trp('برای مقایسه‌ی دقیق، صدای آفلاین فارسی (Piper) لازم است: «تنظیمات ← صدا ← بسته‌های دانلودی». صداهای آنلاین را برنامه نمی‌تواند اندازه بگیرد.', '正確にくらべるには、ペルシア語のオフライン音声（Piper）が必要です：「設定 → 声 → ダウンロード」。オンラインの声はアプリで測《はか》れません。'));
       }
-      final wav = await PiperDevice.instance.synth(normalizeFaForTts(text), use, speed: rate);
+      final wav = await PiperDevice.instance.synth(prepareFaSpeech(text).spoken, use, speed: rate);
       return ReferenceAudio(wav, const [], 'piper');
     }
     _deviceShipped ??= await VoicevoxDevice.instance.shipped();
@@ -1182,7 +1200,11 @@ class VoiceService extends ChangeNotifier {
 
 /// One synthesised piece of a long text.
 class _Piece {
-  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0, this.src = '', this.fallback = false});
+  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0, this.src = '', this.fallback = false, this.faWords = const []});
+
+  /// Persian word timings of this piece: (origStart, origEnd, startMs, endMs) in the request's original text.
+  final List<(int, int, int, int)> faWords;
+  _Piece withFaWords(List<(int, int, int, int)> w) => _Piece(bytes, const [], engine, mp3: mp3, rate: rate, src: src, fallback: fallback, faWords: w);
   final String src;
   final bool fallback;
   final Uint8List bytes;
