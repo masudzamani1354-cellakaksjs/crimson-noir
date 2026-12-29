@@ -790,7 +790,7 @@ class FeatureNewBadge extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
         decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.18), borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.accent.withValues(alpha: 0.55))),
-        child: Text(ja ? '新' : 'جدید', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: CN.accentText, fontFamilyFallback: const ['Noto Sans JP'])),
+        child: Text(ja ? '新' : 'جدید', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800, color: CN.accentText, fontFamilyFallback: const [CN.jaFont, 'Noto Sans JP'])),
       );
 }
 

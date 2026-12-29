@@ -89,6 +89,29 @@ describe("prompt", () => {
   });
 });
 
+describe("wide scope (a2)", () => {
+  const sys = buildAssistantPrompt(validateAssistant({ message: "x", side: "fa" }) as AssistantInput).system;
+  it("covers the app's whole field, even without app content", () => {
+    for (const k of ["even when the app itself has no content", "dialects", "history of words", "translation of ANY text", "poetry", "Hafez", "haiku", "anime", "song lyrics", "travel, living, studying and working in Japan or Iran", "history and society", "JLPT", "How to use this app"]) expect(sys).toContain(k);
+  });
+  it("refuses only clearly unrelated things", () => {
+    expect(sys).toMatch(/OFF TOPIC only when the question clearly has nothing to do with Japan, Iran, or the Japanese\/Persian languages/);
+    for (const k of ["general coding", "maths", "weather", "other countries' topics with no Japan/Iran/language link"]) expect(sys).toContain(k);
+    expect(sys).toContain("When in doubt");
+    expect(sys).not.toContain("answer ONLY about");
+  });
+  it("the refusal names the wider field in both languages", () => {
+    expect(OFF_TOPIC_REPLY.fa).toContain("ادبیات");
+    expect(OFF_TOPIC_REPLY.fa).toContain("JLPT");
+    expect(OFF_TOPIC_REPLY.ja).toContain("JLPT");
+    expect(OFF_TOPIC_REPLY.ja).toContain("留学《りゅうがく》");
+  });
+  it("new cache namespace a2 (old narrow-scope refusals are not reused)", async () => {
+    const k = await assistantCacheKey(validateAssistant({ message: "x" }) as AssistantInput);
+    expect(k.startsWith("asst:a2:")).toBe(true);
+  });
+});
+
 describe("parseAssistant", () => {
   const fa = validateAssistant({ message: "فرق は و が", side: "fa" }) as AssistantInput;
   const ja = validateAssistant({ message: "エザーフェ", side: "ja" }) as AssistantInput;
@@ -134,12 +157,12 @@ describe("parseAssistant", () => {
 });
 
 describe("POST /v1/assistant", () => {
-  it("is in /v1/ping with version 1.6.0 and every older feature", async () => {
+  it("is in /v1/ping with version 1.7.0 and every older feature", async () => {
     const { fetchFn } = fakeGoogle(() => jsonResponse(geminiBody(faAnswer)));
     const r = await call(makeEnv(), fetchFn, "GET", "/v1/ping");
-    expect(VERSION).toBe("1.6.0");
-    expect(r.body.version).toBe("1.6.0");
-    for (const f of ["converse_memory", "learn", "explain_lang", "explain_idiom", "assistant"]) expect(r.body.features).toContain(f);
+    expect(VERSION).toBe("1.7.0");
+    expect(r.body.version).toBe("1.7.0");
+    for (const f of ["converse_memory", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback"]) expect(r.body.features).toContain(f);
     expect(FEATURES).toContain("assistant");
   });
 

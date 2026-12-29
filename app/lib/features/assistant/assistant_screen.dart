@@ -7,6 +7,14 @@
 // drawn with BidiText, Japanese with RubyLabel (furigana from 漢字《かな》). Every answer carries the label
 // «پاسخ هوش مصنوعی — ممکن است اشتباه باشد» / 「AIの回答（まちがいの可能性あり）」; readings come from the model and
 // are compared with the app's dictionary (match / differs / not in the dictionary). Tap a Japanese word → dictionary.
+//
+// Voice (assistant_voice.dart, pronounce/): a speaker button on every answer (+ optional auto-read) reads it sentence
+// by sentence, Japanese with the Japanese engine and Persian with the Persian engine, highlighting the sentence being
+// read; a mic button types by voice (the phone's own recognizer; the text lands in the box to edit before sending);
+// «گفتگوی صوتی» / 「声で会話」 is hands-free (listen → send → read aloud → listen again); «بگو و مقایسه کن» /
+// 「まねして言う」 opens the pronunciation lab for a phrase of the answer.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -17,10 +25,14 @@ import '../../core/widgets/bidi_text.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../core/widgets/ruby_label.dart';
+import '../../audio/speech_input.dart';
 import '../dictionary/dictionary_screen.dart';
+import '../pronounce/pron_lab.dart';
 import '../voice/conversation_logic.dart' show faClock;
 import 'assistant_logic.dart';
 import 'assistant_service.dart';
+import 'assistant_voice.dart';
+import 'assistant_voice_logic.dart';
 
 /// Opens the side's AI screen with [context] preloaded («از هوش مصنوعی بپرس» / 「AIに聞く」 buttons).
 void openAssistant(BuildContext context, AssistantContext item) {
@@ -81,8 +93,8 @@ class _T {
   String get title => ja ? 'AIアシスタント' : 'هوش مصنوعی';
   String get label => ja ? 'AIの回答《かいとう》（まちがいの可能性《かのうせい》あり）' : 'پاسخ هوش مصنوعی — ممکن است اشتباه باشد';
   String get intro => ja
-      ? 'ペルシア語《ご》と日本語《にほんご》、翻訳《ほんやく》、文法《ぶんぽう》、読《よ》み方、スラング・ことわざ、イランと日本の文化《ぶんか》とマナー、アプリの中の法律《ほうりつ》、練習《れんしゅう》やクイズ、アプリの使い方について聞けます。ほかの話題《わだい》には答えません。'
-      : 'درباره‌ی زبان ژاپنی و فارسی، ترجمه، گرامر، خوانش و کانجی، اصطلاحات و کنایه و ضرب‌المثل، فرهنگ و آداب ژاپن و ایران، قوانین داخل برنامه، تمرین و آزمونک، و طرز کار با برنامه بپرسید. به موضوع‌های دیگر جواب نمی‌دهد.';
+      ? 'ペルシア語《ご》と日本語《にほんご》のこと（方言《ほうげん》、文字、ことばの歴史《れきし》）、どんな文の翻訳《ほんやく》、文学《ぶんがく》や詩《し》、アニメ・マンガ・歌《うた》のことば、イランと日本の文化《ぶんか》・歴史・社会《しゃかい》、旅行《りょこう》・生活・留学《りゅうがく》・仕事、法律《ほうりつ》、JLPT などの試験《しけん》、アプリの使い方について、なんでも聞けます。アプリに入っていないことでもだいじょうぶです。日本・イラン・この二つの言葉と関係《かんけい》のない話題《わだい》には答えません。'
+      : 'هر چیزی درباره‌ی زبان ژاپنی و فارسی (لهجه‌ها، نوشتن، ریشه‌ی واژه‌ها)، ترجمه‌ی هر متنی، ادبیات و شعر، زبان انیمه و مانگا و آهنگ‌ها، فرهنگ و تاریخ و جامعه‌ی ژاپن و ایران، سفر و زندگی و درس و کار آن‌جا، قانون‌ها، آزمون‌هایی مثل JLPT، و طرز کار با برنامه بپرسید؛ حتی اگر در برنامه نباشد. فقط به چیزهایی که به ژاپن، ایران یا این دو زبان ربطی ندارند جواب نمی‌دهد.';
   String get introWarn => ja ? '答《こた》えはAIが書《か》きます。まちがうこともあります。' : 'جواب‌ها را هوش مصنوعی می‌نویسد و ممکن است اشتباه باشد.';
   String get tryThese => ja ? 'たとえば：' : 'مثلاً بپرسید:';
   String get hint => ja ? 'しつもんを書いてください…' : 'سؤالت را بنویس…';
@@ -113,32 +125,57 @@ class _T {
   String get differsTitle => ja ? '辞書《じしょ》とちがう読《よ》み方' : 'خوانش متفاوت با واژه‌نامه';
   String get pickWord => ja ? 'どのことばを辞書《じしょ》で見ますか？' : 'کدام واژه را در واژه‌نامه ببینیم؟';
   String get offTopic => ja ? 'アプリの話題《わだい》ではありません' : 'خارج از موضوع برنامه';
+  String get readAloud => ja ? '読《よ》み上げ' : 'بلند خواندن';
+  String get pause => ja ? '一時停止《いちじていし》' : 'مکث';
+  String get stopRead => ja ? '止《と》める' : 'توقف';
+  String get autoReadOn => ja ? '答《こた》えを自動《じどう》で読み上げる：オン' : 'خواندن خودکار جواب‌ها: روشن';
+  String get autoReadOff => ja ? '答《こた》えを自動《じどう》で読み上げる：オフ' : 'خواندن خودکار جواب‌ها: خاموش';
+  String get nowReading => ja ? '読《よ》んでいる文' : 'جمله‌ای که خوانده می‌شود';
+  String get practice => ja ? 'まねして言《い》う' : 'بگو و مقایسه کن';
+  String get practicePick => ja ? 'どの文を練習《れんしゅう》しますか？' : 'کدام جمله را تمرین کنیم؟';
+  String get noPractice => ja ? 'この答《こた》えにはペルシア語《ご》の文がありません。' : 'در این جواب جمله‌ی ژاپنی نیست.';
+  String get mic => ja ? '声《こえ》で入力' : 'گفتن به جای نوشتن';
+  String get listening => ja ? '聞《き》いています…話してください' : 'دارم گوش می‌دهم… بگو';
+  String langName(String l) => l == 'ja' ? (ja ? '日本語' : 'ژاپنی') : (ja ? 'ペルシア語' : 'فارسی');
+  String micLangTip(String l) => ja ? 'マイクの言葉《ことば》：${langName(l)}（タップで切《き》りかえ）' : 'زبان میکروفون: ${langName(l)} (بزن تا عوض شود)';
+  String get handsFree => ja ? '声《こえ》で会話' : 'گفتگوی صوتی';
+  String get handsFreeOn => ja ? '声で会話中：話す → 送る → 答えを聞く → また話す。' : 'گفتگوی صوتی روشن است: بگو ← فرستاده می‌شود ← جواب را بشنو ← دوباره بگو.';
+  String get handsFreeStop => ja ? '終《お》わる' : 'تمام';
+  String get noVoice => ja ? 'この端末《たんまつ》では声が使えません。' : 'روی این دستگاه صدا در دسترس نیست.';
+  String get micError => ja ? '音声認識《おんせいにんしき》がエラーになりました。もう一度話すか、文字で書いてください。' : 'تشخیص گفتار خطا داد. دوباره بگو یا بنویس.';
+  String get noMic => ja ? 'マイクの許可《きょか》がありません。' : 'اجازه‌ی میکروفون داده نشده است.';
+  String get voiceNew => ja ? '新しく：読み上げ、声で入力、声で会話、まねして言う（発音《はつおん》チェック）。' : 'تازه: بلند خواندن جواب، گفتن به جای نوشتن، گفتگوی صوتی، و «بگو و مقایسه کن» (بررسی تلفظ).';
+  String get sttHintTitle => ja ? '音声認識《おんせいにんしき》が使えません' : 'تشخیص گفتار در دسترس نیست';
   List<String> get starters => ja
       ? const [
           'ペルシア語《ご》のことわざ「آب که از سر گذشت چه یک نی چه صد نی」をやさしく説明《せつめい》して',
-          'わたしのペルシア語《ご》をなおして：من دیروز به مدرسه میرم',
+          'ハーフェズの詩《し》を一行《いちぎょう》、日本語に訳《やく》して説明して',
           'エザーフェ（ـِ）ってなに？かんたんな例《れい》で',
-          'ペルシア語《ご》の小さいクイズを出して',
+          'イランに留学《りゅうがく》するとき、生活《せいかつ》で気をつけることは？',
+          'テヘランの話し言葉《ことば》と書き言葉のちがいは？',
           'タアーロフ（تعارف）ってどういうこと？',
-          'アプリで単語《たんご》を保存《ほぞん》するには？',
         ]
       : const [
-          'ضرب‌المثل «آب که از سر گذشت چه یک نی چه صد نی» را ساده توضیح بده و مثل ژاپنی‌اش را بگو',
-          'جمله‌ی ژاپنی‌ام را درست کن: 昨日学校に行きます',
+          'این شعر هایکو را ترجمه و ساده معنی کن: 古池や蛙飛び込む水の音',
+          'برای آزمون JLPT N4 چطور درس بخوانم؟',
           'فرق «は» و «が» چیست؟ با مثال ساده',
-          'یک آزمونک کوچک هیراگانا از من بگیر',
-          'در ژاپن موقع هدیه دادن چه کار کنم؟',
-          'چطور در برنامه واژه‌ها را ذخیره کنم؟',
+          'این جمله‌ی انیمه یعنی چه؟ 俺はもう逃げない',
+          'لهجه‌ی کانسای با ژاپنی معمولی چه فرقی دارد؟',
+          'برای زندگی و کار در ژاپن چه چیزهایی را باید بدانم؟',
         ];
 }
 
 // --------------------------------------------------------------------------------------------- view
 
 class AssistantView extends StatefulWidget {
-  const AssistantView({super.key, required this.side, this.initialContext, this.service});
+  const AssistantView({super.key, required this.side, this.initialContext, this.service, this.reader, this.speech, this.pronDeps});
   final AppSide side;
   final AssistantContext? initialContext;
   final AssistantService? service;
+  /// Tests: the reader (with a fake voice backend), the recognizer and the pronunciation lab's parts.
+  final AssistantReader? reader;
+  final SpeechInput? speech;
+  final PronDeps? pronDeps;
   @override
   State<AssistantView> createState() => _AssistantViewState();
 }
@@ -153,6 +190,13 @@ class _AssistantViewState extends State<AssistantView> {
   String? _error; // ruby markup allowed
   bool _errorOffline = false;
   String? _lastFailed;
+  late final AssistantReader _reader = widget.reader ?? AssistantReader();
+  SpeechInput get _stt => widget.speech ?? DeviceSpeechInput.I;
+  bool _autoRead = false;
+  String _micLang = 'fa';
+  String _practiceLang = 'ja';
+  bool _listening = false;
+  bool _handsFree = false;
 
   bool get _ja => widget.side == AppSide.ja;
   AiSession get _s => _svc.session(widget.side);
@@ -162,10 +206,33 @@ class _AssistantViewState extends State<AssistantView> {
     super.initState();
     _ctx = widget.initialContext;
     if (_ctx != null) _input.text = t.defaultQuestion;
+    _micLang = sttLangFor(jaSide: _ja);
+    _practiceLang = sttLangFor(jaSide: _ja, practice: true);
+    _reader.addListener(_onReader);
+    unawaited(() async {
+      final a = await AssistantVoicePrefs.autoRead(_ja);
+      final m = await AssistantVoicePrefs.sttLang(_ja);
+      final pr = await AssistantVoicePrefs.sttLang(_ja, practice: true);
+      if (mounted) {
+        setState(() {
+          _autoRead = a;
+          _micLang = m;
+          _practiceLang = pr;
+        });
+      }
+    }());
+  }
+
+  void _onReader() {
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    _handsFree = false;
+    _reader.removeListener(_onReader);
+    unawaited(_reader.stop());
+    if (_listening) unawaited(_stt.stop());
     _input.dispose();
     _scroll.dispose();
     super.dispose();
@@ -192,13 +259,17 @@ class _AssistantViewState extends State<AssistantView> {
     });
     _toEnd();
     try {
-      await _svc.ask(widget.side, text, context: _ctx);
+      final answer = await _svc.ask(widget.side, text, context: _ctx);
       if (!mounted) return;
       _input.clear();
       setState(() {
         _ctx = null; // the item goes with the first question only
         _lastFailed = null;
       });
+      if ((_autoRead || _handsFree) && !answer.offTopic) {
+        _toEnd();
+        unawaited(_reader.play(answer, answer));
+      }
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() {
@@ -217,6 +288,146 @@ class _AssistantViewState extends State<AssistantView> {
       if (mounted) setState(() => _busy = false);
       _toEnd();
     }
+  }
+
+  // ------------------------------------------------------------------------------------------- voice
+
+  Future<void> _toggleAutoRead() async {
+    final v = !_autoRead;
+    setState(() => _autoRead = v);
+    await AssistantVoicePrefs.setAutoRead(_ja, v);
+    if (mounted) showCnSnack(context, rubyBase(v ? t.autoReadOn : t.autoReadOff), icon: v ? Icons.record_voice_over_rounded : Icons.voice_over_off_rounded);
+  }
+
+  Future<void> _switchMicLang({bool practice = false}) async {
+    final next = (practice ? _practiceLang : _micLang) == 'ja' ? 'fa' : 'ja';
+    setState(() => practice ? _practiceLang = next : _micLang = next);
+    await AssistantVoicePrefs.setSttLang(_ja, next, practice: practice);
+  }
+
+  void _sttHint(String lang) {
+    showDialog<void>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: _ja ? RubyLabel(t.sttHintTitle) : Text(t.sttHintTitle),
+        content: _ja ? RubyLabel(sttInstallHintFa(lang), key: const Key('assistant-stt-hint')) : Text(sttInstallHintFa(lang), key: const Key('assistant-stt-hint')),
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+      ),
+    );
+  }
+
+  /// One listening turn; the words go into the box (to edit) and are returned.
+  Future<String?> _listenOnce(String lang) async {
+    await _reader.stop();
+    if (!await _stt.supports(lang)) {
+      if (mounted) _sttHint(lang);
+      return null;
+    }
+    setState(() => _listening = true);
+    final r = await _stt.listen(lang, onPartial: (w) {
+      if (mounted) _input.text = w;
+    });
+    if (!mounted) return null;
+    setState(() => _listening = false);
+    switch (r.outcome) {
+      case SttOutcome.text:
+        final w = r.text.trim();
+        if (w.isEmpty) return null;
+        _input.text = w;
+        _input.selection = TextSelection.collapsed(offset: w.length);
+        return w;
+      case SttOutcome.unavailable:
+        _sttHint(lang);
+      case SttOutcome.noPermission:
+        showCnSnack(context, rubyBase(t.noMic), icon: Icons.mic_off_rounded);
+      case SttOutcome.error:
+        showCnSnack(context, rubyBase(t.micError), icon: Icons.error_outline);
+      case SttOutcome.cancelled:
+        break;
+    }
+    return null;
+  }
+
+  Future<void> _mic() async {
+    if (_listening) {
+      await _stt.stop();
+      return;
+    }
+    await _listenOnce(_micLang); // the transcript stays in the box: the user edits and sends
+  }
+
+  /// Hands-free: listen → send → the answer is read aloud → listen again, until «تمام» / 「終わる」.
+  Future<void> _startHandsFree() async {
+    if (_reader.backend == null) {
+      showCnSnack(context, rubyBase(t.noVoice), icon: Icons.volume_off_rounded);
+      return;
+    }
+    setState(() => _handsFree = true);
+    while (mounted && _handsFree) {
+      final said = await _listenOnce(_practiceLang);
+      if (!mounted || !_handsFree) break;
+      if (said == null) {
+        // nothing heard (or no recognizer): stop instead of looping on silence
+        setState(() => _handsFree = false);
+        break;
+      }
+      await _send(said);
+      if (!mounted || !_handsFree || _error != null) {
+        if (mounted) setState(() => _handsFree = false);
+        break;
+      }
+      // wait for the read-aloud to finish
+      while (mounted && _handsFree && _reader.playing) {
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+      }
+    }
+  }
+
+  Future<void> _stopHandsFree() async {
+    setState(() => _handsFree = false);
+    if (_listening) await _stt.stop();
+    await _reader.stop();
+  }
+
+  Future<void> _practice(AiMessage m) async {
+    final phrases = practicePhrases(m, jaSide: _ja);
+    if (phrases.isEmpty) {
+      showCnSnack(context, rubyBase(t.noPractice), icon: Icons.info_outline);
+      return;
+    }
+    await _reader.stop();
+    if (!mounted) return;
+    if (phrases.length == 1) return openPronLab(context, phrases.first, deps: widget.pronDeps);
+    final u = await showModalBottomSheet<SpeechUnit>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+            _ja ? RubyLabel(t.practicePick, style: JaText.style(size: 16, weight: FontWeight.w800, color: CN.text)) : Text(t.practicePick, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            for (final (i, ph) in phrases.indexed)
+              Card(
+                key: Key('assistant-practice-$i'),
+                child: ListTile(
+                  title: ph.lang == 'ja'
+                      ? Directionality(textDirection: TextDirection.ltr, child: Align(alignment: Alignment.centerLeft, child: RubyLabel(ph.display, style: JaText.style(size: 16, weight: FontWeight.w600, color: CN.text))))
+                      : BidiText(ph.display, direction: TextDirection.rtl, style: TextStyle(fontSize: 16, color: CN.text)),
+                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                    IconButton(tooltip: rubyBase(t.readAloud), icon: const Icon(Icons.volume_up_rounded), onPressed: () => _reader.say(ph)),
+                    IconButton(tooltip: '0.75', icon: const Icon(Icons.slow_motion_video_rounded), onPressed: () => _reader.say(ph, rate: 0.75)),
+                    const Icon(Icons.chevron_right_rounded),
+                  ]),
+                  onTap: () => Navigator.of(c).pop(ph),
+                ),
+              ),
+          ]),
+        ),
+      ),
+    );
+    if (u != null && mounted) openPronLab(context, u, deps: widget.pronDeps);
   }
 
   void _newChat() {
@@ -244,6 +455,19 @@ class _AssistantViewState extends State<AssistantView> {
           Flexible(child: Text(t.title, style: _ja ? JaText.style(size: 19, weight: FontWeight.w800, color: CN.text) : null)),
         ]),
         actions: [
+          IconButton(
+            key: const Key('assistant-autoread'),
+            tooltip: rubyBase(_autoRead ? t.autoReadOn : t.autoReadOff),
+            isSelected: _autoRead,
+            icon: Badge(label: Text(_ja ? '新' : 'جدید', style: const TextStyle(fontSize: 8)), child: Icon(_autoRead ? Icons.record_voice_over_rounded : Icons.voice_over_off_rounded)),
+            onPressed: _toggleAutoRead,
+          ),
+          IconButton(
+            key: const Key('assistant-handsfree'),
+            tooltip: rubyBase(t.handsFree),
+            icon: Badge(label: Text(_ja ? '新' : 'جدید', style: const TextStyle(fontSize: 8)), child: Icon(_handsFree ? Icons.headset_off_rounded : Icons.headset_mic_rounded)),
+            onPressed: _busy ? null : (_handsFree ? _stopHandsFree : _startHandsFree),
+          ),
           if (msgs.isNotEmpty)
             IconButton(key: const Key('assistant-new'), tooltip: t.newChat, icon: const Icon(Icons.add_comment_outlined), onPressed: _busy ? null : _newChat),
           const NetIndicator(compact: true),
@@ -265,6 +489,7 @@ class _AssistantViewState extends State<AssistantView> {
         ),
         if (_error != null) _errorBox(),
         if (_ctx != null) _contextChip(),
+        if (_handsFree) _handsFreeBar(),
         _inputBar(online),
       ]),
     );
@@ -303,6 +528,12 @@ class _AssistantViewState extends State<AssistantView> {
               Icon(Icons.info_outline_rounded, size: 15, color: CN.warning),
               const SizedBox(width: 6),
               Expanded(child: _ja ? RubyLabel(t.introWarn, style: JaText.style(size: 12.5, weight: FontWeight.w700, color: CN.warning)) : BidiText(t.introWarn, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: CN.warning))),
+            ]),
+            const SizedBox(height: 8),
+            Row(key: const Key('assistant-voice-new'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+              FeatureNewBadge(ja: _ja),
+              const SizedBox(width: 8),
+              Expanded(child: _ja ? RubyLabel(t.voiceNew, style: JaText.style(size: 12.5, color: CN.text)) : BidiText(t.voiceNew, style: TextStyle(fontSize: 12.5, color: CN.text, height: 1.5))),
             ]),
           ]),
         ),
@@ -365,7 +596,18 @@ class _AssistantViewState extends State<AssistantView> {
         ),
       );
 
-  Widget _line(ReplyLine l, AiMessage m) {
+  Widget _line(ReplyLine l, AiMessage m, {bool active = false}) {
+    final w = _line0(l, m);
+    if (!active) return w;
+    return Container(
+      key: const Key('assistant-reading-line'),
+      decoration: BoxDecoration(color: CN.audio.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.audio.withValues(alpha: 0.5))),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
+      child: w,
+    );
+  }
+
+  Widget _line0(ReplyLine l, AiMessage m) {
     switch (l.kind) {
       case LineKind.blank:
         return const SizedBox(height: 6);
@@ -433,6 +675,8 @@ class _AssistantViewState extends State<AssistantView> {
       if (r.check == ReadingCheck.differs && seenDiff.add(r.surface)) diffs.add(r);
     }
     final small = _ja ? JaText.style(size: 12, color: CN.textDim) : TextStyle(fontSize: 12, color: CN.textDim);
+    final reading = _reader.isReading(m);
+    final cur = reading && _reader.current >= 0 && _reader.current < _reader.units.length ? _reader.units[_reader.current] : null;
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Container(
@@ -452,7 +696,8 @@ class _AssistantViewState extends State<AssistantView> {
             ),
           ]),
           const SizedBox(height: 6),
-          for (final l in lines) _line(l, m),
+          for (final (i, l) in lines.indexed) _line(l, m, active: reading && cur != null && cur.line == i),
+          if (reading && cur != null) _nowReading(cur),
           if (m.words.isNotEmpty) ...[
             const SizedBox(height: 8),
             _ja ? RubyLabel(t.words, style: small) : Text(t.words, style: small),
@@ -503,14 +748,78 @@ class _AssistantViewState extends State<AssistantView> {
                   ),
               ]),
             ),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: CopyButton(key: const Key('assistant-copy'), text: plainRuby(m.text), label: t.copy, compact: true),
-          ),
+          Wrap(crossAxisAlignment: WrapCrossAlignment.center, spacing: 2, children: [
+            if (!m.offTopic && !m.refused) ...[
+              IconButton(
+                key: const Key('assistant-speak'),
+                tooltip: rubyBase(reading && _reader.playing ? t.pause : t.readAloud),
+                visualDensity: VisualDensity.compact,
+                color: CN.audio,
+                icon: Icon(reading && _reader.playing ? Icons.pause_circle_filled_rounded : Icons.volume_up_rounded),
+                onPressed: () => reading && _reader.playing ? _reader.pause() : _reader.play(m, m),
+              ),
+              if (reading)
+                IconButton(key: const Key('assistant-speak-stop'), tooltip: rubyBase(t.stopRead), visualDensity: VisualDensity.compact, icon: const Icon(Icons.stop_rounded), onPressed: _reader.stop),
+              TextButton.icon(
+                key: const Key('assistant-practice'),
+                onPressed: () => _practice(m),
+                icon: const Icon(Icons.record_voice_over_outlined, size: 18),
+                label: Row(mainAxisSize: MainAxisSize.min, children: [
+                  _ja ? RubyLabel(t.practice, style: JaText.style(size: 12.5, weight: FontWeight.w700, color: CN.accentText)) : Text(t.practice, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700, color: CN.accentText)),
+                  const SizedBox(width: 4),
+                  FeatureNewBadge(ja: _ja),
+                ]),
+              ),
+            ],
+            CopyButton(key: const Key('assistant-copy'), text: plainRuby(m.text), label: t.copy, compact: true),
+          ]),
+          if (reading && _reader.error != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: _ja ? RubyLabel(_reader.error!, style: JaText.style(size: 12, color: CN.warning)) : BidiText(_reader.error!, style: TextStyle(fontSize: 12, color: CN.warning)),
+            ),
         ]),
       ),
     );
   }
+
+  Widget _nowReading(SpeechUnit u) => Container(
+        key: const Key('assistant-now-reading'),
+        width: double.infinity,
+        margin: const EdgeInsets.only(top: 6),
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(color: CN.audio.withValues(alpha: 0.10), borderRadius: BorderRadius.circular(10)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            Icon(Icons.graphic_eq_rounded, size: 15, color: CN.audio),
+            const SizedBox(width: 6),
+            Expanded(child: _ja ? RubyLabel(t.nowReading, style: JaText.style(size: 11.5, weight: FontWeight.w700, color: CN.textDim)) : Text(t.nowReading, style: TextStyle(fontSize: 11.5, fontWeight: FontWeight.w700, color: CN.textDim))),
+            if (_reader.engine.isNotEmpty) Text(_reader.engine, style: TextStyle(fontSize: 10.5, color: CN.textFaint)),
+          ]),
+          const SizedBox(height: 4),
+          u.lang == 'ja'
+              ? Directionality(textDirection: TextDirection.ltr, child: Align(alignment: Alignment.centerLeft, child: RubyLabel(u.display, style: _jaStyle.copyWith(fontWeight: FontWeight.w700))))
+              : SizedBox(width: double.infinity, child: BidiText(u.display, direction: TextDirection.rtl, style: _faStyle.copyWith(fontWeight: FontWeight.w700))),
+        ]),
+      );
+
+  Widget _handsFreeBar() => Container(
+        key: const Key('assistant-handsfree-bar'),
+        margin: const EdgeInsets.fromLTRB(14, 0, 14, 6),
+        padding: const EdgeInsetsDirectional.fromSTEB(10, 6, 4, 6),
+        decoration: BoxDecoration(color: CN.audio.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12), border: Border.all(color: CN.audio.withValues(alpha: 0.45))),
+        child: Row(children: [
+          Icon(_listening ? Icons.mic_rounded : (_reader.playing ? Icons.volume_up_rounded : Icons.hourglass_top_rounded), size: 18, color: CN.audio),
+          const SizedBox(width: 8),
+          Expanded(child: _ja ? RubyLabel(_listening ? t.listening : t.handsFreeOn, style: JaText.style(size: 12.5, color: CN.text)) : BidiText(_listening ? t.listening : t.handsFreeOn, style: TextStyle(fontSize: 12.5, color: CN.text))),
+          ActionChip(
+            key: const Key('assistant-practice-lang'),
+            label: Text(t.langName(_practiceLang), style: TextStyle(fontSize: 11.5, fontFamilyFallback: const ['Noto Sans JP'], color: CN.text)),
+            onPressed: () => _switchMicLang(practice: true),
+          ),
+          TextButton(key: const Key('assistant-handsfree-stop'), onPressed: _stopHandsFree, child: _ja ? RubyLabel(t.handsFreeStop) : Text(t.handsFreeStop)),
+        ]),
+      );
 
   Widget _diffPart(String label, String kana) => Row(mainAxisSize: MainAxisSize.min, children: [
         _ja ? RubyLabel('$label：', style: JaText.style(size: 11.5, color: CN.textDim)) : Text('$label: ', style: TextStyle(fontSize: 11.5, color: CN.textDim)),
@@ -588,6 +897,26 @@ class _AssistantViewState extends State<AssistantView> {
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
           child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+            Column(mainAxisSize: MainAxisSize.min, children: [
+              IconButton(
+                key: const Key('assistant-mic'),
+                tooltip: rubyBase(t.mic),
+                isSelected: _listening,
+                color: _listening ? CN.error : null,
+                icon: Icon(_listening ? Icons.stop_circle_rounded : Icons.mic_none_rounded),
+                onPressed: _busy || _handsFree ? null : _mic,
+              ),
+              InkWell(
+                key: const Key('assistant-mic-lang'),
+                borderRadius: BorderRadius.circular(8),
+                onTap: _listening ? null : () => _switchMicLang(),
+                child: Tooltip(
+                  message: rubyBase(t.micLangTip(_micLang)),
+                  child: Padding(padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 1), child: Text(_micLang == 'ja' ? 'JA' : 'FA', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w800, color: CN.textDim))),
+                ),
+              ),
+            ]),
+            const SizedBox(width: 4),
             Expanded(
               child: TextField(
                 key: const Key('assistant-input'),
@@ -597,7 +926,7 @@ class _AssistantViewState extends State<AssistantView> {
                 textInputAction: TextInputAction.newline,
                 style: _ja ? JaText.style(size: 15, color: CN.text) : const TextStyle(fontSize: 15),
                 decoration: InputDecoration(
-                  hintText: t.hint,
+                  hintText: _listening ? rubyBase(t.listening) : t.hint,
                   isDense: true,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),

@@ -122,3 +122,28 @@ In this sandbox, run them with `NO_PROXY=127.0.0.1,localhost` set, or the test h
 - Voice: VoiceService.freeOnlyScope while the screen is open → no automatic Gemini TTS fallback (Edge / VOICEVOX /
   clips / phone voice); Persian lines get FaSpeakButton (Edge, Piper offline).
 - Tests: test/conversation_unlimited_test.dart (5000-turn SQLite soak, paging, resume, memory folds, splitting, quota, cache).
+
+## AI helper voice + pronunciation lab (2026-12-29, wip/ai-voice)
+- Read aloud (features/assistant/assistant_voice*.dart): every AI answer has a speaker button (play/pause/stop) and an
+  optional auto-read toggle (AppBar, saved per side). The answer is cut into sentences of ONE language each:
+  Japanese → the Japanese engine (VoiceService: Edge/VOICEVOX/the user's chosen voice, Mecari readings), Persian → the
+  Persian engine (Edge Dilara/Farid, offline Piper, Gemini only when the user picked it). One engine per utterance.
+  Furigana 漢字《かな》 becomes the spoken reading only where it matched the dictionary; otherwise the kanji goes to the
+  engine. Neutral styles only (downloaded voice → same speaker's ノーマル/ふつう style, else the slot's neutral style;
+  Persian emotion 'neutral', so the Gemini emotion layer is never switched on by the helper). The sentence being read is
+  highlighted, with the engine's name.
+- Mic (assistant-mic): the phone's own recognizer (speech_to_text: Android SpeechRecognizer, Windows speech if the
+  language pack is installed; Linux has none → the existing honest hint). The words land in the box to edit; nothing
+  is sent by itself. Language chip FA/JA (chat default = own language, saved).
+- Hands-free «گفتگوی صوتی» / 「声で会話」: listen (default = the language being learned) → send → read aloud → listen
+  again; stops on «تمام»/「終わる」 or when nothing is heard. Memory = /v1/assistant's rolling summary.
+- Pronunciation lab «بگو و مقایسه کن» / 「まねして言う」 (features/pronounce/): reference = on-device VOICEVOX (neutral,
+  real mora timings) / Piper (fa); online voices are never measured. Sounds: recognizer text → moras (ja, via the
+  reference's own moras or the dictionary reading) / letters (fa), edit-distance aligned. Length: MFCC + DTW vs the
+  reference, per mora with the speaking speed removed (long vowels, っ, ん), fa per energy-dip part. Pitch: YIN F0,
+  accent rises/falls from VOICEVOX accent phrases; devoiced vowels; fa stress = most prominent part. Scores per part
+  + overall; replay reference (1.0 / 0.75) and the take. Android 13+ recognises the SAME recorded take
+  (FileSpeech.kt, EXTRA_AUDIO_SOURCE); older phones/desktop: a second live take for the sounds part, said in the UI.
+  Optional AI feedback → POST /v1/pron_feedback (server 1.7.0; Gemini text model with audio input), labelled AI.
+- Tests: assistant_voice_test, pron_check_test (generated fixture recordings, real DSP), pron_lab_test (all fakes),
+  ai_voice_shots_test (CN_SCREENSHOTS=1). Never real TTS/STT/Gemini in tests.

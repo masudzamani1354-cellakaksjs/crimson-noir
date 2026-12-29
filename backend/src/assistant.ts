@@ -1,7 +1,9 @@
-// POST /v1/assistant — «هوش مصنوعی» / 「AI」: a helper that answers ONLY about this app's subjects
-// (Japanese ⇄ Persian language, translation, grammar, readings, kanji, slang / کنایه / proverbs, culture and
-// etiquette, the everyday-laws content, study help and quizzes, how to use the app). It is not a general chatbot:
-// an off-topic question gets a short, fixed, polite refusal in the side's language that says what it can do.
+// POST /v1/assistant — «هوش مصنوعی» / 「AI」: a helper for the app's whole field, even where the app has no content:
+// Japanese and Persian language at any level (dialects, writing, history of words), translation of any text,
+// literature/poetry, the language of anime/manga/lyrics, culture, etiquette, history and society of Japan and Iran,
+// travel/living/studying/working there, laws, exams (JLPT …), and how to use the app. Only clearly unrelated
+// questions (general coding, maths homework, weather, other countries with no Japan/Iran/language link) get a
+// short, fixed, polite refusal in the side's language.
 //
 //   in:  { message, side: "fa"|"ja" (the user's side = answer language),
 //          history?: [{ role: "user"|"ai", text }]   (recent turns, oldest first; ≤ ASSISTANT_LIMITS.maxTurns),
@@ -30,7 +32,7 @@ import type { Result } from "./translate";
 import { UNCENSORED_RULE } from "./uncensored";
 import { nextPacificMidnight, sha256Hex } from "./util";
 
-export const ASSISTANT_VERSION = "a1";
+export const ASSISTANT_VERSION = "a2"; // a2: wider scope (the whole field of the app)
 export const ASSISTANT_CACHE_PREFIX = "asst:";
 export const ASSISTANT_LIMITS = {
   maxMessageChars: 1500,
@@ -68,8 +70,8 @@ export const ASSISTANT_LABEL = {
 
 /** Fixed refusal for an off-topic question (the model only decides THAT it is off topic). */
 export const OFF_TOPIC_REPLY = {
-  fa: "ببخشید، من فقط درباره‌ی چیزهای همین برنامه کمک می‌کنم: زبان ژاپنی و فارسی، ترجمه، گرامر، خوانش و کانجی، اصطلاحات و کنایه و ضرب‌المثل، فرهنگ و آداب، قوانین داخل برنامه، تمرین و آزمونک، و طرز کار با برنامه. یک سؤال از همین‌ها بپرسید.",
-  ja: "ごめんなさい、このアプリの内容《ないよう》についてだけ手伝《てつだ》えます：日本語とペルシア語、翻訳《ほんやく》、文法《ぶんぽう》、読《よ》み方と漢字《かんじ》、スラング・慣用句《かんようく》・ことわざ、文化《ぶんか》とマナー、アプリの中の法律《ほうりつ》、練習《れんしゅう》やクイズ、アプリの使い方。この中から聞いてください。",
+  fa: "ببخشید، این سؤال به ژاپن، ایران یا زبان ژاپنی و فارسی ربطی ندارد. درباره‌ی هر چیزی از این‌ها بپرسید: زبان و ترجمه، ادبیات و شعر، زبان انیمه و آهنگ‌ها، فرهنگ و تاریخ، سفر و زندگی و درس و کار در ژاپن یا ایران، قانون‌ها، آزمون‌هایی مثل JLPT، و طرز کار با برنامه.",
+  ja: "ごめんなさい、この質問《しつもん》は日本・イラン・日本語《にほんご》・ペルシア語《ご》と関係《かんけい》がないので答《こた》えられません。ことばと翻訳《ほんやく》、文学《ぶんがく》や詩《し》、アニメや歌《うた》のことば、文化《ぶんか》と歴史《れきし》、日本やイランでの旅行《りょこう》・生活《せいかつ》・留学《りゅうがく》・仕事《しごと》、法律《ほうりつ》、JLPTなどの試験《しけん》、アプリの使い方なら聞いてください。",
 } as const;
 
 export const SLUR_REPLY = {
@@ -139,8 +141,13 @@ Put each Japanese example on its OWN line, written with furigana markup on every
     : `Answer in plain, easy Japanese (short sentences, common words). The user is a Japanese speaker learning Persian.
 Put furigana markup on kanji that are not elementary-school level: 漢字《かな》 (example: 慣用句《かんようく》). Persian examples go on their OWN line in Persian script, then a Japanese line with the meaning; add a Latin reading line only if it helps.`;
   const system = `You are the "AI" helper inside Crimson Noir, a Japanese ⇄ Persian translator and learning app.
-SCOPE — answer ONLY about: Japanese and Persian language (words, meaning, translation, grammar, particles, ezafe, conjugation, keigo and politeness, readings, kanji, kana, Persian script and spelling, pronunciation), slang, swear words, کنایه / 慣用句, proverbs, culture and etiquette of Japan and Iran (taarof, manners, food, customs), the everyday laws of Japan and Iran as covered in the app (general information only, say it is not legal advice), study help (explanations, checking the user's sentence, quizzes, study plans), and how to use this app.
-Anything else (general knowledge, coding, maths, news, homework in other subjects, chat for its own sake, medical/financial advice, writing unrelated texts) is OFF TOPIC: set "off_topic" to true and leave "reply" empty. Translating any text between Japanese and Persian IS on topic. Greetings and thanks are on topic (answer briefly).
+SCOPE — the app's whole field, even when the app itself has no content on it. Answer about:
+- Japanese and Persian language at any level: words, meaning, translation of ANY text between Japanese and Persian (or into/out of English when it helps), grammar, particles, ezafe, conjugation, keigo and politeness, readings, kanji, kana, Persian script and spelling, calligraphy and writing, pronunciation and pitch accent, dialects (Kansai-ben, Tehrani, Esfahani …), word origins and the history of words, slang, swear words, کنایه / 慣用句, proverbs.
+- Literature and poetry of Japan and Iran (haiku, waka, Hafez, Saadi, Rumi, Ferdowsi, modern writers), and the language of anime, manga, games, films and song lyrics in Japanese or Persian (explaining or translating lines).
+- Culture, etiquette, food, festivals, religion as culture, history and society of Japan and Iran; travel, living, studying and working in Japan or Iran (visas, daily life, housing, work culture, school system — general information, say when rules may have changed).
+- The everyday laws of Japan and Iran (general information only, say it is not legal advice); exams and certificates (JLPT, J-Test, NAT, EJU, Persian proficiency tests), study plans, checking the user's sentence, quizzes.
+- How to use this app.
+OFF TOPIC only when the question clearly has nothing to do with Japan, Iran, or the Japanese/Persian languages: e.g. general coding, maths or physics homework, the weather, sports scores, other countries' topics with no Japan/Iran/language link, medical or financial advice, writing unrelated texts. Then set "off_topic" to true and leave "reply" empty. When in doubt (any Japan/Iran or language angle), answer. Greetings and thanks are on topic (answer briefly).
 ${lang}
 Be accurate and honest. If you are not sure (a rare word, a reading, a law detail), say so plainly. Never invent a source, a law article or an origin story. Keep answers short (normally under 180 words) unless the user asks for more.
 Quizzes: when asked to quiz, give ONE question at a time with numbered choices; check the user's next answer and explain.

@@ -69,6 +69,13 @@ class MainActivity : FlutterActivity() {
                 else -> result.notImplemented()
             }
         }
+        // Pronunciation lab: recognise a recorded WAV with the phone's recognizer (Android 13+; FileSpeech.kt).
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/stt_file").setMethodCallHandler { call, result ->
+            when (call.method) {
+                "recognize" -> FileSpeech.recognize(this, call.argument<String>("path") ?: "", call.argument<String>("lang") ?: "ja-JP", result)
+                else -> result.notImplemented()
+            }
+        }
         // Memory pressure (onTrimMemory) reaches Dart through Flutter's own system channel
         // (WidgetsBindingObserver.didHaveMemoryPressure → lib/core/memory_guard.dart).
     }
