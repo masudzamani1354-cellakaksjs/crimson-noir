@@ -1,0 +1,1093 @@
+{
+"fa87": {
+"roles": {
+"F": "ir_friend",
+"F2": "ir_friend2",
+"T": "jp_res"
+},
+"scenes": [
+"友達{ともだち}の家{いえ}、料理{りょうり}の失敗{しっぱい}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "بفرمایین، شام آماده‌ست!",
+"lat": "befarmāyin, shām āmāde-st!",
+"m": "どうぞ、晩{ばん}ごはんできたよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:8"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "وای، برنج‌ها سوخته! دستت درد نکنه واقعاً!",
+"lat": "vāy, berenj-hā sukhte! dastet dard nakone vāghe'an!",
+"m": "うわ、ごはんが焦{こ}げてる！本当{ほんとう}に「ありがとう」ね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چرا تشکر می‌کنی؟ برنج که سوخته.",
+"lat": "cherā tashakkor mikoni? berenj ke sukhte.",
+"m": "どうしてお礼{れい}を言{い}うの？ごはん焦{こ}げてるのに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:10"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "ها ها! طعنه زدم. یعنی «چه خرابکاری‌ای!»",
+"lat": "hā hā! ta'ne zadam. ya'ni «che kharābkāri'i!»",
+"m": "あはは！皮肉{ひにく}だよ。「なんて失敗{しっぱい}！」って意味{いみ}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:11"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "عجب! به جای کمک، مسخره می‌کنی؟",
+"lat": "ajab! be jā-ye komak, maskhare mikoni?",
+"m": "なんだよ！手伝{てつだ}うかわりにからかうの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:12"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«عجب» اینجا یعنی تعجب یا عصبانیت؟",
+"lat": "«ajab» injā ya'ni ta'ajjob yā asabāniyat?",
+"m": "ここの「アジャブ」は驚{おどろ}き、それとも怒{いか}り？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:13"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "هر دو! بستگی به لحن داره. «عجب غذایی!» می‌تونه تعریف باشه یا مسخره.",
+"lat": "har do! bastegi be lahn dāre. «ajab ghazāyi!» mitune ta'rif bāshe yā maskhare.",
+"m": "両方{りょうほう}！言{い}い方{かた}による。「なんて料理{りょうり}！」はほめ言葉{ことば}にも、からかいにもなる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:14"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس باید به صدا گوش کنم، نه فقط به کلمه.",
+"lat": "pas bāyad be sedā gush konam, na faghat be kalame.",
+"m": "じゃあ、言葉{ことば}だけじゃなくて声{こえ}の調子{ちょうし}を聞{き}かないといけないんだね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:15"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "دقیقاً. حالا ته‌دیگ رو امتحان کن.",
+"lat": "daghighan. hālā tahdig ro emtehān kon.",
+"m": "そのとおり。じゃあ、おこげを食{た}べてみて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:16"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اوم... این خیلی خوشمزه‌ست! جدی می‌گم.",
+"lat": "um... in kheyli khoshmaze-st! jeddi migam.",
+"m": "うーん…これ、すごくおいしい！本気{ほんき}だよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:17"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "آره، ته‌دیگ سوخته بهترین قسمته! چه خوب که سوزوندی!",
+"lat": "āre, tahdig-e sukhte behtarin ghesmate! che khub ke suzundi!",
+"m": "そう、焦{こ}げたおこげがいちばんおいしい！焦{こ}がしてくれてよかった！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:18"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "این «چه خوب» جدیه یا طعنه؟",
+"lat": "in «che khub» jeddiye yā ta'ne?",
+"m": "この「チェ・フーブ」は本気{ほんき}？皮肉{ひにく}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:19"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "این‌بار جدی! ها ها.",
+"lat": "in-bār jeddi! hā hā.",
+"m": "今度{こんど}は本気{ほんき}！あはは。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:20"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "شما دو تا دارین منو دیوونه می‌کنین!",
+"lat": "shomā do tā dārin mano divune mikonin!",
+"m": "二人{ふたり}とも、私{わたし}をおかしくさせる気{き}！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:21"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ژاپنی‌ها هم طعنه دارن، ولی کمتر مستقیم.",
+"lat": "zhāponi-hā ham ta'ne dāran, vali kamtar mostaghim.",
+"m": "日本人{にほんじん}にも皮肉{ひにく}はあるけど、もっと遠回{とおまわ}しかな。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:22"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "مثلاً چی می‌گن؟",
+"lat": "masalan chi migan?",
+"m": "たとえば何{なん}て言{い}うの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:23"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثلاً به مهمونی که خیلی مونده می‌گن «چای دیگه‌ای میل دارین؟» یعنی «وقت رفتنه».",
+"lat": "masalan be mehmuni ke kheyli munde migan «chāy-e digei meyl dārin?» ya'ni «vaght-e raftane».",
+"m": "たとえば、長居{ながい}したお客{きゃく}さんに「お茶{ちゃ}をもう一杯{いっぱい}いかが？」と言{い}うと「そろそろお帰{かえ}りを」って意味{いみ}になることがある。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:24"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "وای، ما ایرانی‌ها اگه اینو بشنویم، تا صبح می‌مونیم!",
+"lat": "vāy, mā irāni-hā age ino beshnavim, tā sobh mimunim!",
+"m": "うわあ、イラン人{じん}がそれを聞{き}いたら、朝{あさ}まで居座{いすわ}るよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:25"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "ها ها، دقیقاً! عجب فرهنگ جالبی!",
+"lat": "hā hā, daghighan! ajab farhang-e jālebi!",
+"m": "あはは、ほんとに！なんておもしろい文化{ぶんか}！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:26"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "این «عجب» تعریف بود دیگه، نه؟",
+"lat": "in «ajab» ta'rif bud dige, na?",
+"m": "この「アジャブ」はほめ言葉{ことば}だよね？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:27"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "دستت درد نکنه",
+"text": "ふつうは心{こころ}からの「ありがとう」ですが、失敗{しっぱい}を見{み}て言{い}うと皮肉{ひにく}（⟪طعنه|ta'ne⟫）になります。決{き}め手{て}は声{こえ}の調子{ちょうし}と場面{ばめん}です。",
+"where": "fa_p11_c1.txt:28"
+},
+{
+"line": 5,
+"frag": "عجب",
+"text": "⟪عجب|ajab⟫は驚{おどろ}き・感心{かんしん}・いらだちのどれにもなる言葉{ことば}。⟪عجبغذایی!|ajabghazāyi!⟫がほめ言葉{ことば}かからかいかは、言{い}い方{かた}で決{き}まります。",
+"where": "fa_p11_c1.txt:29"
+}
+]
+},
+"fa88": {
+"roles": {
+"H": "ir_host",
+"S": "ir_shop",
+"T": "jp_res"
+},
+"scenes": [
+"友人{ゆうじん}の家{いえ}の玄関{げんかん}、帰{かえ}りぎわ",
+"翌日{よくじつ}、陶器{とうき}の店{みせ}"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "کجا؟ حالا زوده! شام بمونین.",
+"lat": "kojā? hālā zude! shām bemunin.",
+"m": "どこ行{い}くの？まだ早{はや}いよ！晩{ばん}ごはん食{た}べていって。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:34"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، ممنون، مزاحم نمی‌شم.",
+"lat": "na, mamnun, mozāhem nemisham.",
+"m": "いえ、ありがとうございます、おじゃまはしません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:35"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "تعارف نکنین! جدی می‌گم، قورمه‌سبزی بار گذاشتم.",
+"lat": "ta'ārof nakonin! jeddi migam, ghorme-sabzi bār gozāshtam.",
+"m": "遠慮{えんりょ}しないで！本気{ほんき}だよ、ゴルメサブズィーを煮込{にこ}んでるんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:36"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "(به خودش) «قورمه‌سبزی بار گذاشتم»... این جزئیات یعنی جدیه.",
+"lat": "(be khodesh) «ghorme-sabzi bār gozāshtam»... in joz'iyāt ya'ni jeddiye.",
+"m": "（心{こころ}の中{なか}で）「ゴルメサブズィーを煮込{にこ}んでる」…ここまで具体的{ぐたいてき}なら本気{ほんき}だ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:37"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه، اگه زحمتی نیست، می‌مونم.",
+"lat": "bāshe, age zahmati nist, mimunam.",
+"m": "では、ご迷惑{めいわく}でなければ、いただいていきます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:38"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "چه زحمتی؟ قدمتون روی چشم!",
+"lat": "che zahmati? ghadametun ru-ye cheshm!",
+"m": "迷惑{めいわく}なんて！大歓迎{だいかんげい}だよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:39"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "این کاسه چنده؟",
+"lat": "in kāse chande?",
+"m": "この器{うつわ}はいくらですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:41"
+},
+{
+"who": "S",
+"scene": 1,
+"fa": "قابل نداره، مال خودتون.",
+"lat": "ghābel nadāre, māl-e khodetun.",
+"m": "お代{だい}はけっこうです、差{さ}し上{あ}げます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:42"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "نه، خواهش می‌کنم، قیمتش رو بگین.",
+"lat": "na, khāhesh mikonam, gheymatesh ro begin.",
+"m": "いえいえ、お願{ねが}いです、値段{ねだん}を教{おし}えてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:43"
+},
+{
+"who": "S",
+"scene": 1,
+"fa": "گفتم که، قابل شما رو نداره.",
+"lat": "goftam ke, ghābel-e shomā ro nadāre.",
+"m": "言{い}ったでしょう、たいしたものじゃありませんから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:44"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "لطف دارین. ولی جدی، چقدر تقدیم کنم؟",
+"lat": "lotf dārin. vali jeddi, cheghadr taghdim konam?",
+"m": "ご親切{しんせつ}に。でも本当{ほんとう}に、おいくらお渡{わた}しすれば？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:45"
+},
+{
+"who": "S",
+"scene": 1,
+"fa": "حالا که اصرار دارین، سیصد هزار تومن.",
+"lat": "hālā ke esrār dārin, sisad hezār toman.",
+"m": "そこまでおっしゃるなら、三十万{さんじゅうまん}トマーンです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:46"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "(به خودش) دیدی؟ این تعارف بود، اون دعوت دیشب واقعی.",
+"lat": "(be khodesh) didi? in ta'ārof bud, un da'vat-e dishab vāghe'i.",
+"m": "（心{こころ}の中{なか}で）ほらね？こっちはタアーロフで、昨夜{ゆうべ}の招待{しょうたい}は本物{ほんもの}だった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:47"
+},
+{
+"who": "S",
+"scene": 1,
+"fa": "بفرمایین، کادوش هم کردم.",
+"lat": "befarmāyin, kādosh ham kardam.",
+"m": "どうぞ、包装{ほうそう}もしておきました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:48"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "دستتون درد نکنه. حساب کتابمون صاف؟",
+"lat": "dastetun dard nakone. hesāb-ketābemun sāf?",
+"m": "ありがとうございます。これで精算{せいさん}は済{す}みましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:49"
+},
+{
+"who": "S",
+"scene": 1,
+"fa": "صافِ صاف. قدمتون روی چشم، باز تشریف بیارین.",
+"lat": "sāf-e sāf. ghadametun ru-ye cheshm, bāz tashrif biyārin.",
+"m": "きっちり済{す}みました。またのお越{こ}しをお待{ま}ちしています。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:50"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "حتماً. خدا نگهدار.",
+"lat": "hatman. khodā negahdār.",
+"m": "ぜひ。さようなら。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:51"
+},
+{
+"who": "S",
+"scene": 1,
+"fa": "به سلامت.",
+"lat": "be salāmat.",
+"m": "お気{き}をつけて。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:52"
+}
+],
+"tips": [
+{
+"line": 4,
+"frag": "جزئیات",
+"text": "本気{ほんき}の誘{さそ}いには具体的{ぐたいてき}な内容{ないよう}（料理{りょうり}の名前{なまえ}、時間{じかん}、何度{なんど}もくり返{かえ}す）があることが多{おお}いです。決{き}まり文句{もんく}だけなら、たいていタアーロフです。",
+"where": "fa_p11_c1.txt:53"
+},
+{
+"line": 8,
+"frag": "قابل نداره",
+"text": "店{みせ}の⟪قابلنداره|ghābelnadāre⟫は丁寧{ていねい}さの表現{ひょうげん}で、本当{ほんとう}にただという意味{いみ}ではありません。⟪حالاکهاصراردارین|hālākeesrārdārin⟫（そこまでおっしゃるなら）が出{で}たら、本当{ほんとう}の値段{ねだん}が続{つづ}きます。",
+"where": "fa_p11_c1.txt:54"
+}
+]
+},
+"fa89": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_stu",
+"F2": "ir_friend2"
+},
+"scenes": [
+"大学{だいがく}のサークル室{しつ}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "هاروکا، از دیروز ناراحتی؟ حرف رضا رو به دل گرفتی؟",
+"lat": "hārukā, az diruz nārāhati? harf-e rezā ro be del gerefti?",
+"m": "ハルカ、昨日{きのう}から元気{げんき}ないね。レザーの言葉{ことば}を根{ね}に持{も}ってるの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:59"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یه کم. گفت فارسیم «بامزه‌ست».",
+"lat": "ye kam. goft fārsim «bā-maze-st».",
+"m": "少{すこ}し。私{わたし}のペルシア語{ご}が「おもしろい」って言{い}われた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:60"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "بابا، اون همیشه سر به سر همه می‌ذاره! به دل نگیر.",
+"lat": "bābā, un hamishe sar be sar-e hame mizāre! be del nagir.",
+"m": "もう、あいつはいつもみんなをからかうんだよ！気{き}にしないで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:61"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«سر به سر گذاشتن» یعنی شوخی کردن؟",
+"lat": "«sar be sar gozāshtan» ya'ni shukhi kardan?",
+"m": "「サル・ベ・サル・ゴザーシュタン」は冗談{じょうだん}を言{い}うこと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:62"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، یعنی اذیت کردن دوستانه.",
+"lat": "āre, ya'ni aziyat kardan-e dustāne.",
+"m": "うん、友達{ともだち}どうしの軽{かる}いからかい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:63"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "راستی، کی دست به کار می‌شیم؟ نمایشنامه‌ی آخر ترم!",
+"lat": "rāsti, key dast be kār mishim? namāyeshnāme-ye ākhar-e term!",
+"m": "ところで、いつ取{と}りかかる？学期末{がっきまつ}の劇{げき}！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:64"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«دست به کار شدن» یعنی شروع کردن؟",
+"lat": "«dast be kār shodan» ya'ni shoru' kardan?",
+"m": "「ダスト・ベ・カール・ショダン」は始{はじ}めること？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:65"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "آره، ولی با جدیت. همین امروز دست به کار شیم!",
+"lat": "āre, vali bā jeddiyat. hamin emruz dast be kār shim!",
+"m": "うん、本腰{ほんごし}を入{い}れてね。今日{きょう}から取{と}りかかろう！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:66"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "من نقش اصلی رو می‌خوام!",
+"lat": "man naghsh-e asli ro mikhām!",
+"m": "ぼくは主役{しゅやく}がいい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:67"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "نه، هاروکا نقش اصلیه. فارسیش عالیه، چشم نخوره!",
+"lat": "na, hārukā naghsh-e asliye. fārsish āliye, cheshm nakhore!",
+"m": "だめ、ハルカが主役{しゅやく}。ペルシア語{ご}がすごく上手{じょうず}だもん、目{め}をつけられませんように！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:68"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«چشم نخوره» یعنی چی؟",
+"lat": "«cheshm nakhore» ya'ni chi?",
+"m": "「チェシュム・ナホレ」ってどういう意味{いみ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:69"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "یعنی «امیدوارم کسی بهت حسودی نکنه و چشمت نزنه».",
+"lat": "ya'ni «omidvāram kasi behet hasudi nakone va cheshmet nazane».",
+"m": "「だれかにねたまれて、邪視{じゃし}にあいませんように」って意味{いみ}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:70"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آهان، «چشم زدن» یعنی با حسادت بدشانسی آوردن؟",
+"lat": "āhān, «cheshm zadan» ya'ni bā hesādat bad-shānsi āvordan?",
+"m": "ああ、「チェシュム・ザダン」は、ねたみで不運{ふうん}をもたらすこと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:71"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "دقیقاً. برای همین ایرانی‌ها اسفند دود می‌کنن.",
+"lat": "daghighan. barā-ye hamin irāni-hā esfand dud mikonan.",
+"m": "そのとおり。だからイラン人{じん}はエスファンド（ヘンルーダの種{たね}）をたくの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:72"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "من نقش اصلی رو قبول می‌کنم، ولی بعد از ترم دل کندن از این گروه سخته.",
+"lat": "man naghsh-e asli ro ghabul mikonam, vali ba'd az term del kandan az in goruh sakhte.",
+"m": "主役{しゅやく}、引{ひ}き受{う}ける。でも学期{がっき}のあと、このグループから離{はな}れるのはつらいな。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:73"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "«دل کندن» رو هم بلدی؟ آفرین!",
+"lat": "«del kandan» ro ham baladi? āfarin!",
+"m": "「デル・カンダン」も知{し}ってるの？すごい！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:74"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره، از یه آهنگ یاد گرفتم. یعنی سخت جدا شدن از چیزی که دوستش داری.",
+"lat": "āre, az ye āhang yād gereftam. ya'ni sakht jodā shodan az chizi ke dustesh dāri.",
+"m": "うん、歌{うた}で覚{おぼ}えた。好{す}きなものから離{はな}れがたいって意味{いみ}だよね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:75"
+},
+{
+"who": "F2",
+"scene": 0,
+"fa": "پس از امروز دست به کار می‌شیم، و هیچ‌کس هم حرف کسی رو به دل نمی‌گیره!",
+"lat": "pas az emruz dast be kār mishim, va hich-kas ham harf-e kasi ro be del nemigire!",
+"m": "じゃあ今日{きょう}から取{と}りかかって、だれもだれかの言葉{ことば}を根{ね}に持{も}たないこと！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:76"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "قبول. حتی اگه من سر به سرتون بذارم!",
+"lat": "ghabul. hattā age man sar be saretun bezāram!",
+"m": "了解{りょうかい}。ぼくがみんなをからかってもね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:77"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "به دل گرفتی",
+"text": "⟪بهدلگرفتن|bedelgereftan⟫（心{こころ}に取{と}る＝根{ね}に持{も}つ）。否定{ひてい}の命令{めいれい}は⟪بهدلنگیر|bedelnagir⟫（気{き}にしないで）です。",
+"where": "fa_p11_c1.txt:78"
+},
+{
+"line": 10,
+"frag": "چشم نخوره",
+"text": "⟪چشمزدن|cheshmzadan⟫（邪視{じゃし}を当{あ}てる）は、ほめすぎやねたみが不運{ふうん}をよぶという考{かんが}え。ほめたあとに⟪چشمنخوره|cheshmnakhore⟫と添{そ}えるのが習慣{しゅうかん}です。",
+"where": "fa_p11_c1.txt:79"
+}
+]
+},
+"fa90": {
+"roles": {
+"B": "ir_boss",
+"K": "ir_colleague",
+"T": "jp_work"
+},
+"scenes": [
+"会議{かいぎ}、新{あたら}しい事業{じぎょう}計画{けいかく}",
+"会議{かいぎ}のあと、廊下{ろうか}で"
+],
+"lines": [
+{
+"who": "B",
+"scene": 0,
+"fa": "پیشنهاد من اینه که دفتر دوم رو تو مشهد باز کنیم. نظرتون چیه؟",
+"lat": "pishnahād-e man ine ke daftar-e dovvom ro tu mashhad bāz konim. nazaretun chiye?",
+"m": "私{わたし}の提案{ていあん}は、二{ふた}つ目{め}の事務所{じむしょ}をマシュハドに開{ひら}くことです。ご意見{いけん}は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:84"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "ایده‌ی خوبیه، ولی هزینه‌ش زیاده.",
+"lat": "ide-ye khubiye, vali hazinash ziyāde.",
+"m": "いい考{かんが}えですが、費用{ひよう}がかかります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:85"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "با کمال احترام، من یه نگرانی دیگه هم دارم.",
+"lat": "bā kamāl-e ehterām, man ye negarāni-ye dige ham dāram.",
+"m": "お言葉{ことば}ですが、もう一{ひと}つ心配{しんぱい}な点{てん}があります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:86"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "بفرمایین آقای ساتو.",
+"lat": "befarmāyin āghā-ye sāto.",
+"m": "どうぞ、佐藤{さとう}さん。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:87"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "درسته که مشهد مسافر زیاد داره، ولی مشتری‌های اصلی ما تو اصفهان و شیرازن.",
+"lat": "doroste ke mashhad mosāfer ziyād dāre, vali moshtari-hā-ye asli-ye mā tu esfahān o shirāzan.",
+"m": "マシュハドに旅行者{りょこうしゃ}が多{おお}いのはたしかですが、弊社{へいしゃ}の主{おも}な顧客{こきゃく}はイスファハーンとシーラーズにいます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:88"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "حق با شماست، ولی بازار مشهد داره رشد می‌کنه.",
+"lat": "hagh bā shomāst, vali bāzār-e mashhad dāre roshd mikone.",
+"m": "おっしゃるとおりですが、マシュハドの市場{しじょう}は成長{せいちょう}しています。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:89"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کاملاً موافقم که رشد می‌کنه. فقط پیشنهاد می‌کنم اول یه تحقیق بازار انجام بدیم.",
+"lat": "kāmelan movāfegham ke roshd mikone. faghat pishnahād mikonam avval ye tahghigh-e bāzār anjām bedim.",
+"m": "成長{せいちょう}しているのはまったく同感{どうかん}です。ただ、まず市場調査{しじょうちょうさ}をすることをご提案{ていあん}します。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:90"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "منم با آقای ساتو هم‌نظرم. بدون آمار تصمیم گرفتن ریسکه.",
+"lat": "manam bā āghā-ye sāto ham-nazaram. bedun-e āmār tasmim gereftan riske.",
+"m": "私{わたし}も佐藤{さとう}さんと同{おな}じ意見{いけん}です。データなしで決{き}めるのはリスクがあります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:91"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "هوم. شاید عجله کردم.",
+"lat": "hum. shāyad ajale kardam.",
+"m": "うーん。急{いそ}ぎすぎたかもしれません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:92"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نه، اصلاً. ایده‌ی شما خیلی جسورانه‌ست، فقط می‌خوایم مطمئن بشیم.",
+"lat": "na, aslan. ide-ye shomā kheyli jasurāne-st, faghat mikhāym motma'en beshim.",
+"m": "いいえ、とんでもない。とても大胆{だいたん}なお考{かんが}えです、ただ確{たし}かめたいだけです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:93"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "باشه. چقدر طول می‌کشه؟",
+"lat": "bāshe. cheghadr tul mikeshe?",
+"m": "わかりました。どのくらいかかりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:94"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "حدود یه ماه.",
+"lat": "hodud-e ye māh.",
+"m": "一{いっ}か月{げつ}ほどです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:95"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه اجازه بدین، من مسئولیتش رو قبول می‌کنم.",
+"lat": "age ejāze bedin, man mas'uliyatesh ro ghabul mikonam.",
+"m": "よろしければ、私{わたし}がその担当{たんとう}をお引{ひ}き受{う}けします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:96"
+},
+{
+"who": "B",
+"scene": 0,
+"fa": "عالیه. پس تصمیم نهایی بعد از تحقیق.",
+"lat": "āliye. pas tasmim-e nahāyi ba'd az tahghigh.",
+"m": "すばらしい。では最終{さいしゅう}決定{けってい}は調査{ちょうさ}のあとに。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:97"
+},
+{
+"who": "K",
+"scene": 1,
+"fa": "آفرین ساتو! خیلی مؤدبانه مخالفت کردی.",
+"lat": "āfarin sāto! kheyli mo'addabāne mokhālefat kardi.",
+"m": "さすが佐藤{さとう}さん！とてもていねいに反対{はんたい}したね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:99"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "یاد گرفتم اول تأیید کنم، بعد «ولی» بگم.",
+"lat": "yād gereftam avval ta'yid konam, ba'd «vali» begam.",
+"m": "まず同意{どうい}して、それから「でも」と言{い}うことを学{まな}んだんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:100"
+},
+{
+"who": "K",
+"scene": 1,
+"fa": "آره، اگه مستقیم می‌گفتی «اشتباهه»، رئیس ناراحت می‌شد.",
+"lat": "āre, age mostaghim migofti «eshtebāhe», ra'is nārāhat mishod.",
+"m": "うん、もし直接{ちょくせつ}「まちがいです」と言{い}ってたら、部長{ぶちょう}は気{き}を悪{わる}くしてたよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:101"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "تو ژاپن هم همین‌طوره. «با کمال احترام» مثل «اوکوتوبا دسو گا»ـه.",
+"lat": "tu zhāpon ham hamin-tore. «bā kamāl-e ehterām» mesl-e «okotobā desu gā»-e.",
+"m": "日本{にほん}でも同{おな}じだよ。「バー・カマーレ・エフテラーム」は「お言葉{ことば}ですが」みたいなもの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:102"
+},
+{
+"who": "K",
+"scene": 1,
+"fa": "پس هر دو فرهنگ استاد مخالفت مؤدبانه‌ان!",
+"lat": "pas har do farhang ostād-e mokhālefat-e mo'addabāne-an!",
+"m": "じゃあ、どっちの文化{ぶんか}もていねいな反対{はんたい}の達人{たつじん}だね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:103"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "با کمال احترام",
+"text": "⟪باکمالاحترام|bākamāl-eehterām⟫（最大{さいだい}の敬意{けいい}をもって）は、目上{めうえ}の人{ひと}に反対{はんたい}するときのクッション言葉{ことば}。日本語{にほんご}の「お言葉{ことば}ですが」に近{ちか}いです。",
+"where": "fa_p11_c1.txt:104"
+},
+{
+"line": 7,
+"frag": "کاملاً موافقم",
+"text": "まず相手{あいて}に同意{どうい}し（⟪درستهکه|dorosteke⟫・⟪حقباشماست|haghbāshomāst⟫）、そのあと⟪ولی|vali⟫や⟪فقط|faghat⟫で自分{じぶん}の意見{いけん}を出{だ}すのが、やわらかい反対{はんたい}の型{かた}です。",
+"where": "fa_p11_c1.txt:105"
+}
+]
+},
+"fa91": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res"
+},
+"scenes": [
+"久{ひさ}しぶりの再会{さいかい}、カフェ"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "کنتا! چه خبر؟ چند ماهه ندیدمت!",
+"lat": "kentā! che khabar? chand māhe nadidamet!",
+"m": "ケンタ！元気{げんき}？何{なん}か月{げつ}も会{あ}ってなかったね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:110"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام! خبر زیاده. راستی، کار جدید پیدا کردم!",
+"lat": "salām! khabar ziyāde. rāsti, kār-e jadid peydā kardam!",
+"m": "やあ！いろいろあったよ。そうそう、新{あたら}しい仕事{しごと}が見{み}つかったんだ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:111"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "جدی؟ مبارکه! کجا؟",
+"lat": "jeddi? mobārake! kojā?",
+"m": "本当{ほんとう}？おめでとう！どこ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:112"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یه شرکت ژاپنی تو تهران. ضمناً، خونه‌م رو هم عوض کردم.",
+"lat": "ye sherkat-e zhāponi tu tehrān. zemnan, khunam ro ham avaz kardam.",
+"m": "テヘランの日本{にほん}の会社{かいしゃ}。ついでに言{い}うと、引{ひ}っ越{こ}しもした。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:113"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "وای، چقدر تغییر! خونه‌ی جدید کجاست؟",
+"lat": "vāy, cheghadr taghyir! khune-ye jadid kojāst?",
+"m": "わあ、変化{へんか}だらけだね！新{あたら}しい家{いえ}はどこ？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:114"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نزدیک پارک ملت. به هر حال، از اون خونه‌ی قبلی خیلی بهتره.",
+"lat": "nazdik-e pārk-e mellat. be har hāl, az un khune-ye ghabli kheyli behtare.",
+"m": "メッラト公園{こうえん}の近{ちか}く。いずれにしても、前{まえ}の家{いえ}よりずっといいよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:115"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "خوبه. راستی، اون دختره چی شد؟ همونی که تو کلاس زبان دیدی؟",
+"lat": "khube. rāsti, un dokhtare chi shod? hamuni ke tu kelās-e zabān didi?",
+"m": "よかった。そういえば、あの子{こ}はどうなった？語学{ごがく}クラスで会{あ}った子{こ}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:116"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها! خلاصه بگم: با هم دوستیم، ولی فقط دوست.",
+"lat": "hā hā! kholāse begam: bā ham dustim, vali faghat dust.",
+"m": "あはは！手短{てみじか}に言{い}うと：友達{ともだち}だよ、でもただの友達{ともだち}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:117"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "«فقط دوست»؟ مطمئنی؟",
+"lat": "«faghat dust»? motma'enni?",
+"m": "「ただの友達{ともだち}」？本当{ほんとう}に？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:118"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "به هر حال، حالا موضوع رو عوض کنیم! تو چه خبر؟",
+"lat": "be har hāl, hālā mowzu' ro avaz konim! to che khabar?",
+"m": "とにかく、話題{わだい}を変{か}えよう！そっちはどう？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:119"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "من؟ هیچی. همون کار، همون خونه. آهان، راستی، دارم ازدواج می‌کنم!",
+"lat": "man? hichi. hamun kār, hamun khune. āhān, rāsti, dāram ezdevāj mikonam!",
+"m": "私{わたし}？なんにも。同{おな}じ仕事{しごと}、同{おな}じ家{いえ}。あ、そうだ、結婚{けっこん}するんだ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:120"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چی؟ اینو آخر می‌گی؟ «هیچی»؟",
+"lat": "chi? ino ākhar migi? «hichi»?",
+"m": "えっ？それを最後{さいご}に言{い}うの？「なんにも」って？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:121"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ها ها، خواستم غافلگیرت کنم.",
+"lat": "hā hā, khāstam ghāfelgiret konam.",
+"m": "あはは、びっくりさせたかったの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:122"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مبارکه! خب، کی؟ کجا؟ با کی؟",
+"lat": "mobārake! khob, key? kojā? bā ki?",
+"m": "おめでとう！で、いつ？どこで？だれと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:123"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "خلاصه‌ش اینه: بهار، تو شیراز، با سعید.",
+"lat": "kholāsash ine: bahār, tu shirāz, bā sa'id.",
+"m": "要{よう}するに：春{はる}、シーラーズで、サイードと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:124"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سعید؟ همون که همیشه سر به سرت می‌ذاشت؟",
+"lat": "sa'id? hamun ke hamishe sar be saret mizāsht?",
+"m": "サイード？いつもあなたをからかってた人{ひと}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:125"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره! به هر حال، سرنوشت همینه.",
+"lat": "āre! be har hāl, sarnevesht hamine.",
+"m": "そう！まあ、運命{うんめい}ってそういうものよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:126"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ضمناً، منم دعوتم دیگه؟",
+"lat": "zemnan, manam da'vatam dige?",
+"m": "ついでに聞{き}くけど、私{わたし}も招待{しょうたい}されてるよね？",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:127"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "معلومه! تو اولین مهمون منی. خلاصه، خودتو برای رقص آماده کن!",
+"lat": "ma'lume! to avvalin mehmun-e mani. kholāse, khodeto barā-ye raghs āmāde kon!",
+"m": "もちろん！あなたが最初{さいしょ}のお客{きゃく}さん。というわけで、ダンスの準備{じゅんび}しておいてね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:128"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "وای، باز رقص!",
+"lat": "vāy, bāz raghs!",
+"m": "うわ、またダンスか！",
+"src": "ai",
+"ai": true,
+"where": "fa_p11_c1.txt:129"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "راستی",
+"text": "⟪راستی|rāsti⟫（そうそう・そういえば）は話題{わだい}を変{か}えるとき、⟪ضمناً|zemnan⟫（ついでに）は情報{じょうほう}を足{た}すときに使{つか}います。⟪ضمناً|zemnan⟫のほうが少{すこ}しかたいです。",
+"where": "fa_p11_c1.txt:130"
+},
+{
+"line": 8,
+"frag": "خلاصه بگم",
+"text": "⟪خلاصه|kholāse⟫（要{よう}するに）はまとめ、⟪بههرحال|beharhāl⟫（いずれにしても・とにかく）は話{はなし}を切{き}り上{あ}げたり先{さき}に進{すす}めたりするときの言葉{ことば}です。",
+"where": "fa_p11_c1.txt:131"
+}
+]
+}
+}
