@@ -196,7 +196,8 @@ def kata2hira(s):
 
 
 def romaji(kana: str) -> str:
-    """Hepburn romaji from a verified kana reading (mechanical, no guessing)."""
+    """Hepburn romaji from a verified kana reading (mechanical, no guessing). One consistent variant: traditional
+    Hepburn — ん before b/m/p is m (てんぷら → tempura), n' before a vowel or y, macrons for long vowels."""
     s, out, i = kata2hira(kana), [], 0
     while i < len(s):
         two = s[i:i + 2]
@@ -212,6 +213,8 @@ def romaji(kana: str) -> str:
             i += 1; continue
         if c == 'ん' and i + 1 < len(s) and s[i + 1] in 'あいうえおやゆよ':
             out.append("n'"); i += 1; continue
+        if c == 'ん' and i + 1 < len(s) and s[i + 1] in 'ばびぶべぼぱぴぷぺぽまみむめも':
+            out.append('m'); i += 1; continue  # traditional Hepburn: tempura, shimbashi, namban
         if c in '・ ':
             out.append(' '); i += 1; continue
         out.append(_MONO.get(c, c)); i += 1
@@ -238,7 +241,84 @@ def _rubifier():
         with tarfile.open(jf + '.tar.gz') as t:
             m = [x for x in t.getmembers() if x.name.endswith('.json')][0]
             data = json.load(t.extractfile(m))
-    return Rubifier(cache, data)
+    return CookingRubifier(cache, data)
+
+
+def _cooking_rubifier_class():
+    sys.path.insert(0, os.path.join(ROOT, 'tools', 'slang'))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from ruby import Rubifier, KANJI, hira  # noqa: E402
+    import furigana_ctx as F  # noqa: E402
+
+    class _CookingRubifier(Rubifier):
+        """ruby.Rubifier + the context check for one-kanji words (furigana_ctx.py): a one-kanji word gets furigana
+        only from a reviewed reading or a context rule; otherwise none."""
+
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            self.dropped: list[str] = []
+            self.fixed: list[tuple[str, str, str]] = []
+
+        def annotate(self, text: str) -> str:
+            out = []
+            toks = list(self.tok.tokenize(text))
+            skip_to = -1
+            for n, m in enumerate(toks):
+                if n < skip_to:
+                    continue
+                s = m.surface()
+                merged = False
+                for comp, rd in F.COMPOUNDS.items():
+                    j, acc = n, ''
+                    while j < len(toks) and len(acc) < len(comp) and comp.startswith(acc + toks[j].surface()):
+                        acc += toks[j].surface()
+                        j += 1
+                    if acc == comp and j - n > 1:
+                        segs = self.pairs.get((comp, rd))
+                        assert segs, f'{comp}《{rd}》 is not a JmdictFurigana entry'
+                        out.append(''.join(f"{x['ruby']}《{x['rt']}》" if x.get('rt') else x['ruby'] for x in segs))
+                        self.verified += 1
+                        self.fixed.append((comp, '', rd))
+                        skip_to, merged = j, True
+                        break
+                if merged:
+                    continue
+                if not KANJI.search(s) or not self.hard(s):
+                    out.append(s)
+                    continue
+                r = hira(m.reading_form())
+                w = self._word(s, r)
+                kan = [c for c in s if KANJI.match(c)]
+                if w is not None and len(kan) == 1:
+                    k = kan[0]
+                    prev, nxt = text[:m.begin()], text[m.end():]
+                    prev_pos = toks[n - 1].part_of_speech()[0] if n else ''
+                    if s == k:
+                        rd = F.decide_bare(k, prev, prev_pos, nxt)
+                        w = None if rd is None else f'{k}《{rd}》'
+                    elif s[0] == k and re.fullmatch(r'[\u3040-\u309f]+', s[1:]):
+                        dflt = re.match(r'^.《([^》]*)》', w)
+                        rd = F.decide_okuri(k, dflt.group(1) if dflt else None, s, prev, nxt)
+                        w = None if rd is None else f'{k}《{rd}》{s[1:]}'
+                    if w is None:
+                        self.dropped.append(s)
+                    elif w != self._word(s, r):
+                        self.fixed.append((s, self._word(s, r), w))
+                if w is None:
+                    self.skipped.append(s)
+                    out.append(s)
+                else:
+                    self.verified += 1
+                    out.append(w)
+            res = ''.join(out)
+            assert re.sub(r'《[^》]*》', '', res) == text, (text, res)
+            return res
+
+    return _CookingRubifier
+
+
+def CookingRubifier(cache, data):
+    return _cooking_rubifier_class()(cache, data)
 
 
 _KANJI_CH = re.compile(r'[\u3400-\u9fff\uf900-\ufaff々]')
@@ -321,12 +401,17 @@ def _jmdict_pairs():
     if _JM is None:
         import gzip
         _JM = set()
-        xml = gzip.open(os.path.join(_cache_dir(), 'JMdict_e_examp.gz'), 'rt', encoding='utf-8').read()
-        for e in re.finditer(r'<entry>(.*?)</entry>', xml, re.S):
-            kebs = re.findall(r'<keb>([^<]+)</keb>', e[1])
-            for r in re.findall(r'<reb>([^<]+)</reb>', e[1]):
-                for k in kebs:
-                    _JM.add((k, kata2hira(r)))
+        kebs, rebs = [], []  # streamed line by line (the whole XML in memory is several hundred MB)
+        for line in gzip.open(os.path.join(_cache_dir(), 'JMdict_e_examp.gz'), 'rt', encoding='utf-8'):
+            if line.startswith('<keb>'):
+                kebs.append(line[5:line.index('</keb>')])
+            elif line.startswith('<reb>'):
+                rebs.append(line[5:line.index('</reb>')])
+            elif line.startswith('</entry>'):
+                for r in rebs:
+                    for k in kebs:
+                        _JM.add((k, kata2hira(r)))
+                kebs, rebs = [], []
     return _JM
 
 
@@ -470,6 +555,8 @@ def main():
     for e in all_errs:
         print('ERROR', e)
     print(json.dumps(report), f'furigana: {rb.verified} verified, {len(set(rb.skipped))} words left without (no verified reading)')
+    print(f'one-kanji context check: {len(rb.fixed)} readings changed by context, {len(rb.dropped)} left without '
+          f'(not reviewed / context undecided): {sorted(set(rb.dropped))}')
     for side in ('fa', 'ja'):
         for c in CATS:
             if report[side][c] < 50:

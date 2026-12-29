@@ -64,6 +64,7 @@ jobs:
         run: |
           python3 -m pip install --quiet pyyaml
           python3 tools/laws/build_laws.py --check
+          python3 -m unittest tools/cooking/test_furigana_ctx.py
       - name: Build offline data assets
         env:
           MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
