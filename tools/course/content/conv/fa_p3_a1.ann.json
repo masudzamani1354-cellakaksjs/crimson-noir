@@ -1,0 +1,1313 @@
+{
+"fa32": {
+"roles": {
+"P": "ir_partner",
+"T": "jp_res"
+},
+"scenes": [
+"夕方{ゆうがた}のダルバンド（テヘラン北部{ほくぶ}の山道{やまみち}）"
+],
+"lines": [
+{
+"who": "P",
+"scene": 0,
+"fa": "یوکی، یه چیزی می‌خوام بهت بگم.",
+"lat": "yuki, ye chizi mikhām behet begam.",
+"m": "ユキ、言{い}いたいことがあるんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:8"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چی؟ چیزی شده؟",
+"lat": "chi? chizi shode?",
+"m": "なに？何{なに}かあったの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:9"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "نه... فقط... من عاشقت شدم.",
+"lat": "na... faghat... man āsheghet shodam.",
+"m": "ううん…ただ…きみのことが好{す}きになったんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:10"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "واقعاً؟ از کی؟",
+"lat": "vāghe'an? az key?",
+"m": "本当{ほんとう}？いつから？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:11"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "از همون روز اول تو کلاس زبان.",
+"lat": "az hamun ruz-e avval tu kelās-e zabān.",
+"m": "語学{ごがく}クラスの最初{さいしょ}の日{ひ}からずっと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:12"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "منم ازت خوشم میاد.",
+"lat": "manam azat khosham miyād.",
+"m": "私{わたし}もあなたのこと、好{す}きだよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:13"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "پس... با من رل می‌زنی؟",
+"lat": "pas... bā man rel mizani?",
+"m": "じゃあ…ぼくと付{つ}き合{あ}ってくれる？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:14"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«رل زدن» یعنی دوست‌پسر و دوست‌دختر شدن؟",
+"lat": "«rel zadan» ya'ni dust-pesar o dust-dokhtar shodan?",
+"m": "「ラル・ザダン」って、彼氏{かれし}と彼女{かのじょ}になるってこと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:15"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "آره، دقیقاً!",
+"lat": "āre, daghighan!",
+"m": "うん、そのとおり！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:16"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه. ولی آروم آروم، باشه؟",
+"lat": "bāshe. vali ārum ārum, bāshe?",
+"m": "いいよ。でもゆっくりね、いい？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:17"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "هر جور تو بخوای. دوستت دارم.",
+"lat": "har jur to bekhāy. dustet dāram.",
+"m": "きみの好{す}きなように。大好{だいす}きだよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:18"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "منم دوستت دارم. ولی هنوز به ازدواج فکر نکن‌ها!",
+"lat": "manam dustet dāram. vali hanuz be ezdevāj fekr nakon-hā!",
+"m": "私{わたし}も大好{だいす}き。でもまだ結婚{けっこん}のことは考{かんが}えないでね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:19"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "ها ها! قول می‌دم. فعلاً فقط یه چای با هم بخوریم.",
+"lat": "hā hā! ghol midam. fe'lan faghat ye chāy bā ham bekhorim.",
+"m": "あはは！約束{やくそく}する。とりあえず、いっしょにお茶{ちゃ}でも飲{の}もう。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:20"
+}
+],
+"tips": [
+{
+"line": 6,
+"frag": "ازت خوشم میاد",
+"text": "⟪ازتخوشممیاد|azatkhoshammiyād⟫（あなたのことが好{す}き）は軽{かる}めの「好{す}き」、⟪دوستتدارم|dustetdāram⟫はもっと強{つよ}い「愛{あい}してる・大好{だいす}き」です。",
+"where": "fa_p3_a1.txt:21"
+},
+{
+"line": 7,
+"frag": "رل می‌زنی",
+"text": "⟪رلزدن|relzadan⟫は若者{わかもの}の言葉{ことば}で「（恋人{こいびと}として）付{つ}き合{あ}う」。英語{えいご}のrelationshipから来{き}ています。人前{ひとまえ}での手{て}をつなぐなどの愛情{あいじょう}表現{ひょうげん}は、イランでは控{ひか}えめにする人{ひと}が多{おお}いです。",
+"where": "fa_p3_a1.txt:22"
+}
+]
+},
+"fa33": {
+"roles": {
+"F": "ir_friend2",
+"T": "jp_stu"
+},
+"scenes": [
+"カフェ、友達{ともだち}の打{う}ち明{あ}け話{ばなし}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "هاروکا، با آرش کات کردم.",
+"lat": "hārukā, bā ārash kāt kardam.",
+"m": "ハルカ、アーラシュと別{わか}れた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:27"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چی؟ چرا؟",
+"lat": "chi? cherā?",
+"m": "えっ？どうして？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:28"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "بهم خیانت کرد. با یه دختر دیگه بود.",
+"lat": "behem khiyānat kard. bā ye dokhtar-e dige bud.",
+"m": "浮気{うわき}されたの。別{べつ}の女{おんな}の子{こ}といっしょだった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:29"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "وای، متأسفم. حالت خوبه؟",
+"lat": "vāy, mota'assefam. hālet khube?",
+"m": "ひどい、つらかったね。大丈夫{だいじょうぶ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:30"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "نه زیاد. ولی بعدش هم هی پیام می‌ده.",
+"lat": "na ziyād. vali ba'desh ham hey payām mide.",
+"m": "あまり。しかもそのあともずっとメッセージを送{おく}ってくるの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:31"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو بهش چی گفتی؟",
+"lat": "to behesh chi gofti?",
+"m": "あなたは何{なん}て言{い}ったの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:32"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "گفتم «نمی‌خوام دیگه ببینمت. بس کن!»",
+"lat": "goftam «nemikhām dige bebinamet. bas kon!»",
+"m": "「もう会{あ}いたくない。やめて！」って言{い}った。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:33"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خوب کردی. «نه» یعنی «نه».",
+"lat": "khub kardi. «na» ya'ni «na».",
+"m": "よく言{い}ったね。「いや」は「いや」だよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:34"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره. گفت «فقط یه بار دیگه بیا ببینیم همو».",
+"lat": "āre. goft «faghat ye bār-e dige biyā bebinim hamo».",
+"m": "うん。「もう一回{いっかい}だけ会{あ}おう」って言{い}われた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:35"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه نمی‌خوای، نرو. رضایت تو مهمه.",
+"lat": "age nemikhāy, naro. rezāyat-e to mohemme.",
+"m": "行{い}きたくないなら行{い}かないで。あなたの同意{どうい}が大事{だいじ}なんだから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:36"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "راست می‌گی. شماره‌شو بلاک کردم.",
+"lat": "rāst migi. shomārasho belāk kardam.",
+"m": "そうだね。番号{ばんごう}をブロックした。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:37"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آفرین. اگه باز اذیتت کرد، به من بگو.",
+"lat": "āfarin. age bāz aziyatet kard, be man begu.",
+"m": "えらい。また嫌{いや}なことをされたら、私{わたし}に言{い}ってね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:38"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "مرسی که هستی. دلم سبک شد.",
+"lat": "mersi ke hasti. delam sabok shod.",
+"m": "いてくれてありがとう。気持{きも}ちが軽{かる}くなった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:39"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "کات کردم",
+"text": "⟪کاتکردن|kātkardan⟫（英語{えいご}のcutから）は若者{わかもの}の「別{わか}れる」。ていねいに言{い}うと⟪جداشدن|jodāshodan⟫です。",
+"where": "fa_p3_a1.txt:40"
+},
+{
+"line": 7,
+"frag": "بس کن",
+"text": "⟪بسکن|baskon⟫（やめて）、⟪نمی‌خوام|nemikhām⟫（いやだ・したくない）は、境界線{きょうかいせん}をはっきり示{しめ}す言葉{ことば}です。言{い}われたらそこで止{と}まるのが同意{どうい}のルールです。",
+"where": "fa_p3_a1.txt:41"
+}
+]
+},
+"fa34": {
+"roles": {
+"N": "ir_doctor",
+"T": "jp_res_writer"
+},
+"scenes": [
+"保健所{ほけんじょ}、子{こ}ども向{む}け保健{ほけん}の本{ほん}を翻訳{ほんやく}中{ちゅう}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "ببخشید دکتر، دارم یه کتاب بهداشت برای نوجوون‌ها ترجمه می‌کنم.",
+"lat": "bebakhshid doktor, dāram ye ketāb-e behdāsht barā-ye nojavun-hā tarjome mikonam.",
+"m": "すみません先生{せんせい}、十代{じゅうだい}向{む}けの保健{ほけん}の本{ほん}を翻訳{ほんやく}しているんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:46"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "چه خوب! چه سؤالی دارین؟",
+"lat": "che khub! che so'āli dārin?",
+"m": "いいですね！どんな質問{しつもん}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:47"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«بلوغ» یعنی چی؟",
+"lat": "«bolugh» ya'ni chi?",
+"m": "「ボルーグ」はどういう意味{いみ}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:48"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "بلوغ یعنی وقتی بدن بچه کم‌کم بزرگسال می‌شه.",
+"lat": "bolugh ya'ni vaghti badan-e bachche kam-kam bozorgsāl mishe.",
+"m": "思春期{ししゅんき}、つまり子{こ}どもの体{からだ}が少{すこ}しずつ大人{おとな}になる時期{じき}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:49"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "برای دخترها «قاعدگی» می‌گن یا «پریود»؟",
+"lat": "barā-ye dokhtar-hā «ghā'edegi» migan yā «periyod»?",
+"m": "女{おんな}の子{こ}の場合{ばあい}、「ガーエデギー」と言{い}いますか、「ピリヨド」と言{い}いますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:50"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "تو کتاب «قاعدگی» بنویسین. تو حرف زدن همه «پریود» می‌گن.",
+"lat": "tu ketāb «ghā'edegi» benevisin. tu harf zadan hame «periyod» migan.",
+"m": "本{ほん}には「ガーエデギー」と書{か}いてください。話{はな}すときはみんな「ピリヨド」と言{い}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:51"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«رشد» هم یعنی بزرگ شدن؟",
+"lat": "«roshd» ham ya'ni bozorg shodan?",
+"m": "「ロシュド」も「大{おお}きくなること」ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:52"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "بله، رشد قد، رشد مو، صدای پسرها هم عوض می‌شه.",
+"lat": "bale, roshd-e ghad, roshd-e mu, sedā-ye pesar-hā ham avaz mishe.",
+"m": "はい、背{せ}がのびる、毛{け}が生{は}える、男{おとこ}の子{こ}は声{こえ}も変{か}わります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:53"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "این‌ها رو باید با کلمه‌های علمی بنویسم؟",
+"lat": "in-hā ro bāyad bā kalame-hā-ye elmi benevisam?",
+"m": "こういうことは科学{かがく}の言葉{ことば}で書{か}くべきですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:54"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "آره، ساده ولی علمی. خجالت نداره، طبیعیه.",
+"lat": "āre, sāde vali elmi. khejālat nadāre, tabi'iye.",
+"m": "ええ、わかりやすく、でも科学的{かがくてき}に。恥{は}ずかしいことではありません、自然{しぜん}なことです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:55"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بهداشت شخصی هم یه فصل داره.",
+"lat": "behdāsht-e shakhsi ham ye fasl dāre.",
+"m": "体{からだ}を清潔{せいけつ}にすることにも一章{いっしょう}あります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:56"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "عالیه. نوجوون‌ها باید اینا رو بدونن.",
+"lat": "āliye. nojavun-hā bāyad inā ro bedunan.",
+"m": "すばらしい。十代{じゅうだい}の子{こ}たちはこういうことを知{し}っておくべきです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:57"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خیلی ممنون، خیلی کمکم کردین.",
+"lat": "kheyli mamnun, kheyli komakam kardin.",
+"m": "ありがとうございました、とても助{たす}かりました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:58"
+}
+],
+"tips": [
+{
+"line": 6,
+"frag": "پریود",
+"text": "生理{せいり}は、文章{ぶんしょう}では⟪قاعدگی|ghā'edegi⟫、会話{かいわ}では英語{えいご}由来{ゆらい}の⟪پریود|periyod⟫がふつうです。",
+"where": "fa_p3_a1.txt:59"
+},
+{
+"line": 10,
+"frag": "خجالت نداره",
+"text": "⟪خجالتنداره|khejālatnadāre⟫（恥{は}ずかしいことはない）。体{からだ}の話{はなし}を科学{かがく}の言葉{ことば}で落{お}ち着{つ}いて話{はな}すための表現{ひょうげん}です。",
+"where": "fa_p3_a1.txt:60"
+}
+]
+},
+"fa35": {
+"roles": {
+"N": "ir_doctor",
+"T": "jp_res"
+},
+"scenes": [
+"婦人科{ふじんか}のクリニック"
+],
+"lines": [
+{
+"who": "N",
+"scene": 0,
+"fa": "سلام خانم. چه کمکی از دستم برمیاد؟",
+"lat": "salām khānom. che komaki az dastam barmiyād?",
+"m": "こんにちは。どうなさいましたか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:65"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام. می‌خواستم درباره‌ی پیشگیری از بارداری بپرسم.",
+"lat": "salām. mikhāstam darbāre-ye pishgiri az bārdāri beporsam.",
+"m": "こんにちは。避妊{ひにん}について聞{き}きたかったんです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:66"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "حتماً. چه روشی مد نظرتونه؟",
+"lat": "hatman. che raveshi mad-de nazaretune?",
+"m": "もちろんです。どんな方法{ほうほう}をお考{かんが}えですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:67"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کاندوم کافیه؟",
+"lat": "kāndom kāfiye?",
+"m": "コンドームで十分{じゅうぶん}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:68"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "کاندوم هم از بارداری پیشگیری می‌کنه، هم از بیماری‌های مقاربتی.",
+"lat": "kāndom ham az bārdāri pishgiri mikone, ham az bimāri-hā-ye moghārebati.",
+"m": "コンドームは妊娠{にんしん}も、性感染症{せいかんせんしょう}も防{ふせ}ぎます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:69"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "قرص هم هست؟",
+"lat": "ghors ham hast?",
+"m": "ピルもありますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:70"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "بله، ولی قرص جلوی بیماری رو نمی‌گیره.",
+"lat": "bale, vali ghors jelo-ye bimāri ro nemigire.",
+"m": "ええ、でもピルは病気{びょうき}は防{ふせ}げません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:71"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "کاندوم رو از کجا بخرم؟",
+"lat": "kāndom ro az kojā bekharam?",
+"m": "コンドームはどこで買{か}えますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:72"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "هر داروخونه‌ای داره. خجالت نکشین.",
+"lat": "har dārukhune-i dāre. khejālat nakeshin.",
+"m": "どの薬局{やっきょく}にもあります。恥{は}ずかしがらないでください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:73"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آزمایش بیماری مقاربتی هم اینجا انجام می‌دین؟",
+"lat": "āzmāyesh-e bimāri-ye moghārebati ham injā anjām midin?",
+"m": "性感染症{せいかんせんしょう}の検査{けんさ}もここでできますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:74"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "بله، آزمایش خون. نتیجه‌ش محرمانه‌ست.",
+"lat": "bale, āzmāyesh-e khun. natijash mahramāne-st.",
+"m": "はい、血液{けつえき}検査{けんさ}です。結果{けっか}は秘密{ひみつ}にされます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:75"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خیالم راحت شد.",
+"lat": "khiyālam rāhat shod.",
+"m": "安心{あんしん}しました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:76"
+},
+{
+"who": "N",
+"scene": 0,
+"fa": "سؤال دیگه‌ای بود، راحت بپرسین.",
+"lat": "so'āl-e digei bud, rāhat beporsin.",
+"m": "ほかに質問{しつもん}があれば、遠慮{えんりょ}なく聞{き}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:77"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "پیشگیری از بارداری",
+"text": "「〜を予防{よぼう}する」は⟪از…پیشگیریکردن|az…pishgirikardan⟫：予防{よぼう}するものの前{まえ}に⟪از|az⟫をつけます。",
+"where": "fa_p3_a1.txt:78"
+},
+{
+"line": 5,
+"frag": "مقاربتی",
+"text": "⟪بیماری‌هایمقاربتی|bimāri-hā-yemoghārebati⟫は医学{いがく}の言葉{ことば}で「性感染症{せいかんせんしょう}」。病院{びょういん}ではこの言葉{ことば}を使{つか}えば通{つう}じます。",
+"where": "fa_p3_a1.txt:79"
+}
+]
+},
+"fa36": {
+"roles": {
+"D": "ir_driver",
+"F": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"テヘランの渋滞{じゅうたい}、タクシーの中{なか}"
+],
+"lines": [
+{
+"who": "D",
+"scene": 0,
+"fa": "هوی! احمق! مگه کوری؟",
+"lat": "hoy! ahmagh! mage kuri?",
+"m": "おい！バカ！目{め}が見{み}えないのか？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:84"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "(آروم) علی، «احمق» یعنی چی؟",
+"lat": "(ārum) ali, «ahmagh» ya'ni chi?",
+"m": "（小声{こごえ}で）アリー、「アフマグ」ってどういう意味{いみ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:85"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "یعنی «ابله». بد هست، ولی خیلی بد نیست.",
+"lat": "ya'ni «ablah». bad hast, vali kheyli bad nist.",
+"m": "「まぬけ」って意味{いみ}。悪口{わるくち}だけど、すごくひどいわけじゃない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:86"
+},
+{
+"who": "D",
+"scene": 0,
+"fa": "برو کنار دیگه، خر!",
+"lat": "boro kenār dige, khar!",
+"m": "どけよ、このロバ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:87"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«خر» یعنی الاغ، نه؟",
+"lat": "«khar» ya'ni olāgh, na?",
+"m": "「ハル」ってロバのことだよね？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:88"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره. به آدم بگی یعنی «خیلی نفهم». ولی بین دوستا شوخیه.",
+"lat": "āre. be ādam begi ya'ni «kheyli nafahm». vali beyn-e dustā shukhiye.",
+"m": "うん。人{ひと}に言{い}うと「すごくバカ」。でも友達{ともだち}どうしなら冗談{じょうだん}だよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:89"
+},
+{
+"who": "D",
+"scene": 0,
+"fa": "ببخشید آقا، اعصابم خورد شد.",
+"lat": "bebakhshid āghā, a'sābam khord shod.",
+"m": "すみませんね、イライラしちゃって。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:90"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "اشکال نداره.",
+"lat": "eshkāl nadāre.",
+"m": "いいですよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:91"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«خفه شو» و «گمشو» چی؟ تو فیلما شنیدم.",
+"lat": "«khafe sho» va «gom sho» chi? tu filmā shenidam.",
+"m": "「ハフェ・ショー」と「ゴム・ショー」は？映画{えいが}で聞{き}いた。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:92"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "«خفه شو» یعنی «ساکت شو» ولی خیلی بی‌ادبانه. «گمشو» یعنی «برو» با عصبانیت.",
+"lat": "«khafe sho» ya'ni «sāket sho» vali kheyli bi-adabāne. «gom sho» ya'ni «boro» bā asabāniyat.",
+"m": "「ハフェ・ショー」は「だまれ」、すごく失礼{しつれい}。「ゴム・ショー」は怒{おこ}って「消{き}えろ」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:93"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«بی‌شعور» هم شنیدم. اون بدتره؟",
+"lat": "«bi-sho'ur» ham shenidam. un badtare?",
+"m": "「ビーショウール」も聞{き}いた。そっちのほうがひどい？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:94"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره، یعنی «آدم بی‌فهم و بی‌ادب». به بزرگ‌ترها هیچ‌وقت نگو.",
+"lat": "āre, ya'ni «ādam-e bi-fahm o bi-adab». be bozorg-tar-hā hich-vaght nagu.",
+"m": "うん、「常識{じょうしき}も礼儀{れいぎ}もないやつ」。目上{めうえ}の人{ひと}には絶対{ぜったい}言{い}わないで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:95"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«لعنتی» چی؟",
+"lat": "«la'nati» chi?",
+"m": "「ラアナティー」は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:96"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "«لعنتی» یعنی «ای بابا» ولی قوی‌تر. وقتی گوشیت می‌افته، می‌گی «ای لعنتی!»",
+"lat": "«la'nati» ya'ni «ey bābā» vali ghavi-tar. vaghti gushit miofte, migi «ey la'nati!»",
+"m": "「ちくしょう」だよ。スマホを落{お}としたときに「あー、ちくしょう！」って言{い}う。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:97"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس «لعنتی» به آدم نیست، به چیزه.",
+"lat": "pas «la'nati» be ādam nist, be chize.",
+"m": "じゃあ「ラアナティー」は人{ひと}じゃなくて物{もの}に言{い}うんだね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:98"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "بیشتر وقتا آره. آفرین، داری حرفه‌ای می‌شی!",
+"lat": "bishtar vaghtā āre. āfarin, dāri herfe'i mishi!",
+"m": "たいていはね。すごい、プロになってきたね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:99"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "احمق",
+"text": "⟪احمق|ahmagh⟫（バカ）や⟪خر|khar⟫（ロバ＝バカ）は、運転中{うんてんちゅう}によく聞{き}く悪口{わるくち}です。言{い}い方{かた}と相手{あいて}で強{つよ}さが変{か}わります。",
+"where": "fa_p3_a1.txt:100"
+},
+{
+"line": 10,
+"frag": "خفه شو",
+"text": "⟪خفهشو|khafesho⟫（だまれ）は強{つよ}い言葉{ことば}。ていねいには⟪ساکتباشیدلطفاً|sāketbāshidlotfan⟫（静{しず}かにしてください）と言{い}います。",
+"where": "fa_p3_a1.txt:101"
+}
+]
+},
+"fa37": {
+"roles": {
+"K": "ir_teen",
+"T": "jp_teen"
+},
+"scenes": [
+"高校{こうこう}の文化交流{ぶんかこうりゅう}、休{やす}み時間{じかん}"
+],
+"lines": [
+{
+"who": "K",
+"scene": 0,
+"fa": "سلام! تو همون ژاپنیه‌ای؟ خفنه!",
+"lat": "salām! to hamun zhāponiye'i? khafane!",
+"m": "やあ！きみがあの日本{にほん}の子{こ}？すげえ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:106"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام! «خفن» یعنی چی؟",
+"lat": "salām! «khafan» ya'ni chi?",
+"m": "こんにちは！「ハファン」ってどういう意味{いみ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:107"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "یعنی «خیلی خوب و جالب». مثل «کول» انگلیسی.",
+"lat": "ya'ni «kheyli khub o jāleb». mesl-e «kul»-e engelisi.",
+"m": "「すごくいい・かっこいい」って意味{いみ}。英語{えいご}のcoolみたいな。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:108"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آهان! تو انیمه دوست داری؟",
+"lat": "āhān! to anime dust dāri?",
+"m": "なるほど！アニメ好{す}き？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:109"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "آره، خیلی باحاله! «ناروتو» رو کامل دیدم.",
+"lat": "āre, kheyli bāhāle! «nāruto» ro kāmel didam.",
+"m": "うん、めっちゃいい！「NARUTO」は全部{ぜんぶ}見{み}た。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:110"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ایول! منم ناروتو دوست دارم.",
+"lat": "eyval! manam nāruto dust dāram.",
+"m": "やった！私{わたし}もNARUTO好{す}き。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:111"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "دمت گرم! فارسی‌ت هم خیلی خوبه.",
+"lat": "damet garm! fārsit ham kheyli khube.",
+"m": "いいね！ペルシア語{ご}もうまいじゃん。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:112"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«دمت گرم» یعنی «مرسی»؟",
+"lat": "«damet garm» ya'ni «mersi»?",
+"m": "「ダメト・ガルム」は「ありがとう」ってこと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:113"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "آره، یعنی «مرسی، کارت عالی بود».",
+"lat": "āre, ya'ni «mersi, kāret āli bud».",
+"m": "うん、「ありがとう、最高{さいこう}だった」みたいな意味{いみ}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:114"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "من یه پیج فارسی دارم، دو هزار تا فالوور داره.",
+"lat": "man ye pij-e fārsi dāram, do hezār tā fālover dāre.",
+"m": "ペルシア語{ご}のアカウントを持{も}ってて、フォロワーが二千人{にせんにん}いるの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:115"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "پشمام! جدی؟ آیدیت چیه؟ لایکت می‌کنم!",
+"lat": "pashmām! jeddi? āydit chiye? lāyket mikonam!",
+"m": "マジか！本当{ほんとう}？IDは？いいねするよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:116"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«پشمام» یعنی چی؟",
+"lat": "«pashmām» ya'ni chi?",
+"m": "「パシュマーム」ってなに？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:117"
+},
+{
+"who": "K",
+"scene": 0,
+"fa": "یعنی خیلی تعجب کردم. ولی جلوی معلم نگو‌ها!",
+"lat": "ya'ni kheyli ta'ajjob kardam. vali jelo-ye mo'allem nagu-hā!",
+"m": "すごくびっくりしたってこと。でも先生{せんせい}の前{まえ}では言{い}わないでね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:118"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، باشه!",
+"lat": "hā hā, bāshe!",
+"m": "あはは、わかった！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:119"
+}
+],
+"tips": [
+{
+"line": 11,
+"frag": "پشمام",
+"text": "⟪پشمام|pashmām⟫（直訳{ちょくやく}「私{わたし}の毛{け}が…」）は「マジか！」の若者{わかもの}言葉{ことば}。少{すこ}し下品{げひん}なので、先生{せんせい}や大人{おとな}の前{まえ}では使{つか}いません。",
+"where": "fa_p3_a1.txt:120"
+},
+{
+"line": 7,
+"frag": "دمت گرم",
+"text": "⟪دمتگرم|dametgarm⟫（あなたの息{いき}が温{あたた}かくありますように）は、男女{だんじょ}とも使{つか}う気軽{きがる}な「ありがとう・いいね」です。",
+"where": "fa_p3_a1.txt:121"
+}
+]
+},
+"fa38": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res_writer"
+},
+"scenes": [
+"夜{よる}、大人{おとな}どうしのカフェ（翻訳者{ほんやくしゃ}が映画{えいが}の字幕{じまく}を作{つく}っている）"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "رضا، دارم زیرنویس یه فیلم ایرانی رو ترجمه می‌کنم. چند تا کلمه رو نمی‌فهمم.",
+"lat": "rezā, dāram zir-nevis-e ye film-e irāni ro tarjome mikonam. chand tā kalame ro nemifahmam.",
+"m": "レザー、イラン映画{えいが}の字幕{じまく}を訳{やく}してるんだけど、わからない言葉{ことば}がいくつかあるの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:126"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "بگو، خجالت نکش. ما دو تا آدم بزرگیم.",
+"lat": "begu, khejālat nakesh. mā do tā ādam-e bozorgim.",
+"m": "言{い}ってみて、遠慮{えんりょ}しないで。ぼくたち大人{おとな}なんだから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:127"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«حشری» یعنی چی؟",
+"lat": "«hashari» ya'ni chi?",
+"m": "「ハシャリー」ってどういう意味{いみ}？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:128"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "یعنی کسی که میل جنسیش خیلی زیاده. عامیانه و یه کم بی‌ادبیه.",
+"lat": "ya'ni kasi ke meyl-e jensish kheyli ziyāde. āmiyāne va ye kam bi-adabiye.",
+"m": "性欲{せいよく}がすごく強{つよ}くなってる人{ひと}のこと。俗語{ぞくご}で、ちょっと下品{げひん}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:129"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«سکس» هم فارسیه؟",
+"lat": "«seks» ham fārsiye?",
+"m": "「セクス」もペルシア語{ご}なの？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:130"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "از انگلیسی اومده، ولی همه می‌گن. رسمیش «رابطه‌ی جنسی»ـه.",
+"lat": "az engelisi umade, vali hame migan. rasmish «rābete-ye jensi»-e.",
+"m": "英語{えいご}から来{き}たけど、みんな使{つか}うよ。正式{せいしき}には「性的{せいてき}な関係{かんけい}」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:131"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو فیلم یکی داد زد «کیر خر»!",
+"lat": "tu film yeki dād zad «kir-e khar»!",
+"m": "映画{えいが}でだれかが「キーレ・ハル」って叫{さけ}んでた！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:132"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ها ها! «کیر» یعنی آلت مرد. «کیر خر» یعنی «مزخرف!» یا فحش خیلی شدید.",
+"lat": "hā hā! «kir» ya'ni ālat-e mard. «kir-e khar» ya'ni «mozakhraf!» yā fohsh-e kheyli shadid.",
+"m": "あはは！「キール」は男性器{だんせいき}。「キーレ・ハル」は「くだらねえ！」か、すごく強{つよ}い罵{ののし}り言葉{ことば}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:133"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس «کس» و «کون» هم...؟",
+"lat": "pas «kos» va «kun» ham...?",
+"m": "じゃあ「コス」と「クーン」も…？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:134"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "«کس» آلت زنه، «کون» یعنی باسن. هر دو تو فحش خیلی زیاد استفاده می‌شن.",
+"lat": "«kos» ālat-e zane, «kun» ya'ni bāsan. har do tu fohsh kheyli ziyād estefāde mishan.",
+"m": "「コス」は女性器{じょせいき}、「クーン」はお尻{しり}。どっちも罵{ののし}り言葉{ことば}でものすごくよく使{つか}われる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:135"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«کس نگو» رو هم شنیدم.",
+"lat": "«kos nagu» ro ham shenidam.",
+"m": "「コス・ナゴー」も聞{き}いたことある。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:136"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "یعنی «چرت نگو». بین دوستای صمیمی عادیه، ولی جلوی غریبه خیلی زشته.",
+"lat": "ya'ni «chert nagu». beyn-e dustā-ye samimi ādiye, vali jelo-ye gharibe kheyli zeshte.",
+"m": "「でたらめ言{い}うな」って意味{いみ}。親友{しんゆう}どうしなら普通{ふつう}だけど、知{し}らない人{ひと}の前{まえ}ではすごく下品{げひん}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:137"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس تو زیرنویس چی بنویسم؟",
+"lat": "pas tu zir-nevis chi benevisam?",
+"m": "じゃあ字幕{じまく}には何{なん}て書{か}けばいい？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:138"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "همون شدت رو نگه دار. سانسور نکن، فقط معنی رو درست برسون.",
+"lat": "hamun sheddat ro negah dār. sānsor nakon, faghat ma'ni ro dorost berasun.",
+"m": "同{おな}じ強{つよ}さのままにして。検閲{けんえつ}しないで、意味{いみ}を正{ただ}しく伝{つた}えればいい。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:139"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه، ممنون. تو بهترین معلم فحشی!",
+"lat": "bāshe, mamnun. to behtarin mo'allem-e fohshi!",
+"m": "わかった、ありがとう。あなたは最高{さいこう}の悪口{わるくち}の先生{せんせい}だね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:140"
+}
+],
+"tips": [
+{
+"line": 8,
+"frag": "کیر",
+"text": "性器{せいき}の言葉{ことば}（⟪کیر|kir⟫・⟪کس|kos⟫・⟪کون|kun⟫）は、ペルシア語{ご}でいちばん強{つよ}い罵{ののし}り言葉{ことば}の材料{ざいりょう}です。意味{いみ}を知{し}っておくのは大切{たいせつ}ですが、自分{じぶん}から使{つか}うと強{つよ}い反感{はんかん}を買{か}います。",
+"where": "fa_p3_a1.txt:141"
+},
+{
+"line": 14,
+"frag": "سانسور نکن",
+"text": "翻訳{ほんやく}では強{つよ}さを弱{よわ}めず、同{おな}じくらいの強{つよ}さの日本語{にほんご}を選{えら}ぶのが基本{きほん}です。",
+"where": "fa_p3_a1.txt:142"
+}
+]
+},
+"fa39": {
+"roles": {
+"F": "ir_friend",
+"T": "jp_res"
+},
+"scenes": [
+"大人{おとな}どうしの夕食{ゆうしょく}のあと、冗談{じょうだん}と注意{ちゅうい}"
+],
+"lines": [
+{
+"who": "F",
+"scene": 0,
+"fa": "کنتا، یه جوک دوپهلو بگم؟",
+"lat": "kentā, ye jok-e do-pahlu begam?",
+"m": "ケンタ、二重{にじゅう}の意味{いみ}のジョーク言{い}っていい？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:147"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«دوپهلو» یعنی چی؟",
+"lat": "«do-pahlu» ya'ni chi?",
+"m": "「ドーパフルー」ってなに？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:148"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "یعنی یه جمله دو تا معنی داره، یکیش سکسیه.",
+"lat": "ya'ni ye jomle do tā ma'ni dāre, yekish seksiye.",
+"m": "一{ひと}つの文{ぶん}に二{ふた}つ意味{いみ}があって、一{ひと}つがエッチなの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:149"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثلاً؟",
+"lat": "masalan?",
+"m": "たとえば？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:150"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "«خیار» تو بعضی جوکا معنی دیگه داره، می‌فهمی که!",
+"lat": "«khiyār» tu ba'zi jokā ma'ni-ye dige dāre, mifahmi ke!",
+"m": "「ヒヤール（きゅうり）」はジョークによっては別{べつ}の意味{いみ}になる、わかるでしょ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:151"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، آره فهمیدم. تو ژاپن هم «بانانا» همینه.",
+"lat": "hā hā, āre fahmidam. tu zhāpon ham «bānānā» hamine.",
+"m": "あはは、わかった。日本{にほん}でも「バナナ」がそうだよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:152"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "ولی یه چیز مهم: بعضی کلمه‌ها شوخی نیستن، توهینن.",
+"lat": "vali ye chiz-e mohem: ba'zi kalame-hā shukhi nistan, tohinan.",
+"m": "でも大事{だいじ}なこと：冗談{じょうだん}じゃなくて侮辱{ぶじょく}になる言葉{ことば}もある。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:153"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثل چی؟",
+"lat": "mesl-e chi?",
+"m": "たとえば？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:154"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "«کونی» به همجنس‌گراها توهین خیلی زشتیه. «کس‌خل» هم فحش زشتیه.",
+"lat": "«kuni» be hamjensgarā-hā tohin-e kheyli zeshtiye. «kos-khol» ham fohsh-e zeshtiye.",
+"m": "「クーニー」は同性愛者{どうせいあいしゃ}へのひどい侮辱{ぶじょく}。「コス・ホル」も汚{きたな}い悪口{わるくち}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:155"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس اینا رو اصلاً نگم.",
+"lat": "pas inā ro aslan nagam.",
+"m": "じゃあ、これは絶対{ぜったい}に言{い}わない。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:156"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "دقیقاً. بفهمی کافیه، استفاده نکن.",
+"lat": "daghighan. befahmi kāfiye, estefāde nakon.",
+"m": "そのとおり。わかれば十分{じゅうぶん}、使{つか}わないで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:157"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "به افغان‌ها هم کلمه‌های توهین‌آمیز می‌گن، نه؟",
+"lat": "be afghān-hā ham kalame-hā-ye tohin-āmiz migan, na?",
+"m": "アフガニスタンの人{ひと}にもひどい言葉{ことば}を言{い}う人{ひと}がいるよね？",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:158"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "متأسفانه آره. اون نژادپرستیه. تو هیچ‌وقت تکرار نکن.",
+"lat": "mota'assefāne āre. un nezhādparastiye. to hich-vaght tekrār nakon.",
+"m": "残念{ざんねん}ながら、いる。それは差別{さべつ}だよ。きみは絶対{ぜったい}にまねしないで。",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:159"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "حتماً. شوخی آره، توهین نه!",
+"lat": "hatman. shukhi āre, tohin na!",
+"m": "もちろん。冗談{じょうだん}はいい、侮辱{ぶじょく}はだめ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p3_a1.txt:160"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "دو تا معنی",
+"text": "⟪دوپهلو|do-pahlu⟫（両面{りょうめん}のある）な冗談{じょうだん}は、言{い}う場所{ばしょ}と相手{あいて}で受{う}け取{と}られ方{かた}がまったく変{か}わります。文脈{ぶんみゃく}がすべてです。",
+"where": "fa_p3_a1.txt:161"
+},
+{
+"line": 9,
+"frag": "توهین",
+"text": "⟪کونی|kuni⟫は同性愛者{どうせいあいしゃ}への差別語{さべつご}で、理解{りかい}のために説明{せつめい}しているだけです。会話{かいわ}で使{つか}ってはいけません。",
+"where": "fa_p3_a1.txt:162"
+}
+]
+}
+}
