@@ -17,13 +17,14 @@ def check(name):
     bad, ids = [], set()
     c = dict(levels=0, chapters=0, units=0, lessons=0, words=0, sentences=0, grammar=0, spot_error=0, dialogue_lines=0,
              sensitive=0, slur_warnings=0, explain_lines=0, pictures_used=0, lessons_by_age={'0': 0, '14': 0, '18': 0},
-             dialects=0, dialect_items=0)
+             dialects=0, dialect_items=0, dialect_dialogues=0, conv_lessons=0, conv_ai_lines=0, conv_sourced_lines=0, conv_tips=0, by_level={})
     for k in ('version', 'target', 'learner', 'title', 'intro', 'levels', 'extras', 'sources', 'images'):
         if k not in d:
             bad.append(f'missing {k}')
     pics = set()
     for lv in d['levels']:
         c['levels'] += 1
+        bl = c['by_level'].setdefault(lv['id'], {'lessons': 0, 'conv_lessons': 0, 'conv_lines': 0})
         for ch in lv['chapters']:
             c['chapters'] += 1
             for u in ch['units']:
@@ -63,6 +64,20 @@ def check(name):
                     c['grammar'] += len(l['g'])
                     c['spot_error'] += len(l['err'])
                     c['dialogue_lines'] += len(l['d'])
+                    bl['lessons'] += 1
+                    if l.get('dm'):
+                        c['conv_lessons'] += 1
+                        bl['conv_lessons'] += 1
+                        bl['conv_lines'] += len(l['d'])
+                        c['conv_tips'] += len(l['dm']['tips'])
+                        for x in l['d']:
+                            if not x.get('speaker') or not x['speaker'].get('fa') or not x['speaker'].get('ja'):
+                                bad.append(f"{w}: dialogue line without a speaker label")
+                            if not x.get('t') or not x.get('r') or not x.get('m') or not x.get('src'):
+                                bad.append(f"{w}: dialogue line without text/reading/translation/source")
+                            c['conv_ai_lines' if x.get('ai') else 'conv_sourced_lines'] += 1
+                        if not 12 <= len(l['d']) <= 25:
+                            bad.append(f"{w}: conversation has {len(l['d'])} lines (12–25)")
                     c['sensitive'] += len([x for x in l['sens'] if not x['slur']])
                     c['slur_warnings'] += len([x for x in l['sens'] if x['slur']])
                     c['explain_lines'] += len(l['x'])
@@ -81,9 +96,12 @@ def check(name):
             except ImportError:
                 pass
     c['pictures_used'] = len(pics)
+    for v in c['by_level'].values():
+        v['avg_conv_lines'] = round(v['conv_lines'] / v['conv_lessons'], 1) if v['conv_lessons'] else 0
     for dl in d.get('dialects', []):
         c['dialects'] += 1
         c['dialect_items'] += len(dl['items'])
+        c['dialect_dialogues'] += len(dl.get('dialogues', []))
         for it in dl['items']:
             if not it.get('src'):
                 bad.append(f"{dl['id']}: item without source")
