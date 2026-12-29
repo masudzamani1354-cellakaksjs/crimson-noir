@@ -3563,5 +3563,789 @@
     "url": "https://en.wikipedia.org/wiki/Cheesecake"
    }
   ]
+ },
+ "chenjeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کباب چنجه",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A8%D8%A7%D8%A8_%DA%86%D9%86%D8%AC%D9%87"
+   }
+  ]
+ },
+ "bakhtiari": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کباب بختیاری",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A8%D8%A7%D8%A8_%D8%A8%D8%AE%D8%AA%DB%8C%D8%A7%D8%B1%DB%8C"
+   }
+  ]
+ },
+ "kabab_tabei": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کباب تابه‌ای",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A8%D8%A7%D8%A8_%D8%AA%D8%A7%D8%A8%D9%87%E2%80%8C%D8%A7%DB%8C"
+   }
+  ]
+ },
+ "khoresh_havij": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش هویج",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D9%87%D9%88%DB%8C%D8%AC"
+   }
+  ]
+ },
+ "khoresh_kangar": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش کنگر",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%DA%A9%D9%86%DA%AF%D8%B1"
+   }
+  ]
+ },
+ "tas_kabab": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): تاس‌کباب",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AA%D8%A7%D8%B3%E2%80%8C%DA%A9%D8%A8%D8%A7%D8%A8"
+   },
+   {
+    "title": "Wikipedia (en): Tas kebab",
+    "url": "https://en.wikipedia.org/wiki/Tas_kebab"
+   }
+  ]
+ },
+ "havij_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): هویج‌پلو",
+    "url": "https://fa.wikipedia.org/wiki/%D9%87%D9%88%DB%8C%D8%AC%E2%80%8C%D9%BE%D9%84%D9%88"
+   }
+  ]
+ },
+ "morasa_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مرصع‌پلو",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B1%D8%B5%D8%B9%E2%80%8C%D9%BE%D9%84%D9%88"
+   }
+  ]
+ },
+ "gheymeh_nesar": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): قیمه‌نثار",
+    "url": "https://fa.wikipedia.org/wiki/%D9%82%DB%8C%D9%85%D9%87%E2%80%8C%D9%86%D8%AB%D8%A7%D8%B1"
+   }
+  ]
+ },
+ "dampokhtak": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): دمپختک",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AF%D9%85%D9%BE%D8%AE%D8%AA%DA%A9"
+   },
+   {
+    "title": "Wikipedia (en): Dum pukht",
+    "url": "https://en.wikipedia.org/wiki/Dum_pukht"
+   }
+  ]
+ },
+ "kufteh_berenji": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کوفته برنجی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%D9%81%D8%AA%D9%87_%D8%A8%D8%B1%D9%86%D8%AC%DB%8C"
+   }
+  ]
+ },
+ "dopiazeh_aloo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): دوپیازه آلو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AF%D9%88%D9%BE%DB%8C%D8%A7%D8%B2%D9%87_%D8%A2%D9%84%D9%88"
+   }
+  ]
+ },
+ "omlet_gojeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): املت",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A7%D9%85%D9%84%D8%AA"
+   },
+   {
+    "title": "Wikipedia (en): Omelette",
+    "url": "https://en.wikipedia.org/wiki/Omelette"
+   }
+  ]
+ },
+ "kookoo_lubia": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کوکو لوبیا سبز",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%DA%A9%D9%88_%D9%84%D9%88%D8%A8%DB%8C%D8%A7_%D8%B3%D8%A8%D8%B2"
+   }
+  ]
+ },
+ "adasi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): عدسی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B9%D8%AF%D8%B3%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Lens",
+    "url": "https://en.wikipedia.org/wiki/Lens"
+   }
+  ]
+ },
+ "ash_sholi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آش شولی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4_%D8%B4%D9%88%D9%84%DB%8C"
+   }
+  ]
+ },
+ "sholeh_mashhadi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شله مشهدی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%D9%84%D9%87_%D9%85%D8%B4%D9%87%D8%AF%DB%8C"
+   }
+  ]
+ },
+ "bozbash": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آبگوشت بزباش",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%A8%DA%AF%D9%88%D8%B4%D8%AA_%D8%A8%D8%B2%D8%A8%D8%A7%D8%B4"
+   },
+   {
+    "title": "Wikipedia (en): Bozbash",
+    "url": "https://en.wikipedia.org/wiki/Bozbash"
+   }
+  ]
+ },
+ "sangak": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سنگک",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D9%86%DA%AF%DA%A9"
+   },
+   {
+    "title": "Wikipedia (en): Sangak",
+    "url": "https://en.wikipedia.org/wiki/Sangak"
+   }
+  ]
+ },
+ "barbari": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نان بربری",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%86_%D8%A8%D8%B1%D8%A8%D8%B1%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Barbari bread",
+    "url": "https://en.wikipedia.org/wiki/Barbari_bread"
+   }
+  ]
+ },
+ "mast_musir": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): ماست موسیر",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%A7%D8%B3%D8%AA_%D9%85%D9%88%D8%B3%DB%8C%D8%B1"
+   }
+  ]
+ },
+ "torshi_liteh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): لیته‌ترشی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%84%DB%8C%D8%AA%D9%87%E2%80%8C%D8%AA%D8%B1%D8%B4%DB%8C"
+   }
+  ]
+ },
+ "khoresh_rivas": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش ریواس",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D8%B1%DB%8C%D9%88%D8%A7%D8%B3"
+   }
+  ]
+ },
+ "ash_sholeh_ghalamkar": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شله‌قلمکار",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%D9%84%D9%87%E2%80%8C%D9%82%D9%84%D9%85%DA%A9%D8%A7%D8%B1"
+   },
+   {
+    "title": "Wikipedia (en): Hodge-Podge (soup)",
+    "url": "https://en.wikipedia.org/wiki/Hodge-Podge_%28soup%29"
+   }
+  ]
+ },
+ "ash_torsh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آش ترش",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4_%D8%AA%D8%B1%D8%B4"
+   }
+  ]
+ },
+ "ash_shalgham": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آش",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4"
+   },
+   {
+    "title": "Wikipedia (en): Aush",
+    "url": "https://en.wikipedia.org/wiki/Aush"
+   }
+  ]
+ },
+ "ash_mast": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آش ماست",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4_%D9%85%D8%A7%D8%B3%D8%AA"
+   }
+  ]
+ },
+ "kateh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کته",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%AA%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Kateh",
+    "url": "https://en.wikipedia.org/wiki/Kateh"
+   }
+  ]
+ },
+ "olivieh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سالاد الیویه",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A7%D9%84%D8%A7%D8%AF_%D8%A7%D9%84%DB%8C%D9%88%DB%8C%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Olivier salad",
+    "url": "https://en.wikipedia.org/wiki/Olivier_salad"
+   }
+  ]
+ },
+ "makaroni": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): ماکارونی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%A7%DA%A9%D8%A7%D8%B1%D9%88%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Macaroni",
+    "url": "https://en.wikipedia.org/wiki/Macaroni"
+   }
+  ]
+ },
+ "sabzi_khordan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سبزی خوردن",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A8%D8%B2%DB%8C_%D8%AE%D9%88%D8%B1%D8%AF%D9%86"
+   },
+   {
+    "title": "Wikipedia (en): Sabzi khordan",
+    "url": "https://en.wikipedia.org/wiki/Sabzi_khordan"
+   }
+  ]
+ },
+ "lavash": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نان لواش",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%86_%D9%84%D9%88%D8%A7%D8%B4"
+   },
+   {
+    "title": "Wikipedia (en): Lavash",
+    "url": "https://en.wikipedia.org/wiki/Lavash"
+   }
+  ]
+ },
+ "taftoon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): تافتون",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AA%D8%A7%D9%81%D8%AA%D9%88%D9%86"
+   },
+   {
+    "title": "Wikipedia (en): Taftan (bread)",
+    "url": "https://en.wikipedia.org/wiki/Taftan_%28bread%29"
+   }
+  ]
+ },
+ "torsh_tareh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): ترش تره",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AA%D8%B1%D8%B4_%D8%AA%D8%B1%D9%87"
+   }
+  ]
+ },
+ "kal_kabab": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کال کباب",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D9%84_%DA%A9%D8%A8%D8%A7%D8%A8"
+   }
+  ]
+ },
+ "sir_ghelyeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سیر قلیه",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%DB%8C%D8%B1_%D9%82%D9%84%DB%8C%D9%87"
+   }
+  ]
+ },
+ "kaleh_gonjeshki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کله‌گنجشکی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%84%D9%87%E2%80%8C%DA%AF%D9%86%D8%AC%D8%B4%DA%A9%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Meatball",
+    "url": "https://en.wikipedia.org/wiki/Meatball"
+   }
+  ]
+ },
+ "dal_adas": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش دال عدس",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D8%AF%D8%A7%D9%84_%D8%B9%D8%AF%D8%B3"
+   }
+  ]
+ },
+ "samanu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سمنو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D9%85%D9%86%D9%88"
+   },
+   {
+    "title": "Wikipedia (en): Samanu",
+    "url": "https://en.wikipedia.org/wiki/Samanu"
+   }
+  ]
+ },
+ "noghl": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نقل",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D9%82%D9%84"
+   },
+   {
+    "title": "Wikipedia (en): Noghl",
+    "url": "https://en.wikipedia.org/wiki/Noghl"
+   }
+  ]
+ },
+ "poolaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): پولکی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%BE%D9%88%D9%84%DA%A9%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Poolaki",
+    "url": "https://en.wikipedia.org/wiki/Poolaki"
+   }
+  ]
+ },
+ "komach_sehen": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کماچ سهن",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%85%D8%A7%DA%86_%D8%B3%D9%87%D9%86"
+   }
+  ]
+ },
+ "ghavoot": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): قاووت",
+    "url": "https://fa.wikipedia.org/wiki/%D9%82%D8%A7%D9%88%D9%88%D8%AA"
+   }
+  ]
+ },
+ "kahoo_sekanjabin": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کاهوسکنجبین",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%D9%87%D9%88%D8%B3%DA%A9%D9%86%D8%AC%D8%A8%DB%8C%D9%86"
+   }
+  ]
+ },
+ "bastani_nooni": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بستنی با نان حصیری",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B3%D8%AA%D9%86%DB%8C_%D8%A8%D8%A7_%D9%86%D8%A7%D9%86_%D8%AD%D8%B5%DB%8C%D8%B1%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Ice cream sandwich",
+    "url": "https://en.wikipedia.org/wiki/Ice_cream_sandwich"
+   }
+  ]
+ },
+ "shekar_panir": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شکر پنیر",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DA%A9%D8%B1_%D9%BE%D9%86%DB%8C%D8%B1"
+   }
+  ]
+ },
+ "halva_khorma": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): حلوا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AD%D9%84%D9%88%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Halva",
+    "url": "https://en.wikipedia.org/wiki/Halva"
+   }
+  ]
+ },
+ "napoleoni": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرینی ناپلئونی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%D9%86%D8%A7%D9%BE%D9%84%D8%A6%D9%88%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Mille-feuille",
+    "url": "https://en.wikipedia.org/wiki/Mille-feuille"
+   }
+  ]
+ },
+ "rolet": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): رولت",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B1%D9%88%D9%84%D8%AA"
+   },
+   {
+    "title": "Wikipedia (en): Roulette",
+    "url": "https://en.wikipedia.org/wiki/Roulette"
+   }
+  ]
+ },
+ "shirini_zaban": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرینی زبان",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%D8%B2%D8%A8%D8%A7%D9%86"
+   }
+  ]
+ },
+ "khoshab": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خشاب",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D8%B4%D8%A7%D8%A8"
+   },
+   {
+    "title": "Wikipedia (en): Magazine (firearms)",
+    "url": "https://en.wikipedia.org/wiki/Magazine_%28firearms%29"
+   }
+  ]
+ },
+ "sharbat_khakshir": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شربت خاکشیر",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%D8%B1%D8%A8%D8%AA_%D8%AE%D8%A7%DA%A9%D8%B4%DB%8C%D8%B1"
+   }
+  ]
+ },
+ "sharbat_tokhm_sharbati": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): تخم شربتی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AA%D8%AE%D9%85_%D8%B4%D8%B1%D8%A8%D8%AA%DB%8C"
+   }
+  ]
+ },
+ "morabba_hendevaneh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مربای پوست هندوانه",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B1%D8%A8%D8%A7%DB%8C_%D9%BE%D9%88%D8%B3%D8%AA_%D9%87%D9%86%D8%AF%D9%88%D8%A7%D9%86%D9%87"
+   }
+  ]
+ },
+ "jigar": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): جگر (غذا)",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AC%DA%AF%D8%B1_%28%D8%BA%D8%B0%D8%A7%29"
+   },
+   {
+    "title": "Wikipedia (en): Liver as food",
+    "url": "https://en.wikipedia.org/wiki/Liver_as_food"
+   }
+  ]
+ },
+ "khoresh_kadoo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4"
+   },
+   {
+    "title": "Wikipedia (en): Khoresh",
+    "url": "https://en.wikipedia.org/wiki/Khoresh"
+   }
+  ]
+ },
+ "khorak_lubia": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): لوبیا قرمز",
+    "url": "https://fa.wikipedia.org/wiki/%D9%84%D9%88%D8%A8%DB%8C%D8%A7_%D9%82%D8%B1%D9%85%D8%B2"
+   },
+   {
+    "title": "Wikipedia (en): Kidney bean",
+    "url": "https://en.wikipedia.org/wiki/Kidney_bean"
+   }
+  ]
+ },
+ "baghali_pokhte": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): باقلا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D9%82%D9%84%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Vicia faba",
+    "url": "https://en.wikipedia.org/wiki/Vicia_faba"
+   }
+  ]
+ },
+ "estamboli": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آشپزی ایرانی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4%D9%BE%D8%B2%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Iranian cuisine",
+    "url": "https://en.wikipedia.org/wiki/Iranian_cuisine"
+   }
+  ]
+ },
+ "borani_bademjan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بورانی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D9%88%D8%B1%D8%A7%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Borani",
+    "url": "https://en.wikipedia.org/wiki/Borani"
+   }
+  ]
+ },
+ "kuku_bademjan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (en): Kuku (food)",
+    "url": "https://en.wikipedia.org/wiki/Kuku_%28food%29"
+   }
+  ]
+ },
+ "mahi_shekampor": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آشپزی ایرانی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4%D9%BE%D8%B2%DB%8C_%D8%A7%DB%8C%D8%B1%D8%A7%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Iranian cuisine",
+    "url": "https://en.wikipedia.org/wiki/Iranian_cuisine"
+   }
+  ]
+ },
+ "nan_chai": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرینی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Pastry",
+    "url": "https://en.wikipedia.org/wiki/Pastry"
+   }
+  ]
+ },
+ "shireh_ardeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): ارده",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A7%D8%B1%D8%AF%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Tahini",
+    "url": "https://en.wikipedia.org/wiki/Tahini"
+   }
+  ]
+ },
+ "baghlava_ghazvin": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): باقلوا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D9%82%D9%84%D9%88%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Baklava",
+    "url": "https://en.wikipedia.org/wiki/Baklava"
+   }
+  ]
+ },
+ "cake_zafarani": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): زعفران",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B2%D8%B9%D9%81%D8%B1%D8%A7%D9%86"
+   },
+   {
+    "title": "Wikipedia (en): Saffron",
+    "url": "https://en.wikipedia.org/wiki/Saffron"
+   }
+  ]
+ },
+ "nan_peste": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): پسته",
+    "url": "https://fa.wikipedia.org/wiki/%D9%BE%D8%B3%D8%AA%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Pistachio",
+    "url": "https://en.wikipedia.org/wiki/Pistachio"
+   }
+  ]
+ },
+ "ab_havij_bastani": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بستنی سنتی زعفرانی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B3%D8%AA%D9%86%DB%8C_%D8%B3%D9%86%D8%AA%DB%8C_%D8%B2%D8%B9%D9%81%D8%B1%D8%A7%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Bastani",
+    "url": "https://en.wikipedia.org/wiki/Bastani"
+   }
+  ]
+ },
+ "paloodeh_sib": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): فالوده",
+    "url": "https://fa.wikipedia.org/wiki/%D9%81%D8%A7%D9%84%D9%88%D8%AF%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Faloodeh",
+    "url": "https://en.wikipedia.org/wiki/Faloodeh"
+   }
+  ]
+ },
+ "sharbat_albaloo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (en): Sharbat (drink)",
+    "url": "https://en.wikipedia.org/wiki/Sharbat_%28drink%29"
+   }
+  ]
+ },
+ "sharbat_beh_limoo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): به‌لیمو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D9%87%E2%80%8C%D9%84%DB%8C%D9%85%D9%88"
+   },
+   {
+    "title": "Wikipedia (en): Aloysia citrodora",
+    "url": "https://en.wikipedia.org/wiki/Aloysia_citrodora"
+   }
+  ]
+ },
+ "morabba_albaloo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مربا",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B1%D8%A8%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Murabba",
+    "url": "https://en.wikipedia.org/wiki/Murabba"
+   }
+  ]
+ },
+ "morabba_gol": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مربا",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B1%D8%A8%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Murabba",
+    "url": "https://en.wikipedia.org/wiki/Murabba"
+   }
+  ]
+ },
+ "morabba_anjir": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مربا",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B1%D8%A8%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Murabba",
+    "url": "https://en.wikipedia.org/wiki/Murabba"
+   }
+  ]
+ },
+ "morabba_porteghal": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مربا",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B1%D8%A8%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Murabba",
+    "url": "https://en.wikipedia.org/wiki/Murabba"
+   }
+  ]
+ },
+ "morabba_bahar_narenj": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بهار نارنج",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D9%87%D8%A7%D8%B1_%D9%86%D8%A7%D8%B1%D9%86%D8%AC"
+   },
+   {
+    "title": "Wikipedia (en): Orange blossom",
+    "url": "https://en.wikipedia.org/wiki/Orange_blossom"
+   }
+  ]
  }
 }
