@@ -354,7 +354,11 @@ class _EncyEntryScreenState extends State<EncyEntryScreen> {
                   key: Key('ency-section-$i'),
                   margin: const EdgeInsets.only(top: 10),
                   decoration: CN.card(),
-                  child: Theme(
+                  clipBehavior: Clip.antiAlias,
+                  // its own Material: the tile's ink paints above the card colour, not behind it
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: Theme(
                     data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
                     child: ExpansionTile(
                       initiallyExpanded: i == 0,
@@ -366,6 +370,7 @@ class _EncyEntryScreenState extends State<EncyEntryScreen> {
                           if (para.trim().isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 8), child: SizedBox(width: double.infinity, child: body(para.trim()))),
                       ],
                     ),
+                  ),
                   ),
                 ),
             ]);

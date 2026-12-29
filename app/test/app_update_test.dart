@@ -104,8 +104,13 @@ void main() {
     late HttpServer server;
     late Directory dir;
     final ranges = <String?>[];
+    HttpOverrides? saved;
 
     setUp(() async {
+      // the widget tests of this file install the test binding, whose HttpOverrides answer every request with 400:
+      // these tests talk to their own loopback server, so they use the real HttpClient
+      saved = HttpOverrides.current;
+      HttpOverrides.global = null;
       ranges.clear();
       dir = await Directory.systemTemp.createTemp('cn_upd');
       server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
@@ -136,6 +141,7 @@ void main() {
     tearDown(() async {
       await server.close(force: true);
       await dir.delete(recursive: true);
+      HttpOverrides.global = saved;
     });
 
     String url(String p) => 'http://127.0.0.1:${server.port}$p';
