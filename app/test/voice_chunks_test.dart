@@ -19,6 +19,8 @@ import 'voice_section_test.dart' show FakeTts, tone;
 
 /// Plays each source for [playMs], then reports completion.
 class _TimedPlayer extends Fake implements AudioPlayer {
+  @override
+  Future<void> setVolume(double volume) async {}
   _TimedPlayer(this.playMs);
   final int playMs;
   final played = <String>[];

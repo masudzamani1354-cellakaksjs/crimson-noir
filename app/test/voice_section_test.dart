@@ -27,6 +27,8 @@ import 'package:flutter_tts/flutter_tts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FakePlayer extends Fake implements AudioPlayer {
+  @override
+  Future<void> setVolume(double volume) async {}
   final played = <String>[];
   final rates = <double>[];
   final _pos = StreamController<Duration>.broadcast();

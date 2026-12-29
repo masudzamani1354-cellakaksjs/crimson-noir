@@ -4,6 +4,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
+import 'voice_sheet.dart';
+
 import '../../app/theme.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../romaji/romaji_engine.dart';
@@ -81,6 +83,8 @@ class _SpeakButtonState extends State<SpeakButton> with SingleTickerProviderStat
             child: InkResponse(
               radius: widget.size * 0.7,
               onTap: () => vs.toggle(widget.request()),
+              // long-press any speaker button → the global voice sheet (speed, pitch, volume, styles…)
+              onLongPress: () => showVoiceSheet(context),
               child: AnimatedBuilder(
                 animation: _c,
                 builder: (context, _) {

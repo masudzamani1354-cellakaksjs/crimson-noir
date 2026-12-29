@@ -56,7 +56,7 @@ class AcademyHubScreen extends StatelessWidget {
             key: const Key('academy-culture-top'),
             glyph: '礼',
             title: 'آداب و فرهنگ',
-            subtitle: 'پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها، دانشنامه',
+            subtitle: 'پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها',
             isNew: true,
             onTap: () => context.push('/learn/culture'),
           ).stagger(i++),
@@ -67,6 +67,22 @@ class AcademyHubScreen extends StatelessWidget {
             subtitle: 'بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس',
             isNew: true,
             onTap: () => context.push('/learn/cooking'),
+          ).stagger(i++),
+          _HubCard(
+            key: const Key('academy-laws-top'),
+            glyph: '法',
+            title: 'قوانین',
+            subtitle: 'قوانین روزمره‌ی ژاپن به زبان ساده: ویزا، کار، رانندگی، پلیس… با مقایسه با ایران',
+            isNew: true,
+            onTap: () => context.push('/laws'),
+          ).stagger(i++),
+          _HubCard(
+            key: const Key('academy-ency-top'),
+            glyph: '百',
+            title: 'دانشنامه',
+            subtitle: 'صدها مقاله درباره‌ی تاریخ، چهره‌ها، شهرها، جشن‌ها و فرهنگ ژاپن؛ با عکس و منبع',
+            isNew: true,
+            onTap: () => context.push('/learn/ency'),
           ).stagger(i++),
           _SectionHeader(key: const Key('academy-section-writing'), icon: Icons.draw_rounded, title: 'نوشتن', subtitle: 'حروف و ترتیب خطوط؛ بدون اینترنت').stagger(i++),
           for (final it in _writing)
@@ -341,7 +357,8 @@ class _JaAcademy extends StatelessWidget {
   const _JaAcademy();
   @override
   Widget build(BuildContext context) {
-    final fs = SideFeatures.forSide(AppSide.ja, SidePlace.academy);
+    // laws have their own tile at the top
+    final fs = [for (final f in SideFeatures.forSide(AppSide.ja, SidePlace.academy)) if (f.id != 'laws-ja') f];
     return Scaffold(
       key: const Key('academy-ja'),
       appBar: AppBar(title: const RubyLabel('ペルシア語《ご》を学《まな》ぶ'), actions: const [VoiceMenuButton(), NetIndicator(compact: true)]),
@@ -353,7 +370,7 @@ class _JaAcademy extends StatelessWidget {
             key: const Key('academy-ja-culture-top'),
             glyph: '礼',
             title: '文化とマナー',
-            subtitle: 'イランと日本の文化：マナー、タアーロフ、習慣、事典',
+            subtitle: 'イランと日本の文化：マナー、タアーロフ、習慣',
             isNew: true,
             onTap: () => context.push('/ja/learn/culture'),
           ),
@@ -364,6 +381,22 @@ class _JaAcademy extends StatelessWidget {
             subtitle: 'イランのおかしと料理100品以上：分量・作り方・材料の代わり・写真',
             isNew: true,
             onTap: () => context.push('/ja/learn/cooking'),
+          ),
+          _HubCard(
+            key: const Key('academy-ja-laws-top'),
+            glyph: '法',
+            title: '法律《ほうりつ》',
+            subtitle: 'イランの毎日《まいにち》の法律：ビザ・お酒《さけ》・服装《ふくそう》・警察《けいさつ》… 日本とのちがいも',
+            isNew: true,
+            onTap: () => context.push('/ja/laws'),
+          ),
+          _HubCard(
+            key: const Key('academy-ja-ency-top'),
+            glyph: '典',
+            title: '事典《じてん》',
+            subtitle: 'イランの歴史《れきし》・人物《じんぶつ》・都市《とし》・祭《まつ》り・文化の記事《きじ》がたくさん。写真と出典つき',
+            isNew: true,
+            onTap: () => context.push('/ja/learn/ency'),
           ),
           _SectionHeader(
             key: const Key('academy-section-fa'),

@@ -7,6 +7,7 @@
 //                  dictionary", different → flagged with the dictionary's readings, not in the dictionary → stays "AI".
 //  • Line split  — which line of a reply is Japanese (RubyLabel) and which is Persian (BidiText).
 import '../../core/mode/app_side.dart';
+import 'assistant_actions.dart' show AiActions;
 
 enum AiRole { user, ai }
 
@@ -40,15 +41,52 @@ class AssistantContext {
   Map<String, dynamic> toJson() => {'kind': kind, 'title': title, if (text.isNotEmpty) 'text': text};
 }
 
+/// A setting the AI offers to change: shown as a button, applied only on the user's tap and only when
+/// [AiActions.allowed] says so (assistant_actions.dart; the server filters with the same list).
+class AiAction {
+  const AiAction(this.type, this.value);
+  final String type, value;
+  Map<String, String> toJson() => {'type': type, 'value': value};
+  @override
+  bool operator ==(Object o) => o is AiAction && o.type == type && o.value == value;
+  @override
+  int get hashCode => Object.hash(type, value);
+}
+
+/// «آزمونم کن» / 「クイズを出して」: one multiple-choice question; [picked] = the user's answer (kept in the history).
+class AiQuiz {
+  AiQuiz({required this.question, required this.choices, required this.answer, this.explain = '', this.picked});
+  final String question;
+  final List<String> choices;
+  final int answer;
+  final String explain;
+  int? picked;
+  bool get answered => picked != null;
+  bool get correct => picked == answer;
+  Map<String, dynamic> toJson() => {'question': question, 'choices': choices, 'answer': answer, 'explain': explain, 'picked': ?picked};
+  static AiQuiz? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final q = (j['question'] as String? ?? '').trim();
+    final cs = [for (final c in (j['choices'] as List? ?? const [])) if (c is String && c.trim().isNotEmpty) c.trim()];
+    final a = j['answer'] is num ? (j['answer'] as num).toInt() : -1;
+    if (q.isEmpty || cs.length < 2 || a < 0 || a >= cs.length) return null;
+    final p = j['picked'] is num ? (j['picked'] as num).toInt() : null;
+    return AiQuiz(question: q, choices: cs, answer: a, explain: (j['explain'] as String? ?? '').trim(), picked: p != null && p >= 0 && p < cs.length ? p : null);
+  }
+}
+
 class AiMessage {
-  AiMessage.user(this.text, {this.context})
+  AiMessage.user(this.text, {this.context, this.at})
       : role = AiRole.user,
         words = const [],
         offTopic = false,
         refused = false,
         cached = false,
-        readings = const [];
-  AiMessage.ai(this.text, {this.words = const [], this.offTopic = false, this.refused = false, this.cached = false, this.readings = const []})
+        readings = const [],
+        quickReplies = const [],
+        actions = const [],
+        quiz = null;
+  AiMessage.ai(this.text, {this.words = const [], this.offTopic = false, this.refused = false, this.cached = false, this.readings = const [], this.quickReplies = const [], this.actions = const [], this.quiz, this.at})
       : role = AiRole.ai,
         context = null;
   final AiRole role;
@@ -57,6 +95,52 @@ class AiMessage {
   final bool offTopic, refused, cached;
   final List<ReadingNote> readings;
   final AssistantContext? context;
+  final List<String> quickReplies;
+  final List<AiAction> actions;
+  final AiQuiz? quiz;
+  /// When it was said (null for messages made before history was kept).
+  final DateTime? at;
+
+  /// Saved form (chat history between launches). Readings are re-checked against the dictionary on load.
+  Map<String, dynamic> toJson() => {
+        'r': isUser ? 'u' : 'a',
+        't': text,
+        if (at != null) 'at': at!.millisecondsSinceEpoch,
+        if (context != null) 'ctx': context!.toJson(),
+        if (words.isNotEmpty) 'w': [for (final w in words) {'text': w.text, 'reading': ?w.reading}],
+        if (offTopic) 'off': true,
+        if (refused) 'ref': true,
+        if (quickReplies.isNotEmpty) 'qr': quickReplies,
+        if (actions.isNotEmpty) 'act': [for (final a in actions) a.toJson()],
+        if (quiz != null) 'quiz': quiz!.toJson(),
+      };
+
+  static AiMessage? fromJson(Object? j, {ReadingLookup? lookup}) {
+    if (j is! Map) return null;
+    final text = j['t'] as String? ?? '';
+    final at = j['at'] is num ? DateTime.fromMillisecondsSinceEpoch((j['at'] as num).toInt()) : null;
+    if (j['r'] == 'u') {
+      final c = j['ctx'];
+      return AiMessage.user(text, at: at, context: c is Map ? AssistantContext(kind: c['kind'] as String? ?? 'other', title: c['title'] as String? ?? '', text: c['text'] as String? ?? '') : null);
+    }
+    final words = <AiWord>[
+      for (final w in (j['w'] as List? ?? const []))
+        if (w is Map && (w['text'] as String? ?? '').isNotEmpty) AiWord(w['text'] as String, reading: w['reading'] as String?),
+    ];
+    final look = lookup ?? (_) => const <String>[];
+    checkWords(words, look);
+    return AiMessage.ai(
+      text,
+      at: at,
+      words: words,
+      offTopic: j['off'] == true,
+      refused: j['ref'] == true,
+      readings: checkReplyReadings(text, look),
+      quickReplies: [for (final q in (j['qr'] as List? ?? const [])) if (q is String) q],
+      actions: [for (final a in (j['act'] as List? ?? const [])) if (a is Map && AiActions.allowed(a['type'] as String? ?? '', a['value'] as String? ?? '')) AiAction(a['type'] as String, a['value'] as String)],
+      quiz: AiQuiz.fromJson(j['quiz']),
+    );
+  }
 
   bool get isUser => role == AiRole.user;
   int get mismatches => readings.where((r) => r.check == ReadingCheck.differs).length + words.where((w) => w.check == ReadingCheck.differs).length;
@@ -70,8 +154,30 @@ class AiSessionLimits {
   static const maxMessageChars = 1500;
 }
 
-/// The chat of one side (kept in memory while the app runs).
+/// The chat of one side (saved between launches by AssistantService; «پاک کردن تاریخچه» empties it).
 class AiSession {
+  /// Most messages kept on disk (oldest dropped first; the rolling summary keeps their gist).
+  static const maxSaved = 300;
+
+  Map<String, dynamic> toJson() {
+    final start = messages.length > maxSaved ? messages.length - maxSaved : 0;
+    return {
+      'v': 1,
+      'summary': summary,
+      'folded': (folded - start).clamp(0, maxSaved),
+      'm': [for (final m in messages.sublist(start)) m.toJson()],
+    };
+  }
+
+  void loadJson(Map<String, dynamic> j, {ReadingLookup? lookup}) {
+    messages
+      ..clear()
+      ..addAll([for (final m in (j['m'] as List? ?? const [])) ?AiMessage.fromJson(m, lookup: lookup)]);
+    summary = (j['summary'] as String? ?? '').trim();
+    folded = (j['folded'] is num ? (j['folded'] as num).toInt() : 0).clamp(0, messages.length);
+    _pendingFold = 0;
+  }
+
   final List<AiMessage> messages = [];
   String summary = '';
   /// How many turns (from the start) are already inside [summary].
@@ -84,7 +190,7 @@ class AiSession {
       ];
 
   /// The request body for [message] (the message itself is NOT yet in [messages]).
-  Map<String, dynamic> bodyFor(String message, AppSide side, {AssistantContext? context}) {
+  Map<String, dynamic> bodyFor(String message, AppSide side, {AssistantContext? context, String? mode}) {
     final turns = _turns();
     final recentStart = turns.length > AiSessionLimits.recentTurns ? turns.length - AiSessionLimits.recentTurns : 0;
     final older = recentStart > folded ? turns.sublist(folded, recentStart) : const <Map<String, String>>[];
@@ -97,6 +203,7 @@ class AiSession {
       if (summary.isNotEmpty) 'summary': summary,
       if (fold.isNotEmpty) 'summary_update': {'previous': summary, 'turns': fold},
       if (context != null) 'context': context.toJson(),
+      'mode': ?mode,
     };
   }
 
@@ -188,11 +295,22 @@ AiMessage messageFromJson(Map<String, dynamic> j, {ReadingLookup? lookup}) {
   checkWords(words, look);
   return AiMessage.ai(
     reply,
+    at: DateTime.now(),
     words: words,
     offTopic: j['off_topic'] == true,
     refused: j['refused'] == 'slur',
     cached: j['cached'] == true,
     readings: notes,
+    quickReplies: [
+      for (final q in (j['quick_replies'] as List? ?? const []))
+        if (q is String && q.trim().isNotEmpty && q.trim().length <= 80) q.trim(),
+    ].take(4).toList(),
+    // the server already filters; the app checks again with its own list (never trusts the network for settings)
+    actions: [
+      for (final a in (j['actions'] as List? ?? const []))
+        if (a is Map && AiActions.allowed(a['type'] as String? ?? '', a['value'] as String? ?? '')) AiAction(a['type'] as String, a['value'] as String),
+    ].take(3).toList(),
+    quiz: AiQuiz.fromJson(j['quiz']),
   );
 }
 

@@ -7,7 +7,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+import '../audio/widgets/mini_player.dart';
 import '../core/mode/app_side.dart';
+import '../core/notify/section_notify.dart';
 import 'router.dart';
 import 'theme.dart';
 
@@ -28,6 +30,13 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
     ThemeController.I.addListener(_onTheme);
     AppSideController.I.addListener(_onSide);
     applySystemBars();
+    // a tapped section notification opens its section (also when it started the app)
+    WidgetsBinding.instance.addPostFrameCallback((_) => SectionNotify.I.start((route) {
+          // after the intro has handed over to Home (the splash replaces the stack when it ends)
+          Future<void>.delayed(const Duration(seconds: 3), () {
+            if (mounted) _router.push(route);
+          });
+        }));
   }
 
   /// Side switch (Settings «زبان من»): new locale + text direction, and every open page rebuilds so labels
@@ -123,7 +132,8 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
       routerConfig: _router,
       builder: (context, child) => Directionality(
         textDirection: side.textDirection,
-        child: ThemeSwapFade(child: child ?? const SizedBox()),
+        // the global mini-player floats over every screen while the app's voice plays
+        child: MiniPlayerHost(navigatorContext: () => rootNavigatorKey.currentContext, child: ThemeSwapFade(child: child ?? const SizedBox())),
       ),
     ));
   }

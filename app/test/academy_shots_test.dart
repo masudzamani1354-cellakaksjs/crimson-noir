@@ -135,12 +135,13 @@ void main() {
 
   for (final dark in [true, false]) {
     final m = dark ? 'dark' : 'light';
-    testWidgets('open: anbarnesa entry $m', (t) async {
+    // the Persian side reads about JAPAN (origin jp), the Japanese side about IRAN (ency v2)
+    testWidgets('open: fugu entry $m', (t) async {
       ThemeController.I.debugReset(dark: dark);
-      await shot(t, '/learn/ency', 'fa_ency_anbarnesa_$m', desktop: false, act: () async {
-        await t.enterText(find.byType(TextField).first, 'عنبر');
+      await shot(t, '/learn/ency', 'fa_ency_fugu_$m', desktop: false, act: () async {
+        await t.enterText(find.byType(TextField).first, 'فوگو');
         await _frames(t, 5);
-        await tapKey(t, 'ency-anbarnesa');
+        await tapKey(t, 'ency-fugu');
       });
     }, skip: !on);
     testWidgets('open: beliefs tab $m', (t) async {

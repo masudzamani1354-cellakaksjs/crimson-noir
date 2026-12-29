@@ -2,6 +2,8 @@ package com.crimsonnoir.crimson_noir
 
 import android.app.ActivityManager
 import android.content.Context
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.Build
 import io.flutter.embedding.android.FlutterActivity
@@ -13,8 +15,93 @@ import io.flutter.plugin.common.MethodChannel
  * rectangle (physical pixels) and we register it as a system-gesture exclusion area (Android 10+).
  */
 class MainActivity : FlutterActivity() {
+    private var notifyChannel: MethodChannel? = null
+    private var mediaChannel: MethodChannel? = null
+    private var launchRoute: String? = null
+    private var permResult: MethodChannel.Result? = null
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        intent.getStringExtra(SectionNotify.EXTRA_ROUTE)?.let { notifyChannel?.invokeMethod("open", it) }
+    }
+
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 7101) {
+            permResult?.success(grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED)
+            permResult = null
+        }
+    }
+
+    override fun onDestroy() {
+        CnMedia.sink = null
+        CnMedia.clear(this)
+        super.onDestroy()
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        launchRoute = intent?.getStringExtra(SectionNotify.EXTRA_ROUTE)
+        // Local notifications of every section (SectionNotify.kt, lib/core/notify/section_notify.dart).
+        notifyChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/notify").also { ch ->
+            ch.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "status" -> result.success(mapOf("enabled" to SectionNotify.enabled(this), "sdk" to Build.VERSION.SDK_INT))
+                    "request" -> {
+                        if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
+                            permResult?.success(false)
+                            permResult = result
+                            requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 7101)
+                        } else {
+                            result.success(SectionNotify.enabled(this))
+                        }
+                    }
+                    "setPlan" -> {
+                        val previous = SectionNotify.plan(this)
+                        SectionNotify.save(this, call.argument<String>("plan") ?: "[]")
+                        SectionNotify.armAll(this, previous)
+                        result.success(null)
+                    }
+                    "cancelAll" -> {
+                        SectionNotify.cancelAll(this)
+                        result.success(null)
+                    }
+                    "test" -> {
+                        SectionNotify.fire(this, call.argument<Int>("id") ?: 0)
+                        result.success(null)
+                    }
+                    "launchRoute" -> {
+                        result.success(launchRoute)
+                        launchRoute = null
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
+        // Media controls: notification, lock screen, headset buttons (CnMedia.kt, lib/audio/media_controls.dart).
+        mediaChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/media").also { ch ->
+            CnMedia.sink = { cmd -> runOnUiThread { ch.invokeMethod("command", cmd) } }
+            ch.setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "update" -> {
+                        CnMedia.update(
+                            this,
+                            call.argument<String>("title") ?: "",
+                            call.argument<String>("subtitle") ?: "",
+                            call.argument<Boolean>("playing") ?: false,
+                            (call.argument<Number>("posMs") ?: 0).toLong(),
+                            (call.argument<Number>("durMs") ?: 0).toLong(),
+                        )
+                        result.success(null)
+                    }
+                    "clear" -> {
+                        CnMedia.clear(this)
+                        result.success(null)
+                    }
+                    else -> result.notImplemented()
+                }
+            }
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/gestures").setMethodCallHandler { call, result ->
             when (call.method) {
                 "setExclusion" -> {

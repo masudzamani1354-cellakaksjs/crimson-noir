@@ -4,6 +4,9 @@
     <uses-permission android:name="android.permission.VIBRATE"/>
     <!-- conversation: the phone's speech recognizer (speech_to_text) and the optional recording fallback -->
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <!-- local notifications of every section (Android 13+ asks at run time) and re-arming them after a reboot -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application
         android:label="Crimson Noir"
         android:name="${applicationName}"
@@ -33,6 +36,19 @@
         </activity>
         <!-- flashcard review reminder (posts only if notifications are already allowed; no new permission) -->
         <receiver android:name=".ReviewReminderReceiver" android:exported="false" />
+        <!-- section notifications (SectionNotify.kt): daily alarm per section + re-arm after reboot / update / clock change -->
+        <receiver android:name=".SectionNotifyReceiver" android:exported="false" />
+        <receiver android:name=".BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
+                <action android:name="android.intent.action.TIME_SET"/>
+                <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+            </intent-filter>
+        </receiver>
+        <!-- media notification buttons (CnMedia.kt) -->
+        <receiver android:name=".CnMediaReceiver" android:exported="false" />
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

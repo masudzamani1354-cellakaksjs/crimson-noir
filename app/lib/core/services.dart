@@ -1,3 +1,6 @@
+import '../audio/media_controls.dart';
+import 'notify/section_notify.dart';
+import 'mode/app_side.dart';
 import 'dart:async';
 
 import 'package:flutter/painting.dart';
@@ -87,7 +90,9 @@ class AppServices {
     }
     // Voices (bundled clips, on-device VOICEVOX, Gemini TTS, phone TTS). Never blocks start-up on failure.
     try {
-      await VoiceService.init(api: api);
+      final vs = await VoiceService.init(api: api);
+      // notification / lock screen / headset controls for the app's voice (Android; no-op elsewhere)
+      MediaControls.I.attach(vs);
       // automatic Persian voice: online → Edge, offline → Piper
       faDeviceOnline = () => connectivity.deviceOnline && connectivity.server != ServerReach.unreachable;
     } catch (_) {
@@ -100,6 +105,8 @@ class AppServices {
     _instance = s;
     await queue.init();
     unawaited(connectivity.start());
+    // section notifications: re-send the plan for the current side (and again whenever the side changes)
+    AppSideController.I.addListener(() => unawaited(SectionNotify.I.reschedule()));
     // Re-ping whenever the server settings change.
     settings.addListener(() => unawaited(connectivity.checkServer()));
     return s;

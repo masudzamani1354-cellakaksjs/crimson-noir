@@ -204,7 +204,8 @@ class AssistantVoicePrefs {
   static Future<bool> autoRead(bool jaSide) async {
     final d = debugValues;
     if (d != null) return d['autoRead.$jaSide'] == true;
-    return (await _sp())?.getBool('assistant.autoRead.${jaSide ? 'ja' : 'fa'}') ?? false;
+    // unset → the global voice sheet's «پخش خودکار» / 「自動で読む」
+    return (await _sp())?.getBool('assistant.autoRead.${jaSide ? 'ja' : 'fa'}') ?? (VoiceService.maybe?.prefs.autoPlay ?? false);
   }
 
   static Future<void> setAutoRead(bool jaSide, bool v) async {

@@ -13,6 +13,7 @@ import '../features/manga/manga_screen.dart';
 import '../features/packs/packs_screen.dart';
 import '../features/reports/reports_screen.dart';
 import '../features/settings/settings_screen.dart';
+import '../features/settings/notifications_screen.dart';
 import '../features/slang/slang_screen.dart';
 import '../features/laws/laws_screen.dart';
 import '../features/assistant/assistant_logic.dart' show AssistantContext;
@@ -169,6 +170,7 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     ),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/reports', pageBuilder: (c, s) => _fadePage(s, const ReportsScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/settings', pageBuilder: (c, s) => _fadePage(s, const SettingsScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/notifications', pageBuilder: (c, s) => _fadePage(s, const NotificationsScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/conversation', pageBuilder: (c, s) => _fadePage(s, const ConversationScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/phrasebook', pageBuilder: (c, s) => _fadePage(s, const PhrasebookScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/dialogues', pageBuilder: (c, s) => _fadePage(s, const DialoguesScreen())),

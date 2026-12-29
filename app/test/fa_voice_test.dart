@@ -25,6 +25,8 @@ import 'voice_section_test.dart' show FakeTts, tone;
 const crude = 'خفه شو عوضیِ بی‌شرف! کُس‌کش، گمشو بیرون؛ دیگه نمی‌خوام ریخت نحستو ببینم.';
 
 class _Player extends Fake implements AudioPlayer {
+  @override
+  Future<void> setVolume(double volume) async {}
   final played = <String>[];
   final _pos = StreamController<Duration>.broadcast();
   final _done = StreamController<void>.broadcast();
@@ -117,6 +119,11 @@ void main() {
       expect(normalizeFaForTts('۱٬۲۰۰ تومان'), 'هزار و دویست تومان');
       expect(normalizeFaForTts('۲٫۵ کیلو'), 'دو ممیز پنج کیلو');
       expect(normalizeFaForTts('دمای -3 درجه'), 'دمای منفی سه درجه');
+    });
+    test('Latin , ; ? after Persian → ، ؛ ؟ (Persian pause and question intonation), space after it', () {
+      expect(normalizeFaForTts('سلام,خوبی?'), 'سلام، خوبی؟');
+      expect(normalizeFaForTts('اول ; بعد'), 'اول؛ بعد');
+      expect(normalizeFaForTts('آمد.رفت'), 'آمد. رفت');
     });
     test('phone numbers and codes are read digit by digit', () {
       expect(normalizeFaForTts('۰۹۱۲'), 'صفر نه یک دو');
@@ -269,14 +276,33 @@ void main() {
       expect(api.tts_, isEmpty);
     });
 
-    test('Gemini daily quota → the server\'s Persian notice is shown, nothing else plays', () async {
+    test('Gemini daily quota → Edge reads the whole text, labelled with the server\'s honest quota notice', () async {
       fp.emotion = 'happy';
       api.ttsError = ApiException(ApiErrorKind.quotaExhausted, messageFa: 'سهمیهٔ رایگان روزانهٔ صدای احساسی (Gemini) تمام شد');
       await vs.speak(SpeakRequest('سلام', lang: 'fa', key: 'k5'));
       await settle();
-      expect(vs.state.value.error, contains('سهمیه'));
-      expect(api.neural, isEmpty);
-      expect(player.played, isEmpty);
+      expect(vs.state.value.error, isNull);
+      expect(vs.state.value.notice, contains('سهمیه'));
+      expect(vs.state.value.fallback, isTrue);
+      expect(api.neural, hasLength(1));
+      expect(faEngineLog, ['edge']);
+    });
+
+    test('Edge fails online, offline Piper installed → Piper reads it, marked «صدای آفلاین (کمتر طبیعی)»', () async {
+      faPiperInstalledOverride = (_) async => true;
+      faPiperSynthOverride = (t, v, {double speed = 1.0}) async => tone(sec: 0.4);
+      api.neuralError = ApiException(ApiErrorKind.upstreamUnreachable, messageFa: 'Edge جواب نمی‌دهد');
+      await vs.speak(SpeakRequest('سلام دوست من', lang: 'fa', key: 'k4b'));
+      await settle();
+      expect(faEngineLog, ['piper']);
+      expect(vs.state.value.notice, contains('صدای آفلاین (کمتر طبیعی)'));
+    });
+
+    test('slow mode asks Edge for a gentle −15%, not a robotic −28%', () {
+      expect(edgeRatePercent(0.72), -15);
+      expect(edgeRatePercent(1.0), 0);
+      expect(edgeRatePercent(1.25), 25);
+      expect(edgeRatePercent(0.3), -30);
     });
 
     test('long text: every piece with the same engine, pieces cover the whole text', () async {

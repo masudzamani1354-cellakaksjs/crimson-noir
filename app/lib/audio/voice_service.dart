@@ -379,7 +379,7 @@ class VoiceService extends ChangeNotifier {
 
   String _packKey(String text, PackVoice v, VoiceSelection sel, double rate) {
     final m = v == prefs.packVoice ? prefs.packMix : null;
-    return audioKey(['voicevox', 'pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, ..._fxChain(sel, null), if (m != null) 'mix:${m.voice.id}@${m.rate}']);
+    return audioKey(['voicevox', 'pack', v.vvm, v.style, text, sel.emotion, sel.effect, rate, if (prefs.pitch != 0) 'pitch:${prefs.pitch}', ..._fxChain(sel, null), if (m != null) 'mix:${m.voice.id}@${m.rate}']);
   }
 
   bool? _worldShipped;
@@ -421,7 +421,7 @@ class VoiceService extends ChangeNotifier {
     if (pack == null || !prefs.onDevice) return 0;
     final my = ++_prefetchGen;
     final sel = prefs.selection;
-    final rate = prefs.slow ? 0.72 : 1.0;
+    final rate = prefs.rate;
     var made = 0;
     for (final t in texts) {
       if (my != _prefetchGen) break;
@@ -462,6 +462,7 @@ class VoiceService extends ChangeNotifier {
 
   Future<void> stop() async {
     _gen++;
+    _paused = false;
     try {
       await _player?.stop();
     } catch (_) {}
@@ -470,6 +471,36 @@ class VoiceService extends ChangeNotifier {
     } catch (_) {}
     state.value = Playback(key: state.value.key, engine: state.value.engine, fallback: state.value.fallback);
   }
+
+  /// Paused by the user (mini-player, notification, headset button): [resume] continues where it stopped.
+  bool get paused => _paused;
+  bool _paused = false;
+
+  Future<void> pause() async {
+    if (!(state.value.playing)) return;
+    try {
+      await _player?.pause();
+    } catch (_) {}
+    try {
+      await _tts?.pause();
+    } catch (_) {}
+    _paused = true;
+    state.value = state.value.copyWith(playing: false);
+  }
+
+  Future<void> resume() async {
+    if (!_paused) return;
+    _paused = false;
+    try {
+      await _player?.resume();
+      state.value = state.value.copyWith(playing: true);
+    } catch (_) {
+      await repeat();
+    }
+  }
+
+  /// The last thing spoken (the mini-player's title and «next sentence»).
+  SpeakRequest? get lastRequest => _last;
 
   Future<void> repeat() async {
     final l = _last;
@@ -499,7 +530,7 @@ class VoiceService extends ChangeNotifier {
     final sel = r.voice ?? prefs.selection;
     final slot = catalog.slot(sel.slot);
     state.value = Playback(key: r.key, loading: true);
-    final rate = r.rate ?? (prefs.slow ? 0.72 : 1.0);
+    final rate = r.rate ?? prefs.rate;
     var engine = prefs.engineFor(slot.id);
     final errors = <String>[];
     _notice = null;
@@ -807,6 +838,7 @@ class VoiceService extends ChangeNotifier {
     });
     await player.setPlaybackRate(a.rate);
     _markFirstSound(a.engine);
+    await player.setVolume(prefs.volume);
     await player.play(DeviceFileSource(f.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
     // wait for the piece to end (or for a stop / a newer play)
@@ -947,7 +979,9 @@ class VoiceService extends ChangeNotifier {
 
   /// Device synthesis with a disk cache (temp dir «vv/»): the same sentence in the same voice plays instantly
   /// the second time.
-  Future<VvResult> _cachedTts(String text, int style, String vvm, VvProsody pr) async {
+  Future<VvResult> _cachedTts(String text, int style, String vvm, VvProsody pr0) async {
+    // the sheet's pitch (−1…+1 → VOICEVOX pitch scale ±0.15) on top of the voice's own design
+    final pr = prefs.pitch == 0 ? pr0 : VvProsody(speed: pr0.speed, pitch: (pr0.pitch + prefs.pitch * 0.15).clamp(-0.15, 0.15).toDouble(), intonation: pr0.intonation, volume: pr0.volume, pre: pr0.pre, post: pr0.post, pause: pr0.pause);
     final disk = await _diskCache();
     final plan = await readingPlan(text);
     final key = audioKey(['voicevox', text, plan.kanaText, style, vvm, pr.speed, pr.pitch, pr.intonation, pr.volume, pr.pause]);
@@ -988,13 +1022,13 @@ class VoiceService extends ChangeNotifier {
   }
 
   Future<Uint8List> _neural(String text, String voice, double rate) async {
-    final key = audioKey(['edge', voice, rate, text]);
+    final key = audioKey(['edge', voice, rate, if (prefs.pitch != 0) 'pitch:${prefs.pitch}', text]);
     final mem = memCache.get(key);
     if (mem != null) return mem.wav;
     final dir = Directory(p.join((await getTemporaryDirectory()).path, 'edge'));
     final f = File(p.join(dir.path, '$key.mp3'));
     if (await f.exists()) return f.readAsBytes();
-    final j = await (api! as NeuralVoiceApi).ttsNeural({'text': text, 'voice': voice, 'rate': ((rate - 1) * 100).round()});
+    final j = await (api! as NeuralVoiceApi).ttsNeural({'text': text, 'voice': voice, 'rate': edgeRatePercent(rate), if (prefs.pitch != 0) 'pitch': (prefs.pitch * 15).round()});
     final bytes = base64Decode(j['audio_b64'] as String);
     // MP3 at 48 kbit/s: a reply far too short for the text means words were dropped → fall back, never cache it
     if (looksTruncated(text, bytes.length * 8 ~/ 48)) throw StateError(tr('صدای آنلاین بخشی از متن را نخواند', 'オンラインの声が文の一部を読みませんでした'));
@@ -1017,6 +1051,7 @@ class VoiceService extends ChangeNotifier {
     await _listen(gen, r);
     await player.setPlaybackRate(1.0);
     _markFirstSound(engine);
+    await player.setVolume(prefs.volume);
     await player.play(DeviceFileSource(f.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
@@ -1036,6 +1071,7 @@ class VoiceService extends ChangeNotifier {
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
     _markFirstSound('irodori');
+    await player.setVolume(prefs.volume);
     await player.play(DeviceFileSource(c.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
@@ -1062,6 +1098,7 @@ class VoiceService extends ChangeNotifier {
     await _listen(gen, r);
     await player.setPlaybackRate(rate);
     _markFirstSound(engine);
+    await player.setVolume(prefs.volume);
     await player.play(DeviceFileSource(f.path));
     if (gen == _gen) state.value = state.value.copyWith(playing: true, loading: false);
   }
@@ -1110,6 +1147,8 @@ class VoiceService extends ChangeNotifier {
     final t = _tts ??= FlutterTts();
     await t.setLanguage(r.lang == 'en' ? 'en-US' : 'ja-JP');
     await t.setSpeechRate(0.5 * rate);
+    await t.setPitch(1.0 + prefs.pitch * 0.3);
+    await t.setVolume(prefs.volume);
     await t.awaitSpeakCompletion(false);
     t.setProgressHandler((text, start, end, word) {
       if (gen == _gen) state.value = state.value.copyWith(charPos: start, playing: true, loading: false);

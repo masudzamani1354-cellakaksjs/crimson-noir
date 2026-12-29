@@ -213,8 +213,10 @@ void main() {
 
     test('Japanese side shows only Iran entries; every shown belief has Japanese text', () {
       final p = readPack('ency');
-      expect(encyItems(p, ja: true).every((e) => e['origin'] == 'ir'), isTrue);
-      expect(encyItems(p, ja: false).length, greaterThan(encyItems(p, ja: true).length));
+      expect(encyItems(p, ja: true).every((e) => e['origin'] == 'ir' || e['origin'] == 'both'), isTrue);
+      expect(encyItems(p, ja: false).every((e) => e['origin'] == 'jp' || e['origin'] == 'both'), isTrue);
+      expect(encyItems(p, ja: false).length, greaterThan(300));
+      expect(encyItems(p, ja: true).length, greaterThan(250));
       for (final (_, b) in encyBeliefs(p, ja: true)) {
         expect((b['ja'] as String).trim(), isNotEmpty);
       }
@@ -376,17 +378,20 @@ void main() {
       expect(find.textContaining('من دانشجو هستم', findRichText: true), findsWidgets);
     });
 
-    testWidgets('encyclopedia (fa): open عنبر نسارا, risks and beliefs shown apart; beliefs tab', (tester) async {
+    testWidgets('encyclopedia (fa side = Japan): open فوگو, risks and beliefs shown apart; Iran-only entries hidden', (tester) async {
       await pumpScreen(tester, const EncyclopediaScreen(), const Size(420, 3000), fresh: true);
       await tester.enterText(find.byType(TextField).first, 'عنبر');
       await tester.pump(const Duration(milliseconds: 300));
-      await tester.tap(find.byKey(const Key('ency-anbarnesa')));
+      expect(find.byKey(const Key('ency-anbarnesa')), findsNothing, reason: 'an Iran entry is on the Japanese side');
+      await tester.enterText(find.byType(TextField).first, 'فوگو');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.tap(find.byKey(const Key('ency-fugu')));
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
       expect(find.text('خطرها'), findsOneWidget);
       expect(find.textContaining('باورها'), findsWidgets);
-      expect(find.byType(BeliefCard), findsNWidgets(2));
+      expect(find.byType(BeliefCard), findsNWidgets(1));
     });
 
     testWidgets('culture (ja side): Japanese UI, a topic shows Persian phrases', (tester) async {

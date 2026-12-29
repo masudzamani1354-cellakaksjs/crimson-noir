@@ -29,6 +29,10 @@ import '../../audio/speech_input.dart';
 import '../dictionary/dictionary_screen.dart';
 import '../pronounce/pron_lab.dart';
 import '../voice/conversation_logic.dart' show faClock;
+import '../../audio/voice_service.dart';
+import '../../audio/widgets/fa_speak.dart';
+import '../../audio/widgets/speak.dart';
+import 'assistant_actions.dart';
 import 'assistant_logic.dart';
 import 'assistant_service.dart';
 import 'assistant_voice.dart';
@@ -79,6 +83,8 @@ class AssistantScreenJa extends StatelessWidget {
 final _faLetter = RegExp(r'[\u0621-\u063a\u0641-\u064a\u067e\u0686\u0698\u06a9\u06af\u06cc\ufb50-\ufdff\ufe70-\ufeff]');
 final _jaLetter = RegExp(r'[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff々]');
 
+bool hasPersianLetters(String s) => _faLetter.hasMatch(s);
+
 /// A line that is mostly Persian is a right-to-left paragraph even when it starts with a Japanese word («は» …);
 /// a Japanese sentence quoting a Persian mark (エザーフェ（ـِ）) stays left to right.
 TextDirection _dirOf(String s) {
@@ -100,6 +106,18 @@ class _T {
   String get hint => ja ? 'しつもんを書いてください…' : 'سؤالت را بنویس…';
   String get send => ja ? '送る' : 'بفرست';
   String get newChat => ja ? '新しい会話' : 'گفتگوی تازه';
+  String get clearHistory => ja ? '履歴《りれき》を消《け》す' : 'پاک کردن تاریخچه';
+  String get clearAsk => ja ? 'この会話《かいわ》の履歴《りれき》をすべて消しますか？（この端末《たんまつ》から消えます）' : 'همه‌ی این گفتگو از روی این دستگاه پاک شود؟';
+  String get cancel => ja ? 'やめる' : 'نه';
+  String get yesClear => ja ? '消す' : 'پاک کن';
+  String get quizMe => ja ? 'クイズを出《だ》して' : 'آزمونم کن';
+  String get quizMsg => ja ? '今《いま》の話題《わだい》でクイズを1問《もん》出して。' : 'از همین موضوع یک سؤال چهارگزینه‌ای ازم بپرس.';
+  String get right => ja ? '正解《せいかい》！' : 'آفرین، درست است!';
+  String get wrong => ja ? 'おしい！' : 'نزدیک بود!';
+  String rightIs(String c) => ja ? '正解は「$c」' : 'جواب درست: «$c»';
+  String get nextQ => ja ? '次の問題' : 'سؤال بعدی';
+  String get historyKept => ja ? '会話《かいわ》はこの端末《たんまつ》に保存《ほぞん》されます（次に開いても続きから）。' : 'گفتگو روی همین دستگاه می‌ماند و دفعه‌ی بعد از همین‌جا ادامه می‌دهی.';
+  String get playWord => ja ? '聞《き》く' : 'بشنو';
   String get thinking => ja ? '考《かんが》えています…' : 'دارد می‌نویسد…';
   String get copy => ja ? '回答' : 'پاسخ';
   String get offline => ja
@@ -144,7 +162,9 @@ class _T {
   String get noVoice => ja ? 'この端末《たんまつ》では声が使えません。' : 'روی این دستگاه صدا در دسترس نیست.';
   String get micError => ja ? '音声認識《おんせいにんしき》がエラーになりました。もう一度話すか、文字で書いてください。' : 'تشخیص گفتار خطا داد. دوباره بگو یا بنویس.';
   String get noMic => ja ? 'マイクの許可《きょか》がありません。' : 'اجازه‌ی میکروفون داده نشده است.';
-  String get voiceNew => ja ? '新しく：読み上げ、声で入力、声で会話、まねして言う（発音《はつおん》チェック）。' : 'تازه: بلند خواندن جواب، گفتن به جای نوشتن، گفتگوی صوتی، و «بگو و مقایسه کن» (بررسی تلفظ).';
+  String get voiceNew => ja
+      ? '新しく：「クイズを出して」、すぐ押せる返事《へんじ》、ことばごとの音声《おんせい》、設定《せってい》ボタン（テーマ・声・速さ・お知らせ）、会話の保存《ほぞん》。'
+      : 'تازه: «آزمونم کن»، جواب‌های آماده برای زدن، صدای هر واژه و جمله، دکمه‌ی تنظیمات داخل گفتگو (تم، صدا، سرعت، یادآور) و ماندن گفتگو بعد از بستن برنامه.';
   String get sttHintTitle => ja ? '音声認識《おんせいにんしき》が使えません' : 'تشخیص گفتار در دسترس نیست';
   List<String> get starters => ja
       ? const [
@@ -197,6 +217,8 @@ class _AssistantViewState extends State<AssistantView> {
   String _practiceLang = 'ja';
   bool _listening = false;
   bool _handsFree = false;
+  /// Messages from this index on were added in this visit (they animate in; loaded history does not).
+  int _animateFrom = 1 << 30;
 
   bool get _ja => widget.side == AppSide.ja;
   AiSession get _s => _svc.session(widget.side);
@@ -209,6 +231,11 @@ class _AssistantViewState extends State<AssistantView> {
     _micLang = sttLangFor(jaSide: _ja);
     _practiceLang = sttLangFor(jaSide: _ja, practice: true);
     _reader.addListener(_onReader);
+    unawaited(_svc.ensureLoaded(widget.side).then((_) {
+      if (!mounted) return;
+      setState(() => _animateFrom = _s.messages.length);
+      _toEnd();
+    }));
     unawaited(() async {
       final a = await AssistantVoicePrefs.autoRead(_ja);
       final m = await AssistantVoicePrefs.sttLang(_ja);
@@ -244,7 +271,7 @@ class _AssistantViewState extends State<AssistantView> {
     });
   }
 
-  Future<void> _send([String? preset]) async {
+  Future<void> _send([String? preset, String? mode]) async {
     final text = (preset ?? _input.text).trim();
     if (text.isEmpty || _busy) return;
     if (text.length > AiSessionLimits.maxMessageChars) {
@@ -259,7 +286,8 @@ class _AssistantViewState extends State<AssistantView> {
     });
     _toEnd();
     try {
-      final answer = await _svc.ask(widget.side, text, context: _ctx);
+      if (_animateFrom > _s.messages.length) _animateFrom = _s.messages.length;
+      final answer = await _svc.ask(widget.side, text, context: _ctx, mode: mode);
       if (!mounted) return;
       _input.clear();
       setState(() {
@@ -280,7 +308,7 @@ class _AssistantViewState extends State<AssistantView> {
           ApiErrorKind.quotaExhausted => e.resetAt != null ? t.quota(e.resetAt) : t.busy,
           _ => t.failed,
         };
-        if (preset != null) _input.text = text;
+        if (preset != null && mode == null) _input.text = text;
       });
     } catch (_) {
       if (mounted) setState(() => _error = t.failed);
@@ -430,13 +458,53 @@ class _AssistantViewState extends State<AssistantView> {
     if (u != null && mounted) openPronLab(context, u, deps: widget.pronDeps);
   }
 
-  void _newChat() {
+  Future<void> _newChat() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: _ja ? RubyLabel(t.clearHistory) : Text(t.clearHistory),
+        content: _ja ? RubyLabel(t.clearAsk) : Text(t.clearAsk),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(t.cancel)),
+          FilledButton(key: const Key('assistant-clear-yes'), onPressed: () => Navigator.pop(c, true), child: Text(_ja ? '消す' : t.yesClear)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    await _reader.stop();
+    await _svc.clearHistory(widget.side);
+    if (!mounted) return;
     setState(() {
-      _s.clear();
       _error = null;
       _ctx = null;
       _input.clear();
+      _animateFrom = 0;
     });
+  }
+
+  Future<void> _applyAction(AiAction a) async {
+    final msg = await AiActions.apply(context, a, ja: _ja);
+    if (mounted) showCnSnack(context, rubyBase(msg), icon: Icons.check_circle_outline_rounded);
+  }
+
+  void _pickQuiz(AiMessage m, int i) {
+    final q = m.quiz;
+    if (q == null || q.answered) return;
+    setState(() => q.picked = i);
+    unawaited(_svc.save(widget.side));
+  }
+
+  /// A new message slides and fades in (reduced motion: shown at once).
+  Widget _appear(int index, Widget child) {
+    if (index < _animateFrom || CN.reduceMotion(context)) return child;
+    return TweenAnimationBuilder<double>(
+      key: ValueKey('appear-$index'),
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 320),
+      curve: Curves.easeOutCubic,
+      builder: (context, v, c) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, 14 * (1 - v)), child: c)),
+      child: child,
+    );
   }
 
   TextStyle get _jaStyle => JaText.style(size: 16, weight: FontWeight.w500, color: CN.text).copyWith(height: 1.5);
@@ -469,7 +537,7 @@ class _AssistantViewState extends State<AssistantView> {
             onPressed: _busy ? null : (_handsFree ? _stopHandsFree : _startHandsFree),
           ),
           if (msgs.isNotEmpty)
-            IconButton(key: const Key('assistant-new'), tooltip: t.newChat, icon: const Icon(Icons.add_comment_outlined), onPressed: _busy ? null : _newChat),
+            IconButton(key: const Key('assistant-new'), tooltip: rubyBase(t.clearHistory), icon: const Icon(Icons.delete_sweep_outlined), onPressed: _busy ? null : _newChat),
           const NetIndicator(compact: true),
         ],
       ),
@@ -482,8 +550,9 @@ class _AssistantViewState extends State<AssistantView> {
                   controller: _scroll,
                   padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
                   children: [
-                    for (final m in msgs) m.isUser ? _userBubble(m) : _aiBubble(m),
-                    if (_busy) _thinking(),
+                    for (final (i, m) in msgs.indexed) _appear(i, m.isUser ? _userBubble(m) : _aiBubble(m)),
+                    if (_busy) _appear(msgs.length, _thinking()),
+                    if (!_busy && msgs.isNotEmpty && !msgs.last.isUser) _quickReplies(msgs.last),
                   ],
                 ),
         ),
@@ -620,7 +689,15 @@ class _AssistantViewState extends State<AssistantView> {
             child: InkWell(
               borderRadius: BorderRadius.circular(8),
               onTap: words.isEmpty ? null : () => _pickWord(words),
-              child: Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: RubyLabel(l.text, style: _jaStyle)),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 2),
+                child: Row(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  if (!m.offTopic && !m.refused)
+                    SpeakButton(key: Key('assistant-line-play-${l.text.hashCode}'), size: 26, tooltip: rubyBase(t.playWord), request: () => SpeakRequest(rubyBase(l.text), key: 'ai-line:${l.text}')),
+                  const SizedBox(width: 4),
+                  Flexible(child: RubyLabel(l.text, style: _jaStyle)),
+                ]),
+              ),
             ),
           ),
         );
@@ -629,7 +706,17 @@ class _AssistantViewState extends State<AssistantView> {
           padding: const EdgeInsets.symmetric(vertical: 1),
           child: SizedBox(
             width: double.infinity,
-            child: BidiText(plainRuby(l.text), direction: _dirOf(l.text), style: _ja ? _jaStyle.copyWith(fontSize: 15) : _faStyle, textAlign: TextAlign.start),
+            child: _ja && hasPersianLetters(l.text) && !m.offTopic && !m.refused
+                // Japanese side: a Persian example line gets its own play button (Persian voice)
+                ? Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                      FaSpeakButton(plainRuby(l.text), key: Key('assistant-fa-line-${l.text.hashCode}'), size: 26),
+                      const SizedBox(width: 4),
+                      Expanded(child: BidiText(plainRuby(l.text), direction: _dirOf(l.text), style: _jaStyle.copyWith(fontSize: 15), textAlign: TextAlign.start)),
+                    ]),
+                  )
+                : BidiText(plainRuby(l.text), direction: _dirOf(l.text), style: _ja ? _jaStyle.copyWith(fontSize: 15) : _faStyle, textAlign: TextAlign.start),
           ),
         );
     }
@@ -698,6 +785,20 @@ class _AssistantViewState extends State<AssistantView> {
           const SizedBox(height: 6),
           for (final (i, l) in lines.indexed) _line(l, m, active: reading && cur != null && cur.line == i),
           if (reading && cur != null) _nowReading(cur),
+          if (m.quiz != null) _quizCard(m),
+          if (m.actions.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Wrap(spacing: 8, runSpacing: 8, children: [
+                for (final a in m.actions)
+                  FilledButton.tonalIcon(
+                    key: Key('assistant-action-${a.type}'),
+                    onPressed: () => _applyAction(a),
+                    icon: const Icon(Icons.settings_suggest_rounded, size: 18),
+                    label: _ja ? RubyLabel(AiActions.label(a, ja: true), style: JaText.style(size: 13, weight: FontWeight.w700, color: CN.text)) : Text(AiActions.label(a, ja: false)),
+                  ),
+              ]),
+            ),
           if (m.words.isNotEmpty) ...[
             const SizedBox(height: 8),
             _ja ? RubyLabel(t.words, style: small) : Text(t.words, style: small),
@@ -850,8 +951,89 @@ class _AssistantViewState extends State<AssistantView> {
             Text('AI', style: TextStyle(fontSize: 9.5, fontWeight: FontWeight.w800, color: CN.warning)),
           ],
           if (icon != null) ...[const SizedBox(width: 4), Icon(icon, size: 13, color: c)],
+          const SizedBox(width: 2),
+          InkResponse(
+            key: Key('assistant-word-play-${w.text}'),
+            radius: 16,
+            onTap: () => VoiceService.maybe?.toggle(SpeakRequest(w.text, key: 'ai-word:${w.text}')),
+            child: Padding(padding: const EdgeInsets.all(2), child: Icon(Icons.volume_up_rounded, size: 16, color: CN.audio)),
+          ),
         ]),
       ),
+    );
+  }
+
+  Widget _quickReplies(AiMessage m) {
+    final qs = [...m.quickReplies];
+    if (m.quiz != null && m.quiz!.answered) qs.insert(0, t.nextQ);
+    if (!m.offTopic && !qs.contains(rubyBase(t.quizMe))) qs.add(rubyBase(t.quizMe));
+    return _appear(
+      _s.messages.length,
+      Padding(
+        key: const Key('assistant-quick-replies'),
+        padding: const EdgeInsets.only(bottom: 10),
+        child: Wrap(spacing: 6, runSpacing: 6, children: [
+          for (final (i, q) in qs.indexed)
+            ActionChip(
+              key: Key('assistant-quick-$i'),
+              avatar: Icon(q == rubyBase(t.quizMe) || q == t.nextQ ? Icons.quiz_rounded : Icons.reply_rounded, size: 16, color: CN.accentText),
+              label: _ja ? RubyLabel(q, style: JaText.style(size: 13, color: CN.text)) : Text(q, style: TextStyle(fontSize: 13, color: CN.text)),
+              onPressed: _busy ? null : () => (q == rubyBase(t.quizMe) || q == t.nextQ) ? _send(rubyBase(t.quizMsg), 'quiz') : _send(rubyBase(q)),
+            ),
+        ]),
+      ),
+    );
+  }
+
+  Widget _quizCard(AiMessage m) {
+    final q = m.quiz!;
+    Widget txt(String s, {double size = 15, FontWeight w = FontWeight.w600, Color? c}) {
+      final jaLine = RegExp(r'[\u3040-\u30ff\u3400-\u9fff]').hasMatch(s) && !RegExp(r'[\u0600-\u06ff]').hasMatch(s);
+      return jaLine || _ja ? RubyLabel(s, style: JaText.style(size: size, weight: w, color: c ?? CN.text)) : BidiText(s, style: TextStyle(fontSize: size, fontWeight: w, color: c ?? CN.text));
+    }
+
+    return Container(
+      key: const Key('assistant-quiz'),
+      width: double.infinity,
+      margin: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12), border: Border.all(color: CN.accent.withValues(alpha: 0.4))),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [
+          Icon(Icons.quiz_rounded, size: 18, color: CN.accentText),
+          const SizedBox(width: 6),
+          Expanded(child: txt(q.question, size: 15.5, w: FontWeight.w800)),
+        ]),
+        const SizedBox(height: 8),
+        for (final (i, c) in q.choices.indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: OutlinedButton(
+              key: Key('assistant-quiz-choice-$i'),
+              style: OutlinedButton.styleFrom(
+                alignment: AlignmentDirectional.centerStart,
+                backgroundColor: !q.answered ? null : (i == q.answer ? CN.success.withValues(alpha: 0.16) : (i == q.picked ? CN.error.withValues(alpha: 0.14) : null)),
+                side: BorderSide(color: !q.answered ? CN.border : (i == q.answer ? CN.success : (i == q.picked ? CN.error : CN.border))),
+              ),
+              onPressed: q.answered ? null : () => _pickQuiz(m, i),
+              child: Row(children: [
+                Text('${i + 1}. ', style: TextStyle(fontWeight: FontWeight.w800, color: CN.textDim)),
+                Expanded(child: txt(c, size: 14.5, w: FontWeight.w500)),
+                if (q.answered && i == q.answer) Icon(Icons.check_circle_rounded, size: 18, color: CN.success),
+                if (q.answered && i == q.picked && i != q.answer) Icon(Icons.cancel_rounded, size: 18, color: CN.error),
+              ]),
+            ),
+          ),
+        if (q.answered)
+          Padding(
+            key: const Key('assistant-quiz-result'),
+            padding: const EdgeInsets.only(top: 2),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              txt(q.correct ? t.right : '${t.wrong} ${t.rightIs(q.choices[q.answer])}', size: 14, w: FontWeight.w800, c: q.correct ? CN.success : CN.warning),
+              if (q.explain.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: txt(q.explain, size: 13.5, w: FontWeight.w400)),
+            ]),
+          ),
+      ]),
     );
   }
 
@@ -933,7 +1115,12 @@ class _AssistantViewState extends State<AssistantView> {
                 ),
               ),
             ),
-            const SizedBox(width: 8),
+            IconButton(
+              key: const Key('assistant-quiz-me'),
+              tooltip: rubyBase(t.quizMe),
+              icon: const Icon(Icons.quiz_outlined),
+              onPressed: _busy ? null : () => _send(rubyBase(t.quizMsg), 'quiz'),
+            ),
             IconButton.filled(
               key: const Key('assistant-send'),
               tooltip: t.send,

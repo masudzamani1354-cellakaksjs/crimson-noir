@@ -22,6 +22,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'voice_section_test.dart' show FakeTts, tone;
 
 class _Player extends Fake implements AudioPlayer {
+  @override
+  Future<void> setVolume(double volume) async {}
   final played = <String>[];
   final _pos = StreamController<Duration>.broadcast();
   final _done = StreamController<void>.broadcast();
