@@ -263,12 +263,17 @@ void main() {
             child: Column(children: [
               RubyLabel('運転手《うんてんしゅ》が「قابل نداره（お金はいりませんよ）」と言いました。', style: JaText.style(size: 16)),
               RubyLabel('「قابل نداره」と言います。', key: const Key('plain'), style: JaText.style(size: 16)),
+              RubyLabel('ペルシア語《ご》のことわざ「آب که از سر گذشت، چه یک ذرع چه صد ذرع」をやさしく説明《せつめい》して', key: const Key('proverb'), style: JaText.style(size: 16)),
             ]),
           ),
         ),
       ));
-      final cell = t.widget<Text>(find.text('قابل نداره'));
-      expect(cell.textDirection, TextDirection.rtl, reason: 'one RTL cell: letters join, word order kept');
+      // with ruby: 「 + the isolated phrase is one left-to-right cell (RLI…PDI keeps the words right to left)
+      final cell = t.widget<Text>(find.text(persianQuote('「', 'قابل نداره', '')));
+      expect(cell.textDirection, TextDirection.ltr, reason: 'one cell: letters join, word order kept, bracket outside');
+      // the AI example: the closing 」 is in the same cell, so it never starts a line alone
+      final proverb = t.widget<Text>(find.text('「\u2067آب که از سر گذشت، چه یک ذرع چه صد ذرع\u2069」'));
+      expect(proverb.textDirection, TextDirection.ltr);
       final plain = t.widget<Text>(find.descendant(of: find.byKey(const Key('plain')), matching: find.byType(Text)));
       expect(plain.data, '「\u2067قابل نداره\u2069」と言います。', reason: 'Persian run isolated, brackets stay put');
       expect(plain.textDirection, TextDirection.ltr);
