@@ -49,6 +49,8 @@ SOURCES = [
 WP = 'https://en.wikipedia.org/wiki/'
 FI = 'https://fa.wikipedia.org/wiki/لهجه_اصفهانی (rev. 44714231)'
 FY = 'https://fa.wikipedia.org/wiki/لهجه_یزدی (rev. 45137195)'
+FS = 'https://fa.wikipedia.org/wiki/لهجه_شیرازی (rev. 41361370)'
+FM = 'https://fa.wikipedia.org/wiki/گویش_مشهدی (rev. 45258661)'
 KH = 'https://fa.wikiquote.org/wiki/ضرب‌المثل‌های_خراسانی'
 
 DIALECTS = [
@@ -94,7 +96,36 @@ DIALECTS = [
                 dict(std='بخوان', std_l='bekhān', dia='بوخون', dia_l=None, m='読{よ}んで（命令{めいれい}）', note='命令形{めいれいけい}の be- が bu- になる', src=FI),
                 dict(std='بچه‌ها', std_l='bachchehā', dia='بِچا', dia_l=None, m='子{こ}どもたち', note='複数{ふくすう}の -hā が -ā になる', src=FI)],
          sources=[FI]),
-    dict(id='shirazi', kind='dialect', title='シーラーズの方言{ほうげん}', where='シーラーズ', about='確{たし}かな出典{しゅってん}をまだ読{よ}んでいないため、例{れい}はありません（推測{すいそく}しません）。', items=[], sources=[]),
+    dict(id='shirazi', kind='dialect', title='シーラーズの方言{ほうげん}', where='シーラーズ（ファールス州{しゅう}）',
+         about='言葉{ことば}をなるべく短{みじか}く、やわらかく言{い}う方言{ほうげん}です。例{れい}はペルシア語{ご}版{ばん}ウィキペディア「シーラーズ方言{ほうげん}」に書{か}かれた語{ご}だけです（ラテン文字{もじ}の記録{きろく}がないので、方言{ほうげん}の読{よ}み方{かた}は書{か}いていません）。',
+         sounds=['語末{ごまつ}の ā が o に：⟪بالا|bālā⟫ → بالو', '「その〜」（特定{とくてい}のもの）は語末{ごまつ}に -u：⟪کتاب|ketāb⟫ → کتابو', '-st の t が落{お}ちる：⟪دست|dast⟫ → دس'],
+         polite='地元{じもと}の家族{かぞく}や友{とも}だちとの会話{かいわ}で使{つか}います。',
+         items=[dict(std='بالا', std_l='bālā', dia='بالو', dia_l=None, m='上{うえ}', note='語末{ごまつ}の ā が o になる', src=FS),
+                dict(std='بابا', std_l='bābā', dia='بابو', dia_l=None, m='お父{とう}さん', note='語末{ごまつ}の ā が o になる', src=FS),
+                dict(std='کتاب', std_l='ketāb', dia='کتابو', dia_l=None, m='その本{ほん}', note='-u で「その」の意味{いみ}になる（場所{ばしょ}の名前{なまえ}にはつけない）', src=FS),
+                dict(std='دست', std_l='dast', dia='دس', dia_l=None, m='手{て}', src=FS),
+                dict(std='ماست', std_l='māst', dia='ماس', dia_l=None, m='ヨーグルト', src=FS),
+                dict(std='دسته', std_l='daste', dia='دسّه', dia_l=None, m='取{と}っ手{て}、たば', src=FS),
+                dict(std='صبح', std_l='sobh', dia='صُب', dia_l=None, m='朝{あさ}', src=FS),
+                dict(std='هنوز', std_l='hanuz', dia='هنو', dia_l=None, m='まだ', src=FS),
+                dict(std='زعفران', std_l="za'farān", dia='زفرون', dia_l=None, m='サフラン', src=FS),
+                dict(std='شنبه', std_l='shanbe', dia='شمبد', dia_l=None, m='土曜日{どようび}', src=FS),
+                dict(std='قفل', std_l='ghofl', dia='قلف', dia_l=None, m='錠前{じょうまえ}', note='音{おと}の順番{じゅんばん}が入{い}れかわる', src=FS)],
+         sources=[FS]),
+    dict(id='mashhadi', kind='dialect', title='マシュハドの方言{ほうげん}', where='マシュハド（ラザヴィー・ホラーサーン州{しゅう}）',
+         about='ホラーサーン地方{ちほう}の中心{ちゅうしん}都市{とし}の話{はな}し言葉{ことば}です。例{れい}はペルシア語{ご}版{ばん}ウィキペディア「マシュハド方言{ほうげん}」の語彙{ごい}リストとあいさつの表{ひょう}から取{と}りました（ラテン文字{もじ}は表{ひょう}にあるものだけ）。',
+         polite='地元{じもと}の家族{かぞく}や友{とも}だちとの会話{かいわ}で使{つか}います。',
+         items=[dict(std='خوب هستید؟', std_l='khub hastid?', dia='خوبن؟', dia_l='khooben?', m='お元気{げんき}ですか', src=FM, dia_l_src=True),
+                dict(std='حالتان خوب است؟', std_l='hāletān khub ast?', dia='حالتان خوبه؟', dia_l='haltan khoobe?', m='お元気{げんき}ですか（調子{ちょうし}はいいですか）', src=FM, dia_l_src=True),
+                dict(std='خوش می‌گذرد؟', std_l='khosh migozarad?', dia='خوش مِگذِره؟', dia_l='khosh megzere?', m='楽{たの}しんでいますか', src=FM, dia_l_src=True),
+                dict(std='برادر', std_l='barādar', dia='بِرار', dia_l=None, m='兄弟{きょうだい}', src=FM),
+                dict(std='پشت بام', std_l='posht-e bām', dia='بوم', dia_l=None, m='屋上{おくじょう}、屋根{やね}の上{うえ}', src=FM),
+                dict(std='کنار', std_l='kenār', dia='بیخ', dia_l=None, m='そば、わき', src=FM),
+                dict(std='دهان', std_l='dahān', dia='پوز', dia_l=None, m='口{くち}', src=FM),
+                dict(std='دیوار', std_l='divār', dia='تیفال', dia_l=None, m='かべ', src=FM),
+                dict(std='کمربند', std_l='kamarband', dia='تسمه', dia_l=None, m='ベルト', src=FM),
+                dict(std='بیل', std_l='bil', dia='بِل', dia_l=None, m='シャベル', src=FM)],
+         sources=[FM]),
     dict(id='yazdi', kind='dialect', title='ヤズドの方言{ほうげん}', where='ヤズド州{しゅう}（ヤズド・タフト・メイボド・アルダカーンなど）',
          about='アラビア語{ご}の影響{えいきょう}が少{すく}なく、古{ふる}い語{ご}が残{のこ}っている方言{ほうげん}です。例{れい}はペルシア語{ご}版{ばん}ウィキペディア「ヤズド方言{ほうげん}」の語彙表{ごいひょう}から取{と}りました（ラテン文字{もじ}は表{ひょう}の書{か}き方{かた}のまま。ゾロアスター教徒{きょうと}の言葉{ことば}は別{べつ}の言語{げんご}です）。',
          polite='地元{じもと}の家族{かぞく}や友{とも}だちとの会話{かいわ}で使{つか}います。',
