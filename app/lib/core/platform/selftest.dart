@@ -19,12 +19,14 @@ import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/router.dart' show rootNavigatorKey;
+import '../../app/splash_screen.dart' show firstRunLocation;
 import '../../app/themes/theme_controller.dart';
 import '../../audio/asr/tinyasr_ffi.dart' show TinyAsrLib;
 import '../../audio/dsp/wav.dart';
 import '../../audio/engines/voicevox_device.dart';
 import '../../audio/engines/voicevox_ffi.dart' show VvProsody;
 import '../../features/readings/mecari/mecari_device.dart';
+import '../../features/update/app_update.dart' show AppUpdateGate;
 import '../mode/app_side.dart';
 import 'desktop.dart';
 
@@ -163,7 +165,7 @@ class DesktopSelfTest {
     // 1) intro → Home
     unawaited(Future<void>.delayed(const Duration(milliseconds: 1100), () => shot('intro_mid')));
     final sw = Stopwatch()..start();
-    var pickedSide = false;
+    var pickedSide = false, sawUpdate = false;
     while (_location() != '/' && sw.elapsed.inSeconds < 120) {
       if (_location() == '/side-setup' && !pickedSide) {
         // a fresh install opens the first-run side picker (Persian-speaker / Japanese-speaker): answer it the way a
@@ -174,6 +176,16 @@ class DesktopSelfTest {
         final ctx = rootNavigatorKey.currentContext;
         if (ctx != null && ctx.mounted) GoRouter.of(ctx).go('/');
         proof('first-run side picker shown; picked the Persian-speaker side');
+      }
+      if (_location() == '/update' && !sawUpdate) {
+        // a branch build's commit is not the server's latest (main), so the desktop update card opens at launch:
+        // record it, then put it off for this session the way a user would («later») and go on to Home
+        sawUpdate = true;
+        await shot('update_card');
+        proof('update card shown (server ${AppUpdateGate.pending?.info.commit ?? '?'}); put off for this run');
+        AppUpdateGate.deferred = true;
+        final ctx = rootNavigatorKey.currentContext;
+        if (ctx != null && ctx.mounted) GoRouter.of(ctx).go(firstRunLocation());
       }
       await Future<void>.delayed(const Duration(milliseconds: 200));
     }
