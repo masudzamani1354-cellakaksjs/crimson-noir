@@ -141,7 +141,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
             children: [
               LText(_instruction(e.type, ja), size: 13.5, weight: FontWeight.w800, color: CN.accentText),
               const SizedBox(height: 10),
-              _ExerciseView(e: e, pack: widget.pack, latin: _latin, locked: _ok != null, onAnswer: _answer, speech: widget.speech ?? DeviceSpeechInput.I),
+              _ExerciseView(e: e, pack: widget.pack, latin: _latin, locked: _ok != null, onAnswer: _answer, speech: widget.speech ?? defaultSpeechInput),
               if (_ok != null) ...[
                 const SizedBox(height: 12),
                 _Feedback(e: e, ok: _ok!, latin: _latin),

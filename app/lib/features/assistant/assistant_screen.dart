@@ -211,7 +211,7 @@ class _AssistantViewState extends State<AssistantView> {
   bool _errorOffline = false;
   String? _lastFailed;
   late final AssistantReader _reader = widget.reader ?? AssistantReader();
-  SpeechInput get _stt => widget.speech ?? DeviceSpeechInput.I;
+  SpeechInput get _stt => widget.speech ?? defaultSpeechInput;
   bool _autoRead = false;
   String _micLang = 'fa';
   String _practiceLang = 'ja';

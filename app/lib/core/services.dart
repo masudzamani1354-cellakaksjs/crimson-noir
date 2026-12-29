@@ -8,6 +8,9 @@ import 'package:flutter/services.dart';
 
 import '../audio/engines/voicevox_device.dart';
 import '../audio/irodori_pack.dart';
+import '../audio/asr/asr_models.dart';
+import '../audio/asr/tinyasr_speech_input.dart';
+import '../audio/widgets/asr_consent.dart';
 import '../features/slang/slang_store.dart';
 import '../audio/voice_service.dart';
 import '../features/academy/stroke_widgets.dart';
@@ -52,6 +55,8 @@ class AppServices {
     _installMemoryGuard();
     final settings = await SettingsStore.load();
     IrodoriStore.serverUrl = () => settings.baseUrl;
+    AsrModelStore.serverUrl = () => settings.baseUrl; // offline speech recognizer (Linux), GET /v1/asr/model/*
+    TinyAsrSpeechInput.askDownload = askAsrDownloadFromRoot;
     SlangStore.serverUrl = () => settings.baseUrl;
     LearnPacks.serverUrl = () => settings.baseUrl; // Academy content updates (GET /v1/packs/academy-<name>)
     final db = await AppDatabase.open();

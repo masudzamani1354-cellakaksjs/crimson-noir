@@ -160,10 +160,86 @@ jobs:
           git init -q; git checkout -q -b ci/proverbs-shots; git add -A
           git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "proverbs shots run ${{ github.run_id }} ${{ github.sha }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/proverbs-shots
+      # app-rest screenshots (both sides, dark + light, key screens + Linux/Windows downloads); app-rest branches only.
+      - name: App-rest screenshots
+        if: always() && contains(github.ref, 'app-rest')
+        continue-on-error: true
+        working-directory: app
+        run: CN_SCREENSHOTS=1 CN_SHOTS_DIR=build/app_rest_shots flutter test test/app_rest_shots_test.dart --reporter expanded
+      - name: App-rest screenshots to branch ci/app-rest-shots
+        if: always() && contains(github.ref, 'app-rest')
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          [[ -d app/build/app_rest_shots ]] || exit 0
+          d="$RUNNER_TEMP/app-rest-shots"; rm -rf "$d"; mkdir -p "$d"
+          cp app/build/app_rest_shots/*.png "$d/"
+          cd "$d"
+          echo "run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
+          git init -q; git checkout -q -b ci/app-rest-shots; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "app-rest shots run ${{ github.run_id }} ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/heads/ci/app-rest-shots
       - name: Test summary
         if: always()
         run: |
           { echo "## flutter test"; echo '```'; grep -E '^[0-9]+:[0-9]+ \+[0-9]+' /tmp/test.log | tail -1 || true; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  # Linux microphone: TinyASR built from the pinned source (native/tinyasr) for x64 and arm64, then the binding and
+  # the Linux recognizer are tested against the real models (Hugging Face, pinned revision, SHA-256 checked) with
+  # the WAV fixtures in app/test/fixtures/asr.
+  tinyasr-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { arch: x64, runner: ubuntu-latest }
+          - { arch: arm64, runner: ubuntu-24.04-arm }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust build cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .tinyasr-out
+            ~/.cargo/registry
+          key: tinyasr-${{ matrix.arch }}-${{ runner.os }}-${{ hashFiles('native/tinyasr/PIN', 'native/tinyasr/build.sh') }}
+      - name: Build libtinyasr.so
+        run: |
+          set -euo pipefail
+          if [[ ! -s .tinyasr-out/libtinyasr.so ]]; then CN_TINYASR_SRC="$RUNNER_TEMP/tinyasr-src" bash native/tinyasr/build.sh .tinyasr-out; fi
+          ls -la .tinyasr-out
+      - name: Models (pinned revision, SHA-256 checked, as the app's proxy serves them)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/asr" && cd "$RUNNER_TEMP/asr"
+          rev=$(grep '^models_rev=' "$GITHUB_WORKSPACE/native/tinyasr/PIN" | cut -d= -f2)
+          while read -r name sha; do
+            curl -fL --retry 4 -o "$name" "https://huggingface.co/TelegramMessenger/TinyASR/resolve/$rev/models/$name"
+            echo "$sha  $name" | sha256sum -c -
+            gunzip -kf "$name"
+          done <<'LIST'
+          fa.tzf.gz 88dce8f9af55e337f325834222808017fe5764a35e5a8ac52375b4779808e71f
+          ja.tzf.gz a45ae9ceefd835f445129186d305162ee40a2c7603b2c8bd762e4a51cbb303d7
+          silero_vad.onnx.gz 4f4fd094f7d05a852d037c5c190c91fd2c0b87047f4f788da63ad7322e7fbc13
+          LIST
+          ls -la
+      - name: Flutter (stable)
+        run: |
+          git clone -q --depth 1 -b stable https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: TinyASR tests (binding + Linux recognizer on the fixtures)
+        working-directory: app
+        env:
+          CN_TINYASR_LIB: ${{ github.workspace }}/.tinyasr-out/libtinyasr.so
+          CN_TINYASR_MODELS: ${{ runner.temp }}/asr
+        run: |
+          set -o pipefail
+          flutter pub get
+          flutter test test/tinyasr_test.dart --reporter expanded 2>&1 | tee /tmp/asr.log
+          { echo "## TinyASR ${{ matrix.arch }}"; echo '```'; grep CN-PROOF /tmp/asr.log; tail -1 /tmp/asr.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          grep -q 'CN-PROOF tinyasr fa mic' /tmp/asr.log || { echo "::error::native TinyASR tests were skipped"; exit 1; }
 
   apk-arm64:
     runs-on: ubuntu-latest

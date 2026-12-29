@@ -16,12 +16,14 @@ import 'package:path_provider/path_provider.dart';
 import 'package:record/record.dart';
 
 import '../../app/theme.dart';
+import '../../audio/asr/tinyasr_speech_input.dart';
 import '../../audio/dsp/wav.dart';
 import '../../audio/speech_input.dart';
 import '../../audio/voice_service.dart';
 import '../../core/api/api_client.dart';
 import '../../core/api/api_errors.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/platform/desktop.dart';
 import '../../core/services.dart';
 import '../../core/widgets/bidi_text.dart';
 import '../../core/widgets/cn_widgets.dart';
@@ -61,6 +63,7 @@ class DeviceFileRecognizer implements FileRecognizer {
   static const _ch = MethodChannel('crimson_noir/stt_file');
   @override
   Future<SttResult> recognize(String path, String lang) async {
+    if (hostOs == 'linux') return TinyAsrSpeechInput.I.recognizeWav(path, lang);
     if (!Platform.isAndroid) return const SttResult(SttOutcome.unavailable, error: 'unsupported');
     try {
       final m = await _ch.invokeMapMethod<String, Object?>('recognize', {'path': path, 'lang': lang == 'ja' ? 'ja-JP' : 'fa-IR'});
@@ -117,7 +120,7 @@ class PronDeps {
     this.tempDir,
   })  : recorder = recorder ?? DeviceTakeRecorder(),
         fileStt = fileStt ?? DeviceFileRecognizer(),
-        liveStt = liveStt ?? DeviceSpeechInput.I,
+        liveStt = liveStt ?? defaultSpeechInput,
         player = player ?? DeviceTakePlayer();
   final TakeRecorder recorder;
   final FileRecognizer fileStt;

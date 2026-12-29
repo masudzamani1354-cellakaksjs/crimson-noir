@@ -238,7 +238,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   VoiceApi? get _api => widget.api ?? (AppServices.isReady && AppServices.I.api is VoiceApi ? AppServices.I.api as VoiceApi : null);
 
-  SpeechInput get _speech => widget.speech ?? DeviceSpeechInput.I;
+  SpeechInput get _speech => widget.speech ?? defaultSpeechInput;
   bool get _geminiFallback => widget.geminiFallback ?? VoiceService.maybe?.prefs.sttGeminiFallback ?? false;
 
   void _sendText(bool mine, String text, String stt) => _send(mine: mine, stt: stt, pieces: [for (final t in splitForConverse(text, max: pieceChars)) _Piece.text(t)]);
