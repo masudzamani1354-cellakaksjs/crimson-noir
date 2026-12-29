@@ -379,14 +379,20 @@ void main() {
       await open(t, DailyQuestScreen(pack: p, side: side, maxAge: 14), 16);
       expect(find.byKey(const Key('quest-opt-0')), findsOneWidget);
       await save(t, '${tag}_phone_dark_14_quest');
+      // answer every question (no per-question scrolling search: the page is short and fully built)
       for (var k = 0; k < 12 && find.byKey(const Key('quest-done')).evaluate().isEmpty; k++) {
-        await reveal(t, find.byKey(const Key('quest-opt-0')));
-        await t.tap(find.byKey(const Key('quest-opt-0')));
+        final opt = find.byKey(const Key('quest-opt-0'));
+        if (opt.evaluate().isEmpty) break;
+        await t.ensureVisible(opt);
         await frames(t, 2);
-        await reveal(t, find.byKey(const Key('quest-next')));
-        await t.tap(find.byKey(const Key('quest-next')));
+        await t.tap(opt, warnIfMissed: false);
         await frames(t, 2);
-        await reveal(t, find.byKey(const Key('quest-done')));
+        final next = find.byKey(const Key('quest-next'));
+        if (next.evaluate().isEmpty) break;
+        await t.ensureVisible(next);
+        await frames(t, 2);
+        await t.tap(next, warnIfMissed: false);
+        await frames(t, 2);
       }
       expect(find.byKey(const Key('quest-done')), findsOneWidget);
       expect(AcademyStore.instanceOrNull!.questDoneToday(side), isTrue);
