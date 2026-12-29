@@ -197,7 +197,7 @@ void main() {
       expect(formatQty(12.4, 'g'), '12');
       expect(formatQty(1.5, 'tbsp', faNum: true), '۱½');
       expect(formatQty(2.5, 'g', faNum: true), '۲٫۵'); // Persian decimal separator, never «.»
-      expect(formatQty(1.2, 'tbsp', faNum: true), '۱٫۲');
+      expect(formatQty(1.4, 'tbsp', faNum: true), '۱٫۴'); // no fraction glyph near .4
       expect(amountText({'q': 2, 'u': 'tbsp'}, 4, 6, true), '大さじ3');
       expect(amountText({'q': 200, 'u': 'g'}, 4, 2, true), '100g');
       expect(amountText({'q': null, 'u': null}, 4, 2, true), '適量');
