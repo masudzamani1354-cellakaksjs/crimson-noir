@@ -21,7 +21,7 @@ from content.conv_roles import ROLES  # noqa: E402
 
 OUT = ROOT / 'app/assets/content'
 IMAGES = json.loads((ROOT / 'data/course/images.json').read_text()) if (ROOT / 'data/course/images.json').exists() else {}
-VERSION = 4
+VERSION = {'ja': 4, 'fa': 5}   # per pack: course_fa went to v5 because a short fa v4 was briefly live (2026-12-30)
 UPDATED = '2026-12-30'
 INLINE_JA = re.compile(r'⟦([^⟧]+)⟧')
 INLINE_FA = re.compile(r'⟪([^|⟫]+)\|([^⟫]+)⟫')
@@ -258,7 +258,7 @@ def assemble(target, meta, chapters, lesson, c):
             chs.append({'id': cid, 'title': tx(ctitle, cid), 'units': us})
         levels.append({'id': lid, 'title': tx(title, lid), 'desc': tx(desc, lid), 'chapters': chs})
     used = sorted(c.used_img)
-    pack = {'version': VERSION, 'updated': UPDATED, 'target': target, 'learner': 'fa' if target == 'ja' else 'ja',
+    pack = {'version': VERSION[target], 'updated': UPDATED, 'target': target, 'learner': 'fa' if target == 'ja' else 'ja',
             'title': tx(meta.TITLE, 'meta'), 'intro': tx(meta.INTRO, 'meta'), 'levels': levels,
             'extras': [{'id': e[0], 'title': tx(e[1], e[0]), 'desc': tx(e[2], e[0]), 'route': e[3], 'age': e[4] if len(e) > 4 else 0} for e in meta.EXTRAS],
             'dialects': build_dialects(meta, c, target),
