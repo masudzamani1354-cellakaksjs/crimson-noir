@@ -43,6 +43,8 @@ class Rubifier:
                     self.seg.add((b, r))
         self.verified = 0
         self.skipped: list[str] = []
+        from fix_ruby import Fixer  # compound / numeral+counter check (2026-12-29), same JmdictFurigana data
+        self.fixer = Fixer(furigana_entries)
 
     def hard(self, s: str) -> bool:
         return any(KANJI.match(c) and c not in self.easy for c in s)
@@ -78,6 +80,6 @@ class Rubifier:
             else:
                 self.verified += 1
                 out.append(w)
-        res = ''.join(out)
+        res = self.fixer.fix(''.join(out), 'build')
         assert re.sub(r'《[^》]*》', '', res) == text, (text, res)
         return res
