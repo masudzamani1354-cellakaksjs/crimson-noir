@@ -20,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/router.dart' show rootNavigatorKey;
 import '../../app/themes/theme_controller.dart';
+import '../../audio/asr/tinyasr_ffi.dart' show TinyAsrLib;
 import '../../audio/dsp/wav.dart';
 import '../../audio/engines/voicevox_device.dart';
 import '../../audio/engines/voicevox_ffi.dart' show VvProsody;
@@ -214,6 +215,20 @@ class DesktopSelfTest {
           '${a == null ? 'null' : jsonEncode([for (final tk in a.tokens) '${tk.surface}:${tk.reading}'])}');
     } catch (e) {
       proof('mecari FAILED: $e');
+    }
+    // TinyASR (Linux microphone): the bundled library loads on this system (glibc floor) and speaks API version 10
+    if (Platform.isLinux) {
+      final path = TinyAsrLib.defaultPath();
+      try {
+        if (!TinyAsrLib.bundled(path)) {
+          proof('tinyasr FAILED: not bundled ($path)');
+        } else {
+          final l = TinyAsrLib.open(path);
+          proof('tinyasr ok: version ${l.version} from $path');
+        }
+      } catch (e) {
+        proof('tinyasr FAILED: $e');
+      }
     }
 
     // 3) page transitions (one mid-transition screenshot)
