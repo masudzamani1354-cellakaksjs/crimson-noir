@@ -307,7 +307,8 @@ class _NavButton extends StatelessWidget {
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: selected ? CN.text : CN.textFaint,
               ),
-              child: Text(item.label),
+              // one line, shrunk if needed: six tabs at large text sizes must not grow the bar (2026-12-29)
+              child: FittedBox(fit: BoxFit.scaleDown, child: Text(item.label, maxLines: 1, softWrap: false)),
             ),
           ],
         ),

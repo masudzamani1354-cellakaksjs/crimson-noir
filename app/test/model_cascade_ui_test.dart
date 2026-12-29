@@ -70,6 +70,9 @@ void main() {
     final env = await boot(tester, '/settings');
     final scrollable = find.byType(Scrollable).first;
     await tester.scrollUntilVisible(find.byKey(const Key('advanced-models')), 300, scrollable: scrollable);
+    // the settings list grew (course age row): bring the tile to the middle so its centre is on screen
+    await Scrollable.ensureVisible(tester.element(find.byKey(const Key('advanced-models'))), alignment: 0.5);
+    await frames(tester, 4);
     await tester.tap(find.byKey(const Key('advanced-models')));
     await frames(tester, 6);
     await tester.scrollUntilVisible(find.byKey(const Key('router-load')), 200, scrollable: scrollable);
