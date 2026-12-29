@@ -154,6 +154,8 @@ def validate(side, recs):
         if 'alc' in r['flags'] and not r['alc']:
             errs.append(f'{w}: alc flag without an alcohol note')
         text = ' '.join([r['about']] + [s['t'] for s in r['steps']] + r['tips'])
+        if side == 'fa' and re.search(r'[۰-۹]\.[۰-۹]', text):
+            errs.append(f'{w}: Persian decimal must use «٫» (۱٫۵), not «.»')
         if side == 'fa':
             if not KANA.match(r['reading']):
                 errs.append(f'{w}: reading must be kana')
