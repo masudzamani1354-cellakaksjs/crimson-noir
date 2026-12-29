@@ -21,7 +21,7 @@ L = {
     'ً': ['n'], 'ٔ': ['ye', 'e', ''], 'ٰ': ['ā'], 'ى': ['ā', 'a'],
 }
 FILL = ['', 'a', 'e', 'o', 'ye', "'", 'y']
-SKIP = set(' \u200c\u200d-.,!?؟،؛:«»"()…—') | {chr(c) for c in range(0x064c, 0x0653)}  # harakat (not tanvin ً)
+SKIP = set(' \u200c\u200d-.,;/!?؟،؛:«»"()…—') | {chr(c) for c in range(0x064c, 0x0653)}  # harakat (not tanvin ً)
 
 
 def _letters(fa):
