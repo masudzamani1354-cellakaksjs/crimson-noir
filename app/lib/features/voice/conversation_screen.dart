@@ -613,8 +613,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
               }
               if (empty) {
                 return isJaSide
-                      ? const _Hint(ja: '日本語で書くか話してください。相手のペルシア語は 🇮🇷 のボタンで入れます。言葉をタップすると辞書が開きます。', fa: '')
-                      : const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. برای جمله‌ی طرف ژاپنی، دکمه‌ی 🇯🇵 را بزنید. روی هر واژه‌ی ژاپنی بزنید تا معنی‌اش بیاید.\n$_honest');
+                      ? const _Hint(ja: '日本語で書くか話してください。相手のペルシア語は下の「ペルシア語で書いてください」の欄に入れます。言葉をタップすると辞書が開きます。', fa: '')
+                      : const _Hint(ja: '', fa: 'جمله‌ی خود را به فارسی بنویسید یا بگویید. جمله‌ی طرف ژاپنی را در کادر پایینِ «日本語で入力…» بنویسید یا بگویید. روی هر واژه‌ی ژاپنی بزنید تا معنی‌اش بیاید.\n$_honest');
               }
               if (i >= turns.length) {
                 return Padding(
@@ -989,7 +989,13 @@ class _InputBarState extends State<_InputBar> {
       padding: EdgeInsets.fromLTRB(10, 6, 10, widget.compact ? 6 : 10),
       child: Row(children: [
         if (widget.lang == (isJaSide ? 'fa' : 'ja'))
-          Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Text(isJaSide ? '🇮🇷' : '🇯🇵', style: const TextStyle(fontSize: 20))),
+          Padding(padding: const EdgeInsetsDirectional.only(end: 6), child: Container(
+            // the other speaker's row: a language badge (flag emoji draw as boxes on Linux / Windows)
+            key: const Key('conv-other-badge'),
+            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+            decoration: BoxDecoration(color: CN.audio.withValues(alpha: 0.15), borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.audio.withValues(alpha: 0.5))),
+            child: Text(isJaSide ? 'فا' : '日', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: CN.audio, fontFamily: isJaSide ? CN.faFont : CN.jaFont)),
+          )),
         Expanded(
           child: Directionality(
             textDirection: ja || widget.lang == 'en' ? TextDirection.ltr : TextDirection.rtl,

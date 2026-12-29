@@ -131,7 +131,7 @@ class _UpdateScreenState extends State<UpdateScreen> with WidgetsBindingObserver
     final ja = isJaSide;
     final notes = o == null ? const <String>[] : (ja ? o.info.changelogJa : o.info.changelogFa);
     final size = o == null ? '' : sizeLabel(o.file.size, ja: ja);
-    final blocking = o?.blocking ?? true;
+    final blocking = o?.blocking ?? false;
     return PopScope(
       canPop: !blocking,
       child: Scaffold(
@@ -146,9 +146,11 @@ class _UpdateScreenState extends State<UpdateScreen> with WidgetsBindingObserver
                 child: ListView(
                   padding: const EdgeInsets.fromLTRB(20, 32, 20, 24),
                   children: [
-                    Icon(Icons.system_update_rounded, size: 64, color: CN.primaryText),
+                    Icon(o == null ? Icons.verified_rounded : Icons.system_update_rounded, size: 64, color: o == null ? CN.audio : CN.primaryText),
                     const SizedBox(height: 14),
-                    Text(tr('نسخه‌ی تازه‌ی Crimson Noir آماده است', 'Crimson Noir の新しいバージョンがあります'),
+                    // opened with no offer (e.g. from a notification after the update was installed): say it is current
+                    Text(o == null ? tr('Crimson Noir به‌روز است', 'Crimson Noir は最新です') : tr('نسخه‌ی تازه‌ی Crimson Noir آماده است', 'Crimson Noir の新しいバージョンがあります'),
+                        key: Key(o == null ? 'update-none' : 'update-offer'),
                         textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: CN.text)),
                     const SizedBox(height: 8),
                     Text(
@@ -181,6 +183,14 @@ class _UpdateScreenState extends State<UpdateScreen> with WidgetsBindingObserver
                           textAlign: TextAlign.center, style: TextStyle(color: CN.textDim)),
                     const SizedBox(height: 14),
                     if (o != null && blocking) ..._androidActions(o) else if (o != null) ..._desktopActions(o),
+                    if (o == null)
+                      Center(
+                        child: FilledButton(
+                          key: const Key('update-back'),
+                          onPressed: () => Navigator.of(context).canPop() ? Navigator.of(context).pop() : GoRouter.of(context).go('/'),
+                          child: Text(tr('بازگشت', '戻る')),
+                        ),
+                      ),
                   ],
                 ),
               ),
