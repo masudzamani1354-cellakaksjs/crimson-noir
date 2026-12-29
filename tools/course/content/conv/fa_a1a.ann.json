@@ -153,5 +153,710 @@
 "where": "fa_a1a.txt:19"
 }
 ]
+},
+"fa02": {
+"roles": {
+"I": "ir_teacher",
+"T": "jp_stu"
+},
+"scenes": [
+"発音{はつおん}の授業{じゅぎょう}"
+],
+"lines": [
+{
+"who": "I",
+"scene": 0,
+"fa": "امروز صداها را تمرین می‌کنیم.",
+"lat": "emruz sedā-hā rā tamrin mikonim.",
+"m": "今日{きょう}は音{おと}の練習{れんしゅう}をします。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:23"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بله، آماده‌ام.",
+"lat": "bale, āmāde-am.",
+"m": "はい、準備{じゅんび}できています。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:24"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "این کلمه را بخوانید: «سَر».",
+"lat": "in kalame rā bekhānid: «sar».",
+"m": "この言葉{ことば}を読{よ}んでください：「サル」。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:25"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سَر. یعنی چه؟",
+"lat": "sar. ya'ni che?",
+"m": "サル。どういう意味{いみ}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:26"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "یعنی بالای بدن. حالا این: «سیر».",
+"lat": "ya'ni bālā-ye badan. hālā in: «sir».",
+"m": "「頭{あたま}」という意味{いみ}です。じゃあ、これ：「スィール」。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:27"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سیر… «ی» کشیده است؟",
+"lat": "sir… «ye» keshide ast?",
+"m": "スィール…「イ」は長{なが}いですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:28"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "بله. «سیر» دو معنی دارد: شکم پر، و یک سبزی.",
+"lat": "bale. «sir» do ma'ni dārad: shekam-e por, va yek sabzi.",
+"m": "はい。「スィール」は「満腹{まんぷく}」と「ニンニク」の両方{りょうほう}の意味{いみ}があります。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:29"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "جالب است! «سَر» و «سیر» فرق دارند.",
+"lat": "jāleb ast! «sar» va «sir» fargh dārand.",
+"m": "おもしろい！「サル」と「スィール」はちがいますね。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:30"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "آفرین. صدای کوتاه را نمی‌نویسیم.",
+"lat": "āfarin. sedā-ye kutāh rā neminevisim.",
+"m": "よくできました。短{みじか}い母音{ぼいん}は書{か}きません。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:31"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس از کجا بفهمم؟",
+"lat": "pas az kojā befahmam?",
+"m": "じゃあ、どうやってわかるんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:32"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "از تمرین و از معنی جمله.",
+"lat": "az tamrin va az ma'ni-ye jomle.",
+"m": "練習{れんしゅう}と、文{ぶん}の意味{いみ}からです。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:33"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه، تمرین می‌کنم.",
+"lat": "bāshe, tamrin mikonam.",
+"m": "わかりました、練習{れんしゅう}します。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:34"
+}
+],
+"tips": [
+{
+"line": 7,
+"frag": "سیر",
+"text": "長{なが}い母音{ぼいん}ی・و・اは書{か}きますが、短{みじか}い母音{ぼいん}a・e・oはふつう書{か}きません。⟪سیر|sir⟫のように同{おな}じつづりで意味{いみ}が二{ふた}つある言葉{ことば}は、文{ぶん}の流{なが}れで判断{はんだん}します。",
+"where": "fa_a1a.txt:35"
+}
+]
+},
+"fa03": {
+"roles": {
+"I": "ir_shop",
+"T": "jp_trav"
+},
+"scenes": [
+"本屋{ほんや}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام. ببخشید، این چه کتابی است؟",
+"lat": "salām. bebakhshid, in che ketābi ast?",
+"m": "こんにちは。すみません、これは何{なん}の本{ほん}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:39"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "سلام. این کتاب الفبای فارسی است.",
+"lat": "salām. in ketāb-e alefbā-ye fārsi ast.",
+"m": "こんにちは。これはペルシア語{ご}のアルファベットの本{ほん}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:40"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "حرف‌ها به هم وصل می‌شوند؟",
+"lat": "harf-hā be ham vasl mishavand?",
+"m": "文字{もじ}はつながりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:41"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "بیشترشان بله. ولی چند حرف، مثل دال، به حرف بعدی وصل نمی‌شوند.",
+"lat": "bishtar-eshān bale. vali chand harf, mesl-e dāl, be harf-e ba'di vasl nemishavand.",
+"m": "ほとんどはつながります。でも、ダールのようないくつかの文字{もじ}は、次{つぎ}の文字{もじ}とつながりません。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:42"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثلاً؟",
+"lat": "masalan?",
+"m": "たとえば？",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:43"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "«دارو» را ببینید. هیچ حرفی وصل نیست.",
+"lat": "«dāru» rā bebinid. hich harfi vasl nist.",
+"m": "「ダールー」を見{み}てください。どの文字{もじ}もつながっていません。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:44"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آه، راست می‌گویید.",
+"lat": "āh, rāst miguyid.",
+"m": "ああ、本当{ほんとう}ですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:45"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "ولی «کتاب» همه‌اش وصل است، غیر از الف.",
+"lat": "vali «ketāb» hame-ash vasl ast, gheyr az alef.",
+"m": "でも「ケターブ」は、アレフ以外{いがい}ぜんぶつながっています。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:46"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "این کتاب را می‌خرم. چند است؟",
+"lat": "in ketāb rā mikharam. chand ast?",
+"m": "この本{ほん}を買{か}います。いくらですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:47"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "دویست هزار تومان.",
+"lat": "devist hezār tomān.",
+"m": "二十万{にじゅうまん}トマーンです。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:48"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بفرمایید.",
+"lat": "befarmāyid.",
+"m": "どうぞ。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:49"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "ممنون. موفق باشید!",
+"lat": "mamnun. movaffagh bāshid!",
+"m": "ありがとう。がんばってね！",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:50"
+}
+],
+"tips": [
+{
+"line": 12,
+"frag": "موفق باشید",
+"text": "⟪موفقباشید|movaffaghbāshid⟫は「がんばって・成功{せいこう}しますように」。勉強{べんきょう}している人{ひと}や外国人{がいこくじん}によく言{い}われます。",
+"where": "fa_a1a.txt:51"
+}
+]
+},
+"fa04": {
+"roles": {
+"I": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"カフェ"
+],
+"lines": [
+{
+"who": "I",
+"scene": 0,
+"fa": "«خ» را بگو: خ… خ…",
+"lat": "«khe» rā begu: kh… kh…",
+"m": "「ヘ」を言{い}ってみて：フ…フ…",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:55"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خ… مثل اسم آهنگساز آلمانی، باخ؟",
+"lat": "kh… mesl-e esm-e āhangsāz-e ālmāni, bākh?",
+"m": "フ…ドイツの作曲家{さっきょくか}、バッハの「ハ」みたいに？",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:56"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "آره، دقیقاً! حالا «خوب».",
+"lat": "āre, daghighan! hālā «khub».",
+"m": "そう、まさに！じゃあ「フーブ」。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:57"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خوب.",
+"lat": "khub.",
+"m": "フーブ。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:58"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "عالی. حالا غین و قاف. این دو تا در تهران یک صدا دارند.",
+"lat": "āli. hālā gheyn va ghāf. in do tā dar tehrān yek sedā dārand.",
+"m": "すばらしい。次{つぎ}は「ゲイン」と「ガーフ」。テヘランではこの二{ふた}つは同{おな}じ音{おと}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:59"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یک صدا؟ پس فرقشان چیست؟",
+"lat": "yek sedā? pas farghe-shān chist?",
+"m": "同{おな}じ音{おと}？じゃあ、何{なに}がちがうの？",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:60"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "فقط نوشتن. «غذا» و «قند».",
+"lat": "faghat neveshtan. «ghazā» va «ghand».",
+"m": "書{か}き方{かた}だけ。「ガザー」と「ガンド」。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:61"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ح جیمی و ه دوچشم هم یک صدا دارند؟",
+"lat": "he jimi va he do-cheshm ham yek sedā dārand?",
+"m": "ヘー（ح）とヘー（ه）も同{おな}じ音{おと}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:62"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "بله، در فارسی هر دو یک صدا دارند.",
+"lat": "bale, dar fārsi har do yek sedā dārand.",
+"m": "はい、ペルシア語{ご}ではどちらも「ハ」です。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:63"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس فارسی از عربی آسان‌تر است!",
+"lat": "pas fārsi az arabi āsāntar ast!",
+"m": "じゃあ、ペルシア語{ご}はアラビア語{ご}よりかんたんですね！",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:64"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "برای گفتن، بله. برای نوشتن، نه!",
+"lat": "barā-ye goftan, bale. barā-ye neveshtan, na!",
+"m": "話{はな}すのはね。書{か}くのはちがうよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:65"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، فهمیدم.",
+"lat": "hā hā, fahmidam.",
+"m": "ははは、わかりました。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:66"
+}
+],
+"tips": [
+{
+"line": 5,
+"frag": "غ",
+"text": "アラビア語{ご}では⟪غ|gh⟫と⟪ق|gh⟫は別{べつ}の音{おと}ですが、テヘランのペルシア語{ご}ではほぼ同{おな}じ音{おと}です。つづりは単語{たんご}ごとに覚{おぼ}えます。",
+"where": "fa_a1a.txt:67"
+}
+]
+},
+"fa05": {
+"roles": {
+"I": "ir_teacher",
+"T": "jp_stu"
+},
+"scenes": [
+"書{か}き取{と}りの練習{れんしゅう}"
+],
+"lines": [
+{
+"who": "I",
+"scene": 0,
+"fa": "این کلمه را بنویسید: زرد.",
+"lat": "in kalame rā benevisid: zard.",
+"m": "この言葉{ことば}を書{か}いてください：「ザルド」。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:71"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "با کدام «ز»؟ فارسی چهار تا «ز» دارد!",
+"lat": "bā kodām «ze»? fārsi chahār tā «ze» dārad!",
+"m": "どの「ザ」ですか。ペルシア語{ご}には「ザ」が四{よっ}つもあります！",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:72"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "«زرد» با ز معمولی است. رنگ لیمو است.",
+"lat": "«zard» bā z-e ma'muli ast. rang-e limu ast.",
+"m": "「ザルド」はふつうの「ゼ」です。レモンの色{いろ}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:73"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ذال و ضاد و ظا کجا می‌آیند؟",
+"lat": "zāl va zād va zā kojā miāyand?",
+"m": "ザール・ザード・ザーはどこで使{つか}いますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:74"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "بیشتر در کلمه‌های عربی. مثل «ظهر».",
+"lat": "bishtar dar kalame-hā-ye arabi. mesl-e «zohr».",
+"m": "たいていアラビア語{ご}から来{き}た言葉{ことば}です。たとえば「ゾホル」。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:75"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«ظهر» یعنی چه؟",
+"lat": "«zohr» ya'ni che?",
+"m": "「ゾホル」はどういう意味{いみ}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:76"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "یعنی وسط روز. «ناهار» را ظهر می‌خوریم.",
+"lat": "ya'ni vasat-e ruz. «nāhār» rā zohr mikhorim.",
+"m": "「正午{しょうご}」です。お昼{ひる}ごはん（ナーハール）は正午{しょうご}に食{た}べます。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:77"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سخت است. همه را حفظ کنم؟",
+"lat": "sakht ast. hame rā hefz konam?",
+"m": "むずかしい。ぜんぶ覚{おぼ}えるんですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:78"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "کم‌کم. ایرانی‌ها هم گاهی اشتباه می‌کنند.",
+"lat": "kam-kam. irāni-hā ham gāhi eshtebāh mikonand.",
+"m": "少{すこ}しずつね。イラン人{にん}もときどきまちがえます。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:79"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "واقعاً؟ خیالم راحت شد.",
+"lat": "vāghe'an? khiyālam rāhat shod.",
+"m": "本当{ほんとう}ですか。安心{あんしん}しました。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:80"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "حالا «ظرف» را بنویسید.",
+"lat": "hālā «zarf» rā benevisid.",
+"m": "じゃあ「ザルフ」を書{か}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:81"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ظرف: ظ، ر، ف. درست است؟",
+"lat": "zarf: z, r, f. dorost ast?",
+"m": "ザルフ：ザー、レ、フェ。合{あ}っていますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:82"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "کاملاً درست!",
+"lat": "kāmelan dorost!",
+"m": "完璧{かんぺき}です！",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:83"
+}
+],
+"tips": [
+{
+"line": 9,
+"frag": "اشتباه",
+"text": "同{おな}じ音{おと}の文字{もじ}のつづりは、イラン人{にん}の子{こ}どもも学校{がっこう}で何年{なんねん}もかけて覚{おぼ}えます。まちがえても気{き}にしなくて大丈夫{だいじょうぶ}です。",
+"where": "fa_a1a.txt:84"
+}
+]
+},
+"fa06": {
+"roles": {
+"I": "ir_friend",
+"T": "jp_stu"
+},
+"scenes": [
+"公園{こうえん}で"
+],
+"lines": [
+{
+"who": "I",
+"scene": 0,
+"fa": "در فارسی، آخر کلمه معمولاً قوی‌تر گفته می‌شود.",
+"lat": "dar fārsi, ākhar-e kalame ma'mulan ghavitar gofte mishavad.",
+"m": "ペルシア語{ご}では、ふつう言葉{ことば}の最後{さいご}を強{つよ}く言{い}います。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:88"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثلاً «کتاب»؟",
+"lat": "masalan «ketāb»?",
+"m": "たとえば「ケターブ」？",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:89"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "آره، «کِتاب». «تاب» قوی است.",
+"lat": "āre, «ketāb». «tāb» ghavi ast.",
+"m": "そう、「ケターブ」。「ターブ」が強{つよ}いです。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:90"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«دانشگاه».",
+"lat": "«dāneshgāh».",
+"m": "「ダーネシュガー」。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:91"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "عالی! حالا سؤال: «تو ایرانی هستی؟»",
+"lat": "āli! hālā so'āl: «to irāni hasti?»",
+"m": "すばらしい！じゃあ質問{しつもん}：「きみはイラン人{にん}？」",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:92"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "صدای آخر سؤال بالا می‌رود؟",
+"lat": "sedā-ye ākhar-e so'āl bālā miravad?",
+"m": "質問{しつもん}の最後{さいご}は音{おと}が上{あ}がりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:93"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "بله، مثل ژاپنی.",
+"lat": "bale, mesl-e zhāponi.",
+"m": "はい、日本語{にほんご}と同{おな}じです。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:94"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«تو ژاپنی هستی؟»",
+"lat": "«to zhāponi hasti?»",
+"m": "「きみは日本人{にほんじん}？」",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:95"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "بله، درست گفتی. حالا بدون سؤال: «تو ژاپنی هستی.»",
+"lat": "bale, dorost gofti. hālā bedun-e so'āl: «to zhāponi hasti.»",
+"m": "うん、正{ただ}しいよ。じゃあ質問{しつもん}なしで：「きみは日本人{にほんじん}だ。」",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:96"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "صدا پایین می‌آید.",
+"lat": "sedā pāyin miāyad.",
+"m": "音{おと}が下{さ}がりますね。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:97"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "آفرین. تو زود یاد می‌گیری.",
+"lat": "āfarin. to zud yād migiri.",
+"m": "よくできた。覚{おぼ}えるのが早{はや}いね。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:98"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ممنون، معلم خوبی دارم!",
+"lat": "mamnun, mo'allem-e khubi dāram!",
+"m": "ありがとう、いい先生{せんせい}がいるからね！",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:99"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "کتاب",
+"text": "ペルシア語{ご}の名詞{めいし}はふつう最後{さいご}の音節{おんせつ}にアクセントがあります。日本語{にほんご}の高低{こうてい}アクセントとちがい、強{つよ}さで目立{めだ}たせます。",
+"where": "fa_a1a.txt:100"
+}
+]
 }
 }
