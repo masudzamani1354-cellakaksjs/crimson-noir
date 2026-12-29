@@ -1,0 +1,145 @@
+# Persian conversations, level B2 (fa71–fa76). Japanese-speaker side; Iranians speak to the learner. Argument language,
+# proverbs (exact Tatoeba sentences, CC BY 2.0 FR), Saadi's Golestan (verses from ganjoor.net, public domain), formal nominal
+# style, past counterfactuals, business negotiation. Written for the app (AI) unless a line carries src:.
+
+= fa71
+roles: P=ir_prof T=jp_stu F=ir_friend
+@ 大学{だいがく}のゼミ、「SNSは若者{わかもの}に良{よ}いか」の討論{とうろん}
+P: موضوع امروز: شبکه‌های اجتماعی برای جوون‌ها مفیده یا مضر؟ خانم هاروکا، شروع کنین. | mowzu'-e emruz: shabake-hā-ye ejtemā'i barā-ye javun-hā mofide yā mozer? khānom hārukā, shoru' konin. | 今日{きょう}のテーマ：SNSは若者{わかもの}にとって有益{ゆうえき}か有害{ゆうがい}か。ハルカさん、始{はじ}めてください。
+T: از یک طرف، شبکه‌های اجتماعی ما رو با دنیا وصل می‌کنن. | az yek taraf, shabake-hā-ye ejtemā'i mā ro bā donyā vasl mikonan. | 一方{いっぽう}では、SNSは私{わたし}たちを世界{せかい}とつなげてくれます。
+T: از طرف دیگه، وقت زیادی رو هدر می‌دن. | az taraf-e dige, vaght-e ziyādi ro hadar midan. | 他方{たほう}では、たくさんの時間{じかん}をむだにさせます。
+F: موافقم، ولی علاوه بر این، اطلاعات غلط هم زیاد پخش می‌شه. | movāfegham, vali alāve bar in, ettelā'āt-e ghalat ham ziyād pakhsh mishe. | 賛成{さんせい}です、でもそれに加{くわ}えて、まちがった情報{じょうほう}もたくさん広{ひろ}がります。
+P: آقای علی، به عبارت دیگه شما مخالفین؟ | āghā-ye ali, be ebārat-e dige shomā mokhālefin? | アリーさん、言{い}いかえれば、あなたは反対{はんたい}ですか。
+F: نه کاملاً. می‌گم باید یاد بگیریم درست استفاده کنیم. | na kāmelan. migam bāyad yād begirim dorost estefāde konim. | 完全{かんぜん}にではありません。正{ただ}しく使{つか}うことを学{まな}ぶべきだと言{い}っているんです。
+T: دقیقاً. مثلاً تو ژاپن مدرسه‌ها سواد رسانه‌ای درس می‌دن. | daghighan. masalan tu zhāpon madrese-hā savād-e resāne'i dars midan. | そのとおりです。たとえば日本{にほん}では、学校{がっこう}でメディア・リテラシーを教{おし}えています。
+P: جالبه. در نتیجه، به نظرتون مشکل خود ابزار نیست؟ | jālebe. dar natije, be nazaretun moshkel khod-e abzār nist? | おもしろい。その結果{けっか}、問題{もんだい}は道具{どうぐ}そのものではないと？
+T: بله. بنابراین باید آموزش رو بیشتر کنیم، نه اینکه ممنوع کنیم. | bale. banābar-in bāyad āmuzesh ro bishtar konim, na inke mamnu' konim. | はい。したがって、禁止{きんし}するのではなく、教育{きょういく}を増{ふ}やすべきです。
+F: ولی از طرف دیگه، بعضی شبکه‌ها عمداً اعتیادآور طراحی شدن. | vali az taraf-e dige, ba'zi shabake-hā amdan e'tiyād-āvar tarrāhi shodan. | でも一方{いっぽう}で、わざと依存{いぞん}させるように設計{せっけい}されたSNSもあります。
+T: حق با شماست. این نکته‌ی مهمیه. | hagh bā shomāst. in nokte-ye mohemiye. | おっしゃるとおりです。それは大事{だいじ}な点{てん}です。
+P: پس خلاصه کنیم: فایده داره، ضرر هم داره، و راه‌حل آموزشه. | pas kholāse konim: fāyede dāre, zarar ham dāre, va rāh-hal āmuzeshe. | ではまとめましょう：利点{りてん}もあり、害{がい}もあり、解決策{かいけつさく}は教育{きょういく}だと。
+F: من هنوز فکر می‌کنم دولت باید قانون بذاره. | man hanuz fekr mikonam dowlat bāyad ghānun bezāre. | 私{わたし}はやはり、政府{せいふ}が法律{ほうりつ}を作{つく}るべきだと思{おも}います。
+T: این هم دیدگاه قابل احترامیه. | in ham didgāh-e ghābel-e ehterāmiye. | それも尊重{そんちょう}すべき見方{みかた}です。
+P: عالی بود. هر دوتون استدلال‌های خوبی داشتین. | āli bud. har dotun estedlāl-hā-ye khubi dāshtin. | すばらしかった。二人{ふたり}ともいい論証{ろんしょう}でした。
+T: ممنون استاد. یاد گرفتم «از یک طرف» همیشه «از طرف دیگه» می‌خواد! | mamnun ostād. yād gereftam «az yek taraf» hamishe «az taraf-e dige» mikhād! | ありがとうございます、先生{せんせい}。「一方{いっぽう}では」にはいつも「他方{たほう}では」が必要{ひつよう}だと学{まな}びました！
+! 2 «از یک طرف» ⟪از یک طرف … از طرف دیگر|az yek taraf … az taraf-e digar⟫（一方{いっぽう}では…他方{たほう}では）はセットで使{つか}います。
+! 9 «بنابراین» 結論{けつろん}をみちびく言葉{ことば}：⟪در نتیجه|dar natije⟫（その結果{けっか}）、⟪بنابراین|banābar-in⟫（したがって）、⟪به عبارت دیگر|be ebārat-e digar⟫（言{い}いかえれば）。
+
+= fa72
+roles: H=ir_host_mom E=ir_elder T=jp_stu
+@ ホストファミリーの夕食{ゆうしょく}、ことわざの話{はなし}
+T: این ماه هر روز ده هزار تومن پس‌انداز می‌کنم. | in māh har ruz dah hezār toman pasandāz mikonam. | 今月{こんげつ}は毎日{まいにち}一万{いちまん}トマーンずつ貯金{ちょきん}してるんです。
+E: آفرین! قطره قطره جمع گردد، وانگهی دریا شود. | āfarin! ghatre ghatre jam' gardad, vāngahi daryā shavad. | えらい！「一滴{いってき}一滴{いってき}が集{あつ}まって、やがて海{うみ}となる」。
+T: یعنی همون ضرب‌المثل ژاپنی! تو ژاپنی می‌گیم «خاک هم جمع بشه کوه می‌شه». | ya'ni hamun zarbolmasal-e zhāponi! tu zhāponi migim «khāk ham jam' beshe kuh mishe». | 「ちりも積{つ}もれば山{やま}となる」ですね！日本{にほん}語では「ちりも集{あつ}まれば山{やま}になる」って言{い}います。
+H: چه قشنگ! همون معنی رو داره. | che ghashang! hamun ma'ni ro dāre. | すてき！同{おな}じ意味{いみ}ね。
+T: فردا کلید خونه رو دو بار چک می‌کنم، دفعه‌ی پیش گمش کردم. | fardā kelid-e khune ro do bār chek mikonam, daf'e-ye pish gomesh kardam. | 明日{あした}は家{いえ}の鍵{かぎ}を二回{にかい}確認{かくにん}します、前{まえ}になくしたので。
+E: کار از محکم کاری عیب نمی‌کند. | kār az mohkam-kāri eyb nemikonad. | 「念{ねん}には念{ねん}を入{い}れても損{そん}はない」。
+src: https://tatoeba.org/en/sentences/show/6843923 (Tatoeba, CC BY 2.0 FR)
+H: راستی، هاروکا چند وقته دوستاش رو تو دانشگاه نمی‌بینه. | rāsti, hārukā chand vaghte dustāsh ro tu dāneshgāh nemibine. | そういえば、ハルカはしばらく大学{だいがく}の友達{ともだち}に会{あ}ってないのよ。
+T: آره، ولی هنوز با هم دوستیم. | āre, vali hanuz bā ham dustim. | はい、でもまだ友達{ともだち}です。
+E: دوری و دوستی. | duri o dusti. | 「離{はな}れていればこそ仲良{なかよ}し」。
+src: https://tatoeba.org/en/sentences/show/1044791 (Tatoeba, CC BY 2.0 FR)
+T: یعنی چی؟ دوری بده یا خوبه؟ | ya'ni chi? duri bade yā khube? | どういう意味{いみ}ですか。離{はな}れているのは悪{わる}いんですか、いいんですか。
+H: یعنی وقتی کمتر همو ببینین، دوستی بهتر می‌مونه. | ya'ni vaghti kamtar hamo bebinin, dusti behtar mimune. | あまり会{あ}わないほうが、友情{ゆうじょう}が長{なが}もちするってこと。
+T: من یه راز دارم، ولی اینجا نمی‌گم. | man ye rāz dāram, vali injā nemigam. | 秘密{ひみつ}があるけど、ここでは言{い}いません。
+E: خوب کاری می‌کنی. دیوار موش دارد، موش هم گوش دارد. | khub kāri mikoni. divār mush dārad, mush ham gush dārad. | 賢明{けんめい}だ。「壁{かべ}にネズミあり、ネズミに耳{みみ}あり」。
+T: ها ها! تو ژاپنی هم می‌گیم «دیوار گوش داره». | hā hā! tu zhāponi ham migim «divār gush dāre». | あはは！日本{にほん}語でも「壁{かべ}に耳{みみ}あり」と言{い}います。
+H: می‌بینی؟ ضرب‌المثل‌ها همه‌جا شبیهن. | mibini? zarbolmasal-hā hame-jā shabihan. | ほらね？ことわざはどこでも似{に}てるのよ。
+T: لازم نیست کامل بگین، نه؟ مثلاً فقط «قطره قطره...» | lāzem nist kāmel begin, na? masalan faghat «ghatre ghatre...» | 全部{ぜんぶ}言{い}わなくてもいいんですよね？たとえば「ガトレ・ガトレ…」だけでも。
+E: آره، نصفش رو بگی، همه می‌فهمن. | āre, nesfesh ro begi, hame mifahman. | ああ、半分{はんぶん}言{い}えば、みんなわかるよ。
+! 2 «قطره قطره جمع گردد» ことわざは古{ふる}い書{か}き言葉{ことば}の形{かたち}（⟪گردد|gardad⟫・⟪شود|shavad⟫）のまま、会話{かいわ}の中{なか}にそのまま入{い}れて使{つか}います。
+! 16 «قطره قطره» ことわざは前半{ぜんはん}だけ言{い}うことが多{おお}いです。聞{き}き手{て}が後半{こうはん}を頭{あたま}の中{なか}で補{おぎな}います。
+
+= fa73
+roles: Q=ir_poet T=jp_stu
+@ シーラーズ、サアディー廟{びょう}の庭{にわ}
+Q: این آرامگاه سعدیه. می‌دونین چرا انقدر معروفه؟ | in ārāmgāh-e sa'diye. midunin cherā enghadr ma'rufe? | ここはサアディーの廟{びょう}です。どうしてこんなに有名{ゆうめい}か知{し}っていますか。
+T: شنیدم یه شعرش تو سازمان ملله. | shenidam ye she'resh tu sāzmān-e mellale. | 彼{かれ}の詩{し}が国連{こくれん}にあると聞{き}きました。
+Q: بله. این چند بیت از گلستانه. گوش کنین: | bale. in chand beyt az golestāne. gush konin: | ええ。『ゴレスターン』の詩{し}です。聞{き}いてください：
+Q: بنی‌آدم اعضای یکدیگرند | bani-ādam a'zā-ye yekdigarand | 人{ひと}の子{こ}らは互{たが}いに体{からだ}の一部{いちぶ}である
+src: https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)
+Q: که در آفرینش ز یک گوهرند | ke dar āfarinesh ze yek gowharand | 創造{そうぞう}において、同{おな}じ一{ひと}つの本質{ほんしつ}から生{う}まれたのだから
+src: https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)
+T: «آفرینش» یعنی خلقت؟ | «āfarinesh» ya'ni khelghat? | 「アーファリーネシュ」は創造{そうぞう}のことですか。
+Q: بله، از «آفریدن». «گوهر» هم یعنی جوهر، اصل. | bale, az «āfaridan». «gowhar» ham ya'ni jowhar, asl. | ええ、「アーファリーダン（創{つく}る）」から。「ゴウハル」は本質{ほんしつ}、根源{こんげん}です。
+Q: چو عضوی به درد آورد روزگار | cho ozvi be dard āvarad ruzgār | 時{とき}の運命{うんめい}がひとつの部分{ぶぶん}に痛{いた}みをもたらせば
+src: https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)
+Q: دگر عضوها را نماند قرار | degar ozv-hā rā namānad gharār | ほかの部分{ぶぶん}も安{やす}らかではいられない
+src: https://ganjoor.net/saadi/golestan/gbab1/sh10 (Saadi, Golestan 1:10, public domain)
+T: «دگر» همون «دیگر»ه؟ | «degar» hamun «digar»-e? | 「デガル」は「ディーガル」と同{おな}じですか。
+Q: آره، شکل شعریشه. «نماند قرار» هم یعنی آرامش نمی‌مونه. | āre, shekl-e she'rishe. «namānad gharār» ham ya'ni ārāmesh nemimune. | ええ、詩{し}の形{かたち}です。「ナマーナド・ガラール」は「落{お}ち着{つ}きが残{のこ}らない」という意味{いみ}です。
+T: ترتیب کلمه‌ها عجیبه. فعل وسط جمله‌ست. | tartib-e kalame-hā ajibe. fe'l vasat-e jomle-st. | 語順{ごじゅん}が変{か}わっていますね。動詞{どうし}が文{ぶん}の真{ま}ん中{なか}にあります。
+Q: تو شعر، ترتیب به خاطر وزن و قافیه عوض می‌شه. به نثر می‌شه: «روزگار عضوی را به درد آورد». | tu she'r, tartib be khāter-e vazn o ghāfiye avaz mishe. be nasr mishe: «ruzgār ozvi rā be dard āvarad». | 詩{し}では、韻律{いんりつ}と脚韻{きゃくいん}のために語順{ごじゅん}が変{か}わります。散文{さんぶん}にすると「時{とき}がひとつの部分{ぶぶん}を痛{いた}めれば」。
+T: یعنی اگه یه آدم درد بکشه، بقیه هم آروم نیستن. | ya'ni age ye ādam dard bekeshe, baghiye ham ārum nistan. | つまり、一人{ひとり}が苦{くる}しめば、ほかの人{ひと}も心{こころ}穏{おだ}やかではいられない、ということですね。
+Q: دقیقاً. هفتصد و پنجاه سال پیش گفته شده و هنوز درسته. | daghighan. haftsad o panjāh sāl pish gofte shode va hanuz doroste. | そのとおり。七百五十年前{ななひゃくごじゅうねんまえ}に語{かた}られて、今{いま}でも真実{しんじつ}です。
+T: می‌خوام حفظش کنم و برای مادرم بخونم. | mikhām hefzesh konam va barā-ye mādaram bekhunam. | 暗記{あんき}して、母{はは}に読{よ}んであげたいです。
+Q: آفرین. ایرانی‌ها از مدرسه این شعر رو از بر می‌کنن. | āfarin. irāni-hā az madrese in she'r ro az bar mikonan. | すばらしい。イラン人{じん}は学校{がっこう}でこの詩{し}を暗記{あんき}するんですよ。
+! 4 «بنی‌آدم» ⟪بنی‌آدم|bani-ādam⟫（アダムの子{こ}ら＝人類{じんるい}）はアラビア語{ご}から来{き}た言葉{ことば}です。この詩{し}は国連{こくれん}本部{ほんぶ}にかかげられている、と広{ひろ}く紹介{しょうかい}されています。
+! 8 «به درد آورد» 詩{し}では韻律{いんりつ}のために語順{ごじゅん}が入{い}れかわります。散文{さんぶん}の語順{ごじゅん}に直{なお}すと意味{いみ}がとりやすくなります（14行目{ぎょうめ}）。
+
+= fa74
+roles: B=ir_boss T=jp_work
+@ 会社{かいしゃ}、報告書{ほうこくしょ}の書{か}き直{なお}し
+B: آقای ساتو، گزارش‌تون خوبه، ولی خیلی محاوره‌ایه. | āghā-ye sāto, gozāresh-etun khube, vali kheyli mohāvere'iye. | 佐藤{さとう}さん、報告書{ほうこくしょ}はいいんですが、話{はな}し言葉{ことば}すぎます。
+T: کجاش؟ | kojāsh? | どこがですか。
+B: نوشتین «جلسه رو داشتیم». باید بنویسین «جلسه برگزار شد». | neveshtin «jalase ro dāshtim». bāyad benevisin «jalase bargozār shod». | 「会議{かいぎ}をやりました」と書{か}いていますね。「会議{かいぎ}が開催{かいさい}された」と書{か}かないと。
+T: و «بررسی کردیم»؟ | va «barresi kardim»? | では「検討{けんとう}しました」は？
+B: بنویسین «بررسی‌های لازم انجام شد». | benevisin «barresi-hā-ye lāzem anjām shod». | 「必要{ひつよう}な検討{けんとう}が行{おこな}われた」と書{か}いてください。
+T: چرا «انجام شد»؟ «بررسی شد» کافی نیست؟ | cherā «anjām shod»? «barresi shod» kāfi nist? | どうして「アンジャーム・ショド」なんですか。「バッレスィー・ショド」ではだめですか。
+B: هر دو درسته، ولی نوشته‌ی اداری اسم رو جلو میاره: «بررسی» اسمه، «انجام شد» فعل کمکی. | har do doroste, vali neveshte-ye edāri esm ro jelo miyāre: «barresi» esme, «anjām shod» fe'l-e komaki. | どちらも正{ただ}しいですが、公用文{こうようぶん}は名詞{めいし}を前{まえ}に出{だ}すんです：「バッレスィー」が名詞{めいし}で、「アンジャーム・ショド」は補助{ほじょ}の動詞{どうし}。
+T: مثل ژاپنی که می‌گیم «کنتو او اوکوناتا». | mesl-e zhāponi ke migim «kento o okonātā». | 日本{にほん}語で「検討{けんとう}を行{おこな}った」と言{い}うのと同{おな}じですね。
+B: دقیقاً همون. «صورت گرفت» هم مثل «انجام شد»ـه. | daghighan hamun. «surat gereft» ham mesl-e «anjām shod»-e. | まさにそれです。「スーラト・ゲレフト」も「アンジャーム・ショド」と同{おな}じです。
+T: پس: «مذاکره با شرکت پارس صورت گرفت». | pas: «mozākere bā sherkat-e pārs surat gereft». | では「パールス社{しゃ}との交渉{こうしょう}が行{おこな}われた」。
+B: عالیه. «حضور داشتن» رو هم یاد بگیرین: «مدیر فروش در جلسه حضور داشت». | āliye. «hozur dāshtan» ro ham yād begirin: «modir-e forush dar jalase hozur dāsht». | すばらしい。「ホズール・ダーシュタン」も覚{おぼ}えてください：「営業部長{えいぎょうぶちょう}が会議{かいぎ}に出席{しゅっせき}した」。
+T: یعنی «مدیر فروش هم بود». | ya'ni «modir-e forush ham bud». | つまり「営業部長{えいぎょうぶちょう}もいた」ですね。
+B: آره. ولی تو جلسه این‌طوری حرف نزنین‌ها! خیلی خشک می‌شه. | āre. vali tu jalase in-tori harf nazanin-hā! kheyli khoshk mishe. | ええ。でも会議{かいぎ}でそんなふうに話{はな}さないでくださいね！すごく堅苦{かたくる}しくなりますから。
+T: یعنی تو حرف زدن بگم «با پارس حرف زدیم»؟ | ya'ni tu harf zadan begam «bā pārs harf zadim»? | 話{はな}すときは「パールスと話{はな}しました」でいいんですね？
+B: دقیقاً. موضوع گزارش هم بنویسین: «موضوع: نتایج مذاکره». | daghighan. mowzu'-e gozāresh ham benevisin: «mowzu': natāyej-e mozākere». | そのとおり。報告書{ほうこくしょ}の件名{けんめい}も書{か}いてください：「件名{けんめい}：交渉{こうしょう}の結果{けっか}」。
+T: چشم، تا ظهر نسخه‌ی جدید رو می‌فرستم. | cheshm, tā zohr noskhe-ye jadid ro miferestam. | 承知{しょうち}しました、お昼{ひる}までに新{あたら}しい版{はん}をお送{おく}りします。
+B: ممنون. داری حرفه‌ای می‌شی! | mamnun. dāri herfe'i mishi! | ありがとう。プロになってきましたね！
+! 3 «برگزار شد» 公用文{こうようぶん}では「〜した（私{わたし}たちが）」より受{う}け身{み}・名詞{めいし}中心{ちゅうしん}：⟪جلسه برگزار شد|jalase bargozār shod⟫（会議{かいぎ}が開催{かいさい}された）。
+! 9 «صورت گرفت» ⟪انجام شد|anjām shod⟫ ⟪صورت گرفت|surat gereft⟫ は、日本{にほん}語の「〜が行{おこな}われた」にあたる、かたい補助{ほじょ}動詞{どうし}です。
+
+= fa75
+roles: F=ir_friend T=jp_stu
+@ 合格発表{ごうかくはっぴょう}の日{ひ}、大学{だいがく}の中庭{なかにわ}
+F: هاروکا، نتیجه‌ی کنکور ارشد اومد. من قبول نشدم. | hārukā, natije-ye konkur-e arshad umad. man ghabul nashodam. | ハルカ、修士{しゅうし}の入試{にゅうし}の結果{けっか}が出{で}た。落{お}ちちゃった。
+T: وای، متأسفم. | vāy, mota'assefam. | ああ、残念{ざんねん}だったね。
+F: اگه بیشتر درس خونده بودم، قبول می‌شدم. | age bishtar dars khunde budam, ghabul mishodam. | もっと勉強{べんきょう}していたら、受{う}かっていたのに。
+T: تو خیلی درس خوندی! | to kheyli dars khundi! | すごく勉強{べんきょう}してたじゃない！
+F: نه، شبا فیلم می‌دیدم. کاش زودتر شروع کرده بودم. | na, shabā film mididam. kāsh zudtar shoru' karde budam. | ううん、夜{よる}は映画{えいが}を見{み}てた。もっと早{はや}く始{はじ}めていればよかった。
+T: منم پارسال همین حس رو داشتم. اگه اون موقع فارسی رو جدی گرفته بودم، الان بهتر حرف می‌زدم. | manam pārsāl hamin hes ro dāshtam. age un moghe' fārsi ro jeddi gerefte budam, alān behtar harf mizadam. | 私{わたし}も去年{きょねん}同{おな}じ気持{きも}ちだった。あのときペルシア語{ご}をまじめにやっていたら、今{いま}もっと上手{じょうず}に話{はな}せていたのに。
+F: ولی تو الان خیلی خوب حرف می‌زنی! | vali to alān kheyli khub harf mizani! | でも、今{いま}すごく上手{じょうず}に話{はな}してるよ！
+T: مرسی. منظورم اینه که پشیمونی فایده نداره. | mersi. manzuram ine ke pashimuni fāyede nadāre. | ありがとう。言{い}いたいのは、後悔{こうかい}してもしかたないってこと。
+F: راست می‌گی. ولی اگه قبول شده بودم، الان تو تهران می‌موندم. | rāst migi. vali age ghabul shode budam, alān tu tehrān mimundam. | そうだね。でも受{う}かっていたら、テヘランに残{のこ}れたのに。
+T: یعنی باید برگردی شهرتون؟ | ya'ni bāyad bargardi shahretun? | 地元{じもと}に帰{かえ}らなきゃいけないの？
+F: آره، برمی‌گردم مشهد. سال دیگه دوباره امتحان می‌دم. | āre, barmigardam mashhad. sāl-e dige dobāre emtehān midam. | うん、マシュハドに帰{かえ}る。来年{らいねん}もう一度{いちど}受{う}ける。
+T: اگه می‌دونستم، زودتر بهت کمک می‌کردم. | age midunestam, zudtar behet komak mikardam. | わかっていたら、もっと早{はや}く手伝{てつだ}ったのに。
+F: تو که تقصیری نداری. | to ke taghsiri nadāri. | あなたのせいじゃないよ。
+T: سال دیگه هر هفته با هم درس می‌خونیم، آنلاین. | sāl-e dige har hafte bā ham dars mikhunim, ānlāyn. | 来年{らいねん}は毎週{まいしゅう}いっしょに勉強{べんきょう}しよう、オンラインで。
+F: قول؟ | ghol? | 約束{やくそく}？
+T: قول! این‌بار پشیمون نمی‌شیم. | ghol! in-bār pashimun nemishim. | 約束{やくそく}！今度{こんど}は後悔{こうかい}しない。
+! 3 «اگه بیشتر درس خونده بودم» 過去{かこ}の事実{じじつ}に反{はん}する仮定{かてい}は ⟪اگه|age⟫＋過去完了{かこかんりょう}：⟪اگه بیشتر درس خونده بودم|age bishtar dars khunde budam⟫（もっと勉強{べんきょう}していたら）。
+! 5 «کاش» ⟪کاش|kāsh⟫＋過去完了{かこかんりょう}は、過去{かこ}への後悔{こうかい}「〜していればよかった」：⟪کاش زودتر شروع کرده بودم|kāsh zudtar shoru' karde budam⟫。
+
+= fa76
+roles: C=ir_boss T=jp_work K=ir_colleague
+@ テヘランの取引先{とりひきさき}の会議室{かいぎしつ}
+C: خیلی خوش اومدین آقای ساتو. چای میل دارین؟ | kheyli khosh umadin āghā-ye sāto. chāy meyl dārin? | 佐藤{さとう}さん、ようこそ。お茶{ちゃ}はいかがですか。
+T: ممنون، لطف دارین. | mamnun, lotf dārin. | ありがとうございます、ご親切{しんせつ}に。
+C: خب، پیشنهادتون رو خوندیم. قیمت‌ها یه کم بالاست. | khob, pishnahādetun ro khundim. gheymat-hā ye kam bālāst. | さて、ご提案{ていあん}を拝見{はいけん}しました。価格{かかく}が少{すこ}し高{たか}めですね。
+T: کیفیت محصولات ما خیلی بالاست، ولی می‌تونیم صحبت کنیم. | keyfiyat-e mahsulāt-e mā kheyli bālāst, vali mitunim sohbat konim. | 弊社{へいしゃ}の製品{せいひん}は品質{ひんしつ}がとても高{たか}いのですが、ご相談{そうだん}には応{おう}じられます。
+K: اگه سفارش رو دو برابر کنیم، چقدر تخفیف می‌دین؟ | age sefāresh ro do barābar konim, cheghadr takhfif midin? | 注文{ちゅうもん}を二倍{にばい}にしたら、どれくらい値引{ねび}きしていただけますか。
+T: پیشنهاد می‌کنم ده درصد تخفیف بدیم. | pishnahād mikonam dah darsad takhfif bedim. | 一割{いちわり}の値引{ねび}きをご提案{ていあん}します。
+C: ده درصد کمه. پونزده درصد چطوره؟ | dah darsad kame. punzdah darsad chetore? | 一割{いちわり}では少{すく}ないですね。十五{じゅうご}パーセントはどうでしょう。
+T: پونزده سخته. ولی اگه پیش‌پرداخت سی درصد باشه، می‌تونیم دوازده درصد بدیم. | punzdah sakhte. vali age pish-pardākht si darsad bāshe, mitunim davāzdah darsad bedim. | 十五{じゅうご}は厳{きび}しいです。でも前払{まえばら}いが三割{さんわり}なら、十二{じゅうに}パーセントにできます。
+K: زمان تحویل چی؟ | zamān-e tahvil chi? | 納期{のうき}はどうですか。
+T: سه ماه بعد از امضای قرارداد. | se māh ba'd az emzā-ye gharārdād. | 契約書{けいやくしょ}の署名{しょめい}から三{さん}か月{げつ}後{ご}です。
+C: دو ماه نمی‌شه؟ | do māh nemishe? | 二{に}か月{げつ}にはなりませんか。
+T: بهتره قول ندیم که نتونیم عمل کنیم. ولی سعی می‌کنیم زودتر برسونیم. | behtare ghol nadim ke natunim amal konim. vali sa'y mikonim zudtar berasunim. | 守{まも}れない約束{やくそく}はしないほうがいいと思{おも}います。でも早{はや}めにお届{とど}けできるよう努{つと}めます。
+C: صداقتتون رو دوست دارم. با دوازده درصد موافقیم. | sedāghatetun ro dust dāram. bā davāzdah darsad movāfeghim. | 誠実{せいじつ}なところが気{き}に入{い}りました。十二{じゅうに}パーセントで合意{ごうい}します。
+T: عالیه. پیش‌نویس قرارداد رو تا فردا می‌فرستم. | āliye. pish-nevis-e gharārdād ro tā fardā miferestam. | ありがとうございます。契約書{けいやくしょ}の案{あん}を明日{あした}までにお送{おく}りします。
+K: لطفاً شرایط پرداخت رو هم دقیق بنویسین. | lotfan sharāyet-e pardākht ro ham daghigh benevisin. | 支払{しはら}い条件{じょうけん}も正確{せいかく}に書{か}いてください。
+T: حتماً. امیدوارم همکاری طولانی داشته باشیم. | hatman. omidvāram hamkāri-ye tulāni dāshte bāshim. | もちろんです。長{なが}いお付{つ}き合{あ}いになることを願{ねが}っています。
+C: ان‌شاءالله. حالا بفرمایین ناهار، مهمون ما هستین. | enshāallah. hālā befarmāyin nāhār, mehmun-e mā hastin. | そうなるといいですね。さあ、昼食{ちゅうしょく}へどうぞ、私{わたし}たちのおごりです。
+! 6 «پیشنهاد می‌کنم» ⟪پیشنهاد می‌کنم|pishnahād mikonam⟫（〜を提案{ていあん}します）のあとの動詞{どうし}は接続法{せつぞくほう}：⟪تخفیف بدیم|takhfif bedim⟫。
+! 17 «مهمون ما هستین» 商談{しょうだん}のあとの食事{しょくじ}もタアーロフの場{ば}。招待{しょうたい}は一度{いちど}遠慮{えんりょ}してから受{う}けるのが自然{しぜん}です。
