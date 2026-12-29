@@ -31,7 +31,14 @@ class EncyBodies {
     return out;
   }
 
+  static int _rev = -1;
+
   static Future<List<Map<String, dynamic>>> of(String id) async {
+    // a server update merged while the app runs (LearnPacks.revision) is read on the next article, no restart
+    if (_rev != LearnPacks.revision.value) {
+      _rev = LearnPacks.revision.value;
+      _all = null;
+    }
     final all = await (_all ??= _load());
     return all[id] ?? const [];
   }
@@ -42,6 +49,7 @@ class EncyBodies {
   @visibleForTesting
   static void reset() {
     _all = null;
+    _rev = -1;
     loaderOverride = null;
   }
 }

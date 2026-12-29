@@ -297,6 +297,30 @@ class PackManager extends ChangeNotifier {
     return failed;
   }
 
+  /// Makes a just-downloaded pack the one in use, so the user hears / sees it at once (no restart, no hunting in
+  /// settings): a Persian offline voice becomes the Persian engine with that voice, the Japanese offline voice turns
+  /// the on-device engine on. Mecari and Irodori need nothing (readings appear on the next sentence; the Irodori
+  /// clips are read when the dialogue plays). Returns false when there is nothing to switch.
+  Future<bool> useNow(DownloadPack p, {FaVoicePrefs? fa, Future<void> Function(bool on)? setOnDevice}) async {
+    if (!isInstalled(p.id)) return false;
+    for (final f in p.files) {
+      if (f.kind == PackFileKind.piperFa) {
+        final prefs = fa ?? await FaVoicePrefs.load();
+        prefs.piperVoice = f.name;
+        prefs.engine = FaEngine.piper;
+        return true;
+      }
+      if (f.kind == PackFileKind.vvm && setOnDevice != null) {
+        await setOnDevice(true);
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// True when [useNow] has something to switch for [p].
+  bool canUseNow(DownloadPack p) => p.files.any((f) => f.kind == PackFileKind.piperFa || f.kind == PackFileKind.vvm);
+
   Future<void> remove(DownloadPack p) async {
     for (final f in p.files) {
       await backend.remove(f);

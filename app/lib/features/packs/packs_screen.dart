@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
 import '../../audio/packs.dart';
+import '../../audio/voice_service.dart';
 import '../../core/connectivity/connectivity_service.dart' show guardedConnectivity;
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/mode/app_side.dart';
@@ -72,7 +73,31 @@ class _PacksScreenState extends State<PacksScreen> {
       await _m.install(p);
     } catch (e) {
       _err(e);
+      return;
     }
+    if (mounted && _m.isInstalled(p.id)) _installedNote(p);
+  }
+
+  /// After a download: the pack works right away; for a voice, one tap makes it the voice in use.
+  void _installedNote(DownloadPack p) {
+    final canUse = _m.canUseNow(p);
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(
+      key: const Key('pack-installed-note'),
+      duration: const Duration(seconds: 8),
+      content: Text(canUse
+          ? tr('«${p.titleFa}» نصب شد و همین الان قابل استفاده است.', '「${p.titleFa}」を入れました。すぐ使えます。')
+          : tr('«${p.titleFa}» نصب شد و همین الان کار می‌کند (بدون بستن برنامه).', '「${p.titleFa}」を入れました。アプリを閉じなくても、もう使えます。')),
+      action: canUse
+          ? SnackBarAction(
+              key: const Key('pack-use-now'),
+              label: tr('استفاده کن', '使う'),
+              onPressed: () => unawaited(_m.useNow(p, setOnDevice: (on) async {
+                final vs = VoiceService.maybe;
+                if (vs != null) await vs.prefs.setOnDevice(on);
+              })),
+            )
+          : null,
+    ));
   }
 
   Future<void> _installAll() async {
