@@ -25,6 +25,7 @@ import 'package:record/record.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../app/theme.dart';
+import '../../audio/media_controls.dart';
 import '../../audio/speech_input.dart';
 import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
@@ -204,8 +205,23 @@ class _ConversationScreenState extends State<ConversationScreen> {
   @override
   void dispose() {
     VoiceService.freeOnlyScope--;
+    VoiceQueue.I.clear(this);
     _scroll.dispose();
     super.dispose();
+  }
+
+  /// The mini-player's «next sentence»: the loaded turns' Japanese lines, oldest first (updated after a frame
+  /// whenever the loaded turns change, never during build).
+  String _queued = '';
+  void _syncQueue(List<ConvTurn> turns) {
+    final ja = [for (final t in turns) if (t.ja.trim().isNotEmpty) t.ja];
+    final sig = '${ja.length}:${ja.isEmpty ? '' : ja.last}';
+    if (sig == _queued) return;
+    _queued = sig;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      VoiceQueue.I.set(this, ja, [for (final j in ja) () => SpeakRequest(j)]);
+    });
   }
 
   /// Follows the newest message in the chat (the list is reversed: the newest is at offset 0).
@@ -574,6 +590,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
   Widget _chatView() {
     final turns = _turns;
+    _syncQueue(turns);
     final w = _win;
     final thinking = _busy && _pendingMine != null;
     final empty = turns.isEmpty && !(w?.hasOlder ?? false);
