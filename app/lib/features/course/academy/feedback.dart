@@ -45,7 +45,11 @@ class PackIndex {
   static PackIndex of(CoursePack p) => _cache[p] ??= PackIndex(p);
 }
 
-String _q(String s, bool fa) => fa ? '«$s»' : '「$s」';
+/// Quoted, without the quoted line's own final full stop (the outer sentence adds its own).
+String _q(String s, bool fa) {
+  final t = s.trim().replaceFirst(RegExp(r'[.。．]$'), '');
+  return fa ? '«$t»' : '「$t」';
+}
 
 FeedbackInfo feedbackFor(Exercise e, {required bool ok, String? picked, required CoursePack pack}) {
   final fa = pack.ja; // Persian-speaker side

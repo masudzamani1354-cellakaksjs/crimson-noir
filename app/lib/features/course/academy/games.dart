@@ -703,7 +703,7 @@ class _DailyQuestScreenState extends State<DailyQuestScreen> {
       ];
     } catch (_) {}
     final lessons = learnedLessons(widget.pack, _passed(widget.side), maxAge: widget.maxAge);
-    final fill = [for (final l in lessons) for (final w in l.words) QuestWord(front: w.text, reading: w.kana, latin: w.latin, meaning: plainRuby(w.meaning), saved: false)];
+    final fill = [for (final l in lessons) for (final w in l.words) QuestWord(front: w.text, reading: w.kana, latin: w.latin, meaning: w.meaning, saved: false)];
     if (!mounted) return;
     setState(() {
       _savedCount = saved.length;

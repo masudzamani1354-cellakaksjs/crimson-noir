@@ -92,4 +92,14 @@ void main() {
       expect(_x(p, '.'), lessThan(_x(p, 'ل'))); // the sentence period is at the RTL end
     });
   });
+
+  test('digits glued to a Latin code stay with it in a Persian line: N5, N5-01 (not 5N)', () {
+    final a = bidiIsolate('خط N5', base: TextDirection.rtl);
+    expect(a, 'خط ${kLRI}N5$kPDI');
+    final b = bidiIsolate('مقدماتی (حدود N5)', base: TextDirection.rtl);
+    expect(b, contains('${kLRI}N5$kPDI'));
+    expect(bidiIsolate('درس N5-01 را', base: TextDirection.rtl), contains('${kLRI}N5-01$kPDI'));
+    // a number after a space is still its own (neutral) run
+    expect(bidiIsolate('mp3 ۱۲', base: TextDirection.rtl), startsWith('${kLRI}mp3$kPDI'));
+  });
 }

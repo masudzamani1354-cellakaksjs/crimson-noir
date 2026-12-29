@@ -37,6 +37,8 @@ bool _ltr(int r) =>
     (r >= 0xf900 && r <= 0xfaff) ||
     r == 0x3005; // 々
 
+bool _digit(int r) => (r >= 0x30 && r <= 0x39) || (r >= 0x6f0 && r <= 0x6f9) || (r >= 0x660 && r <= 0x669);
+
 /// Characters that may sit INSIDE a run without ending it (spaces, joiners, digits, in-word punctuation).
 bool _inner(int r, bool rtlRun) {
   if (r == 0x20 || r == 0x200c || r == 0x200d || r == 0xa0) return true; // space, ZWNJ, ZWJ, nbsp
@@ -63,6 +65,8 @@ String bidiIsolate(String s, {required TextDirection base}) {
     var j = i, lastStrong = i;
     while (j < rs.length && (starts(rs[j]) || (otherIsRtl && rs[j] >= 0x64b && rs[j] <= 0x652) || _inner(rs[j], otherIsRtl))) {
       if (starts(rs[j]) || (otherIsRtl && rs[j] >= 0x64b && rs[j] <= 0x652)) lastStrong = j;
+      // digits glued to the run's last letter are part of the word: «N5», «N5-01», «MP3», «درس۵» (not «5N»)
+      if (_digit(rs[j]) && (j == lastStrong + 1 || (j == lastStrong + 2 && rs[j - 1] == 0x2d))) lastStrong = j;
       j++;
     }
     // A Persian sentence's own full stop / exclamation mark (ASCII; Japanese text uses 。！) belongs to the Persian
