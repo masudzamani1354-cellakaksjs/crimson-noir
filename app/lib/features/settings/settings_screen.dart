@@ -255,7 +255,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         icon: _testing
                             ? const CNLoader(size: 12)
                             : const Icon(Icons.network_check_rounded, size: 18),
-                        label: Text(tr('آزمایش اتصال', '接続テスト')),
+                        style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12)),
+                        label: _oneLine(tr('آزمایش اتصال', '接続テスト')),
                       ),
                     ),
                     const SizedBox(width: 10),
@@ -263,7 +264,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       child: FilledButton.icon(
                         onPressed: _openSetup,
                         icon: const Icon(Icons.key_rounded, size: 18),
-                        label: Text(tr('راه‌اندازی یک‌باره', 'かんたん初期設定')),
+                        style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12)),
+                        label: _oneLine(tr('راه‌اندازی یک‌باره', 'かんたん初期設定')),
                       ),
                     ),
                   ],
@@ -668,3 +670,8 @@ class _About extends StatelessWidget {
     );
   }
 }
+
+/// A button label that stays on one line: shrinks to fit a narrow half-width button (phone, large text) instead of
+/// wrapping «راه‌اندازی یک‌باره» onto two lines.
+/// (The .icon buttons already wrap the label in a Flexible, so the FittedBox gets the width that is left.)
+Widget _oneLine(String text) => FittedBox(fit: BoxFit.scaleDown, child: Text(text, maxLines: 1, softWrap: false));
