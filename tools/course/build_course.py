@@ -19,7 +19,7 @@ from finglish_check import check as fcheck  # noqa: E402
 
 OUT = ROOT / 'app/assets/content'
 IMAGES = json.loads((ROOT / 'data/course/images.json').read_text()) if (ROOT / 'data/course/images.json').exists() else {}
-VERSION = 1
+VERSION = 2
 UPDATED = '2026-12-29'
 INLINE_JA = re.compile(r'⟦([^⟧]+)⟧')
 INLINE_FA = re.compile(r'⟪([^|⟫]+)\|([^⟫]+)⟫')
