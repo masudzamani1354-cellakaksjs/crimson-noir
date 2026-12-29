@@ -1,0 +1,1155 @@
+{
+"fa65": {
+"roles": {
+"E": "ir_editor",
+"T": "jp_res_writer"
+},
+"scenes": [
+"出版社{しゅっぱんしゃ}の編集室{へんしゅうしつ}"
+],
+"lines": [
+{
+"who": "E",
+"scene": 0,
+"fa": "خانم یوکی، ترجمه‌ی داستانتون رو خوندم. خیلی خوب بود، فقط یه مشکل داره.",
+"lat": "khānom yuki, tarjome-ye dāstānetun ro khundam. kheyli khub bud, faghat ye moshkel dāre.",
+"m": "ユキさん、あなたの小説{しょうせつ}の翻訳{ほんやく}を読{よ}みました。とてもよかったです、ただ一{ひと}つ問題{もんだい}があります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:7"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چه مشکلی؟",
+"lat": "che moshkeli?",
+"m": "どんな問題{もんだい}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:8"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "گفتگوها رو کتابی نوشتین، ولی راوی رو محاوره‌ای. باید برعکس باشه.",
+"lat": "goftogu-hā ro ketābi neveshtin, vali rāvi ro mohāvere'i. bāyad bar-aks bāshe.",
+"m": "会話{かいわ}を書{か}き言葉{ことば}で、地{じ}の文{ぶん}を話{はな}し言葉{ことば}で書{か}いています。逆{ぎゃく}にしないと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یعنی شخصیت‌ها باید بگن «می‌رم خونه»، نه «به خانه می‌روم»؟",
+"lat": "ya'ni shakhsiyat-hā bāyad began «miram khune», na «be khāne miravam»?",
+"m": "登場人物{とうじょうじんぶつ}は「ミーラム・フーネ」と言{い}って、「ベ・ハーネ・ミーラヴァム」とは言{い}わない、ということですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:10"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "دقیقاً. ولی تو روایت بنویسین «او به خانه رفت».",
+"lat": "daghighan. vali tu revāyat benevisin «u be khāne raft».",
+"m": "そのとおり。でも地{じ}の文{ぶん}には「彼{かれ}は家{いえ}に帰{かえ}った（書{か}き言葉{ことば}）」と書{か}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:11"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اینجا نوشتم «اونا رفته بودن خونه».",
+"lat": "injā neveshtam «unā rafte budan khune».",
+"m": "ここには「ウーナー・ラフテ・ブーダン・フーネ」と書{か}きました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:12"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "این تو روایت درست نیست. بنویسین «آن‌ها به خانه رفته بودند».",
+"lat": "in tu revāyat dorost nist. benevisin «ān-hā be khāne rafte budand».",
+"m": "それは地{じ}の文{ぶん}では正{ただ}しくありません。「アーンハー・ベ・ハーネ・ラフテ・ブーダンド」と書{か}いてください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:13"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "و تو گفتگو؟",
+"lat": "va tu goftogu?",
+"m": "では会話{かいわ}では？",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:14"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "تو گفتگو همون «اونا رفته بودن خونه» عالیه.",
+"lat": "tu goftogu hamun «unā rafte budan khune» āliye.",
+"m": "会話{かいわ}なら、その「ウーナー・ラフテ・ブーダン・フーネ」が最高{さいこう}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:15"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یه جا هم دو تا رو قاطی کردم: «من نمی‌دانم کجا میره».",
+"lat": "ye jā ham do tā ro ghāti kardam: «man nemidānam kojā mire».",
+"m": "一{いっ}か所{しょ}、二{ふた}つを混{ま}ぜてしまったところもあります：「マン・ネミーダーナム・コジャー・ミーレ」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:16"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "آره، این بدترینه. یا «نمی‌دونم کجا می‌ره» یا «نمی‌دانم کجا می‌رود».",
+"lat": "āre, in badtarine. yā «nemidunam kojā mire» yā «nemidānam kojā miravad».",
+"m": "ええ、それがいちばんよくない。「ネミードゥーナム・コジャー・ミーレ」か「ネミーダーナム・コジャー・ミーラヴァド」のどちらかです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:17"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس هیچ‌وقت تو یه جمله قاطی نکنم.",
+"lat": "pas hich-vaght tu ye jomle ghāti nakonam.",
+"m": "じゃあ、一{ひと}つの文{ぶん}の中{なか}では決{けっ}して混{ま}ぜないこと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:18"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "آفرین. ایرانی‌ها هم گاهی اشتباه می‌کنن، ولی ویراستار نباید!",
+"lat": "āfarin. irāni-hā ham gāhi eshtebāh mikonan, vali virāstār nabāyad!",
+"m": "そのとおり。イラン人{じん}もときどきまちがえますが、編集者{へんしゅうしゃ}はだめです！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:19"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "نوشتن محاوره‌ای سخته؛ املاش استاندارد نداره.",
+"lat": "neveshtan-e mohāvere'i sakhte; emlāsh estāndārd nadāre.",
+"m": "話{はな}し言葉{ことば}を書{か}くのは難{むずか}しいですね。つづりに標準{ひょうじゅん}がないから。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:20"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "درسته. ما «می‌ره» رو با نیم‌فاصله می‌نویسیم، بعضیا سرهم. مهم اینه که یکدست باشه.",
+"lat": "doroste. mā «mire» ro bā nim-fāsele minevisim, ba'ziyā sar-ham. mohem ine ke yekdast bāshe.",
+"m": "そうですね。うちは「ミーレ」を半角{はんかく}スペースで区切{くぎ}って書{か}き、つなげて書{か}く人{ひと}もいます。大事{だいじ}なのは統一{とういつ}することです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:21"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "باشه، تا فردا همه رو یکدست می‌کنم.",
+"lat": "bāshe, tā fardā hame ro yekdast mikonam.",
+"m": "わかりました、明日{あした}までに全部{ぜんぶ}統一{とういつ}します。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:22"
+},
+{
+"who": "E",
+"scene": 0,
+"fa": "دستتون درد نکنه. کار شما واقعاً حرفه‌ایه.",
+"lat": "dastetun dard nakone. kār-e shomā vāghe'an herfe'iye.",
+"m": "ありがとうございます。あなたの仕事{しごと}は本当{ほんとう}にプロですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:23"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "کتابی",
+"text": "⟪کتابی|ketābi⟫（書{か}き言葉{ことば}）と⟪محاوره‌ای|mohāvere'i⟫（話{はな}し言葉{ことば}）。小説{しょうせつ}では地{じ}の文{ぶん}は書{か}き言葉{ことば}、せりふは話{はな}し言葉{ことば}にするのがふつうです。",
+"where": "fa_p7_b2.txt:24"
+},
+{
+"line": 10,
+"frag": "قاطی کردم",
+"text": "一{ひと}つの文{ぶん}の中{なか}で⟪نمی‌دانم|nemidānam⟫（書{か}き言葉{ことば}）と⟪میره|mire⟫（話{はな}し言葉{ことば}）を混{ま}ぜるのは、いちばん不自然{ふしぜん}なまちがいです。",
+"where": "fa_p7_b2.txt:25"
+}
+]
+},
+"fa66": {
+"roles": {
+"P": "ir_prof",
+"T": "jp_stu"
+},
+"scenes": [
+"大学{だいがく}の研究室{けんきゅうしつ}、論文{ろんぶん}の相談{そうだん}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "استاد، تو این مقاله «اخبار» و «اشخاص» و «مسائل» زیاده. اینا جمعن؟",
+"lat": "ostād, tu in maghāle «akhbār» va «ashkhās» va «masā'el» ziyāde. inā jam'an?",
+"m": "先生{せんせい}、この論文{ろんぶん}には「アフバール」「アシュハース」「マサーエル」がたくさん出{で}てきます。これは複数形{ふくすうけい}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:30"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "بله، جمع مکسر عربیه. «خبر» می‌شه «اخبار»، «شخص» می‌شه «اشخاص».",
+"lat": "bale, jam'-e mokassar-e arabiye. «khabar» mishe «akhbār», «shakhs» mishe «ashkhās».",
+"m": "ええ、アラビア語{ご}式{しき}の不規則{ふきそく}複数{ふくすう}です。「ハバル」が「アフバール」、「シャフス」が「アシュハース」になります。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:31"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«مسائل» هم جمع «مسئله»ست؟",
+"lat": "«masā'el» ham jam'-e «mas'ale»-st?",
+"m": "「マサーエル」も「マスアレ」の複数形{ふくすうけい}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:32"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "آفرین. می‌تونین بگین «مسئله‌ها» هم، ولی تو مقاله «مسائل» رسمی‌تره.",
+"lat": "āfarin. mitunin begin «mas'ale-hā» ham, vali tu maghāle «masā'el» rasmi-tare.",
+"m": "そのとおり。「マスアレハー」とも言{い}えますが、論文{ろんぶん}では「マサーエル」のほうが正式{せいしき}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:33"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس تو حرف زدن «مسئله‌ها» بگم؟",
+"lat": "pas tu harf zadan «mas'ale-hā» begam?",
+"m": "じゃあ、話{はな}すときは「マスアレハー」と言{い}えばいいですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:34"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "آره، «ها» همیشه درسته. عربی فقط رسمی‌تر و کوتاه‌تره.",
+"lat": "āre, «hā» hamishe doroste. arabi faghat rasmi-tar o kutāh-tare.",
+"m": "ええ、「ハー」はいつでも正{ただ}しいです。アラビア語{ご}式{しき}はより正式{せいしき}で短{みじか}いだけです。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:35"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«اطلاعات» چی؟ اونم جمعه؟",
+"lat": "«ettelā'āt» chi? unam jam'e?",
+"m": "「エッテラーアート」は？それも複数形{ふくすうけい}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:36"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "آره، جمع «اطلاع». ولی امروز تقریباً همیشه به صورت جمع و به معنی «داده‌ها و خبرها» استفاده می‌شه.",
+"lat": "āre, jam'-e «ettelā'». vali emruz taghriban hamishe be surat-e jam' va be ma'ni-ye «dāde-hā va khabar-hā» estefāde mishe.",
+"m": "ええ、「エッテラーア」の複数形{ふくすうけい}です。でも今{いま}はほとんどいつも複数形{ふくすうけい}のまま「情報{じょうほう}」の意味{いみ}で使{つか}われます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:37"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "و «امکانات»؟",
+"lat": "va «emkānāt»?",
+"m": "では「エムカーナート」は？",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:38"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "«امکانات» یعنی تسهیلات، مثلاً «امکانات دانشگاه خوبه».",
+"lat": "«emkānāt» ya'ni tas'hilāt, masalan «emkānāt-e dāneshgāh khube».",
+"m": "「エムカーナート」は設備{せつび}のことです。たとえば「大学{だいがく}の設備{せつび}がいい」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:39"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یه سؤال: تو دیکشنری «اشخاص» رو پیدا نکردم.",
+"lat": "ye so'āl: tu dikshenari «ashkhās» ro peydā nakardam.",
+"m": "質問{しつもん}です：辞書{じしょ}で「アシュハース」が見{み}つかりませんでした。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:40"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "چون دیکشنری‌ها مفرد رو میارن. باید «شخص» رو پیدا کنین.",
+"lat": "chon dikshenari-hā mofrad ro miyāran. bāyad «shakhs» ro peydā konin.",
+"m": "辞書{じしょ}は単数形{たんすうけい}をのせているからです。「シャフス」を引{ひ}かないと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:41"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "از کجا بفهمم مفردش چیه؟",
+"lat": "az kojā befahmam mofradesh chiye?",
+"m": "単数形{たんすうけい}がどうやってわかりますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:42"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "وزن‌ها رو یاد بگیرین. «افعال» یه وزن معروفه: «اخبار»، «اشخاص»، «افکار».",
+"lat": "vazn-hā ro yād begirin. «af'āl» ye vazn-e ma'rufe: «akhbār», «ashkhās», «afkār».",
+"m": "型{かた}を覚{おぼ}えてください。「アフアール」は有名{ゆうめい}な型{かた}です：「アフバール」「アシュハース」「アフカール」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:43"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«افکار» هم یعنی «فکرها»!",
+"lat": "«afkār» ham ya'ni «fekr-hā»!",
+"m": "「アフカール」は「考{かんが}え（複数{ふくすう}）」ですね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:44"
+},
+{
+"who": "P",
+"scene": 0,
+"fa": "دقیقاً. شما دیگه استاد جمع مکسر شدین.",
+"lat": "daghighan. shomā dige ostād-e jam'-e mokassar shodin.",
+"m": "そのとおり。もう不規則{ふきそく}複数{ふくすう}の達人{たつじん}ですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:45"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، هنوز نه، ولی دارم یاد می‌گیرم.",
+"lat": "hā hā, hanuz na, vali dāram yād migiram.",
+"m": "あはは、まだまだですが、勉強中{べんきょうちゅう}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:46"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "جمع مکسر",
+"text": "アラビア語{ご}から来{き}た名詞{めいし}の多{おお}くは、形{かたち}が変{か}わる複数形{ふくすうけい}をもちます：⟪خبر|khabar⟫→⟪اخبار|akhbār⟫、⟪شخص|shakhs⟫→⟪اشخاص|ashkhās⟫。",
+"where": "fa_p7_b2.txt:47"
+},
+{
+"line": 12,
+"frag": "مفرد",
+"text": "辞書{じしょ}は単数形{たんすうけい}（⟪مفرد|mofrad⟫）でのせているので、アラビア語{ご}式{しき}の複数形{ふくすうけい}はもとの形{かたち}にもどして引{ひ}きます。",
+"where": "fa_p7_b2.txt:48"
+}
+]
+},
+"fa67": {
+"roles": {
+"R": "ir_teacher",
+"T": "jp_stu"
+},
+"scenes": [
+"語学学校{ごがくがっこう}、作文{さくぶん}の添削{てんさく}"
+],
+"lines": [
+{
+"who": "R",
+"scene": 0,
+"fa": "هاروکا، تو انشات نوشتی «دوست بودن ما خیلی مهمه». اسمش چی می‌شه؟",
+"lat": "hārukā, tu enshāt neveshti «dust budan-e mā kheyli mohemme». esmesh chi mishe?",
+"m": "ハルカ、作文{さくぶん}に「私{わたし}たちが友達{ともだち}であることはとても大事{だいじ}」と書{か}いたね。これを名詞{めいし}にすると？",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:53"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«دوستی»؟",
+"lat": "«dusti»?",
+"m": "「ドゥースティー」（友情{ゆうじょう}）ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:54"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "آفرین! «دوست» به اضافه‌ی «ی» می‌شه «دوستی».",
+"lat": "āfarin! «dust» be ezāfe-ye «i» mishe «dusti».",
+"m": "えらい！「ドゥースト」に「イー」をつけると「ドゥースティー」になる。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:55"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس «زنده» می‌شه «زنده‌ای»؟",
+"lat": "pas «zende» mishe «zende'i»?",
+"m": "じゃあ「ゼンデ（生{い}きている）」は「ゼンデイー」ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:56"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "نه، کلمه‌هایی که به «ه» تموم می‌شن، «گی» می‌گیرن: «زندگی».",
+"lat": "na, kalame-hāyi ke be «he» tamum mishan, «gi» migiran: «zendegi».",
+"m": "いいえ、「へ」で終{お}わる言葉{ことば}は「ギー」がつきます：「ゼンデギー」（人生{じんせい}）。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:57"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آهان. «خسته» هم می‌شه «خستگی»!",
+"lat": "āhān. «khaste» ham mishe «khastegi»!",
+"m": "なるほど。「ハステ（つかれた）」は「ハステギー（疲労{ひろう}）」！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:58"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "درسته. یه راه دیگه هم هست: ریشه‌ی فعل به اضافه‌ی «ش».",
+"lat": "doroste. ye rāh-e dige ham hast: rishe-ye fe'l be ezāfe-ye «esh».",
+"m": "そう。もう一{ひと}つ方法{ほうほう}があるよ：動詞{どうし}の語幹{ごかん}に「エシュ」をつける。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:59"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "مثل «دانش» از «دانستن»؟",
+"lat": "mesl-e «dānesh» az «dānestan»?",
+"m": "「ダーネシュ（知識{ちしき}）」が「ダーネスタン（知{し}る）」から来{く}るみたいに？",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:60"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "دقیقاً. «آموزش» از «آموختن»، «کوشش» از «کوشیدن».",
+"lat": "daghighan. «āmuzesh» az «āmukhtan», «kushesh» az «kushidan».",
+"m": "そのとおり。「アームーゼシュ（教育{きょういく}）」は「アームーフタン（学{まな}ぶ）」から、「クーシェシュ（努力{どりょく}）」は「クーシーダン（努力{どりょく}する）」から。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:61"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«آموختن» ریشه‌ش «آموز»ـه؟",
+"lat": "«āmukhtan» rishash «āmuz»-e?",
+"m": "「アームーフタン」の語幹{ごかん}は「アームーズ」ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:62"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "بله، ریشه‌ی حال. حالا این جمله رو با اسم بنویس: «ما خیلی کوشیدیم».",
+"lat": "bale, rishe-ye hāl. hālā in jomle ro bā esm benevis: «mā kheyli kushidim».",
+"m": "ええ、現在{げんざい}語幹{ごかん}ね。じゃあ、この文{ぶん}を名詞{めいし}で書{か}いて：「私{わたし}たちはとても努力{どりょく}した」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:63"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«کوشش ما خیلی زیاد بود.»",
+"lat": "«kushesh-e mā kheyli ziyād bud.»",
+"m": "「私{わたし}たちの努力{どりょく}はとても大{おお}きかった。」",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:64"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "عالی! این سبک تو نوشته‌های رسمی خیلی رایجه.",
+"lat": "āli! in sabk tu neveshte-hā-ye rasmi kheyli rāyeje.",
+"m": "すばらしい！この書{か}き方{かた}は正式{せいしき}な文章{ぶんしょう}でとてもよく使{つか}われるの。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:65"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تو ژاپنی هم «دوریوکو سورو» و «دوریوکو» همین‌طوره، فعل و اسم.",
+"lat": "tu zhāponi ham «doryoku suru» va «doryoku» hamin-tore, fe'l o esm.",
+"m": "日本語{にほんご}でも「努力{どりょく}する」と「努力{どりょく}」が、動詞{どうし}と名詞{めいし}で同{おな}じ関係{かんけい}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:66"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "جالبه! پس می‌دونی چرا مهمه.",
+"lat": "jālebe! pas miduni cherā mohemme.",
+"m": "おもしろい！じゃあ、なぜ大事{だいじ}かわかるね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:67"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«یادگیری» هم از «یاد گرفتن»ـه؟",
+"lat": "«yādgiri» ham az «yād gereftan»-e?",
+"m": "「ヤードギーリー（学習{がくしゅう}）」も「ヤード・ゲレフタン（覚{おぼ}える）」から？",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:68"
+},
+{
+"who": "R",
+"scene": 0,
+"fa": "آره، ریشه‌ی حال «گیر» به اضافه‌ی «ی». تو امروز یه عالمه یادگیری داشتی!",
+"lat": "āre, rishe-ye hāl «gir» be ezāfe-ye «i». to emruz ye āleme yādgiri dāshti!",
+"m": "ええ、現在{げんざい}語幹{ごかん}「ギール」に「イー」。今日{きょう}はたくさん学{まな}んだね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:69"
+}
+],
+"tips": [
+{
+"line": 5,
+"frag": "زندگی",
+"text": "⟪ه|he⟫（発音{はつおん}は-e）で終{お}わる形容詞{けいようし}は⟪-گی|-gi⟫で名詞{めいし}に：⟪زنده|zende⟫→⟪زندگی|zendegi⟫、⟪خسته|khaste⟫→⟪خستگی|khastegi⟫。",
+"where": "fa_p7_b2.txt:70"
+},
+{
+"line": 9,
+"frag": "آموزش",
+"text": "現在{げんざい}語幹{ごかん}＋⟪-ش|-esh⟫で動作{どうさ}の名詞{めいし}：⟪آموز|āmuz⟫→⟪آموزش|āmuzesh⟫（教育{きょういく}）、⟪کوش|kush⟫→⟪کوشش|kushesh⟫（努力{どりょく}）。",
+"where": "fa_p7_b2.txt:71"
+}
+]
+},
+"fa68": {
+"roles": {
+"H": "ir_host",
+"T": "jp_stu"
+},
+"scenes": [
+"ホストファミリーの居間{いま}、新聞{しんぶん}の見出{みだ}し"
+],
+"lines": [
+{
+"who": "H",
+"scene": 0,
+"fa": "این تیتر رو ببین: «افزایش قیمت بنزین از فردا».",
+"lat": "in titr ro bebin: «afzāyesh-e gheymat-e benzin az fardā».",
+"m": "この見出{みだ}しを見{み}て：「明日{あす}からガソリン価格{かかく}上昇{じょうしょう}」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:76"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "فعل نداره!",
+"lat": "fe'l nadāre!",
+"m": "動詞{どうし}がない！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:77"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آره، تیترها معمولاً فعل ندارن. اسم پشت اسم میاد.",
+"lat": "āre, titr-hā ma'mulan fe'l nadāran. esm posht-e esm miyād.",
+"m": "そう、見出{みだ}しにはふつう動詞{どうし}がないの。名詞{めいし}が続{つづ}くだけ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:78"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس از آخر به اول ترجمه کنم: «از فردا، قیمت بنزین افزایش پیدا می‌کنه».",
+"lat": "pas az ākhar be avval tarjome konam: «az fardā, gheymat-e benzin afzāyesh peydā mikone».",
+"m": "じゃあ後{うし}ろから訳{やく}せばいいんですね：「明日{あした}から、ガソリンの値段{ねだん}が上{あ}がる」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:79"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آفرین! این یکی: «دیدار وزیر خارجه با همتای ژاپنی».",
+"lat": "āfarin! in yeki: «didār-e vazir-e khāreje bā hamtā-ye zhāponi».",
+"m": "えらい！次{つぎ}はこれ：「外相{がいしょう}、日本{にほん}の外相{がいしょう}と会談{かいだん}」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:80"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«همتا» یعنی چی؟",
+"lat": "«hamtā» ya'ni chi?",
+"m": "「ハムター」ってどういう意味{いみ}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:81"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "یعنی کسی که همون مقام رو داره. وزیر خارجه‌ی ژاپن.",
+"lat": "ya'ni kasi ke hamun magham ro dāre. vazir-e khāreje-ye zhāpon.",
+"m": "同{おな}じ地位{ちい}の人{ひと}のこと。日本{にほん}の外務大臣{がいむだいじん}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:82"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس یعنی «وزیر خارجه با وزیر خارجه‌ی ژاپن دیدار کرد».",
+"lat": "pas ya'ni «vazir-e khāreje bā vazir-e khāreje-ye zhāpon didār kard».",
+"m": "じゃあ「外務大臣{がいむだいじん}が日本{にほん}の外務大臣{がいむだいじん}と会談{かいだん}した」ですね。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:83"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "دقیقاً. این یکی سخت‌تره: «کاهش بارش‌ها؛ نگرانی کشاورزان».",
+"lat": "daghighan. in yeki sakht-tare: «kāhesh-e bāresh-hā; negarāni-ye keshāvarzān».",
+"m": "そのとおり。これはもっと難{むずか}しいよ：「降水量{こうすいりょう}減少{げんしょう}、農家{のうか}に懸念{けねん}」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:84"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«بارش» از «باریدن»ـه؟ یعنی بارون و برف؟",
+"lat": "«bāresh» az «bāridan»-e? ya'ni bārun o barf?",
+"m": "「バーレシュ」は「バーリーダン（降{ふ}る）」から？雨{あめ}や雪{ゆき}のことですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:85"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "آره. «کشاورزان» هم یعنی کشاورزها، ولی با «ان» که رسمی‌تره.",
+"lat": "āre. «keshāvarzān» ham ya'ni keshāvarz-hā, vali bā «ān» ke rasmi-tare.",
+"m": "そう。「ケシャーヴァルザーン」は「農家{のうか}の人{ひと}たち」、でも「アーン」で作{つく}る複数形{ふくすうけい}でもっと正式{せいしき}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:86"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "پس: «بارش‌ها کم شده و کشاورزها نگرانن».",
+"lat": "pas: «bāresh-hā kam shode va keshāvarz-hā negarānan».",
+"m": "じゃあ「雨{あめ}や雪{ゆき}が減{へ}って、農家{のうか}の人{ひと}たちが心配{しんぱい}している」。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:87"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "عالی! اون نقطه‌ویرگول یعنی دو تا خبر به هم وصلن.",
+"lat": "āli! un noghte-virgul ya'ni do tā khabar be ham vaslan.",
+"m": "すばらしい！そのセミコロン（؛）は、二{ふた}つのニュースがつながっているという印{しるし}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:88"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "تیتر ژاپنی هم همین‌طوریه! فعل رو حذف می‌کنن.",
+"lat": "titr-e zhāponi ham hamin-toriye! fe'l ro hazf mikonan.",
+"m": "日本{にほん}の見出{みだ}しも同{おな}じです！動詞{どうし}を省{はぶ}きます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:89"
+},
+{
+"who": "H",
+"scene": 0,
+"fa": "پس تو برای خوندن روزنامه آماده‌ای. فردا خودت تیترها رو بخون!",
+"lat": "pas to barā-ye khundan-e ruznāme āmāde'i. fardā khodet titr-hā ro bekhun!",
+"m": "じゃあ新聞{しんぶん}を読{よ}む準備{じゅんび}はできたね。明日{あした}は自分{じぶん}で見出{みだ}しを読{よ}んで！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:90"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "چشم! هر روز یه تیتر ترجمه می‌کنم.",
+"lat": "cheshm! har ruz ye titr tarjome mikonam.",
+"m": "はい！毎日{まいにち}一{ひと}つ見出{みだ}しを訳{やく}します。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:91"
+}
+],
+"tips": [
+{
+"line": 1,
+"frag": "افزایش قیمت بنزین",
+"text": "見出{みだ}しは動詞{どうし}なしで名詞{めいし}がエザーフェでつながります：⟪افزایشِقیمتِبنزین|afzāyesh-egheymat-ebenzin⟫（ガソリン価格{かかく}の上昇{じょうしょう}）。うしろから訳{やく}すと自然{しぜん}な日本語{にほんご}になります。",
+"where": "fa_p7_b2.txt:92"
+},
+{
+"line": 5,
+"frag": "همتای",
+"text": "⟪همتا|hamtā⟫（同{おな}じ地位{ちい}の相手{あいて}）は外交{がいこう}ニュースでよく出{で}る言葉{ことば}です。",
+"where": "fa_p7_b2.txt:93"
+}
+]
+},
+"fa69": {
+"roles": {
+"A": "ir_anchor",
+"T": "jp_stu",
+"F": "ir_friend"
+},
+"scenes": [
+"ラジオのニュース、そのあと友達{ともだち}と確認{かくにん}"
+],
+"lines": [
+{
+"who": "A",
+"scene": 0,
+"fa": "شنوندگان عزیز، سلام. اخبار ساعت هشت را می‌شنوید.",
+"lat": "shenavandegān-e aziz, salām. akhbār-e sā'at-e hasht rā mishenavid.",
+"m": "リスナーの皆{みな}さん、こんにちは。八時{はちじ}のニュースをお伝{つた}えします。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:98"
+},
+{
+"who": "A",
+"scene": 0,
+"fa": "به گزارش خبرنگار ما، امروز دمای هوای تهران به سی و هشت درجه رسید.",
+"lat": "be gozāresh-e khabarnegār-e mā, emruz damā-ye havā-ye tehrān be si o hasht daraje resid.",
+"m": "記者{きしゃ}の報告{ほうこく}によりますと、今日{きょう}テヘランの気温{きおん}は三十八度{さんじゅうはちど}に達{たっ}しました。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:99"
+},
+{
+"who": "A",
+"scene": 0,
+"fa": "وضعیت ترافیک در بزرگراه‌های شمالی سنگین گزارش شده است.",
+"lat": "vaz'iyat-e terāfik dar bozorgrāh-hā-ye shomāli sangin gozāresh shode ast.",
+"m": "北部{ほくぶ}の高速道路{こうそくどうろ}では、交通{こうつう}が渋滞{じゅうたい}していると伝{つた}えられています。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:100"
+},
+{
+"who": "A",
+"scene": 0,
+"fa": "پرواز تهران به توکیو از هفته‌ی آینده هفته‌ای دو بار انجام خواهد شد.",
+"lat": "parvāz-e tehrān be tokiyo az hafte-ye āyande hafte'i do bār anjām khāhad shod.",
+"m": "テヘラン発{はつ}東京{とうきょう}行{ゆ}きの便{びん}は、来週{らいしゅう}から週{しゅう}二回{にかい}運航{うんこう}される予定{よてい}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:101"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "علی، اون عدد دما چند بود؟ خیلی تند گفت.",
+"lat": "ali, un adad-e damā chand bud? kheyli tond goft.",
+"m": "アリー、気温{きおん}の数字{すうじ}はいくつだった？すごく速{はや}かった。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:102"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "سی و هشت درجه. «سی و هشت»، نه «سیصد و هشت»!",
+"lat": "si o hasht daraje. «si o hasht», na «sisad o hasht»!",
+"m": "三十八度{さんじゅうはちど}。「スィー・オ・ハシュト（38）」で、「スィーサド・オ・ハシュト（308）」じゃないよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:103"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ها ها، فکر کردم شاید سیزده!",
+"lat": "hā hā, fekr kardam shāyad sizdah!",
+"m": "あはは、十三{じゅうさん}かと思{おも}った！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:104"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "«سیزده» و «سی» شبیهن. باید به «و» دقت کنی؛ «سی و...» یعنی سی و چیزی.",
+"lat": "«sizdah» va «si» shabihan. bāyad be «o» deghghat koni; «si o...» ya'ni si o chizi.",
+"m": "「スィーズダ（13）」と「スィー（30）」は似{に}てるね。「オ」に注意{ちゅうい}して。「スィー・オ…」は三十{さんじゅう}いくつってこと。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:105"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "«به گزارش خبرنگار ما» یعنی «خبرنگارمون گفت»؟",
+"lat": "«be gozāresh-e khabarnegār-e mā» ya'ni «khabarnegāremun goft»?",
+"m": "「ベ・ゴザーレシェ・ハバルネガーレ・マー」は「うちの記者{きしゃ}が言{い}った」ってこと？",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:106"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آره. اخبار همیشه این‌طوری شروع می‌کنه.",
+"lat": "āre. akhbār hamishe in-tori shoru' mikone.",
+"m": "そう。ニュースはいつもこうやって始{はじ}まるんだ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:107"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خبر پرواز رو فهمیدم! هفته‌ای دو بار پرواز به توکیو.",
+"lat": "khabar-e parvāz ro fahmidam! hafte'i do bār parvāz be tokiyo.",
+"m": "飛行機{ひこうき}のニュースはわかった！週{しゅう}二回{にかい}、東京{とうきょう}行{ゆ}きの便{びん}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:108"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "آفرین. «انجام خواهد شد» رو یادته؟ آینده‌ی رسمی.",
+"lat": "āfarin. «anjām khāhad shod» ro yādete? āyande-ye rasmi.",
+"m": "えらい。「アンジャーム・ハーハド・ショド」覚{おぼ}えてる？正式{せいしき}な未来形{みらいけい}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:109"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "آره. پس می‌تونم مامانم رو دعوت کنم بیاد!",
+"lat": "āre. pas mitunam māmānam ro da'vat konam biyād!",
+"m": "うん。じゃあママを招待{しょうたい}できる！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:110"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "عالیه. «شنوندگان» هم یادت باشه، یعنی کسایی که گوش می‌دن.",
+"lat": "āliye. «shenavandegān» ham yādet bāshe, ya'ni kasāyi ke gush midan.",
+"m": "いいね。「シェナヴァンデガーン」も覚{おぼ}えておいて、「聞{き}いている人{ひと}たち」って意味{いみ}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:111"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "از «شنیدن»، با «ان» جمع رسمی.",
+"lat": "az «shenidan», bā «ān» jam'-e rasmi.",
+"m": "「シェニーダン（聞{き}く）」から来{き}て、「アーン」で正式{せいしき}な複数形{ふくすうけい}。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:112"
+},
+{
+"who": "F",
+"scene": 0,
+"fa": "تو دیگه گوینده‌ی خبر می‌شی!",
+"lat": "to dige gu'ande-ye khabar mishi!",
+"m": "もうアナウンサーになれるよ！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:113"
+}
+],
+"tips": [
+{
+"line": 2,
+"frag": "به گزارش خبرنگار ما",
+"text": "ニュースの決{き}まり文句{もんく}：⟪بهگزارش…|begozāresh-e…⟫（〜の報告{ほうこく}によると）。そのあとに本題{ほんだい}が来{き}ます。",
+"where": "fa_p7_b2.txt:114"
+},
+{
+"line": 6,
+"frag": "سی و هشت",
+"text": "数字{すうじ}は⟪و|o⟫（と）でつなぎます：⟪سیوهشت|siohasht⟫＝30と8＝38。⟪سیزده|sizdah⟫（13）と⟪سی|si⟫（30）の聞{き}き分{わ}けに注意{ちゅうい}。",
+"where": "fa_p7_b2.txt:115"
+}
+]
+},
+"fa70": {
+"roles": {
+"L": "ir_landlord",
+"T": "jp_res",
+"N": "ir_neighbor"
+},
+"scenes": [
+"大家{おおや}さんへの電話{でんわ}、そして隣人{りんじん}へのお願{ねが}い",
+"隣{となり}の部屋{へや}のドアの前{まえ}"
+],
+"lines": [
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام آقای کریمی، ببخشید مزاحم شدم.",
+"lat": "salām āghā-ye karimi, bebakhshid mozāhem shodam.",
+"m": "もしもし、キャリーミーさん、お忙{いそが}しいところすみません。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:120"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "خواهش می‌کنم، بفرمایین.",
+"lat": "khāhesh mikonam, befarmāyin.",
+"m": "いえいえ、どうぞ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:121"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "اگه امکانش هست، ممکنه یه نفر رو برای تعمیر شیر آب بفرستین؟",
+"lat": "age emkānesh hast, momkene ye nafar ro barā-ye ta'mir-e shir-e āb beferestin?",
+"m": "もし可能{かのう}でしたら、蛇口{じゃぐち}の修理{しゅうり}にどなたかよこしていただけないでしょうか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:122"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "باز چکه می‌کنه؟",
+"lat": "bāz chekke mikone?",
+"m": "また水{みず}がもれていますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:123"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بله، متأسفانه. اگه زحمتی نیست، همین هفته.",
+"lat": "bale, mota'assefāne. age zahmati nist, hamin hafte.",
+"m": "はい、残念{ざんねん}ながら。ご迷惑{めいわく}でなければ、今週{こんしゅう}中{ちゅう}に。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:124"
+},
+{
+"who": "L",
+"scene": 0,
+"fa": "باشه، پنجشنبه لوله‌کش رو می‌فرستم.",
+"lat": "bāshe, panjshanbe lule-kesh ro miferestam.",
+"m": "わかりました、木曜日{もくようび}に配管工{はいかんこう}を行{い}かせます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:125"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "خیلی لطف می‌کنین.",
+"lat": "kheyli lotf mikonin.",
+"m": "ご親切{しんせつ}にありがとうございます。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:126"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "سلام خانم احمدی. ببخشید، یه خواهشی داشتم.",
+"lat": "salām khānom-e ahmadi. bebakhshid, ye khāheshi dāshtam.",
+"m": "こんにちは、アフマディーさん。すみません、お願{ねが}いがあるのですが。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:128"
+},
+{
+"who": "N",
+"scene": 1,
+"fa": "سلام عزیزم. جانم؟",
+"lat": "salām azizam. jānam?",
+"m": "こんにちは。なあに？",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:129"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "پنجشنبه لوله‌کش میاد، ولی من سر کارم. لطف می‌کنین کلید رو بهش بدین؟",
+"lat": "panjshanbe lule-kesh miyād, vali man sar-e kāram. lotf mikonin kelid ro behesh bedin?",
+"m": "木曜日{もくようび}に配管工{はいかんこう}が来{く}るんですが、私{わたし}は仕事{しごと}なんです。鍵{かぎ}を渡{わた}していただけますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:130"
+},
+{
+"who": "N",
+"scene": 1,
+"fa": "البته! چه زحمتی؟",
+"lat": "albatte! che zahmati?",
+"m": "もちろん！手間{てま}なんかじゃないわ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:131"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "نمی‌خوام مزاحمتون بشم...",
+"lat": "nemikhām mozāhemetun besham...",
+"m": "ご迷惑{めいわく}をおかけしたくないのですが…",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:132"
+},
+{
+"who": "N",
+"scene": 1,
+"fa": "این حرفا چیه؟ همسایه برای همین روزاست.",
+"lat": "in harfā chiye? hamsāye barā-ye hamin ruzāst.",
+"m": "何{なに}を言{い}ってるの。お隣{となり}さんはこういうときのためにいるのよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:133"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "واقعاً ممنونم. اگه کاری داشتین، حتماً به من بگین.",
+"lat": "vāghe'an mamnunam. age kāri dāshtin, hatman be man begin.",
+"m": "本当{ほんとう}にありがとうございます。何{なに}かあれば、ぜひ私{わたし}に言{い}ってください。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:134"
+},
+{
+"who": "N",
+"scene": 1,
+"fa": "باشه. راستی، یه کم آش رشته پختم، برات میارم!",
+"lat": "bāshe. rāsti, ye kam āsh-e reshte pokhtam, barāt miyāram!",
+"m": "わかった。そうだ、アーシェ・レシテを少{すこ}し作{つく}ったから、持{も}っていくわね！",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:135"
+},
+{
+"who": "T",
+"scene": 1,
+"fa": "وای، شرمنده‌م کردین.",
+"lat": "vāy, sharmandam kardin.",
+"m": "まあ、恐縮{きょうしゅく}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:136"
+},
+{
+"who": "N",
+"scene": 1,
+"fa": "نوش جونت.",
+"lat": "nush-e junet.",
+"m": "めしあがれ。",
+"src": "ai",
+"ai": true,
+"where": "fa_p7_b2.txt:137"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "ممکنه",
+"text": "⟪ممکنه…؟|momkene…?⟫（〜していただけますか）、⟪اگهامکانشهست|ageemkāneshhast⟫（もし可能{かのう}なら）、⟪اگهزحمتینیست|agezahmatinist⟫（ご迷惑{めいわく}でなければ）は、命令形{めいれいけい}をやわらげる言{い}い方{かた}です。",
+"where": "fa_p7_b2.txt:138"
+},
+{
+"line": 16,
+"frag": "شرمنده‌م کردین",
+"text": "⟪شرمنده‌مکردین|sharmandamkardin⟫（私{わたし}を恐縮{きょうしゅく}させました）は、親切{しんせつ}にされたときの深{ふか}い感謝{かんしゃ}のタアーロフです。",
+"where": "fa_p7_b2.txt:139"
+}
+]
+}
+}
