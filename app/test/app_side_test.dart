@@ -76,10 +76,13 @@ void main() {
 
   testWidgets('Persian side home: Japanese-learning features, Persian UI, RTL', (t) async {
     await boot(t, '/');
-    expect(find.byKey(const Key('home-feature-hiragana')), findsOneWidget);
-    expect(find.byKey(const Key('home-feature-grammar')), findsOneWidget);
     expect(find.text('ترجمه کن'), findsOneWidget);
     expect(Directionality.of(t.element(find.text('ترجمه کن'))), TextDirection.rtl);
+    // the course card sits in the middle of Home (2026-12-29), so the learning features may be below the first screen
+    await t.scrollUntilVisible(find.byKey(const Key('home-feature-hiragana')), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('home-feature-hiragana')), findsOneWidget);
+    await t.scrollUntilVisible(find.byKey(const Key('home-feature-grammar')), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('home-feature-grammar')), findsOneWidget);
   });
 
   testWidgets('Japanese side home: only its own features, Japanese UI, LTR', (t) async {
@@ -100,7 +103,9 @@ void main() {
     await boot(t, '/academy', side: AppSide.ja);
     expect(find.byKey(const Key('academy-ja')), findsOneWidget);
     expect(find.byKey(const Key('academy-section-writing')), findsNothing);
+    await t.scrollUntilVisible(find.byKey(const Key('academy-ja-slang')), 300, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('academy-ja-slang')), findsOneWidget);
+    await t.scrollUntilVisible(find.byKey(const Key('academy-ja-study')), 300, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('academy-ja-study')), findsOneWidget);
   });
 
