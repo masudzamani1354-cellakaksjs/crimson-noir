@@ -4,7 +4,7 @@
 JmdictFurigana accepts any dictionary reading of a kanji standing alone (米 べい / こめ, 柄 がら / え, 日 ひ / にち …),
 so the build's reading check cannot tell a right reading from a wrong one for a lone kanji. Every lone kanji with a
 hand-written reading (a kanji{reading} with no kanji right before or after it, e.g. 米{こめ}、 or 好{す}き) must be in
-data/course/single_kanji_reviewed.json, a list of [kanji, reading, example] pairs a person checked in context.
+data/course/single_kanji_reviewed.json (or a data/course/single_kanji_reviewed_<topic>.json beside it), a list of [kanji, reading, example] pairs a person checked in context.
 A new pair stops the check until it is reviewed and added (or the furigana dropped).
 
     python3 tools/course/kanji_review.py            → ok / the unreviewed pairs with their context
@@ -32,7 +32,9 @@ def pairs():
 
 
 def check():
-    done = {(a, b) for a, b, *_ in json.loads(LIST.read_text(encoding='utf-8'))} if LIST.exists() else set()
+    done = set()
+    for f in sorted(LIST.parent.glob(LIST.stem + '*.json')):  # the main list + per-branch lists (…_<topic>.json)
+        done |= {(a, b) for a, b, *_ in json.loads(f.read_text(encoding='utf-8'))}
     bad = []
     for k, ctx in pairs().items():
         if k == ('月', 'げつ') and re.search(r'[かヶケ]\s*月\{げつ\}', ctx):  # 一か月 いっかげつ: the counter reading
