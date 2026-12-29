@@ -18,7 +18,7 @@ LIST = ROOT / 'data/course/single_kanji_reviewed.json'
 K = '\u3400-\u9fff\uf900-\ufaff々'
 LONE = re.compile(rf'(?<![{K}}}])([{K}])\{{([^}}]*)\}}(?![{K}])')
 # Lone-kanji readings that are wrong in running text whatever JmdictFurigana says (never accepted).
-NEVER = {('米', 'べい'), ('柄', 'がら'), ('日', 'にち'), ('月', 'げつ'), ('人', 'にん '), ('今日', 'こんにち')}
+NEVER = {('米', 'べい'), ('柄', 'がら'), ('日', 'にち'), ('月', 'げつ'), ('人', 'にん '), ('今日', 'こんにち'), ('言', 'ゆ'), ('角', 'かく')}
 
 
 def pairs():

@@ -24,10 +24,11 @@ KANJI = '\u3400-\u9fff\uf900-\ufaff々〆ヵヶ'
 KRUN = re.compile(f'[{KANJI}]+')
 BRACED = re.compile(f'([{KANJI}]+)\\{{([^}}]*)\\}}')
 # Words Sudachi reads by dictionary frequency, not by context: always hand-annotated.
-WATCH = {'明日', '何時', '一日', '今日', '昨日', '方', '上手', '下手', '人気', '大事', '一人', '二人', '大人', '今朝', '今年',
-         '何人', '何日', '日本', '私', '生', '中', '後', '前', '間', '風', '色', '物', '者', '家', '分', '上', '下',
-         '何', '空', '気', '本', '所',
-         '外', '内', '時', '日', '月', '年', '人', '米', '柄', '数', '今'}
+WATCH = {'明日', '何時', '一日', '方', '上手', '下手', '大事', '今朝', '何人', '何日', '日本', '家', '何', '中', '生', '分', '間',
+         '後', '上', '下', '色', '風', '物', '月', '日', '年', '時', '空', '米', '柄', '行', '今', '数', '主', '金'}
+# Standalone words whose Sudachi default is the formal/rare reading; the everyday reading is used instead.
+DEFAULT = {'私': 'わたし'}
+COUNTER_RISK = set('かきくけこさしすせそたちつてとはひふへほ')  # sokuon/rendaku after a numeral (一回 いっかい, 三本 さんぼん)
 _tok = None
 
 
@@ -111,7 +112,7 @@ class Annot:
             else:
                 merged.append(x)
         res = []
-        for s, rf, p0, p1, a, b in merged:
+        for idx, (s, rf, p0, p1, a, b) in enumerate(merged):
             if not KRUN.search(s):
                 res.append((s, s, p0, p1))
                 continue
@@ -127,12 +128,19 @@ class Annot:
                 res.append((s, ann, p0, p1))
                 continue
             unforced = [r for r in runs if r not in forced]
-            if p1 == '数詞' or any(r in WATCH for r in unforced) or (s in WATCH):
+            if not forced and s in DEFAULT:
+                res.append((s, f'{s}{{{DEFAULT[s]}}}', p0, p1))
+                continue
+            risky_num = p1 == '数詞' and idx + 1 < len(merged) and KRUN.search(merged[idx + 1][0]) and hira(merged[idx + 1][1])[:1] in COUNTER_RISK
+            risky_num = risky_num or (p1 == '数詞' and idx > 0 and merged[idx - 1][3] == '数詞')
+            prev_num = idx > 0 and merged[idx - 1][3] == '数詞' and hira(rf)[:1] in COUNTER_RISK
+            if risky_num or prev_num or (s in WATCH and p0 != '接尾辞'):
                 raise ValueError(f'{where}: write the reading of «{s}» by hand (context-dependent) in {text!r}')
             al = self._align(s, hira(rf), forced)
             if al is None:
                 raise ValueError(f'{where}: no confirmed reading for «{s}» (Sudachi {rf}) in {text!r}')
-            res.append((s, ''.join(f'{x}{{{r}}}' if r is not None else x for x, r in al), p0, p1))
+            ann = ''.join(f'{x}{{{r}}}' if r is not None else x for x, r in al)
+            res.append((s, ann.replace('言{ゆ}', '言{い}'), p0, p1))  # 言う: Sudachi gives the spoken ゆう; written いう
         return res
 
     def jtext(self, text, where=''):
