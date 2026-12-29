@@ -126,6 +126,17 @@ class Annot:
                 elif fa < b and fb > a:  # a braced run crosses a token boundary: keep the hand reading whole
                     forced[plain[fa:fb]] = r
             runs = KRUN.findall(s)
+            # hand-braced runs that together cover every kanji of the token (一万{いちまん}三千{さんぜん} as one
+            # Sudachi token 一万三千): keep each hand reading as written instead of Sudachi's reading of the whole
+            inside = sorted((fa, fb, r) for fa, fb, r in forced_spans if fa >= a and fb <= b)
+            cov = {i for fa, fb, _ in inside for i in range(fa, fb)}
+            if inside and not any(r in forced for r in runs) and all(i in cov for i in range(a, b) if KRUN.match(plain[i])):
+                ann, i = '', a
+                for fa, fb, r in inside:
+                    ann += plain[i:fa] + f'{plain[fa:fb]}{{{r}}}'
+                    i = fb
+                res.append((s, ann + plain[i:b], p0, p1))
+                continue
             if all(r in forced for r in runs) and len(runs) == len([1 for x in KRUN.finditer(s)]):
                 ann = BRACED.sub(lambda mm: mm[0], ''.join(f'{x}{{{forced[x]}}}' if KRUN.fullmatch(x) else x for x in re.findall(f'[{KANJI}]+|[^{KANJI}]+', s)))
                 res.append((s, ann, p0, p1))

@@ -2788,5 +2788,240 @@
 "西",
 "にし",
 "fa_dialects.py: …表{ひょう}（ラシュトの西{にし}ギラキ語{ご… [reviewed in context 2026-12-29]"
+],
+[
+"主",
+"ぬし",
+"ja_n1.ann.json: …ja\": \"送{おく}り主{ぬし} の アドレ… [reviewed in context 2026-12-30]"
+],
+[
+"丼",
+"どん",
+"ja_n1.ann.json: …した 。 甘{あま}えび丼{どん} です 。\"… [reviewed in context 2026-12-30]"
+],
+[
+"余",
+"あま",
+"ja_n1.ann.json: …a\": \"身{み} に 余{あま}る お 言葉… [reviewed in context 2026-12-30]"
+],
+[
+"偽",
+"にせ",
+"ja_n1.ann.json: …社{かいしゃ} で 、 偽{にせ} の 社長{… [reviewed in context 2026-12-30]"
+],
+[
+"再",
+"ふたた",
+"ja_n1.ann.json: …た}ち上{あ}がり 、 再{ふたた}び 走{はし… [reviewed in context 2026-12-30]"
+],
+[
+"刷",
+"す",
+"ja_n1.ann.json: … 三千部{さんぜんぶ} 刷{す}って しまい… [reviewed in context 2026-12-30]"
+],
+[
+"危",
+"あや",
+"ja_n1.ann.json: … 、 私{わたし} も 危{あや}うく 変{へ… [reviewed in context 2026-12-30]"
+],
+[
+"君",
+"きみ",
+"ja_n1.ann.json: …来月{らいげつ} から 君{きみ} が キャプ… [reviewed in context 2026-12-30]"
+],
+[
+"和",
+"やわ",
+"ja_n1.ann.json: …} ^を 少{すこ}し 和{やわ}らげて 、 … [reviewed in context 2026-12-30]"
+],
+[
+"外",
+"はず",
+"ja_n1.ann.json: … 、 席{せき} ^を 外{はず}して おり … [reviewed in context 2026-12-30]"
+],
+[
+"帯",
+"おび",
+"ja_n1.ann.json: …{み}つかりました 。 帯{おび} に 書{か… [reviewed in context 2026-12-30]"
+],
+[
+"張",
+"は",
+"ja_n1.ann.json: … ため と あれば 、 張{は}り切{き}っ… [reviewed in context 2026-12-30]"
+],
+[
+"後",
+"ご",
+"ja_n1.ann.json: …を よそ に 、 ゴール後{ご} ^は 笑顔… [reviewed in context 2026-12-30]"
+],
+[
+"怪",
+"あや",
+"ja_n1.ann.json: …: 0, \"ja\": \"怪{あや}しい メール… [reviewed in context 2026-12-30]"
+],
+[
+"悩",
+"なや",
+"ja_n1.ann.json: …、 一人{ひとり} で 悩{なや}んで いた … [reviewed in context 2026-12-30]"
+],
+[
+"扱",
+"あつか",
+"ja_n1.ann.json: …きゅうかい} と いう 扱{あつか}い に でき… [reviewed in context 2026-12-30]"
+],
+[
+"抑",
+"おさ",
+"ja_n1.ann.json: … \"自分{じぶん} で 抑{おさ}えられない … [reviewed in context 2026-12-30]"
+],
+[
+"抱",
+"かか",
+"ja_n1.ann.json: …問題{もんだい} ^を 抱{かか}え込{こ}む… [reviewed in context 2026-12-30]"
+],
+[
+"描",
+"か",
+"ja_n1.ann.json: …も 、 絵{え} ^を 描{か}く こと ^… [reviewed in context 2026-12-30]"
+],
+[
+"支",
+"ささ",
+"ja_n1.ann.json: … の 温{あたた}かい 支{ささ}え ^を 思… [reviewed in context 2026-12-30]"
+],
+[
+"教",
+"おそ",
+"ja_n1.ann.json: …\"先生{せんせい} に 教{おそ}わった 表現… [reviewed in context 2026-12-30]"
+],
+[
+"新",
+"あら",
+"ja_n1.ann.json: …{よ}びかけるべく 、 新{あら}た な ポス… [reviewed in context 2026-12-30]"
+],
+[
+"方",
+"がた",
+"ja_n1.ann.json: …: \"先生{せんせい} 方{がた} や 友人{… [reviewed in context 2026-12-30]"
+],
+[
+"旅",
+"たび",
+"ja_n1.ann.json: …人生{じんせい} ^は 旅{たび} の ごとし… [reviewed in context 2026-12-30]"
+],
+[
+"明",
+"あき",
+"ja_n1.ann.json: … の 目{め} に も 明{あき}らか で あ… [reviewed in context 2026-12-30]"
+],
+[
+"札",
+"ふだ",
+"ja_n1.ann.json: …\"すみません 、 あの 札{ふだ} に ^は … [reviewed in context 2026-12-30]"
+],
+[
+"架",
+"か",
+"ja_n1.ann.json: …ほん} と イラン の 架{か}け橋{はし}… [reviewed in context 2026-12-30]"
+],
+[
+"極",
+"きわ",
+"ja_n1.ann.json: …本語{にほんご} ^を 極{きわ}めるべく 、… [reviewed in context 2026-12-30]"
+],
+[
+"河",
+"かわ",
+"ja_n1.ann.json: … とおり 。 「 ゆく 河{かわ} の 流{な… [reviewed in context 2026-12-30]"
+],
+[
+"照",
+"て",
+"ja_n1.ann.json: …: 1, \"ja\": \"照{て}れる なあ … [reviewed in context 2026-12-30]"
+],
+[
+"状",
+"じょう",
+"ja_n1.ann.json: …と} ^へ の あいさつ状{じょう} や スピー… [reviewed in context 2026-12-30]"
+],
+[
+"玉",
+"だま",
+"ja_n1.ann.json: …うだん} 。 替{か}え玉{だま} 、 頼{た… [reviewed in context 2026-12-30]"
+],
+[
+"眠",
+"ねむ",
+"ja_n1.ann.json: …しゅうかん} ほとんど 眠{ねむ}れませんでし… [reviewed in context 2026-12-30]"
+],
+[
+"築",
+"きず",
+"ja_n1.ann.json: …んらいかんけい} ^を 築{きず}ける の ^… [reviewed in context 2026-12-30]"
+],
+[
+"絵",
+"え",
+"ja_n1.ann.json: …やいや 。 で も 、 絵{え} ^を 描{… [reviewed in context 2026-12-30]"
+],
+[
+"絶",
+"た",
+"ja_n1.ann.json: …の 流{なが}れ ^は 絶{た}えず して … [reviewed in context 2026-12-30]"
+],
+[
+"肝",
+"きも",
+"ja_n1.ann.json: …: 1, \"ja\": \"肝{きも} に 銘{め… [reviewed in context 2026-12-30]"
+],
+[
+"詫",
+"わ",
+"ja_n1.ann.json: …直接{ちょくせつ} お 詫{わ}び に 伺{… [reviewed in context 2026-12-30]"
+],
+[
+"誠",
+"まこと",
+"ja_n1.ann.json: …つ}まり いただき 、 誠{まこと} に ありが… [reviewed in context 2026-12-30]"
+],
+[
+"貼",
+"は",
+"ja_n1.ann.json: …蔵庫{れいぞうこ} に 貼{は}ろう か な… [reviewed in context 2026-12-30]"
+],
+[
+"過",
+"す",
+"ja_n1.ann.json: …風{かぜ} の ごとく 過{す}ぎ去{さ}る… [reviewed in context 2026-12-30]"
+],
+[
+"達",
+"たっ",
+"ja_n1.ann.json: …ゅう} パーセント に 達{たっ}しました 。… [reviewed in context 2026-12-30]"
+],
+[
+"野",
+"の",
+"ja_n1.ann.json: …みず} の ごとく 、 野{の} ^を 渡{… [reviewed in context 2026-12-30]"
+],
+[
+"銘",
+"めい",
+"ja_n1.ann.json: …\": \"肝{きも} に 銘{めい}じます 。\"… [reviewed in context 2026-12-30]"
+],
+[
+"隣",
+"となり",
+"ja_n1.ann.json: …ンコール の とき 、 隣{となり} の 人{ひ… [reviewed in context 2026-12-30]"
+],
+[
+"難",
+"かた",
+"ja_n1.ann.json: …⟦かたく⟧ همان ⟦難{かた}い⟧ (سخ… [reviewed in context 2026-12-30]"
+],
+[
+"食",
+"く",
+"ja_n1.ann.json: …ら}かざる 者{もの} 食{く}うべからず … [reviewed in context 2026-12-30]"
 ]
 ]
