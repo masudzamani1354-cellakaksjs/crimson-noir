@@ -102,7 +102,8 @@ List<Map<String, dynamic>> filterCooking(List<Map<String, dynamic>> all, Cooking
 /// Quantity for [servings] when the recipe is written for [base]. null stays null ("to taste").
 double? scaleQty(num? q, int base, int servings) => q == null ? null : q * servings / (base <= 0 ? 1 : base);
 
-const _fractions = <(double, String)>[(0.25, '¼'), (0.33, '⅓'), (0.5, '½'), (0.66, '⅔'), (0.75, '¾')];
+// ¼ ½ ¾ are in every font the app ships; ⅓ ⅔ are not in the Japanese font (they drew as a box), so thirds are written 1/3.
+const _fractions = <(double, String)>[(0.25, '¼'), (0.33, '1/3'), (0.5, '½'), (0.66, '2/3'), (0.75, '¾')];
 
 /// 1.5 → "1½" for spoons and pieces, grams and millilitres rounded sensibly (≥100 → step 5, ≥10 → whole, else 1 decimal).
 String formatQty(double q, String? unit, {bool faNum = false}) {
@@ -122,7 +123,7 @@ String formatQty(double q, String? unit, {bool faNum = false}) {
     } else if (frac > 0.94) {
       out = '${whole + 1}';
     } else if (f != null) {
-      out = whole == 0 ? f : '$whole$f';
+      out = whole == 0 ? f : (f.contains('/') ? '$whole $f' : '$whole$f');
     } else {
       out = q.toStringAsFixed(1);
     }

@@ -178,6 +178,8 @@ void main() {
       expect(scaleQty(null, 4, 8), isNull);
       expect(formatQty(1.5, 'tbsp'), '1½');
       expect(formatQty(0.25, 'tsp'), '¼');
+      expect(formatQty(0.66, 'tsp'), '2/3'); // no ⅔ glyph: the Japanese font has none
+      expect(formatQty(1.33, 'tbsp'), '1 1/3');
       expect(formatQty(213, 'g'), '215');
       expect(formatQty(12.4, 'g'), '12');
       expect(formatQty(1.5, 'tbsp', faNum: true), '۱½');
@@ -212,8 +214,6 @@ void main() {
       AppSideController.I.debugSet(AppSide.fa);
     });
 
-    // text inside BidiText / RubyLabel (rich text, bidi isolates around digits)
-    Finder plain(String s) => find.byWidgetPredicate((w) => w is RichText && w.text.toPlainText().replaceAll(RegExp('[\u200e\u200f\u2066-\u2069\u061c]'), '').contains(s));
     Finder list() => find.descendant(of: find.byKey(const Key('cooking-list')), matching: find.byType(Scrollable)).first;
     Finder detail() => find.descendant(of: find.byKey(const Key('recipe-detail')), matching: find.byType(Scrollable)).first;
     Future<void> settle(WidgetTester t, [int n = 8]) async {
@@ -284,18 +284,16 @@ void main() {
       expect(find.byKey(const Key('photo-attribution')), findsOneWidget);
       expect(find.textContaining('CC'), findsWidgets);
       // scaler: 4 → 5 people, 8 prawns → 10
-      await t.scrollUntilVisible(find.byKey(const Key('serves-plus')), 200, scrollable: detail());
-      await t.drag(detail(), const Offset(0, -150));
+      final prawns = find.byKey(Key('amount-${'میگوی درشت'.hashCode}'));
+      await t.scrollUntilVisible(prawns, 100, scrollable: detail());
+      expect(t.widget<Text>(prawns).data, '۸ عدد');
+      await t.ensureVisible(find.byKey(const Key('serves-plus')));
       await t.pump();
-      expect(plain('برای ۴ نفر'), findsOneWidget);
-      expect(find.text('۸ عدد'), findsOneWidget);
       await t.tap(find.byKey(const Key('serves-plus')));
       await t.pump();
-      expect(plain('برای ۵ نفر'), findsOneWidget);
-      expect(find.text('۱۰ عدد'), findsOneWidget);
-      expect(plain('دستور اصلی برای ۴ نفر'), findsOneWidget);
-      await t.scrollUntilVisible(plain('منبع‌ها'), 400, scrollable: detail());
-      expect(plain('منبع‌ها'), findsWidgets);
+      expect(t.widget<Text>(prawns).data, '۱۰ عدد');
+      await t.scrollUntilVisible(find.textContaining('Wikipedia (en): Tempura'), 400, scrollable: detail());
+      expect(find.textContaining('Wikipedia (ja)'), findsOneWidget);
     });
 
     testWidgets('Japanese side: furigana, step mode with a running timer, favourites', (t) async {

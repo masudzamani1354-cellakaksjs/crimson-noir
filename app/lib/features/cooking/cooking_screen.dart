@@ -535,7 +535,8 @@ class _RecipeScreenState extends State<RecipeScreen> {
               ]),
             ),
           h('طرز تهیه', '作り方', Icons.format_list_numbered_rounded),
-          Row(children: [
+          // Wrap, not Row: the long Persian label and the read-aloud button do not fit side by side on a phone
+          Wrap(spacing: 8, runSpacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
             FilledButton.icon(
               key: const Key('step-mode'),
               onPressed: () => Navigator.of(context).push(MaterialPageRoute(
@@ -544,7 +545,6 @@ class _RecipeScreenState extends State<RecipeScreen> {
               icon: const Icon(Icons.play_arrow_rounded),
               label: ja ? RubyLabel('一つずつ表示（タイマーつき）', style: _ja(13.5, weight: FontWeight.w700, color: CN.onPrimary)) : const Text('مرحله‌به‌مرحله با زمان‌سنج'),
             ),
-            const SizedBox(width: 8),
             SpeakButton(key: const Key('recipe-speak'), request: () => SpeakRequest(speakAll, lang: ja ? 'ja' : 'fa', freeOnly: true)),
           ]),
           for (var k = 0; k < steps.length; k++)
