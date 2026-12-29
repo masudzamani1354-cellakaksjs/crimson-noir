@@ -1,0 +1,19 @@
+# Persian conversations, level A1 (part 1). Japanese-speaker side: a Japanese person in Iran; Iranians speak to them.
+= fa01
+roles: I=ir_teacher T=jp_stu
+@ テヘランの語学学校、最初の日{ひ}
+I: سلام! خوش اومدین. | salām! khosh umadin. | こんにちは！ようこそ。
+T: سلام. من یوکی هستم. | salām. man yuki hastam. | こんにちは。私{わたし}はユキです。
+I: خوشبختم، یوکی خانم. اهل ژاپنی؟ | khoshbakhtam, yuki khānom. ahl-e zhāponi? | はじめまして、ユキさん。日本{にほん}の方{かた}ですか。
+T: بله، اهل توکیو هستم. | bale, ahl-e tokiyo hastam. | はい、東京の出身です。
+I: فارسی بلدین؟ | fārsi baladin? | ペルシア語はできますか。
+T: یه کم. | ye kam. | 少しだけ。
+I: آفرین! فارسی از راست نوشته می‌شه. | āfarin! fārsi az rāst neveshte mishe. | すごい！ペルシア語は右から書きます。
+T: ژاپنی هم گاهی از بالا نوشته می‌شه. | zhāponi ham gāhi az bālā neveshte mishe. | 日本{にほん}語もときどき上{うえ}から書きます。
+I: جالبه! فارسی سی‌ودو حرف داره. | jālebe! fārsi si-o-do harf dāre. | おもしろいですね！ペルシア語には文字が三十二{さんじゅうに}あります。
+T: سی‌ودو حرف؟ خوبه، کانجی خیلی بیشتره! | si-o-do harf? khube, kānji kheyli bishtare! | 三十二{さんじゅうに}文字ですか。いいですね、漢字のほうがずっと多いです！
+I: پس فارسی براتون آسونه. | pas fārsi barātun āsune. | じゃあ、ペルシア語はかんたんですよ。
+T: امیدوارم! ممنون. | omidvāram! mamnun. | そうだといいです！ありがとうございます。
+I: خواهش می‌کنم. بریم سر کلاس. | khāhesh mikonam. berim sar-e kelās. | どういたしまして。教室に行きましょう。
+! 3 «خانم» イランでは名前{なまえ}の後{あと}に ⟪خانم|khānom⟫（女性{じょせい}）や ⟪آقا|āghā⟫（男性{だんせい}）をつけて呼{よ}ぶのがていねいです。日本{にほん}語の「さん」に近{ちか}い使{つか}い方{かた}です。
+! 7 «آفرین» ⟪آفرین|āfarin⟫ は「よくできました！」というほめ言葉{ことば}で、外国人{がいこくじん}がペルシア語を少{すこ}し話{はな}すだけでもよく言{い}われます。

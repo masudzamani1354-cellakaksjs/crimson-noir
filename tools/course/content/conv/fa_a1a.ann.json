@@ -1,0 +1,157 @@
+{
+"fa01": {
+"roles": {
+"I": "ir_teacher",
+"T": "jp_stu"
+},
+"scenes": [
+"テヘランの語学{ごがく}学校{がっこう}、最初{さいしょ}の日{ひ}"
+],
+"lines": [
+{
+"who": "I",
+"scene": 0,
+"fa": "سلام! خوش اومدین.",
+"lat": "salām! khosh umadin.",
+"m": "こんにちは！ようこそ。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:5"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سلام. من یوکی هستم.",
+"lat": "salām. man yuki hastam.",
+"m": "こんにちは。私{わたし}はユキです。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:6"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "خوشبختم، یوکی خانم. اهل ژاپنی؟",
+"lat": "khoshbakhtam, yuki khānom. ahl-e zhāponi?",
+"m": "はじめまして、ユキさん。日本{にほん}の方{かた}ですか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:7"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "بله، اهل توکیو هستم.",
+"lat": "bale, ahl-e tokiyo hastam.",
+"m": "はい、東京{とうきょう}の出身{しゅっしん}です。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:8"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "فارسی بلدین؟",
+"lat": "fārsi baladin?",
+"m": "ペルシア語{ご}はできますか。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:9"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "یه کم.",
+"lat": "ye kam.",
+"m": "少{すこ}しだけ。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:10"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "آفرین! فارسی از راست نوشته می‌شه.",
+"lat": "āfarin! fārsi az rāst neveshte mishe.",
+"m": "すごい！ペルシア語{ご}は右{みぎ}から書{か}きます。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:11"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "ژاپنی هم گاهی از بالا نوشته می‌شه.",
+"lat": "zhāponi ham gāhi az bālā neveshte mishe.",
+"m": "日本語{にほんご}もときどき上{うえ}から書{か}きます。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:12"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "جالبه! فارسی سی‌ودو حرف داره.",
+"lat": "jālebe! fārsi si-o-do harf dāre.",
+"m": "おもしろいですね！ペルシア語{ご}には文字{もじ}が三十二{さんじゅうに}あります。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:13"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "سی‌ودو حرف؟ خوبه، کانجی خیلی بیشتره!",
+"lat": "si-o-do harf? khube, kānji kheyli bishtare!",
+"m": "三十二{さんじゅうに}文字{もじ}ですか。いいですね、漢字{かんじ}のほうがずっと多{おお}いです！",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:14"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "پس فارسی براتون آسونه.",
+"lat": "pas fārsi barātun āsune.",
+"m": "じゃあ、ペルシア語{ご}はかんたんですよ。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:15"
+},
+{
+"who": "T",
+"scene": 0,
+"fa": "امیدوارم! ممنون.",
+"lat": "omidvāram! mamnun.",
+"m": "そうだといいです！ありがとうございます。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:16"
+},
+{
+"who": "I",
+"scene": 0,
+"fa": "خواهش می‌کنم. بریم سر کلاس.",
+"lat": "khāhesh mikonam. berim sar-e kelās.",
+"m": "どういたしまして。教室{きょうしつ}に行{い}きましょう。",
+"src": "ai",
+"ai": true,
+"where": "fa_a1a.txt:17"
+}
+],
+"tips": [
+{
+"line": 3,
+"frag": "خانم",
+"text": "イランでは名前{なまえ}の後{あと}に ⟪خانم|khānom⟫（女性{じょせい}）や ⟪آقا|āghā⟫（男性{だんせい}）をつけて呼{よ}ぶのがていねいです。日本語{にほんご}の「さん」に近{ちか}い使{つか}い方{かた}です。",
+"where": "fa_a1a.txt:18"
+},
+{
+"line": 7,
+"frag": "آفرین",
+"text": "⟪آفرین|āfarin⟫ は「よくできました！」というほめ言葉{ことば}で、外国人{がいこくじん}がペルシア語{ご}を少{すこ}し話{はな}すだけでもよく言{い}われます。",
+"where": "fa_a1a.txt:19"
+}
+]
+}
+}

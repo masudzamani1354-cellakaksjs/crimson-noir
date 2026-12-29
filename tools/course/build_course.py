@@ -16,10 +16,12 @@ sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(ROOT / 'tools/academy'))
 from jatok import render, ReadingCheck  # noqa: E402
 from finglish_check import check as fcheck  # noqa: E402
+import conv as convmod  # noqa: E402
+from content.conv_roles import ROLES  # noqa: E402
 
 OUT = ROOT / 'app/assets/content'
 IMAGES = json.loads((ROOT / 'data/course/images.json').read_text()) if (ROOT / 'data/course/images.json').exists() else {}
-VERSION = 2
+VERSION = 3
 UPDATED = '2026-12-29'
 INLINE_JA = re.compile(r'⟦([^⟧]+)⟧')
 INLINE_FA = re.compile(r'⟪([^|⟫]+)\|([^⟫]+)⟫')
@@ -108,7 +110,7 @@ def tokens_fa(fa):
 # ────────────────────────────────────────────────────── Japanese course (Persian-speaker side)
 
 def build_ja(c):
-    mods = [importlib.import_module(f'content.{m}') for m in ('ja_n5a', 'ja_n5b', 'ja_real', 'ja_n4', 'ja_n3', 'ja_n2')]
+    mods = [importlib.import_module(f'content.{m}') for m in ('ja_n5a', 'ja_n5b', 'ja_real', 'ja_n4', 'ja_n3', 'ja_n2', 'ja_n2b', 'ja_n1')]
     meta = importlib.import_module('content.ja_meta')
 
     def word(w, where, i):
@@ -145,6 +147,7 @@ def build_ja(c):
                'sens': [sens(x, w, i) for i, x in enumerate(l['sens'])]}
         if l.get('link'):
             out['link'] = {'route': l['link'][0], 'label': l['link'][1]}
+        dialogue(c, 'ja', out, CONV_JA.get(w))
         return out
     return assemble('ja', meta, [ch for m in mods for ch in m.CHAPTERS], lesson, c)
 
@@ -186,8 +189,53 @@ def build_fa(c):
                'sens': [sens(x, w, i) for i, x in enumerate(l['sens'])]}
         if l.get('link'):
             out['link'] = {'route': l['link'][0], 'label': c.jtext(l['link'][1], w)}
+        dialogue(c, 'fa', out, CONV_FA.get(w))
         return out
     return assemble('fa', meta, [ch for m in mods for ch in m.CHAPTERS], lesson, c)
+
+
+CONV_JA, CONV_FA = convmod.load('ja'), convmod.load('fa')
+AI_NOTE = {'ja': 'این گفت‌وگو را هوش مصنوعی برای برنامه نوشته است (جمله‌هایی که منبع دارند جدا علامت خورده‌اند). خوانش‌ها با JmdictFurigana بررسی شده‌اند.',
+           'fa': 'この会話{かいわ}はアプリのためにAIが書{か}いたものです（出典{しゅってん}のある文{ぶん}には印{しるし}があります）。ラテン文字{もじ}の読{よ}みはつづりと照{て}らし合{あ}わせてあります。'}
+
+
+def dialogue(c, target, out, d):
+    """Replaces the lesson's short dialogue with its conversation (content/conv): speakers with clear labels in both
+    languages, scenes, one reading + translation + source per line, tips tied to a line that really is in it."""
+    if not d:
+        return
+    w = out['id']
+    lines, used = [], {}
+    for i, ln in enumerate(d['lines']):
+        rid = d['roles'].get(ln['who'])
+        if rid not in ROLES:
+            c.bad.append(f"{ln['where']}: speaker {ln['who']} has no role (roles: {d['roles']})")
+            continue
+        fa_l, ja_l, party = ROLES[rid]
+        used[rid] = party
+        spk = {'id': rid, 'fa': fa_l, 'ja': c.jtext(ja_l, w), 'party': party}
+        if target == 'ja':
+            body = c.ja_obj(ln['ja'], ln['where'])
+        else:
+            body = {'t': ln['fa'], 'k': None, 'r': c.fl(ln['fa'], ln['lat'], ln['where']), 'tok': tokens_fa(ln['fa'])}
+        m = ln['m'] if target == 'ja' else c.jtext(ln['m'], ln['where'])
+        lines.append({'who': ln['who'], 'speaker': spk, 'scene': ln['scene'], **body, 'm': m, 'src': ln['src'], 'ai': ln['ai']})
+    if 'learner' not in used.values() or 'local' not in used.values():
+        c.bad.append(f'{w}: a conversation needs the learner and a native speaker (roles {d["roles"]})')
+    tips = []
+    for t in d['tips']:
+        k = t['line'] - 1
+        if not 0 <= k < len(lines):
+            c.bad.append(f"{t['where']}: tip points at line {t['line']} (dialogue has {len(lines)})")
+            continue
+        if t['frag'] not in lines[k]['t']:
+            c.bad.append(f"{t['where']}: tip fragment «{t['frag']}» is not in line {t['line']} ({lines[k]['t']})")
+            continue
+        tips.append({'line': k, 'frag': t['frag'], 'text': c.fa_text(t['text'], t['where']) if target == 'ja' else c.jtext(t['text'], t['where']), 'ai': True})
+    tx = (lambda s: s) if target == 'ja' else (lambda s: c.jtext(s, w))
+    out['d'] = lines
+    out['dm'] = {'scenes': [tx(s) for s in d['scenes']] or [None], 'tips': tips,
+                 'ai_lines': sum(1 for x in lines if x['ai']), 'note': tx(AI_NOTE[target]) if target == 'fa' else AI_NOTE[target]}
 
 
 def assemble(target, meta, chapters, lesson, c):
