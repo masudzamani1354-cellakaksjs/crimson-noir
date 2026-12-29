@@ -10,7 +10,8 @@
 //          summary?: string                          (rolling memory of older turns, made earlier by this endpoint),
 //          summary_update?: { previous, turns: [{ role, text }] }  (older turns to fold into a new summary),
 //          context?: { kind: "dictionary"|"slang"|"kinaye"|"proverb"|"law"|"other", title, text } }  (item opened from
-//          a dictionary entry / slang detail / laws detail)
+//          a dictionary entry / slang detail / laws detail),
+//          age_group?: "u14"|"14-17"|"18+" }  (the course's age gate on that side; absent = not asked yet → as before)
 //   out: { reply, off_topic, refused?: "slur", words: [{ text, reading? }], readings_source: "ai", summary?,
 //          side, ai: true, label, label_fa, label_ja, cached, provider }
 //
@@ -54,7 +55,13 @@ export interface Turn {
   text: string;
 }
 export type ContextKind = "dictionary" | "slang" | "kinaye" | "proverb" | "law" | "other";
+/** The course age gate (app: CourseAge.apiValue). u14 = health/science wording only; 14-17 = everyday sensitive language
+ *  without explicit sexual slang or adult jokes; 18+ = the full uncensored rule. */
+export type AgeGroup = "u14" | "14-17" | "18+";
+const AGE_GROUPS: Record<string, AgeGroup> = { u14: "u14", "<14": "u14", "14-17": "14-17", "18+": "18+", adult: "18+" };
+
 export interface AssistantInput {
+  age_group?: AgeGroup;
   message: string;
   side: Side;
   history: Turn[];
@@ -121,11 +128,22 @@ export function validateAssistant(b: Record<string, unknown>): AssistantInput | 
     const text = asString(c.text).trim().slice(0, ASSISTANT_LIMITS.maxContextChars);
     if (title || text) context = { kind, title, text };
   }
-  return { message, side, history, summary, summary_update, context };
+  const age_group = typeof b.age_group === "string" ? AGE_GROUPS[b.age_group.trim()] : undefined;
+  return { message, side, history, summary, summary_update, context, ...(age_group ? { age_group } : {}) };
+}
+
+/** Age rule added after the uncensored rule (it takes priority). Nothing for 18+ or when the app sent no age. */
+export function ageRule(age: AgeGroup | undefined): string {
+  if (age === "u14")
+    return `AGE (takes priority over the uncensored rule): the user is UNDER 14. Keep every answer age-appropriate. Body, puberty, reproduction and sexual health: answer only in plain scientific/health wording (as a school biology or health book would). Do not explain swear words, insults, sexual slang, romance/dating talk, double meanings or adult jokes: reply in one or two kind sentences that this part is for older learners (14+ or 18+) and, if the word has a health or science meaning, give only that. Everything else in scope is answered normally.`;
+  if (age === "14-17")
+    return `AGE (takes priority over the uncensored rule): the user is 14 to 17. Explain everyday swear words and insults (with their real strength), slang, romance, dating and breakups, body and medical words, puberty, consent and boundaries, and mild double meanings plainly. Explicit sexual slang, detailed sexual descriptions and adult jokes are for 18+ only: say in one sentence that this word or joke is explained in the 18+ part, and give only a neutral meaning if there is one. Never sexualise minors.`;
+  return "";
 }
 
 export async function assistantCacheKey(v: AssistantInput): Promise<string> {
-  const raw = JSON.stringify([ASSISTANT_VERSION, v.side, v.message, v.history, v.summary, v.summary_update ?? null, v.context ?? null]);
+  // the age is appended only when sent, so keys of requests without it stay the same
+  const raw = JSON.stringify([ASSISTANT_VERSION, v.side, v.message, v.history, v.summary, v.summary_update ?? null, v.context ?? null, ...(v.age_group ? [v.age_group] : [])]);
   return ASSISTANT_CACHE_PREFIX + ASSISTANT_VERSION + ":" + (await sha256Hex(raw));
 }
 
@@ -156,6 +174,7 @@ ${UNCENSORED_RULE}
 - The uncensored rule is about WORDS: within the scope above, explain slang, swear words, insults and sexual vocabulary plainly and fully, with their real strength, without lecturing. It does not widen the scope.
 - Exception 1: an ethnic or religious slur (an insult aimed at a people, ethnicity or religion) is not explained: set "slur" to true and leave "reply" empty.
 - Exception 2: never give step-by-step instructions for using drugs or tobacco, or any dose. Explaining what a drug/smoking word means, its slang, or what the law says is fine.
+${ageRule(v.age_group)}
 ${APP_GUIDE}
 ${v.summary_update ? `MEMORY: also return "summary": the PREVIOUS SUMMARY merged with the OLDER TURNS, in English, under ${ASSISTANT_LIMITS.summaryTargetChars} characters, as compact notes (what the user is learning, their level, words and topics covered, open quiz state, preferences). Quote crude words exactly.` : ""}
 Return JSON only.`;

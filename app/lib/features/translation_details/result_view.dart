@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../course/course_screens.dart' show CourseFromTranslation;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
@@ -143,6 +144,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
     final cards = <Widget>[
       _header(r),
       CopyActionsBar(result: r),
+      CourseFromTranslation(japanese: r.japanese, persian: r.persian),
       if (_hasNotices(r)) _notices(r),
       // A — original
       CollapsibleSection(

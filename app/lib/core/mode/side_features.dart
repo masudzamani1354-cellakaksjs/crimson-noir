@@ -13,6 +13,21 @@ const _homeAcademy = {SidePlace.home, SidePlace.academy};
 
 /// Built-in features, in Home order.
 const List<SideFeature> builtInSideFeatures = [
+  // «آموزش صفر تا صد» (Japanese course, Persian side) / 「ゼロから学ぶペルシア語」 (Persian course, Japanese side):
+  // a bottom-bar tab in the middle (route /course shows the side's own course) + the big card in the middle of Home.
+  SideFeature(
+    id: 'course',
+    sides: _both,
+    route: '/course',
+    titleFa: 'آموزش صفر تا صد',
+    subtitleFa: 'دوره‌ی کامل ژاپنی از صفر تا پیشرفته',
+    titleJa: 'ゼロから学《まな》ぶペルシア語《ご》',
+    subtitleJa: 'ゼロから上級《じょうきゅう》までのコース',
+    icon: Icons.school_rounded,
+    places: {},
+    push: false,
+    isNew: true,
+  ),
   SideFeature(
     id: 'conversation',
     sides: _both,

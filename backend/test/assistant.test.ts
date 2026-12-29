@@ -160,8 +160,8 @@ describe("POST /v1/assistant", () => {
   it("is in /v1/ping with version 1.7.0 and every older feature", async () => {
     const { fetchFn } = fakeGoogle(() => jsonResponse(geminiBody(faAnswer)));
     const r = await call(makeEnv(), fetchFn, "GET", "/v1/ping");
-    expect(VERSION).toBe("1.7.0");
-    expect(r.body.version).toBe("1.7.0");
+    expect(VERSION).toBe("1.7.1");
+    expect(r.body.version).toBe("1.7.1");
     for (const f of ["converse_memory", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback"]) expect(r.body.features).toContain(f);
     expect(FEATURES).toContain("assistant");
   });
@@ -266,3 +266,37 @@ async function kvKeys(kv: MemoryKV): Promise<string[]> {
   for (const v of Object.values(anyKv)) if (v instanceof Map) return [...(v as Map<string, unknown>).keys()];
   return [];
 }
+
+describe("age_group (course age gate)", () => {
+  const base = { message: "این فحش یعنی چی؟", side: "fa" };
+  it("accepts u14 / 14-17 / 18+ (and <14, adult) and ignores anything else", () => {
+    expect((validateAssistant({ ...base, age_group: "u14" }) as AssistantInput).age_group).toBe("u14");
+    expect((validateAssistant({ ...base, age_group: "<14" }) as AssistantInput).age_group).toBe("u14");
+    expect((validateAssistant({ ...base, age_group: "14-17" }) as AssistantInput).age_group).toBe("14-17");
+    expect((validateAssistant({ ...base, age_group: "18+" }) as AssistantInput).age_group).toBe("18+");
+    expect((validateAssistant({ ...base, age_group: "adult" }) as AssistantInput).age_group).toBe("18+");
+    expect((validateAssistant({ ...base, age_group: "12" }) as AssistantInput).age_group).toBeUndefined();
+    expect((validateAssistant(base) as AssistantInput).age_group).toBeUndefined();
+  });
+  it("puts the age rule in the prompt: under 14 health-only, 14-17 no explicit, 18+ / absent unchanged", () => {
+    const p = (a?: string) => buildAssistantPrompt(validateAssistant({ ...base, ...(a ? { age_group: a } : {}) }) as AssistantInput).system;
+    expect(p("u14")).toContain("UNDER 14");
+    expect(p("u14")).toContain("scientific/health wording");
+    expect(p("14-17")).toContain("14 to 17");
+    expect(p("14-17")).toContain("18+ only");
+    expect(p("18+")).not.toContain("AGE (takes priority");
+    expect(p()).not.toContain("AGE (takes priority");
+    expect(p("18+")).toBe(p());
+  });
+  it("cache key: same as before without an age, different per age", async () => {
+    const v = validateAssistant(base) as AssistantInput;
+    const k0 = await assistantCacheKey(v);
+    const ku = await assistantCacheKey(validateAssistant({ ...base, age_group: "u14" }) as AssistantInput);
+    const kt = await assistantCacheKey(validateAssistant({ ...base, age_group: "14-17" }) as AssistantInput);
+    expect(new Set([k0, ku, kt]).size).toBe(3);
+    expect(k0).toBe(await assistantCacheKey({ ...v }));
+  });
+  it("ping lists assistant_age", () => {
+    expect(FEATURES).toContain("assistant_age");
+  });
+});

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../course/course_screens.dart' show CourseHeroCard;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -42,6 +43,7 @@ class AcademyHubScreen extends StatelessWidget {
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
+          const Padding(padding: EdgeInsets.only(bottom: 10), child: CourseHeroCard()),
           _HubCard(
             key: const Key('academy-ai'),
             glyph: 'AI',
@@ -330,6 +332,7 @@ class _JaAcademy extends StatelessWidget {
       body: ListView(
         padding: cnPagePadding(context, top: 8),
         children: [
+          const Padding(padding: EdgeInsets.only(bottom: 10), child: CourseHeroCard()),
           _SectionHeader(
             key: const Key('academy-section-fa'),
             icon: Icons.school_rounded,

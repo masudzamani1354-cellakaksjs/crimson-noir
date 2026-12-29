@@ -25,6 +25,8 @@ class _NavItem {
 const _items = [
   _NavItem(Icons.home_outlined, Icons.home_rounded, 'خانه', 'ホーム'),
   _NavItem(Icons.translate_outlined, Icons.translate_rounded, 'مترجم', 'ほんやく'),
+  // the course sits in the middle, right next to the Academy (user 2026-12-29)
+  _NavItem(Icons.school_outlined, Icons.school_rounded, 'صفر تا صد', 'ゼロから'),
   _NavItem(Icons.draw_outlined, Icons.draw_rounded, 'آکادمی', 'まなぶ'),
   _NavItem(Icons.menu_book_outlined, Icons.menu_book_rounded, 'واژه‌نامه', 'じしょ'),
   _NavItem(Icons.history_outlined, Icons.history_rounded, 'تاریخچه', 'りれき'),
@@ -305,7 +307,8 @@ class _NavButton extends StatelessWidget {
                 fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
                 color: selected ? CN.text : CN.textFaint,
               ),
-              child: Text(item.label),
+              // one line, shrunk if needed: six tabs at large text sizes must not grow the bar (2026-12-29)
+              child: FittedBox(fit: BoxFit.scaleDown, child: Text(item.label, maxLines: 1, softWrap: false)),
             ),
           ],
         ),

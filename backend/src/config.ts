@@ -16,13 +16,14 @@
  * 1.3.0: POST /v1/learn (split translation, deep meaning, tone lab, sentence DNA, Finglish), both directions (2026-12-27).
  * 1.4.x: explain_lang (Japanese explanations), Japanese-note fidelity. 1.5.0: POST /v1/explain_idiom.
  * 1.6.0: POST /v1/assistant — the in-scope AI helper «هوش مصنوعی» / 「AI」 (src/assistant.ts) (2026-12-29).
+ * 1.7.1: /v1/assistant follows the course age gate (age_group u14 / 14-17 / 18+; absent = as before).
  * 1.7.0: assistant scope widened to the app's whole field (a2); POST /v1/pron_feedback — optional AI pronunciation
  * feedback from a recording (Gemini text model with audio input, never TTS) (2026-12-29). */
-export const VERSION = "1.7.0";
+export const VERSION = "1.7.1";
 /** Oldest app build this server still answers correctly (informational). */
 export const MIN_APP_VERSION = "1.0.0";
 /** Endpoints this server has (the app can show which ones an outdated server lacks). */
-export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs", "converse_memory", "dictionary_batch", "packs-meta", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback"];
+export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs", "converse_memory", "dictionary_batch", "packs-meta", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback", "assistant_age"];
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
 export const PROMPT_VERSION = "p8";
 

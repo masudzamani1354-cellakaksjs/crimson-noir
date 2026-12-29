@@ -28,6 +28,12 @@ Future<void> boot(WidgetTester t, String location, {AppSide side = AppSide.fa, b
   await frames(t);
 }
 
+/// Replace the app with an empty box, then let pending entrance-animation delays run out.
+Future<void> unmountAndDrain(WidgetTester t) async {
+  await t.pumpWidget(const SizedBox());
+  await t.pump(const Duration(seconds: 3));
+}
+
 bool _hasFa(String s) => RegExp(r'[\u0600-\u06ff]').hasMatch(s);
 
 void main() {
@@ -76,10 +82,14 @@ void main() {
 
   testWidgets('Persian side home: Japanese-learning features, Persian UI, RTL', (t) async {
     await boot(t, '/');
-    expect(find.byKey(const Key('home-feature-hiragana')), findsOneWidget);
-    expect(find.byKey(const Key('home-feature-grammar')), findsOneWidget);
     expect(find.text('ترجمه کن'), findsOneWidget);
     expect(Directionality.of(t.element(find.text('ترجمه کن'))), TextDirection.rtl);
+    // the course card sits in the middle of Home (2026-12-29), so the learning features may be below the first screen
+    await t.scrollUntilVisible(find.byKey(const Key('home-feature-hiragana')), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('home-feature-hiragana')), findsOneWidget);
+    await t.scrollUntilVisible(find.byKey(const Key('home-feature-grammar')), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('home-feature-grammar')), findsOneWidget);
+    await unmountAndDrain(t); // tiles scrolled in start flutter_animate delays (Future.delayed, not cancelled on dispose)
   });
 
   testWidgets('Japanese side home: only its own features, Japanese UI, LTR', (t) async {
@@ -100,8 +110,11 @@ void main() {
     await boot(t, '/academy', side: AppSide.ja);
     expect(find.byKey(const Key('academy-ja')), findsOneWidget);
     expect(find.byKey(const Key('academy-section-writing')), findsNothing);
+    await t.scrollUntilVisible(find.byKey(const Key('academy-ja-slang')), 300, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('academy-ja-slang')), findsOneWidget);
+    await t.scrollUntilVisible(find.byKey(const Key('academy-ja-study')), 300, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const Key('academy-ja-study')), findsOneWidget);
+    await unmountAndDrain(t);
   });
 
   testWidgets('a route of the other side falls back to Home', (t) async {
