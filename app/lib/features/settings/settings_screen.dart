@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../course/course_screens.dart' show CourseAgeTile;
 import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
@@ -163,6 +164,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
             const ServerVersionBanner(),
             // «زبان من / わたしの言葉»: the ONLY switch between the two sides (besides the first-run picker)
             _Section(title: tr('زبان من', 'わたしの言葉'), icon: Icons.translate_rounded, children: const [SideSettingsTile()]),
+            // the course's age group (asked before the course starts; per side, on this device only)
+            _Section(title: tr('گروه سنی دوره', 'コースの年齢'), icon: Icons.person_rounded, children: const [CourseAgeTile()]),
             _Section(
               title: tr('ظاهر و تم', '見た目とテーマ'),
               icon: Icons.palette_rounded,

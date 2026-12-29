@@ -204,7 +204,7 @@ class _RailTile extends StatelessWidget {
   }
 }
 
-/// App-wide desktop keys while the shell is on screen: Ctrl+1…5 switch tabs, Ctrl+, opens Settings. Uses the hardware keyboard handler, so it works whatever has focus.
+/// App-wide desktop keys while the shell is on screen: Ctrl+1…6 switch tabs, Ctrl+, opens Settings. Uses the hardware keyboard handler, so it works whatever has focus.
 class DesktopKeys {
   DesktopKeys({required this.onTab, required this.router});
   final ValueChanged<int> onTab;
@@ -229,6 +229,7 @@ class DesktopKeys {
     LogicalKeyboardKey.digit3,
     LogicalKeyboardKey.digit4,
     LogicalKeyboardKey.digit5,
+    LogicalKeyboardKey.digit6,
   ];
 
   bool _handle(KeyEvent e) {
@@ -255,6 +256,6 @@ class DesktopKeys {
 
   static bool _isShellLocation(GoRouter r) {
     final loc = r.routerDelegate.currentConfiguration.uri.path;
-    return loc == '/' || loc.startsWith('/translator') || loc.startsWith('/academy') || loc.startsWith('/dictionary') || loc.startsWith('/history');
+    return loc == '/' || loc.startsWith('/translator') || loc.startsWith('/course') || loc.startsWith('/academy') || loc.startsWith('/dictionary') || loc.startsWith('/history');
   }
 }

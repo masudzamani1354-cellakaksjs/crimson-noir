@@ -31,6 +31,7 @@ import '../core/mode/app_side.dart';
 import '../features/settings/side_picker.dart';
 import 'desktop_layout.dart';
 import '../features/learn/learn_routes.dart';
+import '../features/course/course_screens.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
 import 'theme.dart';
@@ -98,6 +99,10 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
               ],
             ),
           ],
+        ),
+        // «صفر تا صد» / 「ゼロから」: the zero-to-advanced course, in the middle of the bar next to the Academy.
+        StatefulShellBranch(
+          routes: [GoRoute(path: '/course', pageBuilder: (c, s) => _fadePage(s, const CourseTab()))],
         ),
         StatefulShellBranch(
           routes: [

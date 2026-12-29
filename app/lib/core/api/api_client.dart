@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:dio/dio.dart';
 
+import '../../features/course/course_store.dart' show CourseAge;
 import '../mode/app_side.dart';
 import '../models/models.dart';
 import 'api_errors.dart';
@@ -325,7 +326,7 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
 
   @override
   Future<Map<String, dynamic>> assistant(Map<String, dynamic> body) =>
-      _request('POST', '/v1/assistant', body: body, receiveTimeout: const Duration(seconds: 60), retries: 1);
+      _request('POST', '/v1/assistant', body: {...body, if (CourseAge.apiFieldFor(isJaSide ? AppSide.ja : AppSide.fa) case final a?) 'age_group': a}, receiveTimeout: const Duration(seconds: 60), retries: 1);
 
   @override
   Future<Map<String, dynamic>> pronFeedback(Map<String, dynamic> body) =>

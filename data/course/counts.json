@@ -1,0 +1,46 @@
+{
+ "ja": {
+  "levels": 3,
+  "chapters": 10,
+  "units": 22,
+  "lessons": 54,
+  "words": 300,
+  "sentences": 166,
+  "grammar": 54,
+  "spot_error": 54,
+  "dialogue_lines": 43,
+  "sensitive": 11,
+  "slur_warnings": 1,
+  "explain_lines": 163,
+  "pictures_used": 41,
+  "lessons_by_age": {
+   "0": 47,
+   "14": 5,
+   "18": 2
+  },
+  "dialects": 8,
+  "dialect_items": 28
+ },
+ "fa": {
+  "levels": 3,
+  "chapters": 10,
+  "units": 20,
+  "lessons": 52,
+  "words": 276,
+  "sentences": 155,
+  "grammar": 52,
+  "spot_error": 52,
+  "dialogue_lines": 33,
+  "sensitive": 10,
+  "slur_warnings": 2,
+  "explain_lines": 163,
+  "pictures_used": 38,
+  "lessons_by_age": {
+   "0": 45,
+   "14": 5,
+   "18": 2
+  },
+  "dialects": 11,
+  "dialect_items": 12
+ }
+}

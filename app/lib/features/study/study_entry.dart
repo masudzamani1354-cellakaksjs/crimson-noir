@@ -11,11 +11,12 @@ import 'learn_core.dart';
 import 'study_routes.dart';
 import 'review_reminder.dart';
 import 'srs.dart';
+import '../course/course_store.dart' show CourseAge;
 import '../../core/mode/app_side.dart';
 
 Future<void> initLearning() async {
   try {
-    await Future.wait([LearnPrefs.load(), SrsPrefs.load()]);
+    await Future.wait([LearnPrefs.load(), SrsPrefs.load(), CourseAge.load()]);
     ReviewReminder.I.install();
   } catch (_) {}
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../course/course_screens.dart' show CourseHeroCard;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
 
@@ -151,6 +152,9 @@ class _HomeScreenState extends State<HomeScreen> {
                           ).stagger(i++),
                         ),
                       _QuickTranslate(onTap: () => context.go('/translator')).stagger(i++),
+                      const SizedBox(height: 12),
+                      // the course, in the middle of Home (user 2026-12-29)
+                      const CourseHeroCard().stagger(i++),
                       const SizedBox(height: 12),
                       ListenableBuilder(
                         listenable: AppServices.I.queue,
