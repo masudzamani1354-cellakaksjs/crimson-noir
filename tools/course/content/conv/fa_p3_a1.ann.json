@@ -1207,9 +1207,9 @@
 {
 "who": "F",
 "scene": 0,
-"fa": "«کونی» به همجنس‌گراها توهین خیلی زشتیه. «کس‌خل» هم فحش زشتیه.",
-"lat": "«kuni» be hamjensgarā-hā tohin-e kheyli zeshtiye. «kos-khol» ham fohsh-e zeshtiye.",
-"m": "「クーニー」は同性愛者{どうせいあいしゃ}へのひどい侮辱{ぶじょく}。「コス・ホル」も汚{きたな}い悪口{わるくち}。",
+"fa": "کلمه‌ای که از «کون» می‌سازن و به همجنس‌گراها می‌گن، توهین خیلی زشتیه. «کس‌خل» هم فحش زشتیه.",
+"lat": "kalame'i ke az «kun» misāzan va be hamjensgarā-hā migan, tohin-e kheyli zeshtiye. «kos-khol» ham fohsh-e zeshtiye.",
+"m": "「クーン」から作{つく}って同性愛者{どうせいあいしゃ}に向{む}けて言{い}う言葉{ことば}は、ひどい侮辱{ぶじょく}（この課{か}の説明{せつめい}を参照{さんしょう}）。「コス・ホル」も汚{きたな}い悪口{わるくち}。",
 "src": "ai",
 "ai": true,
 "where": "fa_p3_a1.txt:152"
