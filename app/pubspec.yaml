@@ -60,6 +60,7 @@ flutter:
     - assets/voice/       # voices.json (data/voice/voices_src.py)
     - assets/course_img/  # course picture words (Wikimedia Commons, licences in data/course/images.json)
     - assets/content/     # phrasebook / dialogues / grammar (data/voice/build_content.py)
+    - assets/cooking/     # cooking recipe photo thumbnails (tools/cooking/build_cooking.py --thumbs)
     - assets/audio/       # clip indexes (data/voice/gen_audio.py)
     - assets/audio/pb/
     - assets/audio/dl/

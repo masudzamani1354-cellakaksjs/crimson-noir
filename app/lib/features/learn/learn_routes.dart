@@ -2,6 +2,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
+import '../cooking/cooking_screen.dart';
 import '../fa_dict/fa_dict_screen.dart';
 import 'conj/conjugation_screen.dart';
 import 'culture_screen.dart';
@@ -19,10 +20,12 @@ final Map<String, Widget Function()> kLearnScreens = {
   '/learn/verbs': () => const ConjugationScreen(),
   '/learn/keigo': () => const KeigoScreen(),
   '/learn/culture': () => const CultureScreen(),
+  '/learn/cooking': () => const CookingScreen(),
   '/learn/ency': () => const EncyclopediaScreen(),
   '/learn/exams': () => const ExamsScreen(),
   // Japanese-speaker side (Japanese UI, learns Persian): its own routes, never mixed with the ones above.
   '/ja/learn/culture': () => const CultureScreenJa(),
+  '/ja/learn/cooking': () => const CookingScreenJa(),
   '/ja/learn/ency': () => const EncyclopediaScreenJa(),
   '/ja/learn/exams': () => const FaTestsScreen(),
   '/ja/learn/alphabet': () => const FaAlphabetScreen(),

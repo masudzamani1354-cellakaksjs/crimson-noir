@@ -106,9 +106,17 @@ describe("wide scope (a2)", () => {
     expect(OFF_TOPIC_REPLY.ja).toContain("JLPT");
     expect(OFF_TOPIC_REPLY.ja).toContain("留学《りゅうがく》");
   });
-  it("new cache namespace a2 (old narrow-scope refusals are not reused)", async () => {
+  it("new cache namespace a3 (old answers without the cooking scope are not reused)", async () => {
     const k = await assistantCacheKey(validateAssistant({ message: "x" }) as AssistantInput);
-    expect(k.startsWith("asst:a2:")).toBe(true);
+    expect(k.startsWith("asst:a3:")).toBe(true);
+  });
+  it("covers cooking: any Japanese/Iranian recipe, substitutes, alcohol/pork alternatives, allergens", () => {
+    for (const k of ["Cooking of Japan and Iran", "also ones the app does not list", "metric amounts", "times and temperatures", "substitutes for ingredients hard to find in Iran", "non-alcohol / halal alternative", "allergens", "«آشپزی ژاپنی»", "「イラン料理」"]) expect(sys).toContain(k);
+  });
+  it("keeps a recipe context from the cooking screen", () => {
+    const v = validateAssistant({ message: "بدون میرین چی بریزم؟", context: { kind: "recipe", title: "تریاکی (照り焼き)", text: "سس شیرین سویا" } }) as AssistantInput;
+    expect(v.context!.kind).toBe("recipe");
+    expect(buildAssistantPrompt(v).user).toContain("cooking recipe");
   });
 });
 
@@ -157,12 +165,12 @@ describe("parseAssistant", () => {
 });
 
 describe("POST /v1/assistant", () => {
-  it("is in /v1/ping with version 1.7.0 and every older feature", async () => {
+  it("is in /v1/ping with version 1.7.2 and every older feature", async () => {
     const { fetchFn } = fakeGoogle(() => jsonResponse(geminiBody(faAnswer)));
     const r = await call(makeEnv(), fetchFn, "GET", "/v1/ping");
-    expect(VERSION).toBe("1.7.1");
-    expect(r.body.version).toBe("1.7.1");
-    for (const f of ["converse_memory", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback"]) expect(r.body.features).toContain(f);
+    expect(VERSION).toBe("1.7.2");
+    expect(r.body.version).toBe("1.7.2");
+    for (const f of ["converse_memory", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback", "assistant_age", "assistant_cooking"]) expect(r.body.features).toContain(f);
     expect(FEATURES).toContain("assistant");
   });
 

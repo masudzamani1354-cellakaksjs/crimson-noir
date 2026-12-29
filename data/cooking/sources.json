@@ -1,0 +1,2479 @@
+{
+ "nigiri_sushi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 握り寿司",
+    "url": "https://ja.wikipedia.org/wiki/%E6%8F%A1%E3%82%8A%E5%AF%BF%E5%8F%B8"
+   },
+   {
+    "title": "Wikipedia (en): Nigirizushi",
+    "url": "https://en.wikipedia.org/wiki/Nigirizushi"
+   }
+  ]
+ },
+ "makizushi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 巻き寿司",
+    "url": "https://ja.wikipedia.org/wiki/%E5%B7%BB%E3%81%8D%E5%AF%BF%E5%8F%B8"
+   },
+   {
+    "title": "Wikipedia (en): Makizushi",
+    "url": "https://en.wikipedia.org/wiki/Makizushi"
+   }
+  ]
+ },
+ "chirashi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ちらし寿司",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%89%E3%81%97%E5%AF%BF%E5%8F%B8"
+   },
+   {
+    "title": "Wikipedia (en): Chirashizushi",
+    "url": "https://en.wikipedia.org/wiki/Chirashizushi"
+   }
+  ]
+ },
+ "inari": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 稲荷寿司",
+    "url": "https://ja.wikipedia.org/wiki/%E7%A8%B2%E8%8D%B7%E5%AF%BF%E5%8F%B8"
+   },
+   {
+    "title": "Wikipedia (en): Inarizushi",
+    "url": "https://en.wikipedia.org/wiki/Inarizushi"
+   }
+  ]
+ },
+ "onigiri": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): おにぎり",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8A%E3%81%AB%E3%81%8E%E3%82%8A"
+   },
+   {
+    "title": "Wikipedia (en): Onigiri",
+    "url": "https://en.wikipedia.org/wiki/Onigiri"
+   }
+  ]
+ },
+ "miso_soup": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 味噌汁",
+    "url": "https://ja.wikipedia.org/wiki/%E5%91%B3%E5%99%8C%E6%B1%81"
+   },
+   {
+    "title": "Wikipedia (en): Miso soup",
+    "url": "https://en.wikipedia.org/wiki/Miso_soup"
+   }
+  ]
+ },
+ "ramen": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ラーメン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Ramen",
+    "url": "https://en.wikipedia.org/wiki/Ramen"
+   }
+  ]
+ },
+ "kake_udon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): うどん",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%86%E3%81%A9%E3%82%93"
+   },
+   {
+    "title": "Wikipedia (en): Udon",
+    "url": "https://en.wikipedia.org/wiki/Udon"
+   }
+  ]
+ },
+ "zaru_soba": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 蕎麦",
+    "url": "https://ja.wikipedia.org/wiki/%E8%95%8E%E9%BA%A6"
+   },
+   {
+    "title": "Wikipedia (en): Soba",
+    "url": "https://en.wikipedia.org/wiki/Soba"
+   }
+  ]
+ },
+ "tempura": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 天ぷら",
+    "url": "https://ja.wikipedia.org/wiki/%E5%A4%A9%E3%81%B7%E3%82%89"
+   },
+   {
+    "title": "Wikipedia (en): Tempura",
+    "url": "https://en.wikipedia.org/wiki/Tempura"
+   }
+  ]
+ },
+ "tonkatsu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 豚カツ",
+    "url": "https://ja.wikipedia.org/wiki/%E8%B1%9A%E3%82%AB%E3%83%84"
+   },
+   {
+    "title": "Wikipedia (en): Tonkatsu",
+    "url": "https://en.wikipedia.org/wiki/Tonkatsu"
+   }
+  ]
+ },
+ "karaage": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): から揚げ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8B%E3%82%89%E6%8F%9A%E3%81%92"
+   },
+   {
+    "title": "Wikipedia (en): Karaage",
+    "url": "https://en.wikipedia.org/wiki/Karaage"
+   }
+  ]
+ },
+ "teriyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 照り焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E7%85%A7%E3%82%8A%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Teriyaki",
+    "url": "https://en.wikipedia.org/wiki/Teriyaki"
+   }
+  ]
+ },
+ "yakitori": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 焼き鳥",
+    "url": "https://ja.wikipedia.org/wiki/%E7%84%BC%E3%81%8D%E9%B3%A5"
+   },
+   {
+    "title": "Wikipedia (en): Yakitori",
+    "url": "https://en.wikipedia.org/wiki/Yakitori"
+   }
+  ]
+ },
+ "sukiyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): すき焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%99%E3%81%8D%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Sukiyaki",
+    "url": "https://en.wikipedia.org/wiki/Sukiyaki"
+   }
+  ]
+ },
+ "shabu_shabu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): しゃぶしゃぶ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%97%E3%82%83%E3%81%B6%E3%81%97%E3%82%83%E3%81%B6"
+   },
+   {
+    "title": "Wikipedia (en): Shabu-shabu",
+    "url": "https://en.wikipedia.org/wiki/Shabu-shabu"
+   }
+  ]
+ },
+ "okonomiyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): お好み焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8A%E5%A5%BD%E3%81%BF%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Okonomiyaki",
+    "url": "https://en.wikipedia.org/wiki/Okonomiyaki"
+   }
+  ]
+ },
+ "takoyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): たこ焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%9F%E3%81%93%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Takoyaki",
+    "url": "https://en.wikipedia.org/wiki/Takoyaki"
+   }
+  ]
+ },
+ "gyoza": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 餃子",
+    "url": "https://ja.wikipedia.org/wiki/%E9%A4%83%E5%AD%90"
+   },
+   {
+    "title": "Wikipedia (en): Jiaozi",
+    "url": "https://en.wikipedia.org/wiki/Jiaozi"
+   }
+  ]
+ },
+ "curry_rice": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): カレーライス",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%AC%E3%83%BC%E3%83%A9%E3%82%A4%E3%82%B9"
+   }
+  ]
+ },
+ "oyakodon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 親子丼",
+    "url": "https://ja.wikipedia.org/wiki/%E8%A6%AA%E5%AD%90%E4%B8%BC"
+   },
+   {
+    "title": "Wikipedia (en): Oyakodon",
+    "url": "https://en.wikipedia.org/wiki/Oyakodon"
+   }
+  ]
+ },
+ "gyudon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 牛丼",
+    "url": "https://ja.wikipedia.org/wiki/%E7%89%9B%E4%B8%BC"
+   },
+   {
+    "title": "Wikipedia (en): Gyūdon",
+    "url": "https://en.wikipedia.org/wiki/Gy%C5%ABdon"
+   }
+  ]
+ },
+ "katsudon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): カツ丼",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%83%84%E4%B8%BC"
+   },
+   {
+    "title": "Wikipedia (en): Katsudon",
+    "url": "https://en.wikipedia.org/wiki/Katsudon"
+   }
+  ]
+ },
+ "tamagoyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 卵焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E5%8D%B5%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Tamagoyaki",
+    "url": "https://en.wikipedia.org/wiki/Tamagoyaki"
+   }
+  ]
+ },
+ "chawanmushi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 茶碗蒸し",
+    "url": "https://ja.wikipedia.org/wiki/%E8%8C%B6%E7%A2%97%E8%92%B8%E3%81%97"
+   },
+   {
+    "title": "Wikipedia (en): Chawanmushi",
+    "url": "https://en.wikipedia.org/wiki/Chawanmushi"
+   }
+  ]
+ },
+ "nikujaga": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 肉じゃが",
+    "url": "https://ja.wikipedia.org/wiki/%E8%82%89%E3%81%98%E3%82%83%E3%81%8C"
+   },
+   {
+    "title": "Wikipedia (en): Nikujaga",
+    "url": "https://en.wikipedia.org/wiki/Nikujaga"
+   }
+  ]
+ },
+ "oden": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): おでん",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8A%E3%81%A7%E3%82%93"
+   },
+   {
+    "title": "Wikipedia (en): Oden",
+    "url": "https://en.wikipedia.org/wiki/Oden"
+   }
+  ]
+ },
+ "yakisoba": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 焼きそば",
+    "url": "https://ja.wikipedia.org/wiki/%E7%84%BC%E3%81%8D%E3%81%9D%E3%81%B0"
+   },
+   {
+    "title": "Wikipedia (en): Yakisoba",
+    "url": "https://en.wikipedia.org/wiki/Yakisoba"
+   }
+  ]
+ },
+ "omurice": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): オムライス",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AA%E3%83%A0%E3%83%A9%E3%82%A4%E3%82%B9"
+   },
+   {
+    "title": "Wikipedia (en): Omurice",
+    "url": "https://en.wikipedia.org/wiki/Omurice"
+   }
+  ]
+ },
+ "tonjiru": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 豚汁",
+    "url": "https://ja.wikipedia.org/wiki/%E8%B1%9A%E6%B1%81"
+   },
+   {
+    "title": "Wikipedia (en): Tonjiru",
+    "url": "https://en.wikipedia.org/wiki/Tonjiru"
+   }
+  ]
+ },
+ "agedashi_tofu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 揚げ出し豆腐",
+    "url": "https://ja.wikipedia.org/wiki/%E6%8F%9A%E3%81%92%E5%87%BA%E3%81%97%E8%B1%86%E8%85%90"
+   },
+   {
+    "title": "Wikipedia (en): Agedashi dōfu",
+    "url": "https://en.wikipedia.org/wiki/Agedashi_d%C5%8Dfu"
+   }
+  ]
+ },
+ "hiyayakko": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 冷奴",
+    "url": "https://ja.wikipedia.org/wiki/%E5%86%B7%E5%A5%B4"
+   },
+   {
+    "title": "Wikipedia (en): Hiyayakko",
+    "url": "https://en.wikipedia.org/wiki/Hiyayakko"
+   }
+  ]
+ },
+ "korokke": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): コロッケ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%AD%E3%83%83%E3%82%B1"
+   },
+   {
+    "title": "Wikipedia (en): Korokke",
+    "url": "https://en.wikipedia.org/wiki/Korokke"
+   }
+  ]
+ },
+ "hambagu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ハンバーグ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%8F%E3%83%B3%E3%83%90%E3%83%BC%E3%82%B0"
+   },
+   {
+    "title": "Wikipedia (en): Hamburg steak",
+    "url": "https://en.wikipedia.org/wiki/Hamburg_steak"
+   }
+  ]
+ },
+ "saba_misoni": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): サバの味噌煮",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%90%E3%81%AE%E5%91%B3%E5%99%8C%E7%85%AE"
+   }
+  ]
+ },
+ "shioyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 焼き魚",
+    "url": "https://ja.wikipedia.org/wiki/%E7%84%BC%E3%81%8D%E9%AD%9A"
+   }
+  ]
+ },
+ "shogayaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 生姜焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E7%94%9F%E5%A7%9C%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Pork shōgayaki",
+    "url": "https://en.wikipedia.org/wiki/Pork_sh%C5%8Dgayaki"
+   }
+  ]
+ },
+ "kinpira": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 金平",
+    "url": "https://ja.wikipedia.org/wiki/%E9%87%91%E5%B9%B3"
+   },
+   {
+    "title": "Wikipedia (en): Kinpira",
+    "url": "https://en.wikipedia.org/wiki/Kinpira"
+   }
+  ]
+ },
+ "gomaae": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 胡麻和え",
+    "url": "https://ja.wikipedia.org/wiki/%E8%83%A1%E9%BA%BB%E5%92%8C%E3%81%88"
+   },
+   {
+    "title": "Wikipedia (en): Goma-ae",
+    "url": "https://en.wikipedia.org/wiki/Goma-ae"
+   }
+  ]
+ },
+ "sunomono": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 膾",
+    "url": "https://ja.wikipedia.org/wiki/%E8%86%BE"
+   }
+  ]
+ },
+ "okayu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 粥",
+    "url": "https://ja.wikipedia.org/wiki/%E7%B2%A5"
+   }
+  ]
+ },
+ "ochazuke": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 茶漬け",
+    "url": "https://ja.wikipedia.org/wiki/%E8%8C%B6%E6%BC%AC%E3%81%91"
+   },
+   {
+    "title": "Wikipedia (en): Chazuke",
+    "url": "https://en.wikipedia.org/wiki/Chazuke"
+   }
+  ]
+ },
+ "kitsune_udon": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): きつね (麺類)",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8D%E3%81%A4%E3%81%AD_%28%E9%BA%BA%E9%A1%9E%29"
+   }
+  ]
+ },
+ "yudofu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 湯豆腐",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B9%AF%E8%B1%86%E8%85%90"
+   }
+  ]
+ },
+ "hiyashi_chuka": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 冷やし中華",
+    "url": "https://ja.wikipedia.org/wiki/%E5%86%B7%E3%82%84%E3%81%97%E4%B8%AD%E8%8F%AF"
+   },
+   {
+    "title": "Wikipedia (en): Hiyashi chūka",
+    "url": "https://en.wikipedia.org/wiki/Hiyashi_ch%C5%ABka"
+   }
+  ]
+ },
+ "chicken_nanban": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): チキン南蛮",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%81%E3%82%AD%E3%83%B3%E5%8D%97%E8%9B%AE"
+   }
+  ]
+ },
+ "takikomi_gohan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 炊き込みご飯",
+    "url": "https://ja.wikipedia.org/wiki/%E7%82%8A%E3%81%8D%E8%BE%BC%E3%81%BF%E3%81%94%E9%A3%AF"
+   },
+   {
+    "title": "Wikipedia (en): Takikomi gohan",
+    "url": "https://en.wikipedia.org/wiki/Takikomi_gohan"
+   }
+  ]
+ },
+ "sekihan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 赤飯",
+    "url": "https://ja.wikipedia.org/wiki/%E8%B5%A4%E9%A3%AF"
+   }
+  ]
+ },
+ "ozoni": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 雑煮",
+    "url": "https://ja.wikipedia.org/wiki/%E9%9B%91%E7%85%AE"
+   },
+   {
+    "title": "Wikipedia (en): Zōni",
+    "url": "https://en.wikipedia.org/wiki/Z%C5%8Dni"
+   }
+  ]
+ },
+ "kenchinjiru": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): けんちん汁",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%91%E3%82%93%E3%81%A1%E3%82%93%E6%B1%81"
+   },
+   {
+    "title": "Wikipedia (en): Kenchin-jiru",
+    "url": "https://en.wikipedia.org/wiki/Kenchin-jiru"
+   }
+  ]
+ },
+ "ishikari_nabe": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 石狩鍋",
+    "url": "https://ja.wikipedia.org/wiki/%E7%9F%B3%E7%8B%A9%E9%8D%8B"
+   }
+  ]
+ },
+ "goya_champuru": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): チャンプルー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%81%E3%83%A3%E3%83%B3%E3%83%97%E3%83%AB%E3%83%BC"
+   },
+   {
+    "title": "Wikipedia (en): Chanpurū",
+    "url": "https://en.wikipedia.org/wiki/Chanpur%C5%AB"
+   }
+  ]
+ },
+ "hoto": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ほうとう",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%BB%E3%81%86%E3%81%A8%E3%81%86"
+   },
+   {
+    "title": "Wikipedia (en): Hōtō",
+    "url": "https://en.wikipedia.org/wiki/H%C5%8Dt%C5%8D"
+   }
+  ]
+ },
+ "hiyajiru": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 冷や汁",
+    "url": "https://ja.wikipedia.org/wiki/%E5%86%B7%E3%82%84%E6%B1%81"
+   }
+  ]
+ },
+ "daifuku": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 大福",
+    "url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E7%A6%8F"
+   },
+   {
+    "title": "Wikipedia (en): Daifuku",
+    "url": "https://en.wikipedia.org/wiki/Daifuku"
+   }
+  ]
+ },
+ "ichigo_daifuku": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): いちご大福",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%84%E3%81%A1%E3%81%94%E5%A4%A7%E7%A6%8F"
+   },
+   {
+    "title": "Wikipedia (en): Ichigo daifuku",
+    "url": "https://en.wikipedia.org/wiki/Ichigo_daifuku"
+   }
+  ]
+ },
+ "mitarashi_dango": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): みたらし団子",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%BF%E3%81%9F%E3%82%89%E3%81%97%E5%9B%A3%E5%AD%90"
+   },
+   {
+    "title": "Wikipedia (en): Mitarashi dango",
+    "url": "https://en.wikipedia.org/wiki/Mitarashi_dango"
+   }
+  ]
+ },
+ "hanami_dango": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 三色団子",
+    "url": "https://ja.wikipedia.org/wiki/%E4%B8%89%E8%89%B2%E5%9B%A3%E5%AD%90"
+   }
+  ]
+ },
+ "dorayaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): どら焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A9%E3%82%89%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Dorayaki",
+    "url": "https://en.wikipedia.org/wiki/Dorayaki"
+   }
+  ]
+ },
+ "taiyaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): たい焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%9F%E3%81%84%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Taiyaki",
+    "url": "https://en.wikipedia.org/wiki/Taiyaki"
+   }
+  ]
+ },
+ "imagawayaki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 今川焼き",
+    "url": "https://ja.wikipedia.org/wiki/%E4%BB%8A%E5%B7%9D%E7%84%BC%E3%81%8D"
+   },
+   {
+    "title": "Wikipedia (en): Imagawayaki",
+    "url": "https://en.wikipedia.org/wiki/Imagawayaki"
+   }
+  ]
+ },
+ "yokan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 羊羹",
+    "url": "https://ja.wikipedia.org/wiki/%E7%BE%8A%E7%BE%B9"
+   },
+   {
+    "title": "Wikipedia (en): Yōkan",
+    "url": "https://en.wikipedia.org/wiki/Y%C5%8Dkan"
+   }
+  ]
+ },
+ "mizu_yokan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 羊羹",
+    "url": "https://ja.wikipedia.org/wiki/%E7%BE%8A%E7%BE%B9"
+   },
+   {
+    "title": "Wikipedia (en): Yōkan",
+    "url": "https://en.wikipedia.org/wiki/Y%C5%8Dkan"
+   }
+  ]
+ },
+ "imo_yokan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 芋羊羹",
+    "url": "https://ja.wikipedia.org/wiki/%E8%8A%8B%E7%BE%8A%E7%BE%B9"
+   }
+  ]
+ },
+ "kashiwa_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 柏餅",
+    "url": "https://ja.wikipedia.org/wiki/%E6%9F%8F%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Kashiwa mochi",
+    "url": "https://en.wikipedia.org/wiki/Kashiwa_mochi"
+   }
+  ]
+ },
+ "sakura_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 桜餅",
+    "url": "https://ja.wikipedia.org/wiki/%E6%A1%9C%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Sakuramochi",
+    "url": "https://en.wikipedia.org/wiki/Sakuramochi"
+   }
+  ]
+ },
+ "kusa_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 草餅",
+    "url": "https://ja.wikipedia.org/wiki/%E8%8D%89%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Kusa mochi",
+    "url": "https://en.wikipedia.org/wiki/Kusa_mochi"
+   }
+  ]
+ },
+ "ohagi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ぼたもち",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%BC%E3%81%9F%E3%82%82%E3%81%A1"
+   },
+   {
+    "title": "Wikipedia (en): Botamochi",
+    "url": "https://en.wikipedia.org/wiki/Botamochi"
+   }
+  ]
+ },
+ "warabi_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): わらびもち",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%8F%E3%82%89%E3%81%B3%E3%82%82%E3%81%A1"
+   },
+   {
+    "title": "Wikipedia (en): Warabimochi",
+    "url": "https://en.wikipedia.org/wiki/Warabimochi"
+   }
+  ]
+ },
+ "kuzu_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 葛餅",
+    "url": "https://ja.wikipedia.org/wiki/%E8%91%9B%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Kuzumochi",
+    "url": "https://en.wikipedia.org/wiki/Kuzumochi"
+   }
+  ]
+ },
+ "abekawa_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 安倍川もち",
+    "url": "https://ja.wikipedia.org/wiki/%E5%AE%89%E5%80%8D%E5%B7%9D%E3%82%82%E3%81%A1"
+   }
+  ]
+ },
+ "zunda_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ずんだ餅",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%9A%E3%82%93%E3%81%A0%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Zunda-mochi",
+    "url": "https://en.wikipedia.org/wiki/Zunda-mochi"
+   }
+  ]
+ },
+ "monaka": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 最中",
+    "url": "https://ja.wikipedia.org/wiki/%E6%9C%80%E4%B8%AD"
+   },
+   {
+    "title": "Wikipedia (en): Monaka",
+    "url": "https://en.wikipedia.org/wiki/Monaka"
+   }
+  ]
+ },
+ "oni_manju": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 鬼まんじゅう",
+    "url": "https://ja.wikipedia.org/wiki/%E9%AC%BC%E3%81%BE%E3%82%93%E3%81%98%E3%82%85%E3%81%86"
+   }
+  ]
+ },
+ "momiji_manju": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): もみじ饅頭",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%82%E3%81%BF%E3%81%98%E9%A5%85%E9%A0%AD"
+   },
+   {
+    "title": "Wikipedia (en): Momiji manjū",
+    "url": "https://en.wikipedia.org/wiki/Momiji_manj%C5%AB"
+   }
+  ]
+ },
+ "castella": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): カステラ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AB%E3%82%B9%E3%83%86%E3%83%A9"
+   },
+   {
+    "title": "Wikipedia (en): Castella",
+    "url": "https://en.wikipedia.org/wiki/Castella"
+   }
+  ]
+ },
+ "anmitsu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): あんみつ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%93%E3%81%BF%E3%81%A4"
+   },
+   {
+    "title": "Wikipedia (en): Anmitsu",
+    "url": "https://en.wikipedia.org/wiki/Anmitsu"
+   }
+  ]
+ },
+ "oshiruko": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 汁粉",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B1%81%E7%B2%89"
+   },
+   {
+    "title": "Wikipedia (en): Shiruko",
+    "url": "https://en.wikipedia.org/wiki/Shiruko"
+   }
+  ]
+ },
+ "kakigori": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): かき氷",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8B%E3%81%8D%E6%B0%B7"
+   },
+   {
+    "title": "Wikipedia (en): Kakigōri",
+    "url": "https://en.wikipedia.org/wiki/Kakig%C5%8Dri"
+   }
+  ]
+ },
+ "uiro": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ういろう",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%86%E3%81%84%E3%82%8D%E3%81%86"
+   }
+  ]
+ },
+ "yatsuhashi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 八ツ橋",
+    "url": "https://ja.wikipedia.org/wiki/%E5%85%AB%E3%83%84%E6%A9%8B"
+   },
+   {
+    "title": "Wikipedia (en): Yatsuhashi",
+    "url": "https://en.wikipedia.org/wiki/Yatsuhashi"
+   }
+  ]
+ },
+ "kintsuba": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): きんつば",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8D%E3%82%93%E3%81%A4%E3%81%B0"
+   }
+  ]
+ },
+ "kuri_kinton": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 栗きんとん",
+    "url": "https://ja.wikipedia.org/wiki/%E6%A0%97%E3%81%8D%E3%82%93%E3%81%A8%E3%82%93"
+   }
+  ]
+ },
+ "mochi_ice": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 雪見だいふく",
+    "url": "https://ja.wikipedia.org/wiki/%E9%9B%AA%E8%A6%8B%E3%81%A0%E3%81%84%E3%81%B5%E3%81%8F"
+   },
+   {
+    "title": "Wikipedia (en): Yukimi Daifuku",
+    "url": "https://en.wikipedia.org/wiki/Yukimi_Daifuku"
+   }
+  ]
+ },
+ "purin": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): プリン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%97%E3%83%AA%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Purin",
+    "url": "https://en.wikipedia.org/wiki/Purin"
+   }
+  ]
+ },
+ "japanese_cheesecake": {
+  "wiki": [
+   {
+    "title": "Wikipedia (en): Japanese cheesecake",
+    "url": "https://en.wikipedia.org/wiki/Japanese_cheesecake"
+   }
+  ]
+ },
+ "shortcake": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ショートケーキ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%A7%E3%83%BC%E3%83%88%E3%82%B1%E3%83%BC%E3%82%AD"
+   },
+   {
+    "title": "Wikipedia (en): Shortcake",
+    "url": "https://en.wikipedia.org/wiki/Shortcake"
+   }
+  ]
+ },
+ "melonpan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): メロンパン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A1%E3%83%AD%E3%83%B3%E3%83%91%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Melonpan",
+    "url": "https://en.wikipedia.org/wiki/Melonpan"
+   }
+  ]
+ },
+ "anpan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): あんパン",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%82%E3%82%93%E3%83%91%E3%83%B3"
+   },
+   {
+    "title": "Wikipedia (en): Anpan",
+    "url": "https://en.wikipedia.org/wiki/Anpan"
+   }
+  ]
+ },
+ "roll_cake": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ロールケーキ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%AD%E3%83%BC%E3%83%AB%E3%82%B1%E3%83%BC%E3%82%AD"
+   },
+   {
+    "title": "Wikipedia (en): Swiss roll",
+    "url": "https://en.wikipedia.org/wiki/Swiss_roll"
+   }
+  ]
+ },
+ "karukan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 軽羹",
+    "url": "https://ja.wikipedia.org/wiki/%E8%BB%BD%E7%BE%B9"
+   },
+   {
+    "title": "Wikipedia (en): Karukan",
+    "url": "https://en.wikipedia.org/wiki/Karukan"
+   }
+  ]
+ },
+ "daigaku_imo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 大学芋",
+    "url": "https://ja.wikipedia.org/wiki/%E5%A4%A7%E5%AD%A6%E8%8A%8B"
+   }
+  ]
+ },
+ "karinto": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): かりんとう",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%8B%E3%82%8A%E3%82%93%E3%81%A8%E3%81%86"
+   },
+   {
+    "title": "Wikipedia (en): Karintō",
+    "url": "https://en.wikipedia.org/wiki/Karint%C5%8D"
+   }
+  ]
+ },
+ "nerikiri": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 練り切り",
+    "url": "https://ja.wikipedia.org/wiki/%E7%B7%B4%E3%82%8A%E5%88%87%E3%82%8A"
+   }
+  ]
+ },
+ "mizu_shingen_mochi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 水信玄餅",
+    "url": "https://ja.wikipedia.org/wiki/%E6%B0%B4%E4%BF%A1%E7%8E%84%E9%A4%85"
+   },
+   {
+    "title": "Wikipedia (en): Raindrop cake",
+    "url": "https://en.wikipedia.org/wiki/Raindrop_cake"
+   }
+  ]
+ },
+ "sweet_potato": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): スイートポテト",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B9%E3%82%A4%E3%83%BC%E3%83%88%E3%83%9D%E3%83%86%E3%83%88"
+   }
+  ]
+ },
+ "fruit_sando": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): フルーツサンド",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%95%E3%83%AB%E3%83%BC%E3%83%84%E3%82%B5%E3%83%B3%E3%83%89"
+   }
+  ]
+ },
+ "mont_blanc": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): モンブラン (ケーキ)",
+    "url": "https://ja.wikipedia.org/wiki/%E3%83%A2%E3%83%B3%E3%83%96%E3%83%A9%E3%83%B3_%28%E3%82%B1%E3%83%BC%E3%82%AD%29"
+   },
+   {
+    "title": "Wikipedia (en): Mont Blanc (dessert)",
+    "url": "https://en.wikipedia.org/wiki/Mont_Blanc_%28dessert%29"
+   }
+  ]
+ },
+ "crepe": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): クレープ",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%AF%E3%83%AC%E3%83%BC%E3%83%97"
+   },
+   {
+    "title": "Wikipedia (en): Crêpe",
+    "url": "https://en.wikipedia.org/wiki/Cr%C3%AApe"
+   }
+  ]
+ },
+ "coffee_jelly": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): コーヒーゼリー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%82%BC%E3%83%AA%E3%83%BC"
+   },
+   {
+    "title": "Wikipedia (en): Coffee jelly",
+    "url": "https://en.wikipedia.org/wiki/Coffee_jelly"
+   }
+  ]
+ },
+ "annin_dofu": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 杏仁豆腐",
+    "url": "https://ja.wikipedia.org/wiki/%E6%9D%8F%E4%BB%81%E8%B1%86%E8%85%90"
+   },
+   {
+    "title": "Wikipedia (en): Almond tofu",
+    "url": "https://en.wikipedia.org/wiki/Almond_tofu"
+   }
+  ]
+ },
+ "sata_andagi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): サーターアンダーギー",
+    "url": "https://ja.wikipedia.org/wiki/%E3%82%B5%E3%83%BC%E3%82%BF%E3%83%BC%E3%82%A2%E3%83%B3%E3%83%80%E3%83%BC%E3%82%AE%E3%83%BC"
+   },
+   {
+    "title": "Wikipedia (en): Sata andagi",
+    "url": "https://en.wikipedia.org/wiki/Sata_andagi"
+   }
+  ]
+ },
+ "chinsuko": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ちんすこう",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A1%E3%82%93%E3%81%99%E3%81%93%E3%81%86"
+   },
+   {
+    "title": "Wikipedia (en): Chinsukō",
+    "url": "https://en.wikipedia.org/wiki/Chinsuk%C5%8D"
+   }
+  ]
+ },
+ "shiratama": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 白玉",
+    "url": "https://ja.wikipedia.org/wiki/%E7%99%BD%E7%8E%89"
+   }
+  ]
+ },
+ "matcha_ice": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 抹茶アイスクリーム",
+    "url": "https://ja.wikipedia.org/wiki/%E6%8A%B9%E8%8C%B6%E3%82%A2%E3%82%A4%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%A0"
+   },
+   {
+    "title": "Wikipedia (en): Green tea ice cream",
+    "url": "https://en.wikipedia.org/wiki/Green_tea_ice_cream"
+   }
+  ]
+ },
+ "yaki_imo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): 焼き芋",
+    "url": "https://ja.wikipedia.org/wiki/%E7%84%BC%E3%81%8D%E8%8A%8B"
+   },
+   {
+    "title": "Wikipedia (en): Roasted sweet potato",
+    "url": "https://en.wikipedia.org/wiki/Roasted_sweet_potato"
+   }
+  ]
+ },
+ "ikinari_dango": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): いきなり団子",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%84%E3%81%8D%E3%81%AA%E3%82%8A%E5%9B%A3%E5%AD%90"
+   },
+   {
+    "title": "Wikipedia (en): Ikinari Dango",
+    "url": "https://en.wikipedia.org/wiki/Ikinari_Dango"
+   }
+  ]
+ },
+ "tokoroten": {
+  "wiki": [
+   {
+    "title": "Wikipedia (ja): ところてん",
+    "url": "https://ja.wikipedia.org/wiki/%E3%81%A8%E3%81%93%E3%82%8D%E3%81%A6%E3%82%93"
+   },
+   {
+    "title": "Wikipedia (en): Tokoroten",
+    "url": "https://en.wikipedia.org/wiki/Tokoroten"
+   }
+  ]
+ },
+ "chelow": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): چلو",
+    "url": "https://fa.wikipedia.org/wiki/%DA%86%D9%84%D9%88"
+   }
+  ]
+ },
+ "koobideh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کباب کوبیده",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A8%D8%A7%D8%A8_%DA%A9%D9%88%D8%A8%DB%8C%D8%AF%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Kabab koobideh",
+    "url": "https://en.wikipedia.org/wiki/Kabab_koobideh"
+   }
+  ]
+ },
+ "joojeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): جوجه‌کباب",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AC%D9%88%D8%AC%D9%87%E2%80%8C%DA%A9%D8%A8%D8%A7%D8%A8"
+   },
+   {
+    "title": "Wikipedia (en): Jujeh kabab",
+    "url": "https://en.wikipedia.org/wiki/Jujeh_kabab"
+   }
+  ]
+ },
+ "barg": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کباب برگ",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A8%D8%A7%D8%A8_%D8%A8%D8%B1%DA%AF"
+   },
+   {
+    "title": "Wikipedia (en): Kabab barg",
+    "url": "https://en.wikipedia.org/wiki/Kabab_barg"
+   }
+  ]
+ },
+ "kabab_torsh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کباب ترش",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A8%D8%A7%D8%A8_%D8%AA%D8%B1%D8%B4"
+   },
+   {
+    "title": "Wikipedia (en): Kabab torsh",
+    "url": "https://en.wikipedia.org/wiki/Kabab_torsh"
+   }
+  ]
+ },
+ "ghormeh_sabzi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): قرمه‌سبزی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%82%D8%B1%D9%85%D9%87%E2%80%8C%D8%B3%D8%A8%D8%B2%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Ghormeh sabzi",
+    "url": "https://en.wikipedia.org/wiki/Ghormeh_sabzi"
+   }
+  ]
+ },
+ "gheymeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش قیمه",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D9%82%DB%8C%D9%85%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Gheimeh",
+    "url": "https://en.wikipedia.org/wiki/Gheimeh"
+   }
+  ]
+ },
+ "fesenjan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): فسنجان",
+    "url": "https://fa.wikipedia.org/wiki/%D9%81%D8%B3%D9%86%D8%AC%D8%A7%D9%86"
+   },
+   {
+    "title": "Wikipedia (en): Fesenjān",
+    "url": "https://en.wikipedia.org/wiki/Fesenj%C4%81n"
+   }
+  ]
+ },
+ "khoresh_bademjan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش بادمجان",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D8%A8%D8%A7%D8%AF%D9%85%D8%AC%D8%A7%D9%86"
+   },
+   {
+    "title": "Wikipedia (en): Khoresh bademjan",
+    "url": "https://en.wikipedia.org/wiki/Khoresh_bademjan"
+   }
+  ]
+ },
+ "khoresh_karafs": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش کرفس",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%DA%A9%D8%B1%D9%81%D8%B3"
+   },
+   {
+    "title": "Wikipedia (en): Khoresh karafs",
+    "url": "https://en.wikipedia.org/wiki/Khoresh_karafs"
+   }
+  ]
+ },
+ "khoresh_beh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش به",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D8%A8%D9%87"
+   }
+  ]
+ },
+ "khoresh_mast": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش ماست",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D9%85%D8%A7%D8%B3%D8%AA"
+   },
+   {
+    "title": "Wikipedia (en): Khoresht mast",
+    "url": "https://en.wikipedia.org/wiki/Khoresht_mast"
+   }
+  ]
+ },
+ "abgoosht": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آبگوشت",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%A8%DA%AF%D9%88%D8%B4%D8%AA"
+   },
+   {
+    "title": "Wikipedia (en): Abgoosht",
+    "url": "https://en.wikipedia.org/wiki/Abgoosht"
+   }
+  ]
+ },
+ "ash_reshteh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آش رشته",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4_%D8%B1%D8%B4%D8%AA%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Aush reshteh",
+    "url": "https://en.wikipedia.org/wiki/Aush_reshteh"
+   }
+  ]
+ },
+ "ash_jo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آش",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4"
+   }
+  ]
+ },
+ "kashk_bademjan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کشک بادنجان",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%B4%DA%A9_%D8%A8%D8%A7%D8%AF%D9%86%D8%AC%D8%A7%D9%86"
+   },
+   {
+    "title": "Wikipedia (en): Kashk bademjan",
+    "url": "https://en.wikipedia.org/wiki/Kashk_bademjan"
+   }
+  ]
+ },
+ "mirza_ghasemi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): میرزاقاسمی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%DB%8C%D8%B1%D8%B2%D8%A7%D9%82%D8%A7%D8%B3%D9%85%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Mirza ghassemi",
+    "url": "https://en.wikipedia.org/wiki/Mirza_ghassemi"
+   }
+  ]
+ },
+ "zereshk_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): زرشک‌پلو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B2%D8%B1%D8%B4%DA%A9%E2%80%8C%D9%BE%D9%84%D9%88"
+   },
+   {
+    "title": "Wikipedia (en): Zereshk polo",
+    "url": "https://en.wikipedia.org/wiki/Zereshk_polo"
+   }
+  ]
+ },
+ "baghali_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): باقلاپلو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D9%82%D9%84%D8%A7%D9%BE%D9%84%D9%88"
+   },
+   {
+    "title": "Wikipedia (en): Baghali polo",
+    "url": "https://en.wikipedia.org/wiki/Baghali_polo"
+   }
+  ]
+ },
+ "sabzi_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سبزی‌پلو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A8%D8%B2%DB%8C%E2%80%8C%D9%BE%D9%84%D9%88"
+   },
+   {
+    "title": "Wikipedia (en): Sabzi polo",
+    "url": "https://en.wikipedia.org/wiki/Sabzi_polo"
+   }
+  ]
+ },
+ "adas_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): عدس‌پلو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B9%D8%AF%D8%B3%E2%80%8C%D9%BE%D9%84%D9%88"
+   },
+   {
+    "title": "Wikipedia (en): Lentil rice",
+    "url": "https://en.wikipedia.org/wiki/Lentil_rice"
+   }
+  ]
+ },
+ "lubia_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): لوبیاپلو",
+    "url": "https://fa.wikipedia.org/wiki/%D9%84%D9%88%D8%A8%DB%8C%D8%A7%D9%BE%D9%84%D9%88"
+   },
+   {
+    "title": "Wikipedia (en): Loobia polo",
+    "url": "https://en.wikipedia.org/wiki/Loobia_polo"
+   }
+  ]
+ },
+ "albaloo_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آلبالوپلو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D9%84%D8%A8%D8%A7%D9%84%D9%88%D9%BE%D9%84%D9%88"
+   },
+   {
+    "title": "Wikipedia (en): Albaloo polo",
+    "url": "https://en.wikipedia.org/wiki/Albaloo_polo"
+   }
+  ]
+ },
+ "tahchin": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): ته‌چین",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AA%D9%87%E2%80%8C%DA%86%DB%8C%D9%86"
+   },
+   {
+    "title": "Wikipedia (en): Tahchin",
+    "url": "https://en.wikipedia.org/wiki/Tahchin"
+   }
+  ]
+ },
+ "shirin_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرین‌پلو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%E2%80%8C%D9%BE%D9%84%D9%88"
+   }
+  ]
+ },
+ "kalam_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کلم‌پلو",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%84%D9%85%E2%80%8C%D9%BE%D9%84%D9%88"
+   }
+  ]
+ },
+ "reshteh_polo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): رشته‌پلو",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B1%D8%B4%D8%AA%D9%87%E2%80%8C%D9%BE%D9%84%D9%88"
+   }
+  ]
+ },
+ "dami": {
+  "wiki": [
+   {
+    "title": "golpesar.com: طرز تهیه دمی گوجه",
+    "url": "https://golpesar.com/ashpazi/dami-gojeh"
+   },
+   {
+    "title": "Food Network: Dami Gojeh Farangi",
+    "url": "https://www.foodnetwork.com/recipes/food-network-kitchen/dami-gojeh-farangi-12513681"
+   }
+  ]
+ },
+ "kuku_sabzi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کوکو سبزی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%DA%A9%D9%88_%D8%B3%D8%A8%D8%B2%DB%8C"
+   }
+  ]
+ },
+ "kuku_sibzamini": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کوکو سیب‌زمینی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%DA%A9%D9%88_%D8%B3%DB%8C%D8%A8%E2%80%8C%D8%B2%D9%85%DB%8C%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Kuku (food)",
+    "url": "https://en.wikipedia.org/wiki/Kuku_%28food%29"
+   }
+  ]
+ },
+ "kotlet": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کتلت",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%AA%D9%84%D8%AA"
+   },
+   {
+    "title": "Wikipedia (en): Cutlet",
+    "url": "https://en.wikipedia.org/wiki/Cutlet"
+   }
+  ]
+ },
+ "kufteh_tabrizi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کوفته تبریزی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%88%D9%81%D8%AA%D9%87_%D8%AA%D8%A8%D8%B1%DB%8C%D8%B2%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Tabriz meatballs",
+    "url": "https://en.wikipedia.org/wiki/Tabriz_meatballs"
+   }
+  ]
+ },
+ "dolmeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): دلمه",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AF%D9%84%D9%85%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Dolma",
+    "url": "https://en.wikipedia.org/wiki/Dolma"
+   }
+  ]
+ },
+ "halim": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): هلیم (غذا)",
+    "url": "https://fa.wikipedia.org/wiki/%D9%87%D9%84%DB%8C%D9%85_%28%D8%BA%D8%B0%D8%A7%29"
+   }
+  ]
+ },
+ "kaleh_pacheh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کله‌پاچه",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%84%D9%87%E2%80%8C%D9%BE%D8%A7%DA%86%D9%87"
+   }
+  ]
+ },
+ "baghala_ghatogh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): باقلاقاتوق",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D9%82%D9%84%D8%A7%D9%82%D8%A7%D8%AA%D9%88%D9%82"
+   },
+   {
+    "title": "Wikipedia (en): Baghali ghatogh",
+    "url": "https://en.wikipedia.org/wiki/Baghali_ghatogh"
+   }
+  ]
+ },
+ "morgh_torsh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مرغ ترش",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B1%D8%BA_%D8%AA%D8%B1%D8%B4"
+   }
+  ]
+ },
+ "ghalieh_mahi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): قلیه‌ماهی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%82%D9%84%DB%8C%D9%87%E2%80%8C%D9%85%D8%A7%D9%87%DB%8C"
+   }
+  ]
+ },
+ "ghalieh_maygoo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): قلیه‌ماهی (قلیه میگو)",
+    "url": "https://fa.wikipedia.org/wiki/%D9%82%D9%84%DB%8C%D9%87%E2%80%8C%D9%85%D8%A7%D9%87%DB%8C"
+   }
+  ]
+ },
+ "salad_shirazi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سالاد شیرازی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D8%A7%D9%84%D8%A7%D8%AF_%D8%B4%DB%8C%D8%B1%D8%A7%D8%B2%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Shirazi salad",
+    "url": "https://en.wikipedia.org/wiki/Shirazi_salad"
+   }
+  ]
+ },
+ "mast_khiar": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): ماست و خیار",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%A7%D8%B3%D8%AA_%D9%88_%D8%AE%DB%8C%D8%A7%D8%B1"
+   }
+  ]
+ },
+ "borani": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بورانی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D9%88%D8%B1%D8%A7%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Borani",
+    "url": "https://en.wikipedia.org/wiki/Borani"
+   }
+  ]
+ },
+ "kalleh_joosh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کله‌جوش",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%84%D9%87%E2%80%8C%D8%AC%D9%88%D8%B4"
+   },
+   {
+    "title": "Wikipedia (en): Kalehjoosh",
+    "url": "https://en.wikipedia.org/wiki/Kalehjoosh"
+   }
+  ]
+ },
+ "yatimcheh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): یتیمچه",
+    "url": "https://fa.wikipedia.org/wiki/%DB%8C%D8%AA%DB%8C%D9%85%DA%86%D9%87"
+   }
+  ]
+ },
+ "eshkeneh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): اشکنه",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A7%D8%B4%DA%A9%D9%86%D9%87"
+   }
+  ]
+ },
+ "abdoogh_khiar": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آب‌دوغ‌خیار",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%A8%E2%80%8C%D8%AF%D9%88%D8%BA%E2%80%8C%D8%AE%DB%8C%D8%A7%D8%B1"
+   }
+  ]
+ },
+ "beryani": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بریانی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%DB%8C%D8%A7%D9%86%DB%8C"
+   }
+  ]
+ },
+ "khoresh_bamieh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش بامیه",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D8%A8%D8%A7%D9%85%DB%8C%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Okra stew",
+    "url": "https://en.wikipedia.org/wiki/Okra_stew"
+   }
+  ]
+ },
+ "ash_anar": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آش",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4"
+   }
+  ]
+ },
+ "ash_doogh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آش دوغ",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%B4_%D8%AF%D9%88%D8%BA"
+   },
+   {
+    "title": "Wikipedia (en): Ash-e doogh",
+    "url": "https://en.wikipedia.org/wiki/Ash-e_doogh"
+   }
+  ]
+ },
+ "halim_bademjan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): هلیم بادمجان",
+    "url": "https://fa.wikipedia.org/wiki/%D9%87%D9%84%DB%8C%D9%85_%D8%A8%D8%A7%D8%AF%D9%85%D8%AC%D8%A7%D9%86"
+   }
+  ]
+ },
+ "nargesi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نرگسی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%B1%DA%AF%D8%B3%DB%8C"
+   }
+  ]
+ },
+ "khoresh_aloo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خورش آلو اسفناج",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D9%88%D8%B1%D8%B4_%D8%A2%D9%84%D9%88_%D8%A7%D8%B3%D9%81%D9%86%D8%A7%D8%AC"
+   }
+  ]
+ },
+ "shami": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شامی کباب",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%D8%A7%D9%85%DB%8C_%DA%A9%D8%A8%D8%A7%D8%A8"
+   }
+  ]
+ },
+ "sholeh_zard": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شله زرد",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%D9%84%D9%87_%D8%B2%D8%B1%D8%AF"
+   },
+   {
+    "title": "Wikipedia (en): Sholezard",
+    "url": "https://en.wikipedia.org/wiki/Sholezard"
+   }
+  ]
+ },
+ "shir_berenj": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیربرنج",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%D8%A8%D8%B1%D9%86%D8%AC"
+   },
+   {
+    "title": "Wikipedia (en): Rice pudding",
+    "url": "https://en.wikipedia.org/wiki/Rice_pudding"
+   }
+  ]
+ },
+ "fereni": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): فرنی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%81%D8%B1%D9%86%DB%8C"
+   }
+  ]
+ },
+ "halva": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): حلوا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AD%D9%84%D9%88%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Halva",
+    "url": "https://en.wikipedia.org/wiki/Halva"
+   }
+  ]
+ },
+ "ranginak": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): رنگینک",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B1%D9%86%DA%AF%DB%8C%D9%86%DA%A9"
+   }
+  ]
+ },
+ "baghlava": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): باقلوا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D9%82%D9%84%D9%88%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Baklava",
+    "url": "https://en.wikipedia.org/wiki/Baklava"
+   }
+  ]
+ },
+ "gaz": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): گز",
+    "url": "https://fa.wikipedia.org/wiki/%DA%AF%D8%B2"
+   },
+   {
+    "title": "Wikipedia (en): Gaz",
+    "url": "https://en.wikipedia.org/wiki/Gaz"
+   }
+  ]
+ },
+ "sohan": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سوهان",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D9%88%D9%87%D8%A7%D9%86"
+   }
+  ]
+ },
+ "nan_berenji": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نان برنجی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%86_%D8%A8%D8%B1%D9%86%D8%AC%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Nan-e berenji",
+    "url": "https://en.wikipedia.org/wiki/Nan-e_berenji"
+   }
+  ]
+ },
+ "nan_nokhodchi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نان نخودچی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%86_%D9%86%D8%AE%D9%88%D8%AF%DA%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Nan-e Nokhodchi",
+    "url": "https://en.wikipedia.org/wiki/Nan-e_Nokhodchi"
+   }
+  ]
+ },
+ "nan_badami": {
+  "wiki": [
+   {
+    "title": "Roxana's Kitchen: Nan-e Badami",
+    "url": "https://roxanaskitchen.com/2017/03/13/nan-e-badami-persian-almond-cookies/"
+   },
+   {
+    "title": "حاجی بادومی: طرز تهیه شیرینی بادامی",
+    "url": "https://hajibadoomi.com/blog/almond-cookie-recipe"
+   }
+  ]
+ },
+ "koloocheh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کلوچه",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%84%D9%88%DA%86%D9%87"
+   }
+  ]
+ },
+ "kaak": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کاک",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%DA%A9"
+   },
+   {
+    "title": "Wikipedia (en): Kaak (pastry)",
+    "url": "https://en.wikipedia.org/wiki/Kaak_%28pastry%29"
+   }
+  ]
+ },
+ "zoolbia": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): زولبیا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B2%D9%88%D9%84%D8%A8%DB%8C%D8%A7"
+   },
+   {
+    "title": "Wikipedia (en): Jalebi",
+    "url": "https://en.wikipedia.org/wiki/Jalebi"
+   }
+  ]
+ },
+ "bamieh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بامیه (شیرینی)",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D9%85%DB%8C%D9%87_%28%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C%29"
+   },
+   {
+    "title": "Wikipedia (en): Bamiyeh",
+    "url": "https://en.wikipedia.org/wiki/Bamiyeh"
+   }
+  ]
+ },
+ "faloodeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): فالوده",
+    "url": "https://fa.wikipedia.org/wiki/%D9%81%D8%A7%D9%84%D9%88%D8%AF%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Faloodeh",
+    "url": "https://en.wikipedia.org/wiki/Faloodeh"
+   }
+  ]
+ },
+ "bastani": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بستنی سنتی زعفرانی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B3%D8%AA%D9%86%DB%8C_%D8%B3%D9%86%D8%AA%DB%8C_%D8%B2%D8%B9%D9%81%D8%B1%D8%A7%D9%86%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Bastani",
+    "url": "https://en.wikipedia.org/wiki/Bastani"
+   }
+  ]
+ },
+ "pashmak": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): پشمک",
+    "url": "https://fa.wikipedia.org/wiki/%D9%BE%D8%B4%D9%85%DA%A9"
+   }
+  ]
+ },
+ "sohan_asali": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سوهان‌عسلی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D9%88%D9%87%D8%A7%D9%86%E2%80%8C%D8%B9%D8%B3%D9%84%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Sohan asali",
+    "url": "https://en.wikipedia.org/wiki/Sohan_asali"
+   }
+  ]
+ },
+ "masghati": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مسقطی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B3%D9%82%D8%B7%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Masghati",
+    "url": "https://en.wikipedia.org/wiki/Masghati"
+   }
+  ]
+ },
+ "yakh_dar_behesht": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): یخ در بهشت",
+    "url": "https://fa.wikipedia.org/wiki/%DB%8C%D8%AE_%D8%AF%D8%B1_%D8%A8%D9%87%D8%B4%D8%AA"
+   }
+  ]
+ },
+ "nan_panjerei": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نان پنجره‌ای",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%86_%D9%BE%D9%86%D8%AC%D8%B1%D9%87%E2%80%8C%D8%A7%DB%8C"
+   }
+  ]
+ },
+ "nan_youkhe": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): یوخه",
+    "url": "https://fa.wikipedia.org/wiki/%DB%8C%D9%88%D8%AE%D9%87"
+   }
+  ]
+ },
+ "cake_yazdi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کیک یزدی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%DB%8C%DA%A9_%DB%8C%D8%B2%D8%AF%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Yazdi cake",
+    "url": "https://en.wikipedia.org/wiki/Yazdi_cake"
+   }
+  ]
+ },
+ "gush_e_fil": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): گوش‌فیل",
+    "url": "https://fa.wikipedia.org/wiki/%DA%AF%D9%88%D8%B4%E2%80%8C%D9%81%DB%8C%D9%84"
+   },
+   {
+    "title": "Wikipedia (en): Gosh-e fil",
+    "url": "https://en.wikipedia.org/wiki/Gosh-e_fil"
+   }
+  ]
+ },
+ "reshteh_khoshkar": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): رشته‌خشکار",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B1%D8%B4%D8%AA%D9%87%E2%80%8C%D8%AE%D8%B4%DA%A9%D8%A7%D8%B1"
+   },
+   {
+    "title": "Wikipedia (en): Reshteh khoshkar",
+    "url": "https://en.wikipedia.org/wiki/Reshteh_khoshkar"
+   }
+  ]
+ },
+ "komaj": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کماج",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%85%D8%A7%D8%AC"
+   }
+  ]
+ },
+ "kolompeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کلمپه",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D9%84%D9%85%D9%BE%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Kolompeh",
+    "url": "https://en.wikipedia.org/wiki/Kolompeh"
+   }
+  ]
+ },
+ "baslogh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): باسلوق",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B3%D9%84%D9%88%D9%82"
+   }
+  ]
+ },
+ "nan_khamei": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نان خامه‌ای",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%86_%D8%AE%D8%A7%D9%85%D9%87%E2%80%8C%D8%A7%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Cream puff",
+    "url": "https://en.wikipedia.org/wiki/Cream_puff"
+   }
+  ]
+ },
+ "halva_zardak": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): حلوا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AD%D9%84%D9%88%D8%A7"
+   }
+  ]
+ },
+ "khagineh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خاگینه",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D8%A7%DA%AF%DB%8C%D9%86%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Akuri",
+    "url": "https://en.wikipedia.org/wiki/Akuri"
+   }
+  ]
+ },
+ "ghottab": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): قطاب",
+    "url": "https://fa.wikipedia.org/wiki/%D9%82%D8%B7%D8%A7%D8%A8"
+   },
+   {
+    "title": "Wikipedia (en): Qottab",
+    "url": "https://en.wikipedia.org/wiki/Qottab"
+   }
+  ]
+ },
+ "loz": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): لوز",
+    "url": "https://fa.wikipedia.org/wiki/%D9%84%D9%88%D8%B2"
+   },
+   {
+    "title": "Wikipedia (en): Tabrizi Lovuez",
+    "url": "https://en.wikipedia.org/wiki/Tabrizi_Lovuez"
+   }
+  ]
+ },
+ "toot": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): توت (شیرینی)",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AA%D9%88%D8%AA_%28%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C%29"
+   }
+  ]
+ },
+ "ghorabieh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): قرابیه",
+    "url": "https://fa.wikipedia.org/wiki/%D9%82%D8%B1%D8%A7%D8%A8%DB%8C%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Ghorayeba",
+    "url": "https://en.wikipedia.org/wiki/Ghorayeba"
+   }
+  ]
+ },
+ "lavashak": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): لواشک",
+    "url": "https://fa.wikipedia.org/wiki/%D9%84%D9%88%D8%A7%D8%B4%DA%A9"
+   },
+   {
+    "title": "Wikipedia (en): Lavashak",
+    "url": "https://en.wikipedia.org/wiki/Lavashak"
+   }
+  ]
+ },
+ "pirashki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): پیراشکی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%BE%DB%8C%D8%B1%D8%A7%D8%B4%DA%A9%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Pirozhki",
+    "url": "https://en.wikipedia.org/wiki/Pirozhki"
+   }
+  ]
+ },
+ "halva_ardeh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): حلوا ارده",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AD%D9%84%D9%88%D8%A7_%D8%A7%D8%B1%D8%AF%D9%87"
+   }
+  ]
+ },
+ "nan_gerdui": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرینی گردویی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%DA%AF%D8%B1%D8%AF%D9%88%DB%8C%DB%8C"
+   }
+  ]
+ },
+ "shirini_keshmeshi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرینی کشمشی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%DA%A9%D8%B4%D9%85%D8%B4%DB%8C"
+   }
+  ]
+ },
+ "latifeh": {
+  "wiki": [
+   {
+    "title": "Persian Mama: Shirini Latifeh",
+    "url": "https://persianmama.com/latifeh-nowruz-celebration-2015"
+   },
+   {
+    "title": "بیتوته: طرز تهیه شیرینی لطیفه",
+    "url": "https://www.beytoote.com/cookery/pastry/latifa1-sweets2.html"
+   }
+  ]
+ },
+ "nan_shirmal": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرمال",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%D9%85%D8%A7%D9%84"
+   },
+   {
+    "title": "Wikipedia (en): Sheermal",
+    "url": "https://en.wikipedia.org/wiki/Sheermal"
+   }
+  ]
+ },
+ "kachi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کاچی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%DA%86%DB%8C"
+   }
+  ]
+ },
+ "nazook": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرینی نازک",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%D9%86%D8%A7%D8%B2%DA%A9"
+   }
+  ]
+ },
+ "danmarki": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرینی دانمارکی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%D8%AF%D8%A7%D9%86%D9%85%D8%A7%D8%B1%DA%A9%DB%8C"
+   }
+  ]
+ },
+ "halva_berenji": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): حلوا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AD%D9%84%D9%88%D8%A7"
+   }
+  ]
+ },
+ "nan_nargili": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شیرینی نارگیلی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%D9%86%D8%A7%D8%B1%DA%AF%DB%8C%D9%84%DB%8C"
+   }
+  ]
+ },
+ "morabba_beh": {
+  "wiki": [
+   {
+    "title": "Fig & Quince: Moraba-ye Beh",
+    "url": "https://figandquince.com/quince-jam-persian-moraba-beh"
+   },
+   {
+    "title": "Food of Life (N. Batmanglij), Quince Preserves, transcribed",
+    "url": "https://www.cs.cmu.edu/~mjw/recipes/preserves/quince-preserves.html"
+   }
+  ]
+ },
+ "morabba_haveej": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مربا",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B1%D8%A8%D8%A7"
+   }
+  ]
+ },
+ "cake_khorma": {
+  "wiki": [
+   {
+    "title": "سرآشپز پاپیون: کیک خرما",
+    "url": "https://sarashpazpapion.com/recipe/2862/%DA%A9%DB%8C%DA%A9-%D8%AE%D8%B1%D9%85%D8%A7"
+   },
+   {
+    "title": "Easy Persian Recipes: Moist Date Cake",
+    "url": "https://persianrecipes.info/persian-dessert-and-sweets-recipes/moist-date-cake"
+   }
+  ]
+ },
+ "nabat": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نبات",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%A8%D8%A7%D8%AA"
+   },
+   {
+    "title": "Wikipedia (en): Rock candy",
+    "url": "https://en.wikipedia.org/wiki/Rock_candy"
+   }
+  ]
+ },
+ "_maff": {
+  "ishikari_nabe": {
+   "title": "農林水産省「うちの郷土料理」石狩鍋（北海道）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/ishikarinabe_hokkaido.html",
+   "official": true
+  },
+  "chicken_nanban": {
+   "title": "農林水産省「うちの郷土料理」チキン南蛮（宮崎県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/chikin_nanban_miyazaki.html",
+   "official": true
+  },
+  "goya_champuru": {
+   "title": "農林水産省「うちの郷土料理」ゴーヤーチャンプルー（沖縄県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/47_11_okinawa.html",
+   "official": true
+  },
+  "kenchinjiru": {
+   "title": "農林水産省「うちの郷土料理」けんちん汁（神奈川県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/35_1_kanagawa.html",
+   "official": true
+  },
+  "sata_andagi": {
+   "title": "農林水産省「うちの郷土料理」サーターアンダーギー（沖縄県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/47_8_okinawa.html",
+   "official": true
+  },
+  "karukan": {
+   "title": "農林水産省「うちの郷土料理」かるかん（鹿児島県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/karukan_kagoshima.html",
+   "official": true
+  },
+  "abekawa_mochi": {
+   "title": "農林水産省「うちの郷土料理」安倍川もち（静岡県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/36_18_shizuoka.html",
+   "official": true
+  },
+  "ozoni": {
+   "title": "農林水産省「うちの郷土料理」白味噌の雑煮（京都府）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/shiromisonozoni_kyoto.html",
+   "official": true
+  },
+  "kashiwa_mochi": {
+   "title": "農林水産省「うちの郷土料理」柏餅（福井県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/kashiwa_mochi_fukui.html",
+   "official": true
+  },
+  "sakura_mochi": {
+   "title": "農林水産省「うちの郷土料理」桜もち（東京都）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_22_tokyo.html",
+   "official": true
+  },
+  "ohagi": {
+   "title": "農林水産省「うちの郷土料理」おはぎ（京都府）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/ohagi_kyoto.html",
+   "official": true
+  },
+  "sekihan": {
+   "title": "農林水産省「うちの郷土料理」赤飯（北海道）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/sekihan_hokkaido.html",
+   "official": true
+  },
+  "takoyaki": {
+   "title": "農林水産省「うちの郷土料理」たこ焼き（大阪府）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/39_15_osaka.html",
+   "official": true
+  },
+  "okonomiyaki": {
+   "title": "農林水産省「うちの郷土料理」お好み焼き（大阪府）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/39_20_osaka.html",
+   "official": true
+  },
+  "uiro": {
+   "title": "農林水産省「うちの郷土料理」外郎（山口県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/43_25_yamaguchi.html",
+   "official": true
+  },
+  "kuzu_mochi": {
+   "title": "農林水産省「うちの郷土料理」葛餅（奈良県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/kuzu_mochi_nara.html",
+   "official": true
+  },
+  "warabi_mochi": {
+   "title": "農林水産省「うちの郷土料理」蕨餅（奈良県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/warabi_mochi_nara.html",
+   "official": true
+  },
+  "kuri_kinton": {
+   "title": "農林水産省「うちの郷土料理」栗きんとん（岐阜県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/38_17_gifu.html",
+   "official": true
+  },
+  "tonjiru": {
+   "title": "農林水産省「うちの郷土料理」豚汁（鹿児島県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/butajiru_kagoshima.html",
+   "official": true
+  },
+  "inari": {
+   "title": "農林水産省「うちの郷土料理」いなりずし（栃木県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/31_14_tochigi.html",
+   "official": true
+  },
+  "makizushi": {
+   "title": "農林水産省「うちの郷土料理」かんぴょうのり巻き寿司（栃木県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/31_18_tochigi.html",
+   "official": true
+  },
+  "oyakodon": {
+   "title": "農林水産省「うちの郷土料理」親子丼（東京都）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_12_tokyo.html",
+   "official": true
+  },
+  "kusa_mochi": {
+   "title": "農林水産省「うちの郷土料理」草餅（栃木県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/31_24_tochigi.html",
+   "official": true
+  },
+  "tokoroten": {
+   "title": "農林水産省「うちの郷土料理」ところてん（静岡県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/36_12_shizuoka.html",
+   "official": true
+  },
+  "yakitori": {
+   "title": "農林水産省「うちの郷土料理」やきとり（埼玉県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/33_16_saitama.html",
+   "official": true
+  },
+  "sukiyaki": {
+   "title": "農林水産省「うちの郷土料理」すき焼き（群馬県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/32_19_gunma.html",
+   "official": true
+  },
+  "nikujaga": {
+   "title": "農林水産省「うちの郷土料理」呉の肉じゃが（広島県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/42_20_hiroshima.html",
+   "official": true
+  },
+  "imo_yokan": {
+   "title": "農林水産省「うちの郷土料理」いもようかん（東京都）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/34_23_tokyo.html",
+   "official": true
+  },
+  "zunda_mochi": {
+   "title": "農林水産省「うちの郷土料理」ずんだ餅（宮城県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/zunda_mochi_miyagi.html",
+   "official": true
+  },
+  "ikinari_dango": {
+   "title": "農林水産省「うちの郷土料理」いきなり団子（熊本県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/ikinari_dango_kumamoto.html",
+   "official": true
+  },
+  "oni_manju": {
+   "title": "農林水産省「うちの郷土料理」鬼まんじゅう（愛知県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/onimanju_aichi.html",
+   "official": true
+  },
+  "sake_manju": {
+   "title": "農林水産省「うちの郷土料理」酒まんじゅう（大分県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/sakemanju_oita.html",
+   "official": true
+  },
+  "hiyajiru": {
+   "title": "農林水産省「うちの郷土料理」冷や汁（宮崎県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/hiyajiru_miyazaki.html",
+   "official": true
+  },
+  "misonikomi": {
+   "title": "農林水産省「うちの郷土料理」味噌煮込みうどん（愛知県）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/misonikomiudon_aichi.html",
+   "official": true
+  },
+  "dekchi_yokan": {
+   "title": "農林水産省「うちの郷土料理」丁稚ようかん（大阪府）",
+   "url": "https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/39_18_osaka.html",
+   "official": true
+  }
+ }
+}

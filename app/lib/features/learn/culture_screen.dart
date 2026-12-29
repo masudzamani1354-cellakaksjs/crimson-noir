@@ -1,6 +1,7 @@
 // «پل فرهنگی» (Persian-speaker side, Persian UI, RTL) and 「文化《ぶんか》の橋《はし》」 (Japanese-speaker side, Japanese
 // UI with furigana, LTR): Iran and Japan side by side — taarof vs enryo, addressing people, formal/friendly speech,
 // greetings, home visits, table manners, saying no, new year, baths (assets/content/culture.json,
+// with the Cooking tile «آشپزی ژاپنی» / 「イラン料理」 first, features/cooking;
 // tools/academy/src/culture.py). Two separate screens; neither shows the other side's text or has a switch.
 import 'package:flutter/material.dart';
 
@@ -13,6 +14,7 @@ import '../../audio/widgets/speak.dart';
 import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
+import '../cooking/cooking_screen.dart' show CookingTile;
 import 'learn_pack.dart';
 import 'learn_widgets.dart';
 
@@ -42,7 +44,7 @@ class CultureScreen extends StatelessWidget {
             final ts = maps(pack['topics']);
             return ListView.builder(
               padding: cnPagePadding(context, top: 10),
-              itemCount: ts.length + 2,
+              itemCount: ts.length + 3,
               itemBuilder: (context, i) {
                 if (i == 0) {
                   return const LearnHeader(
@@ -51,7 +53,8 @@ class CultureScreen extends StatelessWidget {
                     text: 'خیلی از رفتارها در دو کشور شبیه‌اند ولی جزئیاتشان فرق دارد. هر کارت می‌گوید در ایران چطور است، در ژاپن چطور، و چه نکته‌ای را یادت باشد.',
                   ).stagger(0);
                 }
-                if (i == 1) {
+                if (i == 1) return const CookingTile(ja: false);
+                if (i == 2) {
                   return Padding(
                     padding: const EdgeInsets.only(top: 10, bottom: 4),
                     child: LearnTile(
@@ -62,14 +65,14 @@ class CultureScreen extends StatelessWidget {
                     ),
                   );
                 }
-                final t = ts[i - 2];
+                final t = ts[i - 3];
                 return LearnTile(
                   glyph: t['glyph'] as String,
                   title: t['title_fa'] as String,
                   subtitle: t['compare_fa'] as String,
                   badge: NewBadge(item: t),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CultureTopicScreen(topic: t))),
-                ).stagger((i - 1) % 12);
+                ).stagger((i - 2) % 12);
               },
             );
           },
@@ -152,7 +155,7 @@ class CultureScreenJa extends StatelessWidget {
               final ts = maps(pack['topics']);
               return ListView.builder(
                 padding: cnPagePadding(context, top: 10),
-                itemCount: ts.length + 2,
+                itemCount: ts.length + 3,
                 itemBuilder: (context, i) {
                   if (i == 0) {
                     return Container(
@@ -165,7 +168,8 @@ class CultureScreenJa extends StatelessWidget {
                       ]),
                     ).stagger(0);
                   }
-                  if (i == 1) {
+                  if (i == 1) return const CookingTile(ja: true);
+                  if (i == 2) {
                     return Padding(
                       padding: const EdgeInsets.only(top: 10, bottom: 4),
                       child: LearnTile(
@@ -177,7 +181,7 @@ class CultureScreenJa extends StatelessWidget {
                       ),
                     );
                   }
-                  final t = ts[i - 2];
+                  final t = ts[i - 3];
                   return _JaTile(
                     glyph: t['glyph'] as String,
                     title: t['title_ja'] as String,

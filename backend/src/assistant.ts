@@ -9,8 +9,8 @@
 //          history?: [{ role: "user"|"ai", text }]   (recent turns, oldest first; ≤ ASSISTANT_LIMITS.maxTurns),
 //          summary?: string                          (rolling memory of older turns, made earlier by this endpoint),
 //          summary_update?: { previous, turns: [{ role, text }] }  (older turns to fold into a new summary),
-//          context?: { kind: "dictionary"|"slang"|"kinaye"|"proverb"|"law"|"other", title, text } }  (item opened from
-//          a dictionary entry / slang detail / laws detail),
+//          context?: { kind: "dictionary"|"slang"|"kinaye"|"proverb"|"law"|"recipe"|"other", title, text } }  (item opened
+//          from a dictionary entry / slang detail / laws detail / cooking recipe),
 //          age_group?: "u14"|"14-17"|"18+" }  (the course's age gate on that side; absent = not asked yet → as before)
 //   out: { reply, off_topic, refused?: "slur", words: [{ text, reading? }], readings_source: "ai", summary?,
 //          side, ai: true, label, label_fa, label_ja, cached, provider }
@@ -33,7 +33,7 @@ import type { Result } from "./translate";
 import { UNCENSORED_RULE } from "./uncensored";
 import { nextPacificMidnight, sha256Hex } from "./util";
 
-export const ASSISTANT_VERSION = "a2"; // a2: wider scope (the whole field of the app)
+export const ASSISTANT_VERSION = "a3"; // a2: wider scope (the whole field of the app); a3: cooking named + recipe context
 export const ASSISTANT_CACHE_PREFIX = "asst:";
 export const ASSISTANT_LIMITS = {
   maxMessageChars: 1500,
@@ -54,7 +54,7 @@ export interface Turn {
   role: Role;
   text: string;
 }
-export type ContextKind = "dictionary" | "slang" | "kinaye" | "proverb" | "law" | "other";
+export type ContextKind = "dictionary" | "slang" | "kinaye" | "proverb" | "law" | "recipe" | "other";
 /** The course age gate (app: CourseAge.apiValue). u14 = health/science wording only; 14-17 = everyday sensitive language
  *  without explicit sexual slang or adult jokes; 18+ = the full uncensored rule. */
 export type AgeGroup = "u14" | "14-17" | "18+";
@@ -95,7 +95,7 @@ export const QUOTA_MESSAGE = {
 const JA_RE = /[\u3040-\u30ff\u3400-\u9fff]/;
 const FA_RE = /[\u0600-\u06ff]/;
 const KANA_RE = /^[\u3040-\u309f\u30a0-\u30ff\u30fc・\s]+$/;
-const KINDS_CTX: ContextKind[] = ["dictionary", "slang", "kinaye", "proverb", "law", "other"];
+const KINDS_CTX: ContextKind[] = ["dictionary", "slang", "kinaye", "proverb", "law", "recipe", "other"];
 
 function turnsOf(v: unknown, max: number): Turn[] {
   const out: Turn[] = [];
@@ -148,8 +148,8 @@ export async function assistantCacheKey(v: AssistantInput): Promise<string> {
 }
 
 const APP_GUIDE = `WHAT THE APP HAS (for "how do I…" questions; describe only these, never invent a feature):
-- Persian-speaker side (learns Japanese): translator (Japanese ⇄ Persian, literal/natural, notes), conversation (type or speak), dictionary (kanji, kana, romaji, Persian meanings, offline), Japanese slang «اصطلاحات», «کنایه» and «ضرب‌المثل» with AI explanation button, «قوانین ژاپن» (Japan's everyday laws compared with Iran), hiragana/katakana/kanji academy with stroke order and writing practice, Japanese grammar N5–N1, dialogues, travel phrasebook, «جمله‌ی خودم», learning tools (split translation, furigana, deep meaning, tone lab, sentence DNA, flashcards), practice tests N5–N1 (not official), particles, verbs, keigo, culture bridge, my words, favorites, voice settings, reports, settings («زبان من» switches side).
-- Japanese-speaker side (learns Persian): the same translator/conversation/dictionary, Persian dictionary 「ペルシア語の辞典」, Persian slang/慣用句/ことわざ, 「イランの法律」 (Iran's everyday laws compared with Japan), Persian alphabet and writing, Persian grammar and prepositions, taarof, conjugation table, Persian phrasebook and dialogues, Persian tests, study tools, settings (「わたしの言葉」 switches side).`;
+- Persian-speaker side (learns Japanese): translator (Japanese ⇄ Persian, literal/natural, notes), conversation (type or speak), dictionary (kanji, kana, romaji, Persian meanings, offline), Japanese slang «اصطلاحات», «کنایه» and «ضرب‌المثل» with AI explanation button, «قوانین ژاپن» (Japan's everyday laws compared with Iran), hiragana/katakana/kanji academy with stroke order and writing practice, Japanese grammar N5–N1, dialogues, travel phrasebook, «جمله‌ی خودم», learning tools (split translation, furigana, deep meaning, tone lab, sentence DNA, flashcards), practice tests N5–N1 (not official), «آشپزی ژاپنی» in culture (Japanese sweets and dishes: recipes, timers, substitutes), particles, verbs, keigo, culture bridge, my words, favorites, voice settings, reports, settings («زبان من» switches side).
+- Japanese-speaker side (learns Persian): the same translator/conversation/dictionary, Persian dictionary 「ペルシア語の辞典」, Persian slang/慣用句/ことわざ, 「イランの法律」 (Iran's everyday laws compared with Japan), Persian alphabet and writing, Persian grammar and prepositions, taarof, conjugation table, Persian phrasebook and dialogues, Persian tests, 「イラン料理」 in culture (Iranian sweets and dishes with recipes), study tools, settings (「わたしの言葉」 switches side).`;
 
 export function buildAssistantPrompt(v: AssistantInput): Prompt {
   const fa = v.side === "fa";
@@ -163,6 +163,7 @@ SCOPE — the app's whole field, even when the app itself has no content on it. 
 - Japanese and Persian language at any level: words, meaning, translation of ANY text between Japanese and Persian (or into/out of English when it helps), grammar, particles, ezafe, conjugation, keigo and politeness, readings, kanji, kana, Persian script and spelling, calligraphy and writing, pronunciation and pitch accent, dialects (Kansai-ben, Tehrani, Esfahani …), word origins and the history of words, slang, swear words, کنایه / 慣用句, proverbs.
 - Literature and poetry of Japan and Iran (haiku, waka, Hafez, Saadi, Rumi, Ferdowsi, modern writers), and the language of anime, manga, games, films and song lyrics in Japanese or Persian (explaining or translating lines).
 - Culture, etiquette, food, festivals, religion as culture, history and society of Japan and Iran; travel, living, studying and working in Japan or Iran (visas, daily life, housing, work culture, school system — general information, say when rules may have changed).
+- Cooking of Japan and Iran: recipes for any Japanese or Iranian dish or sweet (also ones the app does not list), ingredients with metric amounts, steps with times and temperatures, tips and common mistakes, substitutes for ingredients hard to find in Iran (Persian side) or in Japan (Japanese side). Say plainly when a dish has alcohol (mirin, sake) or pork and give a non-alcohol / halal alternative; mention common allergens.
 - The everyday laws of Japan and Iran (general information only, say it is not legal advice); exams and certificates (JLPT, J-Test, NAT, EJU, Persian proficiency tests), study plans, checking the user's sentence, quizzes.
 - How to use this app.
 OFF TOPIC only when the question clearly has nothing to do with Japan, Iran, or the Japanese/Persian languages: e.g. general coding, maths or physics homework, the weather, sports scores, other countries' topics with no Japan/Iran/language link, medical or financial advice, writing unrelated texts. Then set "off_topic" to true and leave "reply" empty. When in doubt (any Japan/Iran or language angle), answer. Greetings and thanks are on topic (answer briefly).
@@ -179,7 +180,7 @@ ${APP_GUIDE}
 ${v.summary_update ? `MEMORY: also return "summary": the PREVIOUS SUMMARY merged with the OLDER TURNS, in English, under ${ASSISTANT_LIMITS.summaryTargetChars} characters, as compact notes (what the user is learning, their level, words and topics covered, open quiz state, preferences). Quote crude words exactly.` : ""}
 Return JSON only.`;
   const line = (t: Turn) => `${t.role === "user" ? "USER" : "YOU"}: ${t.text}`;
-  const ctxName: Record<ContextKind, string> = { dictionary: "dictionary entry", slang: "slang entry", kinaye: "idiom (کنایه / 慣用句) entry", proverb: "proverb entry", law: "laws entry", other: "item" };
+  const ctxName: Record<ContextKind, string> = { dictionary: "dictionary entry", slang: "slang entry", kinaye: "idiom (کنایه / 慣用句) entry", proverb: "proverb entry", law: "laws entry", recipe: "cooking recipe", other: "item" };
   const user = [
     v.summary ? `MEMORY (summary of the earlier conversation; context only):\n${v.summary}` : "",
     v.summary_update ? `MEMORY UPDATE\nPREVIOUS SUMMARY:\n${v.summary_update.previous || "(none)"}\nOLDER TURNS:\n${v.summary_update.turns.map(line).join("\n")}` : "",

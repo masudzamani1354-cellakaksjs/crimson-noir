@@ -8,7 +8,7 @@ The app has two separate sides (`lib/core/mode/app_side.dart`, registry `lib/cor
   (`python3 tools/ui_ja/check_ruby.py --jf JmdictFurigana.json`).
 
 Every feature that teaches Japanese on the Persian side should have a twin that teaches Persian on the Japanese side.
-This file lists each pair and what is still missing. State: branch `merge/integrate`, 2026-12-28.
+This file lists each pair and what is still missing. State: branch `merge/integrate`, 2026-12-29.
 
 ## Shared tools (both sides, screen follows the side)
 
@@ -35,6 +35,7 @@ This file lists each pair and what is still missing. State: branch `merge/integr
 | Tone lab (Japanese registers, keigo) | Tone lab (Persian registers: محاوره / کتابی / ادبی / لاتی …) | done |
 | Sentence DNA (Japanese) | Sentence DNA (Persian: ezafe, clitic pronouns, colloquial → written) | done |
 | SM-2 cards | SM-2 cards | done |
+| Culture → «آشپزی ژاپنی» (`/learn/cooking`): 54 Japanese sweets + 54 dishes explained in Persian, every one with a checked Commons photo (author + licence shown), kana reading + Hepburn romaji (ん before b/m/p → m) | Culture → 「イラン料理」 (`/ja/learn/cooking`): 52 Iranian sweets + 54 dishes explained in plain Japanese, 88 with a checked photo (the other 18 show a plain tile — never a look-alike), furigana with one-kanji words read in context (`tools/cooking/furigana_ctx.py`, regression `tools/cooking/test_furigana_ctx.py`) | done 2026-12-29: same screen per side (no switch), sources on every recipe, servings scaler, step mode with timers, substitutes for what is hard to find in Iran / Japan, alcohol / pork / allergen labels, favourites, AI button (assistant a3 names cooking) |
 
 ## Persian-side features with NO Japanese-side twin yet (gaps)
 

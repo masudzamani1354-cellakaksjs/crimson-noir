@@ -392,7 +392,8 @@ void main() {
     testWidgets('culture (ja side): Japanese UI, a topic shows Persian phrases', (tester) async {
       await pumpScreen(tester, const CultureScreenJa(), const Size(420, 2400), fresh: true);
       expect(find.text('使えるペルシア語'), findsNothing);
-      await tester.tap(find.byType(PressableCard).at(1));
+      // card 0 = Cooking tile, 1 = the overview tile, 2 = first culture topic
+      await tester.tap(find.byType(PressableCard).at(2));
       for (var i = 0; i < 10; i++) {
         await tester.pump(const Duration(milliseconds: 100));
       }
