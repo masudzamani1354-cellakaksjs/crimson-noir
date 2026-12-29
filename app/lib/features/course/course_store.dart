@@ -193,6 +193,21 @@ CREATE TABLE IF NOT EXISTS lesson_stage(side TEXT NOT NULL, lesson TEXT NOT NULL
     notifyListeners();
   }
 
+  /// Every saved lesson stage of a side (lesson id → stage).
+  Map<String, int> stages(AppSide side) => {for (final r in _db.select('SELECT lesson, stage FROM lesson_stage WHERE side = ?', [_s(side)])) r['lesson'] as String: r['stage'] as int};
+
+  /// Study seconds on one day (habit goal).
+  int secondsOn(AppSide side, DateTime day) {
+    final r = _db.select('SELECT seconds FROM study_time WHERE side = ? AND day = ?', [_s(side), dayKey(day)]);
+    return r.isEmpty ? 0 : r.first['seconds'] as int;
+  }
+
+  /// Days (day key → seconds) studied in the last [days] days.
+  Map<String, int> secondsByDay(AppSide side, {int days = 60}) {
+    final from = dayKey(clock().subtract(Duration(days: days - 1)));
+    return {for (final r in _db.select('SELECT day, seconds FROM study_time WHERE side = ? AND day >= ?', [_s(side), from])) r['day'] as String: r['seconds'] as int};
+  }
+
   int stage(AppSide side, String lesson) {
     final r = _db.select('SELECT stage FROM lesson_stage WHERE side = ? AND lesson = ?', [_s(side), lesson]);
     return r.isEmpty ? 0 : r.first['stage'] as int;

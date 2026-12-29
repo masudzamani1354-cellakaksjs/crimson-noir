@@ -34,7 +34,10 @@ class LText extends StatelessWidget {
       return RubyLabel(text, style: JaText.style(size: size, weight: weight, color: color ?? CN.text).copyWith(height: 1.55), textAlign: align, maxLines: maxLines,
           overflow: maxLines == null ? null : TextOverflow.ellipsis);
     }
-    return BidiText(text, style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.6), textAlign: align, maxLines: maxLines,
+    // Persian-side UI line: any Persian letter makes the paragraph RTL, also when it opens with a quoted Japanese
+    // word («ねこです。» یعنی «گربه است».), which would otherwise turn the whole sentence LTR.
+    final hasFa = RegExp('[\u0600-\u06ff]').hasMatch(text);
+    return BidiText(text, direction: hasFa ? TextDirection.rtl : null, style: TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.6), textAlign: align, maxLines: maxLines,
         overflow: maxLines == null ? null : TextOverflow.ellipsis);
   }
 }
@@ -53,8 +56,12 @@ class TText extends StatelessWidget {
     // right on the Persian side), so a Persian word on an LTR screen (or Japanese on an RTL one) is not split from
     // its reading and meaning.
     final align = center ? TextAlign.center : (ja ? TextAlign.left : TextAlign.right);
+    // A Persian answer written in Latin letters (Finglish, «in ketāb ast.») reads LTR even on the Japanese side.
+    final faScript = !ja || RegExp('[\u0600-\u06ff]').hasMatch(text) || !RegExp('[A-Za-z]').hasMatch(text);
     final main = ja
-        ? Directionality(textDirection: TextDirection.rtl, child: Text(text, textAlign: align, style: faStyle(size)))
+        ? (faScript
+            ? Directionality(textDirection: TextDirection.rtl, child: Text(text, textAlign: align, style: faStyle(size)))
+            : RomanText(text, textAlign: align, style: faStyle(size)))
         : Directionality(textDirection: TextDirection.ltr, child: Text(text, textAlign: align, style: JaText.style(size: size, weight: FontWeight.w700)));
     return Column(crossAxisAlignment: center ? CrossAxisAlignment.center : CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       main,

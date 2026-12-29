@@ -139,6 +139,8 @@ void main() {
         CourseAge.debugSet(side, AgeGroup.teen);
         await boot(t, '/course', side, dark: dark);
         expect(find.byKey(const Key('course-age-gate')), findsNothing);
+        // the metro overview sits above the first line now: scroll to the first line header
+        await reveal(t, find.byKey(Key('level-${ja ? 'A1' : 'N5'}')));
         expect(find.byKey(Key('level-${ja ? 'A1' : 'N5'}')), findsOneWidget);
         // 18+ lessons hidden for 14–17
         final p = await pack(t, side);

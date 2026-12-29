@@ -4,6 +4,7 @@
 // diagnosis (course_diagnosis.dart) can tell WHY something goes wrong, not only where.
 import 'dart:math';
 
+import 'academy/register_cues.dart';
 import 'course_model.dart';
 import 'course_store.dart';
 
@@ -24,6 +25,29 @@ enum ExType {
   dialogueReply, // choose the natural next line of a dialogue
   match, // match 4 words to 4 meanings
   register, // how strong / when is it OK (sensitive items, 14+)
+  // ── Academy additions (academy-ux, 2026-12-29): all built from the lesson's own items, except [idiom] which takes
+  // sourced entries of the side's کنایه / ضرب‌المثل packs (慣用句・ことわざ).
+  dictation, // hear a line → type it
+  shadowing, // listen while the words light up (karaoke), then say it at the same time / right after
+  pronLab, // say a word or line in the pronunciation lab (on-device reference voice, sound/length/pitch)
+  typeTranslation, // learner-language line → type it in the target language
+  formalCasual, // polite / written or casual / spoken? (only lines that show it for certain: register_cues.dart)
+  idiom, // a sourced idiom or proverb → its meaning
+  listenOrder, // hear a line (no meaning shown) → put its pieces in order
+  meaningCheck, // a line and a meaning: does it fit? yes / no
+  spellWord, // put the letters (Persian) or kana (from the recorded reading) of a word in order
+  dialogueOrder, // put 3–4 lines of the lesson's dialogue in order
+  findError, // tap the wrong piece in a sentence (the lesson's recorded common mistakes)
+}
+
+/// Exercise types that are about SAYING / USING the language (they fill the «can use when speaking» memory box).
+const Set<ExType> kSpeakingTypes = {ExType.speak, ExType.shadowing, ExType.pronLab};
+
+/// A sourced idiom / proverb for the [ExType.idiom] exercise: text, reading (romaji / Finglish when recorded),
+/// meaning in the learner's language as the pack records it, and the pack's source line.
+class IdiomQ {
+  const IdiomQ({required this.id, required this.text, this.latin = '', required this.meaning, required this.source});
+  final String id, text, latin, meaning, source;
 }
 
 class Exercise {
@@ -44,6 +68,8 @@ class Exercise {
     this.expected = '',
     this.explain,
     this.lessonId,
+    this.accepted = const [],
+    this.idiom,
   });
   final String id;
   final ExType type;
@@ -70,8 +96,34 @@ class Exercise {
   final String? explain;
   final String? lessonId;
 
-  /// The item key logged for the diagnosis.
-  String get logKey => item?.id ?? id;
+  /// Every answer that counts as right for typed / built answers (shown after answering as «other right answers»).
+  final List<String> accepted;
+
+  /// [ExType.idiom]: the entry asked about.
+  final IdiomQ? idiom;
+
+  /// The item key logged for the diagnosis and the error notebook: the item's id, or a stable key for questions that
+  /// are not about one item (so a mistake can be recognised when the same question comes back), else the session id.
+  String get logKey =>
+      item?.id ??
+      switch (type) {
+        ExType.idiom when idiom != null => 'idiom:${idiom!.id}',
+        ExType.findError => 'err:$lessonId:$expected',
+        ExType.spotError when options.isNotEmpty => 'err:$lessonId:${options[answer]}',
+        ExType.dialogueReply => 'dlg:$lessonId:$prompt',
+        ExType.dialogueOrder => 'dlgo:$lessonId:${[for (final i in answerOrder) pieces[i]].join('|')}',
+        ExType.register => 'sens:$lessonId:$prompt',
+        _ => id,
+      };
+
+  /// The right answer as target-language text (or the meaning, for meaning questions), for the error notebook.
+  String get rightText => switch (type) {
+        ExType.wordOrder || ExType.buildSentence || ExType.listenOrder || ExType.spellWord => item?.text ?? [for (final i in answerOrder) pieces[i]].join(' '),
+        ExType.dialogueOrder => [for (final i in answerOrder) pieces[i]].join(' / '),
+        ExType.typeReading || ExType.dictation || ExType.typeTranslation || ExType.speak || ExType.shadowing || ExType.pronLab || ExType.findError => expected.isNotEmpty ? expected : item?.text ?? '',
+        ExType.match => [for (final p in pairs) '${p.$1} = ${p.$2}'].join('، '),
+        _ => options.isNotEmpty ? options[answer] : item?.text ?? '',
+      };
 }
 
 /// A deterministic shuffle helper seeded per session.
@@ -93,8 +145,11 @@ String _blankOf(CItem s, ExRandom rnd, List<String> chunks) => chunks.isEmpty ? 
 
 /// Builds exercises from a set of lessons (the lesson itself, or a whole level for an exam).
 class ExerciseBuilder {
-  ExerciseBuilder(this.pack, {required this.seed, required this.maxAge, this.mode = 'lesson'}) : rnd = ExRandom(seed);
+  ExerciseBuilder(this.pack, {required this.seed, required this.maxAge, this.mode = 'lesson', this.idioms = const []}) : rnd = ExRandom(seed);
   final CoursePack pack;
+
+  /// Sourced idioms / proverbs of the side (see [IdiomQ]); empty = no idiom questions.
+  final List<IdiomQ> idioms;
   final int seed;
   final int maxAge;
   final String mode;
@@ -115,17 +170,17 @@ class ExerciseBuilder {
         return Exercise(id: _id('pm'), type: t, skill: Skill.vocab, ctx: AnsCtx.read, item: w, promptItem: w, options: o, answer: a, lessonId: l.id);
       case ExType.pickWord:
         final w = it ?? rnd.pick<CItem>(words);
-        final (o, a) = optionsWith(w.text, _wordPool(l).map((x) => x.text), rnd);
+        final (o, a) = optionsWith(w.text, _wordPool(l).where((x) => x.meaning != w.meaning).map((x) => x.text), rnd);
         return Exercise(id: _id('pw'), type: t, skill: Skill.vocab, ctx: AnsCtx.read, item: w, prompt: w.meaning, options: o, answer: a, lessonId: l.id);
       case ExType.picture:
         final pics = words.where((w) => w.image != null).toList();
         if (pics.isEmpty) return null;
         final w = it != null && it.image != null ? it : rnd.pick(pics);
-        final (o, a) = optionsWith(w.text, _wordPool(l).map((x) => x.text), rnd);
+        final (o, a) = optionsWith(w.text, _wordPool(l).where((x) => x.meaning != w.meaning).map((x) => x.text), rnd);
         return Exercise(id: _id('pic'), type: t, skill: Skill.vocab, ctx: AnsCtx.read, item: w, promptItem: w, options: o, answer: a, lessonId: l.id);
       case ExType.listenWord:
         final w = it ?? rnd.pick<CItem>(words);
-        final (o, a) = optionsWith(w.text, _wordPool(l).map((x) => x.text), rnd);
+        final (o, a) = optionsWith(w.text, _wordPool(l).where((x) => x.meaning != w.meaning).map((x) => x.text), rnd);
         return Exercise(id: _id('lw'), type: t, skill: Skill.listening, ctx: AnsCtx.heard, item: w, promptItem: w, options: o, answer: a, lessonId: l.id);
       case ExType.listenMeaning:
         if (sents.isEmpty) return null;
@@ -140,7 +195,7 @@ class ExerciseBuilder {
       case ExType.translateTo:
         if (sents.isEmpty) return null;
         final s = it ?? rnd.pick<CItem>(sents);
-        final (o, a) = optionsWith(s.text, _sentPool(l).map((x) => x.text), rnd);
+        final (o, a) = optionsWith(s.text, _sentPool(l).where((x) => x.meaning != s.meaning).map((x) => x.text), rnd);
         return Exercise(id: _id('tt'), type: t, skill: Skill.writing, ctx: AnsCtx.written, item: s, prompt: s.meaning, options: o, answer: a, pattern: l.id, lessonId: l.id);
       case ExType.fillBlank:
         if (sents.isEmpty) return null;
@@ -201,7 +256,118 @@ class ExerciseBuilder {
         final s = rnd.pick(ss);
         final levels = ['1', '2', '3', '4', '5'];
         return Exercise(id: _id('rg'), type: t, skill: Skill.vocab, ctx: AnsCtx.read, item: null, prompt: s.text, options: levels, answer: s.level - 1, explain: s.s('ok'), lessonId: l.id);
+      case ExType.dictation:
+        final pool = sents.isNotEmpty ? sents : words;
+        if (pool.isEmpty) return null;
+        final s = it ?? rnd.pick<CItem>(pool);
+        return Exercise(id: _id('dc'), type: t, skill: Skill.listening, ctx: AnsCtx.heard, item: s, promptItem: s, expected: s.text, accepted: acceptedForms(s), pattern: s.isWord ? null : l.id, lessonId: l.id);
+      case ExType.shadowing:
+        final pool = sents.isNotEmpty ? sents : words;
+        if (pool.isEmpty) return null;
+        final s = it ?? rnd.pick<CItem>(pool);
+        return Exercise(id: _id('sh'), type: t, skill: Skill.speaking, ctx: AnsCtx.spoken, item: s, promptItem: s, expected: pack.ja ? (s.kana ?? s.text) : s.text, lessonId: l.id);
+      case ExType.pronLab:
+        final pool = [...words, ...sents];
+        if (pool.isEmpty) return null;
+        final s = it ?? rnd.pick<CItem>(pool);
+        return Exercise(id: _id('pl'), type: t, skill: Skill.speaking, ctx: AnsCtx.spoken, item: s, promptItem: s, expected: s.text, lessonId: l.id);
+      case ExType.typeTranslation:
+        if (sents.isEmpty) return null;
+        final s = it ?? rnd.pick<CItem>(sents);
+        final same = [for (final x in _sentPool(l)) if (x.id != s.id && x.meaning == s.meaning) x.text];
+        return Exercise(id: _id('ty'), type: t, skill: Skill.writing, ctx: AnsCtx.written, item: s, prompt: s.meaning, promptItem: s, expected: s.text, accepted: [...acceptedForms(s), ...same], pattern: l.id, lessonId: l.id);
+      case ExType.formalCasual:
+        final cand = <(CItem, RegisterCue)>[for (final x in (it != null ? [it] : [...sents, ...words])) if (registerOf(x) case final c?) (x, c)];
+        if (cand.isEmpty) return null;
+        final (s, cue) = rnd.pick(cand);
+        return Exercise(id: _id('fc'), type: t, skill: Skill.vocab, ctx: AnsCtx.read, item: s, promptItem: s, options: const ['polite', 'casual'], answer: cue.register == Register.polite ? 0 : 1,
+            explain: pack.ja ? cue.basisFa : cue.basisJa, lessonId: l.id);
+      case ExType.idiom:
+        if (idioms.length < 4) return null;
+        final mine = idioms.where((q) => words.any((w) => w.text.length >= 2 && q.text.contains(w.text))).toList();
+        final q = mine.isNotEmpty ? rnd.pick(mine) : rnd.pick(idioms);
+        final (o, a) = optionsWith(q.meaning, idioms.map((x) => x.meaning), rnd);
+        return Exercise(id: _id('id'), type: t, skill: Skill.vocab, ctx: AnsCtx.read, item: null, idiom: q, prompt: q.text, expected: q.latin, options: o, answer: a, explain: q.source, lessonId: l.id);
+      case ExType.listenOrder:
+        if (sents.isEmpty) return null;
+        final s = it ?? rnd.pick<CItem>(sents);
+        final ch = s.chunks();
+        if (ch.length < 3) return null;
+        final pieces = rnd.shuffled(ch);
+        return Exercise(id: _id('lo'), type: t, skill: Skill.listening, ctx: AnsCtx.heard, item: s, promptItem: s, pieces: pieces, answerOrder: _orderOf(ch, pieces), pattern: l.id, lessonId: l.id);
+      case ExType.meaningCheck:
+        final pool = [...words, ...sents];
+        if (pool.length < 2) return null;
+        final s = it ?? rnd.pick<CItem>(pool);
+        final others = [for (final x in (s.isWord ? _wordPool(l) : _sentPool(l))) if (x.meaning != s.meaning && x.meaning.trim().isNotEmpty) x.meaning];
+        final fits = others.isEmpty || rnd.r.nextBool();
+        final shown = fits ? s.meaning : rnd.pick(others);
+        return Exercise(id: _id('mc'), type: t, skill: Skill.reading, ctx: AnsCtx.read, item: s, promptItem: s, prompt: shown, options: const ['yes', 'no'], answer: fits ? 0 : 1, lessonId: l.id);
+      case ExType.spellWord:
+        final cand = [for (final w in words) if (_letters(w).length >= 2 && _letters(w).length <= 8) w];
+        if (cand.isEmpty) return null;
+        final w = it != null && cand.contains(it) ? it : rnd.pick(cand);
+        final letters = _letters(w);
+        final pieces = rnd.shuffled(letters);
+        return Exercise(id: _id('sw'), type: t, skill: Skill.writing, ctx: AnsCtx.written, item: w, promptItem: w, prompt: w.meaning, pieces: pieces, answerOrder: _orderOf(letters, pieces), expected: letters.join(), lessonId: l.id);
+      case ExType.dialogueOrder:
+        final d = l.dialogue;
+        if (d.length < 3) return null;
+        final n = d.length >= 4 ? 4 : 3;
+        final start = d.length == n ? 0 : rnd.r.nextInt(d.length - n + 1);
+        final lines = [for (final x in d.sublist(start, start + n)) x['t'] as String];
+        if (lines.toSet().length != lines.length) return null;
+        final pieces = rnd.shuffled(lines);
+        return Exercise(id: _id('do'), type: t, skill: Skill.listening, ctx: AnsCtx.read, item: null, pieces: pieces, answerOrder: _orderOf(lines, pieces), prompt: d[start]['m'] as String? ?? '', pattern: l.id, lessonId: l.id);
+      case ExType.findError:
+        final subs = <(List<String>, int, Map<String, dynamic>)>[];
+        for (final e in l.errors) {
+          final w = _tokTexts((e['wrong'] as Map)['tok']), r = _tokTexts((e['right'] as Map)['tok']);
+          if (w.length != r.length || w.length < 2) continue;
+          final diff = [for (var i = 0; i < w.length; i++) if (w[i] != r[i]) i];
+          if (diff.length == 1 && w.where((x) => x == w[diff.single]).length == 1 && w.toSet().length == w.length) subs.add((w, diff.single, e));
+        }
+        if (subs.isEmpty) return null;
+        final (w, bad, e) = rnd.pick(subs);
+        return Exercise(id: _id('fe'), type: t, skill: Skill.grammar, ctx: AnsCtx.read, item: null, options: w, answer: bad, expected: (e['right'] as Map)['t'] as String, explain: e['why'] as String?, pattern: l.id, lessonId: l.id);
     }
+  }
+
+  List<int> _orderOf(List<String> right, List<String> pieces) {
+    final used = <int>{};
+    return [
+      for (final c in right)
+        () {
+          final i = List.generate(pieces.length, (k) => k).firstWhere((k) => pieces[k] == c && !used.contains(k));
+          used.add(i);
+          return i;
+        }(),
+    ];
+  }
+
+  static List<String> _tokTexts(Object? tok) => [
+        for (final t in (tok as List? ?? const []))
+          if (t is List) '${t[0]}' else '$t',
+      ].where((x) => !RegExp(r'^[。、！？「」…〜.,!?]+$').hasMatch(x)).toList();
+
+  /// Pieces of a word to spell: Japanese = the kana of the recorded reading (small kana stay with the one before);
+  /// Persian = its letters (no spaces / ZWNJ).
+  List<String> _letters(CItem w) {
+    if (pack.ja) {
+      final k = w.kana;
+      if (k == null || k.isEmpty || RegExp(r'[^\u3040-\u30FFー]').hasMatch(k)) return const [];
+      final out = <String>[];
+      for (final ch in k.split('')) {
+        if (out.isNotEmpty && 'ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ'.contains(ch)) {
+          out[out.length - 1] += ch;
+        } else {
+          out.add(ch);
+        }
+      }
+      return out;
+    }
+    if (w.text.contains(' ')) return const [];
+    return [for (final r in w.text.runes) if (r != 0x200C && r != 0x200D && r != 0x20) String.fromCharCode(r)];
   }
 
   static const _lessonPlan = [
@@ -211,7 +377,7 @@ class ExerciseBuilder {
   ];
   static const _quizPlan = [
     ExType.listenWord, ExType.translateTo, ExType.fillBlank, ExType.buildSentence, ExType.spotError, ExType.listenMeaning,
-    ExType.pickWord, ExType.typeReading,
+    ExType.pickWord, ExType.typeReading, ExType.findError, ExType.dictation,
   ];
 
   /// Practice for one lesson: every type the lesson's content allows, in a varied order, each word met.
@@ -258,11 +424,21 @@ class ExerciseBuilder {
           add(t == ExType.picture && w.image == null ? make(ExType.pickMeaning, l, it: w) : make(t, l, it: w));
         }
         add(make(ExType.match, l));
+        // new types: spell one word from its letters / kana, check one meaning
+        if (l.words.isNotEmpty) add(make(ExType.spellWord, l, it: l.words.last));
+        if (l.words.length > 1) add(make(ExType.meaningCheck, l, it: l.words.first));
       case 2:
         const types = [ExType.translateFrom, ExType.fillBlank, ExType.wordOrder, ExType.listenMeaning, ExType.translateTo];
         for (final (i, sn) in l.sentences.indexed) {
           add(make(types[(2 * i) % types.length], l, it: sn));
           add(make(types[(2 * i + 1) % types.length], l, it: sn));
+        }
+        // new types, one sentence each: hear and order, hear and write, does the meaning fit, write the translation
+        if (l.sentences.isNotEmpty) {
+          add(make(ExType.listenOrder, l, it: l.sentences.first));
+          add(make(ExType.dictation, l, it: l.sentences.last));
+          add(make(ExType.meaningCheck, l, it: l.sentences[l.sentences.length ~/ 2]));
+          add(make(ExType.typeTranslation, l, it: l.sentences.first));
         }
       default:
         add(make(ExType.spotError, l));
@@ -275,6 +451,15 @@ class ExerciseBuilder {
         if (speech) add(make(ExType.speak, l));
         add(make(ExType.register, l));
         if (l.sentences.isNotEmpty) add(make(ExType.translateTo, l, it: l.sentences.last));
+        // new types: tap the wrong piece, polite or casual, dialogue order, an idiom, listen-and-repeat, the lab
+        add(make(ExType.findError, l));
+        add(make(ExType.formalCasual, l));
+        add(make(ExType.dialogueOrder, l));
+        add(make(ExType.idiom, l));
+        if (speech) {
+          add(make(ExType.shadowing, l));
+          add(make(ExType.pronLab, l, it: l.words.isNotEmpty ? l.words.first : null));
+        }
     }
     return out;
   }
@@ -347,3 +532,6 @@ int placementLevel(List<(Exercise, bool)> answers, CoursePack pack) {
   }
   return pack.levels.length - 1;
 }
+
+/// Typed forms that count as right for an item: the text itself, its kana (Japanese) and its Latin reading.
+List<String> acceptedForms(CItem s) => [s.text, if ((s.kana ?? '').isNotEmpty && s.kana != s.text) s.kana!, if (s.latin.isNotEmpty) s.latin];

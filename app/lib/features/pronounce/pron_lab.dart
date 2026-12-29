@@ -318,8 +318,11 @@ void openPronLab(BuildContext context, SpeechUnit u, {PronDeps? deps}) {
 }
 
 class PronLabScreen extends StatefulWidget {
-  const PronLabScreen({super.key, required this.unit, required this.jaSide, this.deps, this.initialResult});
+  const PronLabScreen({super.key, required this.unit, required this.jaSide, this.deps, this.initialResult, this.onResult});
   final SpeechUnit unit;
+
+  /// Called with each finished result (the Academy's pronunciation exercise scores the take with it).
+  final ValueChanged<PronResult>? onResult;
   final bool jaSide;
   final PronDeps? deps;
   /// Screenshots/tests: show a finished result.
@@ -456,6 +459,7 @@ class _PronLabScreenState extends State<PronLabScreen> {
       _res = res;
       _phase = _Phase.done;
     });
+    widget.onResult?.call(res);
   }
 
   Future<PronResult> _build(SttResult stt, String? refNote, {AcousticResult? keepAcoustic}) async {
@@ -508,6 +512,7 @@ class _PronLabScreenState extends State<PronLabScreen> {
     if (!mounted) return;
     final res = await _build(r, _res?.refNote, keepAcoustic: _res?.acoustic);
     if (mounted) setState(() => _res = res);
+    if (mounted) widget.onResult?.call(res);
   }
 
   Future<void> _askAi() async {
