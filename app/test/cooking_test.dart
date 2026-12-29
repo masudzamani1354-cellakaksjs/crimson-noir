@@ -88,7 +88,8 @@ void main() {
           // a public-domain file has no licence deed to link; every other licence links its deed
           if (ph['license'] != 'Public domain') expect(ph['license_url'], startsWith('http'), reason: e['id']);
           expect(ph['page'], startsWith('https://commons.wikimedia.org/wiki/File:'), reason: e['id']);
-          expect(ph['full'], startsWith('https://'), reason: e['id']);
+          // a photo used only as a crop of the original (shami: the original also shows a person) has no full-size download
+          if (ph['full'] != null) expect(ph['full'], startsWith('https://'), reason: e['id']);
           expect(File(ph['thumb'] as String).existsSync(), isTrue, reason: '${e['id']} ${ph['thumb']}');
         }
       });
