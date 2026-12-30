@@ -1,0 +1,6 @@
+23:36:15 host_used_mb=5902 host_avail_mb=10080 qemu_rss_mb=4919 adb=device 
+23:36:30 host_used_mb=6410 host_avail_mb=9572 qemu_rss_mb=5022 adb=device app_pss_kb=358113
+23:36:45 host_used_mb=6345 host_avail_mb=9637 qemu_rss_mb=5025 adb=device app_pss_kb=453958
+23:37:01 host_used_mb=6311 host_avail_mb=9671 qemu_rss_mb=5038 adb=device 
+23:37:26 host_used_mb=6324 host_avail_mb=9658 qemu_rss_mb=5039 adb=device 
+23:37:51 host_used_mb=6287 host_avail_mb=9695 qemu_rss_mb=5039 adb=device 

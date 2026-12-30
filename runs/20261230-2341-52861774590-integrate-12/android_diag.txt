@@ -1,0 +1,51 @@
+adb state after tour: error: device offline
+--- app process deaths / crashes in logcat
+--- last 40 logcat lines
+12-30 23:36:45.920   543  2768 D ActivityManager: sync unfroze 5985 com.google.android.gms.ui for 19
+12-30 23:36:45.923   543  2768 D ActivityManager: sync unfroze 3130 com.google.android.documentsui for 19
+12-30 23:36:45.923   543  2768 D ActivityManager: sync unfroze 2101 com.google.android.as.oss for 19
+12-30 23:36:45.961  6466  6483 I crimsonnoir.app: Explicit concurrent copying GC freed 30956(1192KB) AllocSpace objects, 3(124KB) LOS objects, 49% free, 3169KB/6338KB, paused 13us,10us total 9.261ms
+12-30 23:36:45.986   543  2768 D ActivityManager: freezer override set to false
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: Could not register for notifications with InnerTube: 
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: abqx: zvm: Precondition check failed.
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at abqn.apply(Unknown Source:4)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at yyi.r(PG:5)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at yyi.b(PG:2)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at abqp.d(PG:4)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at agsb.c(PG:63)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at agsb.i(PG:4)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at agsb.c(PG:92)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at agsb.j(PG:38)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at agsb.d(PG:3)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at agrz.run(Unknown Source:2)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at smg.run(PG:2)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at snu.run(PG:5)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: Caused by: zvm: Precondition check failed.
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at abpb.e(PG:5)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at zhp.f(PG:1)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at zhp.e(PG:1)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at zgl.run(PG:19)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at aosb.run(PG:3)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at yxr.run(PG:11)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at java.lang.Thread.run(Thread.java:1012)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: Caused by: efc
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	at zgl.run(PG:13)
+12-30 23:36:46.020  2000  2585 W YouTubeMusic: 	... 5 more
+12-30 23:36:46.188   543   640 D ActivityManager: freezing 4016 com.google.android.rkpdapp
+12-30 23:36:46.707   177  1043 I keystore2: system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-30 23:36:46.898  6466  6495 D EGL_emulation: app_time_stats: avg=6.25ms min=2.11ms max=31.54ms count=60
+--- host kernel (OOM killer)
+--- watcher (last 12)
+23:36:15 host_used_mb=5902 host_avail_mb=10080 qemu_rss_mb=4919 adb=device 
+23:36:30 host_used_mb=6410 host_avail_mb=9572 qemu_rss_mb=5022 adb=device app_pss_kb=358113
+23:36:45 host_used_mb=6345 host_avail_mb=9637 qemu_rss_mb=5025 adb=device app_pss_kb=453958
+23:37:01 host_used_mb=6311 host_avail_mb=9671 qemu_rss_mb=5038 adb=device 
+23:37:26 host_used_mb=6324 host_avail_mb=9658 qemu_rss_mb=5039 adb=device 
+23:37:51 host_used_mb=6287 host_avail_mb=9695 qemu_rss_mb=5039 adb=device 
