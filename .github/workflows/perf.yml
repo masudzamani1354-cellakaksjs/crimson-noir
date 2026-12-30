@@ -121,16 +121,20 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Tour on the emulator (API 34, x86_64)
+      - name: Tour on the emulator (API 33, x86_64)
         timeout-minutes: 60
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
+          # 2026-12-31 (run 52861774590): the API 34 guest froze ~20 s into every tour since 12-28 — logcat just stops,
+          # no app crash/ANR/lowmemorykiller, app PSS 454 MB, host 9.6 GB free, then adb goes offline (an emulator
+          # hang, not the app). The cold-start part (same app, 5 launches) never hangs. Trying the API 33 image with
+          # one core left for the host (qemu warned "I/O thread spun" with all 4 runner cores given to the guest).
+          api-level: 33
           arch: x86_64
           target: google_apis
           ram-size: 4096M
           disk-size: 8000M
-          cores: 4
+          cores: 3
           # animations stay ON: with animator scale 0 Android reports "disable animations" and the app turns its motion off
           disable-animations: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
