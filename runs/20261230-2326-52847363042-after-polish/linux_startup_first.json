@@ -1,0 +1,703 @@
+{
+ "window_shown_ms": 893,
+ "first_content_ms": 3858,
+ "rss_mb_at_end": 738.1,
+ "samples": [
+  {
+   "ms": 0,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 84,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 158,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 231,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 311,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 404,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 509,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 684,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 802,
+   "diff": 0.0,
+   "stddev": 0.0
+  },
+  {
+   "ms": 893,
+   "diff": 11.03,
+   "stddev": 5.32
+  },
+  {
+   "ms": 1009,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1163,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1261,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1349,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1429,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1509,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1595,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1668,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1740,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1808,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1880,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 1950,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2023,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2124,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2197,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2268,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2340,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2409,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2481,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2551,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2623,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2692,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2764,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2834,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2907,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 2977,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 3048,
+   "diff": 11.03,
+   "stddev": 5.31
+  },
+  {
+   "ms": 3177,
+   "diff": 11.44,
+   "stddev": 6.78
+  },
+  {
+   "ms": 3280,
+   "diff": 11.44,
+   "stddev": 6.78
+  },
+  {
+   "ms": 3360,
+   "diff": 14.21,
+   "stddev": 9.91
+  },
+  {
+   "ms": 3467,
+   "diff": 12.55,
+   "stddev": 9.15
+  },
+  {
+   "ms": 3573,
+   "diff": 12.87,
+   "stddev": 9.8
+  },
+  {
+   "ms": 3646,
+   "diff": 12.87,
+   "stddev": 9.8
+  },
+  {
+   "ms": 3757,
+   "diff": 13.02,
+   "stddev": 10.19
+  },
+  {
+   "ms": 3858,
+   "diff": 14.6,
+   "stddev": 14.05
+  },
+  {
+   "ms": 3973,
+   "diff": 14.82,
+   "stddev": 14.09
+  },
+  {
+   "ms": 4078,
+   "diff": 14.53,
+   "stddev": 13.7
+  },
+  {
+   "ms": 4213,
+   "diff": 15.74,
+   "stddev": 16.21
+  },
+  {
+   "ms": 4307,
+   "diff": 14.55,
+   "stddev": 14.94
+  },
+  {
+   "ms": 4392,
+   "diff": 14.29,
+   "stddev": 14.84
+  },
+  {
+   "ms": 4487,
+   "diff": 14.32,
+   "stddev": 14.89
+  },
+  {
+   "ms": 4563,
+   "diff": 14.32,
+   "stddev": 14.89
+  },
+  {
+   "ms": 4646,
+   "diff": 14.32,
+   "stddev": 14.89
+  },
+  {
+   "ms": 4739,
+   "diff": 15.76,
+   "stddev": 22.67
+  },
+  {
+   "ms": 4823,
+   "diff": 18.29,
+   "stddev": 25.38
+  },
+  {
+   "ms": 4907,
+   "diff": 17.32,
+   "stddev": 28.37
+  },
+  {
+   "ms": 5009,
+   "diff": 18.34,
+   "stddev": 31.46
+  },
+  {
+   "ms": 5086,
+   "diff": 19.14,
+   "stddev": 33.74
+  },
+  {
+   "ms": 5166,
+   "diff": 19.46,
+   "stddev": 34.58
+  },
+  {
+   "ms": 5245,
+   "diff": 21.57,
+   "stddev": 39.39
+  },
+  {
+   "ms": 5336,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5406,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5479,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5549,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5622,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5692,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5765,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5836,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5909,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 5979,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6053,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6171,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6244,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6313,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6385,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6454,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6526,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6595,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6666,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6735,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6808,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6878,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 6951,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 7021,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 7094,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 7165,
+   "diff": 21.94,
+   "stddev": 40.35
+  },
+  {
+   "ms": 7250,
+   "diff": 23.59,
+   "stddev": 39.72
+  },
+  {
+   "ms": 7334,
+   "diff": 23.13,
+   "stddev": 39.27
+  },
+  {
+   "ms": 7444,
+   "diff": 23.35,
+   "stddev": 39.25
+  },
+  {
+   "ms": 7559,
+   "diff": 23.35,
+   "stddev": 39.25
+  },
+  {
+   "ms": 7660,
+   "diff": 23.51,
+   "stddev": 39.19
+  },
+  {
+   "ms": 7731,
+   "diff": 23.51,
+   "stddev": 39.19
+  },
+  {
+   "ms": 7847,
+   "diff": 23.51,
+   "stddev": 39.19
+  },
+  {
+   "ms": 7951,
+   "diff": 23.51,
+   "stddev": 39.19
+  },
+  {
+   "ms": 8031,
+   "diff": 22.98,
+   "stddev": 38.71
+  },
+  {
+   "ms": 8234,
+   "diff": 22.98,
+   "stddev": 38.71
+  },
+  {
+   "ms": 8338,
+   "diff": 22.52,
+   "stddev": 38.48
+  },
+  {
+   "ms": 8447,
+   "diff": 22.52,
+   "stddev": 38.48
+  },
+  {
+   "ms": 8570,
+   "diff": 22.52,
+   "stddev": 38.48
+  },
+  {
+   "ms": 8678,
+   "diff": 22.52,
+   "stddev": 38.48
+  },
+  {
+   "ms": 8759,
+   "diff": 22.63,
+   "stddev": 39.0
+  },
+  {
+   "ms": 8868,
+   "diff": 22.63,
+   "stddev": 39.0
+  },
+  {
+   "ms": 8995,
+   "diff": 22.63,
+   "stddev": 39.0
+  },
+  {
+   "ms": 9101,
+   "diff": 22.38,
+   "stddev": 39.09
+  },
+  {
+   "ms": 9183,
+   "diff": 22.38,
+   "stddev": 39.09
+  },
+  {
+   "ms": 9278,
+   "diff": 22.38,
+   "stddev": 39.09
+  },
+  {
+   "ms": 9397,
+   "diff": 22.38,
+   "stddev": 39.09
+  },
+  {
+   "ms": 9501,
+   "diff": 22.38,
+   "stddev": 39.09
+  },
+  {
+   "ms": 9577,
+   "diff": 22.04,
+   "stddev": 38.76
+  },
+  {
+   "ms": 9655,
+   "diff": 22.04,
+   "stddev": 38.76
+  },
+  {
+   "ms": 9774,
+   "diff": 22.04,
+   "stddev": 38.76
+  },
+  {
+   "ms": 9885,
+   "diff": 22.04,
+   "stddev": 38.76
+  },
+  {
+   "ms": 10006,
+   "diff": 22.04,
+   "stddev": 38.76
+  },
+  {
+   "ms": 10078,
+   "diff": 22.04,
+   "stddev": 38.76
+  },
+  {
+   "ms": 10193,
+   "diff": 22.04,
+   "stddev": 38.76
+  },
+  {
+   "ms": 10265,
+   "diff": 22.04,
+   "stddev": 38.76
+  },
+  {
+   "ms": 10373,
+   "diff": 14.01,
+   "stddev": 13.9
+  },
+  {
+   "ms": 10485,
+   "diff": 14.01,
+   "stddev": 13.9
+  },
+  {
+   "ms": 10566,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 10635,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 10707,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 10777,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 10849,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 10919,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 10991,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11061,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11133,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11203,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11274,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11343,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11415,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11485,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11557,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11627,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11699,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11769,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11842,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11912,
+   "diff": 13.84,
+   "stddev": 14.32
+  },
+  {
+   "ms": 11985,
+   "diff": 13.84,
+   "stddev": 14.32
+  }
+ ],
+ "log_tail": "[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).\nThe Dart VM service is listening on http://127.0.0.1:32869/yB0cNQKR_NE=/\nconnectivity: device network state unavailable (org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.NetworkManager was not provided by any .service files); relying on the server ping\n"
+}
