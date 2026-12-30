@@ -45,9 +45,9 @@ class NewBadge extends StatelessWidget {
     return Container(
       margin: const EdgeInsetsDirectional.only(start: 6),
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-      decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.16), borderRadius: BorderRadius.circular(8), border: Border.all(color: CN.accent.withValues(alpha: 0.5))),
+      decoration: BoxDecoration(color: CN.accent, borderRadius: BorderRadius.circular(8)),
       // the date reads left to right inside the Persian badge (2026-12-29 drew as ۲۹-۱۲-۲۰۲۶)
-      child: Text(ja ? '新 $d' : 'جدید \u2066${faDigits(d)}\u2069', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: CN.accentText)),
+      child: Text(ja ? '新 $d' : 'جدید \u2066${faDigits(d)}\u2069', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: CN.onAccent)),
     ).animate(onPlay: (c) => c.repeat(reverse: true)).fade(begin: 0.65, end: 1, duration: 1200.ms);
   }
 }
