@@ -9,6 +9,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'learn_routes.dart';
 import 'learn_sides.dart';
+import '../../core/mode/app_side.dart';
 
 class LearnHubEntry {
   const LearnHubEntry(this.route, this.glyph, this.title, this.subtitle);
@@ -74,7 +75,7 @@ class LearnHubSection extends StatelessWidget {
                   Text(e.subtitle, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
                 ]),
               ),
-              Icon(Icons.chevron_left_rounded, color: CN.textDim),
+              Icon(forwardChevron, color: CN.textDim),
             ]),
           ),
         ).stagger(i++),

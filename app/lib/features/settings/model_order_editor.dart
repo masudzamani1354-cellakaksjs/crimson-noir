@@ -76,7 +76,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
   void _reorder(int oldIndex, int newIndex) {
     // only enabled rows (the first _order.length) can be reordered
     if (oldIndex >= _order.length) return;
-    if (newIndex > oldIndex) newIndex -= 1;
+    // onReorderItem: newIndex is already where the row lands (the removed row is accounted for)
     newIndex = newIndex.clamp(0, _order.length - 1);
     Haptics.light();
     setState(() {
@@ -143,7 +143,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             buildDefaultDragHandles: false,
-            onReorder: _reorder,
+            onReorderItem: _reorder,
             children: [
               for (final (i, id) in _rows.indexed) _row(cfg, id, i),
             ],
@@ -185,7 +185,7 @@ class _ModelOrderEditorState extends State<ModelOrderEditor> {
     final label = info?.labelFa ?? modelLabelFa(id);
     final limit = info?.estLimit;
     final sub = <String>[
-      if (st != null) tr('امروز ${st.quota.usageFa}', '今日 ${st.quota.usageFa}') else if (limit != null) tr('سقف روزانه حدود ${faDigits(limit)}', '1日の上限 約 ${limit}'),
+      if (st != null) tr('امروز ${st.quota.usageFa}', '今日 ${st.quota.usageFa}') else if (limit != null) tr('سقف روزانه حدود ${faDigits(limit)}', '1日の上限 約 $limit'),
       if (info?.scarce ?? false) trp('کم‌سهمیه و کند', '回数が少なく遅《おそ》い'),
     ].join(' · ');
     return Container(

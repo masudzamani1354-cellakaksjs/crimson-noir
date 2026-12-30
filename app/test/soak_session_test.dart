@@ -21,7 +21,6 @@ import 'package:crimson_noir/core/widgets/ja_text.dart';
 import 'package:crimson_noir/features/academy/stroke_widgets.dart';
 import 'package:crimson_noir/features/dictionary/dict_db.dart';
 import 'package:crimson_noir/features/readings/reading_resolver.dart';
-import 'package:crimson_noir/romaji/romaji_core.dart';
 import 'package:crimson_noir/romaji/romaji_engine.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -224,8 +223,8 @@ void main() {
       ];
       stmt.execute([c, zlib.encode(utf8.encode(jsonEncode({'d': d, 'n': [for (var s = 0; s < 14; s++) [10 + s, 20 + s]]})))]);
     }
-    stmt.dispose();
-    db.dispose();
+    stmt.close();
+    db.close();
     DictDb.debugUse(DictDb.openFile(path));
     StrokeTemplate.clearCache(); // NEW-API
     final rss0 = rssMb();

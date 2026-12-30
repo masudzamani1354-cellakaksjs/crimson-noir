@@ -11,7 +11,7 @@ const zwnj = '\u200c';
 void main() {
   group('normalizePersian', () {
     test('ZWNJ, ZWJ and direction marks become one space; runs of spaces collapse', () {
-      expect(normalizePersian('بی${zwnj}نظمی'), 'بی نظمی');
+      expect(normalizePersian('بی$zwnjنظمی'), 'بی نظمی');
       expect(normalizePersian('بی\u200dنظمی'), 'بی نظمی');
       expect(normalizePersian('می\u200f\u200eخورم'), 'می خورم');
       expect(normalizePersian('بی   نظمی'), 'بی نظمی');
@@ -31,7 +31,7 @@ void main() {
     });
 
     test('every way of typing «بی‌نظمی» joins to the same key', () {
-      final forms = ['بی${zwnj}نظمی', 'بی نظمی', 'بینظمی', 'بي${zwnj}نظمي', 'بیـنظمی', 'بِی نَظمی'];
+      final forms = ['بی$zwnjنظمی', 'بی نظمی', 'بینظمی', 'بي$zwnjنظمي', 'بیـنظمی', 'بِی نَظمی'];
       expect({for (final f in forms) persianJoined(f)}, {'بینظمی'});
     });
 
@@ -47,7 +47,7 @@ void main() {
       db = sqlite3.openInMemory();
       db.execute('CREATE TABLE t(id INTEGER, v TEXT)');
       final stored = [
-        'بی${zwnj}نظمی', // stored with ZWNJ (455 kanji meanings look like this)
+        'بی$zwnjنظمی', // stored with ZWNJ (455 kanji meanings look like this)
         'كتاب', // Arabic kaf
         'مُعَلِّم', // with harakat
         'بیـنظمی', // tatweel
@@ -58,7 +58,7 @@ void main() {
         db.execute('INSERT INTO t VALUES(?, ?)', [i, stored[i]]);
       }
     });
-    tearDown(() => db.dispose());
+    tearDown(() => db.close());
 
     for (final row in db0Rows()) {
       test('stored «${row.$1}» found from «${row.$2}»', () {
@@ -80,7 +80,7 @@ void main() {
     test('queries in every form find the stored rows', () {
       expect(find('بی نظمی'), {0, 3});
       expect(find('بینظمی'), {0, 3});
-      expect(find('بي${zwnj}نظمي'), {0, 3});
+      expect(find('بي$zwnjنظمي'), {0, 3});
       expect(find('کتاب'), {1});
       expect(find('كتاب'), {1});
       expect(find('معلم'), {2});
@@ -95,7 +95,7 @@ void main() {
     s.cachePersian(7, {
       'senses': [
         {
-          'meanings_fa': ['می${zwnj}خورم', 'بی${zwnj}نظمی'],
+          'meanings_fa': ['می$zwnjخورم', 'بی$zwnjنظمی'],
         },
       ],
     });

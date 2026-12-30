@@ -20,6 +20,7 @@ import '../learn_pack.dart';
 import '../learn_widgets.dart';
 import 'exam_builder.dart';
 import '../../../audio/widgets/fa_karaoke.dart';
+import '../../../core/mode/app_side.dart';
 
 class ExamScores {
   ExamScores._();
@@ -101,7 +102,7 @@ class _Best extends StatelessWidget {
   Widget build(BuildContext context) => FutureBuilder<int?>(
         future: ExamScores.best(keyName),
         builder: (context, s) => s.data == null
-            ? Icon(ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded, color: CN.textDim)
+            ? Icon(forwardChevron, color: CN.textDim)
             : TagChip(ja ? '最高 ${s.data}%' : 'بهترین ${faDigits(s.data!)}٪', color: s.data! >= 80 ? CN.success : CN.accent),
       );
 }
@@ -321,7 +322,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           final q = qs[_i];
           final answered = _answers.containsKey(_i);
           return ListView(padding: cnPagePadding(context, top: 10), children: [
-            LinearProgressIndicator(value: (_i + (answered ? 1 : 0)) / qs.length, color: CN.primary, backgroundColor: CN.line),
+            CNProgress(value: (_i + (answered ? 1 : 0)) / qs.length, color: CN.primary, backgroundColor: CN.line),
             const SizedBox(height: 8),
             Text(ja ? '${_i + 1} / ${qs.length}・${_kindLabel(q.kind)}' : '${faDigits(_i + 1)} از ${faDigits(qs.length)} · ${_kindLabel(q.kind)}', style: TextStyle(color: CN.textDim, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -350,7 +351,8 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
                   _i++;
                   if (_i >= qs.length) _finish();
                 }),
-                icon: Icon(ja ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded),
+                icon: const Icon(Icons.arrow_forward_rounded), // mirrors itself on the RTL side
+                iconAlignment: IconAlignment.end,
                 label: Text(ja ? (_i + 1 >= qs.length ? '結果を見る' : '次へ') : (_i + 1 >= qs.length ? 'دیدنِ نتیجه' : 'بعدی')),
               ),
           ]);
@@ -370,7 +372,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
       byKind[q.kind] = (r + (_answers[i] == true ? 1 : 0), n + 1);
     }
     return ListView(padding: cnPagePadding(context, top: 16), children: [
-      Center(child: Text(ja ? '$pct%' : '${faDigits(pct)}٪', style: TextStyle(fontSize: 54, fontWeight: FontWeight.w900, color: pct >= 80 ? CN.success : (pct >= 50 ? CN.accent : CN.error)))),
+      Center(child: CNCountUp(value: pct, format: (v) => ja ? '$v%' : '${faDigits(v)}٪', style: TextStyle(fontSize: 54, fontWeight: FontWeight.w900, color: pct >= 80 ? CN.success : (pct >= 50 ? CN.accent : CN.error)))),
       Center(child: Text(ja ? '$right / ${qs.length} 正解' : '${faDigits(right)} درست از ${faDigits(qs.length)}', style: TextStyle(color: CN.textDim, fontWeight: FontWeight.w700))),
       const SizedBox(height: 16),
       for (final e in byKind.entries)
@@ -378,7 +380,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           padding: const EdgeInsets.only(bottom: 8),
           child: Row(children: [
             SizedBox(width: 110, child: Text(_kindLabel(e.key), style: const TextStyle(fontWeight: FontWeight.w800))),
-            Expanded(child: LinearProgressIndicator(value: e.value.$1 / e.value.$2, minHeight: 10, color: CN.primary, backgroundColor: CN.line, borderRadius: BorderRadius.circular(6))),
+            Expanded(child: CNProgress(value: e.value.$1 / e.value.$2, minHeight: 10, color: CN.primary, backgroundColor: CN.line, borderRadius: BorderRadius.circular(6))),
             const SizedBox(width: 8),
             Text(ja ? '${e.value.$1}/${e.value.$2}' : '${faDigits(e.value.$1)}/${faDigits(e.value.$2)}'),
           ]),

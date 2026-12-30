@@ -72,8 +72,8 @@ class DesktopPlatform {
     return d.path;
   }
 
-  /// Folder for a native engine's data ([name], e.g. 'voicevox'): <app support>/<name>. On Windows, when that path has
-  /// non-ASCII characters (a Persian user name), %ProgramData%\CrimsonNoir\<name> is used instead, because the
+  /// Folder for a native engine's data ([name], e.g. 'voicevox'): `<app support>/<name>`. On Windows, when that path has
+  /// non-ASCII characters (a Persian user name), `%ProgramData%\CrimsonNoir\<name>` is used instead, because the
   /// Open JTalk dictionary inside VOICEVOX opens files with the ANSI code page.
   static Future<String> engineDataDir(String name) async {
     final base = p.join((await getApplicationSupportDirectory()).path, name);

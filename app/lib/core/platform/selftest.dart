@@ -123,12 +123,14 @@ class DesktopSelfTest {
         r = await Process.run('powershell', [
           '-NoProfile',
           '-Command',
-          'Add-Type -AssemblyName System.Windows.Forms,System.Drawing; '
-              r'$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; '
-              r'$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height; '
-              r'$g=[System.Drawing.Graphics]::FromImage($bmp); '
-              r'$g.CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); '
-              "\$bmp.Save('$file',[System.Drawing.Imaging.ImageFormat]::Png)",
+          [
+            'Add-Type -AssemblyName System.Windows.Forms,System.Drawing; ',
+            r'$b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; ',
+            r'$bmp=New-Object System.Drawing.Bitmap $b.Width,$b.Height; ',
+            r'$g=[System.Drawing.Graphics]::FromImage($bmp); ',
+            r'$g.CopyFromScreen($b.Location,[System.Drawing.Point]::Empty,$b.Size); ',
+            "\$bmp.Save('$file',[System.Drawing.Imaging.ImageFormat]::Png)",
+          ].join(),
         ]);
       } else {
         r = await Process.run('import', ['-window', 'root', file]);

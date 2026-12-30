@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/splash_screen.dart' show CNLogo;
 import '../../app/theme.dart';
+import '../tour/first_run_tour.dart';
 import '../../core/services.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/mode/app_side.dart';
@@ -124,7 +125,11 @@ class _Tabs extends StatelessWidget {
             children: [
               for (final c in cats)
                 Expanded(
-                  child: InkWell(
+                  // a tab that is already open reads as selected (screen readers, QA sweep), not as a dead button
+                  child: Semantics(
+                    selected: c == value,
+                    button: true,
+                    child: InkWell(
                     key: Key('theme-tab-${c.name}'),
                     borderRadius: BorderRadius.circular(12),
                     onTap: () => onChanged(c),
@@ -140,6 +145,7 @@ class _Tabs extends StatelessWidget {
                         child: Text(c.labelFa),
                       ),
                     ),
+                  ),
                   ),
                 ),
             ],
@@ -458,7 +464,7 @@ class ThemeSetupScreen extends StatelessWidget {
                 onPressed: () async {
                   Haptics.medium();
                   await ThemeController.I.confirmFirstChoice();
-                  if (context.mounted) context.go('/');
+                  if (context.mounted) context.go(FirstRunTour.home());
                 },
                 child: Text(tr('شروع', 'はじめる'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
               ),

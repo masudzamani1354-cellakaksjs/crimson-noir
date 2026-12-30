@@ -1,3 +1,4 @@
+import 'dart:async';
 // Opening animation (≈2.8 s, 60 fps, CustomPainter only — no shaders). Storyboard:
 //  1) black + faint film grain / scanline flicker
 //  2) burgundy speed streaks rush in from the left (race car passing) with a light screen shake
@@ -21,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/mode/app_side.dart';
+import '../features/tour/first_run_tour.dart';
 
 import '../audio/voice_service.dart';
 import '../core/services.dart';
@@ -120,6 +122,10 @@ class _LogoPainter extends CustomPainter {
 class SplashGate {
   static Future<void>? startup;
 
+  /// Completes when the intro has handed over to Home / the first screen (a tapped notification's page opens
+  /// after it, never under the intro).
+  static Completer<void> handedOver = Completer<void>();
+
   /// The logo geometry, loading since main() started (before the first frame), so the intro's ticker starts on
   /// its first frame instead of waiting for an asset read queued behind start-up work.
   static Future<LogoParts?>? logoParts;
@@ -213,6 +219,7 @@ class _SplashScreenState extends State<SplashScreen> with TickerProviderStateMix
   void _maybeFinish() {
     if (_done || !mounted || !_animDone || !_ready) return;
     _done = true;
+    if (!SplashGate.handedOver.isCompleted) SplashGate.handedOver.complete();
     if (widget.onDone != null) {
       widget.onDone!();
     } else {
@@ -516,5 +523,5 @@ class _Title extends StatelessWidget {
 String firstRunLocation() => !AppSideController.I.chosen
     ? '/side-setup'
     : ThemeController.I.hasSelectedTheme
-        ? '/'
+        ? FirstRunTour.home()
         : '/theme-setup';

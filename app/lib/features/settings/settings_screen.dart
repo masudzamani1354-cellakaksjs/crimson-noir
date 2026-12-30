@@ -70,6 +70,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _saveBoth() async {
+    if (_validateUrl(_url.text) != null) return _saveUrl(); // shows what is wrong with the address
+    Haptics.light();
+    await s.setBaseUrl(_url.text);
+    _url.text = s.baseUrl;
+    await s.setToken(_token.text);
+    if (mounted) showCnSnack(context, tr('نشانی سرور و توکن ذخیره شد', 'サーバーのアドレスとトークンを保存しました'), icon: Icons.lock_outline);
+  }
+
   Future<void> _test() async {
     if (s.baseUrl.isEmpty) {
       showCnSnack(context, tr('اول نشانی سرور را ذخیره کنید', '先にサーバーのアドレスを保存してください'), icon: Icons.info_outline);
@@ -166,6 +175,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _Section(title: tr('زبان من', 'わたしの言葉'), icon: Icons.translate_rounded, children: const [SideSettingsTile()]),
             // the course's age group (asked before the course starts; per side, on this device only)
             _Section(title: tr('گروه سنی دوره', 'コースの年齢'), icon: Icons.person_rounded, children: const [CourseAgeTile()]),
+            // the first-run tour, again
+            _Section(title: tr('راهنمای شروع', 'はじめてガイド'), icon: Icons.tour_rounded, children: [
+              ListTile(
+                key: const Key('settings-tour'),
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.play_circle_outline_rounded, color: CN.accent),
+                title: RubyLabel(tr('دیدن دوباره‌ی راهنما', 'ガイドをもう一度《いちど》見《み》る')),
+                subtitle: RubyLabel(tr('هر قسمت برنامه به چه دردی می‌خورد، در چند صفحه‌ی کوتاه', 'アプリの各《かく》場所《ばしょ》でできることを短《みじか》く紹介《しょうかい》'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                trailing: Icon(forwardChevron, color: CN.textDim),
+                onTap: () => context.push('/tour'),
+              ),
+            ]),
             _Section(
               title: tr('ظاهر و تم', '見た目とテーマ'),
               icon: Icons.palette_rounded,
@@ -201,11 +222,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   decoration: InputDecoration(
                     labelText: tr('نشانی سرور (Worker)', 'サーバーのアドレス (Worker)'),
                     hintText: 'https://crimson-noir-api.crimson-noir.workers.dev',
-                    suffixIcon: IconButton(
-                      tooltip: tr('ذخیره', '保存'),
-                      onPressed: _saveUrl,
-                      icon: Icon(Icons.save_outlined, color: CN.primary),
-                    ),
                   ),
                   onSubmitted: (_) => _saveUrl(),
                 ),
@@ -219,23 +235,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   enableSuggestions: false,
                   decoration: InputDecoration(
                     labelText: tr('توکن دسترسی', 'アクセストークン'),
-                    suffixIcon: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          tooltip: _showToken ? tr('پنهان', '非表示') : tr('نمایش', '表示'),
-                          onPressed: () => setState(() => _showToken = !_showToken),
-                          icon: Icon(_showToken ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: CN.textDim),
-                        ),
-                        IconButton(
-                          tooltip: tr('ذخیره', '保存'),
-                          onPressed: _saveToken,
-                          icon: Icon(Icons.save_outlined, color: CN.primary),
-                        ),
-                      ],
+                    suffixIcon: IconButton(
+                      tooltip: _showToken ? tr('پنهان', '非表示') : tr('نمایش', '表示'),
+                      onPressed: () => setState(() => _showToken = !_showToken),
+                      icon: Icon(_showToken ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: CN.textDim),
                     ),
                   ),
                   onSubmitted: (_) => _saveToken(),
+                ),
+                const SizedBox(height: 8),
+                // one save for both fields (two identical save icons side by side read as a duplicate — QA 12-30)
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FilledButton.tonalIcon(
+                    key: const Key('save-connection'),
+                    onPressed: _saveBoth,
+                    icon: const Icon(Icons.save_outlined, size: 18),
+                    label: Text(tr('ذخیره‌ی نشانی و توکن', 'アドレスとトークンを保存')),
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(
@@ -428,7 +445,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   subtitle: Text(tr('علاقه‌مندی‌ها حفظ می‌شوند', 'お気に入りは残ります'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => _confirm(trp('پاک کردن تاریخچه؟', '履歴《りれき》を消しますか？'), tr('همه‌ی ترجمه‌ها به‌جز علاقه‌مندی‌ها پاک می‌شوند.', 'お気に入り以外の訳が全部消えます。'), () async {
                     final n = await AppServices.I.db.clearHistory();
-                    if (context.mounted) showCnSnack(context, tr('${faDigits(n)} مورد پاک شد', '${n} 件消しました'));
+                    if (context.mounted) showCnSnack(context, tr('${faDigits(n)} مورد پاک شد', '$n 件消しました'));
                   }),
                 ),
                 ListenableBuilder(
@@ -638,7 +655,7 @@ class _About extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.primaryText),
             ),
             const SizedBox(width: 8),
-            Text(tr('نسخه‌ی ${faDigits(appVersion)}', 'バージョン ${appVersion}'), style: TextStyle(color: CN.textDim)),
+            Text(tr('نسخه‌ی ${faDigits(appVersion)}', 'バージョン $appVersion'), style: TextStyle(color: CN.textDim)),
           ],
         ),
         const SizedBox(height: 4),

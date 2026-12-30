@@ -87,7 +87,7 @@ List<String> _lines(String t) => t.split(RegExp(r'\r?\n')).map((l) => l.trim()).
 
 /// Speaker-aware rendering of a manga-mode result.
 class MangaDialogueView extends StatelessWidget {
-  MangaDialogueView({super.key, required this.result});
+  const MangaDialogueView({super.key, required this.result});
   final TranslationResult result;
 
   static List<Color> get _palette => CN.spectrum ?? [CN.primary, CN.accent, CN.text];
@@ -192,7 +192,7 @@ class MangaDialogueView extends StatelessWidget {
                 if (faText != null) Text('صدا: $faText', style: TextStyle(fontSize: 12, color: CN.textDim)),
               ],
             ),
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 900.ms),
+          ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 900.ms).isolated(),
         );
       case LineKind.narration:
       case LineKind.monologue:

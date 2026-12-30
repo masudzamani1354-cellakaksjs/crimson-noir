@@ -115,7 +115,7 @@ class FaPrepsScreen extends StatelessWidget {
                   );
                 }
                 if (i == ps.length + 1) return SourcesCard(sources: maps(pack['sources']), ja: true);
-                return FaPointCard(p: ps[i - 1]).stagger((i - 1) % 12);
+                return FaPointCard(p: ps[i - 1]).stagger(i - 1);
               },
             );
           },
@@ -145,7 +145,7 @@ class FaGrammarScreen extends StatelessWidget {
                     itemCount: ps.length + (lv == 0 ? 1 : 0),
                     itemBuilder: (context, i) {
                       if (i == ps.length) return SourcesCard(sources: maps(pack['sources']), ja: true);
-                      return FaPointCard(p: ps[i]).stagger(i % 12);
+                      return FaPointCard(p: ps[i]).stagger(i);
                     },
                   );
                 }(),
@@ -207,7 +207,7 @@ class _TaarofDrillState extends State<TaarofDrill> {
             _done.add(k);
             if (ok) _right.add(k);
           }),
-        ).stagger(k % 12);
+        ).stagger(k);
       },
     );
   }

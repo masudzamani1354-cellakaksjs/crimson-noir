@@ -43,7 +43,7 @@ class PitchPhrase {
   String get typeFa {
     if (accent <= 1 && moras.length > 1) return trp('سرافت (atamadaka): بالا روی مورای اول، بعد پایین', '頭高（atamadaka）：最初の拍《はく》が高く、あとは低い');
     if (accent >= moras.length) return trp('بدون افت در این گروه (هیبان یا اوداکا): پایین ← بالا تا آخر', 'このグループでは下がらない（平板か尾高《おだか》）：低 → 高のまま最後まで');
-    return trp('میان‌افت (nakadaka): افت بعد از مورای ${_faNum(accent)}', '中高（nakadaka）：${accent} 拍《はく》目のあとで下がる');
+    return trp('میان‌افت (nakadaka): افت بعد از مورای ${_faNum(accent)}', '中高（nakadaka）：$accent 拍《はく》目のあとで下がる');
   }
 }
 

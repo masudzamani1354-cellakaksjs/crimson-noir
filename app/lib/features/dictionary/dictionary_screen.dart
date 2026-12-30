@@ -439,7 +439,7 @@ class _Home extends StatelessWidget {
                 Text(
                   '辞書',
                   style: JaText.style(size: 40, weight: FontWeight.w700, color: CN.primary),
-                ).animate(onPlay: (c) => c.repeat(reverse: true)).shimmer(duration: 2400.ms, color: CN.text.withValues(alpha: 0.5)),
+                ).animate(onPlay: (c) => c.repeat(reverse: true)).shimmer(duration: 2400.ms, color: CN.text.withValues(alpha: 0.5)).isolated(),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -487,7 +487,7 @@ class _Home extends StatelessWidget {
                       Icon(Icons.style_rounded, color: due > 0 ? CN.accent : CN.textDim),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(tr('مرور امروز: ${faDigits(due)}', '今日の復習：${due}'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                        child: Text(tr('مرور امروز: ${faDigits(due)}', '今日の復習：$due'), style: const TextStyle(fontWeight: FontWeight.w700)),
                       ),
                     ],
                   ),

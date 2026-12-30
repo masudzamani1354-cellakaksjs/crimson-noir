@@ -176,7 +176,7 @@ class _PracticeScreenState extends State<PracticeScreen> {
       title: widget.title,
       actions: [const SlowToggle(), const SizedBox(width: 8)],
       body: Column(children: [
-        LinearProgressIndicator(value: (_i + (_ok == null ? 0 : 1)) / widget.exercises.length, minHeight: 4, color: CN.primary, backgroundColor: CN.line),
+        CNProgress(value: (_i + (_ok == null ? 0 : 1)) / widget.exercises.length, minHeight: 4, color: CN.primary, backgroundColor: CN.line),
         if (widget.secondsPerQuestion != null)
           Padding(padding: const EdgeInsets.only(top: 6), child: LText(ja ? '残《のこ》り $_left 秒《びょう》' : '${faDigitsAlways(_left)} ثانیه مانده', size: 12.5, color: _left <= 5 ? CN.errorText : CN.textDim)),
         Expanded(
@@ -221,8 +221,10 @@ class _PracticeScreenState extends State<PracticeScreen> {
         child: Column(children: [
           LText(ja ? '結果《けっか》' : 'نتیجه', size: 15, weight: FontWeight.w800),
           const SizedBox(height: 6),
-          Text(ja ? '$ok / $n' : '${faDigitsAlways(ok)} از ${faDigitsAlways(n)}', key: const Key('course-score'), style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: pct >= 70 ? CN.success : CN.accentText)),
-          LText(ja ? '$pct%' : '${faDigitsAlways(pct)}٪', size: 14, color: CN.textDim),
+          CNCountUp(key: const Key('course-score'), value: ok, format: (v) => ja ? '$v / $n' : '${faDigitsAlways(v)} از ${faDigitsAlways(n)}', style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: pct >= 70 ? CN.success : CN.accentText)),
+          CNCountUp(value: pct, format: (v) => ja ? '$v%' : '${faDigitsAlways(v)}٪', style: TextStyle(fontSize: 14, color: CN.textDim)),
+          const SizedBox(height: 4),
+          CNProgress(value: n == 0 ? 0 : ok / n, minHeight: 6, color: pct >= 70 ? CN.success : CN.primary, backgroundColor: CN.line, borderRadius: BorderRadius.circular(4)),
         ]),
       ),
       if (wrong.isNotEmpty) ...[

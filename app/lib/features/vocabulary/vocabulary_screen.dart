@@ -69,14 +69,14 @@ class _ReviewBanner extends StatelessWidget {
             Icons.style_rounded,
             size: 36,
             color: due > 0 ? CN.accent : CN.textDim,
-          ).animate(onPlay: (c) => due > 0 ? c.repeat(reverse: true) : null).rotate(begin: -0.03, end: 0.03, duration: 900.ms),
+          ).animate(onPlay: (c) => due > 0 ? c.repeat(reverse: true) : null).rotate(begin: -0.03, end: 0.03, duration: 900.ms).isolated(),
           const SizedBox(width: 14),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  due > 0 ? tr('${faDigits(due)} کارت برای مرور آماده است', '復習できるカードが ${due} 枚あります') : tr('فعلاً کارتی برای مرور نیست', '今は復習するカードはありません'),
+                  due > 0 ? tr('${faDigits(due)} کارت برای مرور آماده است', '復習できるカードが $due 枚あります') : tr('فعلاً کارتی برای مرور نیست', '今は復習するカードはありません'),
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
                 if (collectionId == null)

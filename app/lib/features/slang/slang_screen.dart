@@ -55,9 +55,12 @@ SpeakRequest slangFa(SlangEntry e, String text, String part) => SpeakRequest(tex
 class SlangScreen extends StatefulWidget {
   /// The pack follows the side («کشوهای جدا»): Persian speakers get the Japanese pack (slang-ja), Japanese speakers
   /// the Persian pack (slang-fa). There is no switch on this screen; Settings «زبان من» changes the side.
-  const SlangScreen({super.key, this.store, this.initialPack, this.section = 'slang'});
+  const SlangScreen({super.key, this.store, this.initialPack, this.section = 'slang', this.initialCat});
   final SlangStore? store;
   final String? initialPack;
+
+  /// Category chip selected when the screen opens (the «ادبی» screen opens ことわざ / 四字熟語 directly).
+  final String? initialCat;
 
   /// 'slang' («اصطلاحات»), 'kinaye' («کنایه») or 'proverb' («ضرب‌المثل»): same screen, one pack per section and side.
   final String section;
@@ -82,7 +85,7 @@ class _SlangScreenState extends State<SlangScreen> {
   late final String _packName = widget.initialPack ?? SlangScreen.packFor(AppSideController.I.value, widget.section);
   final _q = TextEditingController();
   String _query = '';
-  String? _cat;
+  late String? _cat = widget.initialCat;
   bool _onlyFav = false;
   Timer? _debounce;
   SlangPack? _pack;
@@ -479,7 +482,7 @@ class _PackHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(pack.lang == 'ja' ? tr('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', '${pack.entries.length} 個中 ${shown} 個・バージョン ${pack.version}') : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
+            Text(pack.lang == 'ja' ? tr('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', '${pack.entries.length} 個中 $shown 個・バージョン ${pack.version}') : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
             // honest counts: how many entries have a meaning from a source and how many only the AI explanation
             if (pack.aiOnlyCount > 0)
               Text(
@@ -1034,7 +1037,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
           .animate()
           .scale(begin: const Offset(0.6, 0.6), end: const Offset(1, 1), duration: 420.ms, curve: Curves.elasticOut),
       const SizedBox(height: 12),
-      Text(widget.pack.lang == 'ja' ? tr('${faDigits(_score)} از ${faDigits(_qs.length)}', '${_qs.length} 問中 ${_score} 問') : '$_score / ${_qs.length}', key: const Key('slang-quiz-score'), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: CN.text)),
+      Text(widget.pack.lang == 'ja' ? tr('${faDigits(_score)} از ${faDigits(_qs.length)}', '${_qs.length} 問中 $_score 問') : '$_score / ${_qs.length}', key: const Key('slang-quiz-score'), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: CN.text)),
       const SizedBox(height: 18),
       FilledButton.icon(onPressed: () => setState(_new), icon: const Icon(Icons.refresh_rounded), label: Text(tr('دوباره', 'もう一度'))),
     ]),
@@ -1050,7 +1053,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
       key: key,
       padding: cnPagePadding(context, top: 12),
       children: [
-        LinearProgressIndicator(value: (_i + 1) / _qs.length, color: CN.primary, backgroundColor: CN.surfaceHigh, minHeight: 6, borderRadius: BorderRadius.circular(4)),
+        CNProgress(value: (_i + 1) / _qs.length, color: CN.primary, backgroundColor: CN.surfaceHigh, minHeight: 6, borderRadius: BorderRadius.circular(4)),
         const SizedBox(height: 18),
         Text(promptIsHead ? (ja ? tr('معنی این اصطلاح چیست؟', 'この言い方の意味は？') : 'この言葉の意味は？') : (ja ? tr('کدام اصطلاح این معنی را دارد؟', 'この意味の言い方はどれ？') : 'この意味の言葉はどれ？'),
             style: TextStyle(fontSize: 14, color: CN.textDim, fontWeight: FontWeight.w700)),

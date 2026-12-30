@@ -73,7 +73,7 @@ class DialoguesScreen extends StatelessWidget {
                         ),
                         Icon(Icons.play_circle_fill_rounded, color: CN.audio, size: 30),
                       ]),
-                    ).stagger(i++ % 14),
+                    ).stagger(i++),
                   ),
               ],
             ],

@@ -165,7 +165,8 @@ class _CookingListState extends State<CookingList> {
               key: const Key('cooking-cats'),
               scrollDirection: Axis.horizontal,
               child: Row(children: [
-                chip(ja ? 'すべて' : 'همه', _f.cat == null, () => _apply(_f.copyWith(cat: null)), key: const Key('cooking-cat-all')),
+                // «همه / すべて» = no filter at all (category, favourites, diet, difficulty, time); the search text stays.
+                chip(ja ? 'すべて' : 'همه', !_f.copyWith(query: '').any, () => _apply(CookingFilter(query: _f.query)), key: const Key('cooking-cat-all')),
                 chip(ja ? 'お菓子《かし》' : 'شیرینی', _f.cat == 'sweet', () => _apply(_f.copyWith(cat: _f.cat == 'sweet' ? null : 'sweet')), icon: Icons.cake_rounded, key: const Key('cooking-cat-sweet')),
                 chip(ja ? '料理' : 'غذا', _f.cat == 'dish', () => _apply(_f.copyWith(cat: _f.cat == 'dish' ? null : 'dish')), icon: Icons.ramen_dining_rounded, key: const Key('cooking-cat-dish')),
                 chip(ja ? 'お気に入り' : 'نشان‌شده‌ها', _f.favOnly, () => _apply(_f.copyWith(favOnly: !_f.favOnly, favs: _favs.value)), icon: Icons.favorite_rounded, key: const Key('cooking-fav-only')),
@@ -221,7 +222,7 @@ class _CookingListState extends State<CookingList> {
             ),
           );
         }
-        return RecipeTile(entry: items[i - 1], ja: ja, fav: _favs.value.contains(items[i - 1]['id'])).stagger((i - 1) % 10);
+        return RecipeTile(entry: items[i - 1], ja: ja, fav: _favs.value.contains(items[i - 1]['id'])).stagger(i - 1);
       },
     );
   }
@@ -243,20 +244,26 @@ class RecipeTile extends StatelessWidget {
         onTap: () => openRecipe(context, e, ja),
         padding: const EdgeInsets.all(10),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          ClipRRect(borderRadius: BorderRadius.circular(12), child: CookingThumb(entry: e, width: 92, height: 69)),
+          Hero(tag: 'cook-photo-${e['id']}', child: ClipRRect(borderRadius: BorderRadius.circular(12), child: CookingThumb(entry: e, width: 92, height: 69))),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: LayoutBuilder(builder: (context, c) {
+              // a narrow card (small phone, large text) gives the dated «جدید / 新» badge its own line under the
+              // name instead of squeezing the name into a column a few characters wide
+              final narrow = c.maxWidth < 240;
+              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(child: _RecipeName(entry: e, ja: ja, compact: true)),
                 if (fav) Icon(Icons.favorite_rounded, size: 16, color: CN.primary),
-                NewBadge(item: e, ja: ja),
+                if (!narrow) NewBadge(item: e, ja: ja),
               ]),
+              if (narrow) Padding(padding: const EdgeInsets.only(top: 4), child: NewBadge(item: e, ja: ja)),
               const SizedBox(height: 4),
               _t(e['about'] as String? ?? '', ja, size: 12.5, color: CN.textDim, maxLines: 2),
               const SizedBox(height: 4),
               _MetaRow(entry: e, ja: ja),
-            ]),
+            ]);
+            }),
           ),
         ]),
       ),
@@ -358,7 +365,10 @@ class CookingThumb extends StatelessWidget {
       child: Icon(entry['cat'] == 'sweet' ? Icons.cake_rounded : Icons.ramen_dining_rounded, color: CN.textFaint, size: height * 0.42),
     );
     if (ph == null) return plain;
-    return Image.asset(ph['thumb'] as String, width: width, height: height, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, _, _) => plain);
+    // decode at the size it is shown (a 92×69 tile never holds a full-size bitmap in memory)
+    final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2.0;
+    final cw = width.isFinite ? (width * dpr).round() : null;
+    return Image.asset(ph['thumb'] as String, width: width, height: height, fit: BoxFit.cover, gaplessPlayback: true, cacheWidth: cw, filterQuality: FilterQuality.medium, errorBuilder: (_, _, _) => plain);
   }
 }
 
@@ -409,7 +419,15 @@ class _CookingPhotoState extends State<CookingPhoto> {
       width: double.infinity,
       child: _file == null
           ? thumb
-          : Image.file(_file!, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, _, _) => thumb),
+          : LayoutBuilder(builder: (context, c) {
+              final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2.0;
+              return Image.file(_file!,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  cacheWidth: c.maxWidth.isFinite ? (c.maxWidth * dpr).round() : null,
+                  frameBuilder: (context, child, frame, sync) => sync || frame != null ? child : thumb,
+                  errorBuilder: (_, _, _) => thumb);
+            }),
     );
   }
 }
@@ -489,7 +507,7 @@ class _RecipeScreenState extends State<RecipeScreen> {
         key: const Key('recipe-detail'),
         padding: cnPagePadding(context, top: 8),
         children: [
-          ClipRRect(borderRadius: BorderRadius.circular(18), child: CookingPhoto(entry: e)),
+          Hero(tag: 'cook-photo-${e['id']}', child: ClipRRect(borderRadius: BorderRadius.circular(18), child: CookingPhoto(entry: e))),
           if (ph != null)
             _Attribution(photo: ph, ja: ja)
           else
@@ -699,7 +717,7 @@ class _StepModeScreenState extends State<StepModeScreen> {
       body: Padding(
         padding: cnPagePadding(context, top: 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          LinearProgressIndicator(value: (_i + 1) / s.length, minHeight: 5, borderRadius: BorderRadius.circular(4)),
+          CNProgress(value: (_i + 1) / s.length, minHeight: 5, borderRadius: BorderRadius.circular(4)),
           const SizedBox(height: 18),
           Expanded(child: SingleChildScrollView(child: _t(step['t'] as String? ?? '', ja, size: 22, weight: FontWeight.w600))),
           if (mins > 0)
@@ -729,14 +747,15 @@ class _StepModeScreenState extends State<StepModeScreen> {
             ),
           const SizedBox(height: 12),
           Row(children: [
-            OutlinedButton.icon(key: const Key('step-prev'), onPressed: _i > 0 ? () => _go(_i - 1) : null, icon: Icon(ja ? Icons.chevron_left_rounded : Icons.chevron_right_rounded), label: Text(ja ? '前へ' : 'قبلی')),
+            OutlinedButton.icon(key: const Key('step-prev'), onPressed: _i > 0 ? () => _go(_i - 1) : null, icon: Icon(backChevron), label: Text(ja ? '前へ' : 'قبلی')),
             const Spacer(),
             SpeakButton(request: () => SpeakRequest(rubyBase(step['t'] as String? ?? ''), lang: ja ? 'ja' : 'fa', freeOnly: true)),
             const Spacer(),
             FilledButton.icon(
               key: const Key('step-next'),
               onPressed: _i < s.length - 1 ? () => _go(_i + 1) : () => Navigator.of(context).maybePop(),
-              icon: Icon(_i < s.length - 1 ? (ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded) : Icons.check_rounded),
+              icon: Icon(_i < s.length - 1 ? forwardChevron : Icons.check_rounded),
+              iconAlignment: IconAlignment.end,
               label: Text(_i < s.length - 1 ? (ja ? '次へ' : 'بعدی') : (ja ? 'できあがり' : 'تمام')),
             ),
           ]),

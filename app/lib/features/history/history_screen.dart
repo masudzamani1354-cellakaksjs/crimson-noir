@@ -29,7 +29,7 @@ class HistoryScreen extends StatelessWidget {
     if (ok != true) return;
     Haptics.heavy();
     final n = await AppServices.I.db.clearHistory();
-    if (context.mounted) showCnSnack(context, tr('${faDigits(n)} مورد پاک شد', '${n} 件消しました'), icon: Icons.delete_sweep_outlined);
+    if (context.mounted) showCnSnack(context, tr('${faDigits(n)} مورد پاک شد', '$n 件消しました'), icon: Icons.delete_sweep_outlined);
   }
 
   @override

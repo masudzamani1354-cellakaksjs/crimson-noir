@@ -47,6 +47,8 @@ void main() {
 
   testWidgets('home renders features and recent items; tapping a tab switches branch', (tester) async {
     await boot(tester, '/', seed: (e) => seedOne(e));
+    // the grid is lazy: tiles below the fold are built once scrolled to
+    await tester.scrollUntilVisible(find.text('مانگا و داستان'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('مانگا و داستان'), findsWidgets);
     await tester.scrollUntilVisible(find.text('ترجمه‌های اخیر'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('ترجمه‌های اخیر'), findsOneWidget);

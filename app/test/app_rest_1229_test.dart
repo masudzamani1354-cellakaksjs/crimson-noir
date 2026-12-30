@@ -5,7 +5,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crimson_noir/app/theme.dart';
-import 'package:crimson_noir/app/themes/registry.dart';
 import 'package:crimson_noir/audio/media_controls.dart';
 import 'package:crimson_noir/audio/voice_prefs.dart';
 import 'package:crimson_noir/core/api/api_client.dart';
@@ -52,6 +51,14 @@ class _NotifyPlatform implements NotifyPlatform {
   Future<String?> launchRoute() async => '/slang';
   @override
   void onOpen(void Function(String route) f) {}
+  final List<Map<String, dynamic>> shown = [];
+  bool exact = true;
+  @override
+  Future<void> show(Map<String, dynamic> n) async => shown.add(n);
+  @override
+  Future<bool> exactAllowed() async => exact;
+  @override
+  Future<bool> requestExact() async => exact;
 }
 
 Map<String, dynamic> readJson(String path) => jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;

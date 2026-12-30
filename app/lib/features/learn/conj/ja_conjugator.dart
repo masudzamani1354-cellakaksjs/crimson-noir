@@ -68,7 +68,7 @@ class JaForm {
   @override
   String toString() => surface == kana ? surface : '$surface ($kana)';
   @override
-  bool operator ==(Object o) => o is JaForm && o.surface == surface && o.kana == kana;
+  bool operator ==(Object other) => other is JaForm && other.surface == surface && other.kana == kana;
   @override
   int get hashCode => Object.hash(surface, kana);
 }
@@ -403,7 +403,7 @@ class _Conj {
     final s = w.surface, r = w.reading;
     final ps = s.substring(0, s.length - 2), pk = r.substring(0, r.length - 2);
     final ws = s.endsWith('良い') ? '良' : 'よ';
-    return _P(ps + ws, '${pk}よ');
+    return _P(ps + ws, '$pkよ');
   }
 
   JaForm? _adj(String id) {

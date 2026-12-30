@@ -16,6 +16,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'romaji/romaji_engine.dart';
 import 'features/readings/mecari/mecari_static.dart';
 import 'features/readings/mecari/mecari_widgets.dart';
+import 'features/tour/first_run_tour.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,6 +31,8 @@ Future<void> main() async {
     // «کشوهای جدا»: which side (Persian speaker ↔ Japanese speaker) before the first frame
     registerBuiltInSideFeatures();
     await AppSideController.I.load(prefs);
+    // the first-run tour, once (not in the packaged-desktop smoke test, which expects Home)
+    FirstRunTour.restore(prefs, skip: DesktopSelfTest.enabled);
     SplashGate.introMode = prefs.getString('intro_mode') ?? 'full';
     SplashGate.introSound = prefs.getBool('intro_sound') ?? false;
   } catch (_) {}

@@ -26,9 +26,11 @@ String _contentBlob() {
   final b = StringBuffer();
   void walk(Object? j) {
     if (j is String) {
-      if (_fa.hasMatch(j)) b
+      if (_fa.hasMatch(j)) {
+        b
         ..write(j)
         ..write('\n');
+      }
     } else if (j is List) {
       for (final x in j) {
         walk(x);

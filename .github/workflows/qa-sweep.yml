@@ -13,6 +13,9 @@ on:
       taps:
         description: 'tap every button (1) or photos only (0)'
         default: '1'
+      only:
+        description: 'comma-separated routes to sweep (empty = every route)'
+        default: ''
 
 permissions:
   contents: write   # only for the ci/qa-* screenshot branch pushes
@@ -71,6 +74,7 @@ jobs:
       CN_QA_GROUP: ${{ matrix.group }}
       CN_QA_GROUPS: '4'
       CN_QA_TAPS: ${{ github.event.inputs.taps || '1' }}
+      CN_QA_ONLY: ${{ github.event.inputs.only || '' }}
       CN_QA_DIR: build/qa
     steps:
       - uses: actions/checkout@v4

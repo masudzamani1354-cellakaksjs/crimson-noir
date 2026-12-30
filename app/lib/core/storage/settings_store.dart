@@ -66,7 +66,7 @@ class SecureSecretStore implements SecretStore {
   }
 }
 
-/// Fallback for desktops without a keyring: <app support>/secrets/<key> (mode 600 on Linux).
+/// Fallback for desktops without a keyring: `<app support>/secrets/<key>` (mode 600 on Linux).
 class DesktopFileSecrets {
   static Future<File> _file(String key) async =>
       File(p.join((await getApplicationSupportDirectory()).path, 'secrets', key.replaceAll(RegExp(r'[^A-Za-z0-9_.-]'), '_')));

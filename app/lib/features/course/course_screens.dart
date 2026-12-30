@@ -9,11 +9,9 @@
 //   RemedialScreen — the personal mini-course for one cause, re-test with new items, other style when failed
 //   DialectScreen, MyLessonsScreen
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import '../../core/widgets/ja_text.dart';
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
@@ -42,6 +40,7 @@ import 'academy/idioms.dart';
 import 'academy/lesson_states.dart';
 import 'academy/real_task.dart';
 import 'academy/metro_map.dart';
+import 'academy/examples.dart' show examplePoolFor;
 
 /// Seeds: a new random order every session (answers are never in the same place twice in a row).
 int _seed() => DateTime.now().microsecondsSinceEpoch & 0x7fffffff;
@@ -278,7 +277,7 @@ class _Header extends StatelessWidget {
         const SizedBox(height: 6),
         LText(pack.intro, size: 13, color: CN.textDim, maxLines: 4),
         const SizedBox(height: 10),
-        ClipRRect(borderRadius: BorderRadius.circular(6), child: LinearProgressIndicator(value: total == 0 ? 0 : done / total, minHeight: 8, color: CN.primary, backgroundColor: CN.line)),
+        ClipRRect(borderRadius: BorderRadius.circular(6), child: CNProgress(value: total == 0 ? 0 : done / total, minHeight: 8, color: CN.primary, backgroundColor: CN.line)),
         const SizedBox(height: 6),
         Row(children: [
           Expanded(child: LText(ja ? 'レッスン $done / $total' : '${faDigitsAlways(done)} از ${faDigitsAlways(total)} درس', size: 12.5, color: CN.textDim)),
@@ -711,8 +710,15 @@ class _LessonScreenState extends State<LessonScreen> {
     Widget chip(String label, {required bool done, required bool open, VoidCallback? onTap, required String k}) => ActionChip(
           key: Key('stage-$k'),
           avatar: Icon(done ? Icons.check_circle_rounded : open ? Icons.play_circle_rounded : Icons.lock_rounded, size: 18, color: done ? CN.success : open ? CN.accent : CN.textFaint),
-          label: LText(label, size: 12.5, weight: FontWeight.w800, color: open || done ? null : CN.textFaint),
-          onPressed: open || done ? onTap : null,
+          label: LText(label, size: 12.5, weight: FontWeight.w800, color: open || done ? null : CN.textDim),
+          // a locked step stays readable (a disabled chip fades its label below 3:1) and says what opens it
+          onPressed: open || done
+              ? onTap
+              : () => showCnSnack(
+                    context,
+                    rubyBase(ja ? '前《まえ》のステップを終《お》えると開《ひら》きます。' : 'با تمام کردن مرحله‌ی قبل باز می‌شود.'),
+                    icon: Icons.lock_rounded,
+                  ),
         );
     return Container(
       key: const Key('lesson-stages'),
@@ -1497,19 +1503,8 @@ class _MoreExamples extends StatelessWidget {
   final CLesson lesson;
   final int maxAge;
 
-  static final Map<String, Future<ExamplePool>> _pools = {};
-
-  static Future<ExamplePool> _pool(CoursePack pack, int maxAge) => _pools.putIfAbsent('${pack.target}.$maxAge.${LearnPacks.revision.value}', () async {
-        ExamplePool ext;
-        try {
-          final raw = await rootBundle.loadString(pack.ja ? 'assets/content/grammar.json' : 'assets/content/fa_phrases.json');
-          final j = jsonDecode(raw) as Map<String, dynamic>;
-          ext = pack.ja ? ExamplePool.fromGrammar(j) : ExamplePool.fromPhrases(j);
-        } catch (_) {
-          ext = ExamplePool(const []);
-        }
-        return ExamplePool.merge([ext, ExamplePool.fromCourse(pack, maxAge: maxAge)]);
-      });
+  // one shared, cached pool (decoded off the UI thread) for lessons, notebook and reviews
+  static Future<ExamplePool> _pool(CoursePack pack, int maxAge) => examplePoolFor(pack, maxAge);
 
   @override
   Widget build(BuildContext context) {

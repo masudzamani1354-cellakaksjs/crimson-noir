@@ -346,7 +346,7 @@ class _HubCard extends StatelessWidget {
             ],
           ]),
         ),
-        if (sample != null) SpeakButton(request: sample!, size: 38, tooltip: tr('شنیدن نمونه', '見本を聞く')) else Icon(isJaSide ? Icons.chevron_right_rounded : Icons.chevron_left_rounded, color: CN.textDim),
+        if (sample != null) SpeakButton(request: sample!, size: 38, tooltip: tr('شنیدن نمونه', '見本を聞く')) else Icon(forwardChevron, color: CN.textDim),
       ]),
     ),
   );

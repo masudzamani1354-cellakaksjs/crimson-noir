@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -14,8 +15,16 @@ class InkBackground extends StatefulWidget {
   State<InkBackground> createState() => _InkBackgroundState();
 }
 
-class _InkBackgroundState extends State<InkBackground> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 28));
+class _InkBackgroundState extends State<InkBackground> {
+  // The drift is slow (one cycle = 28 s), so it is drawn at ~30 frames a second from a timer instead of on every
+  // vsync: on a 90/120 Hz phone that is a third to a quarter of the GPU work for the same look, and no frame is
+  // scheduled in between. Paused while the page is covered (TickerMode off), under reduced motion and with
+  // «حرکت‌های تزئینی» off.
+  static const _cycleMs = 28000;
+  static const _frame = Duration(milliseconds: 33);
+  final ValueNotifier<double> _t = ValueNotifier(0);
+  final Stopwatch _clock = Stopwatch();
+  Timer? _timer;
   late final List<_Mote> _motes;
 
   @override
@@ -28,11 +37,17 @@ class _InkBackgroundState extends State<InkBackground> with SingleTickerProvider
     );
   }
 
-  bool get _run => widget.enabled && !CN.reduceMotion(context);
+  bool get _run => widget.enabled && !CN.reduceMotion(context) && TickerMode.valuesOf(context).enabled;
 
   void _sync() {
-    if (_run && !_c.isAnimating) _c.repeat();
-    if (!_run && _c.isAnimating) _c.stop();
+    if (_run && _timer == null) {
+      _clock.start();
+      _timer = Timer.periodic(_frame, (_) => _t.value = (_clock.elapsedMilliseconds % _cycleMs) / _cycleMs);
+    } else if (!_run && _timer != null) {
+      _timer!.cancel();
+      _timer = null;
+      _clock.stop();
+    }
   }
 
   @override
@@ -49,7 +64,8 @@ class _InkBackgroundState extends State<InkBackground> with SingleTickerProvider
 
   @override
   void dispose() {
-    _c.dispose();
+    _timer?.cancel();
+    _t.dispose();
     super.dispose();
   }
 
@@ -59,9 +75,9 @@ class _InkBackgroundState extends State<InkBackground> with SingleTickerProvider
       fit: StackFit.expand,
       children: [
         RepaintBoundary(
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (_, _) => CustomPaint(painter: _InkPainter(_c.value, _motes)),
+          child: ValueListenableBuilder<double>(
+            valueListenable: _t,
+            builder: (_, t, _) => CustomPaint(painter: _InkPainter(t, _motes)),
           ),
         ),
         if (widget.child != null) widget.child!,
@@ -81,6 +97,21 @@ class _InkPainter extends CustomPainter {
   final List<_Mote> motes;
 
   static const _kana = ['あ', 'カ', '夜', '紅', 'の', '書', 'ン', '道'];
+  static Color? _glyphColor;
+  static final Map<int, TextPainter> _glyphCache = {};
+  static const _steps = 12;
+
+  static TextPainter _glyph(int i, double opacity, Color c) {
+    if (_glyphColor != c) {
+      _glyphCache.clear();
+      _glyphColor = c;
+    }
+    final step = (opacity / 0.07 * _steps).round().clamp(0, _steps);
+    return _glyphCache.putIfAbsent(i * 100 + step, () => TextPainter(
+          text: TextSpan(text: _kana[i], style: TextStyle(fontFamily: CN.jaFont, fontSize: 34 + (i % 3) * 14.0, color: c.withValues(alpha: step / _steps * 0.07))),
+          textDirection: TextDirection.ltr,
+        )..layout());
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -106,41 +137,26 @@ class _InkPainter extends CustomPainter {
     blob(0.1 + 0.07 * math.cos(a * 0.8), 0.55 + 0.08 * math.sin(a), 0.6, 0.10);
     blob(0.6 + 0.1 * math.sin(a * 0.6 + 1), 0.95 + 0.04 * math.cos(a * 1.1), 0.7, 0.12);
 
-    // gold motes rising
+    // gold motes rising (plain circles: a blur mask per mote cost more than the whole rest of the frame)
+    final mote = Paint();
     for (final m in motes) {
       final y = (m.y - t * m.speed) % 1.0;
       final x = m.x + 0.015 * math.sin(a * 2 + m.phase * 6);
       final twinkle = 0.25 + 0.75 * ((math.sin(a * 3 + m.phase * 10) + 1) / 2);
-      canvas.drawCircle(
-        Offset(x * size.width, y * size.height),
-        m.r,
-        Paint()
-          ..color = CN.accent.withValues(alpha: 0.35 * twinkle)
-          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.2),
-      );
+      mote.color = CN.accent.withValues(alpha: 0.30 * twinkle);
+      canvas.drawCircle(Offset(x * size.width, y * size.height), m.r, mote);
     }
 
-    // faint floating glyphs
+    // faint floating glyphs: laid out once per colour and fade step (not 8 text layouts every frame, no layers)
     for (var i = 0; i < _kana.length; i++) {
       final ph = i / _kana.length;
       final y = (1.1 - ((t * 0.5 + ph) % 1.0) * 1.2);
       final x = 0.08 + (i * 0.37 % 0.84);
-      final opacity = 0.035 + 0.03 * math.sin(a + i);
-      final tp = TextPainter(
-        text: TextSpan(
-          text: _kana[i],
-          style: TextStyle(
-            fontFamily: CN.jaFont,
-            fontSize: 34 + (i % 3) * 14.0,
-            color: CN.text.withValues(alpha: opacity.clamp(0, 1)),
-          ),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout();
+      final opacity = (0.035 + 0.03 * math.sin(a + i)).clamp(0.0, 1.0);
       canvas.save();
       canvas.translate(x * size.width, y * size.height);
       canvas.rotate(0.15 * math.sin(a + i));
-      tp.paint(canvas, Offset.zero);
+      _glyph(i, opacity, CN.text).paint(canvas, Offset.zero);
       canvas.restore();
     }
 

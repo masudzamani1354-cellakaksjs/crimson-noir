@@ -13,6 +13,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/server_banner.dart';
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/ruby_label.dart';
+import '../settings/side_picker.dart' show SideSettingsTile;
 
 enum Overall { ok, degraded, down, unknown }
 
@@ -166,6 +167,16 @@ class _ReportsScreenState extends State<ReportsScreen> {
                       : const Icon(Icons.bolt_rounded),
                   label: Text(_c.running ? tr('در حال آزمایش…', 'テスト中…') : tr('آزمایش اکنون', '今テストする')),
                 ).stagger(i++),
+                const SizedBox(height: 16),
+                // «زبان من / わたしの言葉»: the side can also be changed from here (user request, item 69) — the same
+                // picker as Settings, so the two sides stay separate everywhere else
+                Material(
+                  key: const Key('reports-side'),
+                  color: CN.surface,
+                  clipBehavior: Clip.antiAlias,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: CN.line)),
+                  child: const Padding(padding: EdgeInsets.symmetric(horizontal: 4), child: SideSettingsTile()),
+                ).stagger(i++),
                 const SizedBox(height: 20),
                 if (_c.health != null) ...[
                   _QuotaCard(h: _c.health!).stagger(i++),
@@ -254,7 +265,7 @@ class _StatusOrb extends StatelessWidget {
                     )
                     .animate(onPlay: (c) => c.repeat(), delay: (k * 900).ms)
                     .scaleXY(begin: 0.7, end: 1.15, duration: 1800.ms, curve: Curves.easeOut)
-                    .fadeOut(duration: 1800.ms),
+                    .fadeOut(duration: 1800.ms).isolated(),
               AnimatedContainer(
                 duration: CN.slow,
                 width: 120,
@@ -266,7 +277,7 @@ class _StatusOrb extends StatelessWidget {
                   boxShadow: [BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 40, spreadRadius: 2)],
                 ),
                 child: running
-                    ? Icon(Icons.sync_rounded, size: 52, color: CN.text).animate(onPlay: (c) => c.repeat()).rotate(duration: 1200.ms)
+                    ? Icon(Icons.sync_rounded, size: 52, color: CN.text).animate(onPlay: (c) => c.repeat()).rotate(duration: 1200.ms).isolated()
                     : Icon(
                         icon,
                         size: 58,
@@ -405,7 +416,7 @@ class _QuotaCard extends StatelessWidget {
                 child: Text(tr('مصرف امروز', '今日の使用量'), style: TextStyle(fontWeight: FontWeight.w800)),
               ),
               Text(
-                limit == null ? tr('${faDigits(used)} درخواست', '${used} 回') : tr('${faDigits(used)} از ~${faDigits(limit)}', '${used} / 約 ${limit}'),
+                limit == null ? tr('${faDigits(used)} درخواست', '$used 回') : tr('${faDigits(used)} از ~${faDigits(limit)}', '$used / 約 $limit'),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ],
@@ -448,7 +459,7 @@ class _AnimatedBar extends StatelessWidget {
     curve: Curves.easeOutCubic,
     builder: (_, v, _) => ClipRRect(
       borderRadius: BorderRadius.circular(6),
-      child: LinearProgressIndicator(value: v, minHeight: 8, color: color, backgroundColor: CN.bg),
+      child: CNProgress(value: v, minHeight: 8, color: color, backgroundColor: CN.bg),
     ),
   );
 }

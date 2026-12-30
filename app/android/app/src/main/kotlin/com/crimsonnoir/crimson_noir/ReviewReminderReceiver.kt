@@ -11,10 +11,10 @@ import android.content.Intent
 import android.os.Build
 
 /**
- * Flashcard review reminder (lib/features/learn/review_reminder.dart). No new permission: the app declares no
- * POST_NOTIFICATIONS, so on Android 13+ this posts only if the user already allowed the app's notifications in the
- * system settings; [enabled] lets Dart skip scheduling otherwise. The alarm is inexact (AlarmManager.set), which
- * needs no exact-alarm permission.
+ * Flashcard review reminder (lib/features/study/review_reminder.dart): «N cards due» when the next SRS card falls
+ * due. Posts only when the app's notifications are allowed ([enabled]; the notifications screen asks for
+ * POST_NOTIFICATIONS on Android 13+). Exact alarm when allowed, else the Doze-safe inexact fallback
+ * (SectionNotify.armAt). Tapping opens the review (/study).
  */
 class ReviewReminderReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -22,12 +22,16 @@ class ReviewReminderReceiver : BroadcastReceiver() {
         if (!nm.areNotificationsEnabled()) return
         val title = intent.getStringExtra("title") ?: return
         val body = intent.getStringExtra("body") ?: ""
+        val channelName = intent.getStringExtra("channel") ?: "Crimson Noir"
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, "مرور واژه‌ها", NotificationManager.IMPORTANCE_DEFAULT))
+            nm.createNotificationChannel(NotificationChannel(CHANNEL, channelName, NotificationManager.IMPORTANCE_DEFAULT))
         }
+        // tapping opens the flashcard review (same route handling as the section notifications)
         val open = PendingIntent.getActivity(
             context, 0,
-            Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
+            Intent(context, MainActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(SectionNotify.EXTRA_ROUTE, intent.getStringExtra("route") ?: "/study"),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
         )
         val b = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) Notification.Builder(context, CHANNEL) else @Suppress("DEPRECATION") Notification.Builder(context)
@@ -42,16 +46,17 @@ class ReviewReminderReceiver : BroadcastReceiver() {
         fun enabled(context: Context): Boolean =
             (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).areNotificationsEnabled()
 
-        private fun pending(context: Context, title: String?, body: String?): PendingIntent {
+        private fun pending(context: Context, title: String?, body: String?, channel: String? = null, route: String? = null): PendingIntent {
             val i = Intent(context, ReviewReminderReceiver::class.java)
             if (title != null) i.putExtra("title", title)
             if (body != null) i.putExtra("body", body)
+            if (channel != null) i.putExtra("channel", channel)
+            if (route != null) i.putExtra("route", route)
             return PendingIntent.getBroadcast(context, ID, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         }
 
-        fun schedule(context: Context, at: Long, title: String, body: String) {
-            val am = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-            am.set(AlarmManager.RTC_WAKEUP, at, pending(context, title, body))
+        fun schedule(context: Context, at: Long, title: String, body: String, channel: String? = null, route: String? = null) {
+            SectionNotify.armAt(context, at, pending(context, title, body, channel, route))
         }
 
         fun cancel(context: Context) {

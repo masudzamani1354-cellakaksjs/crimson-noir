@@ -75,7 +75,7 @@ class CultureScreen extends StatelessWidget {
                   subtitle: t['compare_fa'] as String,
                   badge: NewBadge(item: t),
                   onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CultureTopicScreen(topic: t))),
-                ).stagger((i - 2) % 12);
+                ).stagger(i - 2);
               },
             );
           },
@@ -190,7 +190,7 @@ class CultureScreenJa extends StatelessWidget {
                     title: t['title_ja'] as String,
                     badge: NewBadge(item: t, ja: true),
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => CultureTopicScreenJa(topic: t))),
-                  ).stagger((i - 1) % 12);
+                  ).stagger(i - 1);
                 },
               );
             },
@@ -340,7 +340,7 @@ List<(Map<String, dynamic>, Map<String, dynamic>)> encyBeliefs(Map<String, dynam
     ];
 
 class EncyBeliefsHeader extends StatelessWidget {
-  const EncyBeliefsHeader({required this.ja});
+  const EncyBeliefsHeader({super.key, required this.ja});
   final bool ja;
   @override
   Widget build(BuildContext context) => Container(
@@ -407,7 +407,7 @@ class EncyBeliefList extends StatelessWidget {
               : const GoldNote(text: 'اینجا «باورهای مردم» است، نه واقعیتِ علمی. برچسبِ رنگی می‌گوید علم درباره‌اش چه می‌داند.', icon: Icons.auto_awesome_rounded);
         }
         final (e, b) = bs[i - 1];
-        return BeliefCard(belief: b, pack: pack, ja: ja, entryName: (ja ? e['name_ja'] : e['name_fa']) as String).stagger((i - 1) % 12);
+        return BeliefCard(belief: b, pack: pack, ja: ja, entryName: (ja ? e['name_ja'] : e['name_fa']) as String).stagger(i - 1);
       },
     );
   }

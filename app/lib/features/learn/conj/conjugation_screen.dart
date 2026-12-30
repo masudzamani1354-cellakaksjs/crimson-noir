@@ -231,7 +231,7 @@ class _Lessons extends StatelessWidget {
               subtitle: ls[i]['text'] as String,
               badge: NewBadge(item: ls[i]),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => _LessonScreen(l: ls[i]))),
-            ).stagger(i % 12),
+            ).stagger(i),
           );
         },
       );

@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import '../../app/theme.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/speak.dart';
+import '../../core/mode/app_side.dart';
 import '../../core/models/models.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
@@ -234,10 +235,10 @@ class _HandCopyState extends State<HandCopy> {
       const SizedBox(height: 6),
       // a Wrap, not a Row: on a narrow phone the four controls wrap instead of overflowing
       Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, spacing: 4, runSpacing: 4, children: [
-        IconButton(tooltip: 'قبلی', onPressed: _i > 0 ? () => _go(-1) : null, icon: const Icon(Icons.chevron_right_rounded)),
+        IconButton(tooltip: 'قبلی', onPressed: _i > 0 ? () => _go(-1) : null, icon: Icon(backChevron)), // mirrors to › in RTL
         FilledButton(key: const Key('hc-check'), onPressed: t != null && _strokes.isNotEmpty ? _check : null, child: const Text('بررسی این نویسه')),
         TextButton(onPressed: () => setState(() => _strokes = []), child: const Text('پاک کردن')),
-        IconButton(tooltip: 'بعدی', onPressed: _i < _chars.length - 1 ? () => _go(1) : null, icon: const Icon(Icons.chevron_left_rounded)),
+        IconButton(tooltip: 'بعدی', onPressed: _i < _chars.length - 1 ? () => _go(1) : null, icon: Icon(forwardChevron)), // mirrors to ‹ in RTL
       ]),
       if (r != null)
         Text(r.passed ? 'درست: ${_faN(r.score)}٪' : 'نادرست (${_faN(r.score)}٪) — شکل «${_chars[_i]}» درست کشیده نشده است.',

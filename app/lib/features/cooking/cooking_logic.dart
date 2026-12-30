@@ -201,7 +201,7 @@ class CookingFavs {
     s.contains(id) ? s.remove(id) : s.add(id);
     v.value = s;
     try {
-      (await SharedPreferences.getInstance()).setStringList(_key(ja), s.toList()..sort());
+      await (await SharedPreferences.getInstance()).setStringList(_key(ja), s.toList()..sort());
     } catch (_) {}
   }
 

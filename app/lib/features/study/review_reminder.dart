@@ -1,8 +1,8 @@
-// Review reminders WITHOUT asking for any new permission: on Android the app only checks whether the system already
-// lets it post notifications (NotificationManager.areNotificationsEnabled — false on Android 13+ unless the user
-// granted it some other way, because the app declares no POST_NOTIFICATIONS permission) and, only then, sets one
-// inexact alarm (AlarmManager.set, no exact-alarm permission) that posts «N کارت برای مرور». Desktop: no
-// notifications; the due count shows in the app. Turned off in the flashcard settings.
+// Review reminders («N cards due»): when the app goes to the background and the system allows this app's
+// notifications (the notifications screen asks for POST_NOTIFICATIONS on Android 13+), one alarm is set for when the
+// next card falls due (exact when allowed, else the Doze-safe fallback — SectionNotify.kt armAt); tapping opens the
+// review (/study). Desktop: no notifications; the due count shows in the app. The switch is shared by the flashcard
+// settings and the notifications screen («مرور کارت‌ها» / 「復習カード」).
 import 'dart:async';
 import 'dart:io';
 
@@ -69,7 +69,9 @@ class ReviewReminder with WidgetsBindingObserver {
       await _ch.invokeMethod('schedule', {
         'at': at.millisecondsSinceEpoch,
         'title': ja ? '復習の時間です' : tr('وقت مرور واژه‌ها', '単語の復習の時間です'),
-        'body': ja ? '$n 枚のカードが復習を待っています' : tr('${_fa(n)} کارت منتظر مرور است', '${n} 枚のカードが復習を待っています'),
+        'body': ja ? '$n 枚のカードが復習を待っています' : tr('${_fa(n)} کارت منتظر مرور است', '$n 枚のカードが復習を待っています'),
+        'channel': ja ? '復習カード' : 'مرور کارت‌ها',
+        'route': '/study',
       });
     } catch (_) {}
   }

@@ -101,6 +101,21 @@ const List<SideFeature> builtInSideFeatures = [
     glyphJa: 'خ',
     places: _homeAcademy,
   ),
+  // «ادبی» / 「ことわざと文学」: proverbs, four-kanji idioms, kinaye and slang of the learned language in one place,
+  // with usage rules and an example of the day (features/literature). One screen, following the side.
+  SideFeature(
+    id: 'literature',
+    sides: _both,
+    route: '/literature',
+    titleFa: 'ادبی',
+    subtitleFa: 'ضرب‌المثل، چهارکانجی و کنایه‌ی ژاپنی با قاعده‌ی کاربرد',
+    titleJa: 'ことわざと文学《ぶんがく》',
+    subtitleJa: 'ことわざ・慣用句《かんようく》・古典《こてん》の言葉《ことば》と使い方',
+    glyphFa: '文',
+    glyphJa: 'ادب',
+    places: _homeAcademy,
+    isNew: true,
+  ),
   SideFeature(
     id: 'kinaye',
     sides: _both,

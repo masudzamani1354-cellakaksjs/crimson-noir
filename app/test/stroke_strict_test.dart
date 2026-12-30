@@ -2,7 +2,6 @@
 // stroke's path vs its KanjiVG stroke: DTW, Fréchet, Hausdorff, start/end, position, length, angle, and the
 // whole drawing's coverage); ORDER is lenient (wrong order = a note, not a fail).
 import 'dart:math' as math;
-import 'dart:ui';
 
 import 'package:crimson_noir/features/academy/stroke_engine.dart';
 import 'package:crimson_noir/features/dictionary/dict_db.dart';

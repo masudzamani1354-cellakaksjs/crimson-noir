@@ -21,6 +21,7 @@ import 'package:crimson_noir/app/router.dart';
 import 'package:crimson_noir/app/splash_screen.dart';
 import 'package:crimson_noir/app/themes/registry.dart';
 import 'package:crimson_noir/app/themes/theme_controller.dart';
+import 'package:crimson_noir/core/mode/app_side.dart';
 import 'package:crimson_noir/core/storage/settings_store.dart';
 import 'package:crimson_noir/main.dart' as app;
 import 'package:flutter/material.dart';
@@ -271,6 +272,7 @@ void main() {
   testWidgets('perf tour', (t) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('hasSelectedTheme', true);
+    await prefs.setBool('tour.done.v1', true); // the first-run tour has its own test (tour_test.dart)
     await prefs.setString('intro_mode', 'full'); // the full intro is measured as its own segment
     await prefs.setString('base_url', Platform.environment['CN_BASE_URL'] ?? _serverUrl);
     const token = String.fromEnvironment('CN_ACCESS_TOKEN');
@@ -451,15 +453,29 @@ void main() {
       '/splash', '/', '/translator', '/academy', '/academy/hiragana', '/academy/katakana', '/academy/kanji',
       '/academy/practice', '/dictionary', '/conversation', '/grammar', '/phrasebook', '/dialogues', '/settings',
     };
+    // Each route is measured on the side it belongs to: a Japanese-side route opened on the Persian side is sent
+    // back to Home by the router, so until 2026-12-31 every /ja/... row measured Home's ink background instead.
     final rest = [for (final p in _allPaths()) if (!done.contains(p)) p];
+    final fa = [for (final p in rest) if (SideFeatures.allowed(p, AppSide.fa)) p];
+    final ja = [for (final p in rest) if (!SideFeatures.allowed(p, AppSide.fa) && SideFeatures.allowed(p, AppSide.ja)) p];
     meta['generic_routes'] = rest;
-    for (final loc in rest) {
-      await _seg(t, 'screen ${loc.substring(1)}', () async {
-        await _go(t, '/', settleMs: 400);
-        await _go(t, loc, settleMs: 1800);
-        await _scroll(t, flings: 2);
-      });
+    meta['generic_routes_ja_side'] = ja;
+    Future<void> visit(String loc, String label) => _seg(t, label, () async {
+          await _go(t, '/', settleMs: 400);
+          await _go(t, loc, settleMs: 1800);
+          await _scroll(t, flings: 2);
+        });
+    for (final loc in fa) {
+      await visit(loc, 'screen ${loc.substring(1)}');
     }
+    final before = AppSideController.I.value;
+    await AppSideController.I.set(AppSide.ja, chosen: false);
+    await _go(t, '/', settleMs: 1200);
+    await visit('/translator', 'screen ja-side translator');
+    for (final loc in ja) {
+      await visit(loc, 'screen ${loc.substring(1)}');
+    }
+    await AppSideController.I.set(before, chosen: false);
     await _go(t, '/');
     await _wait(t, 1500); // last timing batch
 

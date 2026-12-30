@@ -14,6 +14,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/sqlite3.dart';
 import '../../core/mode/app_side.dart';
+import '../../core/notify/section_notify.dart';
 
 /// Answer grades (the four buttons). Values are SM-2 quality scores.
 enum SrsGrade { again, hard, good, easy }
@@ -275,6 +276,7 @@ CREATE TABLE IF NOT EXISTS daily(day TEXT PRIMARY KEY, n INTEGER NOT NULL DEFAUL
         [res.state.ease, res.state.intervalDays, res.state.reps, res.state.lapses, res.due.millisecondsSinceEpoch, _now, id]);
     _db.execute('INSERT INTO daily(day, n) VALUES(?, 1) ON CONFLICT(day) DO UPDATE SET n = n + 1', [dayKey(clock())]);
     notifyListeners();
+    SectionNotify.I.markStudied(AppSideController.I.value).ignore(); // studied today (streak reminder stays quiet)
     return byId(id)!;
   }
 

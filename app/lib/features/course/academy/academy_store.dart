@@ -10,12 +10,15 @@
 //   quest      — the daily 5-minute quest per day
 //   game       — each game's own best result (compete only with yourself)
 // Settings (goal minutes, badges on/off) are in shared preferences.
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqlite3/sqlite3.dart';
 
 import '../../../core/mode/app_side.dart';
+import '../../../core/notify/section_notify.dart';
 
 /// Leitner-style spacing in days for box 0..7 (box 0 = due now).
 const List<int> kMemoryDays = [0, 1, 2, 4, 7, 15, 30, 60];
@@ -283,6 +286,7 @@ CREATE TABLE IF NOT EXISTS game(side TEXT NOT NULL, game TEXT NOT NULL, best INT
     if (hasXp(side, reason)) return 0;
     _db.execute('INSERT OR IGNORE INTO xp(side, day, pts, reason, at) VALUES(?,?,?,?,?)', [_s(side), dayKey(clock()), pts, reason, _now]);
     _changed();
+    unawaited(SectionNotify.I.markStudied(side)); // studied today: the streak reminder stays quiet
     return pts;
   }
 
@@ -314,6 +318,8 @@ CREATE TABLE IF NOT EXISTS game(side TEXT NOT NULL, game TEXT NOT NULL, best INT
   void markQuest(AppSide side, {required int words}) {
     _db.execute('INSERT INTO quest(side, day, done, words, at) VALUES(?,?,1,?,?) ON CONFLICT(side, day) DO UPDATE SET done = 1, words = excluded.words, at = excluded.at', [_s(side), dayKey(clock()), words, _now]);
     _changed();
+    unawaited(SectionNotify.I.markDone(side, 'quest')); // today's quest reminder is skipped
+    unawaited(SectionNotify.I.markStudied(side));
   }
 
   bool questDoneToday(AppSide side) => _db.select('SELECT 1 FROM quest WHERE side = ? AND day = ? AND done = 1', [_s(side), dayKey(clock())]).isNotEmpty;

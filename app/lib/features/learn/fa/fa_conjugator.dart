@@ -35,7 +35,7 @@ class FaForm {
   static const empty = FaForm('', '');
   bool get isEmpty => fa.isEmpty;
   @override
-  bool operator ==(Object o) => o is FaForm && o.fa == fa && o.tr == tr;
+  bool operator ==(Object other) => other is FaForm && other.fa == fa && other.tr == tr;
   @override
   int get hashCode => Object.hash(fa, tr);
   @override
@@ -167,8 +167,8 @@ class FaConjugator {
     final s = stem.fa;
     // before the glide y, the subjunctive ب is pronounced bi (biyâ), the negative ن na (nayâmad)
     final ty = tr == 'be' ? 'biy' : '${tr}y';
-    if (s.startsWith('آ')) return _S('${fa}یا${s.substring(1)}', ty + stem.tr);
-    if (s.startsWith('ا')) return _S('${fa}ی${s.substring(1)}', ty + stem.tr);
+    if (s.startsWith('آ')) return _S('$faیا${s.substring(1)}', ty + stem.tr);
+    if (s.startsWith('ا')) return _S('$faی${s.substring(1)}', ty + stem.tr);
     return _S(fa + s, tr + stem.tr);
   }
 
@@ -181,11 +181,11 @@ class FaConjugator {
     return s == null ? FaForm.empty : FaForm(s.fa, s.tr);
   }
 
-  _S _mi(_S x) => _S('می${_zwnj}${x.fa}', 'mi-${x.tr}');
-  _S _nemi(_S x) => _S('نمی${_zwnj}${x.fa}', 'nemi-${x.tr}');
+  _S _mi(_S x) => _S('می$_zwnj${x.fa}', 'mi-${x.tr}');
+  _S _nemi(_S x) => _S('نمی$_zwnj${x.fa}', 'nemi-${x.tr}');
   _S get _part => _S('${_pst.fa}ه', '${_pst.tr}e');
 
-  static const _hastPerf = [('${_zwnj}ام', '-am'), ('${_zwnj}ای', '-i'), (' است', ' ast'), ('${_zwnj}ایم', '-im'), ('${_zwnj}اید', '-id'), ('${_zwnj}اند', '-and')];
+  static const _hastPerf = [('$_zwnjام', '-am'), ('$_zwnjای', '-i'), (' است', ' ast'), ('$_zwnjایم', '-im'), ('$_zwnjاید', '-id'), ('$_zwnjاند', '-and')];
   static const _dar = [('دارم', 'dâram'), ('داری', 'dâri'), ('دارد', 'dârad'), ('داریم', 'dârim'), ('دارید', 'dârid'), ('دارند', 'dârand')];
   static const _dashtam = [('داشتم', 'dâštam'), ('داشتی', 'dâšti'), ('داشت', 'dâšt'), ('داشتیم', 'dâštim'), ('داشتید', 'dâštid'), ('داشتند', 'dâštand')];
   static const _budam = [('بودم', 'budam'), ('بودی', 'budi'), ('بود', 'bud'), ('بودیم', 'budim'), ('بودید', 'budid'), ('بودند', 'budand')];

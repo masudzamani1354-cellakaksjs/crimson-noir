@@ -134,6 +134,7 @@ final cases = <Case>[
   Case('download packs', (_) => '/packs'),
   Case('setup sheet', (_) => '/settings', open: (t, _) async {
     final b = find.text('راه‌اندازی یک‌باره');
+    await _scrollTo(t, b);
     await t.ensureVisible(b.first);
     await frames(t, 4);
     await t.tap(b.first);
@@ -141,6 +142,7 @@ final cases = <Case>[
   }, expectTexts: ['کلید Gemini API']),
   Case('setup sheet: both fields empty', (_) => '/settings', open: (t, _) async {
     final b = find.text('راه‌اندازی یک‌باره');
+    await _scrollTo(t, b);
     await t.ensureVisible(b.first);
     await frames(t, 4);
     await t.tap(b.first);
@@ -312,5 +314,14 @@ void main() {
         expect(problems, isEmpty, reason: '${c.name}:\n${problems.toSet().join('\n')}');
       });
     }
+  }
+}
+
+/// Settings is a lazy list: rows far below the fold are not built until scrolled to.
+Future<void> _scrollTo(WidgetTester t, Finder f) async {
+  final v = find.byWidgetPredicate((w) => w is Scrollable && w.axisDirection == AxisDirection.down);
+  for (var i = 0; i < 40 && f.evaluate().isEmpty && v.evaluate().isNotEmpty; i++) {
+    await t.drag(v.first, const Offset(0, -250), warnIfMissed: false);
+    await t.pump(const Duration(milliseconds: 100));
   }
 }

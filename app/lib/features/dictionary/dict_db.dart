@@ -267,7 +267,7 @@ class DictDb {
 
   /// Closes the connection (background search connections).
   void close() {
-    _db?.dispose();
+    _db?.close();
     _db = null;
   }
 

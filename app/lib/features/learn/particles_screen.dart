@@ -143,7 +143,7 @@ class _Contrasts extends StatelessWidget {
             Text(c['text'] as String, style: TextStyle(fontSize: 14, color: CN.text, height: 1.6)),
             for (final e in maps(c['ex'])) LearnExample(e, jaSize: 17),
           ]),
-        ).stagger(i % 12);
+        ).stagger(i);
       },
     );
   }
@@ -163,7 +163,7 @@ class _Mistakes extends StatelessWidget {
           return const Padding(padding: EdgeInsets.only(bottom: 10), child: WarnNote(text: 'این‌ها اشتباه‌هایی است که فارسی‌زبان‌ها زیاد می‌کنند، چون فارسی کار را جور دیگری انجام می‌دهد.'));
         }
         final m = ms[i - 1];
-        return LearnTile(title: m['title'] as String, subtitle: m['text'] as String, trailing: Icon(Icons.lightbulb_outline_rounded, color: CN.accent)).stagger(i % 12);
+        return LearnTile(title: m['title'] as String, subtitle: m['text'] as String, trailing: Icon(Icons.lightbulb_outline_rounded, color: CN.accent)).stagger(i);
       },
     );
   }

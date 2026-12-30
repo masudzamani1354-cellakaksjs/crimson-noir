@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../tour/first_run_tour.dart';
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ruby_label.dart';
@@ -124,7 +125,7 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
                       : () async {
                           await AppSideController.I.set(_pick!);
                           if (!context.mounted) return;
-                          context.go(ThemeController.I.hasSelectedTheme ? '/' : '/theme-setup');
+                          context.go(ThemeController.I.hasSelectedTheme ? FirstRunTour.home() : '/theme-setup');
                         },
                   child: BidiText(switch (_pick) { AppSide.ja => 'はじめる', AppSide.fa => 'شروع', null => 'شروع / はじめる' }, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 ),
@@ -154,13 +155,12 @@ class SideSettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final side = AppSide.of(context);
     return ListTile(
       key: const Key('settings-side'),
       leading: Icon(Icons.translate_rounded, color: CN.accentText),
       title: RubyLabel(tr('زبان من', 'わたしの言葉《ことば》')),
       subtitle: RubyLabel(tr('فارسی‌زبان — ژاپنی یاد می‌گیرم', '日本語《にほんご》 — ペルシア語《ご》を学《まな》ぶ')),
-      trailing: Icon(side == AppSide.ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded),
+      trailing: Icon(forwardChevron),
       onTap: () => showSidePickerSheet(context),
     );
   }

@@ -61,7 +61,7 @@ INSERT INTO form VALUES(1467640,0,0,'猫',NULL,'ichi1',NULL,NULL),(1467640,1,0,'
     ins.execute(withFa ? [id, ord, pos, en, fa] : [id, ord, pos, en]);
     if (fa != null) byEntry.putIfAbsent(id, () => []).add(fa);
   }
-  ins.dispose();
+  ins.close();
   if (withFa) {
     // what build_dict.py stores: the lines joined with « ؛ », normalised like normalizePersian (ZWNJ -> space,
     // no harakat)
@@ -70,7 +70,7 @@ INSERT INTO form VALUES(1467640,0,0,'猫',NULL,'ichi1',NULL,NULL),(1467640,1,0,'
       db.execute('INSERT INTO fa_gloss VALUES(?,?)', [key, norm]);
     }
   }
-  db.dispose();
+  db.close();
   return path;
 }
 

@@ -88,7 +88,7 @@ class MetroLineHeader extends StatelessWidget {
           LText(fa ? '${faDigitsAlways(done)}/${faDigitsAlways(total)}' : '$done/$total', size: 12.5, color: CN.textDim),
         ]),
         const SizedBox(height: 8),
-        ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: total == 0 ? 0 : done / total, minHeight: 6, color: c, backgroundColor: CN.line)),
+        ClipRRect(borderRadius: BorderRadius.circular(4), child: CNProgress(value: total == 0 ? 0 : done / total, minHeight: 6, color: c, backgroundColor: CN.line)),
         if (level.desc.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: LText(level.desc, size: 12, color: CN.textDim, maxLines: 3)),
       ]),
     );
@@ -260,14 +260,78 @@ class _Marker extends StatelessWidget {
           : Container(width: 12, height: 12, decoration: const BoxDecoration(color: MetroColors.sign, shape: BoxShape.circle), child: null),
     );
     if (!current) return marker;
-    // "you are here": a static outer ring (no looping animation, so reduced motion and slow phones are fine)
-    return Container(
-      key: const Key('station-current'),
-      padding: const EdgeInsets.all(0),
-      decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: color.withValues(alpha: 0.55), blurRadius: 10, spreadRadius: 2)]),
-      child: marker,
+    // "you are here": a glow plus a few rings radiating out when the map appears (then it rests, so it never runs
+    // forever, costs nothing while idle, and is off under reduced motion)
+    return _StationPulse(
+      color: color,
+      child: Container(
+        key: const Key('station-current'),
+        padding: const EdgeInsets.all(0),
+        decoration: BoxDecoration(shape: BoxShape.circle, boxShadow: [BoxShadow(color: color.withValues(alpha: 0.55), blurRadius: 10, spreadRadius: 2)]),
+        child: marker,
+      ),
     );
   }
+}
+
+class _StationPulse extends StatefulWidget {
+  const _StationPulse({required this.color, required this.child});
+  final Color color;
+  final Widget child;
+  @override
+  State<_StationPulse> createState() => _StationPulseState();
+}
+
+class _StationPulseState extends State<_StationPulse> with SingleTickerProviderStateMixin {
+  static const _rings = 3;
+  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 1600));
+  bool _started = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_started && !CN.reduceMotion(context)) {
+      _started = true;
+      _c.repeat(count: _rings);
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+        painter: _PulsePainter(_c, widget.color),
+        child: widget.child,
+      );
+}
+
+class _PulsePainter extends CustomPainter {
+  _PulsePainter(this.a, this.color) : super(repaint: a);
+  final Animation<double> a;
+  final Color color;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = a.value;
+    if (t <= 0 || t >= 1 || a.status == AnimationStatus.completed) return;
+    final c = size.center(Offset.zero);
+    final r0 = size.shortestSide / 2;
+    final e = CNMotion.standard.transform(t);
+    canvas.drawCircle(
+      c,
+      r0 + 12 * e,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3 * (1 - e) + 0.5
+        ..color = color.withValues(alpha: 0.6 * (1 - e)),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_PulsePainter o) => o.color != color || o.a != a;
 }
 
 /// The whole network at a glance (top of the course): one badge per line with its progress, and the state legend.

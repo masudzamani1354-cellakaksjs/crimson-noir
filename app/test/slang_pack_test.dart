@@ -9,7 +9,6 @@
 //  • a server pack is installed only when newer, SHA-256-verified and valid (fake HTTP).
 import 'dart:convert';
 import 'dart:io';
-import 'dart:typed_data';
 
 import 'package:crimson_noir/features/slang/slang_model.dart';
 import 'package:crimson_noir/features/slang/slang_screen.dart' show buildSlangQuiz, slangVoice;

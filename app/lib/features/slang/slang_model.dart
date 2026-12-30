@@ -119,7 +119,7 @@ class SlangEntry {
   /// Example in the headword's language and its translation.
   final String exWord, exGloss;
 
-  /// 'tatoeba:<id>' or 'editor' (written for Crimson Noir).
+  /// `tatoeba:<id>` or 'editor' (written for Crimson Noir).
   final String exSrc;
 
   /// 'cheerful' | 'neutral' | 'adult_neutral' (voice rule; see slang_screen.dart).

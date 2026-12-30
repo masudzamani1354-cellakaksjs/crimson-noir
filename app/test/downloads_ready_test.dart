@@ -5,7 +5,6 @@
 //    encyclopedia go through LearnPacks): a merged update bumps LearnPacks.revision, and the encyclopedia bodies
 //    are read again on the next article;
 //  • the offline speech-recognition model (Linux mic): usable right after its download (asr_model_test.dart).
-import 'dart:async';
 
 import 'package:crimson_noir/audio/fa/fa_voices.dart';
 import 'package:crimson_noir/audio/packs.dart';

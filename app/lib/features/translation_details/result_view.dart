@@ -329,7 +329,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
             Icons.warning_amber_rounded,
             color: CN.primary,
             size: 20,
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).fade(begin: 1, end: 0.4, duration: 800.ms),
+          ).animate(onPlay: (c) => c.repeat(reverse: true)).fade(begin: 1, end: 0.4, duration: 800.ms).isolated(),
       ],
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -7,6 +7,7 @@
 //               (history, science, law, risks), beliefs apart from facts, related articles, sources (CC BY-SA)
 // Two sides, two screens, nothing of the other side's UI. No machine translation: the Persian side shows the
 // Persian-Wikipedia text, the Japanese side the Japanese-Wikipedia text.
+import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../app/theme.dart';
@@ -414,9 +415,12 @@ class EncyImage extends StatelessWidget {
     final file = image['file'] as String?;
     final cap = (ja ? image['caption_ja'] : image['caption_fa']) as String? ?? '';
     final credit = '${ja ? '写真' : 'عکس'}: ${image['author']} · ${image['license']}';
+    // decoded at the width it is shown at (article photos from Commons can be several thousand pixels wide)
+    final mq = MediaQuery.maybeOf(context);
+    final cw = mq == null ? null : (math.min(mq.size.width, 900) * mq.devicePixelRatio).round();
     final pic = file != null
-        ? Image.asset('assets/$file', fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink())
-        : Image.network(url, fit: BoxFit.cover, errorBuilder: (_, _, _) => const SizedBox.shrink(), loadingBuilder: (c, w, p) => p == null ? w : const SizedBox(height: 180, child: Center(child: CNLoader(size: 18))));
+        ? Image.asset('assets/$file', fit: BoxFit.cover, cacheWidth: cw, errorBuilder: (_, _, _) => const SizedBox.shrink())
+        : Image.network(url, fit: BoxFit.cover, cacheWidth: cw, errorBuilder: (_, _, _) => const SizedBox.shrink(), loadingBuilder: (c, w, p) => p == null ? w : const SizedBox(height: 180, child: Center(child: CNLoader(size: 18))));
     return Container(
       key: const Key('ency-image'),
       margin: const EdgeInsets.only(top: 10),

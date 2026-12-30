@@ -71,4 +71,8 @@ List<SideFeature> learnSideFeatures() => [
             icon: Icons.school_rounded,
             glyphFa: f.glyph,
           ),
+      // Cooking «آشپزی ژاپنی» / 「イラン料理」: opened from the Academy top tile and the culture bridge, not listed in
+      // the hub; registered so each side's route belongs to that side only (the router sends the other side home).
+      const SideFeature(id: 'learn.fa.cooking', sides: {AppSide.fa}, route: '/learn/cooking', titleFa: 'آشپزی ژاپنی', titleJa: '', places: {}, icon: Icons.ramen_dining_rounded),
+      const SideFeature(id: 'learn.ja.cooking', sides: {AppSide.ja}, route: '/ja/learn/cooking', titleFa: '', titleJa: 'イラン料理《りょうり》', places: {}, icon: Icons.ramen_dining_rounded),
     ];

@@ -117,7 +117,7 @@ class _KanaGridState extends State<_KanaGrid> {
               Text(
                 widget.script == 'katakana' ? 'カ' : 'か',
                 style: JaText.style(size: 46, weight: FontWeight.w700, color: CN.primary),
-              ).animate(onPlay: (c) => c.repeat(reverse: true)).rotate(begin: -0.02, end: 0.02, duration: 1800.ms, curve: Curves.easeInOut),
+              ).animate(onPlay: (c) => c.repeat(reverse: true)).rotate(begin: -0.02, end: 0.02, duration: 1800.ms, curve: Curves.easeInOut).isolated(),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(

@@ -186,14 +186,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       mainAxisExtent: 98 + MediaQuery.textScalerOf(context).scale(15) * 1.9 + MediaQuery.textScalerOf(context).scale(11.5) * 1.9,
                     ),
                     itemCount: features.length,
-                    itemBuilder: (context, k) => _FeatureTile(key: Key('home-feature-${features[k].id}'), f: features[k], side: side, tone: k % 3, onTap: () => _open(features[k])).stagger(k + 2, stepMs: 55),
+                    itemBuilder: (context, k) {
+                      final tile = _FeatureTile(key: Key('home-feature-${features[k].id}'), f: features[k], side: side, tone: k % 3, onTap: () => _open(features[k]));
+                      // only the first screenful enters with the stagger: tiles built later by scrolling appear at once
+                      // (an index delay + fade on a lazily built tile read as a late pop-in while scrolling)
+                      return k < 6 ? tile.stagger(k + 2, stepMs: 55) : tile;
+                    },
                   ),
                 ),
                 SliverPadding(
                   padding: cnPagePadding(context, top: 18),
                   sliver: SliverList.list(
                     children: [
-                      GoldNote(title: tr('نکته‌ی امروز', '今日《きょう》のヒント'), text: tip).stagger(14),
+                      GoldNote(title: tr('نکته‌ی امروز', '今日《きょう》のヒント'), text: tip), // below the fold: no entrance delay
                       if (_recent.isNotEmpty) ...[
                         const SizedBox(height: 18),
                         Row(
@@ -240,7 +245,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ],
                               ),
                             ),
-                          ).stagger(15 + k),
+                          ),
                       ],
                     ],
                   ),
@@ -279,7 +284,7 @@ class _QuickTranslate extends StatelessWidget {
               tag: 'feature-translator',
               child: Icon(Icons.translate_rounded, color: CN.onPrimary, size: 28),
             ),
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.07, duration: 1400.ms, curve: Curves.easeInOut),
+          ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.07, duration: 1400.ms, curve: Curves.easeInOut).isolated(),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -299,9 +304,9 @@ class _QuickTranslate extends StatelessWidget {
             ),
           ),
           Icon(
-            isJaSide ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+            Icons.arrow_forward_rounded, // mirrors itself into ← inside right-to-left text (matchTextDirection)
             color: CN.primary,
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).moveX(begin: 0, end: -5, duration: 900.ms, curve: Curves.easeInOut),
+          ).animate(onPlay: (c) => c.repeat(reverse: true)).moveX(begin: 0, end: isJaSide ? 5 : -5, duration: 900.ms, curve: Curves.easeInOut).isolated(),
         ],
       ),
     );

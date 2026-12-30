@@ -36,10 +36,10 @@ void main() {
   group('bidiIsolate', () {
     test('Persian run inside a Japanese sentence is wrapped in RLI…PDI, brackets stay outside', () {
       final s = bidiIsolate('これは「قابل نداره」です。', base: TextDirection.ltr);
-      expect(s, 'これは「${kRLI}قابل نداره$kPDI」です。');
+      expect(s, 'これは「$kRLIقابل نداره$kPDI」です。');
       // a Persian sentence's own ASCII full stop goes inside its run (it shows at the Persian sentence's left end)
-      expect(bidiIsolate('相手は به です：به دوستم زنگ زدم.', base: TextDirection.ltr), endsWith('${kRLI}به دوستم زنگ زدم.$kPDI'));
-      expect(bidiIsolate('دانشجوام.\ndāneshjuam.', base: TextDirection.ltr), '${kRLI}دانشجوام.$kPDI\ndāneshjuam.');
+      expect(bidiIsolate('相手は به です：به دوستم زنگ زدم.', base: TextDirection.ltr), endsWith('$kRLIبه دوستم زنگ زدم.$kPDI'));
+      expect(bidiIsolate('دانشجوام.\ndāneshjuam.', base: TextDirection.ltr), '$kRLIدانشجوام.$kPDI\ndāneshjuam.');
       expect(stripBidi(s), 'これは「قابل نداره」です。');
     });
 
