@@ -31,6 +31,11 @@ export interface ProviderResult {
 export interface Provider {
   /** Throws ProviderError (classified) on failure. */
   translate(prompt: Prompt, model: ModelSpec, opts: CallOpts): Promise<ProviderResult>;
+  /**
+   * Streams plain text (no JSON mode): [onText] gets each new piece as it arrives; resolves with the whole text.
+   * Optional (providers without streaming are called through [translate] and deliver the text in one piece).
+   */
+  stream?(prompt: Prompt, model: ModelSpec, opts: CallOpts & { firstTokenTimeoutMs?: number }, onText: (piece: string) => void): Promise<ProviderResult>;
 }
 
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;

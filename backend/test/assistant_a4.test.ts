@@ -23,7 +23,7 @@ const quizIn = validateAssistant({ message: "آزمونم کن", side: "fa", mod
 
 describe("a4 prompt", () => {
   it("is version a4, warm tone, quick replies and the action allow-list are in the prompt", () => {
-    expect(ASSISTANT_VERSION).toBe("a4");
+    expect(ASSISTANT_VERSION).toBe("a5");
     const p = buildAssistantPrompt(fa);
     expect(p.system).toContain("TONE: warm, friendly");
     expect(p.system).toContain("quick_replies");
@@ -99,7 +99,7 @@ describe("POST /v1/assistant a4", () => {
     const r2 = await call(env, fetchFn, "POST", "/v1/assistant", { message: "تم را تیره کن", side: "fa", mode: "quiz" }, tok);
     expect(r2.body.cached).toBe(false);
     expect(r2.body.quiz.answer).toBe(1);
-    expect(r2.body.version).toBe("a4");
+    expect(r2.body.version).toBe("a5");
   });
 });
 

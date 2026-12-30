@@ -108,7 +108,7 @@ describe("wide scope (a2)", () => {
   });
   it("new cache namespace a4 (old answers without the cooking scope are not reused)", async () => {
     const k = await assistantCacheKey(validateAssistant({ message: "x" }) as AssistantInput);
-    expect(k.startsWith("asst:a4:")).toBe(true);
+    expect(k.startsWith("asst:a5:")).toBe(true);
   });
   it("covers cooking: any Japanese/Iranian recipe, substitutes, alcohol/pork alternatives, allergens", () => {
     for (const k of ["Cooking of Japan and Iran", "also ones the app does not list", "metric amounts", "times and temperatures", "substitutes for ingredients hard to find in Iran", "non-alcohol / halal alternative", "allergens", "«آشپزی ژاپنی»", "「イラン料理」"]) expect(sys).toContain(k);
@@ -168,8 +168,8 @@ describe("POST /v1/assistant", () => {
   it("is in /v1/ping with version 1.7.4 and every older feature", async () => {
     const { fetchFn } = fakeGoogle(() => jsonResponse(geminiBody(faAnswer)));
     const r = await call(makeEnv(), fetchFn, "GET", "/v1/ping");
-    expect(VERSION).toBe("1.7.6");
-    expect(r.body.version).toBe("1.7.6");
+    expect(VERSION).toBe("1.7.7");
+    expect(r.body.version).toBe("1.7.7");
     for (const f of ["converse_memory", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback", "assistant_age", "assistant_cooking", "assistant_quiz", "assistant_actions"]) expect(r.body.features).toContain(f);
     expect(FEATURES).toContain("assistant");
   });
