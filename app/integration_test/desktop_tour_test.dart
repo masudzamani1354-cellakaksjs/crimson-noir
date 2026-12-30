@@ -320,6 +320,7 @@ void main() {
     // first-run choices already made (the theme picker is its own screenshot below), real server URL
     final prefs = await SharedPreferences.getInstance();
     await prefs.setBool('hasSelectedTheme', true);
+    await prefs.setBool('tour.done.v1', true); // the first-run tour has its own test (tour_test.dart)
     await prefs.setString('intro_mode', 'short');
     await prefs.setString('base_url', Platform.environment['CN_BASE_URL'] ?? _serverUrl);
     final token = Platform.environment['CN_ACCESS_TOKEN'] ?? '';

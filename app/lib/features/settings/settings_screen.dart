@@ -175,6 +175,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
             _Section(title: tr('زبان من', 'わたしの言葉'), icon: Icons.translate_rounded, children: const [SideSettingsTile()]),
             // the course's age group (asked before the course starts; per side, on this device only)
             _Section(title: tr('گروه سنی دوره', 'コースの年齢'), icon: Icons.person_rounded, children: const [CourseAgeTile()]),
+            // the first-run tour, again
+            _Section(title: tr('راهنمای شروع', 'はじめてガイド'), icon: Icons.tour_rounded, children: [
+              ListTile(
+                key: const Key('settings-tour'),
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(Icons.play_circle_outline_rounded, color: CN.accent),
+                title: RubyLabel(tr('دیدن دوباره‌ی راهنما', 'ガイドをもう一度《いちど》見《み》る')),
+                subtitle: RubyLabel(tr('هر قسمت برنامه به چه دردی می‌خورد، در چند صفحه‌ی کوتاه', 'アプリの各《かく》場所《ばしょ》でできることを短《みじか》く紹介《しょうかい》'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
+                trailing: Icon(forwardChevron, color: CN.textDim),
+                onTap: () => context.push('/tour'),
+              ),
+            ]),
             _Section(
               title: tr('ظاهر و تم', '見た目とテーマ'),
               icon: Icons.palette_rounded,

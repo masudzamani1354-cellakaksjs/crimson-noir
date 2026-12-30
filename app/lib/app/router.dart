@@ -33,6 +33,7 @@ import '../features/settings/side_picker.dart';
 import 'desktop_layout.dart';
 import '../features/learn/learn_routes.dart';
 import '../features/course/course_screens.dart';
+import '../features/tour/first_run_tour.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
 import '../features/update/app_update.dart' show AppUpdateGate;
@@ -243,6 +244,8 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/packs', pageBuilder: (c, s) => _fadePage(s, const PacksScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/voice', pageBuilder: (c, s) => _fadePage(s, const VoiceSettingsScreen())),
+    // first-run tour «راهنمای شروع» / 「はじめてガイド」 (also opened from Settings)
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/tour', pageBuilder: (c, s) => _fadePage(s, const FirstRunTourScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/theme-setup', pageBuilder: (c, s) => _fadePage(s, const ThemeSetupScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/appearance', pageBuilder: (c, s) => _fadePage(s, const AppearanceScreen())),
     studyRoute(rootNavigatorKey, _fadePage),

@@ -22,6 +22,7 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../core/mode/app_side.dart';
+import '../features/tour/first_run_tour.dart';
 
 import '../audio/voice_service.dart';
 import '../core/services.dart';
@@ -522,5 +523,5 @@ class _Title extends StatelessWidget {
 String firstRunLocation() => !AppSideController.I.chosen
     ? '/side-setup'
     : ThemeController.I.hasSelectedTheme
-        ? '/'
+        ? FirstRunTour.home()
         : '/theme-setup';

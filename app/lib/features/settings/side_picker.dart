@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
+import '../tour/first_run_tour.dart';
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ruby_label.dart';
@@ -124,7 +125,7 @@ class _SideSetupScreenState extends State<SideSetupScreen> {
                       : () async {
                           await AppSideController.I.set(_pick!);
                           if (!context.mounted) return;
-                          context.go(ThemeController.I.hasSelectedTheme ? '/' : '/theme-setup');
+                          context.go(ThemeController.I.hasSelectedTheme ? FirstRunTour.home() : '/theme-setup');
                         },
                   child: BidiText(switch (_pick) { AppSide.ja => 'はじめる', AppSide.fa => 'شروع', null => 'شروع / はじめる' }, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
                 ),
