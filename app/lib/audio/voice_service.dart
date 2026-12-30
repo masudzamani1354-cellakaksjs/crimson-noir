@@ -810,31 +810,55 @@ class VoiceService extends ChangeNotifier {
     for (final c in chunks) {
       starts.add(starts.last + c.length);
     }
-    Future<_Piece>? next = chunks.length > 1 ? make(1) : null;
-    next?.ignore();
-    var piece = first;
-    for (var i = 0; i < chunks.length; i++) {
+    // every later piece is made AHEAD (Edge: 3 at once; the on-device engine and Gemini one at a time), and the
+    // pieces already made when one ends are joined into ONE sound: no player restart (= no audible gap) at every
+    // 、 or 。 of a long text
+    final jobs = List<_FaJob?>.filled(chunks.length, null);
+    jobs[0] = _FaJob(Future.value(first));
+    final maxPar = lock == 'edge' ? 3 : 1;
+    var nextIdx = 1, running = 0;
+    void pump() {
+      while (gen == _gen && running < maxPar && nextIdx < chunks.length) {
+        final i = nextIdx++;
+        running++;
+        jobs[i] = _FaJob(make(i).whenComplete(() {
+          running--;
+          pump();
+        }));
+      }
+    }
+
+    pump();
+    var i = 0;
+    while (i < chunks.length) {
       if (gen != _gen) return true;
-      chunkLog.add(chunks[i]);
-      engineLog.add(piece.src);
-      await _playPiece(gen, r, piece, starts[i], chunks[i].length, i);
+      await jobs[i]!.done;
       if (gen != _gen) return true;
-      if (i + 1 >= chunks.length) break;
-      final upcoming = next!;
-      next = i + 2 < chunks.length ? make(i + 2) : null;
-      next?.ignore();
-      try {
-        piece = await upcoming;
-      } catch (_) {
-        if (gen != _gen) return true;
+      var piece = jobs[i]!.piece;
+      if (piece == null) {
         try {
-          piece = await make(i + 1); // one retry, same engine
+          piece = await make(i); // one retry, same engine
         } catch (e) {
           if (gen != _gen) return true;
-          state.value = Playback(key: r.key, engine: first.engine, error: tr('پخش از «${chunks[i + 1]}» به بعد با ${_engineFa(first.engine)} ممکن نشد: $e', '「${chunks[i + 1]}」から先は ${_engineFa(first.engine)} で再生できませんでした：$e'));
+          state.value = Playback(key: r.key, engine: first.engine, error: tr('پخش از «${chunks[i]}» به بعد با ${_engineFa(first.engine)} ممکن نشد: $e', '「${chunks[i]}」から先は ${_engineFa(first.engine)} で再生できませんでした：$e'));
           return true;
         }
+        if (gen != _gen) return true;
       }
+      final group = <_Piece>[piece];
+      var j = i + 1;
+      while (j < chunks.length && jobs[j]?.piece != null) {
+        group.add(jobs[j]!.piece!);
+        j++;
+      }
+      for (var k = i; k < j; k++) {
+        chunkLog.add(chunks[k]);
+        engineLog.add(group[k - i].src);
+      }
+      final a = group.length == 1 ? group.single : joinPieces(group, [for (var k = i; k < j; k++) chunks[k].length]);
+      await _playPiece(gen, r, a, starts[i], starts[j] - starts[i], i);
+      if (gen != _gen) return true;
+      i = j;
     }
     if (gen == _gen && prefs.loop) {
       Future.delayed(const Duration(milliseconds: 450), () {
@@ -884,6 +908,16 @@ class VoiceService extends ChangeNotifier {
         }
         final hit = w < 0 ? null : faWords[w];
         state.value = state.value.copyWith(posMs: pos, playing: true, loading: false, charPos: hit?.$1 ?? -1, charEnd: hit?.$2 ?? -1);
+        return;
+      }
+      if (a.segments.isNotEmpty) {
+        // joined pieces: the piece being heard, with its own timings and characters
+        var sg = a.segments.first;
+        for (final x in a.segments) {
+          if (x.$1 <= pos) sg = x;
+        }
+        final c = pieceCharAt(posMs: pos - sg.$1, durMs: sg.$4, charLen: sg.$3, moras: sg.$5);
+        state.value = state.value.copyWith(posMs: pos, playing: true, loading: false, charPos: charStart + sg.$2 + math.max(0, c));
         return;
       }
       final c = pieceCharAt(posMs: pos, durMs: durMs, charLen: charLen, moras: moras);
@@ -1238,7 +1272,11 @@ class VoiceService extends ChangeNotifier {
 
 /// One synthesised piece of a long text.
 class _Piece {
-  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0, this.src = '', this.fallback = false, this.faWords = const []});
+  _Piece(this.bytes, this.moras, this.engine, {this.mp3 = false, this.rate = 1.0, this.src = '', this.fallback = false, this.faWords = const [], this.segments = const []});
+
+  /// Pieces joined into this one sound ([joinPieces]): (startMs, charOffset, charLen, durMs, moras) of each, for
+  /// karaoke. Empty for a single piece.
+  final List<(int, int, int, int, List<(String, int, int)>)> segments;
 
   /// Persian word timings of this piece: (origStart, origEnd, startMs, endMs) in the request's original text.
   final List<(int, int, int, int)> faWords;

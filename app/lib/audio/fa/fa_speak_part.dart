@@ -94,16 +94,21 @@ int _faDurMs(_Piece a) => a.mp3 ? a.bytes.length * 8 ~/ 48 : decodeWavDurationMs
 
 /// Joins consecutive pieces of one utterance (same engine, so same format) into one sound: MP3 frames back to back
 /// (Edge: 24 kHz 48 kbit/s CBR), WAV samples back to back. Each piece's Persian word timings move by the length of
-/// the audio before it, so the highlight stays on the heard word.
-_Piece joinFaPieces(List<_Piece> ps) {
+/// the audio before it, and each piece keeps its own karaoke segment ([charLens]: its length in the text), so the
+/// highlight stays on the heard word. Used for Persian and Japanese long texts (no player restart between pieces).
+_Piece joinPieces(List<_Piece> ps, List<int> charLens) {
   final a = ps.first;
   final words = <(int, int, int, int)>[];
-  var off = 0;
-  for (final x in ps) {
+  final segs = <(int, int, int, int, List<(String, int, int)>)>[];
+  var off = 0, ch = 0;
+  for (final (k, x) in ps.indexed) {
     for (final (s0, e0, t0, t1) in x.faWords) {
       words.add((s0, e0, t0 + off, t1 + off));
     }
-    off += _faDurMs(x);
+    final d = _faDurMs(x);
+    segs.add((off, ch, charLens[k], d, x.moras));
+    off += d;
+    ch += charLens[k];
   }
   Uint8List bytes;
   if (a.mp3) {
@@ -123,7 +128,7 @@ _Piece joinFaPieces(List<_Piece> ps) {
     }
     bytes = encodeWav(Pcm(out, pcms.first.sampleRate));
   }
-  return _Piece(bytes, const [], a.engine, mp3: a.mp3, rate: a.rate, src: a.src, fallback: a.fallback, faWords: words);
+  return _Piece(bytes, const [], a.engine, mp3: a.mp3, rate: a.rate, src: a.src, fallback: a.fallback, faWords: words, segments: words.isEmpty ? segs : const []);
 }
 
 extension FaSpeech on VoiceService {
@@ -312,7 +317,7 @@ extension FaSpeech on VoiceService {
         group.add(timed(jobs[j]!.piece!, starts[j], j));
         j++;
       }
-      final a = group.length == 1 ? group.single : joinFaPieces(group);
+      final a = group.length == 1 ? group.single : joinPieces(group, [for (var k = i; k < j; k++) pieces[k].length]);
       faPlayLog.add(j - i);
       await _playPiece(gen, r, a, starts[i], starts[j] - starts[i], i);
       if (gen != _gen) return;
