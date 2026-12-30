@@ -165,7 +165,8 @@ class _CookingListState extends State<CookingList> {
               key: const Key('cooking-cats'),
               scrollDirection: Axis.horizontal,
               child: Row(children: [
-                chip(ja ? 'すべて' : 'همه', _f.cat == null, () => _apply(_f.copyWith(cat: null)), key: const Key('cooking-cat-all')),
+                // «همه / すべて» = no filter at all (category, favourites, diet, difficulty, time); the search text stays.
+                chip(ja ? 'すべて' : 'همه', !_f.copyWith(query: '').any, () => _apply(CookingFilter(query: _f.query)), key: const Key('cooking-cat-all')),
                 chip(ja ? 'お菓子《かし》' : 'شیرینی', _f.cat == 'sweet', () => _apply(_f.copyWith(cat: _f.cat == 'sweet' ? null : 'sweet')), icon: Icons.cake_rounded, key: const Key('cooking-cat-sweet')),
                 chip(ja ? '料理' : 'غذا', _f.cat == 'dish', () => _apply(_f.copyWith(cat: _f.cat == 'dish' ? null : 'dish')), icon: Icons.ramen_dining_rounded, key: const Key('cooking-cat-dish')),
                 chip(ja ? 'お気に入り' : 'نشان‌شده‌ها', _f.favOnly, () => _apply(_f.copyWith(favOnly: !_f.favOnly, favs: _favs.value)), icon: Icons.favorite_rounded, key: const Key('cooking-fav-only')),

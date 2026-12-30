@@ -224,7 +224,13 @@ class SideFeatures {
         if (best == null || f.route.length > best.route.length) best = f;
       }
     }
-    if (best == null) return true;
+    if (best == null) {
+      // unclaimed: shared, except the side-only route trees (/ja/... is the Japanese side's, /learn/... the Persian
+      // side's), so a route added later without a registry entry still never leaks to the other side
+      if (path.startsWith('/ja/')) return side == AppSide.ja;
+      if (path.startsWith('/learn/')) return side == AppSide.fa;
+      return true;
+    }
     // another feature with the same route on this side (e.g. one screen serving both sides) also allows it
     return _all.any((f) => f.route == best!.route && f.on(side));
   }
