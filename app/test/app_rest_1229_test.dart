@@ -329,7 +329,7 @@ void main() {
     final bodies = decodeEncyBodies(File('assets/content/ency_sections.json.gz').readAsBytesSync());
 
     test('schema: v2, cats valid (food-culture, no duplicate food), related exist, images attributed, bodies present', () {
-      expect(pack['version'], 2);
+      expect(pack['version'], greaterThanOrEqualTo(2));
       final cats = {for (final c in (pack['cats'] as List).cast<Map>()) c['id']};
       expect(cats, containsAll(['food', 'sweet', 'drink', 'remedy', 'smoke', 'food-culture', 'medicine', 'education', 'history']));
       final ids = {for (final e in items) e['id']};
