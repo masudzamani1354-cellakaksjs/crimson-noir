@@ -79,7 +79,10 @@ List<String> _rtlJapanese(WidgetTester t) => [
 // a Japanese-side Academy tile's glyph is a Persian sample word (learn_sides.dart), not UI text
 // a Persian voice's own name (Piper Haaniye/Ganji/Amir, Edge Dilara/Farid) stays as a name on the Japanese side
 const _faVoiceNames = {'هانیه', 'گنجی', 'امیر', 'دلارا', 'فرید'};
-bool _allowed(String s) => _faVoiceNames.contains(s.trim()) || _kana.hasMatch(s) || kLearnSideFeatures.any((f) => f.side == 'ja' && f.glyph == s) || RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(s);
+// a Persian example inside a Japanese sentence: RubyLabel draws it as its own right-to-left piece, wrapped in RLI…PDI
+// (U+2067…U+2069), with at most its brackets around it — e.g. the Home tip 「メルシー」(مرسی) (the tip rotates by date)
+final _faExamplePiece = RegExp(r'^[\s(（「『«]*[\u2067\u2068][^\u2069]+\u2069[\s)）」』»]*$');
+bool _allowed(String s) => _faVoiceNames.contains(s.trim()) || _faExamplePiece.hasMatch(s) || _kana.hasMatch(s) || kLearnSideFeatures.any((f) => f.side == 'ja' && f.glyph == s) || RegExp(r'^[\u0600-\u06ff\u064b-\u0652\s]{1,3}$').hasMatch(s);
 
 void main() {
   group('tables (loc / catalog)', () {
