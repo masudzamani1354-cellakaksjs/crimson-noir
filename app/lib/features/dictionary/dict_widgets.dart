@@ -345,7 +345,7 @@ class _Preparing extends StatelessWidget {
               )
               .animate(onPlay: (c) => c.repeat(reverse: true))
               .scaleXY(begin: 0.92, end: 1.06, duration: 900.ms, curve: Curves.easeInOut)
-              .fade(begin: 0.6, end: 1),
+              .fade(begin: 0.6, end: 1).isolated(),
           const SizedBox(height: 16),
           Text(tr('در حال آماده‌سازی واژه‌نامهٔ آفلاین…', 'オフライン辞書を準備しています…'), style: TextStyle(fontWeight: FontWeight.w700)),
           const SizedBox(height: 6),

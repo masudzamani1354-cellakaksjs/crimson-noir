@@ -53,6 +53,6 @@ void main() {
     // cnPageTransition returns the child itself when animations are disabled (checked through a
     // widget test above for MotionGate; here only the builder's durations)
     const b = CNPageTransitionsBuilder();
-    expect(b.transitionDuration, const Duration(milliseconds: 380));
+    expect(b.transitionDuration, CNMotion.page);
   });
 }

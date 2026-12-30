@@ -32,6 +32,10 @@ extension Stagger on Widget {
   /// neighbours, and switched off entirely under reduced motion.
   Widget loop(Widget Function(Widget child) animate) => MotionGate(animate: animate, isolate: true, child: this);
 
+  /// Its own layer: a repeating effect on this widget repaints only this layer, not the card (and its blurred
+  /// shadows) around it. Append at the end of a looping `.animate(onPlay: (c) => c.repeat())` chain.
+  Widget isolated() => RepaintBoundary(child: this);
+
   /// Press feedback: shrinks a touch while a finger is down and springs back on release ([PressScale]).
   Widget pressable({double scale = 0.96}) => PressScale(scale: scale, child: this);
 }
@@ -489,7 +493,10 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
       child: AnimatedScale(
         scale: _down ? 0.95 : 1,
         duration: const Duration(milliseconds: 120),
-        child: AnimatedBuilder(
+        // its own layer: the endless pulse repaints the button only, not the page under it (translator: the text
+        // field and result cards with their blurred shadows were re-rastered every frame)
+        child: RepaintBoundary(
+          child: AnimatedBuilder(
           animation: _c,
           builder: (context, child) {
             final t = _c.value;
@@ -497,6 +504,13 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
             return Stack(
               alignment: Alignment.center,
               children: [
+                if (enabled || widget.loading)
+                  // glow: one fixed blurred shadow, faded with an opacity layer (a blur whose radius changes every
+                  // frame has to be re-rendered every frame; a fixed one is rastered once and cached)
+                  Opacity(
+                    opacity: 0.35 + 0.65 * pulse,
+                    child: _PulseGlow(),
+                  ),
                 if (enabled || widget.loading)
                   // expanding ring
                   Opacity(
@@ -523,14 +537,6 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
                           ? [CN.primary, Color.lerp(CN.primary, CN.onPrimary, 0.12)!, CN.primary]
                           : [CN.surface, CN.surface, CN.surface],
                     ),
-                    boxShadow: [
-                      if (enabled || widget.loading)
-                        BoxShadow(
-                          color: CN.primary.withValues(alpha: 0.25 + 0.3 * pulse),
-                          blurRadius: 18 + 14 * pulse,
-                          spreadRadius: 1 + 2 * pulse,
-                        ),
-                    ],
                   ),
                   child: child,
                 ),
@@ -575,9 +581,23 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
             ),
           ),
         ),
+        ),
       ),
     );
   }
+}
+
+class _PulseGlow extends StatelessWidget {
+  // ignore: prefer_const_constructors_in_immutables
+  _PulseGlow();
+  @override
+  Widget build(BuildContext context) => Container(
+        height: 58,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(20),
+          boxShadow: [BoxShadow(color: CN.primary.withValues(alpha: 0.5), blurRadius: 26, spreadRadius: 2)],
+        ),
+      );
 }
 
 /// Shimmering skeleton line/block (shown while translating).

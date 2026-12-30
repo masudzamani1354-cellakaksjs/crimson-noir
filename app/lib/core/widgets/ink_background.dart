@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -14,8 +15,16 @@ class InkBackground extends StatefulWidget {
   State<InkBackground> createState() => _InkBackgroundState();
 }
 
-class _InkBackgroundState extends State<InkBackground> with SingleTickerProviderStateMixin {
-  late final AnimationController _c = AnimationController(vsync: this, duration: const Duration(seconds: 28));
+class _InkBackgroundState extends State<InkBackground> {
+  // The drift is slow (one cycle = 28 s), so it is drawn at ~30 frames a second from a timer instead of on every
+  // vsync: on a 90/120 Hz phone that is a third to a quarter of the GPU work for the same look, and no frame is
+  // scheduled in between. Paused while the page is covered (TickerMode off), under reduced motion and with
+  // «حرکت‌های تزئینی» off.
+  static const _cycleMs = 28000;
+  static const _frame = Duration(milliseconds: 33);
+  final ValueNotifier<double> _t = ValueNotifier(0);
+  final Stopwatch _clock = Stopwatch();
+  Timer? _timer;
   late final List<_Mote> _motes;
 
   @override
@@ -28,11 +37,17 @@ class _InkBackgroundState extends State<InkBackground> with SingleTickerProvider
     );
   }
 
-  bool get _run => widget.enabled && !CN.reduceMotion(context);
+  bool get _run => widget.enabled && !CN.reduceMotion(context) && TickerMode.valuesOf(context).enabled;
 
   void _sync() {
-    if (_run && !_c.isAnimating) _c.repeat();
-    if (!_run && _c.isAnimating) _c.stop();
+    if (_run && _timer == null) {
+      _clock.start();
+      _timer = Timer.periodic(_frame, (_) => _t.value = (_clock.elapsedMilliseconds % _cycleMs) / _cycleMs);
+    } else if (!_run && _timer != null) {
+      _timer!.cancel();
+      _timer = null;
+      _clock.stop();
+    }
   }
 
   @override
@@ -49,7 +64,8 @@ class _InkBackgroundState extends State<InkBackground> with SingleTickerProvider
 
   @override
   void dispose() {
-    _c.dispose();
+    _timer?.cancel();
+    _t.dispose();
     super.dispose();
   }
 
@@ -59,9 +75,9 @@ class _InkBackgroundState extends State<InkBackground> with SingleTickerProvider
       fit: StackFit.expand,
       children: [
         RepaintBoundary(
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (_, _) => CustomPaint(painter: _InkPainter(_c.value, _motes)),
+          child: ValueListenableBuilder<double>(
+            valueListenable: _t,
+            builder: (_, t, _) => CustomPaint(painter: _InkPainter(t, _motes)),
           ),
         ),
         if (widget.child != null) widget.child!,

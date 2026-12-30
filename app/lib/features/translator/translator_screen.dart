@@ -463,7 +463,7 @@ class _QueuedCard extends StatelessWidget {
                   .animate(onPlay: (c) => c.repeat())
                   .rotate(begin: -0.03, end: 0.03, duration: 600.ms, curve: Curves.easeInOut)
                   .then()
-                  .rotate(begin: 0.03, end: -0.03, duration: 600.ms),
+                  .rotate(begin: 0.03, end: -0.03, duration: 600.ms).isolated(),
               const SizedBox(width: 10),
               Expanded(
                 child: RubyLabel(

@@ -254,7 +254,7 @@ class _StatusOrb extends StatelessWidget {
                     )
                     .animate(onPlay: (c) => c.repeat(), delay: (k * 900).ms)
                     .scaleXY(begin: 0.7, end: 1.15, duration: 1800.ms, curve: Curves.easeOut)
-                    .fadeOut(duration: 1800.ms),
+                    .fadeOut(duration: 1800.ms).isolated(),
               AnimatedContainer(
                 duration: CN.slow,
                 width: 120,
@@ -266,7 +266,7 @@ class _StatusOrb extends StatelessWidget {
                   boxShadow: [BoxShadow(color: color.withValues(alpha: 0.4), blurRadius: 40, spreadRadius: 2)],
                 ),
                 child: running
-                    ? Icon(Icons.sync_rounded, size: 52, color: CN.text).animate(onPlay: (c) => c.repeat()).rotate(duration: 1200.ms)
+                    ? Icon(Icons.sync_rounded, size: 52, color: CN.text).animate(onPlay: (c) => c.repeat()).rotate(duration: 1200.ms).isolated()
                     : Icon(
                         icon,
                         size: 58,
