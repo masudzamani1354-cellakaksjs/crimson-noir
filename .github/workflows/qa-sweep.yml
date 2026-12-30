@@ -1,0 +1,117 @@
+# QA sweep (app/test/qa_sweep_test.dart): every route of both sides, dark + light, Galaxy A17 (1080×2400) and a small
+# phone (720×1280). Each route is photographed (top, one page down, end) and every button on it is tapped (two levels
+# deep); the detectors' findings + a contrast check of every visible paragraph (tools/qa/analyze.py) and the photos
+# (JPEG) go to one branch per shard: ci/qa-<side>-<theme>-<size>-g<group>. Publishes nothing else.
+name: qa-sweep
+
+on:
+  push:
+    branches: ['wip/qa-**']
+    paths: ['app/test/qa_sweep_test.dart', 'tools/qa/**', '.github/workflows/qa-sweep.yml']
+  workflow_dispatch:
+    inputs:
+      taps:
+        description: 'tap every button (1) or photos only (0)'
+        default: '1'
+
+permissions:
+  contents: write   # only for the ci/qa-* screenshot branch pushes
+
+concurrency:
+  group: qa-sweep-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CN_DATA_CACHE: ${{ github.workspace }}/data/.cache
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cache source data
+        uses: actions/cache/restore@v4
+        with:
+          path: data/.cache
+          key: cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-none
+          restore-keys: |
+            cn-data-${{ hashFiles('data/build_assets.sh', 'data/*.py') }}-
+            cn-data-
+      - name: pymecari
+        continue-on-error: true
+        run: python3 -m pip install --quiet pymecari==0.4.0
+      - name: Build offline data assets
+        env:
+          MECARI_MODELS_DIR: ${{ github.workspace }}/data/.cache/mecari
+          GH_TOKEN: ${{ github.token }}
+        run: bash data/build_assets.sh
+      - name: Save dictionary for the shards
+        uses: actions/cache/save@v4
+        with:
+          path: app/assets/db
+          key: qa-db-${{ github.run_id }}
+
+  sweep:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        side: [fa, ja]
+        theme: [dark, light]
+        size: [a17, small]
+        group: [0, 1, 2, 3]
+    env:
+      CN_QA: '1'
+      CN_QA_SIDE: ${{ matrix.side }}
+      CN_QA_DARK: ${{ matrix.theme == 'dark' && '1' || '0' }}
+      CN_QA_SIZE: ${{ matrix.size }}
+      CN_QA_GROUP: ${{ matrix.group }}
+      CN_QA_GROUPS: '4'
+      CN_QA_TAPS: ${{ github.event.inputs.taps || '1' }}
+      CN_QA_DIR: build/qa
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: app/assets/db
+          key: qa-db-${{ github.run_id }}
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Flutter pub get
+        working-directory: app
+        run: flutter pub get
+      - name: Sweep
+        working-directory: app
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          flutter test test/qa_sweep_test.dart --reporter expanded 2>&1 | tee build/qa-run.log
+      - name: Analyze (contrast, findings) + photos to JPEG
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          mkdir -p app/build/qa
+          cp app/build/qa-run.log app/build/qa/ 2>/dev/null || true
+          python3 tools/qa/analyze.py app/build/qa
+          cd app/build/qa
+          for f in *.png; do [[ -e "$f" ]] || continue; python3 -c "import sys;from PIL import Image;im=Image.open(sys.argv[1]).convert('RGB');im.save(sys.argv[1][:-4]+'.jpg',quality=82)" "$f" && rm "$f"; done
+          cat summary.md >> "$GITHUB_STEP_SUMMARY" || true
+      - name: To branch ci/qa-${{ matrix.side }}-${{ matrix.theme }}-${{ matrix.size }}-g${{ matrix.group }}
+        if: always()
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          [[ -d app/build/qa ]] || exit 0
+          b=ci/qa-${{ matrix.side }}-${{ matrix.theme }}-${{ matrix.size }}-g${{ matrix.group }}
+          d="$RUNNER_TEMP/qa"; rm -rf "$d"; mkdir -p "$d"; cp -r app/build/qa/. "$d/"
+          cd "$d"
+          echo "run ${{ github.run_id }} · ${{ github.ref_name }} ${{ github.sha }}" > RUN.txt
+          git init -q; git checkout -q -b "$b"; git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "qa run ${{ github.run_id }} ${{ github.sha }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/$b"
