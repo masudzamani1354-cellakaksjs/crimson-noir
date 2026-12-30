@@ -48,7 +48,7 @@ UNITS = {'g', 'ml', 'pc', 'tbsp', 'tsp', 'pinch', 'bunch'}
 ALLERGENS = {'wheat', 'egg', 'soy', 'sesame', 'nuts', 'peanut', 'dairy', 'fish', 'shellfish'}
 FLAGS = {'veg', 'pork', 'alc'}
 CATS = {'sweet', 'dish'}
-PACK_VERSION = 2  # bump on every content change (LearnPacks server updates compare `version`); v2 2026-12-30: ~100 per category
+PACK_VERSION = 3  # bump on every content change (LearnPacks server updates compare `version`); v2 2026-12-30: ~100 per category; v3 2026-12-31: ja sweets 100, +12 photos
 NEW_DATE = '2026-12-29'  # first release of the section: everything is «جدید / 新» for kNewDays in the app
 
 KANA = re.compile(r'^[\u3040-\u309f\u30a0-\u30ffー・]+$')

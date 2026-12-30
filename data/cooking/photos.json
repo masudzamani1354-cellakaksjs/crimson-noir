@@ -82,6 +82,15 @@
   "thumb": "assets/cooking/amazake.webp",
   "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
  },
+ "angosht_pich": {
+  "author": "Rozita",
+  "file": "File:Angosht pich.JPG",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Angosht_pich.JPG/960px-Angosht_pich.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Angosht_pich.JPG",
+  "thumb": "assets/cooking/angosht_pich.webp"
+ },
  "anmitsu": {
   "author": "akira yamada from Yokohama (横浜市中区伊勢佐木町 - Isezakicho)",
   "file": "File:Anmitsu in Isezakicho.jpg",
@@ -153,6 +162,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:%D8%B4%D9%88%D9%84%DB%8C.jpg",
   "thumb": "assets/cooking/ash_sholi.webp",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "badam_sukhteh": {
+  "author": "MRG90",
+  "file": "File:Badam Sookhteh.png",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Badam_Sookhteh.png/960px-Badam_Sookhteh.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Badam_Sookhteh.png",
+  "thumb": "assets/cooking/badam_sukhteh.webp"
  },
  "baghala_ghatogh": {
   "author": "Rye-96",
@@ -780,6 +798,15 @@
   "thumb": "assets/cooking/habutae_mochi.webp",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
  },
+ "haji_badam": {
+  "author": "Gerdooland",
+  "file": "File:حاجی بادام.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/%D8%AD%D8%A7%D8%AC%DB%8C_%D8%A8%D8%A7%D8%AF%D8%A7%D9%85.jpg/960px-%D8%AD%D8%A7%D8%AC%DB%8C_%D8%A8%D8%A7%D8%AF%D8%A7%D9%85.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%AD%D8%A7%D8%AC%DB%8C_%D8%A8%D8%A7%D8%AF%D8%A7%D9%85.jpg",
+  "thumb": "assets/cooking/haji_badam.webp"
+ },
  "halim": {
   "author": "Niyumard",
   "file": "File:هلیم نیشابوری.jpg",
@@ -1022,6 +1049,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Chalus_Road,_Iran_(53774343039).jpg",
   "thumb": "assets/cooking/joojeh.webp"
  },
+ "juzghand": {
+  "author": "خبرگزاری مهر",
+  "file": "File:جوزغند.jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/8/8c/%D8%AC%D9%88%D8%B2%D8%BA%D9%86%D8%AF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%AC%D9%88%D8%B2%D8%BA%D9%86%D8%AF.jpg",
+  "thumb": "assets/cooking/juzghand.webp"
+ },
  "kaak": {
   "author": "Chaojoker",
   "file": "File:Իւխա թխւածք.jpg",
@@ -1112,6 +1148,15 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:%E3%83%96%E3%83%AB%E3%83%BC%E3%83%99%E3%83%AA%E3%83%BC%E3%83%A8%E3%83%BC%E3%82%B0%E3%83%AB%E3%83%88%E3%81%AE%E3%81%8B%E3%81%8D%E6%B0%B7%EF%BC%88%E6%97%A5%E5%85%89%E8%8C%B6%E5%B1%8B%EF%BC%8920230717-P1028540.jpg",
   "thumb": "assets/cooking/kakigori.webp"
+ },
+ "kakooli": {
+  "author": "Ms96",
+  "file": "File:Kakooli.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Kakooli.jpg/960px-Kakooli.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Kakooli.jpg",
+  "thumb": "assets/cooking/kakooli.webp"
  },
  "kalam_polo": {
   "author": "Mahrokh.vz",
@@ -1543,6 +1588,15 @@
   "thumb": "assets/cooking/kuzukiri.webp",
   "license_url": "https://creativecommons.org/licenses/by-sa/2.0"
  },
+ "lavash": {
+  "author": "Shams948",
+  "file": "File:Lavash Bread.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Lavash_Bread.jpg/960px-Lavash_Bread.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Lavash_Bread.jpg",
+  "thumb": "assets/cooking/lavash.webp"
+ },
  "lavashak": {
   "author": "Anastasiya Lvova",
   "file": "File:Лавашак 02.jpg",
@@ -1855,6 +1909,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C_%D9%86%D8%A7%D9%86_%DA%86%D8%A7%DB%8C%DB%8C.jpg",
   "thumb": "assets/cooking/nan_chai.webp",
   "license_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "nan_khormaei": {
+  "author": "MRG90",
+  "file": "File:Nan khormai.png",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Nan_khormai.png/960px-Nan_khormai.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nan_khormai.png",
+  "thumb": "assets/cooking/nan_khormaei.webp"
  },
  "nan_nargili": {
   "author": "Roozitaa",
@@ -2262,6 +2325,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:SABAMISO_(149751533).jpg",
   "thumb": "assets/cooking/saba_misoni.webp"
  },
+ "sabzi_khordan": {
+  "author": "Nizzan Cohen",
+  "file": "File:Shemesh family Sabzi plate 02.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Shemesh_family_Sabzi_plate_02.jpg/960px-Shemesh_family_Sabzi_plate_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Shemesh_family_Sabzi_plate_02.jpg",
+  "thumb": "assets/cooking/sabzi_khordan.webp"
+ },
  "sabzi_polo": {
   "author": "مانفی",
   "file": "File:Sabzi polo.jpg",
@@ -2371,6 +2443,15 @@
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
   "page": "https://commons.wikimedia.org/wiki/File:Abtin3-1403.jpg",
   "thumb": "assets/cooking/shami.webp"
+ },
+ "sharbat_sekanjabin": {
+  "author": "Rye-96",
+  "file": "File:Sekanjebin (drink).jpg",
+  "full": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Sekanjebin_%28drink%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sekanjebin_(drink).jpg",
+  "thumb": "assets/cooking/sharbat_sekanjabin.webp"
  },
  "shingen_mochi": {
   "author": "T.Tseng",
@@ -2518,6 +2599,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:%E3%82%AD%E3%83%A5%E3%82%A6%E3%83%AA%E3%81%A8%E3%83%AF%E3%82%AB%E3%83%A1%E3%81%AE%E9%85%A2%E3%81%AE%E7%89%A9_-_1.jpg",
   "thumb": "assets/cooking/sunomono.webp"
  },
+ "surook": {
+  "author": "Benyamin farah",
+  "file": "File:سوروک.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/%D8%B3%D9%88%D8%B1%D9%88%DA%A9.jpg/960px-%D8%B3%D9%88%D8%B1%D9%88%DA%A9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:%D8%B3%D9%88%D8%B1%D9%88%DA%A9.jpg",
+  "thumb": "assets/cooking/surook.webp"
+ },
  "sweet_potato": {
   "author": "Hajime NAKANO",
   "file": "File:スイートポテト.jpg",
@@ -2535,6 +2625,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:Taco_Rice.jpg",
   "thumb": "assets/cooking/taco_rice.webp",
   "license_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ "taftoon": {
+  "author": "Abolfazl Arabjavadi",
+  "file": "File:Taftoon 01.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Taftoon_01.jpg/960px-Taftoon_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Taftoon_01.jpg",
+  "thumb": "assets/cooking/taftoon.webp"
  },
  "tahchin": {
   "author": "Renegadesaba",
@@ -2598,6 +2697,15 @@
   "page": "https://commons.wikimedia.org/wiki/File:East_Japan-style_Tanuki_Soba.jpg",
   "thumb": "assets/cooking/tanuki_soba.webp",
   "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "tar_halva": {
+  "author": "Hadis Faghiri",
+  "file": "File:TarHalva Shirazi 16.jpg",
+  "full": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/TarHalva_Shirazi_16.jpg/960px-TarHalva_Shirazi_16.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:TarHalva_Shirazi_16.jpg",
+  "thumb": "assets/cooking/tar_halva.webp"
  },
  "tas_kabab": {
   "author": "E4024",
