@@ -25,7 +25,7 @@ class UpdateScreen extends StatefulWidget {
 enum _Phase { idle, downloading, verifying, installing, needPermission, failed }
 
 class _UpdateScreenState extends State<UpdateScreen> with WidgetsBindingObserver {
-  late final UpdateDownloader _dl = widget.downloader ?? UpdateDownloader();
+  late final UpdateDownloader _dl = widget.downloader ?? UpdateDownloader.debugFactory?.call() ?? UpdateDownloader();
   _Phase _phase = _Phase.idle;
   DownloadProgress? _prog;
   String? _error;

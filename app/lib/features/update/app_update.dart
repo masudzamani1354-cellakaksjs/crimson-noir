@@ -237,7 +237,13 @@ class UpdateDownloader {
   final Dio _dio;
   CancelToken? _cancel;
 
+  /// Test hooks: where the APK goes, and the downloader the update card uses.
+  @visibleForTesting
+  static Directory? debugDir;
+  static UpdateDownloader Function()? debugFactory; // tests only (read by the update card)
+
   static Future<Directory> defaultDir() async {
+    if (debugDir != null) return debugDir!;
     final d = Directory('${(await getApplicationSupportDirectory()).path}/update');
     if (!d.existsSync()) d.createSync(recursive: true);
     return d;

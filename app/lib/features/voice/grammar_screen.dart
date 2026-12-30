@@ -38,7 +38,15 @@ class GrammarScreen extends StatelessWidget {
               actions: const [VoiceMenuButton()],
               bottom: TabBar(indicatorColor: CN.primary, tabs: [
                 for (final l in levels)
-                  Tab(text: '$l  ${byLevel[l]!.where((p) => p['ready'] == true).length}/${byLevel[l]!.length}'),
+                  // level on top, ready/total under it: «N5  84/84» on one line did not fit five tabs on a phone (cut off)
+                  Tab(
+                    height: 54,
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      Text(l, style: const TextStyle(fontWeight: FontWeight.w800)),
+                      Text('${byLevel[l]!.where((p) => p['ready'] == true).length}/${byLevel[l]!.length}',
+                          textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 11)),
+                    ]),
+                  ),
               ]),
             ),
             body: pts.isEmpty

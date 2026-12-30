@@ -339,7 +339,7 @@ class _AssistantViewState extends State<AssistantView> {
       builder: (c) => AlertDialog(
         title: _ja ? RubyLabel(t.sttHintTitle) : Text(t.sttHintTitle),
         content: _ja ? RubyLabel(sttInstallHintFa(lang), key: const Key('assistant-stt-hint')) : Text(sttInstallHintFa(lang), key: const Key('assistant-stt-hint')),
-        actions: [TextButton(onPressed: () => Navigator.pop(c), child: const Text('OK'))],
+        actions: [TextButton(onPressed: () => Navigator.pop(c), child: Text(_ja ? 'OK' : 'باشه'))],
       ),
     );
   }
