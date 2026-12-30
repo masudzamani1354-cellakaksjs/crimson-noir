@@ -460,7 +460,7 @@ class _QueuedCard extends StatelessWidget {
           Row(
             children: [
               Icon(Icons.schedule_send_rounded, color: CN.accent)
-                  .animate(onPlay: (c) => c.repeat())
+                  .animate(onPlay: (c) => loopFew(c))
                   .rotate(begin: -0.03, end: 0.03, duration: 600.ms, curve: Curves.easeInOut)
                   .then()
                   .rotate(begin: 0.03, end: -0.03, duration: 600.ms).isolated(),

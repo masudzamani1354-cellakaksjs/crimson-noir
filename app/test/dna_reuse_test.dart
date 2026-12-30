@@ -21,7 +21,6 @@ import 'package:crimson_noir/features/translation_details/result_view.dart';
 import 'package:crimson_noir/features/translator/translator_controller.dart';
 import 'package:crimson_noir/features/voice/custom_practice_screen.dart';
 import 'package:crimson_noir/features/voice/my_sentence_ja_screen.dart';
-import 'package:crimson_noir/core/mode/side_features.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';

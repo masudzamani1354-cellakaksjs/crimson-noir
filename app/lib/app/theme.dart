@@ -459,6 +459,11 @@ class CNMotion {
   /// tab switches (fade-through)
   static const Duration tab = Duration(milliseconds: 220);
 
+  /// Decorative loops (a breathing icon, a pulsing «جدید» badge, a glowing button) run this many cycles and then
+  /// rest, so a screen left alone draws no frames at all ([loopFew]). Loops that show work in progress (loaders,
+  /// "AI is writing" dots, the playing-word highlight) still run until the work ends.
+  static const int loopTimes = 3;
+
   /// list item stagger: delay per item and the cap (long lists never wait)
   static const int staggerStepMs = 40;
   static const int staggerMaxMs = 320;

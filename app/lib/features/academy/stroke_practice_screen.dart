@@ -605,7 +605,7 @@ class _CheckButton extends StatelessWidget {
           boxShadow: [BoxShadow(color: CN.primary.withValues(alpha: 0.45), blurRadius: 18)],
         ),
         child: b,
-      ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 700.ms, curve: Curves.easeInOut).isolated();
+      ).animate(onPlay: (c) => loopFew(c, reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 700.ms, curve: Curves.easeInOut).isolated();
     }
     return b;
   }

@@ -163,7 +163,16 @@ Map<String, Object?> _stats(_Seg s) {
 final _rec = _Recorder();
 GoRouter get _router => GoRouter.of(rootNavigatorKey.currentContext!);
 
+/// Lets [ms] of real time pass. The binding is fullyLive, so the engine draws exactly the frames the app asks for;
+/// until 2026-12-31 this pumped a frame every ~32 ms, so every "idle" screen showed 25–40 frames a second that the
+/// app never asked for (Windows report: my-sentence, packs, notifications, conversation "drawing constantly").
+/// An idle screen now shows ~0 frames, and a screen that really loops shows its own frames.
 Future<void> _wait(WidgetTester t, int ms) async {
+  if (t.binding is LiveTestWidgetsFlutterBinding &&
+      (t.binding as LiveTestWidgetsFlutterBinding).framePolicy == LiveTestWidgetsFlutterBindingFramePolicy.fullyLive) {
+    await Future<void>.delayed(Duration(milliseconds: ms));
+    return;
+  }
   final end = DateTime.now().add(Duration(milliseconds: ms));
   while (DateTime.now().isBefore(end)) {
     await t.pump(const Duration(milliseconds: 16));

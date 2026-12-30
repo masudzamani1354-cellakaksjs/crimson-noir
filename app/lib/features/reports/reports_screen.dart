@@ -263,7 +263,7 @@ class _StatusOrb extends StatelessWidget {
                         border: Border.all(color: color.withValues(alpha: 0.5), width: 2),
                       ),
                     )
-                    .animate(onPlay: (c) => c.repeat(), delay: (k * 900).ms)
+                    .animate(onPlay: (c) => running ? c.repeat() : loopFew(c), delay: (k * 900).ms)
                     .scaleXY(begin: 0.7, end: 1.15, duration: 1800.ms, curve: Curves.easeOut)
                     .fadeOut(duration: 1800.ms).isolated(),
               AnimatedContainer(

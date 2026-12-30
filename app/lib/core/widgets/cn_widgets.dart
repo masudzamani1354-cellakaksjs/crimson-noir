@@ -33,7 +33,7 @@ extension Stagger on Widget {
   Widget loop(Widget Function(Widget child) animate) => MotionGate(animate: animate, isolate: true, child: this);
 
   /// Its own layer: a repeating effect on this widget repaints only this layer, not the card (and its blurred
-  /// shadows) around it. Append at the end of a looping `.animate(onPlay: (c) => c.repeat())` chain.
+  /// shadows) around it. Append at the end of a looping `.animate(onPlay: (c) => loopFew(c))` chain.
   Widget isolated() => RepaintBoundary(child: this);
 
   /// Press feedback: shrinks a touch while a finger is down and springs back on release ([PressScale]).
@@ -142,6 +142,15 @@ class MotionGate extends StatelessWidget {
     final a = animate(child);
     return isolate ? RepaintBoundary(child: a) : a;
   }
+}
+
+/// Repeats a decorative loop [times] cycles and then rests (perf 2026-12-31: on Windows idle screens kept drawing
+/// 25–40 frames a second because pulsing badges, breathing icons and the translate button's glow looped forever).
+/// With [reverse] a cycle is there and back and the loop rests on its start state, or on its end state with
+/// [restAtEnd] (e.g. a badge that fades 0.65 → 1 rests fully visible). Use in `.animate(onPlay: (c) => loopFew(c))`.
+TickerFuture loopFew(AnimationController c, {bool reverse = false, int times = CNMotion.loopTimes, bool restAtEnd = false}) {
+  final n = reverse ? math.max(1, times * 2 - (restAtEnd ? 1 : 0)) : math.max(1, times);
+  return c.repeat(reverse: reverse, count: n);
 }
 
 /// Brand loading indicator: three ink drops that rise and glow in turn (crimson → gold → pearl).
@@ -463,11 +472,25 @@ class _PulseButtonState extends State<PulseButton> with SingleTickerProviderStat
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _sync(first: true);
+  }
+
+  @override
+  void didUpdateWidget(PulseButton old) {
+    super.didUpdateWidget(old);
+    if (old.loading != widget.loading || (old.onPressed == null) != (widget.onPressed == null)) _sync();
+  }
+
+  /// While loading the shimmer runs until the answer arrives; otherwise the glow breathes a few times when the
+  /// button appears or becomes usable, then rests (an idle translator draws no frames).
+  void _sync({bool first = false}) {
     if (CN.reduceMotion(context)) {
       _c.stop();
       _c.value = 0.25;
-    } else if (!_c.isAnimating) {
-      _c.repeat();
+    } else if (widget.loading) {
+      if (!_c.isAnimating) _c.repeat();
+    } else if (first ? !_c.isAnimating : true) {
+      loopFew(_c);
     }
   }
 
@@ -672,7 +695,7 @@ class NetIndicator extends StatelessWidget {
           ),
         );
         if (level != NetLevel.online) {
-          dot = dot.loop((w) => w.animate(onPlay: (a) => a.repeat(reverse: true)).fade(begin: 1, end: 0.25, duration: 700.ms));
+          dot = dot.loop((w) => w.animate(onPlay: (a) => loopFew(a, reverse: true)).fade(begin: 1, end: 0.25, duration: 700.ms));
         }
         return Semantics(
           button: true,
@@ -746,7 +769,7 @@ class ErrorPanel extends StatelessWidget {
               Icon(
                 Icons.error_outline_rounded,
                 color: CN.primary,
-              ).loop((w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.12, duration: 900.ms)),
+              ).loop((w) => w.animate(onPlay: (c) => loopFew(c, reverse: true)).scaleXY(begin: 1, end: 1.12, duration: 900.ms)),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -876,7 +899,7 @@ class EmptyState extends StatelessWidget {
             icon,
             size: 64,
             color: CN.primary.withValues(alpha: 0.7),
-          ).loop((w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).moveY(begin: -4, end: 4, duration: 1600.ms, curve: Curves.easeInOut)),
+          ).loop((w) => w.animate(onPlay: (c) => loopFew(c, reverse: true)).moveY(begin: -4, end: 4, duration: 1600.ms, curve: Curves.easeInOut)),
           const SizedBox(height: 16),
           RubyLabel(
             title,

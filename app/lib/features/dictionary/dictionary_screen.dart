@@ -439,7 +439,7 @@ class _Home extends StatelessWidget {
                 Text(
                   '辞書',
                   style: JaText.style(size: 40, weight: FontWeight.w700, color: CN.primary),
-                ).animate(onPlay: (c) => c.repeat(reverse: true)).shimmer(duration: 2400.ms, color: CN.text.withValues(alpha: 0.5)).isolated(),
+                ).animate(onPlay: (c) => loopFew(c, reverse: true)).shimmer(duration: 2400.ms, color: CN.text.withValues(alpha: 0.5)).isolated(),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(

@@ -433,7 +433,7 @@ class _PracticeCanvasState extends State<PracticeCanvas> with SingleTickerProvid
   void _syncPulse() {
     // the weak-stroke blink only runs while a report is shown
     if (widget.report != null) {
-      if (!_pulse.isAnimating) _pulse.repeat();
+      if (!_pulse.isAnimating) loopFew(_pulse, times: 4);
     } else if (_pulse.isAnimating) {
       _pulse.stop();
     }

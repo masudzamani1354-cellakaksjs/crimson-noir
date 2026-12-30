@@ -69,7 +69,7 @@ class _ReviewBanner extends StatelessWidget {
             Icons.style_rounded,
             size: 36,
             color: due > 0 ? CN.accent : CN.textDim,
-          ).animate(onPlay: (c) => due > 0 ? c.repeat(reverse: true) : null).rotate(begin: -0.03, end: 0.03, duration: 900.ms).isolated(),
+          ).animate(onPlay: (c) => due > 0 ? loopFew(c, reverse: true) : null).rotate(begin: -0.03, end: 0.03, duration: 900.ms).isolated(),
           const SizedBox(width: 14),
           Expanded(
             child: Column(

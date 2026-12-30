@@ -168,7 +168,7 @@ class _Header extends StatelessWidget {
         decoration: CN.card(glow: CN.primary),
         child: Row(children: [
           Text(ja ? 'ادب' : '文', style: ja ? TextStyle(fontSize: 34, fontWeight: FontWeight.w800, color: CN.primary) : JaText.style(size: 42, weight: FontWeight.w700, color: CN.primary))
-              .loop((w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 0.96, end: 1.04, duration: 1600.ms, curve: Curves.easeInOut)),
+              .loop((w) => w.animate(onPlay: (c) => loopFew(c, reverse: true)).scaleXY(begin: 0.96, end: 1.04, duration: 1600.ms, curve: Curves.easeInOut)),
           const SizedBox(width: 14),
           Expanded(
             child: ja

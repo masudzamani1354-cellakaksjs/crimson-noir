@@ -11,6 +11,10 @@ class InkBackground extends StatefulWidget {
   const InkBackground({super.key, this.enabled = true, this.child});
   final bool enabled;
   final Widget? child;
+
+  /// How long the drift keeps moving after Home appears or after a touch; then it rests on its last frame, so a
+  /// Home left alone draws no frames at all (perf 2026-12-31: idle screens must not keep the GPU busy).
+  static const activeFor = Duration(seconds: 12);
   @override
   State<InkBackground> createState() => _InkBackgroundState();
 }
@@ -37,7 +41,21 @@ class _InkBackgroundState extends State<InkBackground> {
     );
   }
 
-  bool get _run => widget.enabled && !CN.reduceMotion(context) && TickerMode.valuesOf(context).enabled;
+  Timer? _rest;
+  bool _resting = false;
+
+  bool get _run => widget.enabled && !_resting && !CN.reduceMotion(context) && TickerMode.valuesOf(context).enabled;
+
+  /// Wakes the drift up again (a touch on Home, Home shown again) for another [activeFor].
+  void _wake() {
+    _rest?.cancel();
+    _resting = false;
+    _rest = Timer(InkBackground.activeFor, () {
+      _resting = true;
+      if (mounted) _sync();
+    });
+    if (mounted) _sync();
+  }
 
   void _sync() {
     if (_run && _timer == null) {
@@ -50,9 +68,18 @@ class _InkBackgroundState extends State<InkBackground> {
     }
   }
 
+  bool _wasShown = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final shown = TickerMode.valuesOf(context).enabled;
+    if (shown && !_wasShown) {
+      _wasShown = true;
+      _wake();
+      return;
+    }
+    if (!shown) _wasShown = false;
     _sync();
   }
 
@@ -64,6 +91,7 @@ class _InkBackgroundState extends State<InkBackground> {
 
   @override
   void dispose() {
+    _rest?.cancel();
     _timer?.cancel();
     _t.dispose();
     super.dispose();
@@ -80,7 +108,8 @@ class _InkBackgroundState extends State<InkBackground> {
             builder: (_, t, _) => CustomPaint(painter: _InkPainter(t, _motes)),
           ),
         ),
-        if (widget.child != null) widget.child!,
+        if (widget.child != null)
+          Listener(behavior: HitTestBehavior.translucent, onPointerDown: (_) => _wake(), child: widget.child!),
       ],
     );
   }

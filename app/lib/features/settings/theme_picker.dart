@@ -403,7 +403,7 @@ class _PreviewProgressState extends State<_PreviewProgress> with SingleTickerPro
     if (CN.reduceMotion(context)) {
       _c.value = 0.62;
     } else if (!_c.isAnimating) {
-      _c.repeat();
+      loopFew(_c);
     }
   }
 

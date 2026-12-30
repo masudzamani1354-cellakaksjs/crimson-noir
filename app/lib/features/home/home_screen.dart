@@ -284,7 +284,7 @@ class _QuickTranslate extends StatelessWidget {
               tag: 'feature-translator',
               child: Icon(Icons.translate_rounded, color: CN.onPrimary, size: 28),
             ),
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.07, duration: 1400.ms, curve: Curves.easeInOut).isolated(),
+          ).animate(onPlay: (c) => loopFew(c, reverse: true)).scaleXY(begin: 1, end: 1.07, duration: 1400.ms, curve: Curves.easeInOut).isolated(),
           const SizedBox(width: 16),
           Expanded(
             child: Column(
@@ -306,7 +306,7 @@ class _QuickTranslate extends StatelessWidget {
           Icon(
             Icons.arrow_forward_rounded, // mirrors itself into ← inside right-to-left text (matchTextDirection)
             color: CN.primary,
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).moveX(begin: 0, end: isJaSide ? 5 : -5, duration: 900.ms, curve: Curves.easeInOut).isolated(),
+          ).animate(onPlay: (c) => loopFew(c, reverse: true)).moveX(begin: 0, end: isJaSide ? 5 : -5, duration: 900.ms, curve: Curves.easeInOut).isolated(),
         ],
       ),
     );

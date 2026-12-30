@@ -101,6 +101,7 @@ jobs:
         run: flutter pub get
       - name: Build profile APKs (app + tour), x86_64
         working-directory: app
+        timeout-minutes: 30
         run: |
           set -euo pipefail
           mkdir -p build/perf
@@ -110,12 +111,18 @@ jobs:
             --dart-define=CN_ACCESS_TOKEN="$CN_ACCESS_TOKEN" --dart-define=CN_PERF_LABEL="$LABEL"
           cp build/app/outputs/flutter-apk/app-profile.apk build/perf/tour-profile.apk
           ls -la build/perf
+      - name: Free memory for the emulator (Gradle/Kotlin daemons from the build keep GBs)
+        run: |
+          (cd app/android && ./gradlew --stop) || true
+          pkill -f 'KotlinCompileDaemon|GradleDaemon' || true
+          free -m
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Tour on the emulator (API 34, x86_64)
+        timeout-minutes: 60
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -129,6 +136,7 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
           script: bash tools/perf/android_run.sh
       - name: Report + budget
+        timeout-minutes: 5
         run: |
           python3 tools/perf/report.py perf-out | tee -a "$GITHUB_STEP_SUMMARY"
           if [[ -s perf-out/android.json ]]; then
@@ -142,6 +150,17 @@ jobs:
         with:
           path: perf-out
           key: perf-out-android-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Android logs (logcat, watcher, diagnosis) as an artifact
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-android-logs
+          path: |
+            perf-out/android_*.txt
+            perf-out/android_tour.log
+            perf-out/*.json
+          if-no-files-found: ignore
+          retention-days: 14
 
   linux:
     needs: assets
@@ -180,6 +199,7 @@ jobs:
         working-directory: app
         run: flutter pub get
       - name: Start-up (profile build, fresh home, Xvfb)
+        timeout-minutes: 20
         continue-on-error: true
         run: |
           set -x
@@ -195,6 +215,7 @@ jobs:
             python3 tools/perf/startup_probe.py perf-bundle/crimson_noir "$CN_PERF_DIR/linux_startup_second" 10'
           cp "$CN_PERF_DIR/linux_startup_second.json" "$CN_PERF_DIR/linux_startup.json" || true
       - name: Tour (profile, Xvfb + llvmpipe)
+        timeout-minutes: 50
         working-directory: app
         run: |
           export CN_PERF_OUT="$CN_PERF_DIR/linux.json" LIBGL_ALWAYS_SOFTWARE=1
@@ -235,6 +256,7 @@ jobs:
         working-directory: app
         run: flutter pub get
       - name: Start-up (profile build)
+        timeout-minutes: 20
         continue-on-error: true
         run: |
           set -x
@@ -246,6 +268,7 @@ jobs:
           python tools/perf/startup_probe.py perf-bundle/crimson_noir.exe "$CN_PERF_DIR/windows_startup_second" 10
           cp "$CN_PERF_DIR/windows_startup_second.json" "$CN_PERF_DIR/windows_startup.json" || true
       - name: Tour (profile)
+        timeout-minutes: 50
         working-directory: app
         run: |
           export CN_PERF_OUT="$CN_PERF_DIR/windows.json"

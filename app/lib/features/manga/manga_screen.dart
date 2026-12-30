@@ -192,7 +192,7 @@ class MangaDialogueView extends StatelessWidget {
                 if (faText != null) Text('صدا: $faText', style: TextStyle(fontSize: 12, color: CN.textDim)),
               ],
             ),
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 900.ms).isolated(),
+          ).animate(onPlay: (c) => loopFew(c, reverse: true)).scaleXY(begin: 1, end: 1.04, duration: 900.ms).isolated(),
         );
       case LineKind.narration:
       case LineKind.monologue:

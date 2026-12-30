@@ -214,7 +214,7 @@ class _StepView extends StatelessWidget {
             boxShadow: [BoxShadow(color: CN.primary.withValues(alpha: 0.30), blurRadius: 30)],
           ),
           child: Icon(step.icon, size: 60, color: CN.primary).loop(
-                (w) => w.animate(onPlay: (c) => c.repeat(reverse: true)).scaleXY(begin: 0.94, end: 1.06, duration: 1600.ms, curve: Curves.easeInOut),
+                (w) => w.animate(onPlay: (c) => loopFew(c, reverse: true)).scaleXY(begin: 0.94, end: 1.06, duration: 1600.ms, curve: Curves.easeInOut),
               ),
         ).stagger(0),
         const SizedBox(height: 28),

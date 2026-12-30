@@ -55,7 +55,7 @@ class NewBadge extends StatelessWidget {
       decoration: BoxDecoration(color: CN.accent, borderRadius: BorderRadius.circular(8)),
       // the date reads left to right inside the Persian badge (2026-12-29 drew as ۲۹-۱۲-۲۰۲۶)
       child: Text(ja ? '新 $d' : 'جدید \u2066${faDigits(d)}\u2069', style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w800, color: CN.onAccent)),
-    ).animate(onPlay: (c) => c.repeat(reverse: true)).fade(begin: 0.65, end: 1, duration: 1200.ms).isolated();
+    ).animate(onPlay: (c) => loopFew(c, reverse: true, restAtEnd: true)).fade(begin: 0.65, end: 1, duration: 1200.ms).isolated();
   }
 }
 
@@ -70,7 +70,7 @@ class LearnHeader extends StatelessWidget {
         decoration: CN.card(glow: CN.primary),
         child: Row(children: [
           Text(glyph, style: jaGlyph ? JaText.style(size: 42, weight: FontWeight.w700, color: CN.primary) : TextStyle(fontSize: 40, fontWeight: FontWeight.w800, color: CN.primary))
-              .animate(onPlay: (c) => c.repeat(reverse: true))
+              .animate(onPlay: (c) => loopFew(c, reverse: true))
               .scaleXY(begin: 0.96, end: 1.04, duration: 1600.ms, curve: Curves.easeInOut).isolated(),
           const SizedBox(width: 14),
           Expanded(
