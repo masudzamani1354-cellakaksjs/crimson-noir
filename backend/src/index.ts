@@ -16,7 +16,7 @@ import { handleRouterConfig } from "./routercfg";
 import { handleReadings } from "./readings";
 import { handleLearn } from "./learn";
 import { handleExplainIdiom } from "./explain_idiom";
-import { handleAssistant } from "./assistant";
+import { handleAssistant, handleAssistantStream } from "./assistant";
 import { handlePronFeedback } from "./pron_feedback";
 import { handleAppUpdate } from "./app_update";
 import { handleAsrModel } from "./asr_models";
@@ -239,6 +239,10 @@ export async function handleRequest(req: Request, env: Env, ctx: ExecCtx, o: App
       r = await handleReadings(body, router, requestId);
     } else if (path === "/v1/learn") {
       r = await handleLearn(body, router, requestId, kv);
+    } else if (path === "/v1/assistant" && body.stream === true) {
+      const s = await handleAssistantStream(body, router, requestId, { kv, kvWriteBudget: num(env.KV_WRITE_BUDGET, LIMITS.kvWriteBudget), waitUntil: (p) => ctx.waitUntil(p) });
+      if (s instanceof Response) return finish(s);
+      r = s;
     } else if (path === "/v1/assistant") {
       r = await handleAssistant(body, router, requestId, { kv, kvWriteBudget: num(env.KV_WRITE_BUDGET, LIMITS.kvWriteBudget) });
     } else if (path === "/v1/pron_feedback") {

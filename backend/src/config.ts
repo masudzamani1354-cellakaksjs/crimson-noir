@@ -15,6 +15,9 @@
  * «اصطلاحات» slang packs slang-ja / slang-fa; JSON packs served as application/json (2026-12-27).
  * 1.3.0: POST /v1/learn (split translation, deep meaning, tone lab, sentence DNA, Finglish), both directions (2026-12-27).
  * 1.4.x: explain_lang (Japanese explanations), Japanese-note fidelity. 1.5.0: POST /v1/explain_idiom.
+ * 1.7.7: /v1/assistant a5 — "stream": true answers as server-sent events (Gemini streamGenerateContent, first words
+ *        while the model writes), the user's on-device memory notes («حافظه» / 「メモリー」) + "remember" suggestions,
+ *        static system prompt first for Gemini's implicit prefix cache (2026-12-31).
  * 1.6.0: POST /v1/assistant — the in-scope AI helper «هوش مصنوعی» / 「AI」 (src/assistant.ts) (2026-12-29).
  * 1.7.6: /v1/tts-neural takes boundaries:true and returns Edge's word timings (words: [[text, startMs, endMs]]) for
  *        word-level Persian/Japanese karaoke; cached under ttsnw: (plain requests keep ttsn: keys).
@@ -25,11 +28,11 @@
  * 1.7.1: /v1/assistant follows the course age gate (age_group u14 / 14-17 / 18+; absent = as before).
  * 1.7.0: assistant scope widened to the app's whole field (a2); POST /v1/pron_feedback — optional AI pronunciation
  * feedback from a recording (Gemini text model with audio input, never TTS) (2026-12-29). */
-export const VERSION = "1.7.6";
+export const VERSION = "1.7.7";
 /** Oldest app build this server still answers correctly (informational). */
 export const MIN_APP_VERSION = "1.0.0";
 /** Endpoints this server has (the app can show which ones an outdated server lacks). */
-export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs", "converse_memory", "dictionary_batch", "packs-meta", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback", "assistant_age", "assistant_cooking", "assistant_quiz", "assistant_actions", "app_update", "tts_word_boundaries", "asr_models"];
+export const FEATURES = ["translate", "analyze", "dictionary", "readings", "tts", "converse", "router", "health", "packs", "converse_memory", "dictionary_batch", "packs-meta", "learn", "explain_lang", "explain_idiom", "assistant", "assistant_wide", "pron_feedback", "assistant_age", "assistant_cooking", "assistant_quiz", "assistant_actions", "app_update", "tts_word_boundaries", "asr_models", "assistant_stream", "assistant_memory"];
 /** Bump whenever prompts change in a way that should invalidate cached translations. */
 export const PROMPT_VERSION = "p8";
 

@@ -254,6 +254,80 @@ export class Router {
     throw new RouterError(final, errors);
   }
 
+  /**
+   * Streaming run (POST /v1/assistant with stream): models in the same order and with the same skips as [run], ONE
+   * try each (a retry would only add waiting before the first word). [onText] gets the model's text as it arrives.
+   * Until the first piece has gone out, any failure moves on to the next model; after that the answer cannot be
+   * taken back, so a failure throws a RouterError with `streamed` set. [parse] checks the whole text at the end.
+   */
+  async runStream<T>(prompt: Prompt, parse: (text: string) => T | undefined, opts: CallOpts & { firstTokenTimeoutMs?: number }, onText: (piece: string) => void): Promise<RouterSuccess<T>> {
+    const errors: ClassifiedError[] = [];
+    const state = await this.exhaustedNow();
+    const usage = await this.usageDoc();
+    const models = this.modelsForEndpoint();
+    let skipped = 0;
+    let streamed = false;
+    const fail = (e: ClassifiedError): never => {
+      const err = new RouterError(e, errors);
+      (err as RouterError & { streamed?: boolean }).streamed = streamed;
+      throw err;
+    };
+    for (const model of models) {
+      if ((state.exhausted[model.id] ?? 0) > Date.now() || (model.scarce && usedToday(usage, model.id) >= model.est_limit)) {
+        skipped++;
+        errors.push(makeError("quota_exhausted", `${model.id} skipped (daily quota)`, null, "skipped"));
+        continue;
+      }
+      if (isCooling(model.id)) {
+        skipped++;
+        errors.push(makeError(cooldownKind.get(model.id) ?? "model_overloaded", `${model.id} skipped (cooling down)`, null, "skipped"));
+        continue;
+      }
+      const wait = rpmWaitMs(usage, model);
+      if (wait > RPM_WAIT_MAX_MS) {
+        errors.push(makeError("quota_exhausted", `${model.id} skipped (per-minute limit)`, null, "skipped"));
+        continue;
+      }
+      if (wait > 0) await this.sleep(wait);
+      if (this.d.budget.remaining <= 0) break;
+      this.d.budget.remaining--;
+      let err: ClassifiedError;
+      try {
+        await noteCall(this.d.kv, usage, model);
+        const callOpts = model.timeout_ms ? { ...opts, timeoutMs: Math.min(opts.timeoutMs, model.timeout_ms) } : opts;
+        const emit = (piece: string) => {
+          streamed = true;
+          onText(piece);
+        };
+        const result = this.d.provider.stream
+          ? await this.d.provider.stream(prompt, model, callOpts, emit)
+          : await this.d.provider.translate(prompt, model, { ...callOpts, plainText: true }).then((r) => (emit(r.text), r));
+        const value = parse(result.text);
+        if (value !== undefined) {
+          recordCall(model.id, this.d.endpoint, true, undefined, result.usage, result.latency_ms);
+          return { value, model, result, errors };
+        }
+        err = makeError("bad_output", `unparseable/invalid streamed output (${result.text.length} chars)`, 200, "unparseable");
+        recordCall(model.id, this.d.endpoint, false, err, result.usage, result.latency_ms);
+      } catch (e) {
+        err = e instanceof ProviderError ? e.info : makeError("unknown", String((e as Error)?.message ?? e));
+        recordCall(model.id, this.d.endpoint, false, err);
+      }
+      errors.push({ ...err, message_raw: `[${model.id}] ${err.message_raw}` });
+      this.events.push({ model: model.id, kind: err.kind, http_status: err.http_status, detail: err.detail ?? null });
+      if (streamed) fail(err);
+      if (!KINDS[err.kind].try_next && !KINDS[err.kind].retry_same) fail(err);
+      if (err.kind === "quota_exhausted") {
+        if (err.detail === "per_day") {
+          await markExhausted(this.d.kv, model.id);
+          state.exhausted[model.id] = nextPacificMidnight();
+        } else coolDown(model.id, Date.now() + (err.retry_after_ms ?? 60000), "quota_exhausted");
+      } else if (err.kind === "model_overloaded") coolDown(model.id, Date.now() + 120000, "model_overloaded");
+    }
+    const real = errors.filter((e) => e.detail !== "skipped");
+    return fail(skipped === models.length ? makeError("quota_exhausted", "all models exhausted for today", 429, "all_skipped") : mostRelevant(real.length ? real : errors));
+  }
+
   private async tryModel<T>(
     model: ModelSpec, prompt: Prompt, parse: (text: string) => T | undefined, opts: CallOpts,
     tries: number, base: number, state: RouterState, errors: ClassifiedError[],

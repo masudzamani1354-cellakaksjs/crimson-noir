@@ -327,7 +327,8 @@ class PackManager extends ChangeNotifier {
   }
 
   /// Makes a just-downloaded pack the one in use, so the user hears / sees it at once (no restart, no hunting in
-  /// settings): a Persian offline voice becomes the Persian engine with that voice, the Japanese offline voice turns
+  /// settings): a Persian offline voice becomes the voice used when there is no internet (online the Iranian Edge voice
+  /// keeps reading), the Japanese offline voice turns
   /// the on-device engine on. Mecari and Irodori need nothing (readings appear on the next sentence; the Irodori
   /// clips are read when the dialogue plays). Returns false when there is nothing to switch.
   Future<bool> useNow(DownloadPack p, {FaVoicePrefs? fa, Future<void> Function(bool on)? setOnDevice}) async {
@@ -335,8 +336,11 @@ class PackManager extends ChangeNotifier {
     for (final f in p.files) {
       if (f.kind == PackFileKind.piperFa) {
         final prefs = fa ?? await FaVoicePrefs.load();
+        // the downloaded voice becomes THE offline Persian voice; the engine stays «خودکار» (or the user's own
+        // online pick), so online the Iranian Edge voice still reads and Piper takes over without internet. Forcing
+        // Piper here made every Persian sentence robotic and unclear (user report 2026-12-31, build 35).
         prefs.piperVoice = f.name;
-        prefs.engine = FaEngine.piper;
+        if (prefs.engine == FaEngine.piper) prefs.engine = FaEngine.auto;
         return true;
       }
       if (f.kind == PackFileKind.vvm && setOnDevice != null) {

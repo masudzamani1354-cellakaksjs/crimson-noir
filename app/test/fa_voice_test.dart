@@ -390,8 +390,14 @@ void main() {
       expect(api.neural.single['voice'], 'fa-IR-DilaraNeural');
     });
 
-    test('Japanese path unchanged: Persian text without lang fa still refused', () async {
+    test('Persian text without lang fa goes to the Persian voice (never a Japanese engine); mixed text is refused', () async {
       await vs.speak(SpeakRequest('سلام', key: 'k8'));
+      for (var i = 0; i < 100 && (vs.state.value.loading || vs.state.value.playing); i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      expect(api.neural.map((b) => b['voice']), everyElement(startsWith('fa-IR-')));
+      api.neural.clear();
+      await vs.speak(SpeakRequest('سلام こんにちは', key: 'k9'));
       expect(vs.state.value.error, isNotNull);
       expect(api.neural, isEmpty);
     });
