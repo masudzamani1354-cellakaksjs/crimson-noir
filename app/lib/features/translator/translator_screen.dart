@@ -322,15 +322,18 @@ class _TranslatorBodyState extends State<TranslatorBody> {
     );
   }
 
+  // one line, shrunk to fit: «日本語→ペルシア語» broke in the middle of a word on a 411 dp phone
+  Widget _segLabel(String s) => FittedBox(fit: BoxFit.scaleDown, child: Text(s, maxLines: 1, softWrap: false));
+
   Widget _directionSelector() => SizedBox(
     width: double.infinity,
     child: SegmentedButton<TranslateDirection>(
       key: const Key('direction-selector'),
       showSelectedIcon: false,
       segments: [
-        ButtonSegment(value: TranslateDirection.auto, label: Text(tr('خودکار', '自動')), icon: Icon(Icons.auto_awesome_rounded, size: 16)),
-        ButtonSegment(value: TranslateDirection.jaFa, label: Text(tr('ژاپنی→فارسی', '日本語→ペルシア語'))),
-        ButtonSegment(value: TranslateDirection.faJa, label: Text(tr('فارسی→ژاپنی', 'ペルシア語→日本語'))),
+        ButtonSegment(value: TranslateDirection.auto, label: _segLabel(tr('خودکار', '自動')), icon: Icon(Icons.auto_awesome_rounded, size: 16)),
+        ButtonSegment(value: TranslateDirection.jaFa, label: _segLabel(tr('ژاپنی→فارسی', '日本語→ペルシア語'))),
+        ButtonSegment(value: TranslateDirection.faJa, label: _segLabel(tr('فارسی→ژاپنی', 'ペルシア語→日本語'))),
       ],
       selected: {c.direction},
       onSelectionChanged: (s) {

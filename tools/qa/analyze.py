@@ -44,7 +44,7 @@ def contrast(img, box, scale):
     crop = img.crop((l, t, r, b))
     if crop.width * crop.height > 400_000:
         crop = crop.resize((crop.width // 2, crop.height // 2))
-    px = list(crop.getdata())
+    px = list(crop.get_flattened_data()) if hasattr(crop, 'get_flattened_data') else list(crop.getdata())
     cnt = collections.Counter(px)
     bg, n = cnt.most_common(1)[0]
     if n < 0.35 * len(px):
@@ -99,6 +99,10 @@ def main(d):
             if res is None:
                 continue
             cr, bg, fg = res
+            if cr < 1.15:
+                continue  # nothing drawn there (glyph missing in the test fonts, emoji, clipped away): not a colour question
+            if not any(ch.isalnum() for ch in tx['text']):
+                continue  # emoji / symbols only
             large = tx.get('fs', 14) >= 18 or (tx.get('bold') and tx.get('fs', 14) >= 14)
             need = 3.0 if large else 4.5
             if tx.get('op', 1.0) < 0.6:

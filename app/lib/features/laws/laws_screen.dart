@@ -610,7 +610,7 @@ class _LawSources extends StatelessWidget {
           const SizedBox(height: 2),
           ja
               ? RubyLabel('最後《さいご》に確認《かくにん》した日《ひ》：$dd', style: JaText.style(size: 12, color: CN.textDim).copyWith(height: 1.4))
-              : Text('آخرین بررسی: $dd', style: TextStyle(fontSize: 12, color: CN.textDim)),
+              : Text('آخرین بررسی: \u2066$dd\u2069', style: TextStyle(fontSize: 12, color: CN.textDim)),
           for (final s in sources)
             Padding(
               padding: const EdgeInsets.only(top: 10),

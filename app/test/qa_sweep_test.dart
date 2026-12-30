@@ -657,13 +657,13 @@ void main() {
         errors.clear();
         final r = await tapOne(t, route, path, pass, i);
         if (r == null) continue;
-        final where = '${r.label.isEmpty ? '(no label)' : r.label}';
+        final where = r.label.isEmpty ? '(no label)' : r.label;
         takeErrors(route, 'tap $step [$where]');
         if (r.input) continue;
         if (r.fp0 == r.fp1) {
           _report(route, 'tap $step', r.selected ? 'dead-selected' : 'dead', where);
         } else if (r.surf1 != r.surf0 && r.surf1.isNotEmpty) {
-          final sig = '${r.surf1}';
+          final sig = r.surf1;
           if (_photographed.add(sig)) {
             final name = '${slug}__${step.replaceAll('/', '_')}';
             await photo(t, route, 'tap $step [$where] → ${r.surf1}', name);
