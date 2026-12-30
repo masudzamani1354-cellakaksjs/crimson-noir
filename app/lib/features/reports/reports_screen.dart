@@ -13,6 +13,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/server_banner.dart';
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/ruby_label.dart';
+import '../settings/side_picker.dart' show SideSettingsTile;
 
 enum Overall { ok, degraded, down, unknown }
 
@@ -165,6 +166,16 @@ class _ReportsScreenState extends State<ReportsScreen> {
                       ? CNLoader(size: 14, color: CN.text)
                       : const Icon(Icons.bolt_rounded),
                   label: Text(_c.running ? tr('در حال آزمایش…', 'テスト中…') : tr('آزمایش اکنون', '今テストする')),
+                ).stagger(i++),
+                const SizedBox(height: 16),
+                // «زبان من / わたしの言葉»: the side can also be changed from here (user request, item 69) — the same
+                // picker as Settings, so the two sides stay separate everywhere else
+                Material(
+                  key: const Key('reports-side'),
+                  color: CN.surface,
+                  clipBehavior: Clip.antiAlias,
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: CN.line)),
+                  child: const Padding(padding: EdgeInsets.symmetric(horizontal: 4), child: SideSettingsTile()),
                 ).stagger(i++),
                 const SizedBox(height: 20),
                 if (_c.health != null) ...[

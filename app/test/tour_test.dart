@@ -108,6 +108,18 @@ void main() {
     await t.pump(const Duration(seconds: 3));
   });
 
+  testWidgets('Reports links to the side picker (item 69)', (t) async {
+    await _boot(t, '/reports', AppSide.ja);
+    final tile = find.byKey(const Key('settings-side'));
+    await t.scrollUntilVisible(tile, 200, scrollable: find.byType(Scrollable).first);
+    expect(find.byKey(const Key('reports-side')), findsOneWidget);
+    await t.tap(tile);
+    await _frames(t, 8);
+    expect(find.byType(BottomSheet), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 3));
+  });
+
   test('cooking routes belong to their side', () {
     expect(SideFeatures.allowed('/learn/cooking', AppSide.ja), isFalse);
     expect(SideFeatures.allowed('/ja/learn/cooking', AppSide.fa), isFalse);
