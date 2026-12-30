@@ -54,9 +54,12 @@ SpeakRequest slangFa(SlangEntry e, String text, String part) => SpeakRequest(tex
 class SlangScreen extends StatefulWidget {
   /// The pack follows the side («کشوهای جدا»): Persian speakers get the Japanese pack (slang-ja), Japanese speakers
   /// the Persian pack (slang-fa). There is no switch on this screen; Settings «زبان من» changes the side.
-  const SlangScreen({super.key, this.store, this.initialPack, this.section = 'slang'});
+  const SlangScreen({super.key, this.store, this.initialPack, this.section = 'slang', this.initialCat});
   final SlangStore? store;
   final String? initialPack;
+
+  /// Category chip selected when the screen opens (the «ادبی» screen opens ことわざ / 四字熟語 directly).
+  final String? initialCat;
 
   /// 'slang' («اصطلاحات»), 'kinaye' («کنایه») or 'proverb' («ضرب‌المثل»): same screen, one pack per section and side.
   final String section;
@@ -81,7 +84,7 @@ class _SlangScreenState extends State<SlangScreen> {
   late final String _packName = widget.initialPack ?? SlangScreen.packFor(AppSideController.I.value, widget.section);
   final _q = TextEditingController();
   String _query = '';
-  String? _cat;
+  late String? _cat = widget.initialCat;
   bool _onlyFav = false;
   Timer? _debounce;
   SlangPack? _pack;

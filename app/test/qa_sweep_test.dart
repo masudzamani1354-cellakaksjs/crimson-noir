@@ -76,7 +76,7 @@ List<String> _allRoutes() {
     '/splash', '/', '/translator', '/course', '/academy', '/academy/hiragana', '/academy/katakana', '/academy/kanji', '/academy/practice',
     '/dictionary', '/history', '/manga', '/favorites', '/vocabulary', '/reports', '/settings', '/notifications', '/conversation',
     '/phrasebook', '/dialogues', '/grammar', '/slang', '/kinaye', '/proverbs', '/laws', '/ja/laws', '/ai', '/ja/ai', '/my-sentence',
-    '/packs', '/voice', '/theme-setup', '/appearance', '/credits', '/update', '/side-setup',
+    '/packs', '/voice', '/theme-setup', '/appearance', '/credits', '/update', '/side-setup', '/literature', '/tour',
     '/study', '/study/split?text=$q', '/study/furigana?text=$q', '/study/deep?text=$q', '/study/tone?text=$q', '/study/dna?text=$q',
     '/study/review', '/study/cards',
     '/learn/particles', '/learn/verbs', '/learn/keigo', '/learn/culture', '/learn/cooking', '/learn/ency', '/learn/exams',

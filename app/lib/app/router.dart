@@ -34,6 +34,7 @@ import 'desktop_layout.dart';
 import '../features/learn/learn_routes.dart';
 import '../features/course/course_screens.dart';
 import '../features/tour/first_run_tour.dart';
+import '../features/literature/literature_screen.dart';
 import 'shell.dart';
 import 'splash_screen.dart';
 import '../features/update/app_update.dart' show AppUpdateGate;
@@ -239,6 +240,7 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     // «هوش مصنوعی» (Persian side) / 「AIアシスタント」 (Japanese side): separate screens; extra = an item to ask about.
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/ai', pageBuilder: (c, s) => _fadePage(s, AssistantScreen(initialContext: s.extra is AssistantContext ? s.extra as AssistantContext : null))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/ja/ai', pageBuilder: (c, s) => _fadePage(s, AssistantScreenJa(initialContext: s.extra is AssistantContext ? s.extra as AssistantContext : null))),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/literature', pageBuilder: (c, s) => _fadePage(s, const LiteratureScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/kinaye', pageBuilder: (c, s) => _fadePage(s, const SlangScreen(section: 'kinaye'))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/proverbs', pageBuilder: (c, s) => _fadePage(s, const SlangScreen(section: 'proverb'))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),
