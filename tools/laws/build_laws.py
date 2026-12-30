@@ -44,7 +44,7 @@ OUT = os.path.join(ROOT, 'app', 'assets', 'content')
 SEVERITIES = {'info', 'warning', 'fine', 'prison', 'death'}
 STATUSES = {'in_force', 'pending_change', 'unclear'}
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
-VERSION = 2  # bump on every content update (LearnPacks server updates compare `version`); v2 2026-12-30: 125 Japan + 89 Iran entries
+VERSION = 3  # bump on every content update (LearnPacks server updates compare `version`); v2 2026-12-30: 125 Japan + 89 Iran entries; v3 2026-12-31: 181 Japan + 130 Iran
 
 NOTE = {
     'fa': 'این بخش برای آشنایی است، نه مشاوره‌ی حقوقی. قانون‌ها عوض می‌شوند؛ برای کار مهم، متن رسمی را در منبع ببین یا از وکیل بپرس.',
