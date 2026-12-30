@@ -14,6 +14,7 @@ import '../../audio/widgets/voice_picker.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'content.dart';
 import '../readings/mecari/mecari_widgets.dart';
+import '../study/dna_sheet.dart' show DnaButton;
 
 const _catFa = {
   'daily': 'روزمره',
@@ -193,7 +194,7 @@ class _DialoguePlayerScreenState extends State<DialoguePlayerScreen> {
                   ),
                 ]),
                 const SizedBox(height: 4),
-                KaraokeBlock(japanese: l['ja'] as String, persian: l['fa'] as String, tokens: tokensFromJson(l['tok'] as List?), clipId: l['id'] as String, voice: _sel(l), character: true, jaSize: 18),
+                KaraokeBlock(japanese: l['ja'] as String, persian: l['fa'] as String, tokens: tokensFromJson(l['tok'] as List?), clipId: l['id'] as String, voice: _sel(l), character: true, jaSize: 18, trailing: DnaButton(l['ja'] as String)),
               ]),
             ).stagger(i),
         ],

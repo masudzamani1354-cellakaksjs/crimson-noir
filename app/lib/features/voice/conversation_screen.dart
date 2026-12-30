@@ -42,6 +42,7 @@ import 'conversation_store.dart';
 import '../../core/mode/app_side.dart';
 import 'conversation_words.dart';
 import '../../core/widgets/ruby_label.dart';
+import '../study/dna_sheet.dart' show DnaButton;
 
 /// One message of the conversation (kept for older callers; the screen works on [ConvTurn]).
 typedef Turn = ConvTurn;
@@ -653,7 +654,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Text(t.mine ? '${tr('شما گفتید', 'あなた')}: ${t.transcript}' : '${tr('طرف مقابل', '相手')}: ${t.transcript}', style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.6))),
         const SizedBox(height: 6),
-        KaraokeBlock(japanese: t.ja, persian: t.fa, segmentsJa: segJa, segmentsFa: segFa),
+        KaraokeBlock(japanese: t.ja, persian: t.fa, segmentsJa: segJa, segmentsFa: segFa, trailing: DnaButton(isJaSide ? t.fa : t.ja, key: Key('conv-dna-${t.id}'))),
         // dictionary inside the conversation: the words this side learns are tappable (conversation_words.dart)
         if (isJaSide)
           ConvWordStrip(key: Key('conv-words-${t.id}'), text: t.fa, lang: 'fa')

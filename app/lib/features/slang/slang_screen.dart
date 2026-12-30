@@ -26,6 +26,7 @@ import '../../audio/voice_prefs.dart';
 import '../../audio/voice_service.dart';
 import '../../audio/widgets/fa_speak.dart';
 import '../../audio/widgets/speak.dart';
+import '../study/dna_sheet.dart' show DnaButton;
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../core/off_main.dart';
@@ -706,6 +707,8 @@ class SlangDetail extends StatelessWidget {
             ]),
           ),
           SpeakButton(size: 48, tooltip: ja ? tr('شنیدن واژه', '言葉を聞く') : '言葉を聞く', request: () => ja ? slangJa(e, e.spokenWord, 'w') : slangFa(e, e.word, 'w')),
+          // proverbs, kinaye and multi-word expressions are sentences: their DNA shows every piece
+          if (e.section == 'proverb' || e.section == 'kinaye' || e.word.trim().contains(' ')) DnaButton(e.word, key: const Key('slang-word-dna'), size: 44),
         ]).animate().fadeIn(duration: 260.ms).slideY(begin: 0.08, end: 0, duration: 320.ms, curve: Curves.easeOutCubic),
         const SizedBox(height: 8),
         Wrap(spacing: 6, runSpacing: 6, children: [
@@ -802,12 +805,14 @@ class SlangDetail extends StatelessWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(child: ja ? RubyLabel(e.exJaRuby.isEmpty ? e.exWord : e.exJaRuby, style: JaText.style(size: 17).copyWith(height: 1.5)) : faText(e.exWord, size: 16)),
               ja ? SpeakButton(size: 34, request: () => slangJa(e, e.exWord, 'ex')) : FaSpeakButton(e.exWord, size: 34),
+              DnaButton(e.exWord, key: const Key('slang-ex-dna'), size: 34),
             ]),
             if (e.exGloss.isNotEmpty) ...[
             const SizedBox(height: 8),
             Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(child: ja ? faText(e.exGloss) : RubyLabel(e.exJaRuby.isEmpty ? e.exGloss : e.exJaRuby, style: JaText.style(size: 15).copyWith(height: 1.5))),
               ja ? FaSpeakButton(e.exGloss, size: 30) : SpeakButton(size: 30, request: () => slangJa(e, e.exGloss, 'exg')),
+              DnaButton(e.exGloss, size: 30),
             ]),
             ],
             const SizedBox(height: 6),

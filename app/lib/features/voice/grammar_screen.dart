@@ -12,6 +12,7 @@ import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import 'content.dart';
 import '../readings/mecari/mecari_widgets.dart';
+import '../study/dna_sheet.dart' show DnaButton;
 
 const kRegistersFa = {'polite': 'مؤدبانه (丁寧・敬語)', 'casual': 'خودمانی (タメ口)', 'rude': 'بی‌ادبانه (乱暴)'};
 
@@ -259,7 +260,7 @@ class _GrammarPointScreenState extends State<GrammarPointScreen> {
       padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
       decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14)),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        KaraokeBlock(japanese: e['ja'] as String, persian: e['fa'] as String?, tokens: e['tok'] == null ? null : tokensFromJson(e['tok'] as List), clipId: clip ? e['id'] as String? : null, jaSize: 18),
+        KaraokeBlock(japanese: e['ja'] as String, persian: e['fa'] as String?, tokens: e['tok'] == null ? null : tokensFromJson(e['tok'] as List), clipId: clip ? e['id'] as String? : null, jaSize: 18, trailing: DnaButton(e['ja'] as String)),
         if (!reviewed) Text('خوانش بعضی واژه‌ها هنوز تأیید نشده است.', style: TextStyle(fontSize: 11, color: CN.accent.withValues(alpha: 0.8))),
       ]),
     );

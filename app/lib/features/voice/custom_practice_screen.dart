@@ -26,6 +26,8 @@ import 'my_sentence_drills.dart';
 import 'pronunciation.dart';
 import 'sentence_grading.dart';
 import '../readings/mecari/mecari_widgets.dart';
+import '../study/dna_sheet.dart';
+import '../study/learn_core.dart' show L;
 
 final _fa = RegExp(r'[\u0600-\u06FF]');
 
@@ -149,7 +151,16 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
             CollapsibleSection(
               title: t('شنیدن و خواندن'),
               initiallyExpanded: true,
-              child: KaraokeBlock(japanese: ja, persian: r['persian'] as String?, segmentsJa: _seg('ja'), segmentsFa: _seg('fa')),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                KaraokeBlock(japanese: ja, persian: r['persian'] as String?, segmentsJa: _seg('ja'), segmentsFa: _seg('fa')),
+                const SizedBox(height: 8),
+                // Sentence DNA of both sentences (every piece, its reading, its role, the verb, the register, the tree)
+                Wrap(key: const Key('my-dna'), spacing: 8, runSpacing: 8, children: [
+                  DnaChip(ja, key: const Key('my-dna-ja'), label: L.t('دی‌ان‌ای جمله‌ی ژاپنی', '日本語の文のDNA')),
+                  if ((r['persian'] as String? ?? '').trim().isNotEmpty)
+                    DnaChip(r['persian'] as String, key: const Key('my-dna-fa'), label: L.t('دی‌ان‌ای جمله‌ی فارسی', 'ペルシア語の文のDNA')),
+                ]),
+              ]),
             ).stagger(0),
             CollapsibleSection(
               key: const Key('my-mecari'),
@@ -220,7 +231,7 @@ class _CustomPracticeScreenState extends State<CustomPracticeScreen> {
                         padding: const EdgeInsets.only(bottom: 8),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                           Text(v['label_fa'] as String? ?? v['style'] as String? ?? '', style: TextStyle(color: CN.accentText, fontWeight: FontWeight.w700)),
-                          KaraokeBlock(japanese: v['ja'] as String, persian: v['fa'] as String?, jaSize: 17),
+                          KaraokeBlock(japanese: v['ja'] as String, persian: v['fa'] as String?, jaSize: 17, trailing: DnaButton(v['ja'] as String, size: 32)),
                         ]),
                       ),
                 ]),

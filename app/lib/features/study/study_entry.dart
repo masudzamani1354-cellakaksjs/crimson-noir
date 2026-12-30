@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import '../../app/theme.dart';
 import '../../core/widgets/cn_widgets.dart';
 import 'learn_core.dart';
+import 'dna_sheet.dart';
 import 'study_routes.dart';
 import 'review_reminder.dart';
 import 'srs.dart';
@@ -74,7 +75,8 @@ class SentenceLearnActions extends StatelessWidget {
     void go(String tool, String text, {String? ctx}) => unawaited(context.push(studyPath(tool, text, context: ctx)));
     return Wrap(spacing: 8, runSpacing: 8, children: [
       ActionChip(key: const Key('act-deep'), avatar: Icon(Icons.psychology_alt_rounded, size: 18, color: CN.accentText), label: Text(L.t('معنای عمیق', '深い意味')), onPressed: () => go('deep', sentence, ctx: paragraph)),
-      ActionChip(key: const Key('act-dna'), avatar: Icon(Icons.account_tree_rounded, size: 18, color: CN.accentText), label: Text(L.t('دی‌ان‌ای جمله', '文のDNA')), onPressed: () => go('dna', sentence, ctx: paragraph)),
+      // opens as a sheet over the result (the full page is one tap away inside it)
+      DnaChip(sentence, key: const Key('act-dna'), contextText: paragraph),
       ActionChip(key: const Key('act-tone'), avatar: Icon(Icons.tune_rounded, size: 18, color: CN.accentText), label: Text(L.t('آزمایشگاه لحن', 'トーンラボ')), onPressed: () => go('tone', sentence)),
       if (fullText != null && fullText!.trim().isNotEmpty)
         ActionChip(key: const Key('act-split'), avatar: Icon(Icons.vertical_split_rounded, size: 18, color: CN.accentText), label: Text(L.t('ترجمه‌ی دوتکه', '対訳ビュー')), onPressed: () => go('split', fullText!.length > 2000 ? fullText!.substring(0, 2000) : fullText!)),

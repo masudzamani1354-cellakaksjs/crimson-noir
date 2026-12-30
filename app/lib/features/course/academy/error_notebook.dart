@@ -138,6 +138,7 @@ class _ErrorNotebookScreenState extends State<ErrorNotebookScreen> {
           const SizedBox(width: 6),
           Expanded(child: _maybeTarget(m.right)),
           if (it != null) TSpeak(it.text, size: 28),
+          if (it != null && !it.isWord) TDna(it.text, size: 28),
         ]),
         Padding(padding: const EdgeInsets.only(top: 4), child: LText(m.why, size: 13)),
         if (m.count > 1) LText(fa ? '${faDigitsAlways(m.count)} بار تکرار شده' : '${m.count}回《かい》くり返《かえ》し', size: 11.5, color: CN.textFaint),

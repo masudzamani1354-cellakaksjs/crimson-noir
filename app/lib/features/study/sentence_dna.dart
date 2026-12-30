@@ -256,6 +256,9 @@ class _SentenceDnaViewState extends State<SentenceDnaView> {
             ),
           ),
           LangSpeakButton(s, _lang),
+          // the whole sentence as a flashcard (only in the language being learned)
+          if (LearnPrefs.side.value.target == _lang && translation.isNotEmpty)
+            FlashcardToggle(key: const Key('dna-sentence-card'), lang: _lang, front: s, meaning: translation, source: 'dna'),
         ]),
         if (translation.isNotEmpty) Directionality(textDirection: dirOf(other), child: Text(translation, style: langStyle(other, size: 14, color: CN.textDim))),
       ]),

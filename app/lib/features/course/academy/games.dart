@@ -422,6 +422,7 @@ class _StoryScreenState extends State<StoryScreen> {
           child: Row(children: [
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [TText(text: l.text, latin: l.latin, size: 17), LText(l.meaning, size: 12.5, color: CN.textDim)])),
             TSpeak(l.text, size: 30),
+            TDna(l.text, size: 30),
           ]),
         ),
       );

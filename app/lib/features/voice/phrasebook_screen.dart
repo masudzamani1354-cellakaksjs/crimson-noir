@@ -9,6 +9,7 @@ import '../../core/widgets/cn_widgets.dart';
 import 'content.dart';
 import '../../audio/widgets/fa_speak.dart';
 import '../readings/mecari/mecari_widgets.dart';
+import '../study/dna_sheet.dart' show DnaButton;
 
 class PhrasebookScreen extends StatefulWidget {
   const PhrasebookScreen({super.key});
@@ -96,7 +97,7 @@ class _PhraseCard extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(textDirection: TextDirection.rtl, children: [Expanded(child: Text(line.fa, style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w700), textDirection: TextDirection.rtl)), FaSpeakButton(line.fa, size: 28)]),
         const SizedBox(height: 6),
-        KaraokeBlock(japanese: line.ja, tokens: line.tokens, clipId: line.id, clipSlotSuffix: true, jaSize: 18),
+        KaraokeBlock(japanese: line.ja, tokens: line.tokens, clipId: line.id, clipSlotSuffix: true, jaSize: 18, trailing: DnaButton(line.ja)),
         if (line.en != null) Text(line.en!, style: TextStyle(fontSize: 12, color: CN.text.withValues(alpha: 0.5)), textDirection: TextDirection.ltr),
       ]),
     );

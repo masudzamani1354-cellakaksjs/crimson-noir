@@ -97,9 +97,13 @@ class LearnCache {
   }
 
   @visibleForTesting
-  static LearnCache inMemory() => _i = LearnCache._(sqlite3.openInMemory());
+  static LearnCache inMemory() {
+    LearnService.I.debugClearMemory();
+    return _i = LearnCache._(sqlite3.openInMemory());
+  }
   @visibleForTesting
   static void debugReset() {
+    LearnService.I.debugClearMemory();
     _i = null;
     _opening = null;
   }
@@ -147,6 +151,29 @@ class LearnService {
 
   final SingleFlight<String, LearnResult> _flight = SingleFlight();
 
+  /// Decoded answers of this session (most recent last), so a result opened again (a DNA sheet reopened, the same
+  /// lesson line) paints in the first frame: no SQLite read, no JSON decode, no skeleton flash.
+  final Map<String, LearnResult> _mem = {};
+  static const memEntries = 48;
+
+  void _remember(String k, LearnResult r) {
+    _mem.remove(k);
+    if (_mem.length >= memEntries) _mem.remove(_mem.keys.first);
+    _mem[k] = r;
+  }
+
+  /// The answer already decoded in this session, or null (synchronous; never touches the disk or the network).
+  LearnResult? peek(String feature, String text, {required String lang, required String learner, String? context}) {
+    final k = LearnCache.key(feature, text, lang, learner, context);
+    final r = _mem.remove(k);
+    if (r == null) return null;
+    _mem[k] = r;
+    return LearnResult(r.json, cached: true);
+  }
+
+  @visibleForTesting
+  void debugClearMemory() => _mem.clear();
+
   /// Cached answer only (no network), or null.
   Future<LearnResult?> cachedOnly(String feature, String text, {required String lang, required String learner, String? context}) async {
     try {
@@ -162,7 +189,19 @@ class LearnService {
   /// The answer for [feature] on [text]: device cache first, then the server. [refresh] skips the device cache.
   Future<LearnResult> fetch(String feature, String text, {required String lang, required String learner, String? context, bool refresh = false}) {
     final k = LearnCache.key(feature, text, lang, learner, context);
+    if (!refresh) {
+      final m = _mem[k];
+      if (m != null) return Future.value(LearnResult(m.json, cached: true));
+    }
     return _flight(k, () async {
+      final r = await _fetch(k, feature, text, lang: lang, learner: learner, context: context, refresh: refresh);
+      if (!r.offline) _remember(k, r);
+      return r;
+    });
+  }
+
+  Future<LearnResult> _fetch(String k, String feature, String text, {required String lang, required String learner, String? context, bool refresh = false}) async {
+    {
       LearnCache? cache;
       try {
         cache = await LearnCache.open();
@@ -187,7 +226,7 @@ class LearnService {
         }
         rethrow;
       }
-    });
+    }
   }
 }
 
