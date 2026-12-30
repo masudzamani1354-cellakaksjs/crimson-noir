@@ -17,6 +17,8 @@ import gzip, json, sys, os
 ROOT = os.path.join(os.path.dirname(__file__), '..', '..')
 OUT = os.path.join(ROOT, 'app', 'assets', 'content')
 CATMAP = {'food': 'food-culture'}
+UPDATED = '2026-12-31'
+SKIP = {'ir-hostage'}  # harvested article is the generic topic, not about Iran
 
 
 def main(items_path, cats_path):
@@ -43,6 +45,8 @@ def main(items_path, cats_path):
         with gzip.open(sec_path, 'rt', encoding='utf-8') as f:
             bodies = json.load(f)
     dropped_img = 0
+    names_fa = {i['name_fa'] for i in items}
+    names_ja = {i['name_ja'] for i in items}
     for side in ('japan', 'iran'):
         for it in draft[side]:
             if it['id'] in ids:
@@ -54,6 +58,8 @@ def main(items_path, cats_path):
                         if old['id'] == it['id']:
                             old['body'] = True
                 continue
+            if it['id'] in SKIP or it['name_fa'] in names_fa or it['name_ja'] in names_ja:
+                continue  # same article as an item already in the pack (another English title led to it)
             it = dict(it)
             it['cat'] = CATMAP.get(it['cat'], it['cat'])
             assert it['cat'] in have, it['cat']
@@ -69,6 +75,8 @@ def main(items_path, cats_path):
                 bodies[it['id']] = secs
                 it['body'] = True
             ids.add(it['id'])
+            names_fa.add(it['name_fa'])
+            names_ja.add(it['name_ja'])
             items.append(it)
     for it in items:
         if it.get('body') and it['id'] not in bodies:
@@ -82,12 +90,13 @@ def main(items_path, cats_path):
                 it['related'] = rel
             else:
                 it.pop('related')
+    wsrc = {'title': 'Wikipedia (fa, ja) — CC BY-SA 4.0; article text excerpted as written, each item names its revision', 'url': 'https://creativecommons.org/licenses/by-sa/4.0/'}
+    added = len(items) - len(v1['items'])
     out = {
-        'version': 2,
-        'updated': '2026-12-29',
-        'sources': v1.get('sources', []) + [
-            {'title': 'Wikipedia (fa, ja) — CC BY-SA 4.0; article text excerpted as written, each item names its revision', 'url': 'https://creativecommons.org/licenses/by-sa/4.0/'},
-        ],
+        # a run that adds articles bumps the pack version (the app takes a server pack only when it is newer)
+        'version': v1.get('version', 2) + (1 if added else 0),
+        'updated': UPDATED if added else v1.get('updated', UPDATED),
+        'sources': [x for x in v1.get('sources', []) if x != wsrc] + [wsrc],
         'cats': cats,
         'belief_kinds': v1['belief_kinds'],
         'evidence': v1['evidence'],
