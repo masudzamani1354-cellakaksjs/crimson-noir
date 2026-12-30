@@ -30,6 +30,13 @@ String normalizeFaForTts(String input) {
   s = s.replaceAll(RegExp('^$zwnj|$zwnj\$'), '');
   // «۵۰٪» / «50%» → «پنجاه درصد» (the voice otherwise skips the sign or says it in English)
   s = s.replaceAllMapped(RegExp(r'([\d۰-۹٠-٩]+(?:[.٫][\d۰-۹٠-٩]+)?)\s*[%٪]'), (m) => '${m[1]} درصد');
+  // clock times «۸:۳۰» / «08:30» → «هشت و سی دقیقه» (Edge otherwise says the colon or reads «۸» «۳۰» apart);
+  // «۸:۰۰» → «هشت». Only an hour 0–24 and minutes 00–59 count as a time; anything else stays a number.
+  s = s.replaceAllMapped(RegExp(r'(?<![\d۰-۹٠-٩:])([\d۰-۹٠-٩]{1,2})\s*:\s*([\d۰-۹٠-٩]{2})(?![\d۰-۹٠-٩:])'), (m) {
+    final h = int.parse(_toAsciiDigits(m[1]!)), mi = int.parse(_toAsciiDigits(m[2]!));
+    if (h > 24 || mi > 59) return m[0]!;
+    return mi == 0 ? faNumberWords(h) : '${faNumberWords(h)} و ${faNumberWords(mi)} دقیقه';
+  });
   // numbers → words (Persian)
   s = _numbersToWords(s);
   // «...» → «…» (one pause, not three dots read out), a dash between words → a comma pause

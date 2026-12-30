@@ -125,7 +125,10 @@ void main() {
       expect(vs.lastTtfsMs, lessThan(firstPiece + 250));
       expect(vs.lastTtfsMs, lessThan(whole ~/ 3));
       expect(vs.chunkLog, chunks);
-      expect(player.played.length, chunks.length);
+      // pieces already made when one ends are joined into one sound (no player restart = no gap): at most one
+      // player start per piece, usually fewer
+      expect(player.played.length, inInclusiveRange(1, chunks.length));
+      expect(player.played.length, lessThan(chunks.length), reason: 'ready pieces are joined');
       expect(asked.join(), longText); // every character reached the engine, crude words included
       expect(asked, chunks);
       // pipelining: each next piece (≤ ~1 s to make) was ready when the previous one (400 ms) ended,

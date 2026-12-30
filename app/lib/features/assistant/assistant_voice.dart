@@ -9,10 +9,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../audio/fa/fa_speech.dart' show prepareFaSpeech;
-import '../../audio/fa/fa_text.dart' show splitFaSentences;
-import '../../audio/fa/fa_voices.dart' show FaEngine, FaVoicePrefs, resolveFaEngine;
-import '../../core/api/api_client.dart' show NeuralVoiceApi;
+import '../../audio/fa/fa_voices.dart' show FaEngine;
 import '../../audio/voice_service.dart';
 import 'assistant_logic.dart';
 import 'assistant_voice_logic.dart';
@@ -26,35 +23,10 @@ abstract class ReaderBackend {
   Future<SpeakRequest> requestFor(SpeechUnit u, String key, {double? rate});
 }
 
-class VoiceReaderBackend implements ReaderBackend, ReaderPrefetch {
+class VoiceReaderBackend implements ReaderBackend {
   VoiceReaderBackend(this.vs);
   final VoiceService vs;
 
-  /// Makes the next sentence ready while the current one plays, through the voice service's own public parts only
-  /// (the engines are not touched): Japanese → [VoiceService.prefetch] (the downloaded on-device voice, cached in
-  /// memory); Persian with the online Edge voice → the same /v1/tts-neural request the voice will make, so the
-  /// server has it cached and answers at once. Best effort: errors are ignored.
-  @override
-  void prefetch(SpeechUnit u) {
-    if (u.lang == 'ja') {
-      unawaited(vs.prefetch([u.speak]).catchError((_) => 0));
-      return;
-    }
-    unawaited(() async {
-      try {
-        final api = vs.api;
-        if (api is! NeuralVoiceApi) return;
-        final fp = await FaVoicePrefs.load();
-        // only when the Persian voice is the online Edge one (a wasted warm-up otherwise costs nothing but a request)
-        if (resolveFaEngine(fp, piperInstalled: false) != FaEngine.edge) return;
-        final spoken = prepareFaSpeech(u.speak).spoken;
-        if (spoken.isEmpty) return;
-        final piece = spoken.length >= faChunkMinChars ? splitFaSentences(spoken).first : spoken;
-        final rate = vs.prefs.rate;
-        await (api as NeuralVoiceApi).ttsNeural({'text': piece, 'voice': fp.edgeVoice, 'rate': edgeRatePercent(rate), if (vs.prefs.pitch != 0) 'pitch': (vs.prefs.pitch * 15).round(), 'boundaries': true});
-      } catch (_) {}
-    }());
-  }
   @override
   ValueListenable<Playback> get state => vs.state;
   @override
@@ -78,7 +50,8 @@ class VoiceReaderBackend implements ReaderBackend, ReaderPrefetch {
   }
 }
 
-/// Optional: a backend that can make the NEXT piece of audio ready while the current one plays (gapless reading).
+/// Optional (test backends): make the NEXT request's audio ready while the current one plays. The real backend uses
+/// [VoiceService.prefetchRequest] directly in the reading loop.
 abstract class ReaderPrefetch {
   void prefetch(SpeechUnit u);
 }
@@ -109,6 +82,7 @@ class AssistantReader extends ChangeNotifier {
   // live (streaming) state: sentences [0, _complete) are finished; more may come until endLive
   bool _live = false;
   int _complete = 0;
+  (int, int)? _prefetched;
   Completer<void>? _more;
 
   /// Requests sent to the voice (tests: whole sentences, joined per batch; never single words).
@@ -208,7 +182,10 @@ class AssistantReader extends ChangeNotifier {
     final u0 = units[i];
     var end = i + 1;
     var chars = u0.speak.length;
-    if (!first) {
+    final pre = _prefetched;
+    if (!first && pre != null && pre.$1 == i && pre.$2 <= _complete) {
+      end = pre.$2; // exactly the request whose audio was made ahead
+    } else if (!first) {
       while (end < _complete && end - i < batchMaxUnits && units[end].lang == u0.lang && chars + units[end].speak.length <= batchMaxChars) {
         chars += units[end].speak.length;
         end++;
@@ -244,8 +221,18 @@ class AssistantReader extends ChangeNotifier {
       final req = await b.requestFor(u, k);
       if (gen != _gen) return;
       spokenLog.add(u.speak);
-      // the next request is made ready while this one plays
-      if (b is ReaderPrefetch && end < _complete) (b as ReaderPrefetch).prefetch(_batch(end, first: false).$1);
+      // the NEXT request is made while this one plays, so sentences follow each other without a wait for the
+      // voice (the answer used to be read in pieces with a pause before every sentence). The next batch is fixed
+      // now (_prefetched) so the audio made ahead is exactly what is read next, even if more sentences stream in.
+      if (end < _complete) {
+        final (nu, ne) = _batch(end, first: false);
+        _prefetched = (end, ne);
+        if (b is VoiceReaderBackend) {
+          unawaited(b.requestFor(nu, 'ai-read:${identityHashCode(messageKey)}:$end-$ne').then(b.vs.prefetchRequest).catchError((Object _) {}));
+        } else if (b is ReaderPrefetch) {
+          (b as ReaderPrefetch).prefetch(nu);
+        }
+      }
       final ok = await _speakAndWait(b, req, k, gen);
       if (gen != _gen) return;
       if (!ok) {
