@@ -71,6 +71,10 @@ grep -E 'CN-PERF' "$OUT/android_logcat_full.txt" > "$OUT/android_logcat_perf.txt
   echo "adb state after tour: $state"
   echo "--- app process deaths / crashes in logcat"
   grep -E 'FATAL EXCEPTION|AndroidRuntime|Fatal signal|SIGSEGV|SIGABRT|lowmemorykiller|lmkd|Process com\.crimsonnoir\.app .*(died|has died)|ActivityManager: Killing .*crimsonnoir|am_kill|Out of memory|OutOfMemoryError|ANR in com\.crimsonnoir' "$OUT/android_logcat_full.txt" | tail -n 80
+  echo "--- tour steps reached (last 8)"
+  grep -E 'CN-PERF-STEP' "$OUT/android_logcat_full.txt" | tail -n 8
+  echo "--- app log (last 25 flutter lines)"
+  grep -E ' (I|W|E) flutter' "$OUT/android_logcat_full.txt" | tail -n 25
   echo "--- last 40 logcat lines"
   tail -n 40 "$OUT/android_logcat_full.txt"
   echo "--- host kernel (OOM killer)"

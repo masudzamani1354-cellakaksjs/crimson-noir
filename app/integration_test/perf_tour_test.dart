@@ -201,6 +201,9 @@ Future<void> _seg(WidgetTester t, String name, Future<void> Function() body) asy
     _skipped.add(name);
     return;
   }
+  // a step line in the device log: when a run dies (the Android emulator froze mid-tour since 12-28) the last
+  // line names the scenario it died in
+  debugPrint('CN-PERF-STEP $name at ${_tourSw.elapsed.inSeconds}s');
   _rec.begin(name);
   try {
     await body();
