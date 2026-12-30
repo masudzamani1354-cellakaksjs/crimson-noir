@@ -6,8 +6,6 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:crimson_noir/app/theme.dart';
-import 'package:crimson_noir/app/themes/registry.dart';
-import 'package:crimson_noir/app/themes/theme_controller.dart';
 import 'package:crimson_noir/features/learn/conj/conjugation_screen.dart';
 import 'package:crimson_noir/features/learn/conj/ja_conjugator.dart';
 import 'package:crimson_noir/core/mode/side_features.dart';

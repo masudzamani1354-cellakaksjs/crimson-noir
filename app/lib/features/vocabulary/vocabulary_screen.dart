@@ -76,7 +76,7 @@ class _ReviewBanner extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  due > 0 ? tr('${faDigits(due)} کارت برای مرور آماده است', '復習できるカードが ${due} 枚あります') : tr('فعلاً کارتی برای مرور نیست', '今は復習するカードはありません'),
+                  due > 0 ? tr('${faDigits(due)} کارت برای مرور آماده است', '復習できるカードが $due 枚あります') : tr('فعلاً کارتی برای مرور نیست', '今は復習するカードはありません'),
                   style: const TextStyle(fontWeight: FontWeight.w800),
                 ),
                 if (collectionId == null)

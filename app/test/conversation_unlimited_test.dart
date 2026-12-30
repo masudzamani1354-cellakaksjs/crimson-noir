@@ -31,7 +31,7 @@ Map<String, dynamic> _answer(String text, {String? summary}) => {
   'variants': [],
   'notes_fa': [],
   'warnings_fa': [],
-  if (summary != null) 'summary': summary,
+  'summary': ?summary,
 };
 
 class _Api implements VoiceApi {
@@ -224,7 +224,7 @@ void main() {
 
       final growthMb = (rss.last - rss[1]) / (1 << 20); // after warm-up (first 500 turns)
       // ignore: avoid_print
-      print('SOAK conversation 5000 turns: append+context ${appendMs} ms, window max $maxWin (cap ${w.cap}), '
+      print('SOAK conversation 5000 turns: append+context $appendMs ms, window max $maxWin (cap ${w.cap}), '
           'context ≤ $maxCtx turns, summary ≤ $maxSummary chars, folds $folds (≤ $maxFold turns each), pages back $pages, '
           'RSS ${rss.map((r) => (r / (1 << 20)).toStringAsFixed(0)).join('→')} MB (growth after warm-up ${growthMb.toStringAsFixed(1)} MB)');
       expect(growthMb, lessThan(120), reason: 'memory must not grow with the number of turns');

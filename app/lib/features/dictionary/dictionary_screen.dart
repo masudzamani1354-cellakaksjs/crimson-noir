@@ -487,7 +487,7 @@ class _Home extends StatelessWidget {
                       Icon(Icons.style_rounded, color: due > 0 ? CN.accent : CN.textDim),
                       const SizedBox(width: 10),
                       Expanded(
-                        child: Text(tr('مرور امروز: ${faDigits(due)}', '今日の復習：${due}'), style: const TextStyle(fontWeight: FontWeight.w700)),
+                        child: Text(tr('مرور امروز: ${faDigits(due)}', '今日の復習：$due'), style: const TextStyle(fontWeight: FontWeight.w700)),
                       ),
                     ],
                   ),

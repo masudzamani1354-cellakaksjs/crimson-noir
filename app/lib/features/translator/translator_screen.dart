@@ -259,7 +259,7 @@ class _TranslatorBodyState extends State<TranslatorBody> {
                               ),
                             Expanded(
                               child: Text(
-                                tr('${faDigits(text.characters.length)} نویسه · ${faDigits(words)} واژه', '${text.characters.length} 文字・${words} 語'),
+                                tr('${faDigits(text.characters.length)} نویسه · ${faDigits(words)} واژه', '${text.characters.length} 文字・$words 語'),
                                 textAlign: TextAlign.end,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -534,8 +534,8 @@ class _QueueBanner extends StatelessWidget {
                 Expanded(
                   child: Text(
                     [
-                      if (n > 0) trp('${faDigits(n)} ترجمه در صف؛ پس از اتصال خودکار ارسال می‌شود', '翻訳《ほんやく》待ち ${n} 件。つながったら自動で送ります'),
-                      if (f > 0) tr('${faDigits(f)} مورد ناموفق', '失敗 ${f} 件'),
+                      if (n > 0) trp('${faDigits(n)} ترجمه در صف؛ پس از اتصال خودکار ارسال می‌شود', '翻訳《ほんやく》待ち $n 件。つながったら自動で送ります'),
+                      if (f > 0) tr('${faDigits(f)} مورد ناموفق', '失敗 $f 件'),
                     ].join(' · '),
                     style: const TextStyle(fontSize: 13),
                   ),

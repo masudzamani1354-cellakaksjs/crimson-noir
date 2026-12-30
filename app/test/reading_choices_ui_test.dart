@@ -56,7 +56,7 @@ INSERT INTO sense VALUES(1379430,0,'n',NULL,NULL,NULL,NULL,'living thing; organi
   (1584660,0,'n,adv',NULL,NULL,NULL,NULL,'tomorrow',NULL,NULL,NULL,NULL,NULL),
   (1584660,1,'n,adv',NULL,NULL,NULL,NULL,'near future',NULL,NULL,'明日','あす',NULL);
 ''');
-  db.dispose();
+  db.close();
   return path;
 }
 

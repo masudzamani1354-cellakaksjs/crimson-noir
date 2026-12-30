@@ -19,7 +19,6 @@ import '../../core/mode/app_side.dart';
 import '../../core/models/models.dart';
 import '../../core/services.dart';
 import '../../core/widgets/ja_text.dart';
-import '../../romaji/kana_hepburn.dart';
 import '../../romaji/romaji_engine.dart';
 import '../dictionary/dict_db.dart';
 import '../study/srs.dart';

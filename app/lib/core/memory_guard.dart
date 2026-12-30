@@ -1,7 +1,6 @@
 // Memory guard (audit 2026-12-27): when Android asks apps to trim memory (onTrimMemory / onLowMemory, which Flutter
 // forwards as WidgetsBindingObserver.didHaveMemoryPressure), drop every cache that can be rebuilt, so a 7-hour
 // session on a small phone is not killed in the background and does not slow down.
-import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
 class MemoryGuard with WidgetsBindingObserver {

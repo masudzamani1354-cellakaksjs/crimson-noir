@@ -87,7 +87,7 @@ List<String> _lines(String t) => t.split(RegExp(r'\r?\n')).map((l) => l.trim()).
 
 /// Speaker-aware rendering of a manga-mode result.
 class MangaDialogueView extends StatelessWidget {
-  MangaDialogueView({super.key, required this.result});
+  const MangaDialogueView({super.key, required this.result});
   final TranslationResult result;
 
   static List<Color> get _palette => CN.spectrum ?? [CN.primary, CN.accent, CN.text];

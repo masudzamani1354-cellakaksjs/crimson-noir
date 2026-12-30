@@ -107,7 +107,7 @@ class LearnTile extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Flexible(child: Text(title, style: jaTitle ? JaText.style(size: 16, weight: FontWeight.w700) : const TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800))),
-                  if (badge != null) badge!,
+                  ?badge,
                 ]),
                 if (subtitle != null) ...[
                   const SizedBox(height: 3),

@@ -357,7 +357,7 @@ void _applyMultiWordReadings(List<CoreToken> t) {
   }
 }
 
-/// Places one attends (school, work…): «<place>に通う» = かよう.
+/// Places one attends (school, work…): «`<place>`に通う» = かよう.
 const List<String> kAttendPlaces = ['学校', '高校', '大学', '中学', '小学校', '塾', '会社', '病院', 'ジム', '教室', '幼稚園', '保育園', '職場', '予備校', '大学院', '道場', '歯医者', '教会', 'モスク'];
 
 /// Certain context rules (each one unit-tested). Anything they do not cover stays ambiguous.

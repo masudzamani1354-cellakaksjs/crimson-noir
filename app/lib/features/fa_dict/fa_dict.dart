@@ -42,7 +42,7 @@ class FaDictEntry {
         reading: r[2] as String,
         pos: r[3] as String,
         en: (r[4] as List).cast<String>(),
-        ja: [for (final m in (r[5] as List)) FaDictMeaning(m[0] as String, m[1] as String, m[2] as String, m[3] as Object)],
+        ja: [for (final m in (r[5] as List).cast<List<Object?>>()) FaDictMeaning(m[0] as String, m[1] as String, m[2] as String, m[3] as Object)],
       );
 
   List<dynamic> toRow() => [fa, vowelled, reading, pos, en, [for (final m in ja) [m.ja, m.kana, m.src, m.ref]]];
@@ -62,7 +62,7 @@ class FaDictIndex {
       _fa.add((_faKey(r[0] as String), i));
       final lat = r[2] as String;
       if (lat.isNotEmpty) _lat.add((_latKey(lat), i));
-      for (final m in (r[5] as List)) {
+      for (final m in (r[5] as List).cast<List<Object?>>()) {
         _ja.putIfAbsent(m[0] as String, () => []).add(i);
         final k = m[1] as String;
         if (k.isNotEmpty) _ja.putIfAbsent(k, () => []).add(i);
@@ -139,7 +139,7 @@ class FaDictIndex {
   }
 
   /// Entries with a Japanese meaning from Wiktionary come before machine-translated-only ones.
-  int _rank(int i) => (rows[i][5] as List).any((m) => m[2] == 'wt') ? 0 : 1;
+  int _rank(int i) => (rows[i][5] as List).cast<List<Object?>>().any((m) => m[2] == 'wt') ? 0 : 1;
 }
 
 /// Decodes the asset bytes (gzip JSON) to the meta map + rows.

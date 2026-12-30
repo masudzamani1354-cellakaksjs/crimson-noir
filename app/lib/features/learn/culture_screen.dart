@@ -340,7 +340,7 @@ List<(Map<String, dynamic>, Map<String, dynamic>)> encyBeliefs(Map<String, dynam
     ];
 
 class EncyBeliefsHeader extends StatelessWidget {
-  const EncyBeliefsHeader({required this.ja});
+  const EncyBeliefsHeader({super.key, required this.ja});
   final bool ja;
   @override
   Widget build(BuildContext context) => Container(

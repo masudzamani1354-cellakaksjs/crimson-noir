@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -54,7 +55,7 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
     if (route == '/' || kTabRoots.contains(route)) {
       _router.go(route);
     } else {
-      _router.push(route);
+      unawaited(_router.push(route));
     }
   }
 

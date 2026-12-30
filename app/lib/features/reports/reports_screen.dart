@@ -416,7 +416,7 @@ class _QuotaCard extends StatelessWidget {
                 child: Text(tr('مصرف امروز', '今日の使用量'), style: TextStyle(fontWeight: FontWeight.w800)),
               ),
               Text(
-                limit == null ? tr('${faDigits(used)} درخواست', '${used} 回') : tr('${faDigits(used)} از ~${faDigits(limit)}', '${used} / 約 ${limit}'),
+                limit == null ? tr('${faDigits(used)} درخواست', '$used 回') : tr('${faDigits(used)} از ~${faDigits(limit)}', '$used / 約 $limit'),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
             ],

@@ -76,7 +76,7 @@ class LearnPacks {
       if ((bundled['version'] as int? ?? 0) >= (j['version'] as int)) return false;
       await f.parent.create(recursive: true);
       await f.writeAsString(body, flush: true);
-      _cache.remove(name);
+      unawaited(_cache.remove(name)?.catchError((Object _) => <String, dynamic>{})); // the old load is dropped, not awaited
       revision.value++;
       final (fa, ja) = notifyPackLabel(name);
       SectionNotify.I.packsArrived(fa, ja, once: '$name.v${j['version']}');

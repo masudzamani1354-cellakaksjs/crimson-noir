@@ -445,7 +445,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   subtitle: Text(tr('علاقه‌مندی‌ها حفظ می‌شوند', 'お気に入りは残ります'), style: TextStyle(fontSize: 12, color: CN.textFaint)),
                   onTap: () => _confirm(trp('پاک کردن تاریخچه؟', '履歴《りれき》を消しますか？'), tr('همه‌ی ترجمه‌ها به‌جز علاقه‌مندی‌ها پاک می‌شوند.', 'お気に入り以外の訳が全部消えます。'), () async {
                     final n = await AppServices.I.db.clearHistory();
-                    if (context.mounted) showCnSnack(context, tr('${faDigits(n)} مورد پاک شد', '${n} 件消しました'));
+                    if (context.mounted) showCnSnack(context, tr('${faDigits(n)} مورد پاک شد', '$n 件消しました'));
                   }),
                 ),
                 ListenableBuilder(
@@ -655,7 +655,7 @@ class _About extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: CN.primaryText),
             ),
             const SizedBox(width: 8),
-            Text(tr('نسخه‌ی ${faDigits(appVersion)}', 'バージョン ${appVersion}'), style: TextStyle(color: CN.textDim)),
+            Text(tr('نسخه‌ی ${faDigits(appVersion)}', 'バージョン $appVersion'), style: TextStyle(color: CN.textDim)),
           ],
         ),
         const SizedBox(height: 4),

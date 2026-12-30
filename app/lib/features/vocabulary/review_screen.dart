@@ -85,7 +85,7 @@ class _ReviewState extends State<_Review> {
             const SizedBox(height: 14),
             Text(tr('مرور تمام شد!', '復習おわり！'), style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
-            Text(tr('بلد بودید: ${faDigits(_knew)} · دوباره: ${faDigits(_missed)}', '覚えていた：${_knew}・もう一度：${_missed}'), style: TextStyle(color: CN.textDim)),
+            Text(tr('بلد بودید: ${faDigits(_knew)} · دوباره: ${faDigits(_missed)}', '覚えていた：$_knew・もう一度：$_missed'), style: TextStyle(color: CN.textDim)),
             const SizedBox(height: 18),
             FilledButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('بازگشت', 'もどる'))),
           ],

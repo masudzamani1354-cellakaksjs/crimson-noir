@@ -326,7 +326,7 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
 
   @override
   Future<Map<String, dynamic>> assistant(Map<String, dynamic> body) =>
-      _request('POST', '/v1/assistant', body: {...body, if (CourseAge.apiFieldFor(isJaSide ? AppSide.ja : AppSide.fa) case final a?) 'age_group': a}, receiveTimeout: const Duration(seconds: 60), retries: 1);
+      _request('POST', '/v1/assistant', body: {...body, 'age_group': ?CourseAge.apiFieldFor(isJaSide ? AppSide.ja : AppSide.fa)}, receiveTimeout: const Duration(seconds: 60), retries: 1);
 
   @override
   Future<Map<String, dynamic>> pronFeedback(Map<String, dynamic> body) =>

@@ -5,7 +5,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:crimson_noir/app/theme.dart';
-import 'package:crimson_noir/app/themes/registry.dart';
 import 'package:crimson_noir/audio/media_controls.dart';
 import 'package:crimson_noir/audio/voice_prefs.dart';
 import 'package:crimson_noir/core/api/api_client.dart';

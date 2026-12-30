@@ -323,7 +323,7 @@ class _CopyButtonState extends State<CopyButton> {
 
 /// Collapsible card with a lettered badge, smooth size animation and rotating chevron.
 class CollapsibleSection extends StatefulWidget {
-  CollapsibleSection({
+  const CollapsibleSection({
     super.key,
     required this.title,
     required this.child,

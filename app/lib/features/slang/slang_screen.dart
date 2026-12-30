@@ -481,7 +481,7 @@ class _PackHeader extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(pack.lang == 'ja' ? tr('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', '${pack.entries.length} 個中 ${shown} 個・バージョン ${pack.version}') : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
+            Text(pack.lang == 'ja' ? tr('${faDigits(shown)} از ${faDigits(pack.entries.length)} · نسخه‌ی ${faDigits(pack.version)}', '${pack.entries.length} 個中 $shown 個・バージョン ${pack.version}') : '$shown / ${pack.entries.length}語・バージョン${pack.version}', style: TextStyle(fontSize: 11.5, color: CN.textDim, height: 1.5)),
             // honest counts: how many entries have a meaning from a source and how many only the AI explanation
             if (pack.aiOnlyCount > 0)
               Text(
@@ -1032,7 +1032,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
           .animate()
           .scale(begin: const Offset(0.6, 0.6), end: const Offset(1, 1), duration: 420.ms, curve: Curves.elasticOut),
       const SizedBox(height: 12),
-      Text(widget.pack.lang == 'ja' ? tr('${faDigits(_score)} از ${faDigits(_qs.length)}', '${_qs.length} 問中 ${_score} 問') : '$_score / ${_qs.length}', key: const Key('slang-quiz-score'), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: CN.text)),
+      Text(widget.pack.lang == 'ja' ? tr('${faDigits(_score)} از ${faDigits(_qs.length)}', '${_qs.length} 問中 $_score 問') : '$_score / ${_qs.length}', key: const Key('slang-quiz-score'), style: TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: CN.text)),
       const SizedBox(height: 18),
       FilledButton.icon(onPressed: () => setState(_new), icon: const Icon(Icons.refresh_rounded), label: Text(tr('دوباره', 'もう一度'))),
     ]),

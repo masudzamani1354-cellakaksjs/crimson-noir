@@ -244,7 +244,7 @@ class ChecksumMismatch implements Exception {
   String toString() => 'checksum mismatch';
 }
 
-/// Downloads [url] to [dir]/<name> with resume: bytes already in "<name>.part" are kept and only the rest is asked
+/// Downloads [url] to `[dir]/<name>` with resume: bytes already in `<name>.part` are kept and only the rest is asked
 /// for (HTTP Range). The finished file must match [sha256]; a mismatch deletes it (next try starts clean).
 /// Returns the verified file path.
 class UpdateDownloader {

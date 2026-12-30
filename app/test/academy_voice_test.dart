@@ -15,7 +15,6 @@ import 'package:crimson_noir/features/academy/kana_data.dart';
 import 'package:crimson_noir/features/academy/pronounce.dart';
 import 'package:crimson_noir/features/dictionary/dict_db.dart';
 import 'package:crimson_noir/features/dictionary/user_store.dart';
-import 'package:crimson_noir/romaji/kana_hepburn.dart';
 import 'package:crimson_noir/romaji/romaji_engine.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';

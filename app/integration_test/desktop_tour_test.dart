@@ -7,7 +7,6 @@
 // (CN_ACCESS_TOKEN) the translator shows the server's real «unauthorized» answer.
 //
 //   CN_SHOTS_DIR=… flutter test integration_test/desktop_tour_test.dart -d linux|windows
-import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -29,7 +28,6 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart' show SystemMouseCursors;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:integration_test/integration_test.dart';
@@ -330,7 +328,8 @@ void main() {
     // engines first (downloads), so the voice screen can show a real test
     final vv = VoicevoxDevice.instance;
     proof('voicevox shipped=${await vv.shipped()} world=${await vv.worldShipped()}');
-    if (await vv.shipped()) try {
+    if (await vv.shipped()) {
+      try {
       if (!await vv.dictInstalled()) await vv.downloadDict((_) {});
       if (!(await vv.installedModels()).contains('0.vvm')) {
         await vv.download('0.vvm', 'https://github.com/VOICEVOX/voicevox_vvm/releases/download/0.17.1/{vvm}', (_) {});
@@ -348,7 +347,9 @@ void main() {
     } catch (e) {
       proof('voicevox tts FAILED: $e (lastError ${vv.lastError})');
     }
-    if (await MecariDevice.instance.shipped()) try {
+    }
+    if (await MecariDevice.instance.shipped()) {
+      try {
       final md = MecariDevice.instance;
       if (!await md.store.installed()) await md.store.download((_) {});
       md.reset();
@@ -356,6 +357,7 @@ void main() {
       proof('mecari shipped=${await md.shipped()} analysis=${a == null ? 'null' : jsonEncode([for (final tk in a.tokens) '${tk.surface}:${tk.reading}'])}');
     } catch (e) {
       proof('mecari FAILED: $e');
+    }
     }
 
     _phaseStart('intro');

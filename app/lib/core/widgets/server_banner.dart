@@ -42,7 +42,7 @@ class ServerVersionBanner extends StatelessWidget {
                 const SizedBox(height: 4),
                 RubyLabel(
                   tr('نسخه‌ی سرور ${v == null ? 'نامعلوم (قدیمی)' : '\u200E$v\u200F'} است؛ این برنامه دست‌کم نسخه‌ی \u200E$kMinServerVersion\u200F را لازم دارد. '
-                  'تا سرور (Cloudflare Worker) به‌روز نشود، «مکالمه»، «تمرین جمله‌ی خودم» و انتخاب خوانش کار نمی‌کنند. ترجمه‌ی معمولی کار می‌کند.', 'サーバーのバージョンは ${v == null ? '不明（古い）' : '$v'} です。このアプリにはバージョン $kMinServerVersion 以上が必要です。サーバー（Cloudflare Worker）を新しくするまで、「会話」「じぶんの文の練習」と読みの選択《せんたく》は動きません。ふつうの翻訳《ほんやく》は動きます。'),
+                  'تا سرور (Cloudflare Worker) به‌روز نشود، «مکالمه»، «تمرین جمله‌ی خودم» و انتخاب خوانش کار نمی‌کنند. ترجمه‌ی معمولی کار می‌کند.', 'サーバーのバージョンは ${v ?? '不明（古い）'} です。このアプリにはバージョン $kMinServerVersion 以上が必要です。サーバー（Cloudflare Worker）を新しくするまで、「会話」「じぶんの文の練習」と読みの選択《せんたく》は動きません。ふつうの翻訳《ほんやく》は動きます。'),
                   style: TextStyle(fontSize: 12.5, height: 1.7, color: CN.textDim),
                 ),
               ]),

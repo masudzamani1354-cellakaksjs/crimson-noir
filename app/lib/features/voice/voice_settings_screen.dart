@@ -2,7 +2,6 @@
 // engine with its downloadable voice models, and the credits screen.
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -194,7 +193,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
                       title: Text(v),
                       subtitle: _table[v] == null
                           ? Text(
-                              [for (final s in cat.slots) if (s.emotions.values.any((e) => e.vvm == v)) s.speaker].toSet().join(tr('، ', '、')),
+                              {for (final s in cat.slots) if (s.emotions.values.any((e) => e.vvm == v)) s.speaker}.join(tr('، ', '、')),
                               textDirection: TextDirection.ltr,
                               textAlign: TextAlign.right,
                             )

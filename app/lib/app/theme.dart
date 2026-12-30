@@ -299,8 +299,8 @@ class CNTheme {
         indicatorColor: CN.primary,
         dividerColor: CN.line,
         overlayColor: WidgetStatePropertyAll(CN.pressed),
-        labelStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w700),
-        unselectedLabelStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w500),
+        labelStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: [CN.jaFont], fontWeight: FontWeight.w700),
+        unselectedLabelStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: [CN.jaFont], fontWeight: FontWeight.w500),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: CN.surface,
@@ -332,7 +332,7 @@ class CNTheme {
           disabledBackgroundColor: CN.surfaceHigh,
           disabledForegroundColor: CN.textDisabled,
           overlayColor: CN.onPrimary,
-          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w700, fontSize: 15),
+          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: [CN.jaFont], fontWeight: FontWeight.w700, fontSize: 15),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
@@ -343,7 +343,7 @@ class CNTheme {
           disabledForegroundColor: CN.textDisabled,
           overlayColor: CN.primary,
           side: BorderSide(color: CN.text.withValues(alpha: 0.2)),
-          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: [CN.jaFont], fontWeight: FontWeight.w600),
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
       ),
@@ -352,7 +352,7 @@ class CNTheme {
           foregroundColor: CN.primaryText,
           disabledForegroundColor: CN.textDisabled,
           overlayColor: CN.primary,
-          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontWeight: FontWeight.w600),
+          textStyle: const TextStyle(fontFamily: CN.faFont, fontFamilyFallback: [CN.jaFont], fontWeight: FontWeight.w600),
         ),
       ),
       switchTheme: SwitchThemeData(
@@ -425,7 +425,7 @@ class CNTheme {
           side: WidgetStateProperty.resolveWith(
             (s) => BorderSide(color: s.contains(WidgetState.selected) ? CN.primary : CN.text.withValues(alpha: 0.12)),
           ),
-          textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: CN.faFont, fontFamilyFallback: const [CN.jaFont], fontSize: 13, fontWeight: FontWeight.w600)),
+          textStyle: const WidgetStatePropertyAll(TextStyle(fontFamily: CN.faFont, fontFamilyFallback: [CN.jaFont], fontSize: 13, fontWeight: FontWeight.w600)),
         ),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
