@@ -1,46 +1,126 @@
 {
  "ja": {
-  "levels": 4,
-  "chapters": 19,
-  "units": 40,
-  "lessons": 94,
-  "words": 517,
-  "sentences": 287,
-  "grammar": 94,
-  "spot_error": 94,
-  "dialogue_lines": 45,
+  "levels": 5,
+  "chapters": 23,
+  "units": 50,
+  "lessons": 118,
+  "words": 661,
+  "sentences": 583,
+  "grammar": 236,
+  "spot_error": 236,
+  "dialogue_lines": 1930,
   "sensitive": 11,
   "slur_warnings": 1,
-  "explain_lines": 283,
+  "explain_lines": 473,
   "pictures_used": 41,
   "lessons_by_age": {
-   "0": 87,
+   "0": 111,
    "14": 5,
    "18": 2
   },
   "dialects": 8,
-  "dialect_items": 43
+  "dialect_items": 43,
+  "dialect_dialogues": 2,
+  "conv_lessons": 118,
+  "conv_ai_lines": 1918,
+  "conv_sourced_lines": 12,
+  "conv_tips": 231,
+  "by_level": {
+   "N5": {
+    "lessons": 39,
+    "conv_lessons": 39,
+    "conv_lines": 477,
+    "avg_conv_lines": 12.2
+   },
+   "N4": {
+    "lessons": 11,
+    "conv_lessons": 11,
+    "conv_lines": 154,
+    "avg_conv_lines": 14.0
+   },
+   "N3": {
+    "lessons": 16,
+    "conv_lessons": 16,
+    "conv_lines": 256,
+    "avg_conv_lines": 16.0
+   },
+   "N2": {
+    "lessons": 34,
+    "conv_lessons": 34,
+    "conv_lines": 658,
+    "avg_conv_lines": 19.4
+   },
+   "N1": {
+    "lessons": 18,
+    "conv_lessons": 18,
+    "conv_lines": 385,
+    "avg_conv_lines": 21.4
+   }
+  }
  },
  "fa": {
-  "levels": 5,
-  "chapters": 16,
-  "units": 33,
-  "lessons": 81,
-  "words": 429,
-  "sentences": 243,
-  "grammar": 81,
-  "spot_error": 81,
-  "dialogue_lines": 40,
+  "levels": 6,
+  "chapters": 21,
+  "units": 42,
+  "lessons": 103,
+  "words": 540,
+  "sentences": 502,
+  "grammar": 206,
+  "spot_error": 206,
+  "dialogue_lines": 1602,
   "sensitive": 10,
   "slur_warnings": 2,
-  "explain_lines": 250,
+  "explain_lines": 419,
   "pictures_used": 38,
   "lessons_by_age": {
-   "0": 74,
+   "0": 96,
    "14": 5,
    "18": 2
   },
   "dialects": 12,
-  "dialect_items": 53
+  "dialect_items": 82,
+  "dialect_dialogues": 2,
+  "conv_lessons": 103,
+  "conv_ai_lines": 1574,
+  "conv_sourced_lines": 28,
+  "conv_tips": 211,
+  "by_level": {
+   "A1": {
+    "lessons": 39,
+    "conv_lessons": 39,
+    "conv_lines": 512,
+    "avg_conv_lines": 13.1
+   },
+   "A2": {
+    "lessons": 9,
+    "conv_lessons": 9,
+    "conv_lines": 117,
+    "avg_conv_lines": 13.0
+   },
+   "B1": {
+    "lessons": 16,
+    "conv_lessons": 16,
+    "conv_lines": 231,
+    "avg_conv_lines": 14.4
+   },
+   "B2": {
+    "lessons": 12,
+    "conv_lessons": 12,
+    "conv_lines": 200,
+    "avg_conv_lines": 16.7
+   },
+   "C1": {
+    "lessons": 15,
+    "conv_lessons": 15,
+    "conv_lines": 286,
+    "avg_conv_lines": 19.1
+   },
+   "C2": {
+    "lessons": 12,
+    "conv_lessons": 12,
+    "conv_lines": 256,
+    "avg_conv_lines": 21.3
+   }
+  }
  }
 }
