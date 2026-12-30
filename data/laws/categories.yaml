@@ -4,27 +4,27 @@
   icon: emergency
   fa: "شماره‌های اضطراری"
   ja: "緊急の電話"
-  topics: [emergency, disaster, medical_care, embassy, passport_loss]
+  topics: [emergency, disaster, medical_care, embassy, passport_loss, heatstroke_alert, evacuation_levels, high_medical_costs, vaccination, organ_donation]
 - id: residence
   icon: flight_land
   fa: "ورود و اقامت"
   ja: "入国と在留"
-  topics: [visa_entry, overstay, carry_id, registration, dual_nationality, exit_ban, visa_extension, status_change, re_entry, permanent_residence, refugee, address_change, hotel_registration, travel_restricted, family_stay]
+  topics: [visa_entry, overstay, carry_id, registration, dual_nationality, exit_ban, visa_extension, status_change, re_entry, permanent_residence, refugee, address_change, hotel_registration, travel_restricted, family_stay, naturalization, deportation]
 - id: police
   icon: local_police
   fa: "پلیس و بازداشت"
   ja: "警察と逮捕"
-  topics: [police_stop, arrest, theft, assault, lost_items, espionage, fraud_scam, bank_account_sale, stalking, groping, counterfeit, vandalism]
+  topics: [police_stop, arrest, theft, assault, lost_items, espionage, fraud_scam, bank_account_sale, stalking, groping, counterfeit, vandalism, self_defense, trespass, false_report, begging, forgery, bribery, kidnapping, abandonment, drunk_public]
 - id: work
   icon: work
   fa: "کار"
   ja: "仕事"
-  topics: [student_work, min_wage, work_hours, paid_leave, dismissal, social_insurance, work_visa, harassment, work_injury, unemployment]
+  topics: [student_work, min_wage, work_hours, paid_leave, dismissal, social_insurance, work_visa, harassment, work_injury, unemployment, overtime_pay, weekly_rest, night_work, child_labour, maternity_leave, childcare_leave, wage_payment, written_conditions, health_checkup, labour_union, part_time_equal]
 - id: driving
   icon: directions_car
   fa: "رانندگی و ترافیک"
   ja: "運転と交通"
-  topics: [driving_licence, drink_driving, seatbelt_phone, speeding, accident, bicycle, motorcycle, jaywalking, child_seat, parking, e_scooter, road_rage, blood_money]
+  topics: [driving_licence, drink_driving, seatbelt_phone, speeding, accident, bicycle, motorcycle, jaywalking, child_seat, parking, e_scooter, road_rage, blood_money, hit_and_run, pedestrian_crossing, car_inspection, bicycle_registration]
 - id: substances
   icon: no_drinks
   fa: "مواد، الکل و دخانیات"
@@ -39,7 +39,7 @@
   icon: wifi
   fa: "اینترنت، عکس و حریم خصوصی"
   ja: "ネット・写真・プライバシー"
-  topics: [internet, photography, defamation, private_images, copyright, satellite, personal_data, hacking, crypto, drone, fake_news]
+  topics: [internet, photography, defamation, private_images, copyright, satellite, personal_data, hacking, crypto, drone, fake_news, ticket_resale, dating_sites, spam_email]
 - id: housing
   icon: home
   fa: "خرید و اجاره"
@@ -49,22 +49,22 @@
   icon: receipt_long
   fa: "مالیات"
   ja: "税金"
-  topics: [income_tax, consumption_tax, departure_tax, resident_tax, pension, tax_return, my_number]
+  topics: [income_tax, consumption_tax, departure_tax, resident_tax, pension, tax_return, my_number, inheritance_tax, gift_tax, furusato_nozei, year_end_adjustment]
 - id: consumer
   icon: shopping_bag
   fa: "حقوق مصرف‌کننده"
   ja: "消費者の権利"
-  topics: [cooling_off, defects_prices, online_shopping, phone_contract, price_display]
+  topics: [cooling_off, defects_prices, online_shopping, phone_contract, price_display, consumer_contract, product_liability]
 - id: family
   icon: family_restroom
   fa: "خانواده، ازدواج و رابطه"
   ja: "家族・結婚・恋愛"
-  topics: [marriage, divorce, child_custody, relationships, lgbt, abortion, prostitution, domestic_violence, birth_registration, pets]
+  topics: [marriage, divorce, child_custody, relationships, lgbt, abortion, prostitution, domestic_violence, birth_registration, pets, inheritance, wills, name_after_marriage, child_allowance, corporal_punishment, adoption, death_registration, cremation_burial]
 - id: weapons
   icon: gpp_maybe
   fa: "سلاح"
   ja: "武器"
-  topics: [knives, guns, pepper_spray, fireworks]
+  topics: [knives, guns, pepper_spray, fireworks, swords, crossbow]
 - id: money
   icon: payments
   fa: "پول و ارز"
@@ -74,9 +74,9 @@
   icon: luggage
   fa: "گمرک"
   ja: "税関"
-  topics: [duty_free, banned_items, food_import, export_limits]
+  topics: [duty_free, banned_items, food_import, export_limits, wildlife_cites]
 - id: public
   icon: groups
   fa: "رفتار در جامعه"
   ja: "人前でのふるまい"
-  topics: [garbage, public_nuisance, dress, gambling, religion, ramadan, public_affection, protests, tattoo_onsen, street_smoking, music_dance, gender_separation, insult_officials, pork]
+  topics: [garbage, public_nuisance, dress, gambling, religion, ramadan, public_affection, protests, tattoo_onsen, street_smoking, music_dance, gender_separation, insult_officials, pork, cultural_property, hunting, animal_cruelty, voting_rights]

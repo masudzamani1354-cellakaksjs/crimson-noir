@@ -21,8 +21,8 @@ from content.conv_roles import ROLES  # noqa: E402
 
 OUT = ROOT / 'app/assets/content'
 IMAGES = json.loads((ROOT / 'data/course/images.json').read_text()) if (ROOT / 'data/course/images.json').exists() else {}
-VERSION = {'ja': 4, 'fa': 5}   # per pack: course_fa went to v5 because a short fa v4 was briefly live (2026-12-30)
-UPDATED = '2026-12-30'
+VERSION = {'ja': 5, 'fa': 6}   # 2026-12-31: more teaching steps, sentences and spot-the-error items (content/more_*.py)
+UPDATED = '2026-12-31'
 INLINE_JA = re.compile(r'⟦([^⟧]+)⟧')
 INLINE_FA = re.compile(r'⟪([^|⟫]+)\|([^⟫]+)⟫')
 RUBY = re.compile(r'([\u3400-\u9fff\uf900-\ufaff々〆ヵヶ]+)\{([^}]*)\}')
@@ -103,6 +103,43 @@ class Ctx:
         return k
 
 
+def load_more(target):
+    """More teaching steps per lesson (content/more_<target>_*.py, dict M: lesson id → x/g/s/err/w lists), appended
+    after the lesson's own items so earlier item ids stay the same."""
+    out = {}
+    for p in sorted((HERE / 'content').glob(f'more_{target}_*.py')):
+        for k, v in importlib.import_module(f'content.{p.stem}').M.items():
+            for kk, vv in v.items():  # several files may add to one lesson
+                out.setdefault(k, {}).setdefault(kk, []).extend(vv)
+    return out
+
+
+def with_more(l, more):
+    m = more.get(l['id'])
+    if not m:
+        return l
+    l = dict(l)
+    for k in ('x', 'w', 's', 'g', 'err'):
+        have = {_norm(x) for x in l.get(k, [])}
+        add = []
+        for x in m.get(k, []):  # an added item that repeats one the lesson already has is dropped (same text)
+            if _norm(x) not in have:
+                have.add(_norm(x))
+                add.append(x)
+            else:
+                DROPPED.append(f"{l['id']}.{k}: {_norm(x)}")
+        l[k] = list(l.get(k, [])) + add
+    return l
+
+
+DROPPED = []
+
+
+def _norm(x):
+    s = x if isinstance(x, str) else x[0]
+    return re.sub(r'[\s^]|\{[^}]*\}', '', s)
+
+
 def tokens_fa(fa):
     return [w for w in re.split(r'\s+', fa.strip()) if w]
 
@@ -112,6 +149,7 @@ def tokens_fa(fa):
 def build_ja(c):
     mods = [importlib.import_module(f'content.{m}') for m in ('ja_n5a', 'ja_n5b', 'ja_real', 'ja_n4', 'ja_n3', 'ja_n2', 'ja_n2b', 'ja_n1')]
     meta = importlib.import_module('content.ja_meta')
+    more = load_more('ja')
 
     def word(w, where, i):
         o = c.ja_obj(w[0], where)
@@ -137,6 +175,7 @@ def build_ja(c):
 
     def lesson(l, n):
         w = l['id']
+        l = with_more(l, more)
         out = {'id': w, 'n': n, 'title': l['t'], 'goal': l['goal'], 'age': l['age'],
                'x': c.fa_text(l['x'], w),
                'w': [word(x, w, i) for i, x in enumerate(l['w'])],
@@ -157,6 +196,7 @@ def build_ja(c):
 def build_fa(c):
     mods = [importlib.import_module(f'content.{m}') for m in ('fa_a1a', 'fa_a1b', 'fa_real', 'fa_a2', 'fa_b1', 'fa_b2', 'fa_c1', 'fa_c1b', 'fa_c2')]
     meta = importlib.import_module('content.fa_meta')
+    more = load_more('fa')
 
     def fobj(fa, lat, where):
         return {'t': fa, 'k': None, 'r': c.fl(fa, lat, where), 'tok': tokens_fa(fa)}
@@ -179,6 +219,7 @@ def build_fa(c):
 
     def lesson(l, n):
         w = l['id']
+        l = with_more(l, more)
         out = {'id': w, 'n': n, 'title': c.jtext(l['t'], w), 'goal': c.jtext(l['goal'], w), 'age': l['age'],
                'x': c.jtext(l['x'], w),
                'w': [word(x, w, i) for i, x in enumerate(l['w'])],

@@ -4347,5 +4347,169 @@
     "url": "https://en.wikipedia.org/wiki/Orange_blossom"
    }
   ]
+ },
+ "badam_sukhteh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): بادام سوخته",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%AF%D8%A7%D9%85_%D8%B3%D9%88%D8%AE%D8%AA%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Candied almonds",
+    "url": "https://en.wikipedia.org/wiki/Candied_almonds"
+   }
+  ]
+ },
+ "haji_badam": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): حاجی بادام",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AD%D8%A7%D8%AC%DB%8C_%D8%A8%D8%A7%D8%AF%D8%A7%D9%85"
+   }
+  ]
+ },
+ "shekarbureh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): شکربوره",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B4%DA%A9%D8%B1%D8%A8%D9%88%D8%B1%D9%87"
+   },
+   {
+    "title": "Wikipedia (en): Shekerbura",
+    "url": "https://en.wikipedia.org/wiki/Shekerbura"
+   }
+  ]
+ },
+ "mahalabi": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): مهلبی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%85%D9%87%D9%84%D8%A8%DB%8C"
+   },
+   {
+    "title": "Wikipedia (en): Muhallebi",
+    "url": "https://en.wikipedia.org/wiki/Muhallebi"
+   }
+  ]
+ },
+ "tar_halva": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): ترحلوا",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AA%D8%B1%D8%AD%D9%84%D9%88%D8%A7"
+   }
+  ]
+ },
+ "kakooli": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کاکولی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%D8%A7%DA%A9%D9%88%D9%84%DB%8C"
+   }
+  ]
+ },
+ "juzghand": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): جوز قندی",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AC%D9%88%D8%B2_%D9%82%D9%86%D8%AF%DB%8C"
+   }
+  ]
+ },
+ "gheyghanagh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): قیقناق",
+    "url": "https://fa.wikipedia.org/wiki/%D9%82%DB%8C%D9%82%D9%86%D8%A7%D9%82"
+   }
+  ]
+ },
+ "landoo": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): لندو (شیرینی)",
+    "url": "https://fa.wikipedia.org/wiki/%D9%84%D9%86%D8%AF%D9%88_%28%D8%B4%DB%8C%D8%B1%DB%8C%D9%86%DB%8C%29"
+   }
+  ]
+ },
+ "sharbat_sekanjabin": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سکنجبین",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%DA%A9%D9%86%D8%AC%D8%A8%DB%8C%D9%86"
+   },
+   {
+    "title": "Wikipedia (en): Sekanjabin",
+    "url": "https://en.wikipedia.org/wiki/Sekanjabin"
+   }
+  ]
+ },
+ "angosht_pich": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): انگشت‌پیچ",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A7%D9%86%DA%AF%D8%B4%D8%AA%E2%80%8C%D9%BE%DB%8C%DA%86"
+   }
+  ]
+ },
+ "surook": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): سوروک",
+    "url": "https://fa.wikipedia.org/wiki/%D8%B3%D9%88%D8%B1%D9%88%DA%A9"
+   }
+  ]
+ },
+ "pesht_zik": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): آب‌نبات دانه کنجد",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A2%D8%A8%E2%80%8C%D9%86%D8%A8%D8%A7%D8%AA_%D8%AF%D8%A7%D9%86%D9%87_%DA%A9%D9%86%D8%AC%D8%AF"
+   },
+   {
+    "title": "Wikipedia (en): Sesame seed candy",
+    "url": "https://en.wikipedia.org/wiki/Sesame_seed_candy"
+   }
+  ]
+ },
+ "yakh_mast": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): یخ‌ماست",
+    "url": "https://fa.wikipedia.org/wiki/%DB%8C%D8%AE%E2%80%8C%D9%85%D8%A7%D8%B3%D8%AA"
+   }
+  ]
+ },
+ "kharak_pokhteh": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): خارک پخته",
+    "url": "https://fa.wikipedia.org/wiki/%D8%AE%D8%A7%D8%B1%DA%A9_%D9%BE%D8%AE%D8%AA%D9%87"
+   }
+  ]
+ },
+ "nan_khormaei": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): نان خرمایی",
+    "url": "https://fa.wikipedia.org/wiki/%D9%86%D8%A7%D9%86_%D8%AE%D8%B1%D9%85%D8%A7%DB%8C%DB%8C"
+   }
+  ]
+ },
+ "bereshtook": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): برشتوک",
+    "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%D8%B4%D8%AA%D9%88%DA%A9"
+   }
+  ]
+ },
+ "cake_sharbati": {
+  "wiki": [
+   {
+    "title": "Wikipedia (fa): کیک شربتی",
+    "url": "https://fa.wikipedia.org/wiki/%DA%A9%DB%8C%DA%A9_%D8%B4%D8%B1%D8%A8%D8%AA%DB%8C"
+   }
+  ]
  }
 }

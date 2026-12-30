@@ -278,7 +278,9 @@ void main() {
       await t.enterText(find.byKey(const Key('task-field')), l.sentences.first.text);
       await t.tap(find.byKey(const Key('task-send')));
       await frames(t, 6);
+      await reveal(t, find.byKey(const Key('task-ai')));
       expect(find.byKey(const Key('task-ai')), findsOneWidget);
+      await reveal(t, find.byKey(const Key('ai-label')));
       expect(find.byKey(const Key('ai-label')), findsOneWidget);
       expect(ai.calls.single['side'], ja ? 'ja' : 'fa');
       expect((ai.calls.single['context'] as Map)['kind'], 'other');
