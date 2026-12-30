@@ -7,7 +7,6 @@ import 'package:crimson_noir/audio/voice_service.dart';
 import 'package:crimson_noir/core/api/api_client.dart';
 import 'package:crimson_noir/core/api/sse.dart';
 import 'package:crimson_noir/core/mode/app_side.dart';
-import 'package:crimson_noir/core/mode/side_features.dart';
 import 'package:crimson_noir/core/widgets/bidi_text.dart';
 import 'package:crimson_noir/core/widgets/ruby_label.dart';
 import 'package:crimson_noir/features/assistant/assistant_logic.dart';

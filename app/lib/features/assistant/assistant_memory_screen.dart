@@ -144,7 +144,7 @@ class _AssistantMemoryScreenState extends State<AssistantMemoryScreen> {
       key: Key(_ja ? 'assistant-memory-ja' : 'assistant-memory-fa'),
       appBar: AppBar(
         title: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(Icons.psychology_alt_rounded, size: 21, color: CN.accentText),
+          Icon(Icons.psychology_rounded, size: 21, color: CN.accentText),
           const SizedBox(width: 8),
           Text(t.title, style: _ja ? JaText.style(size: 19, weight: FontWeight.w800, color: CN.text) : null),
         ]),
@@ -164,7 +164,7 @@ class _AssistantMemoryScreenState extends State<AssistantMemoryScreen> {
                 secondary: AnimatedSwitcher(
                   duration: reduce ? Duration.zero : CN.fast,
                   transitionBuilder: (c, a) => ScaleTransition(scale: a, child: FadeTransition(opacity: a, child: c)),
-                  child: Icon(on ? Icons.psychology_alt_rounded : Icons.psychology_outlined, key: ValueKey(on), color: on ? CN.accentText : CN.textDim),
+                  child: Icon(on ? Icons.psychology_rounded : Icons.psychology_outlined, key: ValueKey(on), color: on ? CN.accentText : CN.textDim),
                 ),
                 title: _txt(t.switchTitle, size: 15, w: FontWeight.w800),
               ),

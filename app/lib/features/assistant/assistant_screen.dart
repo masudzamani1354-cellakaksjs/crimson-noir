@@ -258,6 +258,7 @@ class _AssistantViewState extends State<AssistantView> {
     _reader.addListener(_onReader);
     _svc.memory.addListener(_onReader);
     unawaited(_svc.memory.ensureLoaded(widget.side));
+    unawaited(_svc.warmUp());
     unawaited(_svc.ensureLoaded(widget.side).then((_) {
       if (!mounted) return;
       setState(() => _animateFrom = _s.messages.length);
@@ -340,6 +341,8 @@ class _AssistantViewState extends State<AssistantView> {
     final speak = _autoRead || _handsFree;
     final live = Object();
     _streamText.value = '';
+    // the question moves into the chat at once (it comes back to the box if sending fails)
+    if (preset == null) _input.clear();
     try {
       if (_animateFrom > _s.messages.length) _animateFrom = _s.messages.length;
       if (speak) {
@@ -354,7 +357,6 @@ class _AssistantViewState extends State<AssistantView> {
         _follow();
       });
       if (!mounted) return;
-      _input.clear();
       _streamText.value = null;
       setState(() {
         _ctx = null; // the item goes with the first question only
@@ -383,12 +385,13 @@ class _AssistantViewState extends State<AssistantView> {
           ApiErrorKind.quotaExhausted => e.resetAt != null ? t.quota(e.resetAt) : t.busy,
           _ => t.failed,
         };
-        if (preset != null && mode == null) _input.text = text;
+        if (mode == null && _input.text.trim().isEmpty) _input.text = text;
       });
     } catch (_) {
       _streamText.value = null;
       if (_liveKey != null) unawaited(_reader.stop());
       _liveKey = null;
+      if (mode == null && _input.text.trim().isEmpty) _input.text = text;
       if (mounted) setState(() => _error = t.failed);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -585,7 +588,7 @@ class _AssistantViewState extends State<AssistantView> {
     final added = await _svc.resolveRemember(widget.side, m, note, keep: keep);
     if (!mounted) return;
     setState(() {});
-    if (keep && added) showCnSnack(context, rubyBase(t.remembered), icon: Icons.psychology_alt_rounded);
+    if (keep && added) showCnSnack(context, rubyBase(t.remembered), icon: Icons.psychology_rounded);
   }
 
   TextStyle get _jaStyle => JaText.style(size: 16, weight: FontWeight.w500, color: CN.text).copyWith(height: 1.5);
@@ -624,7 +627,7 @@ class _AssistantViewState extends State<AssistantView> {
             icon: Badge(
               isLabelVisible: _svc.memory.enabled(widget.side) && _svc.memory.notes(widget.side).isNotEmpty,
               label: Text(_ja ? '${_svc.memory.notes(widget.side).length}' : faDigitsAlways(_svc.memory.notes(widget.side).length), style: const TextStyle(fontSize: 9)),
-              child: Icon(_svc.memory.enabled(widget.side) ? Icons.psychology_alt_rounded : Icons.psychology_outlined),
+              child: Icon(_svc.memory.enabled(widget.side) ? Icons.psychology_rounded : Icons.psychology_outlined),
             ),
           ),
           if (msgs.isNotEmpty)
@@ -717,7 +720,7 @@ class _AssistantViewState extends State<AssistantView> {
               borderRadius: BorderRadius.circular(10),
               onTap: _openMemory,
               child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Icon(Icons.psychology_alt_rounded, size: 17, color: CN.accentText),
+                Icon(Icons.psychology_rounded, size: 17, color: CN.accentText),
                 const SizedBox(width: 8),
                 Expanded(child: _ja ? RubyLabel(t.memoryIntro, style: JaText.style(size: 12.5, color: CN.text)) : BidiText(t.memoryIntro, style: TextStyle(fontSize: 12.5, color: CN.text, height: 1.5))),
                 Icon(Icons.chevron_right_rounded, size: 18, color: CN.textDim),
@@ -1052,7 +1055,7 @@ class _AssistantViewState extends State<AssistantView> {
           decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12), border: Border.all(color: CN.accent.withValues(alpha: 0.35))),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(Icons.psychology_alt_rounded, size: 17, color: CN.accentText),
+              Icon(Icons.psychology_rounded, size: 17, color: CN.accentText),
               const SizedBox(width: 6),
               Expanded(child: _ja ? RubyLabel(t.rememberAsk, style: JaText.style(size: 12.5, weight: FontWeight.w800, color: CN.text)) : Text(t.rememberAsk, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.text))),
             ]),

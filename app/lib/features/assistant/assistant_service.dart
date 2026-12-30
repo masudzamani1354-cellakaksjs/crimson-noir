@@ -195,6 +195,22 @@ class AssistantService {
     });
   }
 
+  DateTime? _warmedAt;
+
+  /// Opening the AI tab: a cheap GET /v1/ping (no AI call) so the connection (DNS, TLS) and the server are warm by
+  /// the time the first question is sent. At most once every 4 minutes; never in tests with a fake API.
+  Future<void> warmUp() async {
+    if (apiOverride != null || !AppServices.isReady || !online) return;
+    final now = DateTime.now();
+    if (_warmedAt != null && now.difference(_warmedAt!) < const Duration(minutes: 4)) return;
+    _warmedAt = now;
+    try {
+      await AppServices.I.api.ping();
+    } catch (_) {
+      _warmedAt = null;
+    }
+  }
+
   /// Saves a suggested note into memory (or just drops the suggestion) and updates the saved chat.
   Future<bool> resolveRemember(AppSide side, AiMessage m, String note, {required bool keep}) async {
     m.remember.remove(note);
