@@ -23,6 +23,7 @@ import '../../../core/widgets/ja_text.dart';
 import '../../voice/content.dart';
 import '../learn_pack.dart';
 import '../learn_widgets.dart';
+import '../../study/dna_sheet.dart' show DnaButton;
 import 'fa_conjugator.dart';
 import 'fa_grammar_screen.dart';
 import '../../../audio/widgets/fa_karaoke.dart';
@@ -50,6 +51,7 @@ class FaLine extends StatelessWidget {
             ]),
           ),
           SpeakButton(size: 36, tooltip: '再生', request: () => SpeakRequest(fa, lang: 'fa')),
+          DnaButton(fa, key: const Key('faline-dna')),
         ]),
       );
 }

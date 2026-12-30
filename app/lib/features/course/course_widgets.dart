@@ -10,6 +10,7 @@ import '../../audio/widgets/speak.dart';
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/bidi_text.dart';
 import '../../core/widgets/cn_widgets.dart';
+import '../study/dna_sheet.dart' show DnaButton;
 import '../../core/widgets/ja_text.dart';
 import '../../core/widgets/ruby_label.dart';
 import '../learn/fa/fa_course_screen.dart' show faStyle;
@@ -82,6 +83,15 @@ class TSpeak extends StatelessWidget {
     if (courseJa(context)) return LangSpeakButton(text, 'fa', size: size);
     return SpeakButton(size: size, request: () => SpeakRequest(text, key: 'course:$text'));
   }
+}
+
+/// Sentence DNA of a course line (ruby markup stripped): the sheet with every piece, its reading, role and the tree.
+class TDna extends StatelessWidget {
+  const TDna(this.text, {super.key, this.size = 30});
+  final String text;
+  final double size;
+  @override
+  Widget build(BuildContext context) => DnaButton(rubyBase(text), size: size);
 }
 
 /// «آهسته» / 「ゆっくり」: the app's slow-playback switch (0.72×), shown where learners listen.

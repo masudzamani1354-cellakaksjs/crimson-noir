@@ -12,6 +12,7 @@ import '../../audio/widgets/speak.dart';
 import '../../core/widgets/cn_widgets.dart';
 import '../../core/widgets/ja_text.dart';
 import '../../core/widgets/ruby_label.dart';
+import '../study/dna_sheet.dart' show DnaButton;
 
 /// One example: Japanese with karaoke romaji (exact, from the pack's tokens), Persian, speaker button.
 class LearnExample extends StatelessWidget {
@@ -28,6 +29,12 @@ class LearnExample extends StatelessWidget {
           persian: e['fa'] as String?,
           tokens: e['tok'] == null ? null : tokensFromJson(e['tok'] as List),
           jaSize: jaSize,
+          // Sentence DNA of the line in the language this side learns (Japanese on the Persian side, Persian on the
+          // Japanese side when the example has it)
+          trailing: DnaButton(
+            AppSideController.I.value == AppSide.ja && (e['fa'] as String? ?? '').trim().isNotEmpty ? rubyBase(e['fa'] as String) : rubyBase(e['ja'] as String),
+            key: const Key('example-dna'),
+          ),
         ),
       );
 }

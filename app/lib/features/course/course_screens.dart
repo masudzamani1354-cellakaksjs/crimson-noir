@@ -537,7 +537,11 @@ class _LessonScreenState extends State<LessonScreen> {
             ('ok', 'کِی مناسب / کِی توهین', 'いつOK／いつ失礼《しつれい》'),
           ])
             if ((s.s(k) ?? '').isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: LText('${ja ? jaL : fa}: ${s.s(k)}', size: 13)),
-          if (s.ex != null) Padding(padding: const EdgeInsets.only(top: 6), child: TText(text: s.ex!['t'] as String, latin: s.ex!['r'] as String?, size: 16)),
+          if (s.ex != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Row(children: [Expanded(child: TText(text: s.ex!['t'] as String, latin: s.ex!['r'] as String?, size: 16)), TDna(s.ex!['t'] as String, size: 28)]),
+            ),
           if (s.ex != null) LText(s.ex!['m'] as String? ?? '', size: 12.5, color: CN.textDim),
           Padding(padding: const EdgeInsets.only(top: 4), child: Directionality(textDirection: TextDirection.ltr, child: Text(s.sources.join('\n'), style: TextStyle(fontSize: 10.5, color: CN.textFaint)))),
         ]),
@@ -557,6 +561,7 @@ class _LessonScreenState extends State<LessonScreen> {
             child: Row(children: [
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [TText(text: s.text, latin: s.latin, size: 15), LText(s.meaning, size: 12, color: CN.textDim)])),
               TSpeak(s.text, size: 28),
+              TDna(s.text, size: 28),
             ]),
           ),
         ),
@@ -616,6 +621,7 @@ class _LessonScreenState extends State<LessonScreen> {
           const SizedBox(width: 6),
           Expanded(child: TText(text: r['t'] as String, latin: r['r'] as String?, size: 16)),
           TSpeak(r['t'] as String, size: 28),
+          TDna(r['t'] as String, size: 28),
         ]),
       if ((e['why'] as String? ?? '').isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4, bottom: 6), child: LText(e['why'] as String, size: 13, color: CN.textDim)),
     ]);
@@ -846,6 +852,7 @@ class _LessonScreenState extends State<LessonScreen> {
                   Container(width: 30, alignment: Alignment.center, child: LText(d['who'] as String, size: 12, weight: FontWeight.w900, color: CN.accentText)),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [TText(text: d['t'] as String, latin: d['r'] as String?, size: 17), LText(d['m'] as String? ?? '', size: 12.5, color: CN.textDim)])),
                   TSpeak(d['t'] as String, size: 30),
+                  TDna(d['t'] as String, size: 30),
                 ]),
               ),
           ]),
@@ -1158,7 +1165,7 @@ class _RemedialScreenState extends State<RemedialScreen> {
                 ]),
               ),
           for (final s in l.sentences.take(2))
-            Padding(padding: const EdgeInsets.only(bottom: 6), child: Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [TText(text: s.text, latin: s.latin, size: 17), LText(s.meaning, size: 12.5, color: CN.textDim)])), TSpeak(s.text, size: 30)])),
+            Padding(padding: const EdgeInsets.only(bottom: 6), child: Row(children: [Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [TText(text: s.text, latin: s.latin, size: 17), LText(s.meaning, size: 12.5, color: CN.textDim)])), TSpeak(s.text, size: 30), TDna(s.text, size: 30)])),
         ],
         const SizedBox(height: 8),
         AskAiButton(item: AssistantContext(kind: 'other', title: plainRuby(causeTitle(f.cause, ja: ja)), text: plainRuby(whyText(f, ja: ja, patternTitle: pt == null ? null : rubyBase(pt))))),
@@ -1241,6 +1248,7 @@ class DialectScreen extends StatelessWidget {
                     Row(children: [
                       Expanded(child: TText(text: (it['std'] as Map)['t'] as String, latin: (it['std'] as Map)['r'] as String?, size: 15)),
                       TSpeak((it['std'] as Map)['t'] as String, size: 28),
+                      TDna((it['std'] as Map)['t'] as String, size: 28),
                     ]),
                     Row(children: [Icon(Icons.arrow_downward_rounded, size: 16, color: CN.accent), const SizedBox(width: 4), Expanded(child: TText(text: (it['dia'] as Map)['t'] as String, latin: (it['dia'] as Map)['r'] as String?, size: 18))]),
                     LText(it['m'] as String, size: 13),
@@ -1536,6 +1544,7 @@ class _MoreExamples extends StatelessWidget {
                     ]),
                   ),
                   TSpeak(e.text, size: 28),
+                  TDna(e.text, size: 28),
                 ]),
               ),
           ]),

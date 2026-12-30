@@ -38,6 +38,7 @@ import 'splash_screen.dart';
 import '../features/update/app_update.dart' show AppUpdateGate;
 import '../features/update/update_screen.dart';
 import 'theme.dart';
+import '../features/voice/my_sentence_ja_screen.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 
@@ -193,6 +194,7 @@ GoRouter buildRouter({String initialLocation = '/splash'}) => GoRouter(
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/kinaye', pageBuilder: (c, s) => _fadePage(s, const SlangScreen(section: 'kinaye'))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/proverbs', pageBuilder: (c, s) => _fadePage(s, const SlangScreen(section: 'proverb'))),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/my-sentence', pageBuilder: (c, s) => _fadePage(s, const CustomPracticeScreen())),
+    GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/ja/my-sentence', pageBuilder: (c, s) => _fadePage(s, const MySentenceJaScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/packs', pageBuilder: (c, s) => _fadePage(s, const PacksScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/voice', pageBuilder: (c, s) => _fadePage(s, const VoiceSettingsScreen())),
     GoRoute(parentNavigatorKey: rootNavigatorKey, path: '/theme-setup', pageBuilder: (c, s) => _fadePage(s, const ThemeSetupScreen())),

@@ -78,6 +78,17 @@ const List<SideFeature> builtInSideFeatures = [
     icon: Icons.school_rounded,
     places: _homeAcademy,
   ),
+  // the Japanese side's twin of «جمله‌ی خودم»: your own sentence in Persian, learnt with Sentence DNA
+  SideFeature(
+    id: 'my-sentence-ja',
+    sides: {AppSide.ja},
+    route: '/ja/my-sentence',
+    titleFa: 'جمله‌ی خودم (ژاپنی‌زبان)',
+    titleJa: 'じぶんの文《ぶん》',
+    subtitleJa: '言《い》いたいことをペルシア語《ご》に。部品《ぶひん》ごとに学《まな》ぶ',
+    icon: Icons.school_rounded,
+    places: _homeAcademy,
+  ),
   SideFeature(
     id: 'slang',
     sides: _both,

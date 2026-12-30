@@ -44,6 +44,7 @@ import 'assistant_motion.dart';
 import 'assistant_service.dart';
 import 'assistant_voice.dart';
 import 'assistant_voice_logic.dart';
+import '../study/dna_sheet.dart' show withDnaAction, dnaIsTargetLine;
 
 /// Opens the side's AI screen with [context] preloaded («از هوش مصنوعی بپرس» / 「AIに聞く」 buttons).
 void openAssistant(BuildContext context, AssistantContext item) {
@@ -820,7 +821,7 @@ class _AssistantViewState extends State<AssistantView> {
       };
 
   Widget _line(ReplyLine l, AiMessage m, {bool active = false}) {
-    final w = _line0(l, m);
+    final w = withDnaAction(_line0(l, m), rubyBase(l.text), enabled: !m.offTopic && !m.refused && dnaIsTargetLine(rubyBase(l.text)));
     if (!active) return w;
     return Container(
       key: const Key('assistant-reading-line'),

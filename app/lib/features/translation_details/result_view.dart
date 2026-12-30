@@ -13,6 +13,7 @@ import 'analysis_controller.dart';
 import 'copy_export.dart';
 import '../readings/mecari/mecari_widgets.dart';
 import '../study/study_entry.dart';
+import '../study/dna_sheet.dart';
 import '../study/learn_widgets.dart' show FlashcardToggle;
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/ruby_label.dart';
@@ -161,6 +162,7 @@ class _TranslationResultViewState extends State<TranslationResultView> {
         title: tr('متن ژاپنی و روماجی', '日本語とローマ字'),
         subtitle: r.isFaToJa ? tr('ژاپنیِ ساخته‌شده؛ روماجی روی دستگاه محاسبه می‌شود', '作られた日本語。ローマ字は端末《たんまつ》で計算します') : tr('روماجی (هپبرن) زیر هر بند', '各段落の下にローマ字（ヘボン式）'),
         actions: [
+          DnaButton(japanese, key: const Key('result-dna-ja'), size: 32),
           CopyButton(text: japanese, label: tr('ژاپنی', '日本語'), compact: true),
           _RomajiCopy(japanese: japanese),
         ],
@@ -193,7 +195,10 @@ class _TranslationResultViewState extends State<TranslationResultView> {
       CollapsibleSection(
         letter: 'C',
         title: r.isFaToJa ? tr('معنی فارسی (متن مبدأ)', 'ペルシア語の意味（元の文）') : tr('ترجمه‌ی فارسی', 'ペルシア語訳'),
-        actions: [CopyButton(text: r.isFaToJa ? r.sourceText : (r.translationNatural ?? ''), label: tr('ترجمه', '訳'), compact: true)],
+        actions: [
+          DnaButton(r.isFaToJa ? r.sourceText : (r.translationNatural ?? ''), key: const Key('result-dna-fa'), size: 32),
+          CopyButton(text: r.isFaToJa ? r.sourceText : (r.translationNatural ?? ''), label: tr('ترجمه', '訳'), compact: true),
+        ],
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -440,6 +445,8 @@ class _TranslationResultViewState extends State<TranslationResultView> {
                 style: TextStyle(fontSize: 11.5, color: CN.textFaint, fontWeight: FontWeight.w700),
               ),
               const Spacer(),
+              // DNA of this paragraph's Japanese (a picker inside when it has several sentences); the Persian has its own below
+              if (p.japanese.trim().isNotEmpty) DnaButton(p.japanese, key: Key('pair-dna-ja-${p.index}'), size: 30),
               if (p.japanese.isNotEmpty) _RomajiCopy(japanese: p.japanese, compact: true),
               const SizedBox(width: 4),
               CopyButton(text: p.persian, label: tr('ترجمه‌ی بند', '段落の訳'), compact: true),
@@ -452,7 +459,10 @@ class _TranslationResultViewState extends State<TranslationResultView> {
           if (p.persian.trim().isNotEmpty) ...[
             const SizedBox(height: 6),
             Divider(color: CN.line, height: 10),
-            FaText(p.persian, size: 15.5),
+            Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: FaText(p.persian, size: 15.5)),
+              DnaButton(p.persian, key: Key('pair-dna-fa-${p.index}'), size: 30),
+            ]),
           ],
           if (p.literal != null && p.literal!.trim().isNotEmpty) ...[
             const SizedBox(height: 4),

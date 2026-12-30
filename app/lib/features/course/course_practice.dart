@@ -25,6 +25,7 @@ import 'course_exercises.dart';
 import 'course_model.dart';
 import 'course_store.dart';
 import 'course_widgets.dart';
+import '../study/dna_sheet.dart' show DnaChip;
 
 typedef PracticeResult = List<(Exercise, bool)>;
 
@@ -727,6 +728,15 @@ class _Feedback extends StatelessWidget {
             ),
         ]),
         if (right != null && !ok) Padding(padding: const EdgeInsets.only(top: 4), child: TText(text: right, latin: e.type == ExType.typeReading ? null : it?.latin, size: 17)),
+        // the sentence of this exercise, piece by piece (after answering, so it never gives the answer away)
+        if (it != null && !it.isWord)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: DnaChip(rubyBase(it.text), key: const Key('fb-dna')),
+            ),
+          ),
         if (showMeaning) Padding(padding: const EdgeInsets.only(top: 4), child: LText(it.meaning, size: 13, color: CN.textDim)),
         if (f.why.isNotEmpty) ...[
           Padding(padding: const EdgeInsets.only(top: 8), child: LText(ja ? 'なぜ？' : 'چرا؟', size: 12.5, weight: FontWeight.w900, color: CN.accentText)),
@@ -734,7 +744,11 @@ class _Feedback extends StatelessWidget {
         ],
         if (f.natural != null && f.natural != right) ...[
           Padding(padding: const EdgeInsets.only(top: 8), child: LText(ja ? 'もっと自然《しぜん》な形《かたち》' : 'حالت طبیعی‌تر', size: 12.5, weight: FontWeight.w900, color: CN.accentText)),
-          Padding(key: const Key('fb-natural'), padding: const EdgeInsets.only(top: 2), child: TText(text: f.natural!, latin: latin[f.natural!], size: 16)),
+          Padding(
+            key: const Key('fb-natural'),
+            padding: const EdgeInsets.only(top: 2),
+            child: Row(children: [Expanded(child: TText(text: f.natural!, latin: latin[f.natural!], size: 16)), TDna(f.natural!, size: 28)]),
+          ),
         ],
         if (f.accepted.isNotEmpty) ...[
           Padding(padding: const EdgeInsets.only(top: 8), child: LText(ja ? 'ほかの正《ただ》しい答《こた》え' : 'جواب‌های درست دیگر', size: 12.5, weight: FontWeight.w900, color: CN.accentText)),
@@ -864,6 +878,7 @@ class _WrongRow extends StatelessWidget {
       child: Row(children: [
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [TText(text: it.text, latin: it.latin, size: 17), LText(it.meaning, size: 12.5, color: CN.textDim)])),
         TSpeak(it.text, size: 30),
+        if (!it.isWord) TDna(it.text, size: 30),
       ]),
     );
   }

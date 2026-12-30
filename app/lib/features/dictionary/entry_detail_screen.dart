@@ -17,6 +17,7 @@ import 'dict_db.dart';
 import 'dict_widgets.dart';
 import '../../audio/widgets/fa_speak.dart';
 import 'user_store.dart';
+import '../study/dna_sheet.dart' show DnaButton;
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/ruby_label.dart';
 
@@ -410,11 +411,18 @@ class _EntryBodyState extends State<_EntryBody> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          JaWithRomaji(x.ja, jaSize: 17, romajiSize: 13.5),
+                          Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Expanded(child: JaWithRomaji(x.ja, jaSize: 17, romajiSize: 13.5)),
+                            DnaButton(x.ja, key: Key('dict-ex-dna-${x.ja.hashCode}'), size: 32),
+                          ]),
                           if (_faExample(x.ja) != null)
                             Padding(
                               padding: const EdgeInsets.only(top: 4),
-                              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: Text(_faExample(x.ja)!, style: const TextStyle(fontSize: 14.5))), FaSpeakButton(_faExample(x.ja)!, size: 26)]),
+                              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Expanded(child: Text(_faExample(x.ja)!, style: const TextStyle(fontSize: 14.5))),
+                                FaSpeakButton(_faExample(x.ja)!, size: 26),
+                                DnaButton(_faExample(x.ja)!, size: 28),
+                              ]),
                             ),
                           if (x.en != null)
                             Directionality(

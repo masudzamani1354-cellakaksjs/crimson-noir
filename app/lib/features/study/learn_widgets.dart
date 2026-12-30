@@ -113,6 +113,7 @@ class LearnLoader extends StatefulWidget {
 
 class _LearnLoaderState extends State<LearnLoader> {
   Future<LearnResult>? _f;
+  LearnResult? _ready;
 
   @override
   void initState() {
@@ -127,12 +128,16 @@ class _LearnLoaderState extends State<LearnLoader> {
   }
 
   void _load({bool refresh = false}) {
+    // an answer already decoded this session paints in the first frame (no skeleton flash when a sheet reopens)
+    _ready = refresh ? null : LearnService.I.peek(widget.feature, widget.text, lang: widget.lang, learner: LearnPrefs.side.value.l1, context: widget.context);
     _f = LearnService.I.fetch(widget.feature, widget.text, lang: widget.lang, learner: LearnPrefs.side.value.l1, context: widget.context, refresh: refresh);
   }
 
   @override
   Widget build(BuildContext context) => FutureBuilder<LearnResult>(
+        key: ValueKey(_f),
         future: _f,
+        initialData: _ready,
         builder: (context, snap) {
           if (snap.hasError) {
             final e = snap.error;
