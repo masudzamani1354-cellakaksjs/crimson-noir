@@ -135,15 +135,17 @@ class _DnaButtonState extends State<DnaButton> {
         message: L.t('دی‌ان‌ای جمله: تکه‌به‌تکه', '文のDNA：部品ごとに'),
         child: InkResponse(
           key: Key('dna-btn-${widget.text.hashCode}'),
-          radius: widget.size * 0.6,
+          radius: (widget.size < 48 ? 48 : widget.size) * 0.55,
           onTapDown: (_) => dnaPrefetch(widget.text, contextText: widget.contextText),
           onTap: () {
             Haptics.tap();
             unawaited(openSentenceDna(context, widget.text, contextText: widget.contextText, heroTag: _tag));
           },
+          // the touch area is at least 48×48 (Android tap-target guideline; screens_sweep2 found 32×32 on the
+          // translator result), the disc keeps its own size
           child: SizedBox(
-            width: widget.size,
-            height: widget.size,
+            width: widget.size < 48 ? 48 : widget.size,
+            height: widget.size < 48 ? 48 : widget.size,
             child: Center(
               // a soft accent disc so the icon reads as a button next to copy / play icons
               child: Container(
