@@ -741,14 +741,14 @@ class _StepModeScreenState extends State<StepModeScreen> {
             ),
           const SizedBox(height: 12),
           Row(children: [
-            OutlinedButton.icon(key: const Key('step-prev'), onPressed: _i > 0 ? () => _go(_i - 1) : null, icon: Icon(ja ? Icons.chevron_left_rounded : Icons.chevron_right_rounded), label: Text(ja ? '前へ' : 'قبلی')),
+            OutlinedButton.icon(key: const Key('step-prev'), onPressed: _i > 0 ? () => _go(_i - 1) : null, icon: Icon(backChevron), label: Text(ja ? '前へ' : 'قبلی')),
             const Spacer(),
             SpeakButton(request: () => SpeakRequest(rubyBase(step['t'] as String? ?? ''), lang: ja ? 'ja' : 'fa', freeOnly: true)),
             const Spacer(),
             FilledButton.icon(
               key: const Key('step-next'),
               onPressed: _i < s.length - 1 ? () => _go(_i + 1) : () => Navigator.of(context).maybePop(),
-              icon: Icon(_i < s.length - 1 ? (ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded) : Icons.check_rounded),
+              icon: Icon(_i < s.length - 1 ? forwardChevron : Icons.check_rounded),
               label: Text(_i < s.length - 1 ? (ja ? '次へ' : 'بعدی') : (ja ? 'できあがり' : 'تمام')),
             ),
           ]),

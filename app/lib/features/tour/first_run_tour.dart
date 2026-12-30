@@ -3,6 +3,8 @@
 // only (Persian side in Persian, RTL; Japanese side in Japanese with furigana, LTR). Shown once after the first-run
 // side and theme pickers (and once after the update that brought it); skippable on every page; opened again from
 // Settings. Light on purpose: a PageView of plain cards, one isolated looping glyph, no images, no blur.
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:go_router/go_router.dart';
@@ -192,10 +194,14 @@ class _StepView extends StatelessWidget {
     Widget text(String s, double size, {FontWeight? weight, Color? color, TextAlign align = TextAlign.center}) => ja
         ? RubyLabel(s, textAlign: align, style: jaStyle(size: size, weight: weight ?? FontWeight.w400, color: color ?? CN.text).copyWith(height: 1.6))
         : Text(s, textAlign: align, style: TextStyle(fontSize: size, fontWeight: weight, color: color ?? CN.text, height: 1.7));
-    return SingleChildScrollView(
+    // centred on tall phones, scrolls on small ones / large text
+    return LayoutBuilder(
+      builder: (context, box) => SingleChildScrollView(
       key: Key('tour-step-${step.id}'),
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
-      child: Column(children: [
+      padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
+      child: ConstrainedBox(
+      constraints: BoxConstraints(minHeight: math.max(0, box.maxHeight - 28)),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
         // the glyph: a fixed glow (rastered once) and a slow breathing loop in its own layer
         Container(
           width: 128,
@@ -227,6 +233,8 @@ class _StepView extends StatelessWidget {
           ]).stagger(3),
         ],
       ]),
+      ),
+      ),
     );
   }
 }

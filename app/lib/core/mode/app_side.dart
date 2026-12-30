@@ -112,8 +112,13 @@ TextDirection textDirOf(String s) {
   return AppSideController.I.value.textDirection;
 }
 
-/// The "go on / open" chevron for the current side: ‹ on the Persian (RTL) side, › on the Japanese (LTR) side.
-IconData get forwardChevron => AppSideController.I.value == AppSide.ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded;
+/// The "go on / open" chevron: › on the Japanese (LTR) side, ‹ on the Persian (RTL) side. Material's chevrons follow
+/// the text direction (matchTextDirection), so the same "right" chevron draws ‹ inside right-to-left text; the old
+/// chevron_left on the Persian side was mirrored into › (pointing backwards) — found on the tour shots 2026-12-31.
+IconData get forwardChevron => Icons.chevron_right_rounded;
+
+/// The "back / previous" chevron (mirrored the same way).
+IconData get backChevron => Icons.chevron_left_rounded;
 
 String tr(String fa, String ja) => AppSideController.I.value == AppSide.ja ? ja : fa;
 

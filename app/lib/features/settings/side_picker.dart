@@ -155,13 +155,12 @@ class SideSettingsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final side = AppSide.of(context);
     return ListTile(
       key: const Key('settings-side'),
       leading: Icon(Icons.translate_rounded, color: CN.accentText),
       title: RubyLabel(tr('زبان من', 'わたしの言葉《ことば》')),
       subtitle: RubyLabel(tr('فارسی‌زبان — ژاپنی یاد می‌گیرم', '日本語《にほんご》 — ペルシア語《ご》を学《まな》ぶ')),
-      trailing: Icon(side == AppSide.ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded),
+      trailing: Icon(forwardChevron),
       onTap: () => showSidePickerSheet(context),
     );
   }

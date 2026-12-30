@@ -293,8 +293,9 @@ class _Example extends StatelessWidget {
           // the headword in its own language and direction
           ja
               ? Text(e.word, textDirection: TextDirection.rtl, style: const TextStyle(fontFamily: CN.faFont, fontSize: 19, fontWeight: FontWeight.w800))
-              : Text(e.word, textDirection: TextDirection.ltr, style: JaText.style(size: 20, weight: FontWeight.w800)),
-          if (!ja && e.reading.isNotEmpty && e.reading != e.word) Text(e.reading, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
+              // Japanese inside the right-to-left card sits on the card's start (right) edge with the Persian lines
+              : Text(e.word, textDirection: TextDirection.ltr, textAlign: TextAlign.right, style: JaText.style(size: 20, weight: FontWeight.w800)),
+          if (!ja && e.reading.isNotEmpty && e.reading != e.word) Text(e.reading, textDirection: TextDirection.ltr, textAlign: TextAlign.right, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
           if (ja && e.finglish.isNotEmpty) Text(e.finglish, textDirection: TextDirection.ltr, style: TextStyle(fontSize: 12.5, color: CN.textDim)),
           const SizedBox(height: 4),
           if (meaning.isNotEmpty)

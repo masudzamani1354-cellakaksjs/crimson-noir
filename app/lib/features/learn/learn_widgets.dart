@@ -115,7 +115,7 @@ class LearnTile extends StatelessWidget {
                 ],
               ]),
             ),
-            trailing ?? Icon(Icons.chevron_left_rounded, color: CN.textDim),
+            trailing ?? Icon(forwardChevron, color: CN.textDim),
           ]),
         ),
       );

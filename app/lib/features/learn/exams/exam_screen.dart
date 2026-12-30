@@ -20,6 +20,7 @@ import '../learn_pack.dart';
 import '../learn_widgets.dart';
 import 'exam_builder.dart';
 import '../../../audio/widgets/fa_karaoke.dart';
+import '../../../core/mode/app_side.dart';
 
 class ExamScores {
   ExamScores._();
@@ -101,7 +102,7 @@ class _Best extends StatelessWidget {
   Widget build(BuildContext context) => FutureBuilder<int?>(
         future: ExamScores.best(keyName),
         builder: (context, s) => s.data == null
-            ? Icon(ja ? Icons.chevron_right_rounded : Icons.chevron_left_rounded, color: CN.textDim)
+            ? Icon(forwardChevron, color: CN.textDim)
             : TagChip(ja ? '最高 ${s.data}%' : 'بهترین ${faDigits(s.data!)}٪', color: s.data! >= 80 ? CN.success : CN.accent),
       );
 }
