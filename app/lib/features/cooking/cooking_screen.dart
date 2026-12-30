@@ -247,17 +247,23 @@ class RecipeTile extends StatelessWidget {
           Hero(tag: 'cook-photo-${e['id']}', child: ClipRRect(borderRadius: BorderRadius.circular(12), child: CookingThumb(entry: e, width: 92, height: 69))),
           const SizedBox(width: 12),
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: LayoutBuilder(builder: (context, c) {
+              // a narrow card (small phone, large text) gives the dated «جدید / 新» badge its own line under the
+              // name instead of squeezing the name into a column a few characters wide
+              final narrow = c.maxWidth < 240;
+              return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Expanded(child: _RecipeName(entry: e, ja: ja, compact: true)),
                 if (fav) Icon(Icons.favorite_rounded, size: 16, color: CN.primary),
-                NewBadge(item: e, ja: ja),
+                if (!narrow) NewBadge(item: e, ja: ja),
               ]),
+              if (narrow) Padding(padding: const EdgeInsets.only(top: 4), child: NewBadge(item: e, ja: ja)),
               const SizedBox(height: 4),
               _t(e['about'] as String? ?? '', ja, size: 12.5, color: CN.textDim, maxLines: 2),
               const SizedBox(height: 4),
               _MetaRow(entry: e, ja: ja),
-            ]),
+            ]);
+            }),
           ),
         ]),
       ),

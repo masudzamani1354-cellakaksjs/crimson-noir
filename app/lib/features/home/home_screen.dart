@@ -186,14 +186,19 @@ class _HomeScreenState extends State<HomeScreen> {
                       mainAxisExtent: 98 + MediaQuery.textScalerOf(context).scale(15) * 1.9 + MediaQuery.textScalerOf(context).scale(11.5) * 1.9,
                     ),
                     itemCount: features.length,
-                    itemBuilder: (context, k) => _FeatureTile(key: Key('home-feature-${features[k].id}'), f: features[k], side: side, tone: k % 3, onTap: () => _open(features[k])).stagger(k + 2, stepMs: 55),
+                    itemBuilder: (context, k) {
+                      final tile = _FeatureTile(key: Key('home-feature-${features[k].id}'), f: features[k], side: side, tone: k % 3, onTap: () => _open(features[k]));
+                      // only the first screenful enters with the stagger: tiles built later by scrolling appear at once
+                      // (an index delay + fade on a lazily built tile read as a late pop-in while scrolling)
+                      return k < 6 ? tile.stagger(k + 2, stepMs: 55) : tile;
+                    },
                   ),
                 ),
                 SliverPadding(
                   padding: cnPagePadding(context, top: 18),
                   sliver: SliverList.list(
                     children: [
-                      GoldNote(title: tr('نکته‌ی امروز', '今日《きょう》のヒント'), text: tip).stagger(14),
+                      GoldNote(title: tr('نکته‌ی امروز', '今日《きょう》のヒント'), text: tip), // below the fold: no entrance delay
                       if (_recent.isNotEmpty) ...[
                         const SizedBox(height: 18),
                         Row(
@@ -240,7 +245,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ],
                               ),
                             ),
-                          ).stagger(15 + k),
+                          ),
                       ],
                     ],
                   ),
