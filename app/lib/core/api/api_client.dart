@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:dio/dio.dart';
@@ -7,6 +8,7 @@ import '../../features/course/course_store.dart' show CourseAge;
 import '../mode/app_side.dart';
 import '../models/models.dart';
 import 'api_errors.dart';
+import 'sse.dart';
 
 /// Where the client reads its base URL and token from (settings, or a fake in tests).
 abstract class ApiConfig {
@@ -70,6 +72,13 @@ abstract class AssistantApi {
   Future<Map<String, dynamic>> assistant(Map<String, dynamic> body);
 }
 
+/// «هوش مصنوعی» / 「AI」 streaming (POST /v1/assistant with "stream": true, server 1.7.7+): the answer arrives piece by
+/// piece (delta events), then the whole answer (done). An older server answers with plain JSON: one done event.
+/// Separate from [AssistantApi] so existing fakes need not grow.
+abstract class AssistantStreamApi {
+  Stream<AssistantStreamEvent> assistantStream(Map<String, dynamic> body, {CancelToken? cancelToken});
+}
+
 /// POST /v1/pron_feedback (server 1.7.0+): optional AI pronunciation feedback from a recording.
 abstract class PronFeedbackApi {
   Future<Map<String, dynamic>> pronFeedback(Map<String, dynamic> body);
@@ -81,7 +90,7 @@ abstract class NeuralVoiceApi {
 
 typedef ErrorSink = void Function(ApiException e);
 
-class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, LearnApi, IdiomApi, AssistantApi, PronFeedbackApi {
+class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, LearnApi, IdiomApi, AssistantApi, AssistantStreamApi, PronFeedbackApi {
   ApiClient({
     required this.config,
     Dio? dio,
@@ -327,6 +336,78 @@ class ApiClient implements CrimsonApi, ReadingsApi, VoiceApi, NeuralVoiceApi, Le
   @override
   Future<Map<String, dynamic>> assistant(Map<String, dynamic> body) =>
       _request('POST', '/v1/assistant', body: {...body, if (CourseAge.apiFieldFor(isJaSide ? AppSide.ja : AppSide.fa) case final a?) 'age_group': a}, receiveTimeout: const Duration(seconds: 60), retries: 1);
+
+  @override
+  Stream<AssistantStreamEvent> assistantStream(Map<String, dynamic> body, {CancelToken? cancelToken}) async* {
+    const path = '/v1/assistant';
+    ApiException fail(ApiException e) {
+      if (e.kind != ApiErrorKind.cancelled) onError?.call(e);
+      return e;
+    }
+
+    if (!_isDeviceOnline()) throw fail(ApiException(ApiErrorKind.offline, endpoint: path));
+    final token = config.token;
+    if (token == null || token.isEmpty) throw fail(ApiException(ApiErrorKind.unauthorized, endpoint: path, messageFa: 'توکن دسترسی هنوز وارد نشده است.'));
+    Response<ResponseBody> res;
+    try {
+      res = await _dio.request<ResponseBody>(
+        _url(path),
+        data: {...body, 'stream': true, if (CourseAge.apiFieldFor(isJaSide ? AppSide.ja : AppSide.fa) case final a?) 'age_group': a},
+        cancelToken: cancelToken,
+        options: Options(
+          method: 'POST',
+          responseType: ResponseType.stream,
+          receiveTimeout: const Duration(seconds: 60),
+          validateStatus: (_) => true,
+          headers: {'Content-Type': 'application/json; charset=utf-8', 'Accept': 'text/event-stream, application/json', 'X-CN-Token': token},
+        ),
+      );
+    } on DioException catch (e) {
+      throw fail(classifyDioError(e, deviceOnline: _isDeviceOnline()));
+    }
+    final rb = res.data;
+    if (rb == null) throw fail(ApiException(ApiErrorKind.badOutput, httpStatus: res.statusCode, endpoint: path, messageRaw: 'empty body'));
+    final ct = res.headers.value('content-type') ?? '';
+    try {
+      if (!ct.startsWith('text/event-stream')) {
+        // an error before the first word (JSON with its status), or an older server that does not stream
+        final bytes = <int>[];
+        await for (final c in rb.stream) {
+          bytes.addAll(c);
+        }
+        final txt = utf8.decode(bytes, allowMalformed: true);
+        Object? j;
+        try {
+          j = jsonDecode(txt);
+        } catch (_) {}
+        if (j is Map && (res.statusCode ?? 0) < 300 && j['error'] == null) {
+          onSuccess?.call();
+          yield AssistantStreamEvent.done(j.cast<String, dynamic>());
+          return;
+        }
+        if (j is! Map && txt.toLowerCase().contains('<html')) {
+          throw ApiException(ApiErrorKind.serverUnreachable, httpStatus: res.statusCode, endpoint: path, messageRaw: 'HTML page instead of API JSON (filter/captive portal?)');
+        }
+        throw classifyResponse(res.statusCode, j is Map ? j : const <String, dynamic>{}, endpoint: path);
+      }
+      onSuccess?.call();
+      final dec = SseDecoder();
+      await for (final text in rb.stream.cast<List<int>>().transform(const Utf8Decoder(allowMalformed: true))) {
+        for (final ev in dec.add(text)) {
+          if (ev.isError) throw classifyResponse(502, ev.data, endpoint: path);
+          yield ev;
+        }
+      }
+      for (final ev in dec.close()) {
+        if (ev.isError) throw classifyResponse(502, ev.data, endpoint: path);
+        yield ev;
+      }
+    } on ApiException catch (e) {
+      throw fail(e);
+    } on DioException catch (e) {
+      throw fail(classifyDioError(e, deviceOnline: _isDeviceOnline()));
+    }
+  }
 
   @override
   Future<Map<String, dynamic>> pronFeedback(Map<String, dynamic> body) =>

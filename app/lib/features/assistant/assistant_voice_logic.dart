@@ -139,3 +139,24 @@ List<SpeechUnit> practicePhrases(AiMessage m, {required bool jaSide}) {
 /// Japanese, ja side → Persian). Typing-by-voice into the chat: the user's own language (questions are usually
 /// asked in it). The user's last pick wins over both (saved).
 String sttLangFor({required bool jaSide, bool practice = false}) => practice ? (jaSide ? 'fa' : 'ja') : (jaSide ? 'ja' : 'fa');
+
+final _boundary = RegExp(r'[。！？!?؟.\n]');
+
+/// While an answer streams: the part whose sentences have ended (up to the last sentence end or line break), so the
+/// voice never reads a sentence that is still being written. A '.' counts only when something follows it (1.5, N5.).
+/// An unclosed reading (漢字《か…) is cut off first.
+String stableSpeechPrefix(String raw) {
+  var t = raw;
+  final open = t.lastIndexOf('《');
+  if (open >= 0 && t.indexOf('》', open) < 0) t = t.substring(0, open);
+  for (var p = t.length - 1; p >= 0; p--) {
+    final c = t[p];
+    if (!_boundary.hasMatch(c)) continue;
+    if (c == '.' || c == '!' || c == '?') {
+      if (p + 1 >= t.length) continue; // may be "1." of "1.5" or more "!!!" coming
+      if (!RegExp(r'\s').hasMatch(t[p + 1])) continue;
+    }
+    return t.substring(0, p + 1);
+  }
+  return '';
+}

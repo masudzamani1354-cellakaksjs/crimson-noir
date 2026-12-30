@@ -11,6 +11,10 @@
 // Voice (assistant_voice.dart, pronounce/): a speaker button on every answer (+ optional auto-read) reads it sentence
 // by sentence, Japanese with the Japanese engine and Persian with the Persian engine, highlighting the sentence being
 // read; a mic button types by voice (the phone's own recognizer; the text lands in the box to edit before sending);
+// Answers STREAM (server 1.7.7+): the first words show while the model writes, with a blinking cursor, and the voice
+// starts on the first finished sentence (assistant_voice.dart reads the rest gaplessly). «حافظه» / 「メモリー」
+// (assistant_memory*.dart): notes about the user kept on this phone, sent only while switched on; the AI may suggest
+// one («به خاطر بسپارم؟» / 「おぼえておく？」) and the user decides.
 // «گفتگوی صوتی» / 「声で会話」 is hands-free (listen → send → read aloud → listen again); «بگو و مقایسه کن» /
 // 「まねして言う」 opens the pronunciation lab for a phrase of the answer.
 import 'dart:async';
@@ -20,6 +24,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/theme.dart';
 import '../../core/api/api_errors.dart';
+import '../../core/api/sse.dart' show streamingDisplayText;
 import '../../core/mode/app_side.dart';
 import '../../core/widgets/bidi_text.dart';
 import '../../core/widgets/cn_widgets.dart';
@@ -34,6 +39,8 @@ import '../../audio/widgets/fa_speak.dart';
 import '../../audio/widgets/speak.dart';
 import 'assistant_actions.dart';
 import 'assistant_logic.dart';
+import 'assistant_memory_screen.dart';
+import 'assistant_motion.dart';
 import 'assistant_service.dart';
 import 'assistant_voice.dart';
 import 'assistant_voice_logic.dart';
@@ -165,6 +172,17 @@ class _T {
   String get voiceNew => ja
       ? '新しく：「クイズを出して」、すぐ押せる返事《へんじ》、ことばごとの音声《おんせい》、設定《せってい》ボタン（テーマ・声・速さ・お知らせ）、会話の保存《ほぞん》。'
       : 'تازه: «آزمونم کن»، جواب‌های آماده برای زدن، صدای هر واژه و جمله، دکمه‌ی تنظیمات داخل گفتگو (تم، صدا، سرعت، یادآور) و ماندن گفتگو بعد از بستن برنامه.';
+  String get memory => ja ? 'メモリー' : 'حافظه';
+  String memoryTip(int n, bool on) => ja
+      ? (on ? 'メモリー：オン（$n個）' : 'メモリー：オフ')
+      : (on ? 'حافظه: روشن (${faDigitsAlways(n)} یادداشت)' : 'حافظه: خاموش');
+  String get rememberAsk => ja ? 'おぼえておく？' : 'به خاطر بسپارم؟';
+  String get rememberYes => ja ? 'おぼえる' : 'به خاطر بسپار';
+  String get rememberNo => ja ? 'いいえ' : 'نه';
+  String get remembered => ja ? 'メモリーに入れました' : 'به حافظه اضافه شد';
+  String get memoryIntro => ja
+      ? 'メモリー：名前《なまえ》やレベル、目標《もくひょう》をおぼえて、会話《かいわ》がかわっても使《つか》います（この端末《たんまつ》だけに保存）。'
+      : 'حافظه: اسم، سطح و هدفت را یادش می‌ماند و در گفتگوهای بعدی هم به کار می‌برد (فقط روی همین گوشی).';
   String get sttHintTitle => ja ? '音声認識《おんせいにんしき》が使えません' : 'تشخیص گفتار در دسترس نیست';
   List<String> get starters => ja
       ? const [
@@ -220,6 +238,13 @@ class _AssistantViewState extends State<AssistantView> {
   /// Messages from this index on were added in this visit (they animate in; loaded history does not).
   int _animateFrom = 1 << 30;
 
+  /// The answer text so far while it streams (raw, ruby markup kept); null when no answer is arriving.
+  final ValueNotifier<String?> _streamText = ValueNotifier<String?>(null);
+
+  /// The reader's key for the answer that is still streaming (it becomes the message once it is done).
+  Object? _liveKey;
+  bool _followPending = false;
+
   bool get _ja => widget.side == AppSide.ja;
   AiSession get _s => _svc.session(widget.side);
 
@@ -231,6 +256,8 @@ class _AssistantViewState extends State<AssistantView> {
     _micLang = sttLangFor(jaSide: _ja);
     _practiceLang = sttLangFor(jaSide: _ja, practice: true);
     _reader.addListener(_onReader);
+    _svc.memory.addListener(_onReader);
+    unawaited(_svc.memory.ensureLoaded(widget.side));
     unawaited(_svc.ensureLoaded(widget.side).then((_) {
       if (!mounted) return;
       setState(() => _animateFrom = _s.messages.length);
@@ -258,7 +285,9 @@ class _AssistantViewState extends State<AssistantView> {
   void dispose() {
     _handsFree = false;
     _reader.removeListener(_onReader);
+    _svc.memory.removeListener(_onReader);
     unawaited(_reader.stop());
+    _streamText.dispose();
     if (_listening) unawaited(_stt.stop());
     _input.dispose();
     _scroll.dispose();
@@ -267,7 +296,30 @@ class _AssistantViewState extends State<AssistantView> {
 
   void _toEnd() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scroll.hasClients) _scroll.animateTo(_scroll.position.maxScrollExtent, duration: CN.fast, curve: Curves.easeOut);
+      if (!_scroll.hasClients) return;
+      if (CN.reduceMotion(context)) {
+        _scroll.jumpTo(_scroll.position.maxScrollExtent);
+      } else {
+        unawaited(_scroll.animateTo(_scroll.position.maxScrollExtent, duration: CN.medium, curve: Curves.easeOutCubic));
+      }
+    });
+  }
+
+  /// While an answer streams: keep its end in view — only when the user is already near the bottom (reading
+  /// further up is never interrupted), at most once per frame, as a short glide.
+  void _follow() {
+    if (_followPending) return;
+    _followPending = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _followPending = false;
+      if (!mounted || !_scroll.hasClients) return;
+      final p = _scroll.position;
+      if (p.maxScrollExtent - p.pixels > 160) return;
+      if (CN.reduceMotion(context)) {
+        _scroll.jumpTo(p.maxScrollExtent);
+      } else {
+        unawaited(_scroll.animateTo(p.maxScrollExtent, duration: const Duration(milliseconds: 160), curve: Curves.easeOut));
+      }
     });
   }
 
@@ -285,21 +337,44 @@ class _AssistantViewState extends State<AssistantView> {
       _lastFailed = text;
     });
     _toEnd();
+    final speak = _autoRead || _handsFree;
+    final live = Object();
+    _streamText.value = '';
     try {
       if (_animateFrom > _s.messages.length) _animateFrom = _s.messages.length;
-      final answer = await _svc.ask(widget.side, text, context: _ctx, mode: mode);
+      if (speak) {
+        // the voice starts on the first finished sentence while the rest is still arriving
+        _liveKey = live;
+        _reader.startLive(live);
+      }
+      final answer = await _svc.askStream(widget.side, text, context: _ctx, mode: mode, onDelta: (soFar) {
+        if (!mounted) return;
+        _streamText.value = soFar;
+        if (speak) _reader.feedLive(live, soFar);
+        _follow();
+      });
       if (!mounted) return;
       _input.clear();
+      _streamText.value = null;
       setState(() {
         _ctx = null; // the item goes with the first question only
         _lastFailed = null;
+        // the question and the answer were already on screen while it streamed: no second entrance
+        _animateFrom = _s.messages.length;
       });
-      if ((_autoRead || _handsFree) && !answer.offTopic) {
-        _toEnd();
-        unawaited(_reader.play(answer, answer));
+      if (speak) {
+        if (answer.offTopic || answer.refused) {
+          unawaited(_reader.stop());
+        } else {
+          _reader.endLive(live, answer, newKey: answer);
+        }
       }
+      _liveKey = null;
     } on ApiException catch (e) {
       if (!mounted) return;
+      _streamText.value = null;
+      if (_liveKey != null) unawaited(_reader.stop());
+      _liveKey = null;
       setState(() {
         _errorOffline = e.kind == ApiErrorKind.offline;
         _error = switch (e.kind) {
@@ -311,6 +386,9 @@ class _AssistantViewState extends State<AssistantView> {
         if (preset != null && mode == null) _input.text = text;
       });
     } catch (_) {
+      _streamText.value = null;
+      if (_liveKey != null) unawaited(_reader.stop());
+      _liveKey = null;
       if (mounted) setState(() => _error = t.failed);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -494,17 +572,20 @@ class _AssistantViewState extends State<AssistantView> {
     unawaited(_svc.save(widget.side));
   }
 
-  /// A new message slides and fades in (reduced motion: shown at once).
-  Widget _appear(int index, Widget child) {
-    if (index < _animateFrom || CN.reduceMotion(context)) return child;
-    return TweenAnimationBuilder<double>(
-      key: ValueKey('appear-$index'),
-      tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 320),
-      curve: Curves.easeOutCubic,
-      builder: (context, v, c) => Opacity(opacity: v, child: Transform.translate(offset: Offset(0, 14 * (1 - v)), child: c)),
-      child: child,
-    );
+  /// A new message slides and fades in from its own side (reduced motion: shown at once).
+  Widget _appear(int index, Widget child, {bool fromEnd = false}) => AiAppear(key: ValueKey('appear-$index'), animate: index >= _animateFrom, fromEnd: fromEnd, child: child);
+
+  Future<void> _openMemory() async {
+    await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => AssistantMemoryScreen(side: widget.side, service: _svc)));
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _remember(AiMessage m, String note, bool keep) async {
+    setState(() {}); // the chip leaves at once
+    final added = await _svc.resolveRemember(widget.side, m, note, keep: keep);
+    if (!mounted) return;
+    setState(() {});
+    if (keep && added) showCnSnack(context, rubyBase(t.remembered), icon: Icons.psychology_alt_rounded);
   }
 
   TextStyle get _jaStyle => JaText.style(size: 16, weight: FontWeight.w500, color: CN.text).copyWith(height: 1.5);
@@ -536,6 +617,16 @@ class _AssistantViewState extends State<AssistantView> {
             icon: Badge(label: Text(_ja ? '新' : 'جدید', style: const TextStyle(fontSize: 8)), child: Icon(_handsFree ? Icons.headset_off_rounded : Icons.headset_mic_rounded)),
             onPressed: _busy ? null : (_handsFree ? _stopHandsFree : _startHandsFree),
           ),
+          IconButton(
+            key: const Key('assistant-memory'),
+            tooltip: rubyBase(t.memoryTip(_svc.memory.notes(widget.side).length, _svc.memory.enabled(widget.side))),
+            onPressed: _openMemory,
+            icon: Badge(
+              isLabelVisible: _svc.memory.enabled(widget.side) && _svc.memory.notes(widget.side).isNotEmpty,
+              label: Text(_ja ? '${_svc.memory.notes(widget.side).length}' : faDigitsAlways(_svc.memory.notes(widget.side).length), style: const TextStyle(fontSize: 9)),
+              child: Icon(_svc.memory.enabled(widget.side) ? Icons.psychology_alt_rounded : Icons.psychology_outlined),
+            ),
+          ),
           if (msgs.isNotEmpty)
             IconButton(key: const Key('assistant-new'), tooltip: rubyBase(t.clearHistory), icon: const Icon(Icons.delete_sweep_outlined), onPressed: _busy ? null : _newChat),
           const NetIndicator(compact: true),
@@ -546,15 +637,31 @@ class _AssistantViewState extends State<AssistantView> {
         Expanded(
           child: msgs.isEmpty && !_busy
               ? _intro()
-              : ListView(
-                  controller: _scroll,
-                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
-                  children: [
-                    for (final (i, m) in msgs.indexed) _appear(i, m.isUser ? _userBubble(m) : _aiBubble(m)),
-                    if (_busy) _appear(msgs.length, _thinking()),
-                    if (!_busy && msgs.isNotEmpty && !msgs.last.isUser) _quickReplies(msgs.last),
-                  ],
-                ),
+              : Builder(builder: (context) {
+                  // the user's question shows at once while its answer streams (it joins the chat when done)
+                  final pending = _busy && _lastFailed != null ? _lastFailed : null;
+                  final extra = [
+                    if (pending != null) 'pending',
+                    if (_busy) 'stream',
+                    if (!_busy && msgs.isNotEmpty && !msgs.last.isUser) 'quick',
+                  ];
+                  return ListView.builder(
+                    controller: _scroll,
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 10),
+                    itemCount: msgs.length + extra.length,
+                    itemBuilder: (context, i) {
+                      if (i < msgs.length) {
+                        final m = msgs[i];
+                        return RepaintBoundary(key: ValueKey('msg-$i-${m.isUser}'), child: _appear(i, m.isUser ? _userBubble(m) : _aiBubble(m), fromEnd: m.isUser));
+                      }
+                      return switch (extra[i - msgs.length]) {
+                        'pending' => _appear(msgs.length, _userBubble(AiMessage.user(pending!, context: _ctx)), fromEnd: true),
+                        'stream' => _appear(msgs.length + 1, _streamingBubble()),
+                        _ => _quickReplies(msgs.last),
+                      };
+                    },
+                  );
+                }),
         ),
         if (_error != null) _errorBox(),
         if (_ctx != null) _contextChip(),
@@ -604,13 +711,27 @@ class _AssistantViewState extends State<AssistantView> {
               const SizedBox(width: 8),
               Expanded(child: _ja ? RubyLabel(t.voiceNew, style: JaText.style(size: 12.5, color: CN.text)) : BidiText(t.voiceNew, style: TextStyle(fontSize: 12.5, color: CN.text, height: 1.5))),
             ]),
+            const SizedBox(height: 8),
+            InkWell(
+              key: const Key('assistant-memory-intro'),
+              borderRadius: BorderRadius.circular(10),
+              onTap: _openMemory,
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Icon(Icons.psychology_alt_rounded, size: 17, color: CN.accentText),
+                const SizedBox(width: 8),
+                Expanded(child: _ja ? RubyLabel(t.memoryIntro, style: JaText.style(size: 12.5, color: CN.text)) : BidiText(t.memoryIntro, style: TextStyle(fontSize: 12.5, color: CN.text, height: 1.5))),
+                Icon(Icons.chevron_right_rounded, size: 18, color: CN.textDim),
+              ]),
+            ),
           ]),
         ),
         const SizedBox(height: 14),
         _ja ? RubyLabel(t.tryThese, style: JaText.style(size: 13, weight: FontWeight.w700, color: CN.textDim)) : Text(t.tryThese, style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: CN.textDim)),
         const SizedBox(height: 6),
         for (final (i, q) in t.starters.indexed)
-          Padding(
+          AiAppear(
+            delay: Duration(milliseconds: 50 * i),
+            child: Padding(
             padding: const EdgeInsets.only(bottom: 8),
             child: PressableCard(
               key: Key('assistant-starter-$i'),
@@ -622,6 +743,7 @@ class _AssistantViewState extends State<AssistantView> {
                 Expanded(child: _ja ? RubyLabel(q, style: JaText.style(size: 14, color: CN.text)) : BidiText(q, direction: TextDirection.rtl, style: TextStyle(fontSize: 14, color: CN.text, height: 1.5))),
               ]),
             ),
+          ),
           ),
       ],
     );
@@ -650,20 +772,49 @@ class _AssistantViewState extends State<AssistantView> {
     );
   }
 
-  Widget _thinking() => Align(
+  /// The answer while it arrives: typing dots until the first words, then the words with a blinking cursor at the
+  /// end. Only this bubble rebuilds on each new piece (ValueListenableBuilder), the rest of the chat stays still.
+  Widget _streamingBubble() => Align(
         alignment: AlignmentDirectional.centerStart,
-        child: Container(
-          key: const Key('assistant-thinking'),
-          margin: const EdgeInsets.only(bottom: 10),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-          decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: CN.border)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2, color: CN.accentText)),
-            const SizedBox(width: 8),
-            _ja ? RubyLabel(t.thinking, style: JaText.style(size: 13, color: CN.textDim)) : Text(t.thinking, style: TextStyle(fontSize: 13, color: CN.textDim)),
-          ]),
+        child: RepaintBoundary(
+          child: ValueListenableBuilder<String?>(
+            valueListenable: _streamText,
+            builder: (context, raw, _) {
+              final text = streamingDisplayText(raw ?? '').trimRight();
+              final dim = _ja ? JaText.style(size: 12.5, color: CN.textDim) : TextStyle(fontSize: 12.5, color: CN.textDim);
+              return AnimatedSize(
+                duration: CN.reduceMotion(context) ? Duration.zero : const Duration(milliseconds: 180),
+                curve: Curves.easeOut,
+                alignment: AlignmentDirectional.topStart,
+                child: Container(
+                  key: const Key('assistant-thinking'),
+                  width: text.isEmpty ? null : double.infinity,
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                  decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: CN.accent.withValues(alpha: text.isEmpty ? 0.25 : 0.5))),
+                  child: text.isEmpty
+                      ? Row(mainAxisSize: MainAxisSize.min, children: [
+                          const AiTypingDots(),
+                          const SizedBox(width: 10),
+                          _ja ? RubyLabel(t.thinking, style: dim) : Text(t.thinking, style: dim),
+                        ])
+                      : Column(key: const Key('assistant-streaming'), crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          for (final l in splitReply(text)) _streamLine(l),
+                          Align(alignment: AlignmentDirectional.centerEnd, child: AiStreamCursor(height: _ja ? 18 : 17)),
+                        ]),
+                ),
+              );
+            },
+          ),
         ),
       );
+
+  /// One line of a streaming answer (no buttons yet: they come with the finished answer).
+  Widget _streamLine(ReplyLine l) => switch (l.kind) {
+        LineKind.blank => const SizedBox(height: 6),
+        LineKind.japanese => Directionality(textDirection: TextDirection.ltr, child: Align(alignment: Alignment.centerLeft, child: Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: RubyLabel(l.text, style: _jaStyle)))),
+        LineKind.persian => SizedBox(width: double.infinity, child: BidiText(plainRuby(l.text), direction: _dirOf(l.text), style: _ja ? _jaStyle.copyWith(fontSize: 15) : _faStyle, textAlign: TextAlign.start)),
+      };
 
   Widget _line(ReplyLine l, AiMessage m, {bool active = false}) {
     final w = _line0(l, m);
@@ -764,6 +915,11 @@ class _AssistantViewState extends State<AssistantView> {
     final small = _ja ? JaText.style(size: 12, color: CN.textDim) : TextStyle(fontSize: 12, color: CN.textDim);
     final reading = _reader.isReading(m);
     final cur = reading && _reader.current >= 0 && _reader.current < _reader.units.length ? _reader.units[_reader.current] : null;
+    // every line of the sentences being read now (one request can hold a few sentences of one language)
+    final activeLines = <int>{
+      if (cur != null)
+        for (var k = _reader.current; k < _reader.currentEnd.clamp(_reader.current + 1, _reader.units.length); k++) _reader.units[k].line,
+    };
     return Align(
       alignment: AlignmentDirectional.centerStart,
       child: Container(
@@ -783,9 +939,10 @@ class _AssistantViewState extends State<AssistantView> {
             ),
           ]),
           const SizedBox(height: 6),
-          for (final (i, l) in lines.indexed) _line(l, m, active: reading && cur != null && cur.line == i),
+          for (final (i, l) in lines.indexed) _line(l, m, active: reading && activeLines.contains(i)),
           if (reading && cur != null) _nowReading(cur),
           if (m.quiz != null) _quizCard(m),
+          if (m.remember.isNotEmpty && _svc.memory.enabled(widget.side)) _rememberCard(m),
           if (m.actions.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(top: 8),
@@ -884,6 +1041,47 @@ class _AssistantViewState extends State<AssistantView> {
     );
   }
 
+  /// «به خاطر بسپارم؟» / 「おぼえておく？」: what the AI noticed about the user; saved only when the user taps.
+  Widget _rememberCard(AiMessage m) => AiAppear(
+        key: ValueKey('remember-${identityHashCode(m)}'),
+        child: Container(
+          key: const Key('assistant-remember'),
+          width: double.infinity,
+          margin: const EdgeInsets.only(top: 8),
+          padding: const EdgeInsets.fromLTRB(10, 8, 10, 6),
+          decoration: BoxDecoration(color: CN.accent.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(12), border: Border.all(color: CN.accent.withValues(alpha: 0.35))),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Row(children: [
+              Icon(Icons.psychology_alt_rounded, size: 17, color: CN.accentText),
+              const SizedBox(width: 6),
+              Expanded(child: _ja ? RubyLabel(t.rememberAsk, style: JaText.style(size: 12.5, weight: FontWeight.w800, color: CN.text)) : Text(t.rememberAsk, style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w800, color: CN.text))),
+            ]),
+            for (final (i, note) in m.remember.indexed)
+              AiStagger(
+                index: i,
+                child: Padding(
+                  key: Key('assistant-remember-$i'),
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Row(children: [
+                    Expanded(
+                      child: _ja
+                          ? RubyLabel('「$note」', style: JaText.style(size: 14, weight: FontWeight.w600, color: CN.text))
+                          : BidiText('«$note»', direction: TextDirection.rtl, style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: CN.text)),
+                    ),
+                    TextButton(key: Key('assistant-remember-no-$i'), onPressed: () => _remember(m, note, false), child: Text(t.rememberNo, style: _ja ? JaText.style(size: 12.5, color: CN.textDim) : TextStyle(fontSize: 12.5, color: CN.textDim))),
+                    FilledButton.tonal(
+                      key: Key('assistant-remember-yes-$i'),
+                      onPressed: () => _remember(m, note, true),
+                      style: FilledButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 10)),
+                      child: Text(t.rememberYes, style: _ja ? JaText.style(size: 12.5, weight: FontWeight.w700, color: CN.text) : const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+                    ),
+                  ]),
+                ),
+              ),
+          ]),
+        ),
+      );
+
   Widget _nowReading(SpeechUnit u) => Container(
         key: const Key('assistant-now-reading'),
         width: double.infinity,
@@ -974,11 +1172,14 @@ class _AssistantViewState extends State<AssistantView> {
         padding: const EdgeInsets.only(bottom: 10),
         child: Wrap(spacing: 6, runSpacing: 6, children: [
           for (final (i, q) in qs.indexed)
-            ActionChip(
+            AiStagger(
+              index: i,
+              child: ActionChip(
               key: Key('assistant-quick-$i'),
               avatar: Icon(q == rubyBase(t.quizMe) || q == t.nextQ ? Icons.quiz_rounded : Icons.reply_rounded, size: 16, color: CN.accentText),
               label: _ja ? RubyLabel(q, style: JaText.style(size: 13, color: CN.text)) : Text(q, style: TextStyle(fontSize: 13, color: CN.text)),
               onPressed: _busy ? null : () => (q == rubyBase(t.quizMe) || q == t.nextQ) ? _send(rubyBase(t.quizMsg), 'quiz') : _send(rubyBase(q)),
+            ),
             ),
         ]),
       ),
@@ -1080,13 +1281,16 @@ class _AssistantViewState extends State<AssistantView> {
           padding: const EdgeInsets.fromLTRB(12, 4, 12, 10),
           child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Column(mainAxisSize: MainAxisSize.min, children: [
-              IconButton(
+              AiPulse(
+                active: _listening,
+                child: IconButton(
                 key: const Key('assistant-mic'),
                 tooltip: rubyBase(t.mic),
                 isSelected: _listening,
                 color: _listening ? CN.error : null,
                 icon: Icon(_listening ? Icons.stop_circle_rounded : Icons.mic_none_rounded),
                 onPressed: _busy || _handsFree ? null : _mic,
+              ),
               ),
               InkWell(
                 key: const Key('assistant-mic-lang'),
@@ -1125,7 +1329,13 @@ class _AssistantViewState extends State<AssistantView> {
               key: const Key('assistant-send'),
               tooltip: t.send,
               onPressed: _busy ? null : () => _send(),
-              icon: Icon(_ja ? Icons.send_rounded : Icons.send_rounded, textDirection: _ja ? TextDirection.ltr : TextDirection.rtl),
+              icon: AnimatedSwitcher(
+                duration: CN.reduceMotion(context) ? Duration.zero : CN.fast,
+                transitionBuilder: (c, a) => ScaleTransition(scale: a, child: FadeTransition(opacity: a, child: c)),
+                child: _busy
+                    ? SizedBox(key: const ValueKey('busy'), width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: CN.textDim))
+                    : Icon(Icons.send_rounded, key: const ValueKey('send'), textDirection: _ja ? TextDirection.ltr : TextDirection.rtl),
+              ),
             ),
           ]),
         ),

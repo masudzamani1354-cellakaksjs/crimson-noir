@@ -85,10 +85,12 @@ class AiMessage {
         readings = const [],
         quickReplies = const [],
         actions = const [],
-        quiz = null;
-  AiMessage.ai(this.text, {this.words = const [], this.offTopic = false, this.refused = false, this.cached = false, this.readings = const [], this.quickReplies = const [], this.actions = const [], this.quiz, this.at})
+        quiz = null,
+        remember = [];
+  AiMessage.ai(this.text, {this.words = const [], this.offTopic = false, this.refused = false, this.cached = false, this.readings = const [], this.quickReplies = const [], this.actions = const [], this.quiz, this.at, List<String> remember = const []})
       : role = AiRole.ai,
-        context = null;
+        context = null,
+        remember = List.of(remember);
   final AiRole role;
   final String text;
   final List<AiWord> words;
@@ -100,6 +102,10 @@ class AiMessage {
   final AiQuiz? quiz;
   /// When it was said (null for messages made before history was kept).
   final DateTime? at;
+
+  /// «به خاطر بسپارم؟» / 「おぼえておく？」: notes about the user the AI suggests keeping in memory (the user decides;
+  /// a suggestion is removed once saved or dismissed).
+  final List<String> remember;
 
   /// Saved form (chat history between launches). Readings are re-checked against the dictionary on load.
   Map<String, dynamic> toJson() => {
@@ -113,6 +119,7 @@ class AiMessage {
         if (quickReplies.isNotEmpty) 'qr': quickReplies,
         if (actions.isNotEmpty) 'act': [for (final a in actions) a.toJson()],
         if (quiz != null) 'quiz': quiz!.toJson(),
+        if (remember.isNotEmpty) 'rm': remember,
       };
 
   static AiMessage? fromJson(Object? j, {ReadingLookup? lookup}) {
@@ -139,6 +146,7 @@ class AiMessage {
       quickReplies: [for (final q in (j['qr'] as List? ?? const [])) if (q is String) q],
       actions: [for (final a in (j['act'] as List? ?? const [])) if (a is Map && AiActions.allowed(a['type'] as String? ?? '', a['value'] as String? ?? '')) AiAction(a['type'] as String, a['value'] as String)],
       quiz: AiQuiz.fromJson(j['quiz']),
+      remember: [for (final r in (j['rm'] as List? ?? const [])) if (r is String && r.trim().isNotEmpty) r.trim()],
     );
   }
 
@@ -311,6 +319,10 @@ AiMessage messageFromJson(Map<String, dynamic> j, {ReadingLookup? lookup}) {
         if (a is Map && AiActions.allowed(a['type'] as String? ?? '', a['value'] as String? ?? '')) AiAction(a['type'] as String, a['value'] as String),
     ].take(3).toList(),
     quiz: AiQuiz.fromJson(j['quiz']),
+    remember: [
+      for (final r in (j['remember'] as List? ?? const []))
+        if (r is String && r.trim().isNotEmpty && r.trim().length <= 160) r.trim(),
+    ].take(2).toList(),
   );
 }
 

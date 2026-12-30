@@ -9,7 +9,10 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../audio/fa/fa_voices.dart' show FaEngine;
+import '../../audio/fa/fa_speech.dart' show prepareFaSpeech;
+import '../../audio/fa/fa_text.dart' show splitFaSentences;
+import '../../audio/fa/fa_voices.dart' show FaEngine, FaVoicePrefs, resolveFaEngine;
+import '../../core/api/api_client.dart' show NeuralVoiceApi;
 import '../../audio/voice_service.dart';
 import 'assistant_logic.dart';
 import 'assistant_voice_logic.dart';
@@ -23,9 +26,35 @@ abstract class ReaderBackend {
   Future<SpeakRequest> requestFor(SpeechUnit u, String key, {double? rate});
 }
 
-class VoiceReaderBackend implements ReaderBackend {
+class VoiceReaderBackend implements ReaderBackend, ReaderPrefetch {
   VoiceReaderBackend(this.vs);
   final VoiceService vs;
+
+  /// Makes the next sentence ready while the current one plays, through the voice service's own public parts only
+  /// (the engines are not touched): Japanese → [VoiceService.prefetch] (the downloaded on-device voice, cached in
+  /// memory); Persian with the online Edge voice → the same /v1/tts-neural request the voice will make, so the
+  /// server has it cached and answers at once. Best effort: errors are ignored.
+  @override
+  void prefetch(SpeechUnit u) {
+    if (u.lang == 'ja') {
+      unawaited(vs.prefetch([u.speak]).catchError((_) => 0));
+      return;
+    }
+    unawaited(() async {
+      try {
+        final api = vs.api;
+        if (api is! NeuralVoiceApi) return;
+        final fp = await FaVoicePrefs.load();
+        // only when the Persian voice is the online Edge one (a wasted warm-up otherwise costs nothing but a request)
+        if (resolveFaEngine(fp, piperInstalled: false) != FaEngine.edge) return;
+        final spoken = prepareFaSpeech(u.speak).spoken;
+        if (spoken.isEmpty) return;
+        final piece = spoken.length >= faChunkMinChars ? splitFaSentences(spoken).first : spoken;
+        final rate = vs.prefs.rate;
+        await (api as NeuralVoiceApi).ttsNeural({'text': piece, 'voice': fp.edgeVoice, 'rate': edgeRatePercent(rate), if (vs.prefs.pitch != 0) 'pitch': (vs.prefs.pitch * 15).round(), 'boundaries': true});
+      } catch (_) {}
+    }());
+  }
   @override
   ValueListenable<Playback> get state => vs.state;
   @override
@@ -49,24 +78,50 @@ class VoiceReaderBackend implements ReaderBackend {
   }
 }
 
-/// Reads one answer at a time. [current] is the sentence being read (for highlighting); [messageKey] which answer.
+/// Optional: a backend that can make the NEXT piece of audio ready while the current one plays (gapless reading).
+abstract class ReaderPrefetch {
+  void prefetch(SpeechUnit u);
+}
+
+/// Reads one answer at a time, gaplessly: consecutive sentences of the same language go to the voice as ONE request
+/// (the voice service then makes piece n+1 while piece n plays), and while a request plays the next one is made
+/// ready ([ReaderPrefetch]). The first request of an answer is just its first sentence, so the voice starts as early
+/// as possible — while the answer is still streaming ([startLive] / [feedLive] / [endLive]). [current]..[currentEnd]
+/// are the sentences being read (for highlighting); [messageKey] which answer. Never word-by-word clips.
 class AssistantReader extends ChangeNotifier {
   AssistantReader({ReaderBackend? backend}) : _backendOverride = backend;
   final ReaderBackend? _backendOverride;
   ReaderBackend? get backend => _backendOverride ?? (VoiceService.maybe == null ? null : VoiceReaderBackend(VoiceService.I));
 
+  /// A request holds at most this many sentences / characters (so the highlight follows the voice closely).
+  static const batchMaxUnits = 3;
+  static const batchMaxChars = 260;
+
   List<SpeechUnit> units = const [];
   Object? messageKey;
   int current = -1;
+  int currentEnd = -1;
   bool playing = false;
   bool paused = false;
   String? error;
   int _gen = 0;
 
+  // live (streaming) state: sentences [0, _complete) are finished; more may come until endLive
+  bool _live = false;
+  int _complete = 0;
+  Completer<void>? _more;
+
+  /// Requests sent to the voice (tests: whole sentences, joined per batch; never single words).
+  @visibleForTesting
+  final List<String> spokenLog = [];
+
   /// The engine that read the last sentence (VOICEVOX / Edge / Piper / Gemini …), for the small label.
   String engine = '';
 
   bool isReading(Object key) => messageKey == key && (playing || paused);
+
+  /// Whether unit [i] is being read now.
+  bool isCurrent(int i) => i >= current && i < currentEnd;
 
   /// Starts reading [m] from its first sentence (or from where it was paused).
   Future<void> play(Object key, AiMessage m) async {
@@ -76,34 +131,135 @@ class AssistantReader extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    if (messageKey != key) {
+    if (messageKey != key || _live) {
       units = speechUnits(m);
       current = 0;
     } else if (!paused || current < 0 || current >= units.length) {
+      units = speechUnits(m);
       current = 0;
+    } else {
+      // resume: the answer may have finished streaming meanwhile → continue in its final sentences
+      final at = units[current].display;
+      final fin = speechUnits(m);
+      final k = fin.indexWhere((u) => u.display == at);
+      units = fin;
+      current = k >= 0 ? k : current.clamp(0, fin.isEmpty ? 0 : fin.length - 1);
     }
+    _live = false;
+    _complete = units.length;
     messageKey = key;
+    await _run(b, current);
+  }
+
+  /// Streaming answer: start reading [key] as soon as its first sentence is complete.
+  void startLive(Object key) {
+    final b = backend;
+    if (b == null) return;
+    _gen++;
+    messageKey = key;
+    units = const [];
+    _complete = 0;
+    _live = true;
+    current = 0;
+    currentEnd = 0;
+    unawaited(_run(b, 0));
+  }
+
+  /// The answer text so far ([raw], ruby markup kept). Only sentences that have ended are read.
+  void feedLive(Object key, String raw) {
+    if (!_live || messageKey != key) return;
+    final stable = stableSpeechPrefix(raw);
+    if (stable.isEmpty) return;
+    final fresh = speechUnits(AiMessage.ai(stable));
+    final keep = current < 0 ? 0 : current.clamp(0, units.length);
+    if (fresh.length <= keep) return;
+    units = [...units.take(keep), ...fresh.skip(keep)];
+    _complete = units.length;
+    _wake();
+  }
+
+  /// The final answer: the rest of it is read from its cleaned text (dictionary-checked readings).
+  void endLive(Object key, AiMessage m, {Object? newKey}) {
+    if (!_live || messageKey != key) return;
+    if (newKey != null) messageKey = newKey;
+    final fin = speechUnits(m);
+    final done = current < 0 ? 0 : current.clamp(0, units.length);
+    var from = done;
+    if (done > 0) {
+      final last = units[done - 1].display;
+      final k = fin.indexWhere((u) => u.display == last);
+      if (k >= 0) from = k + 1;
+    }
+    units = [...units.take(done), ...fin.skip(from.clamp(0, fin.length))];
+    _complete = units.length;
+    _live = false;
+    _wake();
+  }
+
+  void _wake() {
+    final c = _more;
+    _more = null;
+    if (c != null && !c.isCompleted) c.complete();
+  }
+
+  /// The next request starting at [i]: one sentence for the very first one, then up to [batchMaxUnits] finished
+  /// sentences of the same language.
+  (SpeechUnit, int) _batch(int i, {required bool first}) {
+    final u0 = units[i];
+    var end = i + 1;
+    var chars = u0.speak.length;
+    if (!first) {
+      while (end < _complete && end - i < batchMaxUnits && units[end].lang == u0.lang && chars + units[end].speak.length <= batchMaxChars) {
+        chars += units[end].speak.length;
+        end++;
+      }
+    }
+    if (end == i + 1) return (u0, end);
+    final sep = u0.lang == 'fa' ? ' ' : '';
+    final part = units.sublist(i, end);
+    return (SpeechUnit(lang: u0.lang, display: part.map((u) => u.display).join(sep), speak: part.map((u) => u.speak).join(sep), line: u0.line), end);
+  }
+
+  Future<void> _run(ReaderBackend b, int from) async {
     paused = false;
     playing = true;
     error = null;
     final gen = ++_gen;
+    var i = from;
+    var first = true;
     notifyListeners();
-    while (gen == _gen && current < units.length) {
-      final u = units[current];
-      final k = 'ai-read:${identityHashCode(key)}:$current';
-      final ok = await _speakAndWait(b, await b.requestFor(u, k), k, gen);
+    while (gen == _gen) {
+      if (i >= _complete) {
+        if (!_live) break;
+        final c = _more ??= Completer<void>();
+        await c.future;
+        continue;
+      }
+      final (u, end) = _batch(i, first: first);
+      first = false;
+      current = i;
+      currentEnd = end;
+      notifyListeners();
+      final k = 'ai-read:${identityHashCode(messageKey)}:$i-$end';
+      final req = await b.requestFor(u, k);
+      if (gen != _gen) return;
+      spokenLog.add(u.speak);
+      // the next request is made ready while this one plays
+      if (b is ReaderPrefetch && end < _complete) (b as ReaderPrefetch).prefetch(_batch(end, first: false).$1);
+      final ok = await _speakAndWait(b, req, k, gen);
       if (gen != _gen) return;
       if (!ok) {
         playing = false;
         notifyListeners();
         return;
       }
-      current++;
-      notifyListeners();
+      i = end;
     }
     if (gen == _gen) {
       playing = false;
+      _live = false;
       current = -1;
+      currentEnd = -1;
       notifyListeners();
     }
   }
@@ -154,6 +310,8 @@ class AssistantReader extends ChangeNotifier {
   Future<void> pause() async {
     if (!playing) return;
     _gen++;
+    _live = false;
+    _wake();
     playing = false;
     paused = true;
     notifyListeners();
@@ -162,6 +320,9 @@ class AssistantReader extends ChangeNotifier {
 
   Future<void> stop() async {
     _gen++;
+    _live = false;
+    _wake();
+    currentEnd = -1;
     final was = playing || paused;
     playing = false;
     paused = false;
