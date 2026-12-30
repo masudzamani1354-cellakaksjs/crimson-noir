@@ -332,16 +332,22 @@ void main() {
       await open(t, StoryScreen(side: side, maxAge: 14, stories: stories), 10);
       await t.tap(find.byKey(Key('story-${stories.first.id}')));
       await frames(t, 4);
+      // the choices are shuffled with a time seed: keep answering (a different slot each turn) until one is wrong;
+      // if the story ends first, start it again (chance of never branching in 18 turns ≈ (1/3)^18)
       var branched = false;
-      for (var k = 0; k < 3; k++) {
+      for (var n = 0; n < 18 && !branched; n++) {
+        if (find.byKey(const Key('story-end')).evaluate().isNotEmpty) {
+          await home(t);
+          await open(t, StoryScreen(side: side, maxAge: 14, stories: stories), 10);
+          await t.tap(find.byKey(Key('story-${stories.first.id}')));
+          await frames(t, 4);
+        }
+        final k = n % 3;
         await reveal(t, find.byKey(Key('story-opt-$k')));
         if (find.byKey(Key('story-opt-$k')).evaluate().isEmpty) continue;
         await t.tap(find.byKey(Key('story-opt-$k')));
         await frames(t, 3);
-        if (find.byKey(const Key('story-branch')).evaluate().isNotEmpty) {
-          branched = true;
-          break;
-        }
+        branched = find.byKey(const Key('story-branch')).evaluate().isNotEmpty;
       }
       expect(branched, isTrue);
       await save(t, '${tag}_phone_dark_11_story_branch');

@@ -715,6 +715,20 @@ void main() {
           await photo(t, route, 'end', '${slug}_2end');
           takeErrors(route, 'scroll');
         }
+        if (route == '/tour') {
+          // every page of the first-run tour (the sweep's scroll photos only reach page 1)
+          for (var page = 2; page <= 12; page++) {
+            final next = find.byKey(const Key('tour-next'));
+            if (next.evaluate().isEmpty || find.byKey(const Key('tour')).evaluate().isEmpty) break;
+            await t.tap(next);
+            for (var i = 0; i < 8; i++) {
+              await t.pump(const Duration(milliseconds: 100));
+            }
+            if (find.byKey(const Key('tour')).evaluate().isEmpty) break; // finished: back on Home
+            await photo(t, route, 'page$page', '${slug}_p${page.toString().padLeft(2, '0')}');
+          }
+          takeErrors(route, 'tour-pages');
+        }
         _photographed.add(_surface(t));
         if (_taps && route != '/splash') await crawl(t, route, slug, const [], 1, _maxTaps);
         await t.pumpWidget(const SizedBox());

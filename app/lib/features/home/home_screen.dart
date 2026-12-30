@@ -299,9 +299,9 @@ class _QuickTranslate extends StatelessWidget {
             ),
           ),
           Icon(
-            isJaSide ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded,
+            Icons.arrow_forward_rounded, // mirrors itself into ← inside right-to-left text (matchTextDirection)
             color: CN.primary,
-          ).animate(onPlay: (c) => c.repeat(reverse: true)).moveX(begin: 0, end: -5, duration: 900.ms, curve: Curves.easeInOut).isolated(),
+          ).animate(onPlay: (c) => c.repeat(reverse: true)).moveX(begin: 0, end: isJaSide ? 5 : -5, duration: 900.ms, curve: Curves.easeInOut).isolated(),
         ],
       ),
     );
