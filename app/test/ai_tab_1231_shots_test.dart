@@ -151,10 +151,13 @@ void main() {
         await t.enterText(find.byKey(const Key('assistant-input')), ja ? 'わたしはさくら。ペルシア語は初級です。エザーフェって？' : 'اسمم مسعود است و برای JLPT N4 می‌خوانم. فرق は و が چیست؟');
         await t.tap(find.byKey(const Key('assistant-send')));
         FocusManager.instance.primaryFocus?.unfocus();
-        await t.pump(const Duration(milliseconds: 300));
+        for (var i = 0; i < 4; i++) {
+          await t.pump(const Duration(milliseconds: 100));
+        }
         await save(t, '${side}_${tag}_2_typing');
-        await t.pump(const Duration(milliseconds: 1100)); // two pieces in
-        await t.pump(const Duration(milliseconds: 200));
+        for (var i = 0; i < 12; i++) {
+          await t.pump(const Duration(milliseconds: 100)); // two pieces in
+        }
         await save(t, '${side}_${tag}_3_streaming');
         for (var i = 0; i < 30; i++) {
           await t.pump(const Duration(milliseconds: 100));
