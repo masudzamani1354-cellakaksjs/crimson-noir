@@ -45,7 +45,8 @@ void main() {
     expect(m.state(ganji), PackState.installed);
     expect(m.canUseNow(ganji), isTrue);
     expect(await m.useNow(ganji, fa: fa), isTrue);
-    expect(fa.engine, FaEngine.piper);
+    // the engine stays «خودکار»: online the Iranian Edge voice reads, offline this Piper voice (never Piper-only)
+    expect(fa.engine, FaEngine.auto);
     expect(fa.piperVoice, 'ganji');
     expect(fa.piperVoiceChosen, isTrue);
   });

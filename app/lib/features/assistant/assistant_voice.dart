@@ -91,7 +91,14 @@ class AssistantReader extends ChangeNotifier {
     while (gen == _gen && current < units.length) {
       final u = units[current];
       final k = 'ai-read:${identityHashCode(key)}:$current';
-      final ok = await _speakAndWait(b, await b.requestFor(u, k), k, gen);
+      final req = await b.requestFor(u, k);
+      // the NEXT sentence is made while this one plays, so sentences follow each other without a wait for the
+      // voice (the answer used to be read in pieces with a pause before every sentence)
+      if (b is VoiceReaderBackend && current + 1 < units.length) {
+        final n = current + 1;
+        unawaited(b.requestFor(units[n], 'ai-read:${identityHashCode(key)}:$n').then(b.vs.prefetchRequest).catchError((Object _) {}));
+      }
+      final ok = await _speakAndWait(b, req, k, gen);
       if (gen != _gen) return;
       if (!ok) {
         playing = false;

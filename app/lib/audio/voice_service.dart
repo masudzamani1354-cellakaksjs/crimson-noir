@@ -57,6 +57,7 @@ class VoiceModelMissing implements Exception {
 }
 
 final RegExp _persian = RegExp(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]');
+final RegExp _japanese = RegExp(r'[\u3040-\u30FF\u4E00-\u9FFF\uFF66-\uFF9F]');
 
 /// A reference recording made on the device for the pronunciation lab: WAV bytes and, for VOICEVOX, the real
 /// per-mora timings (kana, start ms, end ms).
@@ -513,6 +514,40 @@ class VoiceService extends ChangeNotifier {
     if (l != null) await speak(l);
   }
 
+  /// Makes [r]'s audio in the background WITHOUT playing it, so a [speak] of the same request that follows starts at
+  /// once (the next sentence of an AI answer while the current one plays, the next dialogue line). Same engine
+  /// choice and cache key as [speak]; shares an in-flight request with it. Persian: the first pieces with the
+  /// chosen free voice (never Gemini, whose quota is tiny). Japanese: the downloaded on-device voice or the
+  /// online neural voice when that is what [speak] would use. Never throws; a no-op when nothing can be made ahead.
+  Future<void> prefetchRequest(SpeakRequest r) async {
+    try {
+      if (r.lang == 'fa' || (_persian.hasMatch(r.text) && !_japanese.hasMatch(r.text))) {
+        await _faPrefetch(r.lang == 'fa' ? r : asPersian(r));
+        return;
+      }
+      if (_persian.hasMatch(r.text) || r.text.trim().isEmpty) return;
+      final rate = r.rate ?? prefs.rate;
+      final neural = r.neural ?? (r.character || r.pack != null ? null : prefs.neuralVoice);
+      if (neural != null && api is NeuralVoiceApi) {
+        await _neural(r.text, neural, rate).timeout(onlineTimeout);
+        return;
+      }
+      final pack = r.pack ?? (r.character ? null : prefs.packVoice);
+      if (pack != null && (r.pack != null || prefs.onDevice)) {
+        final sel = r.voice ?? prefs.selection;
+        final key = _packKey(r.text, pack, sel, rate);
+        if (memCache.contains(key)) return;
+        final res = await _packSynth(r.text, pack, sel.emotion, rate);
+        await _finalAudio(key, res.wav, res.moras, sel, null);
+      }
+    } catch (_) {
+      /* best effort */
+    }
+  }
+
+  /// [r] as a Persian request (same key, speed and voice choice).
+  SpeakRequest asPersian(SpeakRequest r) => SpeakRequest(r.text, lang: 'fa', key: r.key, rate: r.rate, fa: r.fa, freeOnly: r.freeOnly);
+
   /// Toggle: tapping the playing item stops it.
   Future<void> toggle(SpeakRequest r) async {
     if (isPlaying(r.key)) return stop();
@@ -522,8 +557,11 @@ class VoiceService extends ChangeNotifier {
   Future<void> speak(SpeakRequest r) async {
     if (r.lang == 'fa') return _speakFa(r);
     if (_persian.hasMatch(r.text)) {
-      // Persian is text-only by the user's rule.
-      state.value = Playback(key: r.key, error: tr('متن فارسی خوانده نمی‌شود.', 'ペルシア語の文は読みません。'));
+      // Persian text sent without lang 'fa' (a generic play button): read by the Persian voice (Iranian Edge voice /
+      // offline Piper), never by a Japanese engine. Mixed Persian + Japanese in one item stays refused: each
+      // language has its own engine, one engine per utterance.
+      if (!_japanese.hasMatch(r.text)) return _speakFa(asPersian(r));
+      state.value = Playback(key: r.key, error: tr('این متن فارسی و ژاپنی را با هم دارد؛ هر زبان را جدا پخش کنید.', 'ペルシア語と日本語がまざっています。言葉ごとに分けて再生してください。'));
       return;
     }
     if (state.value.key == r.key && state.value.loading) return; // never start the same item twice

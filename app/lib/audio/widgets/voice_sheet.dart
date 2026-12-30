@@ -172,7 +172,7 @@ class _VoiceSheetState extends State<VoiceSheet> {
         _slider('voice-pitch', 'زیر و بمی', '声《こえ》の高《たか》さ', p.pitch, -1, 1, 8, (v) => v == 0 ? '0' : (v > 0 ? '+${(v * 100).round()}' : '${(v * 100).round()}'), p.setPitch),
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 74, bottom: 4),
-          child: _l('روی VOICEVOX، Edge و صدای گوشی؛ Piper، Gemini و کلیپ‌های آماده زیر و بمی خودشان را دارند.', 'VOICEVOX・Edge・端末《たんまつ》の声に効《き》きます。Piper・Gemini・録音《ろくおん》ずみ音声はそのままです。', size: 11.5, w: FontWeight.w400, c: CN.textDim),
+          child: _l('روی صداهای ژاپنی (VOICEVOX، Edge) و صدای گوشی؛ صداهای فارسی، Gemini و کلیپ‌های آماده با زیر و بمی طبیعی خودشان می‌خوانند.', '日本語の声（VOICEVOX・Edge）と端末《たんまつ》の声に効《き》きます。ペルシア語の声・Gemini・録音《ろくおん》ずみ音声は自然な高さのままです。', size: 11.5, w: FontWeight.w400, c: CN.textDim),
         ),
         _slider('voice-volume', 'بلندی', '音量《おんりょう》', p.volume, 0.2, 1, 8, (v) => '${(v * 100).round()}%', p.setVolume),
         SwitchListTile(

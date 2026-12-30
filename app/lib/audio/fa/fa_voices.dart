@@ -21,9 +21,9 @@ enum FaEngine { auto, piper, edge, gemini }
 extension FaEngineX on FaEngine {
   String get id => name;
   String get fa => switch (this) {
-        FaEngine.auto => tr('خودکار (با اینترنت صدای طبیعی Edge دلارا/فرید، بی‌اینترنت صدای آفلاین Piper)', '自動（ネットありは自然な Edge のディラーラ／ファリド、ネットなしはオフラインの Piper）'),
-        FaEngine.piper => trp('صدای آفلاین Piper $onDeviceFa (کمتر طبیعی، نامحدود)', '端末《たんまつ》のオフラインの声 Piper（少し機械的・無制限）'),
-        FaEngine.edge => tr('Edge آنلاین — طبیعی (رایگان)', 'Edge オンライン — 自然な声（無料）'),
+        FaEngine.auto => tr('خودکار — پیشنهادی (با اینترنت صدای ایرانی و طبیعی دلارا/فرید، بی‌اینترنت صدای آفلاین Piper)', '自動 — おすすめ（ネットありはイランの自然な声ディラーラ／ファリド、ネットなしはオフラインの Piper）'),
+        FaEngine.piper => trp('فقط صدای آفلاین Piper $onDeviceFa (رباتیک‌تر و کمتر واضح، حتی با اینترنت؛ نامحدود)', '端末《たんまつ》のオフラインの声 Piper だけ（機械的で聞き取りにくめ。ネットがあっても使う・無制限）'),
+        FaEngine.edge => tr('Edge آنلاین — صدای ایرانی (تهرانی) طبیعی و واضح (رایگان)', 'Edge オンライン — イラン（テヘラン）の自然で聞き取りやすい声（無料）'),
         FaEngine.gemini => tr('Gemini آنلاین — طبیعی‌ترین، با احساس (سهمیهٔ روزانهٔ کم؛ اگر تمام شود Edge می‌خواند)', 'Gemini オンライン — いちばん自然・気持ちつき（1日の回数は少なめ。なくなったら Edge で読みます）'),
       };
 }
@@ -116,8 +116,8 @@ class FaOnlineVoice {
 }
 
 const List<FaOnlineVoice> kEdgeFaVoices = [
-  FaOnlineVoice('fa-IR-DilaraNeural', 'دلارا (زن)', 'f'),
-  FaOnlineVoice('fa-IR-FaridNeural', 'فرید (مرد)', 'm'),
+  FaOnlineVoice('fa-IR-DilaraNeural', 'دلارا (زن، ایرانی)', 'f'),
+  FaOnlineVoice('fa-IR-FaridNeural', 'فرید (مرد، ایرانی)', 'm'),
 ];
 
 /// The only fa-IR voices of the Gemini voice library (GET /v1beta/voices, 2026-12-27).
@@ -167,7 +167,24 @@ class FaVoicePrefs extends ChangeNotifier {
     try {
       sp = await SharedPreferences.getInstance();
     } catch (_) {}
-    return _instance = FaVoicePrefs._(sp);
+    final prefs = _instance = FaVoicePrefs._(sp);
+    prefs._migrate();
+    return prefs;
+  }
+
+  /// One-time fix (2026-12-31, user report on build 35: «صدای فارسی افغانی/نامفهوم است»): «استفاده کن» after a
+  /// Piper download used to switch the WHOLE Persian voice to the offline Piper engine for good, so every Persian
+  /// sentence (AI tab, lessons, translator) was read by the robotic espeak-based voice even online. A saved
+  /// engine «piper» is put back to «خودکار» once: online the Iranian Edge voice (Dilara/Farid) reads, offline the
+  /// downloaded Piper voice still does. The user can pick Piper-only again in the voice settings.
+  void _migrate() {
+    if (_get('mig1231') == '1') return;
+    if (_get('engine') == FaEngine.piper.name) {
+      _mem['engine'] = FaEngine.auto.name;
+      _sp?.setString('fa_voice.engine', FaEngine.auto.name);
+    }
+    _mem['mig1231'] = '1';
+    _sp?.setString('fa_voice.mig1231', '1');
   }
 
   /// In-memory prefs (tests).
