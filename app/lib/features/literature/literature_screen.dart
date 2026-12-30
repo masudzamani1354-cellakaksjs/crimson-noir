@@ -255,6 +255,7 @@ class _GroupCardState extends State<_GroupCard> {
             key: Key('lit-all-${g.id}'),
             onPressed: _openAll,
             icon: Icon(forwardChevron, size: 18),
+            iconAlignment: IconAlignment.end, // "go on" chevron after the words (RTL: on the left)
             label: _t(ja ? 'ぜんぶ見る' : 'دیدن همه', 13.5, weight: FontWeight.w800),
           ).pressable(),
         ),

@@ -169,6 +169,7 @@ class _FirstRunTourScreenState extends State<FirstRunTourScreen> {
                   key: const Key('tour-next'),
                   onPressed: () => _next(steps.length),
                   icon: Icon(last ? Icons.check_rounded : forwardChevron),
+                  iconAlignment: IconAlignment.end,
                   label: Text(last ? (ja ? 'はじめる' : 'شروع کنیم') : (ja ? 'つぎへ' : 'بعدی'), style: const TextStyle(fontWeight: FontWeight.w800)),
                 ).pressable(),
               ]),

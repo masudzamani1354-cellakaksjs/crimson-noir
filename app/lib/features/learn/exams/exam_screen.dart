@@ -352,6 +352,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
                   if (_i >= qs.length) _finish();
                 }),
                 icon: const Icon(Icons.arrow_forward_rounded), // mirrors itself on the RTL side
+                iconAlignment: IconAlignment.end,
                 label: Text(ja ? (_i + 1 >= qs.length ? '結果を見る' : '次へ') : (_i + 1 >= qs.length ? 'دیدنِ نتیجه' : 'بعدی')),
               ),
           ]);

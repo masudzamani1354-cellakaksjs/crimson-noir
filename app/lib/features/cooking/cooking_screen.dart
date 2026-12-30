@@ -749,6 +749,7 @@ class _StepModeScreenState extends State<StepModeScreen> {
               key: const Key('step-next'),
               onPressed: _i < s.length - 1 ? () => _go(_i + 1) : () => Navigator.of(context).maybePop(),
               icon: Icon(_i < s.length - 1 ? forwardChevron : Icons.check_rounded),
+              iconAlignment: IconAlignment.end,
               label: Text(_i < s.length - 1 ? (ja ? '次へ' : 'بعدی') : (ja ? 'できあがり' : 'تمام')),
             ),
           ]),

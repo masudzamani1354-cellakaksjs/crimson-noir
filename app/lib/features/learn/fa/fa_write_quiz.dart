@@ -252,7 +252,7 @@ class _WriteQuizState extends State<_WriteQuiz> {
           const SizedBox(width: 10),
           RomanText('${l['name_latin']}', style: TextStyle(fontSize: 15, color: CN.accentText, fontWeight: FontWeight.w700)),
           const Spacer(),
-          FilledButton.icon(key: const Key('writeq-next'), onPressed: _next, icon: const Icon(Icons.arrow_forward_rounded), label: Text('次へ', style: JaText.style(size: 14, weight: FontWeight.w700, color: CN.onPrimary))),
+          FilledButton.icon(key: const Key('writeq-next'), onPressed: _next, icon: const Icon(Icons.arrow_forward_rounded), iconAlignment: IconAlignment.end, label: Text('次へ', style: JaText.style(size: 14, weight: FontWeight.w700, color: CN.onPrimary))),
         ]),
       ],
       const SizedBox(height: 10),
