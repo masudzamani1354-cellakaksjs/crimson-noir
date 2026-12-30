@@ -25,7 +25,7 @@ class FakeBackend implements ReaderBackend {
   @override
   Future<void> speak(SpeakRequest r) async {
     spoken.add(r);
-    if (fail.contains(r.text)) {
+    if (fail.any(r.text.contains)) {
       st.value = Playback(key: r.key, error: 'engine failed');
       return;
     }
@@ -138,15 +138,20 @@ void main() {
   });
 
   group('reader', () {
-    test('reads every sentence in order with its own language; current moves; ends idle', () async {
+    test('reads every sentence in order with its own language, gaplessly batched; current moves; ends idle', () async {
       final b = FakeBackend();
       final r = AssistantReader(backend: b);
       final seen = <int>[];
       r.addListener(() => seen.add(r.current));
       await r.play(m, m);
-      expect(b.spoken.map((x) => x.lang).toList(), ['ja', 'fa', 'fa', 'ja', 'ja', 'fa', 'fa', 'fa']);
-      expect(b.spoken[3].text, 'わたしはがくせいです。');
-      expect(seen, containsAllInOrder([0, 1, 2, 3, 4, 5, 6, 7]));
+      // the first sentence alone (first sound as early as possible), then consecutive same-language sentences as one
+      // request each (the voice service makes piece n+1 while n plays: no gap between them)
+      expect(b.spoken.map((x) => x.lang).toList(), ['ja', 'fa', 'ja', 'fa']);
+      expect(b.spoken[2].text, startsWith('わたしはがくせいです。'));
+      final units = speechUnits(m);
+      // every sentence exactly once, in order (whole sentences joined, never single words)
+      expect(b.spoken.map((x) => x.text).join().replaceAll(' ', ''), units.map((u) => u.speak).join().replaceAll(' ', ''));
+      expect(seen, containsAllInOrder([0, 1, 3, 5]));
       expect(r.playing, isFalse);
       expect(r.current, -1);
     });
@@ -170,7 +175,7 @@ void main() {
       final r = AssistantReader(backend: b);
       await r.play(m, m);
       expect(r.error, 'engine failed');
-      expect(b.spoken.length, 4);
+      expect(b.spoken.length, 3); // stopped at the failing request; nothing after it
     });
     test('slow replay asks for rate 0.75', () async {
       final b = FakeBackend();
@@ -250,7 +255,7 @@ void main() {
       expect(find.byKey(const Key('assistant-now-reading')), findsOneWidget);
       expect(find.byKey(const Key('assistant-reading-line')), findsOneWidget);
       await t.pump(const Duration(milliseconds: 500));
-      expect(b.spoken.length, 8);
+      expect(b.spoken.length, 4);
       expect(find.byKey(const Key('assistant-now-reading')), findsNothing);
       await t.tap(find.byKey(const Key('assistant-autoread')));
       await t.pump(const Duration(seconds: 1));
@@ -258,7 +263,7 @@ void main() {
       await t.enterText(find.byKey(const Key('assistant-input')), 'یکی دیگر');
       await t.tap(find.byKey(const Key('assistant-send')));
       await t.pump(const Duration(milliseconds: 100));
-      expect(b.spoken.length, greaterThan(8)); // read without a tap
+      expect(b.spoken.length, greaterThan(4)); // read without a tap
       await t.pump(const Duration(seconds: 3));
     });
 
@@ -275,7 +280,7 @@ void main() {
       }
       expect(stt.asked.first, 'ja');
       expect(api.asked, ['私は学生です']);
-      expect(b.spoken.length, 8);
+      expect(b.spoken.length, 4);
       expect(stt.asked.length, 2); // listened again after the answer was read
       expect(find.byKey(const Key('assistant-handsfree-bar')), findsNothing); // nothing heard the 2nd time → off
     });

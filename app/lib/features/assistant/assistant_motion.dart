@@ -91,7 +91,8 @@ class _AiTypingDotsState extends State<AiTypingDots> with SingleTickerProviderSt
                 Builder(builder: (context) {
                   // each dot peaks a third of a cycle after the previous one
                   final p = ((_c.value - i * 0.18) % 1.0);
-                  final up = p < 0.5 ? Curves.easeOut.transform(p * 2) : Curves.easeIn.transform((1 - p) * 2);
+                  // reduce motion: three still, evenly lit dots
+                  final up = CN.reduceMotion(context) ? 0.5 : (p < 0.5 ? Curves.easeOut.transform(p * 2) : Curves.easeIn.transform((1 - p) * 2));
                   return Transform.translate(
                     offset: Offset(0, -s * 0.9 * up),
                     child: Opacity(opacity: 0.35 + 0.65 * up, child: Container(width: s, height: s, decoration: BoxDecoration(color: color, shape: BoxShape.circle))),

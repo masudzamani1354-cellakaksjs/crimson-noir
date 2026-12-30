@@ -97,19 +97,7 @@ class _AssistantMemoryScreenState extends State<AssistantMemoryScreen> {
   }
 
   Future<void> _edit(AiMemoryNote n) async {
-    final c = TextEditingController(text: n.text);
-    final v = await showDialog<String>(
-      context: context,
-      builder: (d) => AlertDialog(
-        title: _ja ? RubyLabel(t.edit) : Text(t.edit),
-        content: TextField(key: const Key('memory-edit-field'), controller: c, autofocus: true, maxLength: AiMemory.maxChars, maxLines: 3, minLines: 1),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(d), child: Text(t.cancel)),
-          FilledButton(key: const Key('memory-edit-save'), onPressed: () => Navigator.pop(d, c.text), child: Text(t.save)),
-        ],
-      ),
-    );
-    c.dispose();
+    final v = await showDialog<String>(context: context, builder: (d) => _EditNoteDialog(text: n.text, t: t));
     if (v != null) await _mem.update(widget.side, n.id, v);
   }
 
@@ -164,8 +152,10 @@ class _AssistantMemoryScreenState extends State<AssistantMemoryScreen> {
       body: ListView(
         padding: cnPagePadding(context, top: 10),
         children: [
-          Container(
-            decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(16), border: Border.all(color: on ? CN.accent.withValues(alpha: 0.55) : CN.border)),
+          Material(
+            color: CN.surface,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: on ? CN.accent.withValues(alpha: 0.55) : CN.border)),
+            clipBehavior: Clip.antiAlias,
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               SwitchListTile(
                 key: const Key('memory-switch'),
@@ -222,10 +212,13 @@ class _AssistantMemoryScreenState extends State<AssistantMemoryScreen> {
               key: ValueKey('memory-note-${n.id}'),
               delayMs: reduce ? 0 : (i * 40).clamp(0, 400),
               enabled: !reduce,
-              child: Container(
+              child: Padding(
                 key: Key('memory-note-$i'),
-                margin: const EdgeInsets.only(bottom: 8),
-                decoration: BoxDecoration(color: CN.surface, borderRadius: BorderRadius.circular(14), border: Border.all(color: CN.border)),
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Material(
+                color: CN.surface,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14), side: BorderSide(color: CN.border)),
+                clipBehavior: Clip.antiAlias,
                 child: ListTile(
                   dense: true,
                   leading: Icon(n.fromAi ? Icons.auto_awesome_rounded : Icons.sticky_note_2_outlined, size: 20, color: n.fromAi ? CN.warning : CN.accentText),
@@ -236,6 +229,7 @@ class _AssistantMemoryScreenState extends State<AssistantMemoryScreen> {
                     IconButton(key: Key('memory-delete-$i'), tooltip: t.delete, icon: const Icon(Icons.delete_outline_rounded, size: 20), onPressed: () => _delete(n)),
                   ]),
                 ),
+              ),
               ),
             ),
           if (notes.length >= AiMemory.maxNotes) _txt(t.full, size: 12, c: CN.warning),
@@ -305,5 +299,36 @@ class _FadeInState extends State<_FadeIn> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     final a = CurvedAnimation(parent: _c, curve: Curves.easeOutCubic);
     return FadeTransition(opacity: a, child: SlideTransition(position: Tween(begin: const Offset(0, 0.15), end: Offset.zero).animate(a), child: widget.child));
+  }
+}
+
+/// Edits one note (owns its text controller, so it lives exactly as long as the dialog).
+class _EditNoteDialog extends StatefulWidget {
+  const _EditNoteDialog({required this.text, required this.t});
+  final String text;
+  final _MT t;
+  @override
+  State<_EditNoteDialog> createState() => _EditNoteDialogState();
+}
+
+class _EditNoteDialogState extends State<_EditNoteDialog> {
+  late final TextEditingController _c = TextEditingController(text: widget.text);
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = widget.t;
+    return AlertDialog(
+      title: t.ja ? RubyLabel(t.edit) : Text(t.edit),
+      content: TextField(key: const Key('memory-edit-field'), controller: _c, autofocus: true, maxLength: AiMemory.maxChars, maxLines: 3, minLines: 1),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(t.cancel)),
+        FilledButton(key: const Key('memory-edit-save'), onPressed: () => Navigator.pop(context, _c.text), child: Text(t.save)),
+      ],
+    );
   }
 }

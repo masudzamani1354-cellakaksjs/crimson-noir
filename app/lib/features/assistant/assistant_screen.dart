@@ -1333,7 +1333,9 @@ class _AssistantViewState extends State<AssistantView> {
                 duration: CN.reduceMotion(context) ? Duration.zero : CN.fast,
                 transitionBuilder: (c, a) => ScaleTransition(scale: a, child: FadeTransition(opacity: a, child: c)),
                 child: _busy
-                    ? SizedBox(key: const ValueKey('busy'), width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: CN.textDim))
+                    ? (CN.reduceMotion(context)
+                        ? const Icon(Icons.hourglass_top_rounded, key: ValueKey('busy'))
+                        : SizedBox(key: const ValueKey('busy'), width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2, color: CN.textDim)))
                     : Icon(Icons.send_rounded, key: const ValueKey('send'), textDirection: _ja ? TextDirection.ltr : TextDirection.rtl),
               ),
             ),
