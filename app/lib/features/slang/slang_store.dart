@@ -18,6 +18,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/off_main.dart';
+import '../../core/notify/section_notify.dart';
 import 'slang_model.dart';
 import '../../core/mode/app_side.dart';
 
@@ -182,6 +183,8 @@ class SlangStore extends ChangeNotifier {
       await File(p.join(dir.path, '$name.meta.json')).writeAsString(jsonEncode({'version': v, 'sha256': sha, 'bytes': body.length}));
       _packs[name] = next;
       notifyListeners();
+      final (fa, ja) = notifyPackLabel(name);
+      SectionNotify.I.packsArrived(fa, ja, once: '$name.v$v');
       return SlangUpdateResult(true, v);
     } on FormatException catch (e) {
       return SlangUpdateResult(false, _packs[name]?.version ?? 0, message: tr('بسته‌ی سرور معتبر نیست: ${e.message}', 'サーバーのパックが正しくありません：${e.message}'));

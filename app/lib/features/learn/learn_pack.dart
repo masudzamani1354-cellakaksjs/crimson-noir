@@ -12,6 +12,7 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../../core/off_main.dart';
+import '../../core/notify/section_notify.dart';
 import '../voice/content.dart';
 
 class LearnPacks {
@@ -68,14 +69,17 @@ class LearnPacks {
       final j = await OffMain.decodeJson(body);
       if (j is! Map || j['version'] is! int) return false;
       final f = await _file(name);
-      final old = f.existsSync() ? (jsonDecode(f.readAsStringSync()) as Map)['version'] : null;
+      // the previous update can be MBs: read it off the UI thread, write the new one asynchronously
+      final old = f.existsSync() ? ((await OffMain.readJsonFile(f.path)) as Map)['version'] : null;
       if (old is int && old >= (j['version'] as int)) return false;
       final bundled = await ContentStore.load(name);
       if ((bundled['version'] as int? ?? 0) >= (j['version'] as int)) return false;
-      f.parent.createSync(recursive: true);
-      f.writeAsStringSync(body);
+      await f.parent.create(recursive: true);
+      await f.writeAsString(body, flush: true);
       _cache.remove(name);
       revision.value++;
+      final (fa, ja) = notifyPackLabel(name);
+      SectionNotify.I.packsArrived(fa, ja, once: '$name.v${j['version']}');
       return true;
     } catch (_) {
       return false;
@@ -122,3 +126,4 @@ Map<String, dynamic> mergePack(Map<String, dynamic> bundled, Map<String, dynamic
   });
   return out;
 }
+

@@ -321,7 +321,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           final q = qs[_i];
           final answered = _answers.containsKey(_i);
           return ListView(padding: cnPagePadding(context, top: 10), children: [
-            LinearProgressIndicator(value: (_i + (answered ? 1 : 0)) / qs.length, color: CN.primary, backgroundColor: CN.line),
+            CNProgress(value: (_i + (answered ? 1 : 0)) / qs.length, color: CN.primary, backgroundColor: CN.line),
             const SizedBox(height: 8),
             Text(ja ? '${_i + 1} / ${qs.length}・${_kindLabel(q.kind)}' : '${faDigits(_i + 1)} از ${faDigits(qs.length)} · ${_kindLabel(q.kind)}', style: TextStyle(color: CN.textDim, fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
@@ -370,7 +370,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
       byKind[q.kind] = (r + (_answers[i] == true ? 1 : 0), n + 1);
     }
     return ListView(padding: cnPagePadding(context, top: 16), children: [
-      Center(child: Text(ja ? '$pct%' : '${faDigits(pct)}٪', style: TextStyle(fontSize: 54, fontWeight: FontWeight.w900, color: pct >= 80 ? CN.success : (pct >= 50 ? CN.accent : CN.error)))),
+      Center(child: CNCountUp(value: pct, format: (v) => ja ? '$v%' : '${faDigits(v)}٪', style: TextStyle(fontSize: 54, fontWeight: FontWeight.w900, color: pct >= 80 ? CN.success : (pct >= 50 ? CN.accent : CN.error)))),
       Center(child: Text(ja ? '$right / ${qs.length} 正解' : '${faDigits(right)} درست از ${faDigits(qs.length)}', style: TextStyle(color: CN.textDim, fontWeight: FontWeight.w700))),
       const SizedBox(height: 16),
       for (final e in byKind.entries)
@@ -378,7 +378,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
           padding: const EdgeInsets.only(bottom: 8),
           child: Row(children: [
             SizedBox(width: 110, child: Text(_kindLabel(e.key), style: const TextStyle(fontWeight: FontWeight.w800))),
-            Expanded(child: LinearProgressIndicator(value: e.value.$1 / e.value.$2, minHeight: 10, color: CN.primary, backgroundColor: CN.line, borderRadius: BorderRadius.circular(6))),
+            Expanded(child: CNProgress(value: e.value.$1 / e.value.$2, minHeight: 10, color: CN.primary, backgroundColor: CN.line, borderRadius: BorderRadius.circular(6))),
             const SizedBox(width: 8),
             Text(ja ? '${e.value.$1}/${e.value.$2}' : '${faDigits(e.value.$1)}/${faDigits(e.value.$2)}'),
           ]),

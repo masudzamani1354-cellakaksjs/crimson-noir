@@ -1045,7 +1045,7 @@ class _SlangQuizScreenState extends State<SlangQuizScreen> {
       key: key,
       padding: cnPagePadding(context, top: 12),
       children: [
-        LinearProgressIndicator(value: (_i + 1) / _qs.length, color: CN.primary, backgroundColor: CN.surfaceHigh, minHeight: 6, borderRadius: BorderRadius.circular(4)),
+        CNProgress(value: (_i + 1) / _qs.length, color: CN.primary, backgroundColor: CN.surfaceHigh, minHeight: 6, borderRadius: BorderRadius.circular(4)),
         const SizedBox(height: 18),
         Text(promptIsHead ? (ja ? tr('معنی این اصطلاح چیست؟', 'この言い方の意味は？') : 'この言葉の意味は？') : (ja ? tr('کدام اصطلاح این معنی را دارد؟', 'この意味の言い方はどれ？') : 'この意味の言葉はどれ？'),
             style: TextStyle(fontSize: 14, color: CN.textDim, fontWeight: FontWeight.w700)),

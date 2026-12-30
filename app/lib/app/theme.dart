@@ -85,9 +85,10 @@ class CN {
   /// True when the user asked the OS to reduce / remove motion.
   static bool reduceMotion(BuildContext context) => MediaQuery.maybeDisableAnimationsOf(context) ?? false;
 
-  static const Duration fast = Duration(milliseconds: 220);
-  static const Duration medium = Duration(milliseconds: 380);
-  static const Duration slow = Duration(milliseconds: 700);
+  // kept for older call sites; new code uses [CNMotion]
+  static const Duration fast = CNMotion.short;
+  static const Duration medium = CNMotion.medium;
+  static const Duration slow = CNMotion.long;
 
   static List<BoxShadow> softShadow([Color? glow]) => [
     BoxShadow(color: (isDark ? bg : text).withValues(alpha: isDark ? 0.55 : 0.10), blurRadius: 18, offset: const Offset(0, 8)),
@@ -434,25 +435,98 @@ class CNTheme {
   }
 }
 
-/// The app's page transition (pushed routes and tab routes): the new page fades in, rises 4% and
-/// settles from 98% scale; the page underneath dims and recedes a touch. Instant under reduced
-/// motion.
+/// The motion system: every duration and curve in the app comes from here, so all movement shares one rhythm.
+/// Under reduced motion ([CN.reduceMotion]) [of] turns durations to zero and the shared widgets switch animation off.
+class CNMotion {
+  CNMotion._();
+
+  /// press feedback, ripples, small state changes
+  static const Duration instant = Duration(milliseconds: 100);
+
+  /// toggles, chips, icons swapping, size changes of a row
+  static const Duration short = Duration(milliseconds: 180);
+
+  /// cards expanding, sheets, list entrances, progress bars
+  static const Duration medium = Duration(milliseconds: 300);
+
+  /// emphasis: score counters, celebrations, hero flights
+  static const Duration long = Duration(milliseconds: 520);
+
+  /// pushed pages (shared axis) and their way back
+  static const Duration page = Duration(milliseconds: 340);
+  static const Duration pageReverse = Duration(milliseconds: 260);
+
+  /// tab switches (fade-through)
+  static const Duration tab = Duration(milliseconds: 220);
+
+  /// list item stagger: delay per item and the cap (long lists never wait)
+  static const int staggerStepMs = 40;
+  static const int staggerMaxMs = 320;
+
+  /// Material 3 "emphasized decelerate": things arriving
+  static const Curve enter = Cubic(0.05, 0.7, 0.1, 1.0);
+
+  /// Material 3 "emphasized accelerate": things leaving
+  static const Curve exit = Cubic(0.3, 0.0, 0.8, 0.15);
+
+  /// everything else that moves from A to B
+  static const Curve standard = Cubic(0.2, 0.0, 0.0, 1.0);
+
+  /// a small overshoot for presses released and badges popping in
+  static const Curve spring = Curves.easeOutBack;
+
+  /// [d], or zero under reduced motion.
+  static Duration of(BuildContext context, Duration d) => CN.reduceMotion(context) ? Duration.zero : d;
+}
+
+/// The app's page transition for pushed pages: Material "shared axis" along the reading direction — the new page
+/// slides in 30 dp from the end side and fades in; the page underneath slides 30 dp toward the start and fades
+/// out. Right-to-left pages (Persian side) move the other way. Translation + opacity only (no scale, no blur), so a
+/// mid-range phone composites it without re-rastering the page. Instant under reduced motion.
 Widget cnPageTransition(BuildContext context, Animation<double> a, Animation<double> sa, Widget child) {
   if (CN.reduceMotion(context)) return child;
-  final curved = CurvedAnimation(parent: a, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
-  final back = CurvedAnimation(parent: sa, curve: Curves.easeOutCubic);
+  final rtl = Directionality.maybeOf(context) == TextDirection.rtl;
+  final dir = rtl ? -1.0 : 1.0;
+  return _SharedAxis(primary: a, secondary: sa, dir: dir, child: child);
+}
+
+class _SharedAxis extends StatelessWidget {
+  const _SharedAxis({required this.primary, required this.secondary, required this.dir, required this.child});
+  final Animation<double> primary, secondary;
+  final double dir;
+  final Widget child;
+
+  static final Animatable<double> _inFade = CurveTween(curve: const Interval(0.25, 1.0, curve: CNMotion.standard));
+  static final Animatable<double> _outFade = Tween<double>(begin: 1, end: 0).chain(CurveTween(curve: const Interval(0.0, 0.35, curve: CNMotion.exit)));
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: Listenable.merge([primary, secondary]),
+      child: RepaintBoundary(child: child),
+      builder: (context, child) {
+        final pIn = primary.status == AnimationStatus.reverse ? CNMotion.exit.transform(primary.value) : CNMotion.enter.transform(primary.value);
+        final sOut = CNMotion.standard.transform(secondary.value);
+        final dx = dir * (30 * (1 - pIn) - 30 * sOut);
+        final opacity = (_inFade.evaluate(primary) * (secondary.value == 0 ? 1.0 : _outFade.evaluate(secondary))).clamp(0.0, 1.0);
+        Widget w = Transform.translate(offset: Offset(dx, 0), child: child);
+        if (opacity < 1) w = Opacity(opacity: opacity, child: w);
+        return w;
+      },
+    );
+  }
+}
+
+/// Fade-through for content that replaces content in place (tab roots, a step changing): the new content fades in
+/// and settles from 96% scale after a short delay. Instant under reduced motion.
+Widget cnFadeThrough(BuildContext context, Animation<double> a, Animation<double> sa, Widget child) {
+  if (CN.reduceMotion(context)) return child;
+  final fade = CurvedAnimation(parent: a, curve: const Interval(0.3, 1.0, curve: CNMotion.standard));
+  final scale = Tween<double>(begin: 0.96, end: 1).animate(CurvedAnimation(parent: a, curve: const Interval(0.3, 1.0, curve: CNMotion.enter)));
+  final out = Tween<double>(begin: 1, end: 0).animate(CurvedAnimation(parent: sa, curve: const Interval(0.0, 0.3, curve: CNMotion.exit)));
   return FadeTransition(
-    opacity: Tween<double>(begin: 1, end: 0.55).animate(back),
-    child: ScaleTransition(
-      scale: Tween<double>(begin: 1, end: 0.985).animate(back),
-      child: FadeTransition(
-        opacity: curved,
-        child: SlideTransition(
-          position: Tween(begin: const Offset(0, 0.04), end: Offset.zero).animate(curved),
-          child: ScaleTransition(scale: Tween<double>(begin: 0.98, end: 1).animate(curved), child: child),
-        ),
-      ),
-    ),
+    opacity: out,
+    child: FadeTransition(opacity: fade, child: ScaleTransition(scale: scale, child: child)),
   );
 }
 
@@ -460,9 +534,9 @@ Widget cnPageTransition(BuildContext context, Animation<double> a, Animation<dou
 class CNPageTransitionsBuilder extends PageTransitionsBuilder {
   const CNPageTransitionsBuilder();
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 380);
+  Duration get transitionDuration => CNMotion.page;
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 280);
+  Duration get reverseTransitionDuration => CNMotion.pageReverse;
   @override
   Widget buildTransitions<T>(PageRoute<T> route, BuildContext context, Animation<double> a, Animation<double> sa, Widget child) =>
       cnPageTransition(context, a, sa, child);

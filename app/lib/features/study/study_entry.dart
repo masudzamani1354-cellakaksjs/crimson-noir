@@ -13,11 +13,14 @@ import 'review_reminder.dart';
 import 'srs.dart';
 import '../course/course_store.dart' show CourseAge;
 import '../../core/mode/app_side.dart';
+import '../../core/notify/section_notify.dart';
 
 Future<void> initLearning() async {
   try {
     await Future.wait([LearnPrefs.load(), SrsPrefs.load(), CourseAge.load()]);
     ReviewReminder.I.install();
+    // the notifications screen's «reviews» switch is the flashcards' own reminder setting
+    SectionNotify.reviewsChanged = (on) => SrsPrefs.reminders.value = on;
   } catch (_) {}
 }
 

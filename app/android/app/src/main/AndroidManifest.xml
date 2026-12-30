@@ -9,6 +9,9 @@
     <!-- local notifications of every section (Android 13+ asks at run time) and re-arming them after a reboot -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- reminders at the exact time the user chose (Android 12+ user-granted «Alarms & reminders»; without it the
+         reminders fall back to inexact Doze-safe alarms) -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
     <application
         android:label="Crimson Noir"
         android:name="${applicationName}"
@@ -36,7 +39,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <!-- flashcard review reminder (posts only if notifications are already allowed; no new permission) -->
+        <!-- flashcard review reminder «N cards due» (SRS; tapping opens /study) -->
         <receiver android:name=".ReviewReminderReceiver" android:exported="false" />
         <!-- section notifications (SectionNotify.kt): daily alarm per section + re-arm after reboot / update / clock change -->
         <receiver android:name=".SectionNotifyReceiver" android:exported="false" />
@@ -47,6 +50,7 @@
                 <action android:name="android.intent.action.TIME_SET"/>
                 <action android:name="android.intent.action.TIMEZONE_CHANGED"/>
                 <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED"/>
             </intent-filter>
         </receiver>
         <!-- in-app updater: the downloaded APK (filesDir/update) shared with the package installer -->

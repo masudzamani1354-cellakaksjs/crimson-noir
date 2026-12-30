@@ -228,7 +228,7 @@ class SkillBar extends StatelessWidget {
           const SizedBox(height: 4),
           ClipRRect(
             borderRadius: BorderRadius.circular(6),
-            child: LinearProgressIndicator(value: value.clamp(0, 1), minHeight: 8, backgroundColor: CN.line, color: value >= 0.8 ? CN.success : (value >= 0.6 ? CN.accent : CN.primary)),
+            child: CNProgress(value: value.clamp(0, 1), minHeight: 8, backgroundColor: CN.line, color: value >= 0.8 ? CN.success : (value >= 0.6 ? CN.accent : CN.primary)),
           ),
         ]),
       );

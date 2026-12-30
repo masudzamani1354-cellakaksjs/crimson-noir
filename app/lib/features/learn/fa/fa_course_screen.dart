@@ -109,7 +109,7 @@ class _LetterGrid extends StatelessWidget {
                 Text(l['ch'] as String, style: faStyle(34, color: l['joins'] == true ? CN.primaryText : CN.accentText)),
                 RomanText(l['name_latin'] as String, style: TextStyle(fontSize: 11.5, color: CN.textDim)),
               ]),
-            ).stagger(i % 16, stepMs: 30);
+            ).stagger(i, stepMs: 30);
           },
         ),
       ),
@@ -438,7 +438,7 @@ class FaWritingScreen extends StatelessWidget {
                       Padding(padding: const EdgeInsets.only(top: 6), child: RubyLabel('・$p', style: JaText.style(size: 13, color: CN.textDim).copyWith(height: 1.5))),
                     for (final e in maps(l['ex'])) FaLine(fa: e['fa'] as String, latin: e['latin'] as String, ja: e['ja'] as String),
                   ]),
-                ).stagger(i % 12);
+                ).stagger(i);
               },
             );
           },
@@ -467,7 +467,7 @@ class FaTaarofScreen extends StatelessWidget {
                   Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                     FaLine(fa: t['fa'] as String, latin: t['latin'] as String, ja: t['ja'] as String),
                     Padding(padding: const EdgeInsets.fromLTRB(12, 2, 12, 0), child: RubyLabel('いつ：${t['when']}', style: JaText.style(size: 12.5, color: CN.textFaint).copyWith(height: 1.5))),
-                  ]).stagger(i % 12),
+                  ]).stagger(i),
                 const RelatedSideLinks(ids: ['proverbs', 'kinaye']),
               ]),
               TaarofDrill(items: maps(pack['taarof_drill'])),

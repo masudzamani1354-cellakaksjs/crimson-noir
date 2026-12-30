@@ -563,8 +563,8 @@ class FavoriteButton extends StatelessWidget {
 
 /// Fade + rise page route used inside the dictionary / academy.
 Route<T> cnRoute<T>(Widget page) => PageRouteBuilder<T>(
-  transitionDuration: const Duration(milliseconds: 380),
-  reverseTransitionDuration: const Duration(milliseconds: 260),
+  transitionDuration: CNMotion.page,
+  reverseTransitionDuration: CNMotion.pageReverse,
   pageBuilder: (c, a, s) => page,
   transitionsBuilder: cnPageTransition,
 );

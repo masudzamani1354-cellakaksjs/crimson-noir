@@ -44,26 +44,74 @@ final rootNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'root');
 /// The tabs' navigators, kept alive like StatefulShellRoute.indexedStack, with heroes switched off in the hidden
 /// tabs: Home and the translator both carry a 'feature-translator' hero, and once both tabs were open any pushed
 /// page (settings, voice, packs) found two heroes with the same tag.
-Widget _branchStack(BuildContext context, StatefulNavigationShell shell, List<Widget> children) => IndexedStack(
-      index: shell.currentIndex,
+Widget _branchStack(BuildContext context, StatefulNavigationShell shell, List<Widget> children) =>
+    _TabStack(index: shell.currentIndex, children: children);
+
+/// IndexedStack of the tab navigators (kept alive) with a fade-through when the tab changes: only the tab coming
+/// in animates (fade + settle from 96%), the hidden ones are offstage with their tickers and heroes off.
+class _TabStack extends StatefulWidget {
+  const _TabStack({required this.index, required this.children});
+  final int index;
+  final List<Widget> children;
+  @override
+  State<_TabStack> createState() => _TabStackState();
+}
+
+class _TabStackState extends State<_TabStack> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: CNMotion.tab, value: 1);
+  late final Animation<double> _fade = CurvedAnimation(parent: _c, curve: CNMotion.standard);
+  late final Animation<double> _scale = Tween<double>(begin: 0.97, end: 1).animate(CurvedAnimation(parent: _c, curve: CNMotion.enter));
+
+  @override
+  void didUpdateWidget(covariant _TabStack old) {
+    super.didUpdateWidget(old);
+    if (old.index != widget.index) {
+      if (CN.reduceMotion(context)) {
+        _c.value = 1;
+      } else {
+        _c.forward(from: 0);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return IndexedStack(
+      index: widget.index,
       children: [
-        for (var i = 0; i < children.length; i++)
+        for (var i = 0; i < widget.children.length; i++)
           HeroMode(
-            enabled: i == shell.currentIndex,
+            enabled: i == widget.index,
             child: Offstage(
-              offstage: i != shell.currentIndex,
-              child: TickerMode(enabled: i == shell.currentIndex, child: children[i]),
+              offstage: i != widget.index,
+              child: TickerMode(
+                enabled: i == widget.index,
+                child: i == widget.index
+                    ? FadeTransition(
+                        opacity: _fade,
+                        child: ScaleTransition(scale: _scale, child: RepaintBoundary(child: widget.children[i])),
+                      )
+                    : RepaintBoundary(child: widget.children[i]),
+              ),
             ),
           ),
       ],
     );
+  }
+}
 
-/// Smooth fade-through + slight rise for pushed pages.
+/// Pushed pages: the shared-axis transition of the motion system (theme.dart).
 CustomTransitionPage<void> _fadePage(GoRouterState state, Widget child) => CustomTransitionPage<void>(
   key: state.pageKey,
   child: DesktopFrame(child: child), // wide windows: centred at a readable width (no change on phones)
-  transitionDuration: const Duration(milliseconds: 380),
-  reverseTransitionDuration: const Duration(milliseconds: 280),
+  transitionDuration: CNMotion.page,
+  reverseTransitionDuration: CNMotion.pageReverse,
   transitionsBuilder: cnPageTransition,
 );
 

@@ -448,7 +448,7 @@ class _AnimatedBar extends StatelessWidget {
     curve: Curves.easeOutCubic,
     builder: (_, v, _) => ClipRRect(
       borderRadius: BorderRadius.circular(6),
-      child: LinearProgressIndicator(value: v, minHeight: 8, color: color, backgroundColor: CN.bg),
+      child: CNProgress(value: v, minHeight: 8, color: color, backgroundColor: CN.bg),
     ),
   );
 }

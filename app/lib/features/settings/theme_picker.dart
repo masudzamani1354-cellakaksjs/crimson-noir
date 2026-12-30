@@ -124,7 +124,11 @@ class _Tabs extends StatelessWidget {
             children: [
               for (final c in cats)
                 Expanded(
-                  child: InkWell(
+                  // a tab that is already open reads as selected (screen readers, QA sweep), not as a dead button
+                  child: Semantics(
+                    selected: c == value,
+                    button: true,
+                    child: InkWell(
                     key: Key('theme-tab-${c.name}'),
                     borderRadius: BorderRadius.circular(12),
                     onTap: () => onChanged(c),
@@ -140,6 +144,7 @@ class _Tabs extends StatelessWidget {
                         child: Text(c.labelFa),
                       ),
                     ),
+                  ),
                   ),
                 ),
             ],

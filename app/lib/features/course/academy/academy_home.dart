@@ -381,7 +381,7 @@ class _SmartReviewScreenState extends State<SmartReviewScreen> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             Row(children: [Expanded(child: LText(label, size: 13.5, weight: FontWeight.w800)), LText(_n(v, fa), size: 13, weight: FontWeight.w900)]),
             const SizedBox(height: 4),
-            ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: all.isEmpty ? 0 : v / all.length, minHeight: 8, color: c, backgroundColor: CN.line)),
+            ClipRRect(borderRadius: BorderRadius.circular(4), child: CNProgress(value: all.isEmpty ? 0 : v / all.length, minHeight: 8, color: c, backgroundColor: CN.line)),
           ]),
         );
     return coursePage(
@@ -505,7 +505,7 @@ class SkillsScreen extends StatelessWidget {
                 ),
               ]),
               const SizedBox(height: 4),
-              ClipRRect(borderRadius: BorderRadius.circular(4), child: LinearProgressIndicator(value: d.measured ? d.ratio : 0, minHeight: 6, color: d.weak ? CN.error : CN.primary, backgroundColor: CN.line)),
+              ClipRRect(borderRadius: BorderRadius.circular(4), child: CNProgress(value: d.measured ? d.ratio : 0, minHeight: 6, color: d.weak ? CN.error : CN.primary, backgroundColor: CN.line)),
               if (d.weak) ...[
                 Padding(padding: const EdgeInsets.only(top: 6), child: LText(causeText(d.cause!, d.dim, fa: fa), size: 12.5)),
                 Align(

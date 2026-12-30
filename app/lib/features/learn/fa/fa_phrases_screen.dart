@@ -119,7 +119,7 @@ class _SceneList extends StatelessWidget {
         }
         if (i == items.length + 1) return SourcesCard(sources: sources, ja: true);
         final it = items[i - 1];
-        return FaPhraseTile(key: Key('faphr-${it['id']}'), item: it).stagger((i - 1) % 12);
+        return FaPhraseTile(key: Key('faphr-${it['id']}'), item: it).stagger(i - 1);
       },
     );
   }
@@ -167,7 +167,7 @@ class FaDialoguesScreen extends StatelessWidget {
                     ),
                     Icon(Icons.chevron_right_rounded, color: CN.textDim),
                   ]),
-                ).stagger((i - 1) % 12);
+                ).stagger(i - 1);
               },
             );
           },

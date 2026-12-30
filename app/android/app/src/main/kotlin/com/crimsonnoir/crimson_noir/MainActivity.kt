@@ -46,7 +46,30 @@ class MainActivity : FlutterActivity() {
         notifyChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "crimson_noir/notify").also { ch ->
             ch.setMethodCallHandler { call, result ->
                 when (call.method) {
-                    "status" -> result.success(mapOf("enabled" to SectionNotify.enabled(this), "sdk" to Build.VERSION.SDK_INT))
+                    "status" -> result.success(mapOf("enabled" to SectionNotify.enabled(this), "sdk" to Build.VERSION.SDK_INT, "exact" to SectionNotify.exactAllowed(this)))
+                    "show" -> {
+                        SectionNotify.show(
+                            this,
+                            call.argument<Int>("id") ?: 0,
+                            call.argument<String>("section") ?: "daily",
+                            call.argument<String>("channel") ?: "Crimson Noir",
+                            call.argument<String>("title") ?: "",
+                            call.argument<String>("body") ?: "",
+                            call.argument<String>("route") ?: "/",
+                        )
+                        result.success(null)
+                    }
+                    "requestExact" -> {
+                        // Android 12+: the «Alarms & reminders» page for this app; below 12 exact alarms need nothing
+                        if (Build.VERSION.SDK_INT >= 31 && !SectionNotify.exactAllowed(this)) {
+                            try {
+                                startActivity(Intent("android.settings.REQUEST_SCHEDULE_EXACT_ALARM", android.net.Uri.parse("package:$packageName")))
+                            } catch (_: Exception) {}
+                            result.success(false)
+                        } else {
+                            result.success(true)
+                        }
+                    }
                     "request" -> {
                         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED) {
                             permResult?.success(false)
@@ -177,7 +200,10 @@ class MainActivity : FlutterActivity() {
                 "schedule" -> {
                     if (ReviewReminderReceiver.enabled(this)) {
                         val at = (call.argument<Number>("at") ?: 0).toLong()
-                        ReviewReminderReceiver.schedule(this, at, call.argument<String>("title") ?: "", call.argument<String>("body") ?: "")
+                        ReviewReminderReceiver.schedule(
+                            this, at, call.argument<String>("title") ?: "", call.argument<String>("body") ?: "",
+                            call.argument<String>("channel"), call.argument<String>("route"),
+                        )
                     }
                     result.success(null)
                 }

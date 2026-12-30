@@ -11,7 +11,14 @@ import '../audio/widgets/mini_player.dart';
 import '../core/mode/app_side.dart';
 import '../core/notify/section_notify.dart';
 import 'router.dart';
+import 'splash_screen.dart' show SplashGate;
 import 'theme.dart';
+
+/// The app's root ScaffoldMessenger (in-app notices that are not tied to one page).
+final rootMessengerKey = GlobalKey<ScaffoldMessengerState>(debugLabel: 'root-messenger');
+
+/// The tab roots: a notification for one of them switches tabs instead of pushing a second copy.
+const kTabRoots = {'/translator', '/course', '/academy', '/dictionary', '/history'};
 
 class CrimsonNoirApp extends StatefulWidget {
   const CrimsonNoirApp({super.key, this.router});
@@ -31,12 +38,36 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
     AppSideController.I.addListener(_onSide);
     applySystemBars();
     // a tapped section notification opens its section (also when it started the app)
-    WidgetsBinding.instance.addPostFrameCallback((_) => SectionNotify.I.start((route) {
-          // after the intro has handed over to Home (the splash replaces the stack when it ends)
-          Future<void>.delayed(const Duration(seconds: 3), () {
-            if (mounted) _router.push(route);
-          });
-        }));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final pl = SectionNotify.I.platform;
+      if (pl is DesktopNotifyPlatform) pl.inApp = _showInAppNotice;
+      SectionNotify.I.start(_openFromNotification);
+    });
+  }
+
+  /// A tapped notification: once the intro has handed over (at once when the app was already open), a tab root is
+  /// switched to (go), any other page is pushed over the current tab.
+  Future<void> _openFromNotification(String route) async {
+    await SplashGate.handedOver.future.timeout(const Duration(seconds: 15), onTimeout: () {});
+    if (!mounted) return;
+    if (_router.routerDelegate.currentConfiguration.uri.path == '/update') return; // a required update comes first
+    if (route == '/' || kTabRoots.contains(route)) {
+      _router.go(route);
+    } else {
+      _router.push(route);
+    }
+  }
+
+  /// Desktop without a system notifier (Windows): the reminder shows as a snackbar with «open».
+  void _showInAppNotice(NotifyText t, String route) {
+    final m = rootMessengerKey.currentState;
+    if (m == null) return;
+    final ja = AppSideController.I.value == AppSide.ja;
+    m.showSnackBar(SnackBar(
+      content: Text('${rubyBase(t.title)}\n${rubyBase(t.body)}', maxLines: 4, overflow: TextOverflow.ellipsis),
+      duration: const Duration(seconds: 8),
+      action: SnackBarAction(label: ja ? '開く' : 'باز کن', onPressed: () => _openFromNotification(route)),
+    ));
   }
 
   /// Side switch (Settings «زبان من»): new locale + text direction, and every open page rebuilds so labels
@@ -116,6 +147,7 @@ class _CrimsonNoirAppState extends State<CrimsonNoirApp> {
     final side = AppSideController.I.value;
     return AppSideScope(child: MaterialApp.router(
       title: 'Crimson Noir',
+      scaffoldMessengerKey: rootMessengerKey,
       debugShowCheckedModeBanner: false,
       theme: _theme,
       darkTheme: _theme,

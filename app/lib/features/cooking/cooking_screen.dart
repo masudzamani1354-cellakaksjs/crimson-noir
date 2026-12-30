@@ -221,7 +221,7 @@ class _CookingListState extends State<CookingList> {
             ),
           );
         }
-        return RecipeTile(entry: items[i - 1], ja: ja, fav: _favs.value.contains(items[i - 1]['id'])).stagger((i - 1) % 10);
+        return RecipeTile(entry: items[i - 1], ja: ja, fav: _favs.value.contains(items[i - 1]['id'])).stagger(i - 1);
       },
     );
   }
@@ -243,7 +243,7 @@ class RecipeTile extends StatelessWidget {
         onTap: () => openRecipe(context, e, ja),
         padding: const EdgeInsets.all(10),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          ClipRRect(borderRadius: BorderRadius.circular(12), child: CookingThumb(entry: e, width: 92, height: 69)),
+          Hero(tag: 'cook-photo-${e['id']}', child: ClipRRect(borderRadius: BorderRadius.circular(12), child: CookingThumb(entry: e, width: 92, height: 69))),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -358,7 +358,10 @@ class CookingThumb extends StatelessWidget {
       child: Icon(entry['cat'] == 'sweet' ? Icons.cake_rounded : Icons.ramen_dining_rounded, color: CN.textFaint, size: height * 0.42),
     );
     if (ph == null) return plain;
-    return Image.asset(ph['thumb'] as String, width: width, height: height, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, _, _) => plain);
+    // decode at the size it is shown (a 92×69 tile never holds a full-size bitmap in memory)
+    final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2.0;
+    final cw = width.isFinite ? (width * dpr).round() : null;
+    return Image.asset(ph['thumb'] as String, width: width, height: height, fit: BoxFit.cover, gaplessPlayback: true, cacheWidth: cw, filterQuality: FilterQuality.medium, errorBuilder: (_, _, _) => plain);
   }
 }
 
@@ -409,7 +412,15 @@ class _CookingPhotoState extends State<CookingPhoto> {
       width: double.infinity,
       child: _file == null
           ? thumb
-          : Image.file(_file!, fit: BoxFit.cover, gaplessPlayback: true, errorBuilder: (_, _, _) => thumb),
+          : LayoutBuilder(builder: (context, c) {
+              final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2.0;
+              return Image.file(_file!,
+                  fit: BoxFit.cover,
+                  gaplessPlayback: true,
+                  cacheWidth: c.maxWidth.isFinite ? (c.maxWidth * dpr).round() : null,
+                  frameBuilder: (context, child, frame, sync) => sync || frame != null ? child : thumb,
+                  errorBuilder: (_, _, _) => thumb);
+            }),
     );
   }
 }
@@ -489,7 +500,7 @@ class _RecipeScreenState extends State<RecipeScreen> {
         key: const Key('recipe-detail'),
         padding: cnPagePadding(context, top: 8),
         children: [
-          ClipRRect(borderRadius: BorderRadius.circular(18), child: CookingPhoto(entry: e)),
+          Hero(tag: 'cook-photo-${e['id']}', child: ClipRRect(borderRadius: BorderRadius.circular(18), child: CookingPhoto(entry: e))),
           if (ph != null)
             _Attribution(photo: ph, ja: ja)
           else
@@ -699,7 +710,7 @@ class _StepModeScreenState extends State<StepModeScreen> {
       body: Padding(
         padding: cnPagePadding(context, top: 12),
         child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          LinearProgressIndicator(value: (_i + 1) / s.length, minHeight: 5, borderRadius: BorderRadius.circular(4)),
+          CNProgress(value: (_i + 1) / s.length, minHeight: 5, borderRadius: BorderRadius.circular(4)),
           const SizedBox(height: 18),
           Expanded(child: SingleChildScrollView(child: _t(step['t'] as String? ?? '', ja, size: 22, weight: FontWeight.w600))),
           if (mins > 0)

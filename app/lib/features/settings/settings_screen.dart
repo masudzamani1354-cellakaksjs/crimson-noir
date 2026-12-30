@@ -70,6 +70,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     }
   }
 
+  Future<void> _saveBoth() async {
+    if (_validateUrl(_url.text) != null) return _saveUrl(); // shows what is wrong with the address
+    Haptics.light();
+    await s.setBaseUrl(_url.text);
+    _url.text = s.baseUrl;
+    await s.setToken(_token.text);
+    if (mounted) showCnSnack(context, tr('نشانی سرور و توکن ذخیره شد', 'サーバーのアドレスとトークンを保存しました'), icon: Icons.lock_outline);
+  }
+
   Future<void> _test() async {
     if (s.baseUrl.isEmpty) {
       showCnSnack(context, tr('اول نشانی سرور را ذخیره کنید', '先にサーバーのアドレスを保存してください'), icon: Icons.info_outline);
@@ -201,11 +210,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   decoration: InputDecoration(
                     labelText: tr('نشانی سرور (Worker)', 'サーバーのアドレス (Worker)'),
                     hintText: 'https://crimson-noir-api.crimson-noir.workers.dev',
-                    suffixIcon: IconButton(
-                      tooltip: tr('ذخیره', '保存'),
-                      onPressed: _saveUrl,
-                      icon: Icon(Icons.save_outlined, color: CN.primary),
-                    ),
                   ),
                   onSubmitted: (_) => _saveUrl(),
                 ),
@@ -219,23 +223,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   enableSuggestions: false,
                   decoration: InputDecoration(
                     labelText: tr('توکن دسترسی', 'アクセストークン'),
-                    suffixIcon: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        IconButton(
-                          tooltip: _showToken ? tr('پنهان', '非表示') : tr('نمایش', '表示'),
-                          onPressed: () => setState(() => _showToken = !_showToken),
-                          icon: Icon(_showToken ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: CN.textDim),
-                        ),
-                        IconButton(
-                          tooltip: tr('ذخیره', '保存'),
-                          onPressed: _saveToken,
-                          icon: Icon(Icons.save_outlined, color: CN.primary),
-                        ),
-                      ],
+                    suffixIcon: IconButton(
+                      tooltip: _showToken ? tr('پنهان', '非表示') : tr('نمایش', '表示'),
+                      onPressed: () => setState(() => _showToken = !_showToken),
+                      icon: Icon(_showToken ? Icons.visibility_off_outlined : Icons.visibility_outlined, color: CN.textDim),
                     ),
                   ),
                   onSubmitted: (_) => _saveToken(),
+                ),
+                const SizedBox(height: 8),
+                // one save for both fields (two identical save icons side by side read as a duplicate — QA 12-30)
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: FilledButton.tonalIcon(
+                    key: const Key('save-connection'),
+                    onPressed: _saveBoth,
+                    icon: const Icon(Icons.save_outlined, size: 18),
+                    label: Text(tr('ذخیره‌ی نشانی و توکن', 'アドレスとトークンを保存')),
+                  ),
                 ),
                 const SizedBox(height: 6),
                 Text(

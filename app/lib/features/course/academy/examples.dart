@@ -6,6 +6,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../../../core/off_main.dart';
 import '../../learn/learn_pack.dart';
 import '../course_model.dart';
 import '../course_progress.dart';
@@ -15,14 +16,21 @@ final Map<String, Future<ExamplePool>> _pools = {};
 Future<ExamplePool> examplePoolFor(CoursePack pack, int maxAge) => _pools.putIfAbsent('${pack.target}.$maxAge.${LearnPacks.revision.value}', () async {
       ExamplePool ext;
       try {
-        final raw = await rootBundle.loadString(pack.ja ? 'assets/content/grammar.json' : 'assets/content/fa_phrases.json');
-        final j = jsonDecode(raw) as Map<String, dynamic>;
-        ext = pack.ja ? ExamplePool.fromGrammar(j) : ExamplePool.fromPhrases(j);
+        // grammar.json is ~5 MB: decode and pick the examples on a background isolate (no frame drop on open)
+        final ja = pack.ja;
+        final raw = await rootBundle.loadString(ja ? 'assets/content/grammar.json' : 'assets/content/fa_phrases.json', cache: false);
+        ext = await OffMain.run(() => buildExternalPool(raw, ja: ja), debugName: 'cn-examples');
       } catch (_) {
         ext = ExamplePool(const []);
       }
       return ExamplePool.merge([ext, ExamplePool.fromCourse(pack, maxAge: maxAge)]);
     });
+
+/// Pure (sendable in, sendable out): the sourced examples of grammar.json (ja) or fa_phrases.json (fa).
+ExamplePool buildExternalPool(String raw, {required bool ja}) {
+  final j = jsonDecode(raw) as Map<String, dynamic>;
+  return ja ? ExamplePool.fromGrammar(j) : ExamplePool.fromPhrases(j);
+}
 
 String _faNorm(String s) => s.replaceAll('\u064A', '\u06CC').replaceAll('\u0643', '\u06A9').replaceAll(RegExp(r'[.,!?؟،؛:«»()\[\]"…]'), '').trim();
 

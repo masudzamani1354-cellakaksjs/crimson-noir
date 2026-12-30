@@ -106,7 +106,7 @@ class _VerbsState extends State<_Verbs> {
         if (i == 0) return const GoldNote(text: 'این فعل‌ها شکل مؤدبِ ویژه دارند و باید حفظشان کرد. ستون «بالا بردن» برای کار دیگران است؛ ستون «فروتنی» برای کار خودت.');
         if (i == 1) return Padding(padding: const EdgeInsets.only(top: 10), child: LearnSearch(onChanged: (v) => setState(() => _q = v), hint: 'جستجو: 行く، iku، رفتن…'));
         final v = items[i - 2];
-        return _VerbCard(v: v).stagger((i - 2) % 12);
+        return _VerbCard(v: v).stagger(i - 2);
       },
     );
   }
@@ -229,7 +229,7 @@ class _Mistakes extends StatelessWidget {
       itemBuilder: (context, i) {
         if (i == 0) return const Padding(padding: EdgeInsets.only(bottom: 10), child: WarnNote(text: 'فارسی هم «تشریف آوردن» و «خدمت رسیدن» دارد؛ ولی در ژاپنی قاعده سخت‌تر است. این‌ها اشتباه‌های پرتکرارند.'));
         final m = ms[i - 1];
-        return LearnTile(title: m['title'] as String, subtitle: m['text'] as String, trailing: Icon(Icons.lightbulb_outline_rounded, color: CN.accent)).stagger(i % 12);
+        return LearnTile(title: m['title'] as String, subtitle: m['text'] as String, trailing: Icon(Icons.lightbulb_outline_rounded, color: CN.accent)).stagger(i);
       },
     );
   }

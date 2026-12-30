@@ -16,6 +16,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../core/mode/app_side.dart';
+import '../../core/notify/section_notify.dart';
+
 /// Run number of the build workflow that made this app (0 = local / branch build: no update check on Android).
 const int kAppBuild = int.fromEnvironment('CN_BUILD');
 
@@ -168,6 +171,18 @@ class AppUpdateGate {
       }
       final o = decide(info, server: base, android: android, build: build, commit: commit, abis: abis, os: !kIsWeb && Platform.isWindows ? 'windows' : 'linux', arm: _isArm());
       pending = o;
+      if (o != null) {
+        // «نسخه‌ی تازه» notification, once per build (the card shows it in the app as well; the notification
+        // reaches the user when the check ends after they left the app)
+        final ja = AppSideController.I.value == AppSide.ja;
+        final v = o.info.version ?? '';
+        unawaited(SectionNotify.I.event(
+          AppSideController.I.value,
+          'update',
+          ja ? NotifyText('新しいバージョン $v', 'Crimson Noir の新しいバージョンが使えます。タップして更新しましょう。') : NotifyText('نسخه‌ی تازه $v', 'نسخه‌ی تازه‌ی Crimson Noir آماده است. برای به‌روزرسانی بزن.'),
+          once: '${o.info.build ?? o.info.commit ?? v}',
+        ));
+      }
       return o;
     } catch (_) {
       return null; // offline / server unreachable: open normally, ask again next launch

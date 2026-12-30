@@ -186,7 +186,7 @@ class _WriteQuizState extends State<_WriteQuiz> {
     final l = _qs[_i];
     final ok = _score != null && _score! >= kWritePass;
     return ListView(padding: cnPagePadding(context, top: 10), children: [
-      LinearProgressIndicator(value: (_i + (_score != null ? 1 : 0)) / _qs.length, color: CN.primary, backgroundColor: CN.line),
+      CNProgress(value: (_i + (_score != null ? 1 : 0)) / _qs.length, color: CN.primary, backgroundColor: CN.line),
       const SizedBox(height: 10),
       Row(children: [
         Expanded(

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -13,20 +14,115 @@ import '../mode/app_side.dart';
 import 'ruby_label.dart';
 
 extension Stagger on Widget {
-  /// Staggered entrance: fade + rise (no scale, so tap targets keep their size), delayed by [index] (capped at 420 ms so long
-  /// lists never wait). Plain when the OS asks
-  /// for reduced motion.
-  Widget stagger(int index, {int stepMs = 70, int baseMs = 0}) => MotionGate(
-    animate: (w) => w
-        .animate(delay: (baseMs + math.min(index * stepMs, 420)).ms)
-        .fadeIn(duration: 420.ms, curve: Curves.easeOutCubic)
-        .slideY(begin: 0.18, end: 0, duration: 520.ms, curve: Curves.easeOutCubic),
-    child: this,
-  );
+  /// Staggered entrance: fade + short rise (no scale, so tap targets keep their size), delayed by [index] × the
+  /// motion system's step (capped, so long lists never wait). Items past the first screenful ([index] ≥ 16) appear
+  /// as they are — they are built while scrolling and must not replay an entrance. Plain under reduced motion.
+  Widget stagger(int index, {int? stepMs, int baseMs = 0}) {
+    if (index >= 16) return this;
+    return MotionGate(
+      animate: (w) => w
+          .animate(delay: (baseMs + math.min(index * (stepMs ?? CNMotion.staggerStepMs), CNMotion.staggerMaxMs)).ms)
+          .fadeIn(duration: CNMotion.medium, curve: CNMotion.standard)
+          .moveY(begin: 14, end: 0, duration: CNMotion.medium + const Duration(milliseconds: 80), curve: CNMotion.enter),
+      child: this,
+    );
+  }
 
   /// A looping (repeating) decoration, isolated in its own layer so it does not repaint its
   /// neighbours, and switched off entirely under reduced motion.
   Widget loop(Widget Function(Widget child) animate) => MotionGate(animate: animate, isolate: true, child: this);
+
+  /// Press feedback: shrinks a touch while a finger is down and springs back on release ([PressScale]).
+  Widget pressable({double scale = 0.96}) => PressScale(scale: scale, child: this);
+}
+
+/// Press feedback for anything tappable: scales to [scale] while a pointer is down (100 ms) and springs back on
+/// release. Listens to raw pointers, so it never competes with the child's own tap / long-press handling. No
+/// animation under reduced motion.
+class PressScale extends StatefulWidget {
+  const PressScale({super.key, required this.child, this.scale = 0.96, this.enabled = true});
+  final Widget child;
+  final double scale;
+  final bool enabled;
+  @override
+  State<PressScale> createState() => _PressScaleState();
+}
+
+class _PressScaleState extends State<PressScale> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(vsync: this, duration: CNMotion.instant, reverseDuration: CNMotion.medium);
+  late final Animation<double> _s = Tween<double>(begin: 1, end: widget.scale).animate(CurvedAnimation(parent: _c, curve: CNMotion.standard, reverseCurve: CNMotion.spring.flipped));
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  Offset? _start;
+
+  void _down(PointerDownEvent e) {
+    _start = e.position;
+    if (widget.enabled && !CN.reduceMotion(context)) _c.forward();
+  }
+
+  // a drag (scrolling the list under the finger) is not a press
+  void _move(PointerMoveEvent e) {
+    if (_start != null && (e.position - _start!).distance > kTouchSlop) {
+      _start = null;
+      _up();
+    }
+  }
+
+  void _up([PointerEvent? _]) {
+    if (_c.value > 0 || _c.isAnimating) _c.reverse();
+  }
+
+  @override
+  Widget build(BuildContext context) => Listener(
+        onPointerDown: _down,
+        onPointerMove: _move,
+        onPointerUp: _up,
+        onPointerCancel: _up,
+        child: ScaleTransition(scale: _s, child: widget.child),
+      );
+}
+
+/// A determinate progress bar that glides to each new value (and fills in from zero when it first appears) with
+/// the motion system's timing; the same look as LinearProgressIndicator. Instant under reduced motion.
+class CNProgress extends StatelessWidget {
+  const CNProgress({super.key, required this.value, this.minHeight, this.color, this.backgroundColor, this.borderRadius = BorderRadius.zero});
+  final double value;
+  final double? minHeight;
+  final Color? color, backgroundColor;
+  final BorderRadiusGeometry borderRadius;
+  @override
+  Widget build(BuildContext context) => TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: value.isFinite ? value.clamp(0.0, 1.0) : 0.0),
+        duration: CNMotion.of(context, CNMotion.long),
+        curve: CNMotion.standard,
+        builder: (context, v, _) => LinearProgressIndicator(value: v, minHeight: minHeight, color: color, backgroundColor: backgroundColor, borderRadius: borderRadius),
+      );
+}
+
+/// A number that counts up to [value] (scores, percentages, XP). [format] turns the running integer into text (e.g.
+/// Persian digits + «٪»). Instant under reduced motion; screen readers get the final value.
+class CNCountUp extends StatelessWidget {
+  const CNCountUp({super.key, required this.value, required this.format, this.style, this.duration});
+  final int value;
+  final String Function(int v) format;
+  final TextStyle? style;
+  final Duration? duration;
+  @override
+  Widget build(BuildContext context) => Semantics(
+        label: format(value),
+        excludeSemantics: true,
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: value.toDouble()),
+          duration: CNMotion.of(context, duration ?? const Duration(milliseconds: 900)),
+          curve: CNMotion.standard,
+          builder: (context, v, _) => Text(format(v.round()), style: style),
+        ),
+      );
 }
 
 /// Runs [animate] on [child] unless the OS asks for reduced motion
@@ -816,18 +912,16 @@ class PressableCard extends StatefulWidget {
 }
 
 class _PressableCardState extends State<PressableCard> {
-  bool _down = false;
   @override
-  Widget build(BuildContext context) => AnimatedScale(
-    scale: _down ? 0.97 : 1,
-    duration: const Duration(milliseconds: 140),
+  Widget build(BuildContext context) => PressScale(
+    scale: 0.97,
+    enabled: widget.onTap != null || widget.onLongPress != null,
     child: Container(
       decoration: CN.card(border: widget.border, glow: widget.glow),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
           borderRadius: BorderRadius.circular(20),
-          onHighlightChanged: (v) => setState(() => _down = v),
           onTap: widget.onTap == null
               ? null
               : () {

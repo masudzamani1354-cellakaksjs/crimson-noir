@@ -764,7 +764,7 @@ class _DailyQuestScreenState extends State<DailyQuestScreen> {
       final q = qs[_i];
       final targetOpts = q.kind == QuestKind.word || q.kind == QuestKind.listen;
       rows.addAll([
-        LinearProgressIndicator(value: _i / qs.length, minHeight: 4, color: CN.primary, backgroundColor: CN.line),
+        CNProgress(value: _i / qs.length, minHeight: 4, color: CN.primary, backgroundColor: CN.line),
         const SizedBox(height: 10),
         LText(_ask(q), size: 13.5, weight: FontWeight.w800, color: CN.accentText),
         const SizedBox(height: 8),

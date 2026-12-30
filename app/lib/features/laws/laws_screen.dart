@@ -218,7 +218,7 @@ class _LawsListState extends State<LawsList> {
           );
         }
         final e = items[i - 1];
-        return _EntryTile(entry: e, ja: ja).stagger((i - 1) % 12);
+        return _EntryTile(entry: e, ja: ja).stagger(i - 1);
       },
     );
   }
