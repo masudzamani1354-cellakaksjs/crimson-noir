@@ -212,7 +212,7 @@ void main() {
       await pump(t, LawsList(pack: fa, ja: false, now: DateTime(2026, 12, 28)));
       await tapCat(t, 'tax');
       await t.scrollUntilVisible(find.byKey(const Key('law-jp.consumption_tax')), 200, scrollable: list());
-      expect(find.text('جدید ${faDigits('2026-12-28')}'), findsWidgets);
+      expect(find.text('جدید \u2066${faDigits('2026-12-28')}\u2069'), findsWidgets);
     });
 
     final palettes = [cnThemes.first, cnThemes.last];
