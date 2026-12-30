@@ -229,7 +229,7 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 
 ### K. Later / meta requests
 123. NOT DONE - First-run tutorial explaining what each section is for, lag-free, in theme (12-26 «اول کار به شخص اموزش بده بدون لگ هر کدوم از اون ها به چه دردی میخورن»). Not built (no onboarding tour in code).
-124. NOT DONE - (waits for user's permission) Tutorial/intro videos in Persian and Japanese once the app is complete and public (12-26 «بعد که اجازه دادم ویدیویی بسازی»).
+124. APPROVED 12-31 01:28 - Tutorial/intro videos in Persian and Japanese once the app is complete and public (12-26 «بعد که اجازه دادم ویدیویی بسازی»).
 125. NOT DONE - (waits for user) Servers / sign-in / audio download flow - user said he would give instructions later (12-26 «بعدنا بهت میگم»). Never given.
 126. DONE - Connect Gmail / Cloudflare so the backend could be deployed (12-25 several messages). Done 12-25 (token flow; owner creates tokens).
 127. DONE - Save work when credits run out so it can continue (12-25 «کارا رو سیو نگه دار»). Resume notes + repo.
@@ -246,7 +246,7 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 1. Musical translation mode (item 31): ja<->fa, keep register (colloquial stays colloquial), rhythm from the user's text (syllable/mora count per line), keep repeated/emphatic words (fidelity check), rhythm-timed audio playback both directions, attractive animation. Optional: user hums/records for tempo. Promised 12-26, never built.
 2. Literature tab «ادبی» proper (item 77): one place for proverbs/kinaye/idioms (ことわざ, 慣用句, 四字熟語 / ضرب‌المثل, کنایه) with usage-rule lessons and animations, both sides. Data exists; the dedicated section and rules lessons do not.
 3. First-run onboarding tutorial (item 123): short, lag-free, themed tour of what each section does, both sides.
-4. Tutorial videos fa + ja (item 124): only after the user gives permission.
+4. Tutorial videos fa + ja (item 124): APPROVED by the user 12-31 01:28 - make them once the app is complete (emulator screen recordings + narration with an Iranian Persian voice and a Japanese voice), keep in the plan.
 5. Persian voice the user accepts as truly Iranian and natural (item 53): if wip/fa-voice-1231 does not satisfy him, try tiny-ava (Mana voice) offline and send him samples before shipping.
 6. AI tab animation, streaming, gapless voice, memory (items 110-112) - in flight; verify on build.
 7. Sentence DNA reuse across sections (item 30) - in flight.
