@@ -1,0 +1,514 @@
+[
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "end",
+  "detail": "「⁧او⁩」",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.4 [icon:f00e5 󰃥 会話（かいわ） ペルシア語（ご）を話（はな）す人（ひと）と話（はな）す・文字（もじ）でも声（こえ）でも] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.4 [icon:f00e5 󰃥 会話（かいわ） ペルシア語（ご）を話（はな）す人（ひと）と話（はな）す・文字（もじ）でも声（こえ）でも] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.10 [icon:f1c2  じしょ] → DictionaryScreen",
+  "detail": "漢字・かな・ローマ字・英語・ペルシア語…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.11.png",
+  "detail": "4.37 fg#3b1d22 bg#e65b66 fs8.0: ほんやく",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.12 [خ ペルシア語（ご）のスラング 若者（わかもの）ことば・くだけた言葉（ことば）・悪口（わるくち）（そのまま）] → SlangScreen",
+  "detail": "さがす：ペルシア語・ローマ字・日本語",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.12 [خ ペルシア語（ご）のスラング 若者（わかもの）ことば・くだけた言葉（ことば）・悪口（わるくち）（そのまま）] → SlangScreen",
+  "detail": "2× icon:f01d1 󰇑",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.12.png",
+  "detail": "3.61 fg#bd5d66 bg#24242b fs8.0: ねんれい",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.12.png",
+  "detail": "3.61 fg#bd5d66 bg#24242b fs8.0: えら",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.13.png",
+  "detail": "3.08 fg#f4f1ea bg#e65b66 fs13.5: ぜんぶ見る",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 1.2 [icon:f7ad  イランの法律（ほうりつ） ビザ・お酒（さけ）・服装（ふくそう）・警察（けいさつ）… 日本（にほん）とのちがいも] → LawsScreenJa",
+  "detail": "検索（けんさく）：ビザ、お酒（さけ）、運転（うんてん）…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 1.5 [AI 新 AIアシスタント ペルシア語（ご）・日本語（にほんご）・文化（ぶんか）・アプリの質問（しつもん）] → AssistantScreenJa",
+  "detail": "AIアシスタント",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.2/0.11",
+  "detail": "icon:f0250 󰉐 ほんやく",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_0.1.png",
+  "detail": "4.37 fg#3b1d22 bg#e65b66 fs8.0: れんしゅう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: ま",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: ち",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: が",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: い",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: 0",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: こ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: の",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: 練習",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.35 fg#121217 bg#2c2c33 fs8.0: れんしゅう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: テ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: ス",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: ト",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: の",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: 復習",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.2.png",
+  "detail": "1.35 fg#121217 bg#2c2c33 fs8.0: ふくしゅう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: （0",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "01_home__0.3_1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: こ）",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.3/1.5 [記憶（きおく）バトル icon:f7c4 ] → MemoryBattleScreen",
+  "detail": "12× icon:f7e4 ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.3/1.12",
+  "detail": "icon:f012e 󰄮 ゼロから",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.4/0.2 [icon:e404 ] → ConversationScreen>_PopupMenu<String?>",
+  "detail": "به فارسی بنویسید یا میکروفون را بزنید؛ ترجمه‌ی ژاپنی برای طرف مقابل نشان داده می…",
+  "count": 2
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.4/0.3 [icon:f8bd ] → ConversationScreen>DisplayFeatureSubScreen>AlertDialog>Dialog",
+  "detail": "English: OK",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.9/0.2 [礼 文化とマナー 新 イランと日本の文化：マナー、タアーロフ、習慣 icon:f63b ] → CultureScreenJa",
+  "detail": "料理、おかし、お茶、伝統の薬、たばこ（事実と、信じられていること）",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.9/0.3 [食 料理とお菓子（イラン） 新 イランのおかしと料理100品以上：分量・作り方・材料の代わり・写真 icon:f63b ] → CookingScreenJa",
+  "detail": "さがす：キャバーブ、サフラン、kabab…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.9/0.7",
+  "detail": "icon:f030c 󰌌 まなぶ",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.9/1.2 [典 事典（じてん） 新 イランの歴史（れきし）・人物（じんぶつ）・都市（とし）・祭（まつ）り・文化の記事（きじ）がたくさん。写真と出典つき icon:f63b ] → EncyclopediaScreenJa",
+  "detail": "検索：ペルセポリス、ハーフェズ…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.10/0.8",
+  "detail": "icon:f8b4  じしょ",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 0.11/0.9",
+  "detail": "icon:f7ef  りれき",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "ja_dark_small",
+  "route": "/",
+  "step": "tap 1.2/0.3",
+  "detail": "すべて",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/dictionary",
+  "step": "open",
+  "detail": "漢字・かな・ローマ字・英語・ペルシア語…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/dictionary",
+  "step": "tap 0.8",
+  "detail": "icon:f8b4  じしょ",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/slang",
+  "step": "open",
+  "detail": "さがす：ペルシア語・ローマ字・日本語",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/ja/ai",
+  "step": "open",
+  "detail": "AIアシスタント",
+  "count": 3
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_small",
+  "route": "/ja/ai",
+  "step": "page2",
+  "detail": "「⁧آب که از سر گذشت، چه یک ذرع چه صد ذرع⁩」",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_small",
+  "route": "/ja/ai",
+  "step": "end",
+  "detail": "（⁧ـِ⁩）",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/appearance",
+  "step": "21_appearance_0top.png",
+  "detail": "4.37 fg#3b1d22 bg#e65b66 fs8.0: ほんやく",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/appearance",
+  "step": "tap 0.4",
+  "detail": "ふつう",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "ja_dark_small",
+  "route": "/appearance",
+  "step": "tap 0.7",
+  "detail": "Crimson Noir icon:f635 ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/literature",
+  "step": "25_literature_1page2.png",
+  "detail": "3.08 fg#f4f1ea bg#e65b66 fs13.5: ぜんぶ見る",
+  "count": 4
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/literature",
+  "step": "end",
+  "detail": "2× ぜんぶ見る icon:f63b ",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/study/furigana?text=%D8%AF%DB%8C%D8%B1%D9%88%D8%B2%20%D8%A8%D8%A7%20%D8%AF%D9%88%D8%B3%D8%AA%D9%85%20%D8%AF%D8%B1%20%DA%A9%D8%A7%D9%81%D9%87%E2%80%8C%DB%8C%20%D9%86%D8%B2%D8%AF%DB%8C%DA%A9%20%D8%A7%DB%8C%D8%B3%D8%AA%DA%AF%D8%A7%D9%87%20%D9%82%D9%87%D9%88%D9%87%20%D8%AE%D9%88%D8%B1%D8%AF%DB%8C%D9%85.",
+  "step": "open",
+  "detail": "ペルシア語の母音記号（ハラカート）",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/ency",
+  "step": "open",
+  "detail": "検索：ペルセポリス、ハーフェズ…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/ency",
+  "step": "tap 0.0",
+  "detail": "記事",
+  "count": 2
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/taarof",
+  "step": "open",
+  "detail": "「⁧شما⁩",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/taarof",
+  "step": "open",
+  "detail": "「⁧تو⁩",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/taarof",
+  "step": "open",
+  "detail": "3× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/taarof",
+  "step": "page2",
+  "detail": "4× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/taarof",
+  "step": "end",
+  "detail": "2× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/taarof",
+  "step": "tap 0.0",
+  "detail": "決まり文句",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/phrases",
+  "step": "end",
+  "detail": "5× icon:f66c ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/phrases",
+  "step": "tap 0.0",
+  "detail": "👋 あいさつと基本",
+  "count": 2
+ }
+]
