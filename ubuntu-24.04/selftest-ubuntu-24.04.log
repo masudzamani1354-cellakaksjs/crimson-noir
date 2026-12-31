@@ -1,0 +1,21 @@
+CN-PROOF [0.0s] selftest start: linux Linux 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 cpus=4 exe=/tmp/appimage_extracted_7cde913c2534e1947f8a15953c037ed4/usr/bin/crimson_noir
+CN-PROOF [1.2s] shot 01_intro_mid.png exit=0
+CN-PROOF [7.3s] shot 02_side_setup.png exit=0
+CN-PROOF [7.3s] first-run side picker shown; picked the Persian-speaker side
+CN-PROOF [7.5s] home reached after 7440 ms
+CN-PROOF [9.0s] frames intro: n=72 build avg 1.2 worst 30.2 ms · raster avg 100.1 worst 1373.5 ms · over 16.7ms: 72 · dropped@60Hz≈908
+CN-PROOF [9.1s] shot 03_home.png exit=0
+CN-PROOF [9.1s] voicevox shipped=true world=true
+CN-PROOF [54.1s] voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=1229ms synth=1069ms
+CN-PROOF [68.1s] mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+CN-PROOF [68.1s] tinyasr ok: version 10 from /tmp/appimage_extracted_7cde913c2534e1947f8a15953c037ed4/usr/bin/lib/libtinyasr.so
+CN-PROOF [69.6s] shot 04_transition_mid.png exit=0
+CN-PROOF [80.1s] frames transitions: n=118 build avg 2.1 worst 38.7 ms · raster avg 82.1 worst 251.1 ms · over 16.7ms: 118 · dropped@60Hz≈1061
+CN-PROOF [82.1s] shot 05_stroke_practice.png exit=0
+CN-PROOF [85.5s] shot 06_theme_switch_mid.png exit=0
+CN-PROOF [87.5s] shot 07_themes_miku_light.png exit=0
+CN-PROOF [89.5s] shot 08_themes_santoor_dark.png exit=0
+CN-PROOF [91.4s] shot 09_themes_sunny_light.png exit=0
+CN-PROOF [93.3s] shot 10_themes_crimson_noir_dark.png exit=0
+CN-PROOF [94.8s] frames theme_switch: n=57 build avg 7.4 worst 52.2 ms · raster avg 152.8 worst 231.8 ms · over 16.7ms: 57 · dropped@60Hz≈1082
+CN-PROOF [94.8s] selftest done
