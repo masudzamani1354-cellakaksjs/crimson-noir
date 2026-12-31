@@ -12,6 +12,15 @@ Read this whole file, then sections 10-11 are the full to-do list.
 Updated: 2026-12-31 05:30 (Tehran, UTC+03:30). Keep this file current: docs/HANDOFF.md in the repo.
 
 ## 0. NEWEST USER REQUEST (2026-12-31 11:31) — DO THIS FIRST
+
+### ORDER OF WORK for §0 (Hark 13:41 — small, safe releases; each = branch → CI green → screenshots → ff main → in-app update → update this file)
+1. Build 40: remove ALL Persian voice + shrink APK (move big models to one-time downloads) + ja voice-type picker inside voice settings. (Fixes what the user hates now.)
+2. Build 41: vowel marks + romaji reading lesson (ja side) + Persian writing mode (all letter forms).
+3. Build 42: AI tab iMessage-style animation + built-in calendar + seasonal themes (keep Crimson Noir look).
+4. Build 43+: content waves — grammar + literary devices, more lessons A–Z, more slang/kenaye/proverbs, names section, festivals section (with notifications).
+5. Then ideas 1–13 and 16–23 in small groups, then full parity gap audit (report list to user).
+6. Last: tell user everything is done, ready for Support section, and ask about a Nowruz 1406 launch. Then tutorial videos (already approved).
+Never ship a half feature; say what is untested on a real phone.
 User: «این صداهای فارسی رو کلا پاک کن، خیلی مزخرفن و خرابن، آدم ژاپنی اشتباه می‌فهمه. بجاش برای رومانجی در صورت لازم َ ِ ُ بذار».
 - Remove ALL Persian text-to-speech from the app (Edge Farid, Piper, Gemini Persian voices, Persian karaoke/read-aloud buttons, Persian voice downloads/settings, AI-tab Persian reading). Japanese voices stay. Keep nothing that plays Persian audio.
 - Instead, on the ja side (Japanese learners of Persian), wherever Persian is shown for learning (and next to its romanization), add short-vowel marks (fatha َ kasra ِ damma ُ) where needed so the reading is unambiguous. Only from a recorded source (dictionary with vocalization / hand-reviewed); never guess — if unsure, leave unmarked. Toggle in settings is fine.
