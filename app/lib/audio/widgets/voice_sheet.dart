@@ -146,7 +146,8 @@ class _VoiceSheetState extends State<VoiceSheet> {
     final speeds = VoicePrefs.speeds;
     final si = speeds.indexWhere((s) => (s - p.rate).abs() < 0.06);
     final g = japaneseVoiceGender(p, vs);
-    final fg = kEdgeFaVoices.firstWhere((v) => v.id == fp.edgeVoice, orElse: () => kEdgeFaVoices.first).gender;
+    // Edge Persian is Farid only, so the gender shown follows the Gemini voice (which keeps both genders)
+    final fg = kGeminiFaVoices.firstWhere((v) => v.id == fp.geminiVoice, orElse: () => kGeminiFaVoices.first).gender;
     final slot = vs.catalog.slots.isEmpty ? null : vs.catalog.slot(p.selection.slot);
     final emotions = slot == null
         ? const <String>[]

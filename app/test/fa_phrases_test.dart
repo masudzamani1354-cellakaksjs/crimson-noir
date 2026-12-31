@@ -166,7 +166,9 @@ void main() {
       expect(s.gender, 'm');
       expect(faVoicesOfGender('f').every((v) => v.gender == 'f'), isTrue);
       expect(faVoicesOfGender('m').map((v) => v.id), containsAllInOrder(['ganji', 'amir']));
-      expect(kEdgeFaVoices.any((v) => v.gender == 'f') && kEdgeFaVoices.any((v) => v.gender == 'm'), isTrue);
+      // Edge Persian is Farid only (user: Dilara sounds bad); Gemini keeps both genders
+      expect(kEdgeFaVoices.map((v) => v.id), ['fa-IR-FaridNeural']);
+      expect(kGeminiFaVoices.any((v) => v.gender == 'f') && kGeminiFaVoices.any((v) => v.gender == 'm'), isTrue);
     });
   });
 

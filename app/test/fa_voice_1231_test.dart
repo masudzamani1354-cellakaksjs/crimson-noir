@@ -19,6 +19,7 @@ import 'package:crimson_noir/audio/fa/fa_voices.dart';
 import 'package:crimson_noir/audio/voice_catalog.dart';
 import 'package:crimson_noir/audio/voice_prefs.dart';
 import 'package:crimson_noir/audio/voice_service.dart';
+import 'package:crimson_noir/audio/widgets/voice_sheet.dart' show setPersianVoiceGender;
 import 'package:crimson_noir/core/api/api_client.dart';
 import 'package:crimson_noir/features/assistant/assistant_logic.dart';
 import 'package:crimson_noir/features/assistant/assistant_voice.dart';
@@ -113,6 +114,18 @@ void main() {
       expect(p.edgeVoice, 'fa-IR-FaridNeural');
       expect(kEdgeFaVoices.every((v) => v.id.startsWith('fa-IR-')), isTrue, reason: 'no fa-AF / prs (Dari) voice');
       expect(kGeminiFaVoices.every((v) => v.id.startsWith('fa-ir-')), isTrue);
+    });
+
+    test('Edge Persian is Farid only: a female request falls back to Farid, never throws; a saved Dilara reads as Farid', () async {
+      expect(kEdgeFaVoices.map((v) => v.id), ['fa-IR-FaridNeural']);
+      final p = FaVoicePrefs.memory();
+      await setPersianVoiceGender(p, 'f');
+      expect(p.edgeVoice, 'fa-IR-FaridNeural');
+      expect(p.geminiVoice, kGeminiFaVoices.firstWhere((v) => v.gender == 'f').id, reason: 'Gemini keeps its female voice');
+      await setPersianVoiceGender(p, 'm');
+      expect(p.edgeVoice, 'fa-IR-FaridNeural');
+      p.edgeVoice = 'fa-IR-DilaraNeural'; // an old saved choice
+      expect(p.edgeVoice, 'fa-IR-FaridNeural');
     });
 
     test('voice labels say which voice is Iranian and which is the robotic offline one', () {
