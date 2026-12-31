@@ -1,0 +1,23 @@
+CN-PROOF [0.0s] selftest start: linux Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 cpus=4 exe=/tmp/appimage_extracted_09045d07284fe723db649e5c5225f75f/usr/bin/crimson_noir
+CN-PROOF [1.2s] shot 01_intro_mid.png exit=0
+CN-PROOF [8.8s] shot 02_update_card.png exit=0
+CN-PROOF [8.8s] update card shown (server 792486e32d146480d15e1040a99c61c4fc28b44a); put off for this run
+CN-PROOF [9.1s] shot 03_side_setup.png exit=0
+CN-PROOF [9.1s] first-run side picker shown; picked the Persian-speaker side
+CN-PROOF [9.3s] home reached after 9335 ms
+CN-PROOF [10.8s] frames intro: n=56 build avg 1.5 worst 43.6 ms · raster avg 165.2 worst 1180.5 ms · over 16.7ms: 56 · dropped@60Hz≈1158
+CN-PROOF [11.0s] shot 04_home.png exit=0
+CN-PROOF [11.0s] voicevox shipped=true world=true
+CN-PROOF [53.4s] voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=1298ms synth=1702ms
+CN-PROOF [67.3s] mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+CN-PROOF [67.3s] tinyasr ok: version 10 from /tmp/appimage_extracted_09045d07284fe723db649e5c5225f75f/usr/bin/lib/libtinyasr.so
+CN-PROOF [68.8s] shot 05_transition_mid.png exit=0
+CN-PROOF [79.4s] frames transitions: n=29 build avg 4.7 worst 35.3 ms · raster avg 309.7 worst 791.3 ms · over 16.7ms: 29 · dropped@60Hz≈1005
+CN-PROOF [81.4s] shot 06_stroke_practice.png exit=0
+CN-PROOF [84.6s] shot 07_theme_switch_mid.png exit=0
+CN-PROOF [86.4s] shot 08_themes_miku_light.png exit=0
+CN-PROOF [88.2s] shot 09_themes_santoor_dark.png exit=0
+CN-PROOF [89.9s] shot 10_themes_sunny_light.png exit=0
+CN-PROOF [91.8s] shot 11_themes_crimson_noir_dark.png exit=0
+CN-PROOF [93.3s] frames theme_switch: n=6 build avg 11.4 worst 34.9 ms · raster avg 828.8 worst 852.5 ms · over 16.7ms: 6 · dropped@60Hz≈841
+CN-PROOF [93.3s] selftest done
