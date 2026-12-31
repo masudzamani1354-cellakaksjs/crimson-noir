@@ -93,7 +93,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
 
   Future<void> _pickTime(String id) async {
     final (h, m) = _time[id]!;
-    final t = await showTimePicker(context: context, initialTime: TimeOfDay(hour: h, minute: m));
+    // the picker's own buttons follow the side, not the system language (QA 12-31: «OK» in English on the ja side)
+    final t = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: h, minute: m),
+      helpText: _ja ? '時間をえらぶ' : 'انتخاب ساعت',
+      confirmText: _ja ? 'はい' : 'تأیید',
+      cancelText: _ja ? 'やめる' : 'انصراف',
+    );
     if (t == null || !mounted) return;
     setState(() => _time[id] = (t.hour, t.minute));
     await SectionNotify.I.setTime(_side, id, t.hour, t.minute);

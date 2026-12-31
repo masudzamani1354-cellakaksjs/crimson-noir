@@ -87,6 +87,32 @@ void main() {
     expect(tester.widget<RotatedBox>(find.byKey(const Key('ja-half'))).quarterTurns, 2);
   });
 
+  testWidgets('switching the layout back during its cross-fade: each chat list has its own scroll controller', (tester) async {
+    // QA sweep 12-31: "ScrollController attached to multiple scroll views" (old and new chat list in the fade)
+    await tester.pumpWidget(_app(ConversationScreen(api: _Api(), speech: _NoSpeech(), geminiFallback: false)));
+    await _frames(tester, 5);
+    // the upside-down choice is part of the layout key: toggled in chat mode, the old and the new chat list are
+    // both on screen during the fade
+    await tester.tap(find.byKey(const Key('conv-menu')));
+    await _frames(tester, 5);
+    await tester.tap(find.byKey(const Key('conv-flip')));
+    await tester.pump(const Duration(milliseconds: 60));
+    final lists = tester.widgetList<ListView>(find.byKey(const Key('conv-list'))).toList();
+    expect(lists.length, 2, reason: 'old and new chat list during the fade');
+    expect(identical(lists[0].controller, lists[1].controller), isFalse, reason: 'one controller per list');
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byKey(const Key('conv-layout')));
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tap(find.byKey(const Key('conv-layout')));
+    await tester.pump(const Duration(milliseconds: 60));
+    expect(tester.takeException(), isNull);
+    await _frames(tester, 10);
+    expect(tester.takeException(), isNull);
+    expect(find.byKey(const Key('conv-list')), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a new message animates in; the text is shown unmasked, word for word', (tester) async {
     final api = _Api();
     await tester.pumpWidget(_app(ConversationScreen(api: api, speech: _NoSpeech(), geminiFallback: false)));

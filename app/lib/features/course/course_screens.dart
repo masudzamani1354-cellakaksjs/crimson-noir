@@ -418,8 +418,11 @@ class _Extras extends StatelessWidget {
         LText(ja ? 'もっと学《まな》ぶ（希望者《きぼうしゃ》だけ・無料《むりょう》）' : 'ادامه‌ی مسیر (اختیاری و رایگان)', size: 15.5, weight: FontWeight.w900),
         LText(ja ? 'メインコースのあと、好《す》きなコースを選《えら》んで続《つづ》けられます。' : 'بعد از دوره‌ی اصلی، هر کدام را خواستید انتخاب کنید و ادامه دهید.', size: 12.5, color: CN.textDim),
         const SizedBox(height: 6),
+        // own Material: the card's colour would hide the ripple (QA 12-31 «ListTile … ink splashes may be invisible»)
         for (final e in ex)
-          ListTile(
+          Material(
+            type: MaterialType.transparency,
+            child: ListTile(
             key: Key('extra-${e['id']}'),
             contentPadding: EdgeInsets.zero,
             leading: Icon(Icons.arrow_circle_right_rounded, color: CN.accent),
@@ -433,6 +436,7 @@ class _Extras extends StatelessWidget {
                 context.push(r);
               }
             },
+          ),
           ),
       ]),
     );

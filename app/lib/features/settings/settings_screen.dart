@@ -149,7 +149,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onPressed: () => Navigator.pop(c, false),
             child: Text(tr('انصراف', 'キャンセル'), style: TextStyle(color: CN.textDim)),
           ),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('تأیید', 'OK'))),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('تأیید', 'はい'))),
         ],
       ),
     );

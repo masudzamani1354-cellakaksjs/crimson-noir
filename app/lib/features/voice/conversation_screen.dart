@@ -97,7 +97,16 @@ class _ConversationScreenState extends State<ConversationScreen> {
   String? _progress; // «بخش ۲ از ۵» while a long input is sent piece by piece
   _Notice? _notice;
   _Retry? _retry;
-  final _scroll = ScrollController();
+  /// The chat list's controller. A layout switch cross-fades the old layout out while the new one comes in; switching
+  /// back within that fade put two chat lists on one controller ("ScrollController attached to multiple scroll
+  /// views", QA sweep 12-31), so every layout gets its own and the old ones are disposed with the screen.
+  ScrollController _scroll = ScrollController();
+  final _oldScrolls = <ScrollController>[];
+
+  void _freshScroll() {
+    _oldScrolls.add(_scroll);
+    _scroll = ScrollController();
+  }
 
   ConversationStore? _store;
   ConvSession? _session;
@@ -208,6 +217,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
     VoiceService.freeOnlyScope--;
     VoiceQueue.I.clear(this);
     _scroll.dispose();
+    for (final c in _oldScrolls) {
+      c.dispose();
+    }
     super.dispose();
   }
 
@@ -426,7 +438,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
             tooltip: _split ? tr('حالت چت', 'チャット') : tr('حالت روبه‌رو', '向かい合わせ'),
             icon: Icon(_split ? Icons.chat_rounded : Icons.splitscreen_rounded),
             onPressed: () {
-              setState(() => _split = !_split);
+              setState(() {
+                _split = !_split;
+                _freshScroll();
+              });
               _save();
             },
           ),
@@ -434,7 +449,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
             key: const Key('conv-menu'),
             onSelected: (v) {
               setState(() {
-                if (v == 'flip') _flip = !_flip;
+                if (v == 'flip') {
+                  _flip = !_flip;
+                  _freshScroll();
+                }
                 if (v == 'en') _english = !_english;
                 if (v == 'auto') _autoSpeak = !_autoSpeak;
               });
@@ -947,7 +965,7 @@ class _InputBarState extends State<_InputBar> {
       builder: (ctx) => AlertDialog(
         title: Text(tr('تشخیص گفتار در دسترس نیست', '音声認識が使えません')),
         content: Text(sttInstallHintFa(widget.lang), key: const Key('stt-hint')),
-        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('باشه', 'OK')))],
+        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(tr('باشه', 'はい')))],
       ),
     );
   }

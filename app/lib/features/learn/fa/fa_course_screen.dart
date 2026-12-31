@@ -99,7 +99,7 @@ class _LetterGrid extends StatelessWidget {
       SliverPadding(
         padding: cnPagePadding(context, top: 10),
         sliver: SliverGrid.builder(
-          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 96, mainAxisSpacing: 8, crossAxisSpacing: 8),
+          gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 96, mainAxisSpacing: 8, crossAxisSpacing: 8, childAspectRatio: 0.9),
           itemCount: ls.length,
           itemBuilder: (context, i) {
             final l = ls[i];

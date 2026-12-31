@@ -406,7 +406,7 @@ class _SmartReviewScreenState extends State<SmartReviewScreen> {
           key: const Key('review-test'),
           onPressed: dueT.isEmpty ? null : () => _run(dueT, speaking: false),
           icon: const Icon(Icons.quiz_rounded),
-          label: LText(fa ? 'مرور آزمونی (${_n(dueT.length, fa)} مورد سررسید)' : 'テストの復習《ふくしゅう》（${dueT.length}こ）', color: CN.onPrimary, weight: FontWeight.w800),
+          label: LText(fa ? 'مرور آزمونی (${_n(dueT.length, fa)} مورد سررسید)' : 'テストの復習《ふくしゅう》（${dueT.length}こ）', color: dueT.isEmpty ? CN.textDim : CN.onPrimary, weight: FontWeight.w800),
         ),
         const SizedBox(height: 8),
         FilledButton.tonalIcon(
