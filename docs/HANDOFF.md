@@ -15,6 +15,7 @@ Updated: 2026-12-31 05:30 (Tehran, UTC+03:30). Keep this file current: docs/HAND
 User: «این صداهای فارسی رو کلا پاک کن، خیلی مزخرفن و خرابن، آدم ژاپنی اشتباه می‌فهمه. بجاش برای رومانجی در صورت لازم َ ِ ُ بذار».
 - Remove ALL Persian text-to-speech from the app (Edge Farid, Piper, Gemini Persian voices, Persian karaoke/read-aloud buttons, Persian voice downloads/settings, AI-tab Persian reading). Japanese voices stay. Keep nothing that plays Persian audio.
 - Instead, on the ja side (Japanese learners of Persian), wherever Persian is shown for learning (and next to its romanization), add short-vowel marks (fatha َ kasra ِ damma ُ) where needed so the reading is unambiguous. Only from a recorded source (dictionary with vocalization / hand-reviewed); never guess — if unsure, leave unmarked. Toggle in settings is fine.
+- ALSO (user 13:02): teach the Japanese learner how to read these marks, explained in romaji (and Japanese): a short lesson + a small help tip («?» next to marked words) on the ja side, e.g. َ = a (ba / بَ), ِ = e (be / بِ), ُ = o (bo / بُ), plus ا/آ = ā, و = u/ū, ی = i/ī. Show on first use; reachable anytime. Use standard Persian romanization; no guessing.
 - Update tests, release notes (fa+ja), ship as build 40, then update this file.
 
 ## 1. What it is
