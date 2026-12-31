@@ -1,0 +1,16 @@
+00:43:24 host_used_mb=5805 host_avail_mb=10177 qemu_rss_mb=4828 adb=device 
+00:43:39 host_used_mb=6277 host_avail_mb=9705 qemu_rss_mb=4896 adb=device app_pss_kb=248579
+00:43:54 host_used_mb=6202 host_avail_mb=9780 qemu_rss_mb=4913 adb=device app_pss_kb=363111
+00:44:10 host_used_mb=6218 host_avail_mb=9764 qemu_rss_mb=4927 adb=device app_pss_kb=377153
+00:44:26 host_used_mb=6251 host_avail_mb=9731 qemu_rss_mb=4959 adb=device app_pss_kb=378482
+00:44:41 host_used_mb=6273 host_avail_mb=9709 qemu_rss_mb=4972 adb=device app_pss_kb=378064
+00:44:56 host_used_mb=6292 host_avail_mb=9690 qemu_rss_mb=4982 adb=device app_pss_kb=383344
+00:45:11 host_used_mb=6295 host_avail_mb=9687 qemu_rss_mb=4989 adb=device app_pss_kb=387470
+00:45:26 host_used_mb=6303 host_avail_mb=9679 qemu_rss_mb=4996 adb=device app_pss_kb=384500
+00:45:41 host_used_mb=6305 host_avail_mb=9677 qemu_rss_mb=4996 adb=device app_pss_kb=383268
+00:45:57 host_used_mb=6344 host_avail_mb=9638 qemu_rss_mb=5055 adb=device app_pss_kb=410241
+00:46:12 host_used_mb=6349 host_avail_mb=9633 qemu_rss_mb=5055 adb=device app_pss_kb=407752
+00:46:27 host_used_mb=6354 host_avail_mb=9628 qemu_rss_mb=5055 adb=device app_pss_kb=411789
+00:46:42 host_used_mb=6359 host_avail_mb=9623 qemu_rss_mb=5055 adb=device app_pss_kb=414317
+00:46:57 host_used_mb=6379 host_avail_mb=9603 qemu_rss_mb=5065 adb=device 
+00:47:22 host_used_mb=6377 host_avail_mb=9605 qemu_rss_mb=5066 adb=device 

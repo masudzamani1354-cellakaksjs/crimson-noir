@@ -1,0 +1,121 @@
+adb state after tour: error: device offline
+--- app process deaths / crashes in logcat
+12-31 00:43:27.296   137   137 I lowmemorykiller: lmkd data connection established
+12-31 00:43:27.341   137   137 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 00:43:27.341   137   137 I lowmemorykiller: Properties reinitilized
+12-31 00:43:27.341  6414  6414 I lowmemorykiller: lmkd updated properties successfully
+12-31 00:43:27.341   137   137 I lowmemorykiller: lmkd data connection dropped
+12-31 00:43:27.341   137   137 I lowmemorykiller: closing lmkd data connection
+12-31 00:43:27.351   137   137 I lowmemorykiller: Kill 'com.android.carrierconfig' (1604), uid 10146, oom_score_adj 999 to free 84456kB rss, 5664kB swap; reason: device is not responding
+12-31 00:43:28.476  6301  6301 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:39.645  6648  6648 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:39.936  6668  6668 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:40.203  6687  6687 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:40.403  6706  6706 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:40.578  6725  6725 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:40.785  6748  6748 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:40.999  6766  6766 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:41.155  6784  6784 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:41.278  6803  6803 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:41.444  6822  6822 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:41.666  6841  6841 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:41.829  6860  6860 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:41.965  6878  6878 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:42.278  6896  6896 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:42.517  6914  6914 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:46.079  6977  6977 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:46.215  6996  6996 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:46.291  7014  7014 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:43:59.902  7250  7250 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:44:00.289  7269  7269 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:44:00.408  7290  7290 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+--- tour steps reached (last 8)
+12-31 00:45:27.832  6534  6534 I flutter : CN-PERF-STEP stroke_katakana at 110s
+12-31 00:45:34.881  6534  6534 I flutter : CN-PERF-STEP stroke_kanji at 118s
+12-31 00:45:41.904  6534  6534 I flutter : CN-PERF-STEP grammar at 125s
+12-31 00:45:54.709  6534  6534 I flutter : CN-PERF-STEP phrasebook at 137s
+12-31 00:46:07.411  6534  6534 I flutter : CN-PERF-STEP dialogues at 150s
+12-31 00:46:22.494  6534  6534 I flutter : CN-PERF-STEP settings_scroll at 165s
+12-31 00:46:28.494  6534  6534 I flutter : CN-PERF-STEP theme_switch at 171s
+12-31 00:46:48.340  6534  6534 I flutter : CN-PERF-STEP idle home at 191s
+--- app log (last 25 flutter lines)
+12-31 00:43:45.238  6534  6534 I flutter : CN-PERF-STEP home_idle at 8s
+12-31 00:43:47.489  6534  6534 I flutter : CN-PERF-STEP home_scroll at 10s
+12-31 00:43:54.093  6534  6534 I flutter : CN-PERF-STEP tab_switches at 17s
+12-31 00:44:01.385  6534  6534 I flutter : CN-PERF-STEP page_transitions at 24s
+12-31 00:44:09.251  6534  6534 I flutter : CN-PERF-STEP translator_typing at 32s
+12-31 00:44:17.648  6534  6534 I flutter : CN-PERF-STEP translator_result at 40s
+12-31 00:44:17.902  6534  6534 I flutter : CN-PERF-STEP translator_typing_ja at 41s
+12-31 00:44:23.518  6534  6534 I flutter : CN-PERF-STEP conversation at 46s
+12-31 00:44:31.012  6534  6534 I flutter : CN-PERF-STEP dictionary_open at 54s
+12-31 00:44:31.267  6534  6534 I flutter : CN-PERF-STEP dictionary_search at 54s
+12-31 00:44:44.651  6534  6534 I flutter : CN-PERF-STEP dictionary_entry at 67s
+12-31 00:44:46.115  6534  6534 I flutter : CN-PERF-STEP academy_hub at 69s
+12-31 00:44:52.310  6534  6534 I flutter : CN-PERF-STEP academy_hiragana at 75s
+12-31 00:45:00.431  6534  6534 I flutter : CN-PERF-STEP academy_katakana at 83s
+12-31 00:45:08.503  6534  6534 I flutter : CN-PERF-STEP academy_kanji at 91s
+12-31 00:45:20.763  6534  6534 I flutter : CN-PERF-STEP stroke_hiragana at 103s
+12-31 00:45:27.832  6534  6534 I flutter : CN-PERF-STEP stroke_katakana at 110s
+12-31 00:45:34.881  6534  6534 I flutter : CN-PERF-STEP stroke_kanji at 118s
+12-31 00:45:41.904  6534  6534 I flutter : CN-PERF-STEP grammar at 125s
+12-31 00:45:54.709  6534  6534 I flutter : CN-PERF-STEP phrasebook at 137s
+12-31 00:46:07.411  6534  6534 I flutter : CN-PERF-STEP dialogues at 150s
+12-31 00:46:22.494  6534  6534 I flutter : CN-PERF-STEP settings_scroll at 165s
+12-31 00:46:28.494  6534  6534 I flutter : CN-PERF-STEP theme_switch at 171s
+12-31 00:46:48.340  6534  6534 I flutter : CN-PERF-STEP idle home at 191s
+12-31 00:46:50.724  6534  6570 E flutter : [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+--- last 40 logcat lines
+12-31 00:46:29.456  6534  6570 D EGL_emulation: app_time_stats: avg=9.18ms min=4.92ms max=30.63ms count=58
+12-31 00:46:30.469  6534  6570 D EGL_emulation: app_time_stats: avg=8.29ms min=4.90ms max=43.92ms count=59
+12-31 00:46:31.469  6534  6570 D EGL_emulation: app_time_stats: avg=8.12ms min=4.91ms max=24.16ms count=59
+12-31 00:46:32.187   806   874 D EGL_emulation: app_time_stats: avg=32160.68ms min=32160.68ms max=32160.68ms count=1
+12-31 00:46:32.482  6534  6570 D EGL_emulation: app_time_stats: avg=9.65ms min=5.01ms max=130.52ms count=54
+12-31 00:46:33.482  6534  6570 D EGL_emulation: app_time_stats: avg=7.79ms min=5.08ms max=31.95ms count=58
+12-31 00:46:34.488  6534  6570 D EGL_emulation: app_time_stats: avg=9.34ms min=4.28ms max=37.10ms count=52
+12-31 00:46:35.509  6534  6570 D EGL_emulation: app_time_stats: avg=24.39ms min=18.83ms max=53.69ms count=38
+12-31 00:46:36.134   373   384 W TransactionTracing: Could not find layer id -1
+12-31 00:46:36.525  6534  6570 D EGL_emulation: app_time_stats: avg=30.15ms min=25.16ms max=46.30ms count=31
+12-31 00:46:37.525  6534  6570 D EGL_emulation: app_time_stats: avg=30.84ms min=22.89ms max=46.01ms count=30
+12-31 00:46:38.528  6534  6570 D EGL_emulation: app_time_stats: avg=23.21ms min=18.71ms max=30.01ms count=39
+12-31 00:46:38.705   294  7611 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10175 0}
+12-31 00:46:38.705   294  7612 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-31 00:46:38.706   294  7612 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a5e14119d30
+12-31 00:46:38.706   294  7612 I resolv  : doQuery: rcode=0, ancount=2, return value=91
+12-31 00:46:38.713   294  7613 I resolv  : GetAddrInfoHandler::run: {101 101 101 983141 10175 0}
+12-31 00:46:38.714   294  7614 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-31 00:46:38.714   294  7614 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x7a5e14118110
+12-31 00:46:38.715   294  7614 I resolv  : doQuery: rcode=0, ancount=2, return value=115
+12-31 00:46:39.532  6534  6570 D EGL_emulation: app_time_stats: avg=22.84ms min=19.40ms max=29.51ms count=39
+12-31 00:46:40.551  6534  6570 D EGL_emulation: app_time_stats: avg=23.46ms min=19.83ms max=32.71ms count=39
+12-31 00:46:41.558  6534  6570 D EGL_emulation: app_time_stats: avg=23.51ms min=18.86ms max=31.13ms count=39
+12-31 00:46:42.520   494  2008 D ActivityManager: freezer override set to true
+12-31 00:46:42.573  6534  6570 D EGL_emulation: app_time_stats: avg=23.99ms min=19.63ms max=34.20ms count=38
+12-31 00:46:42.578  6534  6548 I crimsonnoir.app: Explicit concurrent copying GC freed 30339(1290KB) AllocSpace objects, 15(748KB) LOS objects, 49% free, 3101KB/6203KB, paused 24us,10us total 21.515ms
+12-31 00:46:42.610   494  2008 D ActivityManager: freezer override set to false
+12-31 00:46:43.584  6534  6570 D EGL_emulation: app_time_stats: avg=23.53ms min=19.40ms max=34.27ms count=39
+12-31 00:46:44.190   494  2008 D OomAdjuster: Not killing cached processes
+12-31 00:46:44.192  4648  4648 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-31 00:46:44.608  6534  6570 D EGL_emulation: app_time_stats: avg=23.07ms min=18.36ms max=30.55ms count=40
+12-31 00:46:44.739   373   384 W TransactionTracing: Could not find layer id -1
+12-31 00:46:45.620  6534  6570 D EGL_emulation: app_time_stats: avg=23.12ms min=18.82ms max=29.48ms count=40
+12-31 00:46:46.642  6534  6570 D EGL_emulation: app_time_stats: avg=23.17ms min=17.69ms max=31.97ms count=40
+12-31 00:46:47.653  6534  6570 D EGL_emulation: app_time_stats: avg=23.58ms min=19.23ms max=34.03ms count=38
+12-31 00:46:48.340  6534  6534 I flutter : CN-PERF-STEP idle home at 191s
+12-31 00:46:48.655  6534  6570 D EGL_emulation: app_time_stats: avg=23.41ms min=19.78ms max=28.66ms count=39
+12-31 00:46:49.681  6534  6570 D EGL_emulation: app_time_stats: avg=23.06ms min=18.40ms max=29.78ms count=40
+12-31 00:46:50.692  6534  6570 D EGL_emulation: app_time_stats: avg=23.36ms min=19.57ms max=30.92ms count=39
+12-31 00:46:50.724  6534  6570 E flutter : [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+--- host kernel (OOM killer)
+--- watcher (last 12)
+00:44:26 host_used_mb=6251 host_avail_mb=9731 qemu_rss_mb=4959 adb=device app_pss_kb=378482
+00:44:41 host_used_mb=6273 host_avail_mb=9709 qemu_rss_mb=4972 adb=device app_pss_kb=378064
+00:44:56 host_used_mb=6292 host_avail_mb=9690 qemu_rss_mb=4982 adb=device app_pss_kb=383344
+00:45:11 host_used_mb=6295 host_avail_mb=9687 qemu_rss_mb=4989 adb=device app_pss_kb=387470
+00:45:26 host_used_mb=6303 host_avail_mb=9679 qemu_rss_mb=4996 adb=device app_pss_kb=384500
+00:45:41 host_used_mb=6305 host_avail_mb=9677 qemu_rss_mb=4996 adb=device app_pss_kb=383268
+00:45:57 host_used_mb=6344 host_avail_mb=9638 qemu_rss_mb=5055 adb=device app_pss_kb=410241
+00:46:12 host_used_mb=6349 host_avail_mb=9633 qemu_rss_mb=5055 adb=device app_pss_kb=407752
+00:46:27 host_used_mb=6354 host_avail_mb=9628 qemu_rss_mb=5055 adb=device app_pss_kb=411789
+00:46:42 host_used_mb=6359 host_avail_mb=9623 qemu_rss_mb=5055 adb=device app_pss_kb=414317
+00:46:57 host_used_mb=6379 host_avail_mb=9603 qemu_rss_mb=5065 adb=device 
+00:47:22 host_used_mb=6377 host_avail_mb=9605 qemu_rss_mb=5066 adb=device 

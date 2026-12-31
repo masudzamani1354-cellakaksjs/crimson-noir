@@ -1,0 +1,25 @@
+12-31 00:43:36.874  6534  6534 I flutter : CN-PERF-META {"os":"android","os_version":"sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys","cpus":3,"mode":"profile","label":"792486e32d146480d15e1040a99c61c4fc28b44a"}
+12-31 00:43:45.238  6534  6534 I flutter : CN-PERF-STEP home_idle at 8s
+12-31 00:43:47.489  6534  6534 I flutter : CN-PERF-STEP home_scroll at 10s
+12-31 00:43:54.093  6534  6534 I flutter : CN-PERF-STEP tab_switches at 17s
+12-31 00:44:01.385  6534  6534 I flutter : CN-PERF-STEP page_transitions at 24s
+12-31 00:44:09.251  6534  6534 I flutter : CN-PERF-STEP translator_typing at 32s
+12-31 00:44:17.648  6534  6534 I flutter : CN-PERF-STEP translator_result at 40s
+12-31 00:44:17.902  6534  6534 I flutter : CN-PERF-STEP translator_typing_ja at 41s
+12-31 00:44:23.518  6534  6534 I flutter : CN-PERF-STEP conversation at 46s
+12-31 00:44:31.012  6534  6534 I flutter : CN-PERF-STEP dictionary_open at 54s
+12-31 00:44:31.267  6534  6534 I flutter : CN-PERF-STEP dictionary_search at 54s
+12-31 00:44:44.651  6534  6534 I flutter : CN-PERF-STEP dictionary_entry at 67s
+12-31 00:44:46.115  6534  6534 I flutter : CN-PERF-STEP academy_hub at 69s
+12-31 00:44:52.310  6534  6534 I flutter : CN-PERF-STEP academy_hiragana at 75s
+12-31 00:45:00.431  6534  6534 I flutter : CN-PERF-STEP academy_katakana at 83s
+12-31 00:45:08.503  6534  6534 I flutter : CN-PERF-STEP academy_kanji at 91s
+12-31 00:45:20.763  6534  6534 I flutter : CN-PERF-STEP stroke_hiragana at 103s
+12-31 00:45:27.832  6534  6534 I flutter : CN-PERF-STEP stroke_katakana at 110s
+12-31 00:45:34.881  6534  6534 I flutter : CN-PERF-STEP stroke_kanji at 118s
+12-31 00:45:41.904  6534  6534 I flutter : CN-PERF-STEP grammar at 125s
+12-31 00:45:54.709  6534  6534 I flutter : CN-PERF-STEP phrasebook at 137s
+12-31 00:46:07.411  6534  6534 I flutter : CN-PERF-STEP dialogues at 150s
+12-31 00:46:22.494  6534  6534 I flutter : CN-PERF-STEP settings_scroll at 165s
+12-31 00:46:28.494  6534  6534 I flutter : CN-PERF-STEP theme_switch at 171s
+12-31 00:46:48.340  6534  6534 I flutter : CN-PERF-STEP idle home at 191s
