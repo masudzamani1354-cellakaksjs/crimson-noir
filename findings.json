@@ -1,0 +1,434 @@
+[
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "open",
+  "detail": "یک دوره‌ی کامل از صفر: صدا و خط، واژه، دستور، گفت‌وگو، شنیدن، خواندن و نوشتن، و …",
+  "count": 1
+ },
+ {
+  "kind": "exception",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "scroll",
+  "detail": "ListTile background color or ink splashes may be invisible. @ ?",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.7",
+  "detail": "icon:f012e 󰄮 صفر تا صد",
+  "count": 6
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.9 [icon:f107  خانه] → HomeScreen",
+  "detail": "عامیانه، جوونانه و فحش ژاپنی، بدون سانسور",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 0.1/0.3",
+  "detail": "آموزش icon:f00a3 󰂣",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.4/0.4",
+  "detail": "icon:f7ef  تاریخچه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.5/0.5",
+  "detail": "icon:f8b4  واژه‌نامه",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.2 [AI هوش مصنوعی جدید سؤال درباره‌ی ژاپنی، فارسی، فرهنگ، قوانین و طرز کار برنامه icon:f63b ] → AssistantScreen",
+  "detail": "هوش مصنوعی",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "فرق اصلی: در ایران «نه»ی اول اغلب نصفه است و باید دوباره پرسید. در ژاپن «نه» را …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "در فارسی «شما» احترام است. در ژاپنی «あなた» (تو/شما) برای بزرگ‌ترها بی‌ادبانه به ن…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "در فارسی ادب بیشتر با «شما» و فعلِ جمع نشان داده می‌شود. در ژاپنی با آخرِ فعل (ま…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "لقمه‌ی کوچک برنجِ سرکه‌زده که با دست فشرده و برشی از ماهی خام یا غذای دریایی روی…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "برنج سرکه‌زده و مواد مغز که با ورق جلبک نوری لوله و برش زده می‌شود. کانپیو‌ماکی …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "کاسه‌ی برنج سرکه‌زده که مواد رنگی (املت رشته‌ای، سبزی پخته، میگو، قارچ) رویش «پا…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.9",
+  "detail": "icon:f030c 󰌌 آکادمی",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.8/0.12",
+  "detail": "icon:f0250 󰉐 مترجم",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.9/0.1 [icon:f36e ] → SettingsScreen",
+  "detail": "https://crimson-noir-api.crimson-noir.workers.dev",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.9/0.4 [icon:f899  کتابچه‌ی سفر ۲۵۶ جمله‌ی آماده، آفلاین] → PhrasebookScreen",
+  "detail": "4× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.9/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.9/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "tap 1.9/0.17 [文 جدید ادبی ضرب‌المثل، چهارکانجی و کنایه‌ی ژاپنی با قاعده‌ی کاربرد] → LiteratureScreen",
+  "detail": "2× icon:f720  قاعده‌های بیشتر",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/course",
+  "step": "03_course__1.9_0.17.png",
+  "detail": "3.08 fg#f4f1ea bg#e65b66 fs13.5: دیدن همه",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "open",
+  "detail": "کانجی، خوانش (やま / yama) یا معنی فارسی/انگلیسی",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "open",
+  "detail": "12× icon:f029a 󰊚",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "page2",
+  "detail": "20× icon:f029a 󰊚",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "end",
+  "detail": "19× icon:f029a 󰊚",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "tap 0.6",
+  "detail": "N5",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "tap 0.7 [人 شخص] → CharacterDetailScreen",
+  "detail": "خط ۱ از ۲",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "07_academy-kanji__0.7.png",
+  "detail": "3.94 fg#e65b66 bg#372a31 fs11.0: سطح ⁦JLPT N5⁩",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "tap 0.7/1.8 [tip:شنیدن تلفظ icon:f029a 󰊚 個人 こ ꜜ じ ん kojin · کُجین individual; private person; personal; private] → EntryDetailScreen",
+  "detail": "2× icon:f66c ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/kanji",
+  "step": "07_academy-kanji__0.7_1.8.png",
+  "detail": "3.94 fg#e65b66 bg#372a31 fs11.0: سطح ⁦JLPT N3⁩",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/settings",
+  "step": "open",
+  "detail": "https://crimson-noir-api.crimson-noir.workers.dev",
+  "count": 4
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/settings",
+  "step": "tap 0.4/0.5",
+  "detail": "ふつう",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_a17",
+  "route": "/settings",
+  "step": "tap 0.4/0.8",
+  "detail": "Crimson Noir icon:f635 ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/dialogues",
+  "step": "19_dialogues_1page2.png",
+  "detail": "3.17 fg#6a696a bg#1a1a20 fs12.0: دو مرد جوان",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/dialogues",
+  "step": "19_dialogues_1page2.png",
+  "detail": "3.17 fg#6a696a bg#1a1a20 fs12.0: دو گیمر نوجوان (دختر و پسر)",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/dialogues",
+  "step": "19_dialogues_1page2.png",
+  "detail": "3.52 fg#727070 bg#1a1a20 fs12.0: دکتر میانسال (زن) · بیمار سالمند (مرد)",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/dialogues",
+  "step": "tap 0.0 [☕ سفارش در کافه مشتری جوان (زن) · کارمند کافه (مرد) icon:f00a1 󰂡] → DialoguePlayerScreen",
+  "detail": "4× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/proverbs",
+  "step": "open",
+  "detail": "6× icon:f01d1 󰇑",
+  "count": 3
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/packs",
+  "step": "open",
+  "detail": "2× icon:f6df  دانلود",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/packs",
+  "step": "page2",
+  "detail": "3× icon:f6df  دانلود",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/packs",
+  "step": "end",
+  "detail": "4× icon:f6df  دانلود",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "open",
+  "detail": "فرق اصلی: در ایران «نه»ی اول اغلب نصفه است و باید دوباره پرسید. در ژاپن «نه» را …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "open",
+  "detail": "در فارسی «شما» احترام است. در ژاپنی «あなた» (تو/شما) برای بزرگ‌ترها بی‌ادبانه به ن…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "open",
+  "detail": "در فارسی ادب بیشتر با «شما» و فعلِ جمع نشان داده می‌شود. در ژاپنی با آخرِ فعل (ま…",
+  "count": 3
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "در ایران میزبان مدام تعارف می‌کند و بشقابت را پر می‌کند. در ژاپن کمتر اصرار می‌ک…",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "در ایران صدای خوردن زشت است؛ در ژاپن هورت کشیدنِ نودل عادی است. در ایران تقسیمِ …",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "هر دو فرهنگ «نه»ی مستقیم را دوست ندارند. ولی ژاپنی‌ها جمله را نیمه‌تمام می‌گذارن…",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "هر دو جشن به خانواده، غذای ویژه و عیدی برای بچه‌ها مربوط است. ولی نوروز با شروعِ…",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "در ایرانِ امروز حمامِ عمومیِ جمعی کم است و پوشش مهم است. در ژاپن برهنگیِ هم‌جنس …",
+  "count": 2
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "47_learn-culture_1page2.png",
+  "detail": "2.57 fg#974950 bg#291f25 fs24.0: 春",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "47_learn-culture_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.5: هر دو جشن به خانواده، غذای ویژه و عیدی برای بچه‌ها مربوط است",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "47_learn-culture_1page2.png",
+  "detail": "2.57 fg#974950 bg#291f25 fs24.0: 湯",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/culture",
+  "step": "47_learn-culture_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.5: در ایرانِ امروز حمامِ عمومیِ جمعی کم است و پوشش مهم است. در ",
+  "count": 1
+ }
+]
