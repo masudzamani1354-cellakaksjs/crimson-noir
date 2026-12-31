@@ -1,0 +1,34 @@
+
+(com.crimsonnoir.crimson_noir:4552): Atk-CRITICAL **: 01:44:53.661: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+CN-PROOF [0.1s] selftest start: linux Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 cpus=4 exe=/tmp/appimage_extracted_09045d07284fe723db649e5c5225f75f/usr/bin/crimson_noir
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0)
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+CN-PROOF [1.3s] shot 01_intro_mid.png exit=0
+CN-PROOF [8.5s] shot 02_update_card.png exit=0
+CN-PROOF [8.5s] update card shown (server 792486e32d146480d15e1040a99c61c4fc28b44a); put off for this run
+CN-PROOF [8.9s] shot 03_side_setup.png exit=0
+CN-PROOF [8.9s] first-run side picker shown; picked the Persian-speaker side
+CN-PROOF [9.1s] home reached after 9017 ms
+CN-PROOF [10.6s] frames intro: n=65 build avg 1.6 worst 27.2 ms · raster avg 137.0 worst 1443.8 ms · over 16.7ms: 65 · dropped@60Hz≈1104
+CN-PROOF [10.7s] shot 04_home.png exit=0
+CN-PROOF [10.7s] voicevox shipped=true world=true
+2026-12-31T01:45:45.993491+00:00  INFO voicevox_core::synthesizer: GPUをテストします:
+2026-12-31T01:45:45.993563+00:00  INFO voicevox_core::synthesizer:   * CUDA (device_id=0): 現在ロードされているONNX Runtimeでは利用できません
+2026-12-31T01:45:45.993568+00:00  INFO voicevox_core::synthesizer:   * DirectML (device_id=0): 現在ロードされているONNX Runtimeでは利用できません
+2026-12-31T01:45:45.993571+00:00  INFO voicevox_core::synthesizer: CPUを利用します
+CN-PROOF [55.3s] voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=1311ms synth=1705ms
+CN-PROOF [69.7s] mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+CN-PROOF [69.7s] tinyasr ok: version 10 from /tmp/appimage_extracted_09045d07284fe723db649e5c5225f75f/usr/bin/lib/libtinyasr.so
+CN-PROOF [71.1s] shot 05_transition_mid.png exit=0
+CN-PROOF [81.7s] frames transitions: n=87 build avg 2.3 worst 35.1 ms · raster avg 118.0 worst 319.7 ms · over 16.7ms: 87 · dropped@60Hz≈1145
+CN-PROOF [83.6s] shot 06_stroke_practice.png exit=0
+CN-PROOF [87.0s] shot 07_theme_switch_mid.png exit=0
+CN-PROOF [88.8s] shot 08_themes_miku_light.png exit=0
+CN-PROOF [90.7s] shot 09_themes_santoor_dark.png exit=0
+CN-PROOF [92.5s] shot 10_themes_sunny_light.png exit=0
+CN-PROOF [94.3s] shot 11_themes_crimson_noir_dark.png exit=0
+CN-PROOF [95.8s] frames theme_switch: n=39 build avg 7.4 worst 33.2 ms · raster avg 202.3 worst 235.5 ms · over 16.7ms: 39 · dropped@60Hz≈1008
+CN-PROOF [95.8s] selftest done
