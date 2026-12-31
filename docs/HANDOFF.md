@@ -20,6 +20,7 @@ Updated: 2026-12-31 05:30 (Tehran, UTC+03:30). Keep this file current: docs/HAND
 4. Build 43+: content waves — grammar + literary devices, more lessons A–Z, more slang/kenaye/proverbs, names section, festivals section (with notifications).
 5. Then ideas 1–13 and 16–23 in small groups, then full parity gap audit (report list to user).
 6. Last: tell user everything is done, ready for Support section, and ask about a Nowruz 1406 launch. Then tutorial videos (already approved).
+ALSO in the plan (user 13:41): EVERY older request not yet done — all open items in §8 (gaps) and §11 (to-do), e.g. musical translation (item 31), slang 900/section, 26 Iranian dish photos, dialects (if sources exist), Mecari models update, real-phone checks, tutorial videos. Fold them into steps 1–5 by topic; nothing from §8/§11 may be dropped.
 Never ship a half feature; say what is untested on a real phone.
 User: «این صداهای فارسی رو کلا پاک کن، خیلی مزخرفن و خرابن، آدم ژاپنی اشتباه می‌فهمه. بجاش برای رومانجی در صورت لازم َ ِ ُ بذار».
 - Remove ALL Persian text-to-speech from the app (Edge Farid, Piper, Gemini Persian voices, Persian karaoke/read-aloud buttons, Persian voice downloads/settings, AI-tab Persian reading). Japanese voices stay. Keep nothing that plays Persian audio.
