@@ -1,0 +1,2 @@
+2b4a856110bc72061e65b4bf0a107cceca32e1b1f32b6ad990396bec4dce6278  crimson-noir-linux-arm64.AppImage
+569634e25071af8d5f68ba32cc952a56794e6845411d5f1a5b69586717e7bbaf  crimson-noir-linux-arm64.tar.gz

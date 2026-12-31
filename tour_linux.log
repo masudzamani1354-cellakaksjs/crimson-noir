@@ -1,0 +1,70 @@
+00:00 +0: loading /__w/crimson-noir/crimson-noir/app/integration_test/desktop_tour_test.dart
+Building Linux application...                                   
+✓ Built build/linux/arm64/debug/bundle/crimson_noir
+00:00 +0: desktop tour
+CN-PROOF os=linux Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 cpus=4 token=false
+CN-PROOF voicevox shipped=true world=true
+CN-PROOF voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=1722ms synth=2239ms
+CN-PROOF mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0)
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+CN-PROOF mid-animation frame mid_linux_intro.png
+CN-PROOF intro left after 4592 ms
+CN-PROOF frames intro: n=46 build avg 10.5 worst 290.4 ms · raster avg 108.6 worst 425.5 ms · over 16.7ms: 45 · dropped@60Hz≈609
+CN-PROOF shot 01_linux_home.png exit=0
+CN-PROOF translator input now: the tour text
+CN-PROOF shot 02_linux_translator_fa_to_ja.png exit=0
+CN-PROOF translator input now: the tour text
+CN-PROOF shot 03_linux_translator_ja_to_fa.png exit=0
+CN-PROOF mid-animation frame mid_linux_page_transition.png
+CN-PROOF frames transition_to_academy: n=14 build avg 18.8 worst 191.6 ms · raster avg 358.0 worst 441.3 ms · over 16.7ms: 14 · dropped@60Hz≈622
+CN-PROOF shot 04_linux_academy.png exit=0
+CN-PROOF frames transition_to_hiragana: n=11 build avg 81.4 worst 379.6 ms · raster avg 411.6 worst 492.9 ms · over 16.7ms: 11 · dropped@60Hz≈549
+CN-PROOF shot 05_linux_academy_hiragana.png exit=0
+CN-PROOF frames transition_to_practice: n=18 build avg 18.0 worst 165.9 ms · raster avg 304.2 worst 504.1 ms · over 16.7ms: 18 · dropped@60Hz≈696
+CN-PROOF stroke practice あ: template 3 strokes
+CN-PROOF shot 06_linux_stroke_practice.png exit=0
+CN-PROOF PASS mouse hover over the canvas shows the precise cursor (got SystemMouseCursor(precise))
+CN-PROOF PASS hover draws nothing
+CN-PROOF mid-animation frame mid_linux_stroke_demo.png
+CN-PROOF frames stroke_demo: n=33 build avg 6.6 worst 93.8 ms · raster avg 447.6 worst 516.3 ms · over 16.7ms: 33 · dropped@60Hz≈1764
+CN-PROOF PASS right-click drag draws no stroke
+CN-PROOF PASS scroll wheel over the canvas draws no stroke
+CN-PROOF frames mouse_drag: n=200 build avg 1.8 worst 52.6 ms · raster avg 277.9 worst 436.6 ms · over 16.7ms: 200 · dropped@60Hz≈6490
+CN-PROOF PASS mouse drew 3/3 strokes
+CN-PROOF shot 07_linux_stroke_mouse_drawn.png exit=0
+CN-PROOF stroke check (correct あ): score=100 passed=true count=true order=true direction=true shape=true
+CN-PROOF PASS correct あ by mouse passes with score ≥ 80 (score 100)
+CN-PROOF shot 08_linux_stroke_mouse_correct_result.png exit=0
+CN-PROOF PASS «دوباره» clears the canvas
+CN-PROOF stroke check (wrong あ: reversed order and direction): score=65 passed=false order=false direction=false
+CN-PROOF PASS wrong あ by mouse is not passed and scores lower (score 65)
+CN-PROOF shot 09_linux_stroke_mouse_wrong_result.png exit=0
+CN-PROOF dictionary ready after 1 ms
+dictionary search failed: Invalid argument(s): Illegal argument in isolate message: object is unsendable - Library:'dart:async' Class: _Future@5048458 (see restrictions listed at `SendPort.send()` documentation for more information)
+ <- _opening in Instance of 'DictDb' (from package:crimson_noir/features/dictionary/dict_db.dart)
+ <- Context num_variables: 5 <- Closure: () => ({List<KanjiInfo> kanji, List<({List<EntrySummary> items, String? note, String title})> sections}) (from package:crimson_noir/features/dictionary/dict_db.dart)
+ <- computation in Instance of '_RemoteRunner<({List<KanjiInfo> kanji, List<({List<EntrySummary> items, String? note, String title})> sections})>' (from dart:isolate)
+
+CN-PROOF shot 10_linux_dictionary.png exit=0
+CN-PROOF shot 11_linux_settings.png exit=0
+CN-PROOF voice screen engine test: کار می‌کند ✓ (四国めたん · 37 KB در 1392 ms)
+CN-PROOF shot 12_linux_voice_settings.png exit=0
+CN-PROOF shot 13_linux_packs.png exit=0
+CN-PROOF shot 14_linux_theme_picker.png exit=0
+CN-PROOF mid-animation frame mid_linux_theme_switch.png
+CN-PROOF frames theme_switch_miku: n=10 build avg 69.8 worst 255.6 ms · raster avg 798.6 worst 835.4 ms · over 16.7ms: 10 · dropped@60Hz≈1147
+CN-PROOF shot 15_linux_themes_miku_light.png exit=0
+CN-PROOF frames theme_switch_santoor: n=5 build avg 143.3 worst 232.8 ms · raster avg 804.8 worst 845.4 ms · over 16.7ms: 5 · dropped@60Hz≈626
+CN-PROOF shot 16_linux_themes_santoor_dark.png exit=0
+CN-PROOF frames theme_switch_sunny: n=5 build avg 128.6 worst 198.5 ms · raster avg 803.6 worst 838.8 ms · over 16.7ms: 5 · dropped@60Hz≈623
+CN-PROOF shot 17_linux_themes_sunny_light.png exit=0
+CN-PROOF frames theme_switch_crimson_noir: n=5 build avg 108.4 worst 221.7 ms · raster avg 803.6 worst 830.8 ms · over 16.7ms: 5 · dropped@60Hz≈624
+CN-PROOF shot 18_linux_themes_crimson_noir_dark.png exit=0
+CN-PROOF shot 19_linux_conversation.png exit=0
+CN-PROOF tour done: 19 screens in /__w/crimson-noir/crimson-noir/shots
+CN-PROOF tour checks: all passed
+16:15 +1: (tearDownAll)
+16:15 +1: All tests passed!
