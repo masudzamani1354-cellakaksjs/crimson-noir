@@ -1,0 +1,42 @@
+distro: Debian GNU/Linux 12 (bookworm) · glibc 2.36 · aarch64
+libsecret on the system: 
+tar.gz: every library resolves
+app exit code 0 after 94 s
+  CN-PROOF [0.0s] selftest start: linux Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:19:17 UTC 2026 cpus=4 exe=/tmp/appimage_extracted_09045d07284fe723db649e5c5225f75f/usr/bin/crimson_noir
+  CN-PROOF [1.2s] shot 01_intro_mid.png exit=0
+  CN-PROOF [6.8s] shot 02_update_card.png exit=0
+  CN-PROOF [6.8s] update card shown (server 792486e32d146480d15e1040a99c61c4fc28b44a); put off for this run
+  CN-PROOF [7.1s] shot 03_side_setup.png exit=0
+  CN-PROOF [7.1s] first-run side picker shown; picked the Persian-speaker side
+  CN-PROOF [7.3s] home reached after 7278 ms
+  CN-PROOF [8.8s] frames intro: n=66 build avg 1.2 worst 35.9 ms · raster avg 107.8 worst 585.9 ms · over 16.7ms: 66 · dropped@60Hz≈851
+  CN-PROOF [9.1s] shot 04_home.png exit=0
+  CN-PROOF [9.1s] voicevox shipped=true world=true
+  CN-PROOF [53.2s] voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=1255ms synth=1684ms
+  CN-PROOF [67.3s] mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+  CN-PROOF [67.3s] tinyasr ok: version 10 from /tmp/appimage_extracted_09045d07284fe723db649e5c5225f75f/usr/bin/lib/libtinyasr.so
+  CN-PROOF [68.7s] shot 05_transition_mid.png exit=0
+  CN-PROOF [79.2s] frames transitions: n=46 build avg 3.9 worst 77.5 ms · raster avg 196.1 worst 451.1 ms · over 16.7ms: 46 · dropped@60Hz≈1018
+  CN-PROOF [81.1s] shot 06_stroke_practice.png exit=0
+  CN-PROOF [84.4s] shot 07_theme_switch_mid.png exit=0
+  CN-PROOF [86.2s] shot 08_themes_miku_light.png exit=0
+  CN-PROOF [88.0s] shot 09_themes_santoor_dark.png exit=0
+  CN-PROOF [89.9s] shot 10_themes_sunny_light.png exit=0
+  CN-PROOF [91.7s] shot 11_themes_crimson_noir_dark.png exit=0
+  CN-PROOF [93.2s] frames theme_switch: n=15 build avg 6.2 worst 13.5 ms · raster avg 459.7 worst 486.3 ms · over 16.7ms: 15 · dropped@60Hz≈997
+  CN-PROOF [93.2s] selftest done
+SUMMARY debian-12: glibc=2.36 home=ok voicevox=ok mecari=ok tinyasr=ok
+total 1488
+drwxr-xr-x 2 root root   4096 Dec 31 01:46 .
+drwxr-xr-x 3 root root   4096 Dec 31 01:44 ..
+-rw-r--r-- 1 root root   5889 Dec 31 01:44 01_intro_mid.png
+-rw-r--r-- 1 root root 105574 Dec 31 01:44 02_update_card.png
+-rw-r--r-- 1 root root 126136 Dec 31 01:44 03_side_setup.png
+-rw-r--r-- 1 root root 177493 Dec 31 01:44 04_home.png
+-rw-r--r-- 1 root root  42698 Dec 31 01:45 05_transition_mid.png
+-rw-r--r-- 1 root root  70863 Dec 31 01:46 06_stroke_practice.png
+-rw-r--r-- 1 root root 191948 Dec 31 01:46 07_theme_switch_mid.png
+-rw-r--r-- 1 root root 191405 Dec 31 01:46 08_themes_miku_light.png
+-rw-r--r-- 1 root root 192731 Dec 31 01:46 09_themes_santoor_dark.png
+-rw-r--r-- 1 root root 199103 Dec 31 01:46 10_themes_sunny_light.png
+-rw-r--r-- 1 root root 189014 Dec 31 01:46 11_themes_crimson_noir_dark.png
