@@ -1,0 +1,8 @@
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+2026-12-31T07:55:38.950256+00:00  INFO voicevox_core::synthesizer: 検出されたGPU (DirectMLにはGPU 0が使われます):
+2026-12-31T07:55:38.951181+00:00  INFO voicevox_core::synthesizer:   GPU 0: "Microsoft Basic Render Driver" (0 B)
+2026-12-31T07:55:38.951326+00:00  INFO voicevox_core::synthesizer:   GPU 1: "Microsoft Basic Render Driver" (0 B)
+2026-12-31T07:55:38.951429+00:00  INFO voicevox_core::synthesizer: GPUをテストします:
+2026-12-31T07:55:38.951578+00:00  INFO voicevox_core::synthesizer:   * CUDA (device_id=0): 現在ロードされているONNX Runtimeでは利用できません
+2026-12-31T07:55:38.951766+00:00  INFO voicevox_core::synthesizer:   * DirectML (device_id=0): 現在ロードされているONNX Runtimeでは利用できません
+2026-12-31T07:55:38.951859+00:00  INFO voicevox_core::synthesizer: CPUを利用します

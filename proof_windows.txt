@@ -1,0 +1,55 @@
+CN-PROOF os=windows "Windows Server 2025 Datacenter" 10.0 (Build 26100) cpus=4 token=false
+CN-PROOF voicevox shipped=true world=true
+CN-PROOF voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=2246ms synth=1034ms
+CN-PROOF mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+CN-PROOF mid-animation frame mid_windows_intro.png
+CN-PROOF intro left after 3007 ms
+CN-PROOF frames intro: n=114 build avg 8.3 worst 332.2 ms · raster avg 26.0 worst 78.3 ms · over 16.7ms: 65 · dropped@60Hz≈397
+CN-PROOF shot 01_windows_home.png exit=0
+CN-PROOF translator input now: the tour text
+CN-PROOF shot 02_windows_translator_fa_to_ja.png exit=0
+CN-PROOF translator input now: the tour text
+CN-PROOF shot 03_windows_translator_ja_to_fa.png exit=0
+CN-PROOF mid-animation frame mid_windows_page_transition.png
+CN-PROOF frames transition_to_academy: n=46 build avg 3.5 worst 85.1 ms · raster avg 20.1 worst 84.6 ms · over 16.7ms: 20 · dropped@60Hz≈102
+CN-PROOF shot 04_windows_academy.png exit=0
+CN-PROOF frames transition_to_hiragana: n=60 build avg 8.7 worst 169.1 ms · raster avg 33.3 worst 71.2 ms · over 16.7ms: 57 · dropped@60Hz≈228
+CN-PROOF shot 05_windows_academy_hiragana.png exit=0
+CN-PROOF frames transition_to_practice: n=33 build avg 10.7 worst 229.2 ms · raster avg 14.2 worst 39.1 ms · over 16.7ms: 12 · dropped@60Hz≈69
+CN-PROOF stroke practice あ: template 3 strokes
+CN-PROOF shot 06_windows_stroke_practice.png exit=0
+CN-PROOF PASS mouse hover over the canvas shows the precise cursor (got SystemMouseCursor(precise))
+CN-PROOF PASS hover draws nothing
+CN-PROOF mid-animation frame mid_windows_stroke_demo.png
+CN-PROOF frames stroke_demo: n=110 build avg 4.4 worst 28.2 ms · raster avg 28.5 worst 57.8 ms · over 16.7ms: 81 · dropped@60Hz≈301
+CN-PROOF PASS right-click drag draws no stroke
+CN-PROOF PASS scroll wheel over the canvas draws no stroke
+CN-PROOF frames mouse_drag: n=451 build avg 0.9 worst 23.2 ms · raster avg 22.8 worst 60.8 ms · over 16.7ms: 404 · dropped@60Hz≈778
+CN-PROOF PASS mouse drew 3/3 strokes
+CN-PROOF shot 07_windows_stroke_mouse_drawn.png exit=0
+CN-PROOF stroke check (correct あ): score=100 passed=true count=true order=true direction=true shape=true
+CN-PROOF PASS correct あ by mouse passes with score ≥ 80 (score 100)
+CN-PROOF shot 08_windows_stroke_mouse_correct_result.png exit=0
+CN-PROOF PASS «دوباره» clears the canvas
+CN-PROOF stroke check (wrong あ: reversed order and direction): score=65 passed=false order=false direction=false
+CN-PROOF PASS wrong あ by mouse is not passed and scores lower (score 65)
+CN-PROOF shot 09_windows_stroke_mouse_wrong_result.png exit=0
+CN-PROOF dictionary ready after 0 ms
+CN-PROOF shot 10_windows_dictionary.png exit=0
+CN-PROOF shot 11_windows_settings.png exit=0
+CN-PROOF voice screen engine test: کار می‌کند ✓ (四国めたん · 37 KB در 742 ms)
+CN-PROOF shot 12_windows_voice_settings.png exit=0
+CN-PROOF shot 13_windows_packs.png exit=0
+CN-PROOF shot 14_windows_theme_picker.png exit=0
+CN-PROOF mid-animation frame mid_windows_theme_switch.png
+CN-PROOF frames theme_switch_miku: n=74 build avg 8.2 worst 129.8 ms · raster avg 43.0 worst 64.8 ms · over 16.7ms: 72 · dropped@60Hz≈382
+CN-PROOF shot 15_windows_themes_miku_light.png exit=0
+CN-PROOF frames theme_switch_santoor: n=55 build avg 10.3 worst 119.4 ms · raster avg 43.0 worst 68.0 ms · over 16.7ms: 53 · dropped@60Hz≈296
+CN-PROOF shot 16_windows_themes_santoor_dark.png exit=0
+CN-PROOF frames theme_switch_sunny: n=30 build avg 15.2 worst 79.0 ms · raster avg 11.6 worst 69.3 ms · over 16.7ms: 9 · dropped@60Hz≈67
+CN-PROOF shot 17_windows_themes_sunny_light.png exit=0
+CN-PROOF frames theme_switch_crimson_noir: n=30 build avg 16.6 worst 83.0 ms · raster avg 13.2 worst 69.3 ms · over 16.7ms: 10 · dropped@60Hz≈76
+CN-PROOF shot 18_windows_themes_crimson_noir_dark.png exit=0
+CN-PROOF shot 19_windows_conversation.png exit=0
+CN-PROOF tour done: 19 screens in D:\a\crimson-noir\crimson-noir/shots
+CN-PROOF tour checks: all passed

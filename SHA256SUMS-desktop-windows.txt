@@ -1,0 +1,2 @@
+df7e21d58cd86bef015f0649b139190b56af252e877b25e3640773402507d6c9 *crimson-noir-windows-x64-setup.exe
+ce1214543e1739f0d49891700e9a9faab9d69bde27eae6f28db2f055d68a5457 *crimson-noir-windows-x64.zip

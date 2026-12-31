@@ -1,0 +1,22 @@
+CN-PROOF [0.0s] selftest start: windows "Windows Server 2025 Datacenter" 10.0 (Build 26100) cpus=4 exe=D:\a\crimson-noir\crimson-noir\app\build\windows\x64\runner\Release\crimson_noir.exe
+CN-PROOF [4.4s] shot 01_intro_mid.png exit=0
+CN-PROOF [4.4s] shot 02_update_card.png exit=0
+CN-PROOF [4.4s] update card shown (server 3b85d863d6d24dfab165881a8610eec65ab25303); put off for this run
+CN-PROOF [4.8s] shot 03_side_setup.png exit=0
+CN-PROOF [4.8s] first-run side picker shown; picked the Persian-speaker side
+CN-PROOF [5.0s] home reached after 5017 ms
+CN-PROOF [6.5s] frames intro: n=226 build avg 0.8 worst 26.6 ms · raster avg 9.3 worst 84.8 ms · over 16.7ms: 49 · dropped@60Hz≈141
+CN-PROOF [7.2s] shot 04_home.png exit=0
+CN-PROOF [7.2s] voicevox shipped=true world=true
+CN-PROOF [18.1s] voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=3195ms synth=965ms
+CN-PROOF [19.3s] mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+CN-PROOF [21.4s] shot 05_transition_mid.png exit=0
+CN-PROOF [31.9s] frames transitions: n=322 build avg 0.8 worst 22.7 ms · raster avg 31.8 worst 105.0 ms · over 16.7ms: 283 · dropped@60Hz≈955
+CN-PROOF [34.0s] shot 06_stroke_practice.png exit=0
+CN-PROOF [37.7s] shot 07_theme_switch_mid.png exit=0
+CN-PROOF [40.0s] shot 08_themes_miku_light.png exit=0
+CN-PROOF [42.4s] shot 09_themes_santoor_dark.png exit=0
+CN-PROOF [44.8s] shot 10_themes_sunny_light.png exit=0
+CN-PROOF [46.6s] shot 11_themes_crimson_noir_dark.png exit=0
+CN-PROOF [48.1s] frames theme_switch: n=178 build avg 2.0 worst 14.2 ms · raster avg 55.5 worst 124.8 ms · over 16.7ms: 178 · dropped@60Hz≈1033
+CN-PROOF [48.1s] selftest done
