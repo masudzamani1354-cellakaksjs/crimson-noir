@@ -17,6 +17,7 @@ User: «این صداهای فارسی رو کلا پاک کن، خیلی مزخ
 - Instead, on the ja side (Japanese learners of Persian), wherever Persian is shown for learning (and next to its romanization), add short-vowel marks (fatha َ kasra ِ damma ُ) where needed so the reading is unambiguous. Only from a recorded source (dictionary with vocalization / hand-reviewed); never guess — if unsure, leave unmarked. Toggle in settings is fine.
 - ALSO (user 13:02): teach the Japanese learner how to read these marks, explained in romaji (and Japanese): a short lesson + a small help tip («?» next to marked words) on the ja side, e.g. َ = a (ba / بَ), ِ = e (be / بِ), ُ = o (bo / بُ), plus ا/آ = ā, و = u/ū, ی = i/ī. Show on first use; reachable anytime. Use standard Persian romanization; no guessing.
 - Update tests, release notes (fa+ja), ship as build 40, then update this file.
+- LATER (user 13:04): a «پشتیبانی / サポート» (Support) section. DO NOT build it yet. After ALL other to-do items (§0 and §11) are finished and verified, tell the user (in Persian, short): «همه‌ی کارها تموم شد، آماده‌ام بخش پشتیبانی رو بسازم — بگو چی می‌خوای» and WAIT for his spec.
 
 ## 1. What it is
 Crimson Noir: Japanese <-> Persian translator + learning app.
