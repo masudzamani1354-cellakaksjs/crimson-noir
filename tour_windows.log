@@ -1,0 +1,64 @@
+00:00 +0: loading D:/a/crimson-noir/crimson-noir/app/integration_test/desktop_tour_test.dart
+Building Windows application...                                   145.8s
+√ Built build\windows\arm64\runner\Debug\crimson_noir.exe
+00:00 +0: desktop tour
+CN-PROOF os=windows "Windows 10 Enterprise" 10.0 (Build 26200) cpus=4 token=false
+CN-PROOF voicevox shipped=false world=true
+CN-PROOF mid-animation frame mid_windows_intro.png
+CN-PROOF intro left after 3007 ms
+CN-PROOF frames intro: n=73 build avg 16.0 worst 673.6 ms · raster avg 31.4 worst 117.1 ms · over 16.7ms: 51 · dropped@60Hz≈362
+CN-PROOF shot 01_windows_home.png exit=0
+CN-PROOF translator input now: the tour text
+CN-PROOF shot 02_windows_translator_fa_to_ja.png exit=0
+CN-PROOF translator input now: the tour text
+CN-PROOF shot 03_windows_translator_ja_to_fa.png exit=0
+CN-PROOF mid-animation frame mid_windows_page_transition.png
+CN-PROOF frames transition_to_academy: n=38 build avg 6.3 worst 189.5 ms · raster avg 24.9 worst 164.5 ms · over 16.7ms: 13 · dropped@60Hz≈122
+CN-PROOF shot 04_windows_academy.png exit=0
+CN-PROOF frames transition_to_hiragana: n=38 build avg 24.6 worst 464.0 ms · raster avg 44.6 worst 82.6 ms · over 16.7ms: 34 · dropped@60Hz≈278
+CN-PROOF shot 05_windows_academy_hiragana.png exit=0
+CN-PROOF frames transition_to_practice: n=29 build avg 18.7 worst 344.0 ms · raster avg 15.6 worst 61.4 ms · over 16.7ms: 9 · dropped@60Hz≈93
+CN-PROOF stroke practice あ: template 3 strokes
+CN-PROOF shot 06_windows_stroke_practice.png exit=0
+CN-PROOF PASS mouse hover over the canvas shows the precise cursor (got SystemMouseCursor(precise))
+CN-PROOF PASS hover draws nothing
+CN-PROOF mid-animation frame mid_windows_stroke_demo.png
+CN-PROOF frames stroke_demo: n=82 build avg 5.1 worst 47.6 ms · raster avg 39.4 worst 93.9 ms · over 16.7ms: 55 · dropped@60Hz≈344
+CN-PROOF PASS right-click drag draws no stroke
+CN-PROOF PASS scroll wheel over the canvas draws no stroke
+CN-PROOF frames mouse_drag: n=387 build avg 1.0 worst 25.8 ms · raster avg 39.1 worst 58.9 ms · over 16.7ms: 380 · dropped@60Hz≈1473
+CN-PROOF PASS mouse drew 3/3 strokes
+CN-PROOF shot 07_windows_stroke_mouse_drawn.png exit=0
+CN-PROOF stroke check (correct あ): score=100 passed=true count=true order=true direction=true shape=true
+CN-PROOF PASS correct あ by mouse passes with score ≥ 80 (score 100)
+CN-PROOF shot 08_windows_stroke_mouse_correct_result.png exit=0
+CN-PROOF PASS «دوباره» clears the canvas
+CN-PROOF stroke check (wrong あ: reversed order and direction): score=65 passed=false order=false direction=false
+CN-PROOF PASS wrong あ by mouse is not passed and scores lower (score 65)
+CN-PROOF shot 09_windows_stroke_mouse_wrong_result.png exit=0
+CN-PROOF dictionary ready after 1 ms
+dictionary search failed: Invalid argument(s): Illegal argument in isolate message: object is unsendable - Library:'dart:async' Class: _Future@5048458 (see restrictions listed at `SendPort.send()` documentation for more information)
+ <- _opening in Instance of 'DictDb' (from package:crimson_noir/features/dictionary/dict_db.dart)
+ <- Context num_variables: 5 <- Closure: () => ({List<KanjiInfo> kanji, List<({List<EntrySummary> items, String? note, String title})> sections}) (from package:crimson_noir/features/dictionary/dict_db.dart)
+ <- computation in Instance of '_RemoteRunner<({List<KanjiInfo> kanji, List<({List<EntrySummary> items, String? note, String title})> sections})>' (from dart:isolate)
+
+CN-PROOF shot 10_windows_dictionary.png exit=0
+CN-PROOF shot 11_windows_settings.png exit=0
+CN-PROOF voice screen: no engine test button (engine not shipped in this build)
+CN-PROOF shot 12_windows_voice_settings.png exit=0
+CN-PROOF shot 13_windows_packs.png exit=0
+CN-PROOF shot 14_windows_theme_picker.png exit=0
+CN-PROOF mid-animation frame mid_windows_theme_switch.png
+CN-PROOF frames theme_switch_miku: n=50 build avg 16.1 worst 202.8 ms · raster avg 58.1 worst 100.8 ms · over 16.7ms: 49 · dropped@60Hz≈391
+CN-PROOF shot 15_windows_themes_miku_light.png exit=0
+CN-PROOF frames theme_switch_santoor: n=27 build avg 28.3 worst 188.2 ms · raster avg 25.0 worst 77.3 ms · over 16.7ms: 13 · dropped@60Hz≈139
+CN-PROOF shot 16_windows_themes_santoor_dark.png exit=0
+CN-PROOF frames theme_switch_sunny: n=26 build avg 23.9 worst 124.5 ms · raster avg 18.8 worst 93.8 ms · over 16.7ms: 11 · dropped@60Hz≈103
+CN-PROOF shot 17_windows_themes_sunny_light.png exit=0
+CN-PROOF frames theme_switch_crimson_noir: n=26 build avg 23.8 worst 130.1 ms · raster avg 17.6 worst 77.9 ms · over 16.7ms: 12 · dropped@60Hz≈98
+CN-PROOF shot 18_windows_themes_crimson_noir_dark.png exit=0
+CN-PROOF shot 19_windows_conversation.png exit=0
+CN-PROOF tour done: 19 screens in D:\a\crimson-noir\crimson-noir/shots
+CN-PROOF tour checks: all passed
+11:24 +1: (tearDownAll)
+11:24 +1: All tests passed!

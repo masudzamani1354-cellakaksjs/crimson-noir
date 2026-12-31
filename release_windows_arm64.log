@@ -1,0 +1,22 @@
+SpeechToTextWindowsPlugin created
+CN-PROOF [0.0s] selftest start: windows "Windows 10 Enterprise" 10.0 (Build 26200) cpus=4 exe=D:\a\crimson-noir\crimson-noir\app\build\windows\arm64\runner\Release\crimson_noir.exe
+CN-PROOF [5.0s] shot 02_update_card.png exit=0
+CN-PROOF [5.0s] update card shown (server 3b85d863d6d24dfab165881a8610eec65ab25303); put off for this run
+CN-PROOF [5.0s] shot 01_intro_mid.png exit=0
+CN-PROOF [5.6s] shot 03_side_setup.png exit=0
+CN-PROOF [5.6s] first-run side picker shown; picked the Persian-speaker side
+CN-PROOF [5.8s] home reached after 5781 ms
+CN-PROOF [7.3s] frames intro: n=191 build avg 1.1 worst 36.8 ms · raster avg 23.3 worst 170.7 ms · over 16.7ms: 125 · dropped@60Hz≈387
+CN-PROOF [7.9s] shot 04_home.png exit=0
+CN-PROOF [7.9s] voicevox shipped=false world=true
+CN-PROOF [9.4s] mecari shipped=false analysis=null
+CN-PROOF [11.4s] shot 05_transition_mid.png exit=0
+CN-PROOF [21.9s] frames transitions: n=210 build avg 1.2 worst 39.3 ms · raster avg 48.0 worst 244.7 ms · over 16.7ms: 192 · dropped@60Hz≈1006
+CN-PROOF [24.2s] shot 06_stroke_practice.png exit=0
+CN-PROOF [27.9s] shot 07_theme_switch_mid.png exit=0
+CN-PROOF [30.1s] shot 08_themes_miku_light.png exit=0
+CN-PROOF [32.3s] shot 09_themes_santoor_dark.png exit=0
+CN-PROOF [34.6s] shot 10_themes_sunny_light.png exit=0
+CN-PROOF [36.8s] shot 11_themes_crimson_noir_dark.png exit=0
+CN-PROOF [38.3s] frames theme_switch: n=113 build avg 2.8 worst 27.9 ms · raster avg 88.1 worst 296.9 ms · over 16.7ms: 113 · dropped@60Hz≈1091
+CN-PROOF [38.3s] selftest done
