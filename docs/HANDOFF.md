@@ -21,6 +21,7 @@ User: «این صداهای فارسی رو کلا پاک کن، خیلی مزخ
   - fa side (Iranians learning Japanese): complete Japanese grammar course as needed (particles, verb forms, keigo, conditionals, counters, etc.).
   - ja side (Japanese learning Persian): complete Persian grammar (ezafe, verb tenses, pronoun suffixes, را, word order) + Persian literary devices (آرایه‌های ادبی: تشخیص/جان‌بخشی، تشبیه، استعاره، کنایه، مراعات‌نظیر، جناس، تضاد، اغراق...) with examples from real sourced poetry/prose.
   - Also teach Japanese literary/rhetorical devices (擬人法, 比喩, 掛詞, 枕詞, 体言止め, 倒置法, オノマトペ) to Iranians.
+  - User 13:06: MANY lessons, accurate, easy to understand (aim: every grammar point covered, not a sampler).
   - Explanations short and plain; each topic: rule → 3 sourced examples → small quiz. No machine translation, sources recorded.
   - Proposed by Hark, ASK USER before building: (1) daily 5-minute grammar card + spaced-repetition review of mistakes; (2) "find the device" game on real poems/haiku; (3) side-by-side Hafez/Sa'di vs. Bashō comparison lesson; (4) grammar checker in translator that names the rule behind a correction; (5) level test that places the learner.
 - LATER (user 13:04): a «پشتیبانی / サポート» (Support) section. DO NOT build it yet. After ALL other to-do items (§0 and §11) are finished and verified, tell the user (in Persian, short): «همه‌ی کارها تموم شد، آماده‌ام بخش پشتیبانی رو بسازم — بگو چی می‌خوای» and WAIT for his spec.
