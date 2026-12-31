@@ -1,0 +1,4 @@
+12-31 07:58:04.951  7095  7095 I flutter : CN-PERF-META {"os":"android","os_version":"sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys","cpus":3,"mode":"profile","label":"127c8fe9e6de4683153ccfbddb679fcc8bc1948b"}
+12-31 07:58:12.806  7095  7095 I flutter : CN-PERF-STEP home_idle at 7s
+12-31 07:58:15.058  7095  7095 I flutter : CN-PERF-STEP home_scroll at 10s
+12-31 07:58:21.850  7095  7095 I flutter : CN-PERF-STEP tab_switches at 16s
