@@ -2,7 +2,7 @@
 
 خلاصه برای مسعود: این فایل همه‌چیزیه که یه دستیار یا حساب دیگه لازم داره تا کار کریمسون نوآر رو بدون پرسیدن ادامه بده. بخش ۱۰ فهرست کامل همه‌ی درخواست‌هاییه که تو چت گفتی، با وضعیت هرکدوم (انجام شده، نصفه، انجام نشده، در حال انجام، کنار گذاشته شده). بخش ۱۱ چیزهاییه که قول داده شد ولی هنوز انجام نشده. به دستیار جدید بگو: «این فایل رو کامل بخون و طبق قانون‌هاش ادامه بده.» توکن و رمز داخلش نیست؛ اون‌ها رو خودت بهش می‌دی.
 
-Updated: 2026-12-31 01:00 (Tehran, UTC+03:30). Keep this file current: docs/HANDOFF.md in the repo.
+Updated: 2026-12-31 05:30 (Tehran, UTC+03:30). Keep this file current: docs/HANDOFF.md in the repo.
 
 ## 1. What it is
 Crimson Noir: Japanese <-> Persian translator + learning app.
@@ -54,27 +54,28 @@ Crimson Noir: Japanese <-> Persian translator + learning app.
 - In-app updater: `/v1/app/latest`, `/v1/app/apk/<abi>`, `/v1/app/file/<desktop name>` (streams Release asset with Range, GitHub is blocked in Iran), cached in KV `appupd:*`.
 - Cloudflare KV free tier: daily ops alert hit 50% once (12-29); watch it.
 
-## 6. Current state (2026-12-31 01:00)
-- main 057c646 (= ad2ae76 build 35 v1.1.x + docs). Build 35 delivered via in-app updater. Build 34 (4e40ac6, 2026-12-30 04:20) was the last manual APK install.
-- Backend 1.7.6 live (updater, ASR model proxy, Edge word timings).
-- Content: Japanese course 118 lessons (N5-N1), Persian course 103 (A1-C2), every lesson has a conversation; encyclopedia 688 articles; cooking fa side 104 dishes + 104 sweets (208 photos), ja side 100 dishes + 82 sweets (120 photos; 17 Iranian dish photos missing); laws fa side 125 Japan entries, ja side 89 Iran entries; slang/kinaye/proverbs about 10,681 entries both sides; dictionary Persian glosses 43,109 / 219,574 (all 23,231 core); dialects (Azeri, Kurdish, Gilaki, Mazandarani, Okinawan, Kansai; Luri/Kermani/Isfahani no source yet).
-- Features: translator (uncensored, Gemini model chain, fidelity check), manga mode, academy (kana/kanji with stroke order, audio on every character, strict shape check), «جمله‌ی خودم», dictionary, history, favorites, reports, 18 themes; conversation «مکالمه» unlimited; academy metro map, 27 exercise types, games, daily quest, error notebook, dual SRS, habits, culture capsule; course with sequential unlock, learn -> practice -> exam 70% -> real task; AI tab «هوش مصنوعی» with chat history, voice, allow-listed buttons; pronunciation lab; notifications; global mini-player + voice styles; natural Persian voice (sentence-level) + word karaoke; Split Translation, Furigana/Harakat tool, Deep Meaning, flashcards, Tone Lab, Sentence DNA; culture bridge, beliefs, cooking, laws, encyclopedia as separate tiles; Mecari readings; Irodori Japanese emotional clips; VOICEVOX voices; Linux offline mic (TinyASR); in-app forced updater; Windows + Linux builds.
+## 6. Current state (2026-12-31 05:30)
+- main 3b85d86 = build 38 (v1.1.0), delivered by the in-app updater (Release `latest`, app-version.json, `/v1/app/latest`). Build 37 (792486e) was the first build with all 12-31 work; build 38 adds the final QA fixes. Build 34 (4e40ac6) was the last manual APK install.
+- Backend 1.7.7 live (version cdf7c90a): /v1/assistant a5 streaming (SSE) + AI memory notes; never deploy a backend source older than 1.7.7.
+- 12-31 work now in main: AI tab streaming answers + typing/cursor motion + AI memory «حافظه»/「メモリー」 (local, editable, on/off) + gapless live reader; Iranian Persian voice by default (Edge Dilara online, Piper Haaniye offline; no more Afghan-sounding voice); Sentence DNA sheet everywhere (translator, «جمله‌ی خودم», lessons, conversations, dictionary, slang/proverbs, AI lines) + ja-side 「じぶんの文」; first-run tour «راهنمای شروع»/「はじめてガイド」 (also from Settings); «ادبی»/「ことわざと文学」 tab with usage rules; Reports screen link to change the side; notifications for every section; motion system; idle screens ask for no frames (decorative loops rest, Home ink drift rests after 12 s); content: course ja v5 / fa v6, encyclopedia 1097 articles, laws 181/130, ja-side sweets 100, cooking photos ja 132/200.
+- Content as before otherwise (section 6 of the 12-31 01:00 version): courses 118 ja / 103 fa lessons, slang/kinaye/proverbs ~10,681, dictionary Persian glosses 43,109.
+- CI: branch-check green on the main tip; final QA sweep run 52871458182 (32 shards, every route both sides, dark/light, A17 + small phone) done, its real findings fixed in build 38 (see section 7).
+- Perf (CI): the tour now records `app_frames` (frames the app itself asks for). Idle screens on Windows and Linux: 0 app frames in 2 s (Linux my-sentence 3). The old "60+ frames on idle screens" were the live test binding redrawing by itself, not the app. Android perf emulator still dies mid-tour at a random screen (20 s / 103 s / 154 s): the emulator process vanishes (console port refused), app alive and not killed, no OOM, host 9.6 GB free - a CI emulator problem, not an app crash. Android budget file still not written.
 
-## 7. In flight when this was written (dispatched 2026-12-31 00:40 from ad2ae76; branches were NOT yet on GitHub at 01:00 - check `git ls-remote` / worktrees under /workspace/work/cn-*)
-- wip/ai-tab-1231: AI tab streaming answers, AI memory (local, editable, on/off), animations, gapless AI voice; backend 1.7.7.
-- wip/fa-voice-1231: user says Persian voice sounds Afghan/unclear -> find what really plays, make a real Iranian (Tehrani) voice default everywhere, fix choppy playback; samples in work/fa-voice-samples; backend 1.7.8. Candidate offline engine: tiny-ava (mallahyari/tiny-ava, Apache-2.0 code, CC BY 4.0 weights, Mana voice = real Persian female) - offered to the user 12-30, not integrated.
-- wip/dna-1231: Sentence DNA reusable in translator, «جمله‌ی خودم», lessons, dictionary, etc. (copy a DNA result into other sections).
-- wip/content-1231: more lesson stages/teaching, articles, encyclopedia -> 1000+, more laws, Iranian sweets, missing photos.
-- wip/polish-1231: app-wide motion system + no lag, notifications in every section, zero errors/warnings, leftover QA findings.
-- Then: merge all into main, release notes, build, verify /v1/app/latest, full QA sweep (every screen both sides, dark/light, A17 + small phone; workflow qa-sweep.yml).
-- If any of these branches never reached GitHub, redo that item from the description above.
+## 7. In flight at 12-31 01:00 - all DONE and merged (main 3b85d86)
+- wip/ai-tab-1231 (streaming, memory, motion, gapless voice; backend 1.7.7) - merged.
+- wip/fa-voice-1231 (Iranian voice default, gapless prefetch; sample work/sample-iranian-voice.mp3) - merged. tiny-ava (Mana voice) still only a candidate if the user is not satisfied.
+- wip/dna-1231 (DNA reuse) - merged. wip/content-1231 (394032a) - merged. wip/polish-1231 (motion, notifications, tour, «ادبی», Reports side link, zero analyzer warnings) - merged.
+- Integration wip/integrate-1231: idle-frame fix (loopFew, InkBackground.activeFor, idle_frames_test), AI-tab scroll-to-end fix, release notes fa+ja.
+- Final QA sweep fixes (build 38): disabled buttons no longer dark-on-dark (smart review «مرور آزمونی»/「テストの復習」, mistakes notebook, write-quiz 「採点」, pronunciation lab); conversation "ScrollController attached to multiple scroll views" when switching layout; ja-side buttons はい instead of English "OK" (conversation, AI mic, settings, time picker); Persian letter grid overflow on small phones; course-extras ripple. Left (heuristic, not bugs): contrast flags on text behind the translucent nav bar, "dead" taps on already-selected chips («همه», «عادی», current theme), Japanese grammar titles on the fa side and Persian quotes on the ja side (content, intended), duplicate-icon counts on lists.
+- Next: tutorial videos fa + ja (item 124, approved), then section 11.
 
 ## 8. Open items / known gaps
-- 17 Iranian dish photos missing (no exact-dish free photo found).
+- 26 Iranian dishes (ja side cooking) still without a photo (no exact-dish free photo found); ja photos 132/200.
 - Not tested on a real phone: voice naturalness, karaoke lag, updater install flow, real Gemini answers, 7-hour soak on the phone.
-- Remaining heuristic QA findings in ci/qa-*/findings.json (low-contrast locked «تمرین ۳», theme «عادی» chip dead, duplicate settings icon).
+- Remaining heuristic QA findings in ci/qa-*/findings.json (run 52871458182): text behind the translucent nav bar, already-selected chips counted as dead taps, duplicate icons on lists - checked, not bugs.
 - Mecari models: app pins models-20261223; models-20261226 (better readings) exists - not updated.
-- Android perf budget file (tools/perf/budget_android.json) never written; openSUSE desktop smoke failed (mirror).
+- Android perf budget file (tools/perf/budget_android.json) never written (the CI emulator dies mid-tour, not the app); openSUSE desktop smoke failed (mirror).
 - See section 11 for promised-but-not-done features.
 - GitHub: account must enable 2FA before 2027-02-09 (owner's job).
 - Security: on 2026-12-25 the user typed an email password in the chat; advise him to change it.
@@ -117,7 +118,7 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 27. DONE - Tone Lab must show an exact translation for each tone (12-29 «ازمایشگاه لحن چرا ترجمه دقیق نداره»). 36ed925.
 28. DONE - Sentence DNA: full breakdown (particles, verb, irony, feeling, hidden meaning), both languages (12-27). Merged.
 29. PARTIAL - Sentence DNA incomplete: "where is the word sex", every piece needs audio (12-29 «کلمه سکس کجاست تو دی ان ای؟ بقیش چرا مکالمه ندارن»). Per-piece meaning + audio done (36ed925); the specific "sex" word case unverified.
-30. IN FLIGHT - Copy/reuse Sentence DNA in other sections (my sentence, normal translator, lessons) (12-31 «دی ان ای جمله رو کپی کن و تو بخش های مختلف... استفاده کن»). wip/dna-1231.
+30. DONE - Copy/reuse Sentence DNA in other sections (my sentence, normal translator, lessons) (12-31 «دی ان ای جمله رو کپی کن و تو بخش های مختلف... استفاده کن»). Shared DNA sheet in translator, «جمله‌ی خودم», lessons, conversations, exercise feedback, dictionary, slang/proverbs, AI lines + ja-side 「じぶんの文」 (56d06ec, main build 37).
 31. NOT DONE - Musical translation «ترجمه موزیکال», ja<->fa, keeps lyrical/colloquial register and rhythm, with attractive animations and audio playback; must not drop repeated words (12-26 «همه چی ارومه من چقدر خوشبختم» stays colloquial; «مستیم مست» repetition bug; «اپشن صوتی هم باشه»; «تاکیدی روی فارسی هم»). Only a chat demo was given; no musical mode exists in the app (grep: none). Design notes: rhythm from the user's own text (syllables/morae), no song database, optional hum/record for tempo.
 32. DONE - Persian-side dictionary/vocabulary should show Persian, not English (12-27 «انگلیسیه چرا... فارسیش کو؟»). dict-fa Persian glosses (43,109). Rule: Persian first, English beside it (12-27 «اول فارسی بعد بغلش انگلیسی»).
 33. DONE - Tap a word in conversation to see the dictionary (part of 12-27/28 integrate work). Merged.
@@ -142,13 +143,13 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 50. DONE - Persian voice, with emotion if real, free and unlimited (12-27 «برای زبان فارسی هم صوت بزار... با حالت», «رایگان باشه و بینهایت»). Edge Dilara/Farid + Piper; Gemini emotion optional.
 51. PARTIAL - Persian voices collected from many sources, zero errors (12-26 «از منابع مختلف جمع اوری کنه خطا ها صفر درصد»). Edge + Piper + Gemini; quality still disputed (see 53).
 52. DONE - Persian voice completely wrong/garbled (12-29 «صدای فارسی کاملا غلط... چرت و پرت»). Cause: Piper Amir default; fixed defaults (7737fb0).
-53. IN FLIGHT - Persian voice truly natural, not robotic; sounds Afghan / unclear; put a proper Iranian voice (12-29 «واقعا درستش کن یعنی رباتی هم نشه»; 12-31 «اینایی که میدی افغانین»). Sentence-level natural voice done (bf72953) but user still unhappy; wip/fa-voice-1231.
+53. DONE (user to confirm) - Persian voice truly natural, not robotic; sounds Afghan / unclear; put a proper Iranian voice (12-29 «واقعا درستش کن یعنی رباتی هم نشه»; 12-31 «اینایی که میدی افغانین»). Iranian voice is now the default: Edge Dilara online, Piper Haaniye offline (the «استفاده کن» switch had sent all Persian to Piper); gapless prefetch. Sample work/sample-iranian-voice.mp3. If he still dislikes it: tiny-ava (Mana).
 54. DONE - ja side: Persian voices first, then Japanese (12-29 «ایکون های صدای ایرانی اول بیاد بالا»). 7737fb0.
 55. DONE - Control audio everywhere (12-29 «این صدا رو همه جا بشه کنترل کرد»). Global mini-player (app-rest).
 56. DONE - Change voice mode/style from there (12-29 «بشه حالت صدا را تغییر داد»). Mini-player styles.
 57. PARTIAL - Highlight the words being read in conversation; highlight lags (12-29 «کلمات زیرش معلوم نمیشن», «عقب می افته»). Karaoke synced to audio position + Edge word timings (36ed925, 1.7.6). Lag untested on phone.
 58. DONE - Downloaded items must be usable immediately (12-29 «این چیز هایی که دانلود میکنم... استفاده نتونستم»). 6da20b4.
-59. IN FLIGHT - AI voice slow and choppy (12-31 «صوت هوش مصنوعی کنده و تیکه تیکه»). wip/ai-tab-1231 gapless playback.
+59. DONE (user to confirm) - AI voice slow and choppy (12-31 «صوت هوش مصنوعی کنده و تیکه تیکه»). Gapless live reader: first sentence alone, then batches ≤3 sentences/260 chars, next batch prefetched (build 37).
 
 ### D. Academy (kana, kanji, writing, own sentence)
 60. DONE - Easy writing check accepted scribbles; make shape strict (not stroke order) (12-25 «خطخطی کنم قبول میکنه... تو درست نویسیش»). Strict kana shape check.
@@ -162,7 +163,7 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 
 ### E. Reverse mode (Japanese speakers learning Persian) and sides
 68. DONE - Reverse mode: everything built for Japanese also for Persian learners (writing, grammar, translator, dialogues, voice styles), uncensored, same theme (12-26 «این کار رو کامل برعکس... انجام میدی»; 12-26 «هر چیزی که برای ژاپنی کار کردی همونم برای فارسی»; 12-27 «رک بگم هر چی برای ژاپنی کار کردی برای فارسی هم میکنی»). ja side built; PARITY.md. Ongoing rule.
-69. PARTIAL - First launch asks (in Japanese, English, Persian) which direction; changeable later in Settings or Reports (12-26 «برای اول کار کاربر انتخاب کنه... تو قسمت تنظیمات یا گزارش تغییرش بده»). First-run picker + Settings «زبان من» done; no link from the Reports screen (grep: none).
+69. DONE - First launch asks (in Japanese, English, Persian) which direction; changeable later in Settings or Reports (12-26 «برای اول کار کاربر انتخاب کنه... تو قسمت تنظیمات یا گزارش تغییرش بده»). First-run picker + Settings «زبان من» + Reports screen link «زبان من / わたしの言葉» (polish-1231, build 37).
 70. DONE - Accurate Finglish romanization for Persian (سلام = salam), uncensored (12-26). RomanText, Finglish from sources.
 71. DONE - Theme splash/onboarding look only on first run, keep theme everywhere (12-26 «تم... فقط بار اول برای کاربر»). Existing first-run splash/theme.
 72. DONE - Separate drawers: fa and ja must not be mixed in one screen; only Settings links them (12-27 «میخوام کشو هاش جدا باشه»). AppSide split (merge/integrate).
@@ -172,7 +173,7 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 
 ### F. Literature, slang, proverbs, kinaye
 76. DONE - Youth/school/internet slang section «اصطلاحات» (12-26). wip/slang merged; ja + fa.
-77. PARTIAL - Literature section «ادبی» both languages: proverbs and kinaye, common and rare, uncensored, with audio, meaning, romaji, usage rules, attractive animations (12-26 «ضرب المثل و کنایه های بسیار... به همراه اموزش قواعد انها... با انیمیشن های جذاب»). Proverbs/kinaye sections with meaning, readings, audio, AI explain button exist; no separate «ادبی» tab, no rules lessons per proverb, animations basic.
+77. DONE - Literature section «ادبی» both languages: proverbs and kinaye, common and rare, uncensored, with audio, meaning, romaji, usage rules, attractive animations (12-26 «ضرب المثل و کنایه های بسیار... به همراه اموزش قواعد انها... با انیمیشن های جذاب»). «ادبی»/「ことわざと文学」 tab: sayings grouped by kind, short usage rules per kind, example of the day from the packs, way into the full lists, motion (polish-1231, build 37). Per-proverb rule lessons not written.
 78. DONE - More kinaye and proverbs from both, comprehensive, with conversation (12-27 «بیشتر بیار... با مکالمه»; 12-28 «بیشتر از این حرفاست»). Several rounds.
 79. PARTIAL - 900 per section per language, recorded meanings, no machine translation (12-28 «ژاپنی ۹۰۰ تا... ۹۰۰ تا فارسی... نه ترجمه ماشینی»). Now slang-ja 1626, kinaye-ja 1549, proverb-ja 1637, kinaye-fa 1781, proverb-fa 3417; slang-fa 671 (sources ran out).
 80. DONE - 1-2 thousand Iranian proverbs/kinaye both sides + AI explain (12-28 «یه ۲ هزار... قابلیت هوش مصنوعی هم بزار»). proverb-fa 3417; /v1/explain_idiom (labelled).
@@ -187,10 +188,10 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 87. DONE - Laws of Japan and Iran, new section, plain words, all laws, updatable with new laws marked new, written per side (Iranian user = Japan laws; Japanese user = Iran laws) (12-27 «قوانین های ژاپن و ایران... قابل اپدیت باشن»). Laws fa 125 / ja 89, 94+ sources, weekly checker, «جدید» badges.
 88. PARTIAL - Put ALL laws and foods, not a few (12-29 «غذا ها و قوانین هاشو دیگه بزار همشونو»). Doubled to 125/89 and 208/182 recipes; "all" is open-ended; more IN FLIGHT (wip/content-1231).
 89. DONE - Cooking section: >=50 sweets + >=50 dishes of the other country per side, clear photos, accurate recipes, tips, substitutes for missing ingredients, AI covers cooking (12-29). fa 104+104, ja 100+82; AI cooking context (1.7.2).
-90. PARTIAL - Clear, correct photo for every recipe (12-29). fa 208/208; ja 120/182 (17 Iranian dish photos and new ones missing). IN FLIGHT (content-1231).
+90. PARTIAL - Clear, correct photo for every recipe (12-29). fa 208/208; ja side 132/200 - 26 Iranian dishes still without a photo (no exact-dish free photo found).
 91. DONE - Where are manners, culture, sweets, cooking? -> top tiles (12-29 «کجان»). Academy top tiles.
 92. DONE - Separate laws / culture bridge / encyclopedia; encyclopedia far bigger (12-29 «جدا شون کن... دانشنامه رو فوق العاده بیشتر»). Separated; 688 articles. More (1000+) IN FLIGHT.
-93. IN FLIGHT - More lesson stages, articles, laws (12-31 «مراحل اموزشش و مقالات و قانون... زیادش کن»). wip/content-1231.
+93. DONE - More lesson stages, articles, laws (12-31 «مراحل اموزشش و مقالات و قانون... زیادش کن»). Course ja v5 / fa v6 (more stages), encyclopedia 1097 articles, laws 181 (fa side) / 130 (ja side) - content-1231, live.
 
 ### H. Course (zero to advanced) and AI tutor
 94. DONE - Full zero-to-advanced course per side, placed beside Academy in the middle of the nav (12-29 «اموزش صفر تا صد را بغل اکادمی در وسط»). ja 118 (N5-N1), fa 103 (A1-C2).
@@ -211,9 +212,9 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 107. DONE - AI connected to voice features, Persian and Japanese (12-29). faf6709 (read aloud, mic, hands-free).
 108. DONE - Related things not in the app: AI answers the whole field (12-29 «اگر چیزی بود... ولی تو برنامه نبود چی؟»). Scope widened (1.7.0).
 109. DONE - Check pronunciation precisely (12-29 «تلفظ رو دقیق چک کنه»). Pronunciation lab.
-110. PARTIAL - AI answers dry; add animation; bring Japanese/Persian sounds; be creative; in-chat buttons (theme, server...) on request (12-29 «چرا انقدر خشک و خالی جواب میده انیمیشن بزار»). Warmer replies, quizzes, audio chips, allow-listed settings buttons, chat history done; user says still no animation and slow -> IN FLIGHT.
-111. IN FLIGHT - AI tab has no animation and is slow (12-31 «هوش مصنوعی انیمیشن نداره کنده»). wip/ai-tab-1231 (streaming + motion).
-112. IN FLIGHT - Memory for the AI (12-31 «برای هوش مصنوعی حافظه بزار»). wip/ai-tab-1231 (local, editable, on/off).
+110. DONE (user to confirm) - AI answers dry; add animation; bring Japanese/Persian sounds; be creative; in-chat buttons (theme, server...) on request (12-29 «چرا انقدر خشک و خالی جواب میده انیمیشن بزار»). Warmer replies, quizzes, audio chips, allow-listed buttons, streaming answers with motion (build 37).
+111. DONE (user to confirm) - AI tab has no animation and is slow (12-31 «هوش مصنوعی انیمیشن نداره کنده»). Streaming answers (first words at once), typing dots, cursor, follow-scroll, entrance motion, warm-up ping (backend 1.7.7, build 37).
+112. DONE - Memory for the AI (12-31 «برای هوش مصنوعی حافظه بزار»). AI memory «حافظه»/「メモリー」: notes per side, editable screen, on/off (default on), «remember» suggestions (build 37).
 113. DONE - AI covers cooking when a dish is missing (12-29). 1.7.2.
 
 ### J. Performance, quality, bugs
@@ -222,13 +223,13 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 116. DONE - Find and fix Persian and Japanese bugs/lag (12-27 «ایرادات و لگ های زبانات... به صفر برسونش»). wip/audit-1227 merged.
 117. PARTIAL - Fix all general bugs the user showed (screenshots 12-28, 12-29) and ones he did not see (12-29 «رفع باگ های کلی»). QA sweep (every route both sides, 32 jobs) + fixes merged (build 35); some heuristic findings left.
 118. DONE - Check the app yourself and fix new problems (12-25 «یه چکی هم خودت روش بزن»; 12-29 «خودت ایرادات رو چک کن»). QA sweep 12-30.
-119. IN FLIGHT - 0% errors, everything precise (12-27 «احتمال خطا نده ۰ درصد»; 12-31 «خطا۰درصد»). wip/polish-1231 (zero analyzer warnings) + final QA sweep.
-120. IN FLIGHT - Do everything discussed, precise, high-quality smooth animations, no lag (12-31 «هر چی صحبت کردیم رو انجام بده دقیق با انیمیشن های عالی»). wip/polish-1231.
-121. PARTIAL - Notifications for all sections (12-29 «قابلیت اعلان ها... برای تمامی قسمت ها»; 12-31 again). Daily lesson, review, word/proverb of the day, new content, update done; "every section" IN FLIGHT (polish-1231).
+119. DONE as far as CI can check - 0% errors, everything precise (12-27 «احتمال خطا نده ۰ درصد»; 12-31 «خطا۰درصد»). Analyzer 0 errors/0 warnings, all tests green, final QA sweep 52871458182 real findings fixed (build 38). Real-phone confirmation still the user's.
+120. DONE as far as CI can check - Do everything discussed, precise, high-quality smooth animations, no lag (12-31 «هر چی صحبت کردیم رو انجام بده دقیق با انیمیشن های عالی»). Motion system, idle screens ask for 0 frames, QA fixes (build 38).
+121. DONE - Notifications for all sections (12-29 «قابلیت اعلان ها... برای تمامی قسمت ها»; 12-31 again). Every section has its own notification with a time in Settings «اعلان‌ها» (polish-1231, build 37).
 122. PARTIAL - Precise, clear, uncensored, transparent everywhere, both languages, all themes (repeated 12-27 to 12-31). Ongoing rule; checked by QA sweep dark/light.
 
 ### K. Later / meta requests
-123. NOT DONE - First-run tutorial explaining what each section is for, lag-free, in theme (12-26 «اول کار به شخص اموزش بده بدون لگ هر کدوم از اون ها به چه دردی میخورن»). Not built (no onboarding tour in code).
+123. DONE - First-run tutorial explaining what each section is for, lag-free, in theme (12-26 «اول کار به شخص اموزش بده بدون لگ هر کدوم از اون ها به چه دردی میخورن»). First-run tour «راهنمای شروع»/「はじめてガイド」, one light themed page per part of the app, skippable, reopen from Settings (build 37).
 124. APPROVED 12-31 01:28 - Tutorial/intro videos in Persian and Japanese once the app is complete and public (12-26 «بعد که اجازه دادم ویدیویی بسازی»).
 125. NOT DONE - (waits for user) Servers / sign-in / audio download flow - user said he would give instructions later (12-26 «بعدنا بهت میگم»). Never given.
 126. DONE - Connect Gmail / Cloudflare so the backend could be deployed (12-25 several messages). Done 12-25 (token flow; owner creates tokens).
@@ -242,21 +243,21 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 134. DONE - Ignore "Iranite Karabozom" in pasted prompts = Crimson Noir (12-29).
 135. DONE - Persian intro for each status summary / keep messages Persian (all chat). Ongoing rule.
 
-## 11. Things promised but not done (do these next, after the 12-31 branches land)
+## 11. Things promised but not done (the 12-31 branches have landed; do these next)
 1. Musical translation mode (item 31): ja<->fa, keep register (colloquial stays colloquial), rhythm from the user's text (syllable/mora count per line), keep repeated/emphatic words (fidelity check), rhythm-timed audio playback both directions, attractive animation. Optional: user hums/records for tempo. Promised 12-26, never built.
-2. Literature tab «ادبی» proper (item 77): one place for proverbs/kinaye/idioms (ことわざ, 慣用句, 四字熟語 / ضرب‌المثل, کنایه) with usage-rule lessons and animations, both sides. Data exists; the dedicated section and rules lessons do not.
-3. First-run onboarding tutorial (item 123): short, lag-free, themed tour of what each section does, both sides.
+2. Literature tab «ادبی» (item 77): DONE in build 37 (tab + usage rules per kind); optional extra: rule lessons per proverb.
+3. First-run onboarding tutorial (item 123): DONE in build 37.
 4. Tutorial videos fa + ja (item 124): APPROVED by the user 12-31 01:28 - make them once the app is complete (emulator screen recordings + narration with an Iranian Persian voice and a Japanese voice), keep in the plan.
 5. Persian voice the user accepts as truly Iranian and natural (item 53): if wip/fa-voice-1231 does not satisfy him, try tiny-ava (Mana voice) offline and send him samples before shipping.
-6. AI tab animation, streaming, gapless voice, memory (items 110-112) - in flight; verify on build.
-7. Sentence DNA reuse across sections (item 30) - in flight.
-8. Missing photos: 17 Iranian dishes + new ja-side recipes without photos (item 90).
+6. AI tab animation, streaming, gapless voice, memory (items 110-112): DONE in build 37; user to confirm on the phone.
+7. Sentence DNA reuse across sections (item 30): DONE in build 37.
+8. Missing photos: 26 Iranian dishes on the ja side (item 90).
 9. Persian slang to 900 (item 79, now 671) and the user's unsourced examples (item 81) - only if a real source is found.
 10. Dialects with no source yet: Isfahani, Luri, Kermani (item 101).
 11. Remedial AI mini-courses per weakness cause (item 97) - finish to the pasted spec.
-12. Notifications truly in every section (item 121) - in flight.
+12. Notifications in every section (item 121): DONE in build 37.
 13. Zero lag proof: Android perf budget file, a long soak on a real or emulated low-end phone (items 114-115).
 14. Real-phone confirmation by the user of: updater install, voice naturalness, karaoke sync, Gemini answers.
 15. Mecari models-20261226 update (better readings).
 16. Servers/sign-in/audio-download flow - wait for the user's instructions (item 125).
-17. Add a link from the Reports screen to change the side (item 69); today only first-run + Settings.
+17. Reports screen link to change the side (item 69): DONE in build 37.
