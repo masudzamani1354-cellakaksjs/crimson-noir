@@ -1,0 +1,22 @@
+12-31 00:13:31.872  7069  7069 I flutter : CN-PERF-META {"os":"android","os_version":"sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys","cpus":3,"mode":"profile","label":"b67c399768e00bbd86358f23335de60f03cff8d0"}
+12-31 00:13:42.359  7069  7069 I flutter : CN-PERF-STEP home_idle at 10s
+12-31 00:13:44.611  7069  7069 I flutter : CN-PERF-STEP home_scroll at 12s
+12-31 00:13:51.204  7069  7069 I flutter : CN-PERF-STEP tab_switches at 19s
+12-31 00:13:58.540  7069  7069 I flutter : CN-PERF-STEP page_transitions at 26s
+12-31 00:14:06.421  7069  7069 I flutter : CN-PERF-STEP translator_typing at 34s
+12-31 00:14:14.743  7069  7069 I flutter : CN-PERF-STEP translator_result at 42s
+12-31 00:14:15.005  7069  7069 I flutter : CN-PERF-STEP translator_typing_ja at 43s
+12-31 00:14:20.647  7069  7069 I flutter : CN-PERF-STEP conversation at 48s
+12-31 00:14:28.569  7069  7069 I flutter : CN-PERF-STEP dictionary_open at 56s
+12-31 00:14:28.820  7069  7069 I flutter : CN-PERF-STEP dictionary_search at 56s
+12-31 00:14:42.816  7069  7069 I flutter : CN-PERF-STEP dictionary_entry at 70s
+12-31 00:14:44.272  7069  7069 I flutter : CN-PERF-STEP academy_hub at 72s
+12-31 00:14:50.773  7069  7069 I flutter : CN-PERF-STEP academy_hiragana at 78s
+12-31 00:14:59.026  7069  7069 I flutter : CN-PERF-STEP academy_katakana at 87s
+12-31 00:15:07.311  7069  7069 I flutter : CN-PERF-STEP academy_kanji at 95s
+12-31 00:15:19.898  7069  7069 I flutter : CN-PERF-STEP stroke_hiragana at 108s
+12-31 00:15:26.863  7069  7069 I flutter : CN-PERF-STEP stroke_katakana at 114s
+12-31 00:15:33.878  7069  7069 I flutter : CN-PERF-STEP stroke_kanji at 122s
+12-31 00:15:40.878  7069  7069 I flutter : CN-PERF-STEP grammar at 129s
+12-31 00:15:53.840  7069  7069 I flutter : CN-PERF-STEP phrasebook at 141s
+12-31 00:16:06.583  7069  7069 I flutter : CN-PERF-STEP dialogues at 154s

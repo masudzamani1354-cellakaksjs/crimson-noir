@@ -1,0 +1,111 @@
+adb state after tour: error: device offline
+--- app process deaths / crashes in logcat
+12-31 00:13:20.841  6733  6733 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:13:20.961  6752  6752 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:13:21.123  6791  6791 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:13:57.798  7489  7489 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:13:58.076  7515  7515 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:09.831  7631  7631 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:13.560  7709  7709 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:13.699  7727  7727 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:13.854  7748  7748 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:17.158  7780  7780 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:20.563  7823  7823 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:20.831  7842  7842 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:21.324  7864  7864 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:21.597  7883  7883 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:24.759  7915  7915 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:40.196  8033  8033 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:56.535  8110  8110 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:56.733  8129  8129 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 00:14:56.903  8147  8147 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+--- tour steps reached (last 8)
+12-31 00:14:59.026  7069  7069 I flutter : CN-PERF-STEP academy_katakana at 87s
+12-31 00:15:07.311  7069  7069 I flutter : CN-PERF-STEP academy_kanji at 95s
+12-31 00:15:19.898  7069  7069 I flutter : CN-PERF-STEP stroke_hiragana at 108s
+12-31 00:15:26.863  7069  7069 I flutter : CN-PERF-STEP stroke_katakana at 114s
+12-31 00:15:33.878  7069  7069 I flutter : CN-PERF-STEP stroke_kanji at 122s
+12-31 00:15:40.878  7069  7069 I flutter : CN-PERF-STEP grammar at 129s
+12-31 00:15:53.840  7069  7069 I flutter : CN-PERF-STEP phrasebook at 141s
+12-31 00:16:06.583  7069  7069 I flutter : CN-PERF-STEP dialogues at 154s
+--- app log (last 25 flutter lines)
+12-31 00:13:25.328  7069  7095 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(105)] Using the Impeller rendering backend (OpenGLES).
+12-31 00:13:31.762  7069  7069 I flutter : 00:00 +0: perf tour
+12-31 00:13:31.872  7069  7069 I flutter : CN-PERF-META {"os":"android","os_version":"sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys","cpus":3,"mode":"profile","label":"b67c399768e00bbd86358f23335de60f03cff8d0"}
+12-31 00:13:31.975  7069  7069 I flutter : [tier] api 33, 3914 MB, lowRam false, normal, abis [x86_64]
+12-31 00:13:42.359  7069  7069 I flutter : CN-PERF-STEP home_idle at 10s
+12-31 00:13:44.611  7069  7069 I flutter : CN-PERF-STEP home_scroll at 12s
+12-31 00:13:51.204  7069  7069 I flutter : CN-PERF-STEP tab_switches at 19s
+12-31 00:13:58.540  7069  7069 I flutter : CN-PERF-STEP page_transitions at 26s
+12-31 00:14:06.421  7069  7069 I flutter : CN-PERF-STEP translator_typing at 34s
+12-31 00:14:14.743  7069  7069 I flutter : CN-PERF-STEP translator_result at 42s
+12-31 00:14:15.005  7069  7069 I flutter : CN-PERF-STEP translator_typing_ja at 43s
+12-31 00:14:20.647  7069  7069 I flutter : CN-PERF-STEP conversation at 48s
+12-31 00:14:28.569  7069  7069 I flutter : CN-PERF-STEP dictionary_open at 56s
+12-31 00:14:28.820  7069  7069 I flutter : CN-PERF-STEP dictionary_search at 56s
+12-31 00:14:42.816  7069  7069 I flutter : CN-PERF-STEP dictionary_entry at 70s
+12-31 00:14:44.272  7069  7069 I flutter : CN-PERF-STEP academy_hub at 72s
+12-31 00:14:50.773  7069  7069 I flutter : CN-PERF-STEP academy_hiragana at 78s
+12-31 00:14:59.026  7069  7069 I flutter : CN-PERF-STEP academy_katakana at 87s
+12-31 00:15:07.311  7069  7069 I flutter : CN-PERF-STEP academy_kanji at 95s
+12-31 00:15:19.898  7069  7069 I flutter : CN-PERF-STEP stroke_hiragana at 108s
+12-31 00:15:26.863  7069  7069 I flutter : CN-PERF-STEP stroke_katakana at 114s
+12-31 00:15:33.878  7069  7069 I flutter : CN-PERF-STEP stroke_kanji at 122s
+12-31 00:15:40.878  7069  7069 I flutter : CN-PERF-STEP grammar at 129s
+12-31 00:15:53.840  7069  7069 I flutter : CN-PERF-STEP phrasebook at 141s
+12-31 00:16:06.583  7069  7069 I flutter : CN-PERF-STEP dialogues at 154s
+--- last 40 logcat lines
+12-31 00:16:09.394   377   388 W TransactionTracing: Could not find layer id -1
+12-31 00:16:09.394   377   388 W TransactionTracing: Could not find layer id -1
+12-31 00:16:09.394   377   388 W TransactionTracing: Could not find layer id -1
+12-31 00:16:09.394   377   388 W TransactionTracing: Could not find layer id -1
+12-31 00:16:09.548  6917  6917 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.constellation.service.START pkg=com.google.android.gms }
+12-31 00:16:09.768  7069  7095 D EGL_emulation: app_time_stats: avg=29.75ms min=22.98ms max=41.27ms count=31
+12-31 00:16:10.661  1497  7427 I DialerTaskExecutor: com.android.voicemail.impl.scheduling.TaskExecutor$WorkerThreadHandler.handleMessage:221 executing task com.android.voicemail.impl.ActivationTask@a04a238 [CONTEXT enable_persistent_logger=true ]
+12-31 00:16:10.662  1497  1497 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:41 Impression: VVM_ACTIVATION_STARTED
+12-31 00:16:10.665  1497  7427 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-31 00:16:10.679  1497  7427 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-31 00:16:10.679  1497  7427 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-31 00:16:10.683  1497  7427 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-31 00:16:10.700  1497  8297 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-31 00:16:10.700  1497  8297 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-31 00:16:10.734  1497  8297 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-31 00:16:10.734  1497  8297 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-31 00:16:10.750  1497  7427 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-31 00:16:10.753  1497  7427 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-31 00:16:10.754  1497  7427 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-31 00:16:10.754  1497  7427 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-31 00:16:10.754  1497  7427 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-31 00:16:10.781  7069  7095 D EGL_emulation: app_time_stats: avg=23.62ms min=16.71ms max=43.41ms count=38
+12-31 00:16:10.786  1497  8297 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-31 00:16:10.788  1497  8297 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-31 00:16:10.791  1497  7427 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-31 00:16:10.795  1032  1089 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-31 00:16:10.795  1032  1089 D SmsNumberUtils: destAddr is not formatted.
+12-31 00:16:10.795  1032  1089 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-31 00:16:10.798   499   795 D OomAdjuster: Not killing cached processes
+12-31 00:16:10.801  1497  7427 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-31 00:16:10.835  1497  1497 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-31 00:16:11.782  7069  7095 D EGL_emulation: app_time_stats: avg=21.85ms min=17.32ms max=29.65ms count=41
+12-31 00:16:12.808  7069  7095 D EGL_emulation: app_time_stats: avg=24.68ms min=18.56ms max=31.06ms count=38
+12-31 00:16:13.825  7069  7095 D EGL_emulation: app_time_stats: avg=23.88ms min=18.79ms max=29.10ms count=39
+12-31 00:16:14.848  7069  7095 D EGL_emulation: app_time_stats: avg=25.62ms min=21.99ms max=38.06ms count=37
+12-31 00:16:15.852  7069  7095 D EGL_emulation: app_time_stats: avg=23.33ms min=17.59ms max=29.04ms count=39
+12-31 00:16:16.854  7069  7095 D EGL_emulation: app_time_stats: avg=24.90ms min=20.86ms max=32.77ms count=37
+12-31 00:16:17.865  7069  7095 D EGL_emulation: app_time_stats: avg=21.78ms min=16.03ms max=28.11ms count=41
+12-31 00:16:18.866  7069  7095 D EGL_emulation: app_time_stats: avg=17.04ms min=9.82ms max=31.29ms count=49
+12-31 00:16:19.216  1809  2250 I BistoDBWrapper: Close DB
+--- host kernel (OOM killer)
+--- watcher (last 12)
+00:13:49 host_used_mb=6180 host_avail_mb=9802 qemu_rss_mb=4881 adb=device app_pss_kb=365139
+00:14:04 host_used_mb=6219 host_avail_mb=9763 qemu_rss_mb=4913 adb=device app_pss_kb=381309
+00:14:19 host_used_mb=6204 host_avail_mb=9778 qemu_rss_mb=4922 adb=device app_pss_kb=383399
+00:14:35 host_used_mb=6219 host_avail_mb=9763 qemu_rss_mb=4940 adb=device app_pss_kb=385080
+00:14:50 host_used_mb=6249 host_avail_mb=9733 qemu_rss_mb=4955 adb=device app_pss_kb=381293
+00:15:05 host_used_mb=6259 host_avail_mb=9723 qemu_rss_mb=4958 adb=device app_pss_kb=394625
+00:15:20 host_used_mb=6234 host_avail_mb=9748 qemu_rss_mb=4958 adb=device app_pss_kb=389453
+00:15:35 host_used_mb=6241 host_avail_mb=9741 qemu_rss_mb=4958 adb=device app_pss_kb=388936
+00:15:51 host_used_mb=6243 host_avail_mb=9739 qemu_rss_mb=4958 adb=device app_pss_kb=406588
+00:16:06 host_used_mb=6306 host_avail_mb=9676 qemu_rss_mb=5016 adb=device app_pss_kb=412672
+00:16:21 host_used_mb=6331 host_avail_mb=9651 qemu_rss_mb=5019 adb=device 
+00:16:46 host_used_mb=6327 host_avail_mb=9655 qemu_rss_mb=5034 adb=device 
