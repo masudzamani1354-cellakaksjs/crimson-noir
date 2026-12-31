@@ -1,0 +1,466 @@
+[
+ {
+  "kind": "exception",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "scroll",
+  "detail": "ListTile background color or ink splashes may be invisible. @ ?",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__0.1.png",
+  "detail": "4.37 fg#3b1d22 bg#e65b66 fs8.0: れんしゅう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: ま",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: ち",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: が",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: い",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: 0",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: こ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: の",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs13.0: 練習",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.35 fg#121217 bg#2c2c33 fs8.0: れんしゅう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: テ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: ス",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: ト",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: の",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: 復習",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.2.png",
+  "detail": "1.35 fg#121217 bg#2c2c33 fs8.0: ふくしゅう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: （0",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.2.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs14.5: こ）",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.5 [記憶（きおく）バトル icon:f7c4 ] → MemoryBattleScreen",
+  "detail": "12× icon:f7e4 ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.12",
+  "detail": "icon:f012e 󰄮 ゼロから",
+  "count": 20
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.14 [icon:f1c2  じしょ] → DictionaryScreen",
+  "detail": "漢字・かな・ローマ字・英語・ペルシア語…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "03_course__1.15.png",
+  "detail": "4.37 fg#3b1d22 bg#e65b66 fs8.0: ほんやく",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 0.1/0.1",
+  "detail": "学（まな）ぶ icon:f00a3 󰂣",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.10/0.4 [icon:f00e5 󰃥 会話（かいわ） ペルシア語（ご）を話（はな）す人（ひと）と話（はな）す・文字（もじ）でも声（こえ）でも] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.10/0.4 [icon:f00e5 󰃥 会話（かいわ） ペルシア語（ご）を話（はな）す人（ひと）と話（はな）す・文字（もじ）でも声（こえ）でも] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.10/0.12 [خ ペルシア語（ご）のスラング 若者（わかもの）ことば・くだけた言葉（ことば）・悪口（わるくち）（そのまま）] → SlangScreen",
+  "detail": "さがす：ペルシア語・ローマ字・日本語",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.10/1.2 [icon:f7ad  イランの法律（ほうりつ） ビザ・お酒（さけ）・服装（ふくそう）・警察（けいさつ）… 日本（にほん）とのちがいも] → LawsScreenJa",
+  "detail": "検索（けんさく）：ビザ、お酒（さけ）、運転（うんてん）…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.10/1.5 [AI 新 AIアシスタント ペルシア語（ご）・日本語（にほんご）・文化（ぶんか）・アプリの質問（しつもん）] → AssistantScreenJa",
+  "detail": "AIアシスタント",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.11/0.11",
+  "detail": "icon:f0250 󰉐 ほんやく",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.13/0.2 [礼 文化とマナー 新 イランと日本の文化：マナー、タアーロフ、習慣 icon:f63b ] → CultureScreenJa",
+  "detail": "料理、おかし、お茶、伝統の薬、たばこ（事実と、信じられていること）",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.13/0.3 [食 料理とお菓子（イラン） 新 イランのおかしと料理100品以上：分量・作り方・材料の代わり・写真 icon:f63b ] → CookingScreenJa",
+  "detail": "さがす：キャバーブ、サフラン、kabab…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.13/0.7",
+  "detail": "icon:f030c 󰌌 まなぶ",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.13/1.2 [典 事典（じてん） 新 イランの歴史（れきし）・人物（じんぶつ）・都市（とし）・祭（まつ）り・文化の記事（きじ）がたくさん。写真と出典つき icon:f63b ] → EncyclopediaScreenJa",
+  "detail": "検索：ペルセポリス、ハーフェズ…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.14/0.8",
+  "detail": "icon:f8b4  じしょ",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/course",
+  "step": "tap 1.15/0.9",
+  "detail": "icon:f7ef  りれき",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "4.41 fg#82807f bg#1a1a20 fs8.0: たんご",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "4.41 fg#82807f bg#1a1a20 fs8.0: ぶんか",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "4.41 fg#82807f bg#1a1a20 fs8.0: ふくしゅう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "4.41 fg#82807f bg#1a1a20 fs8.0: じかん",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/proverbs",
+  "step": "open",
+  "detail": "さがす：ペルシア語・ローマ字・日本語",
+  "count": 5
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/proverbs",
+  "step": "open",
+  "detail": "2× icon:f01d1 󰇑",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/proverbs",
+  "step": "page2",
+  "detail": "3× icon:f01d1 󰇑",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/proverbs",
+  "step": "end",
+  "detail": "4× icon:f01d1 󰇑",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/study",
+  "step": "tap 1.1 [اَ ペルシア語の母音記号（ハラカート） ペルシア語の文に、確かめた母音記号とローマ字読みをつけます icon:f63b ] → FuriganaToolScreen",
+  "detail": "ペルシア語の母音記号（ハラカート）",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/culture",
+  "step": "open",
+  "detail": "料理、おかし、お茶、伝統の薬、たばこ（事実と、信じられていること）",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/culture",
+  "step": "35_ja-learn-culture_1page2.png",
+  "detail": "2.57 fg#974950 bg#291f25 fs24.0: 箸",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/culture",
+  "step": "35_ja-learn-culture_1page2.png",
+  "detail": "4.41 fg#82807f bg#1a1a20 fs8.06: しょくじ",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/culture",
+  "step": "tap 0.2 [謙 イランの「タアーロフ」と日本（にほん）の「遠慮（えんりょ）」 icon:f63b ] → CultureTopicScreenJa",
+  "detail": "イランの「タアーロフ」と日本の「遠慮」",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/alphabet",
+  "step": "open",
+  "detail": "（⁧ا د ذ ر ز ژ و⁩）",
+  "count": 1
+ },
+ {
+  "kind": "exception",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/alphabet",
+  "step": "open",
+  "detail": "A RenderFlex overflowed by 2.0 pixels on the bottom. @ lib/features/learn/fa/fa_course_screen.dart:110",
+  "count": 48
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/alphabet",
+  "step": "tap 0.0",
+  "detail": "32文字",
+  "count": 2
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/alphabet",
+  "step": "tap 0.3 [ا alef] → FaLetterScreen",
+  "detail": "Persian on ja side: ا（alef）",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/preps",
+  "step": "open",
+  "detail": "（⁧به مدرسه⁩）。",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/preps",
+  "step": "open",
+  "detail": "2× icon:f523 ",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/preps",
+  "step": "end",
+  "detail": "6× icon:f66c ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/write-quiz",
+  "step": "47_ja-learn-write-quiz_0top.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs15.0: 採点",
+  "count": 3
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_small",
+  "route": "/ja/learn/write-quiz",
+  "step": "47_ja-learn-write-quiz_0top.png",
+  "detail": "1.35 fg#121217 bg#2c2c33 fs8.0: さいてん",
+  "count": 3
+ }
+]
