@@ -24,6 +24,7 @@ User: «این صداهای فارسی رو کلا پاک کن، خیلی مزخ
   - User 13:06: MANY lessons, accurate, easy to understand (aim: every grammar point covered, not a sampler).
   - Explanations short and plain; each topic: rule → 3 sourced examples → small quiz. No machine translation, sources recorded.
   - Proposed by Hark, ASK USER before building: (1) daily 5-minute grammar card + spaced-repetition review of mistakes; (2) "find the device" game on real poems/haiku; (3) side-by-side Hafez/Sa'di vs. Bashō comparison lesson; (4) grammar checker in translator that names the rule behind a correction; (5) level test that places the learner.
+- APK SIZE (user 13:07: "why is every update ~180 MB?"): updater downloads the full APK each time. Measure what is inside (unzip -l / apkanalyzer), then shrink: delete Persian voice models with the Persian-TTS removal, move big offline models/packs (Japanese voices, dictionaries) to optional in-app download on first use, keep code-only updates small. Report the new size to the user.
 - LATER (user 13:04): a «پشتیبانی / サポート» (Support) section. DO NOT build it yet. After ALL other to-do items (§0 and §11) are finished and verified, tell the user (in Persian, short): «همه‌ی کارها تموم شد، آماده‌ام بخش پشتیبانی رو بسازم — بگو چی می‌خوای» and WAIT for his spec.
 
 ## 1. What it is
