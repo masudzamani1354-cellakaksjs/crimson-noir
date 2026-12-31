@@ -1,0 +1,55 @@
+adb state after tour: error: device offline
+--- app process deaths / crashes in logcat
+12-30 23:53:32.088  7304  7304 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 23:53:32.204  7329  7329 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 23:53:32.315  7348  7348 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-30 23:53:32.412  7366  7366 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+--- last 40 logcat lines
+12-30 23:53:35.278  3002  7403 W BugleRcsEngine: [212] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.279  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): Battery optimization is not required. [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.282  3002  7403 I BugleRcsEngine: [212] bgfx.d: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-30 23:53:35.282  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): transitionViaMessage, srcState=CheckPreconditionsState, destState = ReadyState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.282  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): CheckPreconditionsState: Transition to ready [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.282  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): transitionTo: destState=ReadyState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.282  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): onTransitionRequested CheckPreconditionsState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.283  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): Exit CheckPreconditionsState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.283  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): Exit EnabledState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.283  3002  7403 W BugleRcsEngine: [212] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.284  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): Enter InProgressState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.295  3002  7403 W BugleRcsEngine: [212] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.296  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): Enter ReadyState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.298  3002  7403 W BugleRcsEngine: [212] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.299  3002  7403 I BugleRcsEngine: [212] bgfx.d: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-30 23:53:35.302  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): transitionViaMessage, srcState=ReadyState, destState = RequestWithImsiState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.302  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): ReadyState: Transition to request with imsi [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.302  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): transitionTo: destState=RequestWithImsiState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.303  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): onTransitionRequested ReadyState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.303  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): Exit ReadyState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.303  3002  3105 W BugleRcsEngine: [47] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.303  3002  7403 W BugleRcsEngine: [212] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.303  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): Enter RequestWithImsiState [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.304  3002  7403 W BugleRcsEngine: [212] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.305  3002  7403 I BugleRcsEngine: [212] bgfx.z: ProvisioningConsent from user settings: false
+12-30 23:53:35.311  3002  7403 W BugleConnectivity: getNetworkState: NetworkStateMonitor not found for subId 1.
+12-30 23:53:35.315  3002  7403 I BugleConnectivity: HasReadPrivilegedPhoneState: true
+12-30 23:53:35.322  3002  7403 I BugleRcsEngine: [212] bghl.b: Using config server URL from beqz
+12-30 23:53:35.322  3002  7403 I BugleRcsEngine: [212] bgfx.d: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-30 23:53:35.322  3002  7403 I BugleRcsEngine: [212] bgfx.z: ProvisioningConsent from user settings: false
+12-30 23:53:35.327  3002  7403 I BugleRcsEngine: [212] bgfx.z: ProvisioningConsent from user settings: false
+12-30 23:53:35.332  3002  3105 W BugleRcsEngine: [47] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.347  3002  7403 I BugleRcsEngine: [212] bgfx.d: No RCS Configuration was found in Bugle for simID: redacted-pii:sim_id[chars:20,last3:897]
+12-30 23:53:35.347  3002  7403 W BugleRcsEngine: [212] bfyb.e: (PEv2-SM-Bugle-139426056): Could not retrieve MSISDN from configuration. Configuration is empty. [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.347  3002  7403 W BugleRcsEngine: [212] bfyb.e: (PEv2-SM-Bugle-139426056): Skipping adding Tachyon identity key to request. Null/empty RCS msisdn from configuration for sim ID: 89860318640220133897. [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.348  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): RequestWithImsiState: event Send config request [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.348  3002  7403 I BugleRcsEngine: [212] bfyb.d: (PEv2-SM-Bugle-139426056): InProgressState: event Send config request [567b0af2-1fb1-4829-9509-733fc122233f]
+12-30 23:53:35.349  3002  7403 W BugleRcsEngine: [212] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.353  3002  3105 W BugleRcsEngine: [47] bemz.x: Unable to send diagnostic log
+12-30 23:53:35.354  3002  7404 W BugleRcsEngine: [213] bemz.x: Unable to send diagnostic log
+--- host kernel (OOM killer)
+--- watcher (last 12)
+23:53:02 host_used_mb=5907 host_avail_mb=10074 qemu_rss_mb=4881 adb=device 
+23:53:17 host_used_mb=6355 host_avail_mb=9626 qemu_rss_mb=4881 adb=device app_pss_kb=397262
+23:53:32 host_used_mb=6292 host_avail_mb=9689 qemu_rss_mb=4925 adb=device app_pss_kb=537004
+23:53:47 host_used_mb=6283 host_avail_mb=9698 qemu_rss_mb=4938 adb=device 
+23:54:12 host_used_mb=6264 host_avail_mb=9717 qemu_rss_mb=4940 adb=device 
+23:54:37 host_used_mb=6251 host_avail_mb=9730 qemu_rss_mb=4940 adb=device 

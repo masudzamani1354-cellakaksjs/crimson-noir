@@ -1,0 +1,1 @@
+12-30 23:53:12.832  7111  7111 I flutter : CN-PERF-META {"os":"android","os_version":"sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys","cpus":3,"mode":"profile","label":"integrate-1231-api33"}
