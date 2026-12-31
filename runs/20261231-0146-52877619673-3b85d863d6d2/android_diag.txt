@@ -1,0 +1,111 @@
+adb state after tour: error: device offline
+--- app process deaths / crashes in logcat
+12-31 01:30:07.524  6866  6866 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:30:07.863  6910  6910 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:30:38.873  7548  7548 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:30:39.231  7568  7568 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:30:39.379  7591  7591 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:31:00.575  7779  7779 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:31:00.651  7797  7797 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:31:00.735  7815  7815 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:31:16.376  7906  7906 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:31:16.553  7925  7925 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+12-31 01:33:06.639   500  1128 I RescueParty: Starting to observe: [android], updated namespace: lmkd_native
+12-31 01:33:06.693   135   135 I lowmemorykiller: lmkd data connection established
+12-31 01:33:06.726   135   135 I lowmemorykiller: Using psi monitors for memory pressure detection
+12-31 01:33:06.726   135   135 I lowmemorykiller: Properties reinitilized
+12-31 01:33:06.727  8114  8114 I lowmemorykiller: lmkd updated properties successfully
+12-31 01:33:06.727   135   135 I lowmemorykiller: lmkd data connection dropped
+12-31 01:33:06.727   135   135 I lowmemorykiller: closing lmkd data connection
+12-31 01:33:06.787   135   135 I lowmemorykiller: Kill 'com.android.carrierconfig' (2037), uid 10147, oom_score_adj 999 to free 76352kB rss, 12712kB swap; reason: device is not responding
+12-31 01:33:06.790   135   139 E lowmemorykiller: process_mrelease 2037 failed: No such process
+--- tour steps reached (last 8)
+12-31 01:32:14.399  7213  7213 I flutter : CN-PERF-STEP stroke_katakana at 111s
+12-31 01:32:21.424  7213  7213 I flutter : CN-PERF-STEP stroke_kanji at 118s
+12-31 01:32:28.437  7213  7213 I flutter : CN-PERF-STEP grammar at 125s
+12-31 01:32:41.372  7213  7213 I flutter : CN-PERF-STEP phrasebook at 138s
+12-31 01:32:54.098  7213  7213 I flutter : CN-PERF-STEP dialogues at 151s
+12-31 01:33:09.306  7213  7213 I flutter : CN-PERF-STEP settings_scroll at 166s
+12-31 01:33:15.331  7213  7213 I flutter : CN-PERF-STEP theme_switch at 172s
+12-31 01:33:35.209  7213  7213 I flutter : CN-PERF-STEP idle home at 192s
+--- app log (last 25 flutter lines)
+12-31 01:30:40.048  7213  7213 I flutter : CN-PERF-STEP tab_switches at 17s
+12-31 01:30:47.324  7213  7213 I flutter : CN-PERF-STEP page_transitions at 24s
+12-31 01:30:55.184  7213  7213 I flutter : CN-PERF-STEP translator_typing at 32s
+12-31 01:31:03.337  7213  7213 I flutter : CN-PERF-STEP translator_result at 40s
+12-31 01:31:03.589  7213  7213 I flutter : CN-PERF-STEP translator_typing_ja at 40s
+12-31 01:31:09.155  7213  7213 I flutter : CN-PERF-STEP conversation at 46s
+12-31 01:31:16.988  7213  7213 I flutter : CN-PERF-STEP dictionary_open at 54s
+12-31 01:31:17.240  7213  7213 I flutter : CN-PERF-STEP dictionary_search at 54s
+12-31 01:31:31.056  7213  7213 I flutter : CN-PERF-STEP dictionary_entry at 68s
+12-31 01:31:32.510  7213  7213 I flutter : CN-PERF-STEP academy_hub at 69s
+12-31 01:31:38.770  7213  7213 I flutter : CN-PERF-STEP academy_hiragana at 76s
+12-31 01:31:46.750  7213  7213 I flutter : CN-PERF-STEP academy_katakana at 84s
+12-31 01:31:54.982  7213  7213 I flutter : CN-PERF-STEP academy_kanji at 92s
+12-31 01:32:07.352  7213  7213 I flutter : CN-PERF-STEP stroke_hiragana at 104s
+12-31 01:32:14.399  7213  7213 I flutter : CN-PERF-STEP stroke_katakana at 111s
+12-31 01:32:21.424  7213  7213 I flutter : CN-PERF-STEP stroke_kanji at 118s
+12-31 01:32:28.437  7213  7213 I flutter : CN-PERF-STEP grammar at 125s
+12-31 01:32:41.372  7213  7213 I flutter : CN-PERF-STEP phrasebook at 138s
+12-31 01:32:54.098  7213  7213 I flutter : CN-PERF-STEP dialogues at 151s
+12-31 01:33:09.306  7213  7213 I flutter : CN-PERF-STEP settings_scroll at 166s
+12-31 01:33:15.331  7213  7213 I flutter : CN-PERF-STEP theme_switch at 172s
+12-31 01:33:35.209  7213  7213 I flutter : CN-PERF-STEP idle home at 192s
+12-31 01:33:37.599  7213  7245 E flutter : [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+12-31 01:33:37.638  7213  7245 E flutter : [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+12-31 01:33:37.682  7213  7245 E flutter : [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+--- last 40 logcat lines
+12-31 01:33:26.756  1490  6729 I DialerPreOMigrationHandler: com.android.voicemail.impl.PreOMigrationHandler.migrate:76 ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, 1, UserHandle{0} already migrated [CONTEXT enable_persistent_logger=true ]
+12-31 01:33:26.761  1490  6729 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.isCarrierAppInstalled:637 carrier app not installed in this device [CONTEXT ratelimit_period="1 MINUTES [skipped: 4]" ]
+12-31 01:33:26.761  1490  6729 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-31 01:33:26.768  1490  6729 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-31 01:33:26.771  1490  8152 I DialerRestVoicemailEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.rest.RestVoicemailEnabledFn.isEnabled:51 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 23]" ]
+12-31 01:33:26.771  1490  8152 I DialerCvvmEnabledFn: com.android.dialer.voicemail.service.impl.vvmclients.omtp.protocol.cvvm.CvvmEnabledFn.isEnabled:37 disabled by flag [CONTEXT ratelimit_period="1 MINUTES [skipped: 11]" ]
+12-31 01:33:26.786  1490  8152 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-31 01:33:26.786  1490  8152 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-31 01:33:26.787  1490  6729 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:292 VVM content provider configured - vvm_type_cvvm PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-31 01:33:26.787  1490  6729 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.updateVoicemailsWithIccId:477 conversion disabled [CONTEXT enable_persistent_logger=true ]
+12-31 01:33:26.788  1490  6729 I DialerOmtpVvmCarrierConfigHelper: com.android.voicemail.impl.OmtpVvmCarrierConfigHelper.handleEvent:527 OmtpEvent:CONFIG_ACTIVATING PhoneAccountHandle: [ComponentName: com.android.phone/com.android.services.telephony.TelephonyConnectionService subId: 1] [CONTEXT enable_persistent_logger=true ]
+12-31 01:33:26.788  1490  6729 I DialerVoicemailStatus: com.android.voicemail.impl.VoicemailStatus$Editor.apply:112 enter
+12-31 01:33:26.788  1490  6729 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.insertOrUpdateVoicemailStatus:196 enter
+12-31 01:33:26.815  1490  8153 W Settings: Setting airplane_mode_on has moved from android.provider.Settings.System to android.provider.Settings.Global, returning read-only value.
+12-31 01:33:26.815  1490  8153 I DialerVoicemailStatusDataServiceImpl: com.android.dialer.voicemailstatus.dataservice.impl.VoicemailStatusDataServiceImpl.lambda$insertOrUpdateVoicemailStatus$5:213 merged status: # kee@6600c263
+12-31 01:33:26.826  1490  6729 I DialerActivationTask: com.android.voicemail.impl.ActivationTask.onExecuteInBackgroundThread:339 sending an activation request [CONTEXT enable_persistent_logger=true ]
+12-31 01:33:26.831  1044  1084 D SmsNumberUtils: enter filterDestAddr. destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-31 01:33:26.831  1044  1084 D SmsNumberUtils: destAddr is not formatted.
+12-31 01:33:26.831  1044  1084 D SmsNumberUtils: leave filterDestAddr, new destAddr="[BajqU4K5_YhSYbs-7QUn0dOwcmI]"
+12-31 01:33:26.834   500  1822 D OomAdjuster: Not killing cached processes
+12-31 01:33:26.835  1490  6729 I DialerLogcatLoggingBindings: com.android.dialer.logging.logcat.LogcatLoggingBindings.logImpression:46 Impression: CVVM_SEND_VVM_SMS
+12-31 01:33:26.839  1490  1490 I DialerStatusSmsFetcher: com.android.voicemail.impl.sms.StatusSmsFetcher.onReceive:106 Request SMS successfully sent [CONTEXT enable_persistent_logger=true ]
+12-31 01:33:27.252  7213  7245 D EGL_emulation: app_time_stats: avg=31.94ms min=21.23ms max=42.81ms count=31
+12-31 01:33:28.267  7213  7245 D EGL_emulation: app_time_stats: avg=32.41ms min=21.10ms max=41.85ms count=31
+12-31 01:33:29.305  7213  7245 D EGL_emulation: app_time_stats: avg=33.42ms min=27.40ms max=39.42ms count=31
+12-31 01:33:30.317  7213  7245 D EGL_emulation: app_time_stats: avg=32.40ms min=22.28ms max=41.17ms count=31
+12-31 01:33:31.319  7213  7245 D EGL_emulation: app_time_stats: avg=33.30ms min=24.34ms max=37.64ms count=30
+12-31 01:33:31.846   500   531 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-31 01:33:31.849   500   531 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-31 01:33:31.850   500   531 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-31 01:33:31.850   500   531 I DropBoxManagerService: add tag=system_server_strictmode isTagEnabled=true flags=0x2
+12-31 01:33:32.176   500  1127 D OomAdjuster: Not killing cached processes
+12-31 01:33:32.336  7213  7245 D EGL_emulation: app_time_stats: avg=32.05ms min=20.96ms max=41.61ms count=31
+12-31 01:33:33.852   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.stats.service.DropBoxEntryAddedReceiver
+12-31 01:33:33.853   500   540 W BroadcastQueue: Background execution not allowed: receiving Intent { act=android.intent.action.DROPBOX_ENTRY_ADDED flg=0x10 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+12-31 01:33:35.209  7213  7213 I flutter : CN-PERF-STEP idle home at 192s
+12-31 01:33:37.513  7213  7245 D EGL_emulation: app_time_stats: avg=206.83ms min=21.31ms max=4386.76ms count=25
+12-31 01:33:37.599  7213  7245 E flutter : [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+12-31 01:33:37.638  7213  7245 E flutter : [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+12-31 01:33:37.682  7213  7245 E flutter : [ERROR:flutter/impeller/entity/contents/contents.cc(119)] Break on 'ImpellerValidationBreak' to inspect point of failure: Contents::SetInheritedOpacity should never be called when Contents::CanAcceptOpacity returns false.
+--- host kernel (OOM killer)
+--- watcher (last 12)
+01:31:09 host_used_mb=6276 host_avail_mb=9706 qemu_rss_mb=5007 adb=device app_pss_kb=380706
+01:31:25 host_used_mb=6308 host_avail_mb=9674 qemu_rss_mb=5049 adb=device app_pss_kb=381567
+01:31:40 host_used_mb=6348 host_avail_mb=9634 qemu_rss_mb=5067 adb=device app_pss_kb=386911
+01:31:55 host_used_mb=6355 host_avail_mb=9627 qemu_rss_mb=5071 adb=device app_pss_kb=395779
+01:32:10 host_used_mb=6367 host_avail_mb=9615 qemu_rss_mb=5075 adb=device app_pss_kb=386215
+01:32:25 host_used_mb=6364 host_avail_mb=9618 qemu_rss_mb=5074 adb=device app_pss_kb=384986
+01:32:41 host_used_mb=6374 host_avail_mb=9608 qemu_rss_mb=5075 adb=device app_pss_kb=411434
+01:32:56 host_used_mb=6427 host_avail_mb=9555 qemu_rss_mb=5138 adb=device app_pss_kb=412414
+01:33:11 host_used_mb=6442 host_avail_mb=9540 qemu_rss_mb=5139 adb=device app_pss_kb=416114
+01:33:26 host_used_mb=6453 host_avail_mb=9529 qemu_rss_mb=5139 adb=device app_pss_kb=417990
+01:33:41 host_used_mb=6460 host_avail_mb=9522 qemu_rss_mb=5151 adb=device 
+01:34:06 host_used_mb=6443 host_avail_mb=9539 qemu_rss_mb=5151 adb=device 

@@ -1,0 +1,26 @@
+I/flutter ( 7213): CN-PERF-META {"os":"android","os_version":"sdk_gphone64_x86_64-userdebug 13 TE1A.240213.009 12342917 dev-keys","cpus":3,"mode":"profile","label":"3b85d863d6d24dfab165881a8610eec65ab25303"}
+I/flutter ( 7213): CN-PERF-STEP home_idle at 8s
+I/flutter ( 7213): CN-PERF-STEP home_scroll at 10s
+I/flutter ( 7213): CN-PERF-STEP tab_switches at 17s
+I/flutter ( 7213): CN-PERF-STEP page_transitions at 24s
+I/flutter ( 7213): CN-PERF-STEP translator_typing at 32s
+I/flutter ( 7213): CN-PERF-STEP translator_result at 40s
+I/flutter ( 7213): CN-PERF-STEP translator_typing_ja at 40s
+I/flutter ( 7213): CN-PERF-STEP conversation at 46s
+I/flutter ( 7213): CN-PERF-STEP dictionary_open at 54s
+I/flutter ( 7213): CN-PERF-STEP dictionary_search at 54s
+I/flutter ( 7213): CN-PERF-STEP dictionary_entry at 68s
+I/flutter ( 7213): CN-PERF-STEP academy_hub at 69s
+I/flutter ( 7213): CN-PERF-STEP academy_hiragana at 76s
+I/flutter ( 7213): CN-PERF-STEP academy_katakana at 84s
+I/flutter ( 7213): CN-PERF-STEP academy_kanji at 92s
+I/flutter ( 7213): CN-PERF-STEP stroke_hiragana at 104s
+I/flutter ( 7213): CN-PERF-STEP stroke_katakana at 111s
+I/flutter ( 7213): CN-PERF-STEP stroke_kanji at 118s
+I/flutter ( 7213): CN-PERF-STEP grammar at 125s
+I/flutter ( 7213): CN-PERF-STEP phrasebook at 138s
+I/flutter ( 7213): CN-PERF-STEP dialogues at 151s
+I/flutter ( 7213): CN-PERF-STEP settings_scroll at 166s
+I/flutter ( 7213): CN-PERF-STEP theme_switch at 172s
+I/flutter ( 7213): CN-PERF-STEP idle home at 192s
+adb uninstall failed: ProcessException: Process exited abnormally with exit code 1:
