@@ -197,7 +197,7 @@ class _ErrorNotebookScreenState extends State<ErrorNotebookScreen> {
                   key: const Key('notebook-practice'),
                   onPressed: open.isEmpty ? null : () => _practice(open),
                   icon: const Icon(Icons.fitness_center_rounded),
-                  label: LText(fa ? 'تمرین ${faDigitsAlways(min(open.length, 12))} اشتباه' : 'まちがい${min(open.length, 12)}この練習《れんしゅう》', color: CN.onPrimary, weight: FontWeight.w800, size: 13),
+                  label: LText(fa ? 'تمرین ${faDigitsAlways(min(open.length, 12))} اشتباه' : 'まちがい${min(open.length, 12)}この練習《れんしゅう》', color: open.isEmpty ? CN.textDim : CN.onPrimary, weight: FontWeight.w800, size: 13),
                 ),
               ),
               const SizedBox(width: 8),

@@ -853,7 +853,7 @@ class _PronBoxState extends State<_PronBox> {
         key: const Key('pron-open'),
         onPressed: widget.locked ? null : _open,
         icon: const Icon(Icons.graphic_eq_rounded),
-        label: LText(ja ? '発音《はつおん》ラボをひらく' : 'باز کردن آزمایشگاه تلفظ', color: CN.onPrimary, weight: FontWeight.w800),
+        label: LText(ja ? '発音《はつおん》ラボをひらく' : 'باز کردن آزمایشگاه تلفظ', color: widget.locked ? CN.textDim : CN.onPrimary, weight: FontWeight.w800),
       ),
       if (_last != null && _last!.overall == null)
         Padding(padding: const EdgeInsets.only(top: 8), child: WarnNote(text: plainRuby(ja ? 'ラボで点数《てんすう》が出《で》なかったので、この問題《もんだい》は数《かぞ》えません。' : 'آزمایشگاه نمره‌ای نداد؛ این سؤال حساب نمی‌شود.'))),

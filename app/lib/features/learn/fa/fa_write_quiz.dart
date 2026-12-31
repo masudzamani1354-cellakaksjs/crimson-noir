@@ -232,7 +232,7 @@ class _WriteQuizState extends State<_WriteQuiz> {
           FilledButton(
             key: const Key('writeq-grade'),
             onPressed: _strokes.isEmpty ? null : _grade,
-            child: RubyLabel('採点《さいてん》', style: JaText.style(size: 15, weight: FontWeight.w700, color: CN.onPrimary)),
+            child: RubyLabel('採点《さいてん》', style: JaText.style(size: 15, weight: FontWeight.w700, color: _strokes.isEmpty ? CN.textDim : CN.onPrimary)),
           ),
         ])
       else ...[

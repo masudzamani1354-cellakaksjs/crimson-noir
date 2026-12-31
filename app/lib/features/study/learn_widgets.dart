@@ -89,7 +89,7 @@ class _LearnInputCardState extends State<LearnInputCard> {
               FilledButton.icon(
                 key: const Key('learn-go'),
                 onPressed: lang == null || widget.busy ? null : _go,
-                icon: widget.busy ? SizedBox(width: 18, height: 18, child: CNLoader(size: 8, color: CN.onPrimary)) : const Icon(Icons.auto_awesome_rounded, size: 18),
+                icon: widget.busy ? SizedBox(width: 18, height: 18, child: CNLoader(size: 8, color: CN.textDim)) : const Icon(Icons.auto_awesome_rounded, size: 18),
                 label: Text(widget.actionLabel ?? L.t('بررسی', '分析')),
               ),
             ],
