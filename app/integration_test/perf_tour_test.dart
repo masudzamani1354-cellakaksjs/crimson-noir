@@ -170,9 +170,16 @@ Map<String, Object?> _stats(_Seg s) {
 /// notifications» 128 frames in 2 s, raster 2 ms = the same scene drawn again). What the app itself asks for goes
 /// through SchedulerBinding.scheduleFrame / scheduleForcedFrame (tickers, setState, markNeedsPaint): those are
 /// counted here, at most once per frame, as `app_frames`.
+///
+/// A frame nobody asked for is not drawn at all (skipped begin/draw pair, so the binding does not ask again): the
+/// tour then renders like the real app, and the emulator's software GPU (SwiftShader, 3 cores) is no longer kept
+/// busy redrawing still screens at 60 fps — the guest stalled ("device is not responding", adb offline) at a
+/// different screen in every run since 12-28 (52867003819: dialogues at 154 s; 52871364591: stroke_hiragana at
+/// 103 s) while the app itself kept drawing and was never killed.
 class _PerfBinding extends IntegrationTestWidgetsFlutterBinding {
   int appFrames = 0;
   bool _asked = false;
+  bool _skip = false;
 
   void _count() {
     if (_asked) return;
@@ -194,8 +201,19 @@ class _PerfBinding extends IntegrationTestWidgetsFlutterBinding {
 
   @override
   void handleBeginFrame(Duration? rawTimeStamp) {
+    _skip = framePolicy == LiveTestWidgetsFlutterBindingFramePolicy.fullyLive && !_asked;
     _asked = false;
+    if (_skip) return;
     super.handleBeginFrame(rawTimeStamp);
+  }
+
+  @override
+  void handleDrawFrame() {
+    if (_skip) {
+      _skip = false;
+      return;
+    }
+    super.handleDrawFrame();
   }
 }
 
