@@ -1,3 +1,10 @@
+# START HERE (for a new Hark account)
+Project: Crimson Noir, Japanese<->Persian translator & learning app (Flutter Android/Windows/Linux + Cloudflare Worker -> Gemini).
+Repo: github.com/masudzamani1354-cellakaksjs/crimson-noir (public). Connect GitHub (Hark app installed on that account) and Cloudflare (create an API token; account id 9b95d00111cb1367d54a987fd6d82aac).
+State 2026-12-31 11:30 Tehran: main 127c8fe = build 39 (Farid-only Persian voice; build-apk run 39, Release latest + /v1/app/latest). Build 38 = 3b85d86. Backend 1.7.7 live.
+User: Masud, writes Persian; answer in Persian, short, plain, results only, never say done unless verified.
+Read this whole file, then sections 10-11 are the full to-do list.
+
 # Crimson Noir - Handoff (for any new assistant or account)
 
 خلاصه برای مسعود: این فایل همه‌چیزیه که یه دستیار یا حساب دیگه لازم داره تا کار کریمسون نوآر رو بدون پرسیدن ادامه بده. بخش ۱۰ فهرست کامل همه‌ی درخواست‌هاییه که تو چت گفتی، با وضعیت هرکدوم (انجام شده، نصفه، انجام نشده، در حال انجام، کنار گذاشته شده). بخش ۱۱ چیزهاییه که قول داده شد ولی هنوز انجام نشده. به دستیار جدید بگو: «این فایل رو کامل بخون و طبق قانون‌هاش ادامه بده.» توکن و رمز داخلش نیست؛ اون‌ها رو خودت بهش می‌دی.
@@ -36,7 +43,7 @@ Crimson Noir: Japanese <-> Persian translator + learning app.
 - Tests never call real Gemini/TTS (mocks only).
 - Voice: one TTS engine per utterance; only real VOICEVOX styles (no DSP imitation, no nearest-voice substitution).
 - Android 6 and older impossible (minSdk 24). 32-bit -> online voices only. Windows 7/8 impossible (Flutter 3.50 needs Win10+); no 32-bit desktop.
-- Persian voice must be free + unlimited: Edge fa-IR (Dilara/Farid) default online, Piper fa_IR offline (Haaniye/Ganji; Amir misreads, manual only), Gemini TTS optional emotion layer (small free quota), cached 30 days in KV.
+- Persian voice must be free + unlimited: Edge fa-IR **Farid only** online (user 12-31 10:57: Dilara sounds bad — removed; never bring her back), Piper fa_IR offline (Haaniye/Ganji; Amir misreads, manual only), Gemini TTS optional emotion layer (small free quota), cached 30 days in KV.
 - Explanations in plain words, short sentences, examples, no jargon (both languages).
 - Subagents: push early and often to wip/* branches; /tmp gets wiped; max ~3 heavy Flutter agents at once (RAM).
 
@@ -248,7 +255,7 @@ Source: every user message in this project's chat, 2026-12-25 to 2026-12-31 00:4
 2. Literature tab «ادبی» (item 77): DONE in build 37 (tab + usage rules per kind); optional extra: rule lessons per proverb.
 3. First-run onboarding tutorial (item 123): DONE in build 37.
 4. Tutorial videos fa + ja (item 124): APPROVED by the user 12-31 01:28 - make them once the app is complete (emulator screen recordings + narration with an Iranian Persian voice and a Japanese voice), keep in the plan.
-5. Persian voice the user accepts as truly Iranian and natural (item 53): if wip/fa-voice-1231 does not satisfy him, try tiny-ava (Mana voice) offline and send him samples before shipping.
+5. Persian voice (item 53): user rejected Dilara; online voice is now Farid only (build 39, main 127c8fe). Ask him on the phone if Farid is OK; if not, try tiny-ava (Mana) offline and send samples first.
 6. AI tab animation, streaming, gapless voice, memory (items 110-112): DONE in build 37; user to confirm on the phone.
 7. Sentence DNA reuse across sections (item 30): DONE in build 37.
 8. Missing photos: 26 Iranian dishes on the ja side (item 90).
