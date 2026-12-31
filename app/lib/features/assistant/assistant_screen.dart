@@ -302,7 +302,12 @@ class _AssistantViewState extends State<AssistantView> {
       if (CN.reduceMotion(context)) {
         _scroll.jumpTo(_scroll.position.maxScrollExtent);
       } else {
-        unawaited(_scroll.animateTo(_scroll.position.maxScrollExtent, duration: CN.medium, curve: Curves.easeOutCubic));
+        // the list builds lazily, so the end it aims at is an estimate: land exactly on the real end afterwards
+        unawaited(_scroll.animateTo(_scroll.position.maxScrollExtent, duration: CN.medium, curve: Curves.easeOutCubic).then((_) {
+          if (!mounted || !_scroll.hasClients) return;
+          final p = _scroll.position;
+          if ((p.pixels - p.maxScrollExtent).abs() > 1) _scroll.jumpTo(p.maxScrollExtent);
+        }));
       }
     });
   }

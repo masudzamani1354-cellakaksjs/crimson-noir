@@ -212,6 +212,10 @@ void main() {
       await t.pump();
       await t.pump(const Duration(milliseconds: 300));
       expect((api.bodies.last['history'] as List).length, 2);
+      // the answer's DNA buttons make the first exchange taller: the second answer is reached by the scroll to the end
+      for (var k = 0; k < 4; k++) {
+        await t.pump(const Duration(milliseconds: 300));
+      }
       expect(find.byKey(const Key('assistant-reading-diff')), findsOneWidget);
       expect(find.byKey(const Key('assistant-diff-今日')), findsOneWidget);
       expect(find.byWidgetPredicate((w) => w is Semantics && w.properties.label == '«今日»: هوش مصنوعی «こんじつ» نوشته، واژه‌نامه «きょう・こんにち»'), findsOneWidget);
