@@ -460,6 +460,16 @@ void main() {
     _router.pop();
     await _wait(t, 600);
 
+    // ---------------------------------------------------------------- idle: nobody touches the screen
+    // 2026-12-31: an idle screen must draw (almost) nothing — decorative loops rest after a few cycles, Home's ink
+    // drift after InkBackground.activeFor (12 s). Each screen is opened and left alone; the last 2 s are measured.
+    for (final loc in const ['/', '/my-sentence', '/packs', '/notifications', '/conversation', '/translator']) {
+      if (_tourSw.elapsed.inMinutes >= _budgetMin) break;
+      await _go(t, loc, settleMs: loc == '/' ? 13500 : 6000);
+      await _seg(t, 'idle ${loc == '/' ? 'home' : loc.substring(1)}', () => _wait(t, 2000));
+    }
+
+
     // ---------------------------------------------------------------- every other screen (incl. ones added later)
     const done = {
       '/splash', '/', '/translator', '/academy', '/academy/hiragana', '/academy/katakana', '/academy/kanji',
