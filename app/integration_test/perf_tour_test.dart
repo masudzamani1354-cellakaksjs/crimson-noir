@@ -50,10 +50,12 @@ class _Frame {
 }
 
 class _Seg {
-  _Seg(this.name) : t0 = Timeline.now, rss0 = ProcessInfo.currentRss;
+  _Seg(this.name) : t0 = Timeline.now, rss0 = ProcessInfo.currentRss, asked0 = _appFrames;
   final String name;
   final int t0;
   final int rss0;
+  final int asked0;
+  int asked1 = -1;
   int t1 = 0;
   int rss1 = 0;
   final List<_Frame> frames = [];
@@ -85,6 +87,7 @@ class _Recorder {
     final s = cur;
     if (s == null) return;
     s.t1 = Timeline.now;
+    s.asked1 = _appFrames;
     s.rss1 = ProcessInfo.currentRss;
     maxRss = math.max(maxRss, s.rss1);
     cur = null;
@@ -154,11 +157,49 @@ Map<String, Object?> _stats(_Seg s) {
     'over_build_pct': n == 0 ? 0 : r2(100 * overB / n),
     'over_raster_pct': n == 0 ? 0 : r2(100 * overR / n),
     'janky_pct': n == 0 ? 0 : r2(100 * janky / n),
+    if (s.asked0 >= 0 && s.asked1 >= 0) 'app_frames': s.asked1 - s.asked0,
     'rss_start_mb': r2(s.rss0 / 1048576),
     'rss_end_mb': r2(s.rss1 / 1048576),
     if (s.note.isNotEmpty) 'note': s.note,
   };
 }
+
+/// The test binding asks the engine for a new frame after every frame it draws (LiveTestWidgetsFlutterBinding
+/// ._handleDrawFrame calls platformDispatcher.scheduleFrame() unconditionally in fullyLive), so FrameTiming counts
+/// the binding's own frames too: an untouched screen shows 60+ frames a second (Windows 52867003819: «idle
+/// notifications» 128 frames in 2 s, raster 2 ms = the same scene drawn again). What the app itself asks for goes
+/// through SchedulerBinding.scheduleFrame / scheduleForcedFrame (tickers, setState, markNeedsPaint): those are
+/// counted here, at most once per frame, as `app_frames`.
+class _PerfBinding extends IntegrationTestWidgetsFlutterBinding {
+  int appFrames = 0;
+  bool _asked = false;
+
+  void _count() {
+    if (_asked) return;
+    _asked = true;
+    appFrames++;
+  }
+
+  @override
+  void scheduleFrame() {
+    _count();
+    super.scheduleFrame();
+  }
+
+  @override
+  void scheduleForcedFrame() {
+    _count();
+    super.scheduleForcedFrame();
+  }
+
+  @override
+  void handleBeginFrame(Duration? rawTimeStamp) {
+    _asked = false;
+    super.handleBeginFrame(rawTimeStamp);
+  }
+}
+
+int get _appFrames => WidgetsBinding.instance is _PerfBinding ? (WidgetsBinding.instance as _PerfBinding).appFrames : -1;
 
 final _rec = _Recorder();
 GoRouter get _router => GoRouter.of(rootNavigatorKey.currentContext!);
@@ -166,7 +207,8 @@ GoRouter get _router => GoRouter.of(rootNavigatorKey.currentContext!);
 /// Lets [ms] of real time pass. The binding is fullyLive, so the engine draws exactly the frames the app asks for;
 /// until 2026-12-31 this pumped a frame every ~32 ms, so every "idle" screen showed 25–40 frames a second that the
 /// app never asked for (Windows report: my-sentence, packs, notifications, conversation "drawing constantly").
-/// An idle screen now shows ~0 frames, and a screen that really loops shows its own frames.
+/// An idle screen now asks for ~0 frames (`app_frames`; FrameTiming still counts the binding's own redraws, see
+/// [_PerfBinding]), and a screen that really loops asks for its own frames.
 Future<void> _wait(WidgetTester t, int ms) async {
   if (t.binding is LiveTestWidgetsFlutterBinding &&
       (t.binding as LiveTestWidgetsFlutterBinding).framePolicy == LiveTestWidgetsFlutterBindingFramePolicy.fullyLive) {
@@ -278,6 +320,7 @@ List<String> _allPaths() {
 }
 
 void main() {
+  _PerfBinding();
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
 

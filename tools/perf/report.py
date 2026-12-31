@@ -96,10 +96,11 @@ def one(d):
         if sl:
             out.append(sl + "\n")
         if r:
-            out.append("| screen | frames | build avg | build p90 | build p99 | build worst | raster avg | raster p90 | raster p99 | raster worst | janky % | RSS MB |")
-            out.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+            out.append("| screen | frames | app frames | build avg | build p90 | build p99 | build worst | raster avg | raster p90 | raster p99 | raster worst | janky % | RSS MB |")
+            out.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
             for s in r["segments"]:
-                out.append("| {name} | {frames} | {build_avg} | {build_p90} | {build_p99} | {build_max} | {raster_avg} | {raster_p90} | {raster_p99} | {raster_max} | {janky_pct} | {rss_end_mb} |".format(**{k: fmt(v) for k, v in s.items()})
+                s = {"app_frames": None, **s}
+                out.append("| {name} | {frames} | {app_frames} | {build_avg} | {build_p90} | {build_p99} | {build_max} | {raster_avg} | {raster_p90} | {raster_p99} | {raster_max} | {janky_pct} | {rss_end_mb} |".format(**{k: fmt(v) for k, v in s.items()})
                            + (f" {s['note']}" if s.get("note", "").startswith("error") else ""))
         out.append("")
     return "\n".join(out)
