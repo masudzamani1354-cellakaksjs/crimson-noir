@@ -1,0 +1,39 @@
+distro: Debian GNU/Linux 12 (bookworm) · glibc 2.36 · x86_64
+libsecret on the system: 
+tar.gz: every library resolves
+app exit code 0 after 95 s
+  CN-PROOF [0.0s] selftest start: linux Linux 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 cpus=4 exe=/tmp/appimage_extracted_7cde913c2534e1947f8a15953c037ed4/usr/bin/crimson_noir
+  CN-PROOF [1.2s] shot 01_intro_mid.png exit=0
+  CN-PROOF [8.0s] shot 02_side_setup.png exit=0
+  CN-PROOF [8.0s] first-run side picker shown; picked the Persian-speaker side
+  CN-PROOF [8.2s] home reached after 8204 ms
+  CN-PROOF [9.7s] frames intro: n=61 build avg 0.5 worst 3.0 ms · raster avg 115.9 worst 738.4 ms · over 16.7ms: 61 · dropped@60Hz≈779
+  CN-PROOF [9.9s] shot 03_home.png exit=0
+  CN-PROOF [9.9s] voicevox shipped=true world=true
+  CN-PROOF [52.4s] voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=953ms synth=870ms
+  CN-PROOF [67.1s] mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+  CN-PROOF [67.1s] tinyasr ok: version 10 from /tmp/appimage_extracted_7cde913c2534e1947f8a15953c037ed4/usr/bin/lib/libtinyasr.so
+  CN-PROOF [68.7s] shot 04_transition_mid.png exit=0
+  CN-PROOF [79.2s] frames transitions: n=19 build avg 7.7 worst 49.5 ms · raster avg 434.4 worst 771.2 ms · over 16.7ms: 19 · dropped@60Hz≈945
+  CN-PROOF [81.2s] shot 05_stroke_practice.png exit=0
+  CN-PROOF [84.5s] shot 06_theme_switch_mid.png exit=0
+  CN-PROOF [86.4s] shot 07_themes_miku_light.png exit=0
+  CN-PROOF [88.5s] shot 08_themes_santoor_dark.png exit=0
+  CN-PROOF [90.5s] shot 09_themes_sunny_light.png exit=0
+  CN-PROOF [92.3s] shot 10_themes_crimson_noir_dark.png exit=0
+  CN-PROOF [93.8s] frames theme_switch: n=7 build avg 9.1 worst 23.5 ms · raster avg 1268.8 worst 1764.2 ms · over 16.7ms: 7 · dropped@60Hz≈1162
+  CN-PROOF [93.8s] selftest done
+SUMMARY debian-12: glibc=2.36 home=ok voicevox=ok mecari=ok tinyasr=ok
+total 1368
+drwxr-xr-x 2 root root   4096 Dec 31 08:25 .
+drwxr-xr-x 3 root root   4096 Dec 31 08:23 ..
+-rw-r--r-- 1 root root   5965 Dec 31 08:23 01_intro_mid.png
+-rw-r--r-- 1 root root  98374 Dec 31 08:23 02_side_setup.png
+-rw-r--r-- 1 root root 113550 Dec 31 08:23 03_home.png
+-rw-r--r-- 1 root root 165325 Dec 31 08:24 04_transition_mid.png
+-rw-r--r-- 1 root root 165670 Dec 31 08:25 05_stroke_practice.png
+-rw-r--r-- 1 root root 158378 Dec 31 08:25 06_theme_switch_mid.png
+-rw-r--r-- 1 root root 167180 Dec 31 08:25 07_themes_miku_light.png
+-rw-r--r-- 1 root root 166356 Dec 31 08:25 08_themes_santoor_dark.png
+-rw-r--r-- 1 root root 166356 Dec 31 08:25 09_themes_sunny_light.png
+-rw-r--r-- 1 root root 166356 Dec 31 08:25 10_themes_crimson_noir_dark.png
