@@ -1,0 +1,22 @@
+bundled from the build system: libsecret-1.so.0
+RUNPATH set to $ORIGIN: libaudioplayers_linux_plugin.so, libflutter_secure_storage_linux_plugin.so, librecord_linux_plugin.so
+
+file                                               GLIBC  GLIBCXX
+crimson_noir                                       2.2.5      3.4
+lib/libapp.so                                          -        -
+lib/libaudioplayers_linux_plugin.so                 2.14   3.4.26
+lib/libcn_world.so                                  2.29        -
+lib/libflutter_linux_gtk.so                         2.18        -
+lib/libflutter_secure_storage_linux_plugin.so       2.14   3.4.21
+lib/libmecari_capi.so                               2.27   3.4.21
+lib/libonnxruntime.so                               2.16   3.4.19
+lib/librecord_linux_plugin.so                      2.2.5        -
+lib/libsecret-1.so.0                                2.14        -
+lib/libsherpa-onnx-c-api.so                         2.16   3.4.19
+lib/libsqlite3.so                                   2.29        -
+lib/libtinyasr.so                                   2.30        -
+lib/libvoicevox_core.so                             2.30   3.4.26
+lib/libvoicevox_onnxruntime.so                      2.29   3.4.26
+
+glibc floor of what always loads (exe + Flutter + plugins + bundled libs): 2.29 (lib/libsqlite3.so)
+unresolved on the build system: none

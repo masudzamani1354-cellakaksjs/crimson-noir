@@ -1,0 +1,2 @@
+56f311af63f4bf5249730eda83126cba86b554a97319b51e3e8d58978860aadd  crimson-noir-linux-x64.AppImage
+e0198812545085a5f1d0d416b1a2c5bfcbfa47b8e055178d5ec8aa74380faa2e  crimson-noir-linux-x64.tar.gz
