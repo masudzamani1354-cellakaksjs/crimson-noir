@@ -1,0 +1,354 @@
+[
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.11 [icon:f33c  صفر تا صد] → DisplayFeatureSubScreen>AlertDialog>Dialog",
+  "detail": "یک دوره‌ی کامل از صفر: صدا و خط، واژه، دستور، گفت‌وگو، شنیدن، خواندن و نوشتن، و …",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.12",
+  "detail": "icon:f0250 󰉐 مترجم",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.13 [icon:f107  خانه] → HomeScreen",
+  "detail": "عامیانه، جوونانه و فحش ژاپنی، بدون سانسور",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.8/0.4",
+  "detail": "icon:f7ef  تاریخچه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.9/0.5",
+  "detail": "icon:f8b4  واژه‌نامه",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.10/0.2 [AI هوش مصنوعی جدید سؤال درباره‌ی ژاپنی، فارسی، فرهنگ، قوانین و طرز کار برنامه icon:f63b ] → AssistantScreen",
+  "detail": "هوش مصنوعی",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.10/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "فرق اصلی: در ایران «نه»ی اول اغلب نصفه است و باید دوباره پرسید. در ژاپن «نه» را …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.10/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "در فارسی «شما» احترام است. در ژاپنی «あなた» (تو/شما) برای بزرگ‌ترها بی‌ادبانه به ن…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.10/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "در فارسی ادب بیشتر با «شما» و فعلِ جمع نشان داده می‌شود. در ژاپنی با آخرِ فعل (ま…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.10/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "لقمه‌ی کوچک برنجِ سرکه‌زده که با دست فشرده و برشی از ماهی خام یا غذای دریایی روی…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.10/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "برنج سرکه‌زده و مواد مغز که با ورق جلبک نوری لوله و برش زده می‌شود. کانپیو‌ماکی …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.10/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "کاسه‌ی برنج سرکه‌زده که مواد رنگی (املت رشته‌ای، سبزی پخته، میگو، قارچ) رویش «پا…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.10/0.9",
+  "detail": "icon:f030c 󰌌 آکادمی",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.11/1.7",
+  "detail": "icon:f012e 󰄮 صفر تا صد",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.13/0.1 [icon:f36e ] → SettingsScreen",
+  "detail": "https://crimson-noir-api.crimson-noir.workers.dev",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.13/0.4 [icon:f899  کتابچه‌ی سفر ۲۵۶ جمله‌ی آماده، آفلاین] → PhrasebookScreen",
+  "detail": "4× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.13/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.13/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "tap 0.13/0.17 [文 جدید ادبی ضرب‌المثل، چهارکانجی و کنایه‌ی ژاپنی با قاعده‌ی کاربرد] → LiteratureScreen",
+  "detail": "2× icon:f720  قاعده‌های بیشتر",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/translator",
+  "step": "02_translator__0.13_0.17.png",
+  "detail": "3.08 fg#f4f1ea bg#e65b66 fs13.5: دیدن همه",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "fa_dark_a17",
+  "route": "/academy/katakana",
+  "step": "tap 0.1 [ア آ icon:f029a 󰊚 a] → CharacterDetailScreen",
+  "detail": "خط ۱ از ۲",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/history",
+  "step": "tap 0.4",
+  "detail": "icon:f7ef  تاریخچه",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/phrasebook",
+  "step": "open",
+  "detail": "4× icon:f523 ",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/phrasebook",
+  "step": "page2",
+  "detail": "5× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/phrasebook",
+  "step": "18_phrasebook_1page2.png",
+  "detail": "3.94 fg#7e7e7e bg#212128 fs12.0: Where can I pick up my luggage?",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_dark_a17",
+  "route": "/phrasebook",
+  "step": "18_phrasebook_1page2.png",
+  "detail": "2.60 fg#5d5c5d bg#1a1a20 fs12.0: My suitcase hasn't come out.",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/phrasebook",
+  "step": "tap 0.4",
+  "detail": "✈️ فرودگاه",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/kinaye",
+  "step": "open",
+  "detail": "6× icon:f01d1 󰇑",
+  "count": 3
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_dark_a17",
+  "route": "/kinaye",
+  "step": "tap 0.6 [雀の涙 すずめのなみだ · suzumenonamida خیلی کم؛ یک ذره (بیشتر برای پول و حقوق) خنثی tip:نشان کردن icon:f01d1 󰇑] → SlangScreen>DisplayFeatureSubScreen>BottomSheet",
+  "detail": "い。",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/kinaye",
+  "step": "tap 0.6 [雀の涙 すずめのなみだ · suzumenonamida خیلی کم؛ یک ذره (بیشتر برای پول و حقوق) خنثی tip:نشان کردن icon:f01d1 󰇑] → SlangScreen>DisplayFeatureSubScreen>BottomSheet",
+  "detail": "2× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/appearance",
+  "step": "tap 0.6",
+  "detail": "عادی",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_a17",
+  "route": "/appearance",
+  "step": "tap 0.7",
+  "detail": "Crimson Noir icon:f635 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/literature",
+  "step": "open",
+  "detail": "2× icon:f720  قاعده‌های بیشتر",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/literature",
+  "step": "34_literature_0top.png",
+  "detail": "3.08 fg#f4f1ea bg#e65b66 fs13.5: دیدن همه",
+  "count": 6
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/literature",
+  "step": "page2",
+  "detail": "3× دیدن همه icon:f63b ",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/literature",
+  "step": "34_literature_1page2.png",
+  "detail": "3.07 fg#f0ede6 bg#e25964 fs13.5: دیدن همه",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/study/furigana?text=%E6%98%A8%E6%97%A5%E3%80%81%E5%8F%8B%E9%81%94%E3%81%A8%E9%A7%85%E5%89%8D%E3%81%AE%E5%96%AB%E8%8C%B6%E5%BA%97%E3%81%A7%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%82%92%E9%A3%B2%E3%81%BF%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82",
+  "step": "open",
+  "detail": "2× ー",
+  "count": 1
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_dark_a17",
+  "route": "/study/furigana?text=%E6%98%A8%E6%97%A5%E3%80%81%E5%8F%8B%E9%81%94%E3%81%A8%E9%A7%85%E5%89%8D%E3%81%AE%E5%96%AB%E8%8C%B6%E5%BA%97%E3%81%A7%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%82%92%E9%A3%B2%E3%81%BF%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82",
+  "step": "tap 0.6 [昨] → FuriganaToolScreen>DisplayFeatureSubScreen>BottomSheet",
+  "detail": "昨日、友達と駅前の喫茶店でコーヒーを飲みました。",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/keigo",
+  "step": "open",
+  "detail": "2× icon:f523 ",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/keigo",
+  "step": "page2",
+  "detail": "4× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/keigo",
+  "step": "end",
+  "detail": "敬語の指針（文化審議会答申, 2007）— 文化庁",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/keigo",
+  "step": "end",
+  "detail": "3× icon:f66c ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/keigo",
+  "step": "tap 0.3",
+  "detail": "پنج نوع",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/exams",
+  "step": "tap 0.4",
+  "detail": "N5",
+  "count": 2
+ }
+]
