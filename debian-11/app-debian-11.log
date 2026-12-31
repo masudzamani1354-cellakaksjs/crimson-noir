@@ -1,0 +1,32 @@
+
+(com.crimsonnoir.crimson_noir:6074): Atk-CRITICAL **: 08:24:14.751: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+CN-PROOF [0.0s] selftest start: linux Linux 7.0.0-1024-azure #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026 cpus=4 exe=/tmp/appimage_extracted_7cde913c2534e1947f8a15953c037ed4/usr/bin/crimson_noir
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0)
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+connectivity: device network state unavailable (SocketException: Connection failed (OS Error: No such file or directory, errno = 2), address = /var/run/dbus/system_bus_socket, port = 0); relying on the server ping
+CN-PROOF [1.3s] shot 01_intro_mid.png exit=0
+CN-PROOF [4.3s] shot 02_side_setup.png exit=0
+CN-PROOF [4.3s] first-run side picker shown; picked the Persian-speaker side
+CN-PROOF [4.5s] home reached after 4484 ms
+CN-PROOF [6.0s] frames intro: n=76 build avg 1.5 worst 22.5 ms · raster avg 54.8 worst 236.3 ms · over 16.7ms: 76 · dropped@60Hz≈481
+CN-PROOF [6.3s] shot 03_home.png exit=0
+CN-PROOF [6.3s] voicevox shipped=true world=true
+2026-12-31T08:24:59.962369+00:00  INFO voicevox_core::synthesizer: GPUをテストします:
+2026-12-31T08:24:59.962437+00:00  INFO voicevox_core::synthesizer:   * CUDA (device_id=0): 現在ロードされているONNX Runtimeでは利用できません
+2026-12-31T08:24:59.962441+00:00  INFO voicevox_core::synthesizer:   * DirectML (device_id=0): 現在ロードされているONNX Runtimeでは利用できません
+2026-12-31T08:24:59.962446+00:00  INFO voicevox_core::synthesizer: CPUを利用します
+CN-PROOF [47.0s] voicevox tts ok: 106028 bytes, 24000 Hz, 2.21 s, rms=0.045, moras=14 [キョオワトテモイイテンキデスネ], load=1001ms synth=894ms
+CN-PROOF [60.7s] mecari shipped=true analysis=["橋:はし","を:を","渡っ:わたっ","て:て","東京:とうきょう","に:に","行き:いき","まし:まし","た:た","。:null"]
+CN-PROOF [60.7s] tinyasr ok: version 10 from /tmp/appimage_extracted_7cde913c2534e1947f8a15953c037ed4/usr/bin/lib/libtinyasr.so
+CN-PROOF [62.2s] shot 04_transition_mid.png exit=0
+CN-PROOF [72.8s] frames transitions: n=81 build avg 3.7 worst 54.9 ms · raster avg 129.7 worst 285.3 ms · over 16.7ms: 81 · dropped@60Hz≈1178
+CN-PROOF [74.7s] shot 05_stroke_practice.png exit=0
+CN-PROOF [78.1s] shot 06_theme_switch_mid.png exit=0
+CN-PROOF [80.1s] shot 07_themes_miku_light.png exit=0
+CN-PROOF [82.1s] shot 08_themes_santoor_dark.png exit=0
+CN-PROOF [84.0s] shot 09_themes_sunny_light.png exit=0
+CN-PROOF [85.9s] shot 10_themes_crimson_noir_dark.png exit=0
+CN-PROOF [87.4s] frames theme_switch: n=28 build avg 10.7 worst 39.2 ms · raster avg 280.6 worst 330.9 ms · over 16.7ms: 28 · dropped@60Hz≈1048
+CN-PROOF [87.4s] selftest done
