@@ -11,6 +11,12 @@ Read this whole file, then sections 10-11 are the full to-do list.
 
 Updated: 2026-12-31 05:30 (Tehran, UTC+03:30). Keep this file current: docs/HANDOFF.md in the repo.
 
+## 0. NEWEST USER REQUEST (2026-12-31 11:31) — DO THIS FIRST
+User: «این صداهای فارسی رو کلا پاک کن، خیلی مزخرفن و خرابن، آدم ژاپنی اشتباه می‌فهمه. بجاش برای رومانجی در صورت لازم َ ِ ُ بذار».
+- Remove ALL Persian text-to-speech from the app (Edge Farid, Piper, Gemini Persian voices, Persian karaoke/read-aloud buttons, Persian voice downloads/settings, AI-tab Persian reading). Japanese voices stay. Keep nothing that plays Persian audio.
+- Instead, on the ja side (Japanese learners of Persian), wherever Persian is shown for learning (and next to its romanization), add short-vowel marks (fatha َ kasra ِ damma ُ) where needed so the reading is unambiguous. Only from a recorded source (dictionary with vocalization / hand-reviewed); never guess — if unsure, leave unmarked. Toggle in settings is fine.
+- Update tests, release notes (fa+ja), ship as build 40, then update this file.
+
 ## 1. What it is
 Crimson Noir: Japanese <-> Persian translator + learning app.
 - App: Flutter (Android main target; Windows + Linux desktop builds, x64 and arm64). Package app/.
@@ -43,7 +49,7 @@ Crimson Noir: Japanese <-> Persian translator + learning app.
 - Tests never call real Gemini/TTS (mocks only).
 - Voice: one TTS engine per utterance; only real VOICEVOX styles (no DSP imitation, no nearest-voice substitution).
 - Android 6 and older impossible (minSdk 24). 32-bit -> online voices only. Windows 7/8 impossible (Flutter 3.50 needs Win10+); no 32-bit desktop.
-- Persian voice must be free + unlimited: Edge fa-IR **Farid only** online (user 12-31 10:57: Dilara sounds bad — removed; never bring her back), Piper fa_IR offline (Haaniye/Ganji; Amir misreads, manual only), Gemini TTS optional emotion layer (small free quota), cached 30 days in KV.
+- Persian voice must be free + unlimited: (SUPERSEDED 12-31 11:31: remove all Persian voices, see §0) Edge fa-IR **Farid only** online (user 12-31 10:57: Dilara sounds bad — removed; never bring her back), Piper fa_IR offline (Haaniye/Ganji; Amir misreads, manual only), Gemini TTS optional emotion layer (small free quota), cached 30 days in KV.
 - Explanations in plain words, short sentences, examples, no jargon (both languages).
 - Subagents: push early and often to wip/* branches; /tmp gets wiped; max ~3 heavy Flutter agents at once (RAM).
 
