@@ -1,0 +1,322 @@
+[
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "open",
+  "detail": "عامیانه، جوونانه و فحش ژاپنی، بدون سانسور",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "page2",
+  "detail": "ضرب‌المثل، چهارکانجی و کنایه‌ی ژاپنی با قاعده‌ی کاربرد",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "page2",
+  "detail": "ویزا، کار، رانندگی، الکل، پلیس… به زبان ساده، با مقایسه با ایران",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "page2",
+  "detail": "سؤال درباره‌ی ژاپنی، فارسی، فرهنگ و برنامه",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "page2",
+  "detail": "ترجمه‌ی دوتکه، فوریگانا، معنای عمیق، کارت مرور، لحن، دی‌ان‌ای جمله",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.1 [icon:f36e ] → SettingsScreen",
+  "detail": "https://crimson-noir-api.crimson-noir.workers.dev",
+  "count": 3
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.3 [icon:f012e 󰄮 آموزش صفر تا صد ژاپنی جدید از حروف و صدا تا پیشرفته؛ با تمرین، آزمون و تحلیل نقاط ضعف icon:f63b ] → DisplayFeatureSubScreen>AlertDialog>Dialog",
+  "detail": "یک دوره‌ی کامل از صفر: صدا و خط، واژه، دستور، گفت‌وگو، شنیدن، خواندن و نوشتن، و …",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.4 [icon:f899  کتابچه‌ی سفر ۲۵۶ جمله‌ی آماده، آفلاین] → PhrasebookScreen",
+  "detail": "4× icon:f523 ",
+  "count": 3
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.8 [俗 اصطلاحات عامیانه، جوونانه و فحش ژاپنی، بدون سانسور] → SlangScreen",
+  "detail": "5× icon:f01d1 󰇑",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.17 [文 جدید ادبی ضرب‌المثل، چهارکانجی و کنایه‌ی ژاپنی با قاعده‌ی کاربرد] → LiteratureScreen",
+  "detail": "2× icon:f720  قاعده‌های بیشتر",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "01_home__0.17.png",
+  "detail": "3.08 fg#f4f1ea bg#e65b66 fs13.5: دیدن همه",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 1.9 [icon:f596  جدید هوش مصنوعی سؤال درباره‌ی ژاپنی، فارسی، فرهنگ و برنامه] → AssistantScreen",
+  "detail": "هوش مصنوعی",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.2/0.12",
+  "detail": "icon:f0250 󰉐 مترجم",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.3/1.7",
+  "detail": "icon:f012e 󰄮 صفر تا صد",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.4/0.5",
+  "detail": "✈️ فرودگاه",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.6/0.5",
+  "detail": "N5 84/84",
+  "count": 2
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.6/0.6 [〜ちゃいけない・〜じゃいけない نباید کاری را انجام داد (شکل محاوره‌ای) icon:f63b ] → GrammarPointScreen",
+  "detail": "N5 · 〜ちゃいけない・〜じゃいけない",
+  "count": 1
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.6/0.6 [〜ちゃいけない・〜じゃいけない نباید کاری را انجام داد (شکل محاوره‌ای) icon:f63b ] → GrammarPointScreen",
+  "detail": "Japanese-only on fa side: N5 · 〜ちゃいけない・〜じゃいけない",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.10/0.4",
+  "detail": "icon:f7ef  تاریخچه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.11/0.5",
+  "detail": "icon:f8b4  واژه‌نامه",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.12/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "فرق اصلی: در ایران «نه»ی اول اغلب نصفه است و باید دوباره پرسید. در ژاپن «نه» را …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.12/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "در فارسی «شما» احترام است. در ژاپنی «あなた» (تو/شما) برای بزرگ‌ترها بی‌ادبانه به ن…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.12/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "در فارسی ادب بیشتر با «شما» و فعلِ جمع نشان داده می‌شود. در ژاپنی با آخرِ فعل (ま…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.12/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "لقمه‌ی کوچک برنجِ سرکه‌زده که با دست فشرده و برشی از ماهی خام یا غذای دریایی روی…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.12/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "برنج سرکه‌زده و مواد مغز که با ورق جلبک نوری لوله و برش زده می‌شود. کانپیو‌ماکی …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.12/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "کاسه‌ی برنج سرکه‌زده که مواد رنگی (املت رشته‌ای، سبزی پخته، میگو، قارچ) رویش «پا…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.12/0.9",
+  "detail": "icon:f030c 󰌌 آکادمی",
+  "count": 2
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 0.16/0.3",
+  "detail": "همه",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "fa_dark_a17",
+  "route": "/",
+  "step": "tap 1.4/0.1 [ア آ icon:f029a 󰊚 a] → CharacterDetailScreen",
+  "detail": "خط ۱ از ۲",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/dictionary",
+  "step": "tap 0.5",
+  "detail": "icon:f8b4  واژه‌نامه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/vocabulary",
+  "step": "tap 0.1",
+  "detail": "واژه‌های ذخیره‌شده",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/conversation",
+  "step": "open",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_a17",
+  "route": "/conversation",
+  "step": "open",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/theme-setup",
+  "step": "tap 0.6",
+  "detail": "عادی",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_a17",
+  "route": "/theme-setup",
+  "step": "tap 0.7",
+  "detail": "Crimson Noir icon:f635 ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/verbs",
+  "step": "tap 0.2",
+  "detail": "صرف‌کننده",
+  "count": 2
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/verbs",
+  "step": "tap 0.3 [会う あう · فعل گروه ۱ (五段 godan) · N5 · to meet icon:f63b ] → ConjTableScreen",
+  "detail": "連用形 (ます語幹)",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_a17",
+  "route": "/learn/ency",
+  "step": "tap 0.1",
+  "detail": "مقاله‌ها",
+  "count": 2
+ }
+]
