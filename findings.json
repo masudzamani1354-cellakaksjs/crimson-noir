@@ -1,0 +1,666 @@
+[
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "open",
+  "detail": "یک دوره‌ی کامل از صفر: صدا و خط، واژه، دستور، گفت‌وگو، شنیدن، خواندن و نوشتن، و …",
+  "count": 1
+ },
+ {
+  "kind": "exception",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "scroll",
+  "detail": "ListTile background color or ink splashes may be invisible. @ ?",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.0.png",
+  "detail": "4.15 fg#89682e bg#ede6da fs11.0: جدید",
+  "count": 17
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.3 [نبرد حافظه icon:f7c4 ] → MemoryBattleScreen",
+  "detail": "9× icon:f7e4 ",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.8 [icon:f1c2  واژه‌نامه] → DictionaryScreen",
+  "detail": "کانجی، کانا، روماجی، انگلیسی یا فارسی…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.8.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: راهنمای جست‌وجو",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.10",
+  "detail": "icon:f012e 󰄮 صفر تا صد",
+  "count": 15
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.12 [icon:f107  خانه] → HomeScreen",
+  "detail": "ژاپنی ⇄ فارسی، با روماجی و تحلیل جمله",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.12 [icon:f107  خانه] → HomeScreen",
+  "detail": "حرف زدن با ژاپنی‌ها، تایپ یا صدا",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.12 [icon:f107  خانه] → HomeScreen",
+  "detail": "چند شخصیت، تخیلی با افکت",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 0.1/0.3",
+  "detail": "آموزش icon:f00a3 󰂣",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.7/0.4",
+  "detail": "icon:f7ef  تاریخچه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.8/0.5",
+  "detail": "icon:f8b4  واژه‌نامه",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.9/0.2 [AI هوش مصنوعی جدید سؤال درباره‌ی ژاپنی، فارسی، فرهنگ، قوانین و طرز کار برنامه icon:f63b ] → AssistantScreen",
+  "detail": "هوش مصنوعی",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.9_0.2.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: جواب‌ها را هوش مصنوعی می‌نویسد و ممکن است اشتباه باشد.",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.9/0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "فرق اصلی: در ایران «نه»ی اول اغلب نصفه است و باید دوباره پرسید. در ژاپن «نه» را …",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.9_0.3.png",
+  "detail": "4.15 fg#353535 bg#b0925c fs10.5: جدید ⁦۲۰۲۶-۱۲-۲۹⁩",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.9/0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "لقمه‌ی کوچک برنجِ سرکه‌زده که با دست فشرده و برشی از ماهی خام یا غذای دریایی روی…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.9_0.4.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: にぎ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.9_0.4.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: ずし",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.9/0.7",
+  "detail": "icon:f030c 󰌌 آکادمی",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.9_0.11.png",
+  "detail": "3.62 fg#9c7631 bg#f3efe6 fs11.5: هشدار",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.9_1.3.png",
+  "detail": "1.32 fg#e0d6c4 bg#f8f5ee fs11.0: سا",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.9_1.3.png",
+  "detail": "1.32 fg#e0d6c4 bg#f8f5ee fs11.0: سه",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.11_0.1.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: حالت مانگا و داستان",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.11/0.12",
+  "detail": "icon:f0250 󰉐 مترجم",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.12/0.4 [icon:f899  کتابچه‌ی سفر ۲۵۶ جمله‌ی آماده، آفلاین] → PhrasebookScreen",
+  "detail": "2× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.12_0.4.png",
+  "detail": "3.44 fg#8a8a8d bg#ffffff fs12.0: Excuse me, where is the check-in counter?",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.12_0.4.png",
+  "detail": "3.44 fg#8a8a8d bg#ffffff fs12.0: This is my passport.",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.12/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "tap 1.12/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.12_1.2.png",
+  "detail": "3.66 fg#f4d9db bg#c8414d fs11.5: ۱۶۲۶",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.12_1.5.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: نمونه‌ی امروز",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/course",
+  "step": "03_course__1.12_1.5.png",
+  "detail": "3.73 fg#16151b bg#c8414d fs13.5: دیدن همه",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/academy/kanji",
+  "step": "open",
+  "detail": "کانجی، خوانش (やま / yama) یا معنی فارسی/انگلیسی",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/academy/kanji",
+  "step": "open",
+  "detail": "8× icon:f029a 󰊚",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/academy/kanji",
+  "step": "page2",
+  "detail": "12× icon:f029a 󰊚",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/academy/kanji",
+  "step": "end",
+  "detail": "15× icon:f029a 󰊚",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_light_small",
+  "route": "/academy/kanji",
+  "step": "tap 0.6",
+  "detail": "N5",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/academy/kanji",
+  "step": "07_academy-kanji__0.7.png",
+  "detail": "4.23 fg#c8414d bg#faeced fs11.0: سطح ⁦JLPT N5⁩",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/academy/kanji",
+  "step": "07_academy-kanji__0.7.png",
+  "detail": "3.69 fg#9c7631 bg#f5f1ea fs11.0: رتبهٔ ۵ در کاربرد",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/academy/kanji",
+  "step": "07_academy-kanji__0.7_0.2.png",
+  "detail": "3.72 fg#f6f2ea bg#9c7631 fs14.0: 人",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/manga",
+  "step": "11_manga_0top.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: حالت مانگا و داستان",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/manga",
+  "step": "11_manga_1page2.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: نکته",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "page2",
+  "detail": "https://crimson-noir-api.crimson-noir.workers.dev",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "15_settings_2end.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs13.5: KanjiVG",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "15_settings_2end.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs13.5: JMdict و KANJIDIC2",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "15_settings_2end.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs13.5: معنی‌های فارسی واژه‌نامه",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "15_settings_2end.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs13.5: ترجمه",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "15_settings_2end.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs13.5: قلم‌ها",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "15_settings__1.1.png",
+  "detail": "4.26 fg#faedee bg#c8414d fs11.5: پیش‌نمایش زنده",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "tap 1.1/0.5",
+  "detail": "ふつう",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_light_small",
+  "route": "/settings",
+  "step": "tap 1.1/0.8",
+  "detail": "Crimson Noir icon:f635 ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_small",
+  "route": "/dialogues",
+  "step": "19_dialogues_1page2.png",
+  "detail": "2.47 fg#a2a1a0 bg#fbfaf7 fs12.0: مدیر میانسال (مرد) · کارمند جوان (زن)",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/dialogues",
+  "step": "tap 0.0 [☕ سفارش در کافه مشتری جوان (زن) · کارمند کافه (مرد) icon:f00a1 󰂡] → DialoguePlayerScreen",
+  "detail": "2× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/proverbs",
+  "step": "open",
+  "detail": "3× icon:f01d1 󰇑",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/proverbs",
+  "step": "23_proverbs_0top.png",
+  "detail": "3.66 fg#f4d9db bg#c8414d fs11.5: ۱۶۳۷",
+  "count": 3
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/proverbs",
+  "step": "page2",
+  "detail": "4× icon:f01d1 󰇑",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/packs",
+  "step": "27_packs_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: ۱۴۳٫۳ مگابایت",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/packs",
+  "step": "27_packs_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: ۲۸٫۵ مگابایت",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/packs",
+  "step": "page2",
+  "detail": "2× icon:f6df  دانلود",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/packs",
+  "step": "27_packs_1page2.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: ۱٫۹ مگابایت",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_small",
+  "route": "/packs",
+  "step": "end",
+  "detail": "3× icon:f6df  دانلود",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/packs",
+  "step": "27_packs_2end.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: ۶۴٫۱ مگابایت",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/tour",
+  "step": "35_tour_p02.png",
+  "detail": "3.72 fg#9c7631 bg#f6f2ea fs13.5: نوار پایین: «مترجم»",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/tour",
+  "step": "35_tour_p03.png",
+  "detail": "3.72 fg#9c7631 bg#f6f2ea fs13.5: نوار پایین: «صفر تا صد»",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/tour",
+  "step": "35_tour_p04.png",
+  "detail": "3.72 fg#9c7631 bg#f6f2ea fs13.5: نوار پایین: «آکادمی»",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/tour",
+  "step": "35_tour_p05.png",
+  "detail": "3.72 fg#9c7631 bg#f6f2ea fs13.5: نوار پایین: «واژه‌نامه»",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/tour",
+  "step": "35_tour_p06.png",
+  "detail": "3.72 fg#9c7631 bg#f6f2ea fs13.5: خانه",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/tour",
+  "step": "35_tour_p07.png",
+  "detail": "3.72 fg#9c7631 bg#f6f2ea fs13.5: خانه و آکادمی",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/tour",
+  "step": "35_tour_p08.png",
+  "detail": "3.72 fg#9c7631 bg#f6f2ea fs13.5: خانه ← تنظیمات",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_small",
+  "route": "/study/deep?text=%E6%98%A8%E6%97%A5%E3%80%81%E5%8F%8B%E9%81%94%E3%81%A8%E9%A7%85%E5%89%8D%E3%81%AE%E5%96%AB%E8%8C%B6%E5%BA%97%E3%81%A7%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%82%92%E9%A3%B2%E3%81%BF%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82",
+  "step": "39_study-deep__0.0_0.6.png",
+  "detail": "2.47 fg#9e9ea0 bg#f6f6f6 fs15.0: بررسی",
+  "count": 3
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_small",
+  "route": "/study/deep?text=%E6%98%A8%E6%97%A5%E3%80%81%E5%8F%8B%E9%81%94%E3%81%A8%E9%A7%85%E5%89%8D%E3%81%AE%E5%96%AB%E8%8C%B6%E5%BA%97%E3%81%A7%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%82%92%E9%A3%B2%E3%81%BF%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82",
+  "step": "39_study-deep__0.0_0.7.png",
+  "detail": "2.70 fg#97979a bg#f6f6f6 fs15.0: ساختن",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "open",
+  "detail": "فرق اصلی: در ایران «نه»ی اول اغلب نصفه است و باید دوباره پرسید. در ژاپن «نه» را …",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "در فارسی «شما» احترام است. در ژاپنی «あなた» (تو/شما) برای بزرگ‌ترها بی‌ادبانه به ن…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "در فارسی ادب بیشتر با «شما» و فعلِ جمع نشان داده می‌شود. در ژاپنی با آخرِ فعل (ま…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "در ژاپن احوال‌پرسی کوتاه است. سؤالِ «خانواده خوبن؟» در اولین دیدار کمی خصوصی به …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "page2",
+  "detail": "در ایران میزبان مدام تعارف می‌کند و بشقابت را پر می‌کند. در ژاپن کمتر اصرار می‌ک…",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "end",
+  "detail": "در ایران صدای خوردن زشت است؛ در ژاپن هورت کشیدنِ نودل عادی است. در ایران تقسیمِ …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "end",
+  "detail": "هر دو فرهنگ «نه»ی مستقیم را دوست ندارند. ولی ژاپنی‌ها جمله را نیمه‌تمام می‌گذارن…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "end",
+  "detail": "هر دو جشن به خانواده، غذای ویژه و عیدی برای بچه‌ها مربوط است. ولی نوروز با شروعِ…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "end",
+  "detail": "در ایرانِ امروز حمامِ عمومیِ جمعی کم است و پوشش مهم است. در ژاپن برهنگیِ هم‌جنس …",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_small",
+  "route": "/learn/culture",
+  "step": "47_learn-culture__0.2.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: فرقِ اصلی",
+  "count": 1
+ }
+]
