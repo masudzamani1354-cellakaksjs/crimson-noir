@@ -1,0 +1,378 @@
+[
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.5: برای واژه‌های خارجی و صداها",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.1 [icon:f012e 󰄮 آموزش صفر تا صد ژاپنی جدید از حروف و صدا تا پیشرفته؛ با تمرین، آزمون و تحلیل نقاط ضعف icon:f63b ] → DisplayFeatureSubScreen>AlertDialog>Dialog",
+  "detail": "یک دوره‌ی کامل از صفر: صدا و خط، واژه، دستور، گفت‌وگو، شنیدن، خواندن و نوشتن، و …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.2 [AI هوش مصنوعی جدید سؤال درباره‌ی ژاپنی، فارسی، فرهنگ، قوانین و طرز کار برنامه icon:f63b ] → AssistantScreen",
+  "detail": "هوش مصنوعی",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "فرق اصلی: در ایران «نه»ی اول اغلب نصفه است و باید دوباره پرسید. در ژاپن «نه» را …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "لقمه‌ی کوچک برنجِ سرکه‌زده که با دست فشرده و برشی از ماهی خام یا غذای دریایی روی…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.6 [icon:f1c2  واژه‌نامه] → DictionaryScreen",
+  "detail": "کانجی، کانا، روماجی، انگلیسی یا فارسی…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.7",
+  "detail": "icon:f030c 󰌌 آکادمی",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.10 [icon:f107  خانه] → HomeScreen",
+  "detail": "ژاپنی ⇄ فارسی، با روماجی و تحلیل جمله",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.10 [icon:f107  خانه] → HomeScreen",
+  "detail": "حرف زدن با ژاپنی‌ها، تایپ یا صدا",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.10 [icon:f107  خانه] → HomeScreen",
+  "detail": "چند شخصیت، تخیلی با افکت",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "04_academy__1.3.png",
+  "detail": "1.41 fg#342e24 bg#101015 fs11.0: سا",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "04_academy__1.3.png",
+  "detail": "1.41 fg#342e24 bg#101015 fs11.0: سه",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.1/1.3 [نبرد حافظه icon:f7c4 ] → MemoryBattleScreen",
+  "detail": "9× icon:f7e4 ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.1/1.10",
+  "detail": "icon:f012e 󰄮 صفر تا صد",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.4/0.4",
+  "detail": "همه",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.5/0.4",
+  "detail": "icon:f7ef  تاریخچه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.6/0.5",
+  "detail": "icon:f8b4  واژه‌نامه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.9/0.12",
+  "detail": "icon:f0250 󰉐 مترجم",
+  "count": 2
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.10/0.4 [icon:f899  کتابچه‌ی سفر ۲۵۶ جمله‌ی آماده، آفلاین] → PhrasebookScreen",
+  "detail": "2× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.10/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 0.10/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "04_academy__0.10_1.5.png",
+  "detail": "3.08 fg#f4f1ea bg#e65b66 fs13.5: دیدن همه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_small",
+  "route": "/academy",
+  "step": "tap 1.2/0.2",
+  "detail": "مقاله‌ها",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/academy/practice",
+  "step": "open",
+  "detail": "یک حرف یا کانجی بنویسید (مثلاً 書)",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_small",
+  "route": "/notifications",
+  "step": "16_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: وقتی کارت‌های مرور آماده شوند، بین ۹ صبح تا ۹ شب.",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_small",
+  "route": "/grammar",
+  "step": "20_grammar_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.5: چطور، با چه روشی",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_small",
+  "route": "/grammar",
+  "step": "20_grammar_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.5: نشانه فاعل یا حرف ربط به معنای «اما»",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_small",
+  "route": "/grammar",
+  "step": "tap 0.4",
+  "detail": "N5 84/84",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/grammar",
+  "step": "tap 0.5 [〜ちゃいけない・〜じゃいけない نباید کاری را انجام داد (شکل محاوره‌ای) icon:f63b ] → GrammarPointScreen",
+  "detail": "N5 · 〜ちゃいけない・〜じゃいけない",
+  "count": 1
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_dark_small",
+  "route": "/grammar",
+  "step": "tap 0.5 [〜ちゃいけない・〜じゃいけない نباید کاری را انجام داد (شکل محاوره‌ای) icon:f63b ] → GrammarPointScreen",
+  "detail": "N5 · 〜ちゃいけない・〜じゃいけない",
+  "count": 1
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "fa_dark_small",
+  "route": "/grammar",
+  "step": "tap 0.5 [〜ちゃいけない・〜じゃいけない نباید کاری را انجام داد (شکل محاوره‌ای) icon:f63b ] → GrammarPointScreen",
+  "detail": "Japanese-only on fa side: N5 · 〜ちゃいけない・〜じゃいけない",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_dark_small",
+  "route": "/laws",
+  "step": "24_laws_2end.png",
+  "detail": "3.84 fg#e65b66 bg#3b2b32 fs11.5: حبس",
+  "count": 2
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_small",
+  "route": "/laws",
+  "step": "tap 0.2",
+  "detail": "همه",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/particles",
+  "step": "open",
+  "detail": "「は」 می‌گوید «درباره‌ی این حرف می‌زنیم». نوشته می‌شود は ولی خوانده می‌شود wa.",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/particles",
+  "step": "page2",
+  "detail": "「が」 نشان می‌دهد چه کسی یا چه چیزی کار را می‌کند یا هست؛ مخصوصاً وقتی خبر تازه اس…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/particles",
+  "step": "page2",
+  "detail": "「を」 مثل «را» در فارسی است: چیزی که کار رویش انجام می‌شود. نوشته می‌شود を ولی خوا…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/particles",
+  "step": "page2",
+  "detail": "「に」 یک نقطه را نشان می‌دهد: مقصد، زمانِ دقیق، جای بودن، و کسی که چیزی به او می‌ر…",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_dark_small",
+  "route": "/learn/particles",
+  "step": "tap 0.2",
+  "detail": "همه‌ی حروف",
+  "count": 2
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_dark_small",
+  "route": "/learn/particles",
+  "step": "tap 0.3 [は は · wa · موضوع جمله N5 「は」 می‌گوید «درباره‌ی این حرف می‌زنیم». نوشته می‌شود は ولی خوانده می‌شود wa. icon:f63b ] → ParticleDetailScreen",
+  "detail": "は (wa)",
+  "count": 1
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "fa_dark_small",
+  "route": "/learn/particles",
+  "step": "tap 0.3 [は は · wa · موضوع جمله N5 「は」 می‌گوید «درباره‌ی این حرف می‌زنیم». نوشته می‌شود は ولی خوانده می‌شود wa. icon:f63b ] → ParticleDetailScreen",
+  "detail": "Japanese-only on fa side: は (wa)",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_dark_small",
+  "route": "/learn/particles",
+  "step": "tap 0.3 [は は · wa · موضوع جمله N5 「は」 می‌گوید «درباره‌ی این حرف می‌زنیم». نوشته می‌شود は ولی خوانده می‌شود wa. icon:f63b ] → ParticleDetailScreen",
+  "detail": "3× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/cooking",
+  "step": "open",
+  "detail": "لقمه‌ی کوچک برنجِ سرکه‌زده که با دست فشرده و برشی از ماهی خام یا غذای دریایی روی…",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/cooking",
+  "step": "page2",
+  "detail": "برنج سرکه‌زده و مواد مغز که با ورق جلبک نوری لوله و برش زده می‌شود. کانپیو‌ماکی …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/cooking",
+  "step": "page2",
+  "detail": "کاسه‌ی برنج سرکه‌زده که مواد رنگی (املت رشته‌ای، سبزی پخته، میگو، قارچ) رویش «پا…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/cooking",
+  "step": "end",
+  "detail": "پودینگ کاراملی در ظرف قایقی شکل با بستنی، خامه و میوه‌ی کنسروی؛ بعد از جنگ در «ه…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_dark_small",
+  "route": "/learn/cooking",
+  "step": "end",
+  "detail": "کیک آلمانی با لایه‌های نازک مثل حلقه‌های تنه‌ی درخت؛ «کارل یوخهایم» اسیر جنگی آل…",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_dark_small",
+  "route": "/learn/cooking",
+  "step": "tap 0.3",
+  "detail": "همه",
+  "count": 1
+ }
+]
