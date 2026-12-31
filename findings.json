@@ -1,0 +1,802 @@
+[
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_0top.png",
+  "detail": "4.15 fg#89682e bg#ede6da fs11.0: جدید",
+  "count": 19
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "2.43 fg#d88186 bg#f7ebea fs34.0: 筆",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs12.5: با انگشت بنویسید و خطاهای ترتیب و جهت را ببینید",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "2.44 fg#b09a72 bg#f6f2ea fs19.0: زبان و شنیدن",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.0: گرامر، دیالوگ، کتابچه‌ی سفر و جمله‌ی خودم؛ همه با صدا",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "2.43 fg#d88186 bg#f7ebea fs34.0: 文",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs12.5: JLPT N5 تا N1: توضیح، مثال صوتی، سه لحن، تمرین و آزمونک",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "2.47 fg#a2a1a0 bg#fbfaf7 fs11.5: ۳۳۹۴ مثال صوتی در ۸۴۸ درس",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "2.43 fg#d88186 bg#f7ebea fs34.0: 話",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs12.5: گفتگوهای صوتی با همه‌ی سن‌ها و یک بخش تخیلی",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.1 [icon:f012e 󰄮 آموزش صفر تا صد ژاپنی جدید از حروف و صدا تا پیشرفته؛ با تمرین، آزمون و تحلیل نقاط ضعف icon:f63b ] → DisplayFeatureSubScreen>AlertDialog>Dialog",
+  "detail": "یک دوره‌ی کامل از صفر: صدا و خط، واژه، دستور، گفت‌وگو، شنیدن، خواندن و نوشتن، و …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.2 [AI هوش مصنوعی جدید سؤال درباره‌ی ژاپنی، فارسی، فرهنگ، قوانین و طرز کار برنامه icon:f63b ] → AssistantScreen",
+  "detail": "هوش مصنوعی",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.2.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: جواب‌ها را هوش مصنوعی می‌نویسد و ممکن است اشتباه باشد.",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "فرق اصلی: در ایران «نه»ی اول اغلب نصفه است و باید دوباره پرسید. در ژاپن «نه» را …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "در فارسی «شما» احترام است. در ژاپنی «あなた» (تو/شما) برای بزرگ‌ترها بی‌ادبانه به ن…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.3 [礼 آداب و فرهنگ جدید پل فرهنگی ایران و ژاپن: آداب معاشرت، تعارف، رسم‌ها icon:f63b ] → CultureScreen",
+  "detail": "در فارسی ادب بیشتر با «شما» و فعلِ جمع نشان داده می‌شود. در ژاپنی با آخرِ فعل (ま…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.3.png",
+  "detail": "4.38 fg#2f2f2f bg#ae8f57 fs10.5: جدید ⁦۲۰۲۶-۱۲-۲۹⁩",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "لقمه‌ی کوچک برنجِ سرکه‌زده که با دست فشرده و برشی از ماهی خام یا غذای دریایی روی…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "برنج سرکه‌زده و مواد مغز که با ورق جلبک نوری لوله و برش زده می‌شود. کانپیو‌ماکی …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.4 [料 آشپزی و شیرینی جدید بیش از ۱۰۰ شیرینی و غذای ژاپنی: مواد، طرز تهیه، جایگزین مواد، عکس icon:f63b ] → CookingScreen",
+  "detail": "کاسه‌ی برنج سرکه‌زده که مواد رنگی (املت رشته‌ای، سبزی پخته، میگو، قارچ) رویش «پا…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.4.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: にぎ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.4.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: ずし",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.4.png",
+  "detail": "4.15 fg#353535 bg#b0925c fs10.5: جدید ⁦۲۰۲۶-۱۲-۲۹⁩",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.4.png",
+  "detail": "3.69 fg#9c7631 bg#f5f1ea fs11.0: الکل",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.5.png",
+  "detail": "3.62 fg#9c7631 bg#f3efe6 fs11.5: هشدار",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.8.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: راهنمای جست‌وجو",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.9",
+  "detail": "icon:f030c 󰌌 آکادمی",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.11.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: نکته",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.12 [icon:f107  خانه] → HomeScreen",
+  "detail": "عامیانه، جوونانه و فحش ژاپنی، بدون سانسور",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.1_0.1.png",
+  "detail": "4.15 fg#89682e bg#ede6da fs12.0: ۳",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.1_1.0.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: ۱۰",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.1_1.0.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: ۱۲",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.1_1.0.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: ۱۳",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.1_1.0.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: ۱۴",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.1_1.0.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: ۱۶",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.1/1.7",
+  "detail": "icon:f012e 󰄮 صفر تا صد",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.3_0.3.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: فرقِ اصلی",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.4/0.4",
+  "detail": "همه",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.4_0.8.png",
+  "detail": "3.10 fg#a18657 bg#f6f2ea fs8.58: にぎ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.4_0.8.png",
+  "detail": "3.10 fg#a18657 bg#f6f2ea fs8.58: ずし",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.6/0.2",
+  "detail": "مقاله‌ها",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.7/0.4",
+  "detail": "icon:f7ef  تاریخچه",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.8/0.5",
+  "detail": "icon:f8b4  واژه‌نامه",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.11_0.1.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: حالت مانگا و داستان",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.11/0.12",
+  "detail": "icon:f0250 󰉐 مترجم",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.12/0.1 [icon:f36e ] → SettingsScreen",
+  "detail": "https://crimson-noir-api.crimson-noir.workers.dev",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.12/0.4 [icon:f899  کتابچه‌ی سفر ۲۵۶ جمله‌ی آماده، آفلاین] → PhrasebookScreen",
+  "detail": "4× icon:f523 ",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.12_0.4.png",
+  "detail": "3.44 fg#8a8a8d bg#ffffff fs12.0: Excuse me, where is the check-in counter?",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.12_0.4.png",
+  "detail": "3.44 fg#8a8a8d bg#ffffff fs12.0: This is my passport.",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.12_0.4.png",
+  "detail": "3.44 fg#8a8a8d bg#ffffff fs12.0: I came here for sightseeing.",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.12_0.4.png",
+  "detail": "3.44 fg#8a8a8d bg#ffffff fs12.0: I'm staying for one week.",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.12/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.12/0.5 [icon:f00e5 󰃥 مکالمه حرف زدن با ژاپنی‌ها، تایپ یا صدا] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.12_0.8.png",
+  "detail": "3.66 fg#f4d9db bg#c8414d fs11.5: ۱۶۲۶",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 0.12/0.17 [文 جدید ادبی ضرب‌المثل، چهارکانجی و کنایه‌ی ژاپنی با قاعده‌ی کاربرد] → LiteratureScreen",
+  "detail": "2× icon:f720  قاعده‌های بیشتر",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.12_0.17.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: نمونه‌ی امروز",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "04_academy__0.12_0.17.png",
+  "detail": "3.73 fg#16151b bg#c8414d fs13.5: دیدن همه",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 1.1/0.1 [あ آ icon:f029a 󰊚 a] → CharacterDetailScreen",
+  "detail": "خط ۱ از ۳",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 1.5/0.5",
+  "detail": "N5 84/84",
+  "count": 2
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 1.5/0.6 [〜ちゃいけない・〜じゃいけない نباید کاری را انجام داد (شکل محاوره‌ای) icon:f63b ] → GrammarPointScreen",
+  "detail": "N5 · 〜ちゃいけない・〜じゃいけない",
+  "count": 1
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "fa_light_a17",
+  "route": "/academy",
+  "step": "tap 1.5/0.6 [〜ちゃいけない・〜じゃいけない نباید کاری را انجام داد (شکل محاوره‌ای) icon:f63b ] → GrammarPointScreen",
+  "detail": "Japanese-only on fa side: N5 · 〜ちゃいけない・〜じゃいけない",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/notifications",
+  "step": "16_notifications_0top.png",
+  "detail": "3.78 fg#89682e bg#e6dcc9 fs11.0: جدید",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/notifications",
+  "step": "16_notifications_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs12.0: وقتی نسخه‌ی تازه آماده شد، یک بار.",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/grammar",
+  "step": "20_grammar_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs12.5: خواستن چیزی (تمایل به داشتن)",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/grammar",
+  "step": "20_grammar_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs12.5: وجود داشتن (برای موجودات جاندار)",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/grammar",
+  "step": "20_grammar_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs12.5: بهتر است که... (توصیه کردن)",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/grammar",
+  "step": "tap 0.4",
+  "detail": "N5 84/84",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/laws",
+  "step": "24_laws_0top.png",
+  "detail": "3.62 fg#9c7631 bg#f3efe6 fs11.5: هشدار",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/laws",
+  "step": "24_laws_1page2.png",
+  "detail": "3.12 fg#a58243 bg#f3efe6 fs11.5: هشدار",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/laws",
+  "step": "24_laws_1page2.png",
+  "detail": "2.73 fg#8e8c8c bg#e9e8e6 fs11.5: دانستنی",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/laws",
+  "step": "24_laws_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs13.0: با بیمه‌ی سلامت ژاپن، اگه هزینه‌ی درمانِ تو در یک ماه از سقف",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/laws",
+  "step": "24_laws_2end.png",
+  "detail": "4.10 fg#c8414d bg#f8e8ea fs11.5: حبس",
+  "count": 3
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_light_a17",
+  "route": "/laws",
+  "step": "tap 0.2",
+  "detail": "همه",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/study",
+  "step": "36_study__0.6.png",
+  "detail": "2.80 fg#949496 bg#f6f6f6 fs15.0: بررسی",
+  "count": 4
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/study",
+  "step": "36_study__0.7.png",
+  "detail": "2.70 fg#97979a bg#f6f6f6 fs15.0: ساختن",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/particles",
+  "step": "open",
+  "detail": "「を」 مثل «را» در فارسی است: چیزی که کار رویش انجام می‌شود. نوشته می‌شود を ولی خوا…",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "fa_light_a17",
+  "route": "/learn/particles",
+  "step": "tap 0.3",
+  "detail": "همه‌ی حروف",
+  "count": 2
+ },
+ {
+  "kind": "rtl-ja",
+  "cfg": "fa_light_a17",
+  "route": "/learn/particles",
+  "step": "tap 0.4 [は は · wa · موضوع جمله N5 「は」 می‌گوید «درباره‌ی این حرف می‌زنیم». نوشته می‌شود は ولی خوانده می‌شود wa. icon:f63b ] → ParticleDetailScreen",
+  "detail": "は (wa)",
+  "count": 1
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "fa_light_a17",
+  "route": "/learn/particles",
+  "step": "tap 0.4 [は は · wa · موضوع جمله N5 「は」 می‌گوید «درباره‌ی این حرف می‌زنیم». نوشته می‌شود は ولی خوانده می‌شود wa. icon:f63b ] → ParticleDetailScreen",
+  "detail": "Japanese-only on fa side: は (wa)",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "fa_light_a17",
+  "route": "/learn/particles",
+  "step": "tap 0.4 [は は · wa · موضوع جمله N5 「は」 می‌گوید «درباره‌ی این حرف می‌زنیم». نوشته می‌شود は ولی خوانده می‌شود wa. icon:f63b ] → ParticleDetailScreen",
+  "detail": "4× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "open",
+  "detail": "لقمه‌ی کوچک برنجِ سرکه‌زده که با دست فشرده و برشی از ماهی خام یا غذای دریایی روی…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "open",
+  "detail": "برنج سرکه‌زده و مواد مغز که با ورق جلبک نوری لوله و برش زده می‌شود. کانپیو‌ماکی …",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "open",
+  "detail": "کاسه‌ی برنج سرکه‌زده که مواد رنگی (املت رشته‌ای، سبزی پخته، میگو، قارچ) رویش «پا…",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "48_learn-cooking_0top.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: にぎ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "48_learn-cooking_0top.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: ずし",
+  "count": 4
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "48_learn-cooking_0top.png",
+  "detail": "3.69 fg#9c7631 bg#f5f1ea fs11.0: الکل",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "page2",
+  "detail": "کیسه‌های توفوی سرخ‌شده (آبوراآگه) که در سس شیرین‌وشورِ سویا پخته و با برنج سرکه‌…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "page2",
+  "detail": "برنج سفیدِ شور که به شکل مثلث یا گرد فشرده و با نوری پیچیده می‌شود و مغزی مثل ما…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "page2",
+  "detail": "سوپ ساده‌ی روزانه‌ی ژاپنی با داشی و خمیر سویای تخمیری (میسو)، معمولاً با توفو و …",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "page2",
+  "detail": "رشته‌ی گندمیِ قلیایی در آب‌گوشت داغ با «تاره» (سسِ پایه) و مواد رویی؛ ریشه‌ی چین…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "48_learn-cooking_1page2.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: いなりずし",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "48_learn-cooking_1page2.png",
+  "detail": "2.91 fg#ab936a bg#fefdfc fs8.0: みそしる",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "48_learn-cooking_1page2.png",
+  "detail": "3.15 fg#525251 bg#bba172 fs10.5: جدید ⁦۲۰۲۶-۱۲-۲۹⁩",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "48_learn-cooking_1page2.png",
+  "detail": "3.18 fg#a58243 bg#f5f1ea fs11.0: الکل",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "end",
+  "detail": "تارت کوچک با پوسته‌ی ترد که دو بار پخته می‌شود و مغز نرم و نیمه‌مایع پنیر خامه‌ا…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "end",
+  "detail": "دسر بلند در لیوان پایه‌دار با لایه‌های بستنی، خامه، میوه، کورن‌فلکس و سس؛ کافه‌ه…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "end",
+  "detail": "پودینگ کاراملی در ظرف قایقی شکل با بستنی، خامه و میوه‌ی کنسروی؛ بعد از جنگ در «ه…",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "end",
+  "detail": "کیک آلمانی با لایه‌های نازک مثل حلقه‌های تنه‌ی درخت؛ «کارل یوخهایم» اسیر جنگی آل…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "48_learn-cooking_2end.png",
+  "detail": "3.69 fg#9c7631 bg#f5f1ea fs11.0: گیاهی",
+  "count": 4
+ },
+ {
+  "kind": "dead",
+  "cfg": "fa_light_a17",
+  "route": "/learn/cooking",
+  "step": "tap 0.3",
+  "detail": "همه",
+  "count": 1
+ }
+]
