@@ -1,0 +1,1338 @@
+[
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home_0top.png",
+  "detail": "4.15 fg#89682e bg#ede6da fs11.0: 新",
+  "count": 23
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "page2",
+  "detail": "「⁧او⁩」",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home_1page2.png",
+  "detail": "3.39 fg#9c7631 bg#efe7da fs13.0: ヒ",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.1 [icon:f36e ] → SettingsScreen",
+  "detail": "https://crimson-noir-api.crimson-noir.workers.dev",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.2.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: ヒント",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.4 [icon:f00e5 󰃥 会話（かいわ） ペルシア語（ご）を話（はな）す人（ひと）と話（はな）す・文字（もじ）でも声（こえ）でも] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.4 [icon:f00e5 󰃥 会話（かいわ） ペルシア語（ご）を話（はな）す人（ひと）と話（はな）す・文字（もじ）でも声（こえ）でも] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.6 [خ ペルシア語（ご）のスラング 若者（わかもの）ことば・くだけた言葉（ことば）・悪口（わるくち）（そのまま）] → SlangScreen",
+  "detail": "4× icon:f01d1 󰇑",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.6.png",
+  "detail": "3.66 fg#f4d9db bg#c8414d fs11.5: 671",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.6.png",
+  "detail": "3.55 fg#cf6973 bg#ffffff fs8.0: ねんれい",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.6.png",
+  "detail": "3.55 fg#cf6973 bg#ffffff fs8.0: えら",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.7 [ادب 新 ことわざと文学（ぶんがく） ことわざ・慣用句（かんようく）・古典（こてん）の言葉（ことば）と使い方] → LiteratureScreen",
+  "detail": "2× icon:f720  使い方（かた）のきまりをもっと見（み）る",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: かた",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: 今日",
+  "count": 2
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7.png",
+  "detail": "2.88 fg#b2945e bg#ffffff fs8.0: きょう",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: の",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: 一",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: つ",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7.png",
+  "detail": "3.73 fg#16151b bg#c8414d fs13.5: ぜんぶ見る",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.8 [icon:f7ad  イランの法律（ほうりつ） ビザ・お酒（さけ）・服装（ふくそう）・警察（けいさつ）… 日本（にほん）とのちがいも] → LawsScreenJa",
+  "detail": "検索（けんさく）：ビザ、お酒（さけ）、運転（うんてん）…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.8.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.84: く",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.8.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.84: りょこう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.8.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.84: き",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.8.png",
+  "detail": "3.62 fg#9c7631 bg#f3efe6 fs11.5: 注意",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.8.png",
+  "detail": "2.61 fg#af9159 bg#f3efe6 fs8.0: ちゅうい",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.9 [icon:f8b4  辞書（じしょ） ペルシア語（ご）で引（ひ）ける・意味（いみ）は日本語（にほんご）] → DictionaryScreen",
+  "detail": "漢字・かな・ローマ字・英語・ペルシア語…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.9.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: さがし方",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.13.png",
+  "detail": "3.10 fg#a18657 bg#f6f2ea fs9.88: ご",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.15.png",
+  "detail": "3.55 fg#f3d5d8 bg#c8414d fs8.0: ほんやく",
+  "count": 2
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 1.1 [AI 新 AIアシスタント ペルシア語（ご）・日本語（にほんご）・文化（ぶんか）・アプリの質問（しつもん）] → AssistantScreenJa",
+  "detail": "「⁧آب که از سر گذشت، چه یک ذرع چه صد ذرع⁩」",
+  "count": 2
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 1.1 [AI 新 AIアシスタント ペルシア語（ご）・日本語（にほんご）・文化（ぶんか）・アプリの質問（しつもん）] → AssistantScreenJa",
+  "detail": "AIアシスタント",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: 答",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "2.88 fg#b2945e bg#ffffff fs8.0: こた",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: え",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: は",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: AI",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: が",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: 書",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: き",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: ま",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: す。",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: ち",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: う",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: こ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: と",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: も",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: あ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.1.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: り",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.1_0.5.png",
+  "detail": "3.95 fg#f7e3e4 bg#c8414d fs11.5: その場で見る",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.1_1.6.png",
+  "detail": "3.78 fg#89682e bg#e6dcc9 fs11.0: 新",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.2/0.11",
+  "detail": "icon:f0250 󰉐 ほんやく",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_0.1.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: なが",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_0.1.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: せつめい",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_0.1.png",
+  "detail": "3.55 fg#f3d5d8 bg#c8414d fs8.0: れんしゅう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_0.2.png",
+  "detail": "3.10 fg#a18657 bg#f6f2ea fs8.0: いみ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.3/1.0 [記憶（きおく）バトル icon:f7c4 ] → MemoryBattleScreen",
+  "detail": "12× icon:f7e4 ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.1.png",
+  "detail": "1.33 fg#d7d3cd bg#f6f2ea fs12.0: 行",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.3.png",
+  "detail": "1.41 fg#d3d0cb bg#f8f5ee fs8.0: かいわ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.3.png",
+  "detail": "1.41 fg#d3d0cb bg#f8f5ee fs8.0: すく",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.4.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: 10",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.4.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: 11",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.4.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: 12",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.4.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: 13",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.4.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: 14",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.3_1.4.png",
+  "detail": "3.75 fg#89682e bg#efd7d2 fs11.0: 16",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.3/1.8",
+  "detail": "icon:f012e 󰄮 ゼロから",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.4/0.2 [icon:e404 ] → ConversationScreen>_PopupMenu<String?>",
+  "detail": "به فارسی بنویسید یا میکروفون را بزنید؛ ترجمه‌ی ژاپنی برای طرف مقابل نشان داده می…",
+  "count": 2
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.4/0.3 [icon:f8bd ] → ConversationScreen>DisplayFeatureSubScreen>AlertDialog>Dialog",
+  "detail": "English: OK",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7_0.2.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: ことば",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7_0.2.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: いみ",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7_0.2.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: ほんとう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7_0.2.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: ちか",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7_0.2.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: にほんご",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.7_0.2.png",
+  "detail": "2.98 fg#969598 bg#ffffff fs11.0: JMdict",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.8/0.3",
+  "detail": "すべて",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.8_0.4.png",
+  "detail": "3.48 fg#9a7d4b bg#f6f2ea fs10.92: きんきゅうつうほう",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.8_0.4.png",
+  "detail": "3.82 fg#947641 bg#f6f2ea fs10.92: ばんごう",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.9/0.8",
+  "detail": "icon:f8b4  じしょ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.13_0.2.png",
+  "detail": "4.38 fg#2f2f2f bg#ae8f57 fs10.5: 新 2026-12-29",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.13_0.3.png",
+  "detail": "4.15 fg#353535 bg#b0925c fs10.5: 新 2026-12-29",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__0.13_0.3.png",
+  "detail": "3.69 fg#9c7631 bg#f5f1ea fs11.0: 肉・魚なし",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.13/0.9",
+  "detail": "icon:f030c 󰌌 まなぶ",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 0.15/0.9",
+  "detail": "icon:f7ef  りれき",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.2_0.7.png",
+  "detail": "2.41 fg#a1a0a3 bg#f6f6f6 fs15.0: 分析",
+  "count": 4
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "01_home__1.2_0.8.png",
+  "detail": "2.41 fg#a1a0a3 bg#f6f6f6 fs15.0: 作成",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/",
+  "step": "tap 1.3/0.1",
+  "detail": "保存した単語",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_light_a17",
+  "route": "/dictionary",
+  "step": "open",
+  "detail": "漢字・かな・ローマ字・英語・ペルシア語…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/dictionary",
+  "step": "05_dictionary_0top.png",
+  "detail": "3.41 fg#9c7631 bg#efe8db fs13.0: さがし方",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/dictionary",
+  "step": "tap 0.8",
+  "detail": "icon:f8b4  じしょ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/reports",
+  "step": "09_reports_1page2.png",
+  "detail": "3.69 fg#9c7631 bg#f5f1ea fs11.0: たんまつの音声認識  0",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/slang",
+  "step": "13_slang_0top.png",
+  "detail": "3.66 fg#f4d9db bg#c8414d fs11.5: 671",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "open",
+  "detail": "「⁧آب که از سر گذشت، چه یک ذرع چه صد ذرع⁩」",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: 答",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "2.88 fg#b2945e bg#ffffff fs8.0: こた",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: え",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: は",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: AI",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: が",
+  "count": 6
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: 書",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: き",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: ま",
+  "count": 9
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: す。",
+  "count": 6
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: ち",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: う",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: こ",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: と",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: も",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: あ",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.5: り",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "17_ja-ai_0top.png",
+  "detail": "4.15 fg#89682e bg#ede6da fs11.0: 新",
+  "count": 3
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_light_a17",
+  "route": "/ja/ai",
+  "step": "page2",
+  "detail": "（⁧ـِ⁩）",
+  "count": 2
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/appearance",
+  "step": "21_appearance_0top.png",
+  "detail": "3.95 fg#f7e3e4 bg#c8414d fs11.5: その場で見る",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/appearance",
+  "step": "21_appearance_0top.png",
+  "detail": "3.55 fg#f3d5d8 bg#c8414d fs8.0: ほんやく",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/appearance",
+  "step": "tap 0.4",
+  "detail": "ふつう",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "ja_light_a17",
+  "route": "/appearance",
+  "step": "tap 0.7",
+  "detail": "Crimson Noir icon:f635 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "open",
+  "detail": "2× icon:f720  使い方（かた）のきまりをもっと見（み）る",
+  "count": 3
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "25_literature_0top.png",
+  "detail": "3.34 fg#a3895c bg#ffffff fs8.0: かた",
+  "count": 5
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "25_literature_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: 今日",
+  "count": 5
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "25_literature_0top.png",
+  "detail": "2.88 fg#b2945e bg#ffffff fs8.0: きょう",
+  "count": 5
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "25_literature_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: の",
+  "count": 5
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "25_literature_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: 一",
+  "count": 5
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "25_literature_0top.png",
+  "detail": "4.16 fg#9c7631 bg#ffffff fs12.0: つ",
+  "count": 5
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "25_literature_0top.png",
+  "detail": "3.73 fg#16151b bg#c8414d fs13.5: ぜんぶ見る",
+  "count": 6
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "page2",
+  "detail": "2× ぜんぶ見る icon:f63b ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/literature",
+  "step": "end",
+  "detail": "3× ぜんぶ見る icon:f63b ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/ency",
+  "step": "37_ja-learn-ency_0top.png",
+  "detail": "4.15 fg#89682e bg#ede6da fs11.0: 新",
+  "count": 43
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/ency",
+  "step": "tap 0.0",
+  "detail": "記事",
+  "count": 2
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "open",
+  "detail": "「⁧شما⁩",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "open",
+  "detail": "「⁧تو⁩",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "open",
+  "detail": "5× icon:f523 ",
+  "count": 2
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "1.32 fg#d7d4ce bg#f6f2ea fs12.5: レ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "3.16 fg#8a8887 bg#f6f2ea fs12.5: ト",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "3.47 fg#838180 bg#f6f2ea fs12.5: を",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "3.38 fg#858382 bg#f6f2ea fs12.5: わ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "3.99 fg#797777 bg#f6f2ea fs12.5: た",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "2.22 fg#a7a4a1 bg#f6f2ea fs12.5: す",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "1.85 fg#b7b4b0 bg#f6f2ea fs12.5: と",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "2.92 fg#918e8c bg#f6f2ea fs12.5: き、",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "1.48 fg#cdc9c4 bg#f6f2ea fs12.5: と",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_0top.png",
+  "detail": "4.16 fg#767474 bg#f6f2ea fs12.5: き",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "page2",
+  "detail": "6× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.61 fg#b09a72 bg#fbfaf7 fs13.0: bebakhshid",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs13.5: すみません",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: いつ：人をよぶとき、あやまるとき",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.61 fg#b09a72 bg#fbfaf7 fs13.0: mozāhem nemisham",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs13.5: おじゃましません（えんりょします）",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: い",
+  "count": 2
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: つ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: さ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: そ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: を",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: 一度",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "3.33 fg#868483 bg#f6f2ea fs8.0: いちど",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: こ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: と",
+  "count": 2
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: わ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: る",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: き",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.61 fg#b09a72 bg#fbfaf7 fs13.0: ta'ārof nakonid",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "3.00 fg#939191 bg#fbfaf7 fs13.5: えんりょしないで",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "41_ja-learn-taarof_1page2.png",
+  "detail": "2.39 fg#a19e9b bg#f6f2ea fs12.5: いつ：相手がえんりょしているとき",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/taarof",
+  "step": "tap 0.0",
+  "detail": "決まり文句",
+  "count": 2
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/phrases",
+  "step": "45_ja-learn-phrases_1page2.png",
+  "detail": "2.61 fg#b09a72 bg#fbfaf7 fs13.5: bebakhshid.",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/phrases",
+  "step": "45_ja-learn-phrases_1page2.png",
+  "detail": "2.61 fg#b09a72 bg#fbfaf7 fs13.5: bale.",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/phrases",
+  "step": "45_ja-learn-phrases_1page2.png",
+  "detail": "2.61 fg#b09a72 bg#fbfaf7 fs13.5: āre.",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/phrases",
+  "step": "end",
+  "detail": "5× icon:f66c ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_light_a17",
+  "route": "/ja/learn/phrases",
+  "step": "tap 0.0",
+  "detail": "👋 あいさつと基本",
+  "count": 2
+ }
+]

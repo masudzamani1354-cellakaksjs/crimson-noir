@@ -1,0 +1,49 @@
+## QA sweep ja_light_a17: 76 photos
+
+dead 2 · chrome-lang 1 · ltr-fa 7 · contrast-bad 35 · contrast-low 95 · duplicate 11 · truncated 5 · dead-selected 11
+
+- **dead** `/` tap 0.8/0.3 — すべて
+- **dead** `/appearance` tap 0.7 — Crimson Noir icon:f635 
+- **chrome-lang** `/` tap 0.4/0.3 [icon:f8bd ] → ConversationScreen>DisplayFeatureSubScreen>AlertDial — English: OK
+- **ltr-fa** `/` page2 — 「⁧او⁩」
+- **ltr-fa** `/` tap 1.1 [AI 新 AIアシスタント ペルシア語（ご）・日本語（にほんご）・文化（ぶんか）・アプリの質問（しつもん）] → AssistantScree — 「⁧آب که از سر گذشت، چه یک ذرع چه صد ذرع⁩」
+- **ltr-fa** `/` tap 0.4/0.2 [icon:e404 ] → ConversationScreen>_PopupMenu<String?> — به فارسی بنویسید یا میکروفون را بزنید؛ ترجمه‌ی ژاپنی برای طرف مقابل نشان داده می…
+- **ltr-fa** `/ja/ai` open — 「⁧آب که از سر گذشت، چه یک ذرع چه صد ذرع⁩」
+- **ltr-fa** `/ja/ai` page2 — （⁧ـِ⁩）
+- **ltr-fa** `/ja/learn/taarof` open — 「⁧شما⁩
+- **ltr-fa** `/ja/learn/taarof` open — 「⁧تو⁩
+- **contrast-bad** `/` 01_home__0.7.png — 2.88 fg#b2945e bg#ffffff fs8.0: きょう
+- **contrast-bad** `/` 01_home__0.8.png — 2.61 fg#af9159 bg#f3efe6 fs8.0: ちゅうい
+- **contrast-bad** `/` 01_home__1.1.png — 2.88 fg#b2945e bg#ffffff fs8.0: こた
+- **contrast-bad** `/` 01_home__0.3_1.1.png — 1.33 fg#d7d3cd bg#f6f2ea fs12.0: 行
+- **contrast-bad** `/` 01_home__0.3_1.3.png — 1.41 fg#d3d0cb bg#f8f5ee fs8.0: かいわ
+- **contrast-bad** `/` 01_home__0.3_1.3.png — 1.41 fg#d3d0cb bg#f8f5ee fs8.0: すく
+- **contrast-bad** `/` 01_home__0.7_0.2.png — 2.98 fg#969598 bg#ffffff fs11.0: JMdict
+- **contrast-bad** `/` 01_home__1.2_0.7.png — 2.41 fg#a1a0a3 bg#f6f6f6 fs15.0: 分析
+- **contrast-bad** `/` 01_home__1.2_0.8.png — 2.41 fg#a1a0a3 bg#f6f6f6 fs15.0: 作成
+- **contrast-bad** `/ja/ai` 17_ja-ai_0top.png — 2.88 fg#b2945e bg#ffffff fs8.0: こた
+- **contrast-bad** `/literature` 25_literature_0top.png — 2.88 fg#b2945e bg#ffffff fs8.0: きょう
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_0top.png — 1.32 fg#d7d4ce bg#f6f2ea fs12.5: レ
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_0top.png — 2.22 fg#a7a4a1 bg#f6f2ea fs12.5: す
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_0top.png — 1.85 fg#b7b4b0 bg#f6f2ea fs12.5: と
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_0top.png — 2.92 fg#918e8c bg#f6f2ea fs12.5: き、
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_0top.png — 1.48 fg#cdc9c4 bg#f6f2ea fs12.5: と
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.61 fg#b09a72 bg#fbfaf7 fs13.0: bebakhshid
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: いつ：人をよぶとき、あやまるとき
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.61 fg#b09a72 bg#fbfaf7 fs13.0: mozāhem nemisham
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: い
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: つ
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: さ
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: そ
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: を
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: 一度
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: こ
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: と
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: わ
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: る
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: き
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.61 fg#b09a72 bg#fbfaf7 fs13.0: ta'ārof nakonid
+- **contrast-bad** `/ja/learn/taarof` 41_ja-learn-taarof_1page2.png — 2.39 fg#a19e9b bg#f6f2ea fs12.5: いつ：相手がえんりょしているとき
+- **contrast-bad** `/ja/learn/phrases` 45_ja-learn-phrases_1page2.png — 2.61 fg#b09a72 bg#fbfaf7 fs13.5: bebakhshid.
+- **contrast-bad** `/ja/learn/phrases` 45_ja-learn-phrases_1page2.png — 2.61 fg#b09a72 bg#fbfaf7 fs13.5: bale.
+- **contrast-bad** `/ja/learn/phrases` 45_ja-learn-phrases_1page2.png — 2.61 fg#b09a72 bg#fbfaf7 fs13.5: āre.
