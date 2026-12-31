@@ -337,14 +337,14 @@ void main() {
       expect(api.neural, isEmpty);
     });
 
-    test('online + Piper installed → automatic choice is Edge Dilara (default), not Piper', () async {
+    test('online + Piper installed → automatic choice is Edge Farid (default), not Piper', () async {
       faDeviceOnline = () => true;
       faPiperInstalledOverride = (_) async => true;
       faPiperSynthOverride = (t, v, {double speed = 1.0}) async => fail('Piper must not speak while online in auto');
       await vs.speak(SpeakRequest('سلام دوست من', lang: 'fa', key: 'v1'));
       await settle();
       expect(faEngineLog, ['edge']);
-      expect(api.neural.single['voice'], 'fa-IR-DilaraNeural');
+      expect(api.neural.single['voice'], 'fa-IR-FaridNeural');
     });
 
     test('offline, all Piper voices installed, nothing chosen → Haaniye (never Amir)', () async {
@@ -385,9 +385,9 @@ void main() {
     });
 
     test('preview spec overrides the saved choice (picker)', () async {
-      await vs.speak(SpeakRequest('سلام', lang: 'fa', key: 'k7', fa: const FaSpec(FaEngine.edge, voice: 'fa-IR-DilaraNeural')));
+      await vs.speak(SpeakRequest('سلام', lang: 'fa', key: 'k7', fa: const FaSpec(FaEngine.edge, voice: 'fa-IR-FaridNeural')));
       await settle();
-      expect(api.neural.single['voice'], 'fa-IR-DilaraNeural');
+      expect(api.neural.single['voice'], 'fa-IR-FaridNeural');
     });
 
     test('Persian text without lang fa goes to the Persian voice (never a Japanese engine); mixed text is refused', () async {

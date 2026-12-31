@@ -21,7 +21,7 @@ enum FaEngine { auto, piper, edge, gemini }
 extension FaEngineX on FaEngine {
   String get id => name;
   String get fa => switch (this) {
-        FaEngine.auto => tr('خودکار — پیشنهادی (با اینترنت صدای ایرانی و طبیعی دلارا/فرید، بی‌اینترنت صدای آفلاین Piper)', '自動 — おすすめ（ネットありはイランの自然な声ディラーラ／ファリド、ネットなしはオフラインの Piper）'),
+        FaEngine.auto => tr('خودکار — پیشنهادی (با اینترنت صدای ایرانی و طبیعی فرید، بی‌اینترنت صدای آفلاین Piper)', '自動 — おすすめ（ネットありはイランの自然な声ファリド、ネットなしはオフラインの Piper）'),
         FaEngine.piper => trp('فقط صدای آفلاین Piper $onDeviceFa (رباتیک‌تر و کمتر واضح، حتی با اینترنت؛ نامحدود)', '端末《たんまつ》のオフラインの声 Piper だけ（機械的で聞き取りにくめ。ネットがあっても使う・無制限）'),
         FaEngine.edge => tr('Edge آنلاین — صدای ایرانی (تهرانی) طبیعی و واضح (رایگان)', 'Edge オンライン — イラン（テヘラン）の自然で聞き取りやすい声（無料）'),
         FaEngine.gemini => tr('Gemini آنلاین — طبیعی‌ترین، با احساس (سهمیهٔ روزانهٔ کم؛ اگر تمام شود Edge می‌خواند)', 'Gemini オンライン — いちばん自然・気持ちつき（1日の回数は少なめ。なくなったら Edge で読みます）'),
@@ -116,7 +116,6 @@ class FaOnlineVoice {
 }
 
 const List<FaOnlineVoice> kEdgeFaVoices = [
-  FaOnlineVoice('fa-IR-DilaraNeural', 'دلارا (زن، ایرانی)', 'f'),
   FaOnlineVoice('fa-IR-FaridNeural', 'فرید (مرد، ایرانی)', 'm'),
 ];
 

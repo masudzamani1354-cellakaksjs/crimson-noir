@@ -40,7 +40,7 @@ Future<void> setJapaneseVoiceGender(VoicePrefs prefs, VoiceService vs, String ge
 /// Persian voice of [gender] on every Persian engine (Edge Dilara/Farid, Gemini's two voices, an installed Piper
 /// voice of that gender).
 Future<void> setPersianVoiceGender(FaVoicePrefs fp, String gender, {Set<String> piperInstalled = const {}}) async {
-  fp.edgeVoice = kEdgeFaVoices.firstWhere((v) => v.gender == gender).id;
+  fp.edgeVoice = kEdgeFaVoices.firstWhere((v) => v.gender == gender, orElse: () => kEdgeFaVoices.first).id;
   fp.geminiVoice = kGeminiFaVoices.firstWhere((v) => v.gender == gender).id;
   final p = kPiperFaVoices.where((v) => v.gender == gender && piperInstalled.contains(v.id)).firstOrNull;
   if (p != null) fp.piperVoice = p.id;

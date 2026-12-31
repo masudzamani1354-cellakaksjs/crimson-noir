@@ -118,7 +118,7 @@ class _VoiceSettingsScreenState extends State<VoiceSettingsScreen> {
         key: const Key('fa-voice-tile'),
         leading: Icon(Icons.record_voice_over_rounded, color: CN.audio),
         title: Text(tr('صدای فارسی', 'ペルシア語の声')),
-        subtitle: Text(tr('خودکار: با اینترنت Edge (دلارا/فرید)، بی‌اینترنت Piper (هانیه)', '自動：ネットありは Edge（ディラーラ／ファリド）、ネットなしは Piper（ハーニエ）')),
+        subtitle: Text(tr('خودکار: با اینترنت Edge (فرید)، بی‌اینترنت Piper (هانیه)', '自動：ネットありは Edge（ファリド）、ネットなしは Piper（ハーニエ）')),
         onTap: () => showFaVoiceSheet(context),
       );
 

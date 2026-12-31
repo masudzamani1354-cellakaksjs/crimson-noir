@@ -107,10 +107,10 @@ void main() {
       expect(again.engine, FaEngine.piper);
     });
 
-    test('«خودکار» online = Edge Dilara (fa-IR); offline with Piper installed = Piper', () {
+    test('«خودکار» online = Edge Farid (fa-IR); offline with Piper installed = Piper', () {
       final p = FaVoicePrefs.memory();
       expect(resolveFaEngine(p, piperInstalled: true, online: true), FaEngine.edge);
-      expect(p.edgeVoice, 'fa-IR-DilaraNeural');
+      expect(p.edgeVoice, 'fa-IR-FaridNeural');
       expect(kEdgeFaVoices.every((v) => v.id.startsWith('fa-IR-')), isTrue, reason: 'no fa-AF / prs (Dari) voice');
       expect(kGeminiFaVoices.every((v) => v.id.startsWith('fa-ir-')), isTrue);
     });
@@ -171,7 +171,7 @@ void main() {
       await vs.speak(SpeakRequest('سلام، امروز هوا خیلی خوب است.', lang: 'fa', key: 'p1'));
       await settle();
       expect(api.neural.single.containsKey('pitch'), isFalse);
-      expect(api.neural.single['voice'], 'fa-IR-DilaraNeural');
+      expect(api.neural.single['voice'], 'fa-IR-FaridNeural');
     });
 
     test('Persian text on a generic play button (no lang) is read by the Persian voice', () async {
@@ -179,7 +179,7 @@ void main() {
       await vs.speak(SpeakRequest('سلام داداش، چطوری؟', key: 'g1'));
       await settle();
       expect(vs.state.value.error, isNull);
-      expect(api.neural.single['voice'], 'fa-IR-DilaraNeural');
+      expect(api.neural.single['voice'], 'fa-IR-FaridNeural');
     });
 
     test('prefetchRequest makes the audio once; the play that follows reuses it (no second request)', () async {
