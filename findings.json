@@ -1,0 +1,426 @@
+[
+ {
+  "kind": "exception",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "scroll",
+  "detail": "ListTile background color or ink splashes may be invisible. @ ?",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "03_course__0.1.png",
+  "detail": "4.37 fg#3b1d22 bg#e65b66 fs8.0: れんしゅう",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.0 [記憶（きおく）バトル icon:f7c4 ] → MemoryBattleScreen",
+  "detail": "12× icon:f7e4 ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "03_course__1.1.png",
+  "detail": "1.40 fg#2c2b2e bg#0b0b0f fs12.0: 行",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "03_course__1.3.png",
+  "detail": "1.44 fg#303032 bg#101015 fs8.0: かいわ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "03_course__1.3.png",
+  "detail": "1.44 fg#303032 bg#101015 fs8.0: すく",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.8",
+  "detail": "icon:f012e 󰄮 ゼロから",
+  "count": 11
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.10 [icon:f1c2  じしょ] → DictionaryScreen",
+  "detail": "漢字・かな・ローマ字・英語・ペルシア語…",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "03_course__1.11.png",
+  "detail": "4.37 fg#3b1d22 bg#e65b66 fs8.0: ほんやく",
+  "count": 1
+ },
+ {
+  "kind": "dead",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 0.1/0.1",
+  "detail": "学（まな）ぶ icon:f00a3 󰂣",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.1 [icon:f36e ] → SettingsScreen",
+  "detail": "https://crimson-noir-api.crimson-noir.workers.dev",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.4 [icon:f00e5 󰃥 会話（かいわ） ペルシア語（ご）を話（はな）す人（ひと）と話（はな）す・文字（もじ）でも声（こえ）でも] → ConversationScreen",
+  "detail": "2× icon:f8bd ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.4 [icon:f00e5 󰃥 会話（かいわ） ペルシア語（ご）を話（はな）す人（ひと）と話（はな）す・文字（もじ）でも声（こえ）でも] → ConversationScreen",
+  "detail": "2× icon:f0147 󰅇",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.7 [ادب 新 ことわざと文学（ぶんがく） ことわざ・慣用句（かんようく）・古典（こてん）の言葉（ことば）と使い方] → LiteratureScreen",
+  "detail": "2× icon:f720  使い方（かた）のきまりをもっと見（み）る",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "03_course__1.6_0.7.png",
+  "detail": "3.08 fg#f4f1ea bg#e65b66 fs13.5: ぜんぶ見る",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/0.8 [icon:f7ad  イランの法律（ほうりつ） ビザ・お酒（さけ）・服装（ふくそう）・警察（けいさつ）… 日本（にほん）とのちがいも] → LawsScreenJa",
+  "detail": "検索（けんさく）：ビザ、お酒（さけ）、運転（うんてん）…",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/1.1 [AI 新 AIアシスタント ペルシア語（ご）・日本語（にほんご）・文化（ぶんか）・アプリの質問（しつもん）] → AssistantScreenJa",
+  "detail": "「⁧آب که از سر گذشت، چه یک ذرع چه صد ذرع⁩」",
+  "count": 1
+ },
+ {
+  "kind": "truncated",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.6/1.1 [AI 新 AIアシスタント ペルシア語（ご）・日本語（にほんご）・文化（ぶんか）・アプリの質問（しつもん）] → AssistantScreenJa",
+  "detail": "AIアシスタント",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.7/0.11",
+  "detail": "icon:f0250 󰉐 ほんやく",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.9/0.9",
+  "detail": "icon:f030c 󰌌 まなぶ",
+  "count": 2
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.10/0.8",
+  "detail": "icon:f8b4  じしょ",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_a17",
+  "route": "/course",
+  "step": "tap 1.11/0.9",
+  "detail": "icon:f7ef  りれき",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: 新",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: し",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: い",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: バ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: ー",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: ジ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: ョ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: ン",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: が",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: 出",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: た",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: と",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: き、",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: 回",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: だ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "11_notifications_1page2.png",
+  "detail": "3.82 fg#777676 bg#1a1a20 fs12.0: け。",
+  "count": 1
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "ja_dark_a17",
+  "route": "/notifications",
+  "step": "tap 1.2 [icon:f012b 󰄫 時間：12:00] → NotificationsScreen>DisplayFeatureSubScreen>Dialog",
+  "detail": "English: OK",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_a17",
+  "route": "/proverbs",
+  "step": "open",
+  "detail": "4× icon:f01d1 󰇑",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_a17",
+  "route": "/proverbs",
+  "step": "page2",
+  "detail": "6× icon:f01d1 󰇑",
+  "count": 2
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_a17",
+  "route": "/proverbs",
+  "step": "tap 0.1 [icon:f00d4 󰃔] → SlangQuizScreen",
+  "detail": "بوز د پای خو اوزویه، میش د پای خو",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/culture",
+  "step": "35_ja-learn-culture_1page2.png",
+  "detail": "2.57 fg#974950 bg#291f25 fs24.0: 湯",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/culture",
+  "step": "35_ja-learn-culture_1page2.png",
+  "detail": "4.41 fg#82807f bg#1a1a20 fs8.06: にほん",
+  "count": 1
+ },
+ {
+  "kind": "contrast-low",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/culture",
+  "step": "35_ja-learn-culture_1page2.png",
+  "detail": "4.41 fg#82807f bg#1a1a20 fs8.06: おんせん",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/alphabet",
+  "step": "open",
+  "detail": "（⁧ا د ذ ر ز ژ و⁩）",
+  "count": 1
+ },
+ {
+  "kind": "dead-selected",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/alphabet",
+  "step": "tap 0.0",
+  "detail": "32文字",
+  "count": 2
+ },
+ {
+  "kind": "chrome-lang",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/alphabet",
+  "step": "tap 0.3 [ا alef] → FaLetterScreen",
+  "detail": "Persian on ja side: ا（alef）",
+  "count": 1
+ },
+ {
+  "kind": "ltr-fa",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/preps",
+  "step": "open",
+  "detail": "（⁧به مدرسه⁩）。",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/preps",
+  "step": "open",
+  "detail": "3× icon:f523 ",
+  "count": 1
+ },
+ {
+  "kind": "duplicate",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/preps",
+  "step": "end",
+  "detail": "10× icon:f66c ",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/write-quiz",
+  "step": "47_ja-learn-write-quiz_0top.png",
+  "detail": "1.42 fg#0b0b0f bg#2c2c33 fs15.0: 採点",
+  "count": 1
+ },
+ {
+  "kind": "contrast-bad",
+  "cfg": "ja_dark_a17",
+  "route": "/ja/learn/write-quiz",
+  "step": "47_ja-learn-write-quiz_0top.png",
+  "detail": "1.35 fg#121217 bg#2c2c33 fs8.0: さいてん",
+  "count": 1
+ }
+]
