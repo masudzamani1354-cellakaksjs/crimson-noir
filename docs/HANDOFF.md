@@ -17,6 +17,12 @@ User: «این صداهای فارسی رو کلا پاک کن، خیلی مزخ
 - Instead, on the ja side (Japanese learners of Persian), wherever Persian is shown for learning (and next to its romanization), add short-vowel marks (fatha َ kasra ِ damma ُ) where needed so the reading is unambiguous. Only from a recorded source (dictionary with vocalization / hand-reviewed); never guess — if unsure, leave unmarked. Toggle in settings is fine.
 - ALSO (user 13:02): teach the Japanese learner how to read these marks, explained in romaji (and Japanese): a short lesson + a small help tip («?» next to marked words) on the ja side, e.g. َ = a (ba / بَ), ِ = e (be / بِ), ُ = o (bo / بُ), plus ا/آ = ā, و = u/ū, ی = i/ī. Show on first use; reachable anytime. Use standard Persian romanization; no guessing.
 - Update tests, release notes (fa+ja), ship as build 40, then update this file.
+- GRAMMAR + LITERARY DEVICES (user 13:06), both sides, full parity:
+  - fa side (Iranians learning Japanese): complete Japanese grammar course as needed (particles, verb forms, keigo, conditionals, counters, etc.).
+  - ja side (Japanese learning Persian): complete Persian grammar (ezafe, verb tenses, pronoun suffixes, را, word order) + Persian literary devices (آرایه‌های ادبی: تشخیص/جان‌بخشی، تشبیه، استعاره، کنایه، مراعات‌نظیر، جناس، تضاد، اغراق...) with examples from real sourced poetry/prose.
+  - Also teach Japanese literary/rhetorical devices (擬人法, 比喩, 掛詞, 枕詞, 体言止め, 倒置法, オノマトペ) to Iranians.
+  - Explanations short and plain; each topic: rule → 3 sourced examples → small quiz. No machine translation, sources recorded.
+  - Proposed by Hark, ASK USER before building: (1) daily 5-minute grammar card + spaced-repetition review of mistakes; (2) "find the device" game on real poems/haiku; (3) side-by-side Hafez/Sa'di vs. Bashō comparison lesson; (4) grammar checker in translator that names the rule behind a correction; (5) level test that places the learner.
 - LATER (user 13:04): a «پشتیبانی / サポート» (Support) section. DO NOT build it yet. After ALL other to-do items (§0 and §11) are finished and verified, tell the user (in Persian, short): «همه‌ی کارها تموم شد، آماده‌ام بخش پشتیبانی رو بسازم — بگو چی می‌خوای» and WAIT for his spec.
 
 ## 1. What it is
