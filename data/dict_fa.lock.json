@@ -1,8 +1,8 @@
 {
  "tag": "dict-fa-data",
- "asset": "dict_fa-r12.jsonl.gz",
- "sha256": "ddadcb748b1ce4f37d071d6a66ae55867cc080c720ab53a0ee3dc2d438fc6c4a",
- "bytes": 4762610,
- "entries_translated": 152913,
+ "asset": "dict_fa-r13.jsonl.gz",
+ "sha256": "9929954d6b9a5e1938d46471af5f5fac15636b2315e5869acdcaec2fe750a5e5",
+ "bytes": 5881399,
+ "entries_translated": 187581,
  "entries_selected": 219574
 }
